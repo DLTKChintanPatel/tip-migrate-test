@@ -1,4 +1,4 @@
-// LINT_TAG E28552670D6DF91C03D86267DE8EDA3DA9613EFA4BA847699F61E5B8F5C9C711
+// LINT_TAG BBCE5FC8783C3F57E7B71C12CB747F558276D37E54C620227D50325144AA1042
 'use strict';
 import $log from 'hlog';
 
@@ -427,7 +427,13 @@ class ShopFloorExecutionService {
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang.SHELF_LIFE_EXPIRATION
+                "caption":      lang.SHELF_LIFE_EXPIRATION,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.shelfLifeExpiration;
+                    if (options.data.traceByShelfLife === 'T') {
+                        container.css('background-color', '#3693F8');
+                    }
+                }
             },
             {
                 "alignment":    'center',
@@ -436,6 +442,30 @@ class ShopFloorExecutionService {
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
             },
+            {
+                "alignment":    'center',
+                "dataField":    'inventoryItemNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.INVENTORY_ITEM_NUMBER,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.inventoryItemNumber;
+                    if (options.data.traceByInventoryItemNumber === 'T') {
+                        container.css('background-color', '#3693F8');
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'container',
+                "allowEditing": userCanEdit,
+                "caption":      lang.CONTAINER,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.container;
+                    if (options.data.traceByInventoryItemNumber === 'T') {
+                        container.css('background-color', '#3693F8');
+                    }
+                }
+            }
         ];
         return columns;
     }
@@ -572,12 +602,12 @@ class ShopFloorExecutionService {
                 "caption":   lang.SEGMENT_NAME
             },
             {
-                "alignment": 'center',
-                "dataField": 'duration',
-                "dataType":  'number',
-                "caption":   lang.DURATION_IN_MINUTES,
+                "alignment":    'center',
+                "dataField":    'duration',
+                "dataType":     'number',
+                "caption":      lang.DURATION_IN_MINUTES,
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration, 
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
                     container[0].innerText = options.data.duration || "";
                 }
@@ -604,33 +634,26 @@ class ShopFloorExecutionService {
 
         return columns;
     }
-    
+
     getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
-        if(value){
-            if(!minValue) {
-                if(!maxValue){
+        if (value) {
+            if (!minValue) {
+                if (!maxValue) {
                     return 'tip-green-background';
-                }
-                else if(value > warnValue && value < maxValue) {
+                } else if (value > warnValue && value < maxValue) {
                     return 'tip-yellow-background';
-                }
-                else if(value < maxValue) {
+                } else if (value < maxValue) {
                     return 'tip-green-background';
-                }
-                else if(value > maxValue) {
+                } else if (value > maxValue) {
                     return 'tip-red-background';
                 }
-            }
-            else if(value < minValue) {
+            } else if (value < minValue) {
                 return 'tip-red-background';
-            }
-            else if(value > warnValue && value < maxValue) {
+            } else if (value > warnValue && value < maxValue) {
                 return 'tip-yellow-background';
-            }
-            else if(value < maxValue) {
+            } else if (value < maxValue) {
                 return 'tip-green-background';
-            }
-            else if(value > maxValue) {
+            } else if (value > maxValue) {
                 return 'tip-red-background';
             }
         }
@@ -638,7 +661,7 @@ class ShopFloorExecutionService {
         return "";
     }
 
-    getTimeLapseInfoGridData(params){
+    getTimeLapseInfoGridData(params) {
         return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
     }
 
@@ -667,12 +690,12 @@ class ShopFloorExecutionService {
                 "caption":   lang.SEGMENT_NAME
             },
             {
-                "alignment": 'center',
-                "dataField": 'elapsedTime',
-                "dataType":  'number',
-                "caption":   lang.ELAPSED_TIME,
+                "alignment":    'center',
+                "dataField":    'elapsedTime',
+                "dataType":     'number',
+                "caption":      lang.ELAPSED_TIME,
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime, 
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
                     container[0].innerText = options.data.elapsedTime || "";
                 }
@@ -700,7 +723,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getTimeLapseCommencementGridColumns(lang){
+    getTimeLapseCommencementGridColumns(lang) {
         var columns = [
             {
                 "alignment": 'center',
@@ -735,7 +758,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    checkForTimeLapseWarning(params){
+    checkForTimeLapseWarning(params) {
         return this.dataService.getTimeLapseWarningData(params).then(result => result.data);
     }
 

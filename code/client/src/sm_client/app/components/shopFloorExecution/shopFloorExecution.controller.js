@@ -1,4 +1,4 @@
-// LINT_TAG FFBDB17A8D884B47C9394755FA4AE897A7E553B59678EFFF902F97AFBEDDBC49
+// LINT_TAG 61573853E8DA3F539E2C6B895FB0941EE1CFB69724BE84A534BEEB3E5AD2BC38
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6848,7 +6848,7 @@ class ShopFloorExecutionController extends ComponentController {
     // }
 
     isTimeLapseEndTimeStampDisabled() {
-        return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C';
+        return this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C' ? true : false;
     }
 
     getTimeLapseInfoGridConfig() {
