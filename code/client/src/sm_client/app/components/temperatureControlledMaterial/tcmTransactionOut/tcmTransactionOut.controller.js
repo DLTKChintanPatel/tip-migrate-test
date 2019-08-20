@@ -1,4 +1,4 @@
-// LINT_TAG 7C70D2831FA4706DE780FACD8FFD869E9E41964A606E2C280566ED6AD0700B8
+// LINT_TAG FC599C0356DAB4782D60BDF4B77E4F22CCB4688FD1486599BCBCB0A9FBDC3F40
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -88,7 +88,7 @@ class TcmTransactionOutController extends ComponentController {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.allocationStatusList = data.data ? data.data.map(row => {
+                this.allocationStatusList = data.allocationStatusRecords ? data.allocationStatusRecords.map(row => {
                     return row.allocStatus;
                 }).sort() : [];
             }

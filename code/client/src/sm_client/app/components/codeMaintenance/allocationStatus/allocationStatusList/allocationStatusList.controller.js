@@ -1,7 +1,7 @@
-// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
+// LINT_TAG E00BDE3351FE10F8AD367FBA1CF8DF2730434DE9584CC91A4C551C7D5960BF66
 'use strict';
 import $log from 'hlog';
-import AllocationStatusController from '../allocationStatus.controller'
+import AllocationStatusController from '../allocationStatus.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class AllocationStatusListController extends AllocationStatusController {
     constructor(allocationStatusListService, dataService, $state, allocationStatusDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("allocationStatusList",allocationStatusListService, dataService, $state, $timeout, allocationStatusDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("allocationStatusList", allocationStatusListService, dataService, $state, $timeout, allocationStatusDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,15 +37,15 @@ class AllocationStatusListController extends AllocationStatusController {
         } );
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
 
         this.loadData();
     }
 
     loadData() {
-        if(this.domain.originalGridData.length == 0){
+        if (this.domain.originalGridData.length == 0) {
             this.queryData().then(d => {
                 this.domain.originalGridData = d;
                 if (this.domain.originalGridData) {
@@ -54,10 +54,8 @@ class AllocationStatusListController extends AllocationStatusController {
                     this.allocationStatusGridData = [];
                 }
                 this.allocationStatusGridConfig = this.getListGridConfig(this);
-
             });
-        }
-        else {
+        } else {
             this.allocationStatusGridData = this.domain.originalGridData;
             this.allocationStatusGridConfig = this.getListGridConfig(this);
         }
@@ -68,21 +66,20 @@ class AllocationStatusListController extends AllocationStatusController {
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.allocationStatusListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -101,7 +98,7 @@ class AllocationStatusListController extends AllocationStatusController {
                     e.component.selectRowsByIndexes(0);
                     self.allocationStatusRowData = e.component.getSelectedRowsData()[0];
                     if (self.allocationStatusRowData) {
-                        this.domain.currentSelectedRecord = self.allocationStatusRowData
+                        this.domain.currentSelectedRecord = self.allocationStatusRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -142,25 +139,25 @@ class AllocationStatusListController extends AllocationStatusController {
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.clearDomainFlags();
-                    this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
+                this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.checkDifferentBusinessUnit(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }
-        }
+        };
         return gridConfig;
     }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            active: true
+            "active": true
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
 
         let params = {
@@ -175,8 +172,8 @@ class AllocationStatusListController extends AllocationStatusController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData;
-                    if(data.data != null) {
-                        modifiedData = data.data.map(row => {
+                    if (data.allocationStatusRecords != null) {
+                        modifiedData = data.allocationStatusRecords.map(row => {
                             //row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
                             row.preventMaterialUsage = (row.preventMaterialUsage == 'T') ? true : false;
                             row.defaultForNewAlloc = (row.defaultForNewAlloc == 'T') ? true : false;
@@ -187,8 +184,8 @@ class AllocationStatusListController extends AllocationStatusController {
 
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentAllocationStatusGridResults = modifiedData;
-
-                    if(this.domain.currentRecordIndex == null)
+                    this.domain.isDefaultNewCheckBoxReadOnly = data.isDefaultNewAllocInParent == "T" ? true : false;
+                    if (this.domain.currentRecordIndex == null)
                         this.domain.currentRecordIndex = 0;
                     //this.domain.currentSelectedRecord = null;
                     return modifiedData;
@@ -196,8 +193,6 @@ class AllocationStatusListController extends AllocationStatusController {
                 }
             } );
     }
-
-
 }
 
 export default AllocationStatusListController;

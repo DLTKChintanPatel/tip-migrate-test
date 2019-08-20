@@ -11,7 +11,7 @@
             </label>
         </div>
         <div class="equal-margin">
-            <input class="form-check-input" type="checkbox" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" ng-model="vm.record.defaultForNewAlloc" ng-change="vm.valueChanged()">
+            <input class="form-check-input" type="checkbox" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit || vm.domain.isDefaultNewCheckBoxReadOnly" ng-model="vm.record.defaultForNewAlloc" ng-change="vm.valueChanged()">
             <label class="form-check-label" for="defaultCheck1">
                 {{ vm.vari[0].DEFAULT_FOR_NEW_ALLOCATION }}
             </label>

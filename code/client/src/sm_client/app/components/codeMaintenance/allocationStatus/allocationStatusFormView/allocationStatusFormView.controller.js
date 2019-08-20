@@ -1,4 +1,4 @@
-// LINT_TAG 40F35BB16B831FD39B9A159A226DA1B1998E54B0A046E5E06511AD0259EDF06A
+// LINT_TAG 9251273C42C0FF4FE68A165980CD1166E35FB97F4747D36B62B0286DFF58EA3B
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -107,28 +107,25 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                 let warningMessage = this.vari[0].DUPLICATE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.data) {
-                let allocationStatusRecord = data.data;
+                let changedStatusRecordList = data.data;
+                changedStatusRecordList.forEach(changedRecord => {
+                    changedRecord.preventMaterialUsage = (changedRecord.preventMaterialUsage == 'T') ? true : false;
+                    changedRecord.defaultForNewAlloc = (changedRecord.defaultForNewAlloc == 'T') ? true : false;
 
-                allocationStatusRecord.preventMaterialUsage = (allocationStatusRecord.preventMaterialUsage == 'T') ? true : false;
-                allocationStatusRecord.defaultForNewAlloc = (allocationStatusRecord.defaultForNewAlloc == 'T') ? true : false;
-
-                allocationStatusRecord.revisedAt = self.dateToFrmtDateDetailed(new Date(allocationStatusRecord.revisedAt));
-
-                let index = self.domain.originalGridData.findIndex(item => item.id == allocationStatusRecord.id);
-                if (index != -1) {
-                    self.domain.originalGridData[index] = allocationStatusRecord;
-                } else {
-                    self.domain.originalGridData.push(allocationStatusRecord);
-                }
-
-                index = self.domain.currentAllocationStatusGridResults.findIndex(item => item.allocStatus == allocationStatusRecord.allocStatus);
-                if (index != -1) {
-                    self.domain.currentAllocationStatusGridResults[index] = allocationStatusRecord;
-                } else {
-                    self.domain.currentAllocationStatusGridResults.push(allocationStatusRecord);
-                }
-                self.domain.currentSelectedRecord = allocationStatusRecord;
-                self.changeRecordTo(allocationStatusRecord);
+                    changedRecord.revisedAt = self.dateToFrmtDateDetailed(new Date(changedRecord.revisedAt));
+                    let index = self.domain.originalGridData.findIndex(item => item.id == changedRecord.id);
+                    if (index != -1) {
+                        self.domain.originalGridData[index] = changedRecord;
+                        if (this.record.id == changedRecord.id) {
+                            self.domain.currentSelectedRecord = changedRecord;
+                            self.changeRecordTo(changedRecord);
+                        }
+                    } else {
+                        self.domain.originalGridData.push(changedRecord);
+                        self.domain.currentSelectedRecord = changedRecord;
+                        self.changeRecordTo(changedRecord);
+                    }
+                });
                 this.clearDomainFlags();
             }
         });
