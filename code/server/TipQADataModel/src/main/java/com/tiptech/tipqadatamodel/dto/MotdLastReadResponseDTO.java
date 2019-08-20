@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author mob
  */
-public class MotdResponseDTO extends MotdQueryResponseDTO {
+public class MotdLastReadResponseDTO extends MotdQueryResponseDTO {
     private Long lastMotdSn;
 
     public Long getLastMotdSn() {
