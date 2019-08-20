@@ -1,4 +1,4 @@
-// LINT_TAG B4F753C7D7CBBA1FE4EDE57DCFDA5078159CFC234CEAB3C7FF5565F1F7E74B3
+// LINT_TAG 9094C42772A1CBF9C610A44CE8F3D087D534659BEC4E27A2C46635AEF4081FF1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -373,6 +373,10 @@ class TcmTransactionInController extends ComponentController {
                     if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
                         let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                    } else if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
+                        this.tempInventoryGridData = data.inventoryList;
+                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                         openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
