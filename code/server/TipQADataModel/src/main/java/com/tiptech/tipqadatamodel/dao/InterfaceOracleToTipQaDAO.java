@@ -3682,23 +3682,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRepairOrder.setDateClosed((Date)queryResult[14]);
                         stgRepairOrder.setResolveByDate((Date)queryResult[15]);
                         stgRepairOrder.setPromiseDate((Date)queryResult[16]);
-                        if(queryResult[17]!=null)
-                        stgRepairOrder.setQuantity(((BigDecimal)queryResult[17]).longValue());
+                        
+                        stgRepairOrder.setQuantity((queryResult[17] != null) ? ((BigDecimal)queryResult[17]).longValue() : null);
                         stgRepairOrder.setUnitOfMeasure((String)queryResult[18]);
-                        if(queryResult[19]!=null)
-                        stgRepairOrder.setQuantityRcvd(((BigDecimal)queryResult[19]).longValue());
-                        if(queryResult[20]!=null)
-                        stgRepairOrder.setQuantityShipped(((BigDecimal)queryResult[20]).longValue());
-                        if(queryResult[21]!=null)
-                        stgRepairOrder.setQuantityInWip(((BigDecimal)queryResult[21]).longValue());
+                        stgRepairOrder.setQuantityRcvd((queryResult[19] != null) ? ((BigDecimal)queryResult[19]).longValue() : null);
+                        stgRepairOrder.setQuantityShipped((queryResult[20] != null) ? ((BigDecimal)queryResult[20]).longValue() : null);
+                        stgRepairOrder.setQuantityInWip((queryResult[21] != null) ? ((BigDecimal)queryResult[21]).longValue(): null);
                         
                         stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRepairOrder.setTransType("A");
                         stgRepairOrder.setrStatus("A");
                         stgRepairOrder.setHostLastImportDate(dateUtils.getDateTime());
-                        
-                        if(queryResult[2]!=null)
-                        stgRepairOrder.setHostOrganization(queryResult[2].toString());
+                        stgRepairOrder.setHostOrganization((queryResult[2] != null) ? queryResult[2].toString() : null);
                         stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
                         stgRepairOrder.setHostLastModifiedDate(hostRecordDate);
 
