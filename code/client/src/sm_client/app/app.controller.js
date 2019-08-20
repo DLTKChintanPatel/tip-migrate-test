@@ -1,4 +1,4 @@
-// LINT_TAG A9962198AD4767087903CE952E127120C1AB3237A3F734E98ED607E4E3CE8B6F
+// LINT_TAG C3BBE406A11BC097FD4B840052A18EC75C3D26EF8FA0E42D2A09075B01CAFC32
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2745,7 +2745,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
-                                        "url":        "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+                                        "url":        "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
                                         "accessType": this.userData.menuAccessMap.SRfrmViewMonthly3 ? this.userData.menuAccessMap.SRfrmViewMonthly3.accessType : "N"
                                     }
                                 ]
