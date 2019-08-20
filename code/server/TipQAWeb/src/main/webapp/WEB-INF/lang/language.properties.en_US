@@ -8258,3 +8258,4 @@ PCT_IMPROVEMENT = % Improvement
 APPLIES_TO_AC=Applies To AC
 APPLIES_TO_TM=Applies To TM
 APPLIES_TO_DMV=Applies To DMV
+DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED = Deleting Defect Code '0' is not allowed.
