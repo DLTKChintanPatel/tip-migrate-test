@@ -1,4 +1,4 @@
-// LINT_TAG 98C1075A526117ABD320CB9B48BF255405D1FFF31CB07435D57560800AD0E5E0
+// LINT_TAG A301EC2ED6098170A2AC744E278EC397E7D1CF21B04EA875AD8EA5037466CC3F
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -497,8 +497,6 @@ class inventoryController extends InventoryMasterController {
                     // angular.element('#warningMessNcIdent').modal('show');
                 } else if (data.data.workOrder) {
                     let workOrder = data.data.workOrder;
-
-                    this.record.mslLevel = workOrder.moistureSensitivityLevel;
                     this.record.partNumber = workOrder.partNumber;
                     this.loadPartNumberDetails(workOrder.partNumber);
                 }
@@ -528,6 +526,7 @@ class inventoryController extends InventoryMasterController {
         this.record.partBuyer = rec.partBuyer;
         this.record.roomLifeMinutes = recExt ? recExt.roomLifeMinutes : null;
         this.record.msdsNumber = rec.msdsNumber;
+        this.record.mslLevel = rec.mslLevel;
     }
 }
 
