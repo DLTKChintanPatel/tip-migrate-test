@@ -1,4 +1,4 @@
-// LINT_TAG D907C891CC8705BE926D5EE856AB48B5944ADA2C39207D6FC2AA351EA6824101
+// LINT_TAG 10F21ECD62EE0A43A4DB21342932CD9A1D0A6468A04B30B17321325CF9FD811E
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -243,6 +243,19 @@ class TraceableBOMLowerRelService {
                 "alignment": 'center',
                 "dataField": 'ecpNumber',
                 "caption":   lang.ECP_NUMBER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByInventoryItemNumber',
+                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             }
         ];
         return columns;

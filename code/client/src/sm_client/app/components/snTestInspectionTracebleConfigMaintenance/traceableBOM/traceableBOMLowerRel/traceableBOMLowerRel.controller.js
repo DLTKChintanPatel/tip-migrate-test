@@ -1,4 +1,4 @@
-// LINT_TAG A12E775BAEC63F6F1DCA71123D7A3E16C71564F6702153D1A4D5342EA1094B13
+// LINT_TAG 2108092CB5EDA99DCD648DDC4C87589A3E8D687C88E2DAB4C5A7EC8EC15B10B
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -256,26 +256,27 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         if (row) {
             if (this.partFindDataField === 'llPartNumber') {
                 const partFieldMap = {
-                    "llPartNumber":          row.partNumber,
-                    "llPnRev":               row.partRevision,
-                    "partDesc":              row.partDesc,
-                    "externallyManged":      row.externallyManged,
-                    "partCriticalityCode":   row.partCriticalityCode,
-                    "traceBySerialNumber":   row.traceBySerialNumber,
-                    "traceByDateCode":       row.traceByDateCode,
-                    "traceByHeatCode":       row.traceByHeatCode,
-                    "traceByLotCode":        row.traceByLotCode,
-                    "traceByReceiverNumber": row.traceByReceiverNumber,
-                    "traceByShelfLife":      row.traceByShelfLife,
-                    "traceByTraceCode":      row.traceByTraceCode,
-                    "traceByUid":            row.traceByUid,
-                    "traceByWorkOrder":      row.traceByWorkOrder,
-                    "timeControlledItem":    row.timeControlledItem,
-                    "lifeCycleDuration":     row.lifeCycleDuration,
-                    "softwareRequired":      row.softwareRequired,
-                    "softwareType":          row.softwareType,
-                    "itemType":              row.itemType,
-                    "partPlanner":           row.partPlanner
+                    "llPartNumber":               row.partNumber,
+                    "llPnRev":                    row.partRevision,
+                    "partDesc":                   row.partDesc,
+                    "externallyManged":           row.externallyManged,
+                    "partCriticalityCode":        row.partCriticalityCode,
+                    "traceBySerialNumber":        row.traceBySerialNumber,
+                    "traceByDateCode":            row.traceByDateCode,
+                    "traceByHeatCode":            row.traceByHeatCode,
+                    "traceByLotCode":             row.traceByLotCode,
+                    "traceByReceiverNumber":      row.traceByReceiverNumber,
+                    "traceByShelfLife":           row.traceByShelfLife,
+                    "traceByTraceCode":           row.traceByTraceCode,
+                    "traceByUid":                 row.traceByUid,
+                    "traceByWorkOrder":           row.traceByWorkOrder,
+                    "timeControlledItem":         row.timeControlledItem,
+                    "lifeCycleDuration":          row.lifeCycleDuration,
+                    "softwareRequired":           row.softwareRequired,
+                    "softwareType":               row.softwareType,
+                    "itemType":                   row.itemType,
+                    "partPlanner":                row.partPlanner,
+                    "traceByInventoryItemNumber": row.traceByInventoryItemNumber
                 };
                 Object.assign(this.domain.currentSelectedLowerRecord, partFieldMap);
             } else if (this.partFindDataField === 'phantomNextAssembly') {
@@ -423,7 +424,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     'traceByTraceCode',
                     'traceByWorkOrder',
                     'traceByUid',
-                    'traceByShelfLife'
+                    'traceByShelfLife',
+                    'traceByInventoryItemNumber'
                 ];
 
                 for (let traceField of traceFields) {
