@@ -1,4 +1,4 @@
-// LINT_TAG 23C7F48CFC8396170EBF4CE55BB121AFC6C3FB76AD8CF549B9130F24EEABA7BE
+// LINT_TAG E1B9B3927D89187E5EF58A7958BF4B71E40E184F6856E80D25099E5D3FEA7204
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2039,8 +2039,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
             this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
             this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
-            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F", this.caType.editDateRespDueWoReverse);
-            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F", this.caType.editDateExtendedWoReverse);
+            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
+            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
             this.setElementState("dateIdentified", "F", "F", "F");
             let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
             this.setElementState("partStdCost", "F", canViewCost, "F");

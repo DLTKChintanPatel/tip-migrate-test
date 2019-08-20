@@ -1,4 +1,4 @@
-// LINT_TAG 6F4AA535B3F06EE0967430549C56F4126876253F1C8D5AFBE86817E1B0B2E4FB
+// LINT_TAG C33999C295F741837246498EFC94D8056AFD4CFDF9CFDBA8D82385DB86BA40CF
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -8,6 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../g
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -24,6 +25,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.$state = $state;
+        this.validationData = null;
+        this.validationMap = new Map();
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSkillLevelValueSn = null;
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
@@ -55,6 +61,41 @@ class GtProcessToolCriteriaController extends GtProcessController {
         } );
 
         this.activateCal(this);
+    }
+
+    hasCurrentSkillValidationPassed () {
+        return this.selectedCriteria && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
+    }
+
+    checkSkillValidation(params) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.gtCalResultPk)) {
+            this.validatingSkillLevel = true;
+            this.validatingSkillLevelValue = params.value;
+            this.validatingSkillLevelValueSn = params.valueSn;
+            checkSkillValidation(this, params);
+        }
+    }
+
+    hasTriedValidation (critCode, gtCalResultPk) {
+        return this.validationMap.has(`${critCode}:${gtCalResultPk}`);
+    }
+
+    hasValidationPassed (critCode, gtCalResultPk) {
+        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        if (entry) {
+            return entry.validated;
+        } else {
+            return false;
+        }
+    }
+
+    hasValidationFailed (critCode, gtCalResultPk) {
+        let entry = this.validationMap.get(`${critCode}:${gtCalResultPk}`);
+        if (entry) {
+            return !entry.validated;
+        } else {
+            return false;
+        }
     }
 
     activateCal(self) {
@@ -109,6 +150,15 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedCriteria = this.gtToolCriteriaGridData[0];
                     e.component.selectRowsByIndexes( 0 );
                     this.selectedRowIndex = 0;
+                    if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                        let params = {
+                            "value":     this.selectedCriteria.critCode,
+                            "valueSn":   this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria"
+                        };
+                        this.validationData = this.selectedCriteria;
+                        this.checkSkillValidation(params);
+                    }
                 } else {
                     this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                     e.component.selectRowsByIndexes( this.selectedRowIndex );
@@ -127,6 +177,15 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             this.selectedRowIndex = angular.copy(this.futureRowIndex);
                             this.futureRowIndex = null;
                             this.loadInspectionData();
+                            if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                                let params = {
+                                    "value":     this.selectedCriteria.critCode,
+                                    "valueSn":   this.selectedCriteria.gtCalResultPk,
+                                    "valueType": "gtCriteria"
+                                };
+                                this.validationData = this.selectedCriteria;
+                                this.checkSkillValidation(params);
+                            }
                         });
                     } else {
                         e.component.selectRowsByIndexes( this.selectedRowIndex );
@@ -135,6 +194,15 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.selectedCriteria = e.selectedRowsData[0];
                     this.selectedRowIndex = this.gtToolCriteriaGridData.indexOf( this.selectedCriteria );
                     this.loadInspectionData();
+                    if (this.selectedCriteria && this.domain.gtSelectRow.inspStatus != 'C') {
+                        let params = {
+                            "value":     this.selectedCriteria.critCode,
+                            "valueSn":   this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria"
+                        };
+                        this.validationData = this.selectedCriteria;
+                        this.checkSkillValidation(params);
+                    }
                 }
             } else {
                 if (this.futureRowIndex == null) {
@@ -150,9 +218,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
             $log.info( 'onRowClick', e );
             let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
             e.component.selectRowsByIndexes( currentRow );
-        };
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -201,66 +266,129 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            e.editorOptions.onValueChanged = function (args) {
-                if ( e.dataField == "passFail" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.passFail = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                    self.processMatchCrit(e.row.data);
+            if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                // e.editorOptions.disabled = true;
+                e.cancel = true;
+            } else {
+                if (e.dataField == "attribute" || e.dataField == "operationStatus") {
+                    e.editorOptions.onFocusIn = function (e1) {
+                        if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                            e1.component.open();
+                            if (self.domain.gtSelectRow.inspStatus != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                                let params = {
+                                    "value":     e.row.data.critCode,
+                                    "valueSn":   e.row.data.gtCalResultPk,
+                                    "valueType": "gtCriteria"
+                                };
+                                self.validationData = e.row.data;
+                                self.checkSkillValidation(params);
+                            }
+                        }
+                    };
+                } else if (e.dataField == "measure") {
+                    e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                            var selKey = e.component.getSelectedRowKeys();
+                            e.setValue(args.event.target.value);
+                            e.component.saveEditData().done(() => {
+                                if (selKey.length) {
+                                    var currentKey = selKey[0];
+                                    var index = e.component.getRowIndexByKey(currentKey);
+                                    if (args.event.keyCode == 38) {
+                                        e.component.cancelEditData();
+                                        index--;
+                                        if (index >= 0) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                        }
+                                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                        index++;
+                                        if (index < (e.component.totalCount() - 1)) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                            $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                                            e.component.focus(e.component.getCellElement(index, e.dataField));
+                                            e.component.editCell(index, e.dataField);
+                                        }
+                                    }
+                                }
+                            });
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
+                    };
                 }
-                if ( e.dataField == "piece" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.piece = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                }
-                if ( e.dataField == "beforeCal" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.beforeCal = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                    self.processMatchCrit(e.row.data);
-                }
-                if ( e.dataField == "afterCal" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.afterCal = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                    self.processMatchCrit(e.row.data);
-                }
-                if ( e.dataField == "operationStatus" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.operationStatus = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                    self.processMatchCrit(e.row.data);
-                }
-                if ( e.dataField == "measure" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.measure = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                }
-                if ( e.dataField == "attribute" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.attribute = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                }
-                if ( e.dataField == "actionCode" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.actionCode = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                }
-                if ( e.dataField == "findingCode" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.findingCode = args.value;
-                    e.row.data.isEdited = true;
-                    self.setHasChanged();
-                }
-            };
+                e.editorOptions.onValueChanged = function (args) {
+                    if (self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                        if (e.dataField == "passFail") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.passFail = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                            self.processMatchCrit(e.row.data);
+                        }
+                        if (e.dataField == "piece") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.piece = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "beforeCal") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.beforeCal = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                            self.processMatchCrit(e.row.data);
+                        }
+                        if (e.dataField == "afterCal") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.afterCal = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                            self.processMatchCrit(e.row.data);
+                        }
+                        if (e.dataField == "operationStatus") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.operationStatus = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                            self.processMatchCrit(e.row.data);
+                        }
+                        if (e.dataField == "measure") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.measure = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "attribute") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.attribute = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "actionCode") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.actionCode = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                        if (e.dataField == "findingCode") {
+                            $log.info('onValueChanged', args);
+                            e.row.data.findingCode = args.value;
+                            e.row.data.isEdited = true;
+                            self.setHasChanged();
+                        }
+                    } else {
+                        if (self.domain.gtSelectRow.inspStatus != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk)) {
+                            let params = {
+                                "value":     e.row.data.critCode,
+                                "valueSn":   e.row.data.gtCalResultPk,
+                                "valueType": "gtCriteria"
+                            };
+                            self.validationData = e.row.data;
+                            self.checkSkillValidation(params);
+                        }
+                    }
+                };
+            }
         };
         return gridConfig;
     }
@@ -756,6 +884,30 @@ class GtProcessToolCriteriaController extends GtProcessController {
             $log.info( 'onEditingStart', e );
         };
         return gridConfig;
+    }
+
+    skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved) {
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSKillLevelValueSn = null;
+        this.validatedCriteria = validation;
+        let key = `${this.validationData.critCode}:${this.validationData.gtCalResultPk}`;
+        let mapEntry = {
+            "critCode":      this.validationData.critCode,
+            "gtCalResultPk": this.validationData.gtCalResultPk,
+            "validated":     this.validatedCriteria
+        };
+        this.validationMap.set(key, mapEntry);
+        if (validation) {
+            getGridInstance(this.gtToolCriteriaGridContainer).selectRows([ this.validationData ], false);
+            this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
+            if (this.validationData.hasBeenOverridden) {
+                this.validationData.overrideComments = overrideComments;
+                this.validationData.overrideAttachmentGrp = attachmentGrp;
+                this.validationData.whoApprovedOverride =  whoApproved;
+            }
+        }
+        this.attachmentBarSetup();
     }
 
     getGtCritToolData() {
