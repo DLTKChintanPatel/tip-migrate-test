@@ -1,4 +1,4 @@
-// LINT_TAG 7748CE5419067FB2FBA1CBDC2033663564CDAF74EF457C5213CBB81F04AB27D9
+// LINT_TAG 74B1F774E665A11277254F15081F650DB168F8F9184B557A2342537AAE8C8560
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,6 +108,7 @@ import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -1875,5 +1876,21 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;        
+    }
+    
+    @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateNcSerialMasterForSplitTrace(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }
