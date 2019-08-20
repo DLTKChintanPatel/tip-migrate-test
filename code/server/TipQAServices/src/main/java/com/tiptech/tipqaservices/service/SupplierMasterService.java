@@ -1,4 +1,4 @@
-// LINT_TAG 56B5B5FA624DE33C7A7A89A79118E9F8A18C129D0CAC132EF7F90E2FB1327E43
+// LINT_TAG 766F88D01DA4458B098A253AA5E4A7562F4F4E9E2933A44368968E1658CADFF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -558,8 +558,9 @@ public class SupplierMasterService {
 
     private void createDefaultSite ( SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request ) throws Exception {
         SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
+        String siteCode = StringUtils.isNotEmpty(request.getDefaultSiteCode()) ? request.getDefaultSiteCode() : "N/A";
         siteCreateReq.setVNumber( request.getVNumber() );
-        siteCreateReq.setSiteCode( request.getDefaultSiteCode() );
+        siteCreateReq.setSiteCode( siteCode );
         siteCreateReq.setBusinessUnit( request.getBusinessUnit() );
         siteCreateReq.setSrCategory( request.getSrCategory() );
         siteCreateReq.setIsSmCreating( "T" );
@@ -780,16 +781,30 @@ public class SupplierMasterService {
         GVendorSites smRecord = null;
         GVendorSites originalSmRecord = new GVendorSites();
 
-        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
-            smRecord = gVendorSitesDAO.getVendorDetails( request.getBusinessUnit(), request.getSiteCode(), request.getVNumber() );
-            BeanUtils.copyProperties( smRecord, originalSmRecord );
-            if ( smRecord == null ) {
-                response.setMessage( "VENDOR_NOT_FOUND" );
+        if ( "T".equalsIgnoreCase(request.getIsSmUpdating()) ) {
+            if (request.getGVendorSitesPk() != null) {
+                smRecord = gVendorSitesDAO.getVendorDetails( request.getGVendorSitesPk().longValue() );
+                if ( smRecord == null ) {
+                    response.setMessage( "VENDOR_NOT_FOUND" );
+                    response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+                } else {
+                    BeanUtils.copyProperties( smRecord, originalSmRecord );
+                }
+            } else {
+                response.setMessage( "INVALID_REQUEST" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
             }
-        } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
-            smRecord = new GVendorSites();
-            canSave = true;
+        } else {
+            // creating
+            // check for existing
+            smRecord = gVendorSitesDAO.getVendorDetails( request.getBusinessUnit(), request.getSiteCode(), request.getVNumber() );
+            if ( smRecord == null ) {
+                smRecord = new GVendorSites();
+                canSave = true;
+            } else {
+                response.setMessage( "SITE_CODE_ALREADY_EXISTS" );
+                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            }
         }
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {
