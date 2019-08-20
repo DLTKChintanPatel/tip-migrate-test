@@ -8246,8 +8246,6 @@ SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES = S
 EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT = An existing attachment with that name already exists. Do you wish to update it
 IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED = Is this attachment considered "Proprietary" or "Export Restricted"?
 TRACEABLE_MFG=Traceable Manufacturer
-SPECIFY_A_VALID_SAMPLING_QUANTITY = Specify a valid sampling Quantity.
-SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Specify a valid sampling Percentage.
 SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
 CANNOT_DELETE_USE_FOR_REPORTS= You cannot delete a record that is marked "Use for Reports"
 SUB_TIER_SUPPLIER_NAME = Sub-Tier Supplier Name
@@ -8265,4 +8263,6 @@ APPLIES_TO_TM=Applies To TM
 APPLIES_TO_DMV=Applies To DMV
 DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED = Deleting Defect Code '0' is not allowed.
 SITE_CODE_ALREADY_EXISTS=Site Code with that name already exists.
-
+PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a valid Sample Method before continuing.
+SPECIFY_A_VALID_SAMPLING_QUANTITY = Please enter a valid Quantity or % before continuing.
+SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Please enter a valid Quantity or % before continuing.
