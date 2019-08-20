@@ -8899,3 +8899,4 @@ ALLOW_SECURITY_GROUP_USER_TO_PERFORM_SUPERVISOR_OVERRIDE=Allow Security Group Us
 ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Shelf Life WIP Expiration Date have expired as listed below
 ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Shelf Life Days Expiration Date have expired as listed below
 ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Room Life Days Expiration Date have expired as listed below
+MINIMUM_WARMUP_MINUTES = Minimum Warmup Minutes
