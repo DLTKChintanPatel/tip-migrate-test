@@ -1,4 +1,4 @@
-// LINT_TAG F4EFF90AB80E11965B73F003B6BB4A9E6B6135850935538A7DA2EE63E27EDDF0
+// LINT_TAG E8CFB38C2D0F66D7E59F72DD714559DC5E73D9384D4406928D8BF6A526213EF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -350,29 +350,33 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification", "description");
                 this.generateElementArrayFromObjects(this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc");
                 this.generateElementArrayFromObjects(this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc");
-                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", "planName");
+                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", "planName", false);
                 deferred.resolve();
             }
         });
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc) {
-        if (objectArrayToBeConverted) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
+        if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push({ "value": '', "label": '' });
-                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                    resultElementArrayList.push({
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
-                    });
+                    } );
                 }
             } else {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push("");
-                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                    resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
             }
         }

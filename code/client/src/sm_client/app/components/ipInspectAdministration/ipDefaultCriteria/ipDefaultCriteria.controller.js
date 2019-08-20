@@ -1,4 +1,4 @@
-// LINT_TAG D115B0529E78847C207E39652448129664FFD57E6247D919801961546678818F
+// LINT_TAG 6176DAC9AA3B5017EA222A5623EDFA986FBBED4BBC8B423EC92B2472B3CBE17F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -327,19 +327,21 @@ class IpDefaultCriteriaController extends ComponentController {
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
                 this.generateElementArrayFromObjects(this.skillLevelList, this.skillLevelElementArrayList, "skillLevel");
                 this.generateElementArrayFromObjects(this.defectLocationList, this.defectLocationElementArrayList, "defectLocation");
-                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode");
+                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", false);
                 deferred.resolve();
             }
         });
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName) {
-        if (objectArrayToBeConverted) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
+        if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push("");
-            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
+            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
         }
     }
