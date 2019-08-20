@@ -1,4 +1,4 @@
-// LINT_TAG DD540E45B07D957035854C2A3CD3222461D10B1EB787F03A1B762D6171C77C6D
+// LINT_TAG C999762695BAF72BB99F802E9D1F5BE9E2AA05E5B996D7D1219DE70B638A4F38
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
-import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -254,9 +253,6 @@ public class NonconformanceService {
 
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-
-    @Autowired
-    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
