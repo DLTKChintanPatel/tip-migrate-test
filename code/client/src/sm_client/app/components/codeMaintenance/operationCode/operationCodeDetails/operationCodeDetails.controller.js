@@ -1,4 +1,4 @@
-// LINT_TAG 63D52D763E9D309367EAC6E455A7829E0D67F6C79460286252709C4349A28F66
+// LINT_TAG E26FD595F03D98BB1ACEC0A5E5AA39827E061189502F093C9529610D942CBD34
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -77,6 +77,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         };
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
+        if (this.operationRecord && this.operationRecord.commonOperation) {
+            this.operationRecord.commonOperation = this.operationRecord.commonOperation == 'T' ? true : false;
+        }
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
         this.screenIsViewOnly = false;
