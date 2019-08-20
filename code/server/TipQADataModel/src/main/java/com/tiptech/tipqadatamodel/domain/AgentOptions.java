@@ -1,4 +1,4 @@
-// LINT_TAG 11EDDBBC5882AD590D1822489FD0A789FFC782BABE533F402AD30C83EC6FB036
+// LINT_TAG D476FEED641CE97E418422B4C886C71680F10D444161769EDA0AD345684EC62C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,10 @@ public class AgentOptions {
 
     public InterfaceAgentOptions getInterfaceAgentOptionsData() {
         return interfaceAgentOptions;
+    }
+
+    public TPODetailOptions getPoDetailOptionsData() {
+        return poDetailOptions;
     }
 
     @Override

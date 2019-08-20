@@ -1,4 +1,4 @@
-// LINT_TAG 56CC8EAC6C8343A9D168B1F42F2C81C1F4BC3D88E3AB8D993A152E46EE7FE206
+// LINT_TAG AEF541418740067F633D4903FDA1738821AE6C5106B1E632977679E5B427DD91
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -266,6 +266,7 @@ public final class EnumTypes {
         MANUGISTICS ("MANU"),
         ORACLE ("ORACLE"),
         SAP ("SAP"),
+        CRONS ("CRONS"),
         TIPQA ("TIPQA");
 
         private final String value;
