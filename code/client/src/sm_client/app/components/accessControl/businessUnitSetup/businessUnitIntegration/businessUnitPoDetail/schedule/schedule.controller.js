@@ -1,4 +1,4 @@
-// LINT_TAG C7E8D348FF125A0DE37786A263FB646AF4383D1CEE09510B1CA894667595D92D
+// LINT_TAG 300AF6E5F77A2AABC38683F17766D1286FB13A090768805F809F0DE0E1F49B1
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -8,8 +8,8 @@ import lodash from 'lodash';
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 
 class scheduleController extends businessUnitPoDetail {
-    constructor(businessUnitPoDetailService, dataService, $state, businessUnitPoDetailDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('schedule', dataService, businessUnitPoDetailDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(businessUnitPoDetailService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('schedule', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = businessUnitPoDetailDomain;
@@ -22,17 +22,22 @@ class scheduleController extends businessUnitPoDetail {
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptions', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.poDetailOptions');
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData');
             this.setScheduleTime();
         }
         $scope.$on('CANCEL_PO_DETAIL_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptions', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
         $scope.$on('SAVE_PO_DETAIL_CHANGES', () => {
             this.saveScheduleData();
+        });
+        $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.setScheduleTime();
         });
     }
 
@@ -146,7 +151,7 @@ class scheduleController extends businessUnitPoDetail {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptions', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
@@ -189,7 +194,7 @@ class scheduleController extends businessUnitPoDetail {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.agentData = data.agentInfoList[0] ? data.agentInfoList[0] : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptions', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });

@@ -3,14 +3,17 @@
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
 import GridController from '../../../../../grid/grid.controller';
+import lodash from 'lodash';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring
 } from '../../../../../grid/grid.controller';
+const SERVICE_TYPE = 'CRONS';
+const AGENT_TYPE = 'PODETAIL';
 class agentLogController extends businessUnitPoDetail {
-    constructor(poDetailAgentLogService, dataService, $state, businessUnitPoDetailDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('agentLog', dataService, businessUnitPoDetailDomain, poDetailAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(poDetailAgentLogService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('agentLog', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, poDetailAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = businessUnitPoDetailDomain;
@@ -20,7 +23,9 @@ class agentLogController extends businessUnitPoDetail {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.gridAgentLogConfig = this.getGridConfigs(this);
-        this.getAgentLog();
+        $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
+            this.getAgentLog();
+        });
     }
 
     getGridConfigs(self) {
@@ -60,10 +65,10 @@ class agentLogController extends businessUnitPoDetail {
             return;
         }
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "serviceType":  this.domain.agentData.mrpType,
-            "processType":  this.domain.agentData.interfaceType,
-            "agentType":    this.domain.agentData.agentType
+            "businessUnit": lodash.get(this.businessSetupDomain, 'currentBuRecord.businessUnit', ''),
+            "serviceType":  SERVICE_TYPE,
+            "processType":  SERVICE_TYPE,
+            "agentType":    AGENT_TYPE
         };
         this.poDetailAgentLogService.getAgentLog(params).then(data => {
             if (data.agentLogList) {

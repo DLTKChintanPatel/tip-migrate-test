@@ -1,4 +1,4 @@
-// LINT_TAG 66D07221D080DE99F5F3DB6EC4BA26D9C4BEA9181E32B6AACAAC89C7F32E2EB3
+// LINT_TAG F3786833FA2820E3F669A983E3DED808AA6F424E9B82DE67FB91B0574A1EBA8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -11,9 +11,10 @@ const AGENT_STATUS_OPTIONS = {
 };
 
 class businessUnitPoDetailController extends ComponentController {
-    constructor(name, dataService, businessUnitPoDetailDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, businessUnitPoDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = businessUnitPoDetailDomain;
+        this.businessSetupDomain = businessUnitSetupDomain;
         this.businessUnitPoDetailService = businessUnitPoDetailService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -23,9 +24,6 @@ class businessUnitPoDetailController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup.businessunitintegration.businessunitpodetail") && this.name == 'businessUnitPoDetailController') {
             this.domain.clear();
         }
-
-        //TODO: need to change the key to business Unit
-        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -45,7 +43,21 @@ class businessUnitPoDetailController extends ComponentController {
                 this.springlogout();
             }
         });
-        this.activate();
+        $scope.$on('RECORD_CHANGED', () => {
+            this.domain.clear();
+            this.initializeComponent();
+        });
+        this.initializeComponent();
+    }
+
+    initializeComponent() {
+        if (this.businessSetupDomain && !this.objectIsEmpty(this.businessSetupDomain.currentBuRecord)) {
+            //TODO: need to change the key to business Unit
+            this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
+            this.activate();
+        } else {
+            this.screenIsViewOnly = true;
+        }
     }
 
     activate() {
@@ -56,7 +68,7 @@ class businessUnitPoDetailController extends ComponentController {
 
     getResults() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };
@@ -71,6 +83,7 @@ class businessUnitPoDetailController extends ComponentController {
                 } else {
                     this.domain.agentData = {};
                 }
+                this.Scope.$broadcast('INITIALIZE_PO_DETAIL_CRON');
             });
     }
 
@@ -97,8 +110,8 @@ class businessUnitPoDetailController extends ComponentController {
         const agent = this.domain.agentData;
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions.poDetailOptions.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.poDetailOptions.ScheduleType,
+            "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType
         };
