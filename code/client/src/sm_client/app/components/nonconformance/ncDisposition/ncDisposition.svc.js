@@ -27,6 +27,10 @@ class ncDispositionService {
         return this.dataService.getAllocatedBasedOnLetterForDisp(request).then(result => result.data);
     }
 
+    performSplitTraceability(request) {
+        return this.dataService.performSplitTraceability(request).then(result => result.data);
+    }
+
     saveNcSerialDispPerLetterPerTracebility(request) {
         return this.dataService.saveNcSerialDispPerLetterPerTracebility(request).then(result => result.data);
     }

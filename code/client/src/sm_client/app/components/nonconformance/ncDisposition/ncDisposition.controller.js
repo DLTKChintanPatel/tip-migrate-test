@@ -2713,10 +2713,12 @@ class ncDispositionController extends NonconformanceController {
     closeLetterListModal() {
         angular.element( "#selectDispositionNcLetterModal" ).modal( 'hide' );
     }
+
     allocatedDeallocate () {
         angular.element( "#allocateDeallocate" ).modal( 'show' );
         this.traceGridConfig = this.getTraceGridConfig();
         this.assignGridConfig = this.getAssignGridConfig();
+        this.resetSplitFlags();
     }
 
     closeAllocateDeallocate () {
@@ -2768,6 +2770,7 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
             this.setDataToGlobalVar( e );
+            this.enableDisableSplitButton(e.data);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -3949,6 +3952,86 @@ class ncDispositionController extends NonconformanceController {
                 }
             });
         }
+    }
+
+    // Split Functionality
+
+    resetSplitFlags() {
+        this.isSplitDisabled = true;
+        this.splitQty = null;
+    }
+
+    enableDisableSplitButton(rowData) {
+        this.isSplitDisabled = true;
+        if (rowData.quantity > 1) {
+            this.isSplitDisabled = false;
+        }
+    }
+
+    splitClick() {
+        let seletctedData = getGridInstance(this.traceGridContainer).getSelectedRowsData();
+        if (seletctedData) {
+            if (seletctedData.length == 0) {
+                //select 1
+                let warningMessage = this.vari[0].PLEASE_SELECT_SINGLE_ROW_TO_PERFORM_SPLIT;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (seletctedData.length > 1) {
+                // select only one row
+                let warningMessage = this.vari[0].PLEASE_SELECT_ONLY_SINGLE_ROW_TO_PERFORM_SPLIT;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (seletctedData.length == 1) {
+                if (this.validSplitQty(seletctedData[0])) {
+                    this.performSplit(seletctedData[0]);
+                }
+            }
+        } else {
+            let warningMessage = this.vari[0].PLEASE_SELECT_SINGLE_ROW_TO_PERFORM_SPLIT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    validSplitQty(seletctedRow) {
+        let isQtyValid = true;
+        if (this.splitQty == null || this.splitQty <= 0) {
+            let warningMessage = this.vari[0].SPLIT_QTY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isQtyValid = false;
+        } else if (this.splitQty >= seletctedRow.quantity ) {
+            let warningMessage = this.vari[0].SPLIT_QTY_MUST_BE_LESS_THAN_THE_QUANTITY_OF_ROW_BEING_SPLIT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            isQtyValid = false;
+        }
+        return isQtyValid;
+    }
+
+    performSplit(seletctedRow) {
+        let copyOfRow = angular.copy(seletctedRow);
+        copyOfRow.quantity = this.splitQty;
+        copyOfRow.ncTransactSn = 0;
+        seletctedRow.quantity = seletctedRow.quantity - this.splitQty;
+        // this.traceGridData.push(copyOfRow);
+        this.saveSplitDataToDb(copyOfRow, seletctedRow);
+    }
+
+    saveSplitDataToDb(newTraceRow, existingTraceRow ) {
+        let params = {
+            "businessUnit":     this.ncRecord.businessUnit,
+            "newTraceRow":      newTraceRow,
+            "existingTraceRow": existingTraceRow,
+            "ncsn":             this.ncRecord.ncsn,
+            "ncLetter":         this.ncLineItem.ncLetter
+        };
+        params.newTraceRow.transactSn = params.newTraceRow.ncTransactSn;
+        params.existingTraceRow.transactSn = params.existingTraceRow.ncTransactSn;
+        this.ncDispositionService.performSplitTraceability(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getAllocatedBasedOnLetter(true);
+                this.moveData = [];
+            }
+        });
     }
 }
 
