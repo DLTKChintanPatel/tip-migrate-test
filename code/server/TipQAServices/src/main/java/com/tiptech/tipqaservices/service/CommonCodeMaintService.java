@@ -1,4 +1,4 @@
-// LINT_TAG 8B0F5F0C716F4D021D1B9090F9C02E69C016D54C173CF1FBA1D7FDE0F0001CD
+// LINT_TAG A54D86EE769B604C848FB59CD087C8D722FBA83093CDA6D0EC9A333EA732FE20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -976,6 +976,8 @@ public class CommonCodeMaintService {
         GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
         if(defectCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_CODE");
+        } else if (!request.isIsNew() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
+            response.setMessage("DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED");
         } else {
             defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
             response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
