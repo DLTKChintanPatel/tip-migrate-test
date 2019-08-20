@@ -1,4 +1,4 @@
-// LINT_TAG 4AC668B8883B5008DBFA5C2E9747F249F83EB8EFF51FFEE4BBF5959B57768594
+// LINT_TAG BA4DBDD21D4AF33BB90ABE00ACC14912BA4027BFD21CB78634ABF6C9939AAFEC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1194,19 +1194,20 @@ public class CorrectiveActionService extends BaseDAO {
     private void initializeOrUpdateCA(CaCreateOrUpdateRequestDTO req, Correct caRecord) throws SQLException {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getCorrect().getTypeRev(), req.getCorrect().getCaType());
+        Date dateNow = dateUtils.getCurrentDBDate();
         if (req.isIsCaCreating()) {
             caRecord.setCaStatus("NEW");
             caRecord.setCaWhoResp(req.getLoginId());
-            caRecord.setCaDateCreat(dateUtils.getCurrentDBDate());
+            caRecord.setCaDateCreat(dateNow);
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
             if (caType.getDfltRespDays() != null && caRecord.getCaDateReq() == null) {
-                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
+                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateNow, caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
             }
             //Set next escalation date
             if (caType.getEscNotifyNew() != null) {
-                caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
+                caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateNow, caType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             caRecord.setBusinessUnit(req.getCorrect().getBusinessUnit());
             caRecord.setIsFollowupTextRevised("F");
@@ -1248,10 +1249,10 @@ public class CorrectiveActionService extends BaseDAO {
         }
         if ("WFL".equals(caRecord.getCaStatus())) {
             caRecord.setFlwWhoModified(req.getLoginId());
-            caRecord.setFlwDateModified(dateUtils.getCurrentDBDate());
+            caRecord.setFlwDateModified(dateNow);
         } else {
             caRecord.setWhoModified(req.getLoginId());
-            caRecord.setDateModified(dateUtils.getCurrentDBDate());
+            caRecord.setDateModified(dateNow);
         }
         caRecord.setRevision(caRecord.getRevision() + 1);
     }
@@ -1735,6 +1736,9 @@ public class CorrectiveActionService extends BaseDAO {
                 Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
                 if (escNotifyWCA != null && date != null) {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(date, escNotifyWCA, req.getBusinessUnit()));
+                } else {
+                    correctObj.setLastEscLoginid("");
+                    correctObj.setNextEscDate(null);
                 }
                 correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
@@ -2130,6 +2134,7 @@ public class CorrectiveActionService extends BaseDAO {
             //List all state in which escalation is required when processing or reassignment
             if ("NEW".equals(correctObj.getCaStatus())) {
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
+                correctObj.setNextEscDate(null);
                 if (escNotifyNEW != null) {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyNEW, businessUnit));
@@ -2137,6 +2142,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if ("WA".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
+                correctObj.setNextEscDate(null);
                 if (escNotifyWa != null && "T".equals(caTypeObj.getResetEscIfReassign())) {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWa, businessUnit));
@@ -2145,6 +2151,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if ("WFL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
+                correctObj.setNextEscDate(null);
                 if (escNotifyWFL != null) {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, businessUnit));
@@ -2152,6 +2159,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if ("WCL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
+                correctObj.setNextEscDate(null);
                 if (escNotifyWCL != null) {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));
