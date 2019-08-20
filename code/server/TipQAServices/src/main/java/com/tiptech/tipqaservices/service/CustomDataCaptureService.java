@@ -1,4 +1,4 @@
-// LINT_TAG 2E7873309FD4BF10BA17D1C73F0F744FBDFB3154BCC2DD416F05A36DBFB65DB
+// LINT_TAG A56EB609F78A01498E18C2556FCAE87DD73F758A8A0CFD0E43299CC96EAAB558
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -429,7 +429,10 @@ public class CustomDataCaptureService {
             LOGGER.debug("The list of operation choices retrieved is : "+ cList.toString());
             Set<String> choiceVals = cList.stream().map(QChoice::getqValue).collect(Collectors.toSet());
             List<ChoicePairDTO> options = getOptionList(elem);
-            short order = cList.get(cList.size() - 1).getqOrder();
+            short order = 0;
+            if(!cList.isEmpty()) {
+                order = cList.get(cList.size() - 1).getqOrder();
+            } 
             for(ChoicePairDTO dto : options) {
                 if(choiceVals.contains(dto.getValue())) {
                     continue;
