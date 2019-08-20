@@ -1093,6 +1093,18 @@ public class NonconformanceDAO extends BaseDAO {
         return ncSerialMasterList;
 
     }
+    
+    public NcSerialCreate getNcSerialCreateByLetter(long ncsn, String ncLetter, String businessUnit, long ncTransactSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("ncTransactSn", ncTransactSn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcSerialCreate ncSerialCreate = (NcSerialCreate)cr.uniqueResult();
+        return ncSerialCreate;
+
+    }
 
     
     public List<NcSerialMaster> getNcSerialCreateFromNcSerialDisp(long ncsn, String aLetter, String businessUnit, boolean forAssigned, long lineNumber) {
