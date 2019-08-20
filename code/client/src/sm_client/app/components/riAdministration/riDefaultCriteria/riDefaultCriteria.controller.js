@@ -1,4 +1,4 @@
-// LINT_TAG E8CFB38C2D0F66D7E59F72DD714559DC5E73D9384D4406928D8BF6A526213EF9
+// LINT_TAG 9807F610A02CD1D6B050BBB11B0476FF57341A959EA032CCD325F2B6FF2DA2C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -649,6 +649,10 @@ class RiDefaultCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             if (this.critRecord.planCode == 'F') {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
@@ -659,6 +663,10 @@ class RiDefaultCriteriaController extends ComponentController {
             isValid = false;
         }
         return isValid;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.critRecord.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {
