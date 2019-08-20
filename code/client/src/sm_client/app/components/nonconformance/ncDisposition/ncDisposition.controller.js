@@ -4018,7 +4018,8 @@ class ncDispositionController extends NonconformanceController {
             "businessUnit":     this.ncRecord.businessUnit,
             "newTraceRow":      newTraceRow,
             "existingTraceRow": existingTraceRow,
-            "ncsn":             this.ncRecord.ncsn
+            "ncsn":             this.ncRecord.ncsn,
+            "ncLetter":         this.ncLineItem.ncLetter
         };
         params.newTraceRow.transactSn = params.newTraceRow.ncTransactSn;
         params.existingTraceRow.transactSn = params.existingTraceRow.ncTransactSn;
