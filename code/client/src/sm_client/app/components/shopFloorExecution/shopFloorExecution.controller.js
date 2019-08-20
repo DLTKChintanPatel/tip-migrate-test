@@ -1,4 +1,4 @@
-// LINT_TAG F6F8496B3ED02E4091E320C44A359AE5FDB633CD910A8CA935334206EEF3B5A6
+// LINT_TAG FFBDB17A8D884B47C9394755FA4AE897A7E553B59678EFFF902F97AFBEDDBC49
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4046,6 +4046,21 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].gridGenerated = false;
                                 let customDataCalcGridMaintData = this.customDataCaptureView[i].customGrid ? this.customDataCaptureView[i].customGrid : [];
                                 this.customDataCalcGridData[this.customDataCaptureView[i].id] = customDataCalcGridMaintData;
+                                var gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
+                                let customJson = {
+                                    "customGrid": gridData
+                                };
+                                let gridString = JSON.stringify(customJson);
+                                let snCustomDataCalc = {
+                                    "customDataCalc": gridString,
+                                    "businessUnit":   this.userData.businessUnit,
+                                    "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                                    "gUiElementsFk":  this.customDataCaptureView[i].guiElementsPk,
+                                    "elementId":      this.customDataCaptureView[i].elementId,
+                                    "moduleName":     "SN"
+                                };
+                                this.currentSnCustomData[this.customDataCaptureView[i].id] = snCustomDataCalc;
+                                this.customDataCalcGridData[this.customDataCaptureView[i].id] = angular.copy(gridData);
                                 this.currentCustomGrid[this.customDataCaptureView[i].id] = angular.copy(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
                                 this.editCustomDataRow[this.customDataCaptureView[i].id] = false;
                                 this.numOfCustomRows[this.customDataCaptureView[i].id] = this.currentCustomGrid[this.customDataCaptureView[i].id].length;
@@ -7228,23 +7243,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn);
             } else {
                 let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
-                var gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
-                let customJson = {
-                    "customGrid": gridData
-                };
-                this.currentSnCustomData[customCalcElement.id] = {};
-                let gridString = JSON.stringify(customJson);
-                let snCustomDataCalc = {
-                    "customDataCalc": gridString,
-                    "businessUnit":   this.userData.businessUnit,
-                    "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
-                    "gUiElementsFk":  customCalcElement.guiElementsPk,
-                    "elementId":      customCalcElement.elementId,
-                    "snsn":           this.elementIdSn,
-                    "moduleName":     "SN"
-                };
-                this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
-
+                var gridData = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
                 var i = 0;
                 for (;i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
@@ -7256,6 +7255,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
                 this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
                 this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.currentSnCustomData[customCalcElement.id].snsn =  this.elementIdSn;
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
             }
