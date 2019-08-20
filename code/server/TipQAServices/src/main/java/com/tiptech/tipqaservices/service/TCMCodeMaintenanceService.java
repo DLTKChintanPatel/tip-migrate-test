@@ -1,16 +1,21 @@
-// LINT_TAG 92F8DDEAC7599B8480EA703749F4713938E29530A2933C149BF7A349904E18EB
+// LINT_TAG 86A4FA1FF53C3C3E0644E3C0D8407D99663C5AB3B5CC64E96AEA20D193A3A7C8
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import java.util.ArrayList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -41,16 +46,25 @@ public class TCMCodeMaintenanceService {
         this.unitService = unitService;
         this.dateUtils = dateUtils;
     }
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
 
-    public ResponseDTO getAllocationStatus(boolean active) {
-        return new ResponseDTO<>(allocationStatusDAO
-                .getAllocRecords(
-                        unitService.getBusinessUnitList(
-                                userInfo.getBusinessUnit()
-                        ), active
-                ).stream().map(TCMAllocationStatusDTO::new)
-                .collect(Collectors.toList())
-        );
+    public TCMAllocationStatusListResponseDTO getAllocationStatus(boolean active) {
+        TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
+        response.setAllocationStatusRecords(allocationStatusDAO.getAllocRecords(unitService.getBusinessUnitList(userInfo.getBusinessUnit()), active).stream().map(TCMAllocationStatusDTO::new)
+                .collect(Collectors.toList()));
+        response.setIsDefaultNewAllocInParent("F");
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
+        if (!isNullorEmpty(gBusinessUnit.getParentBu())) {
+            List <String> parentBusinessUnits = new ArrayList<String>();
+            parentBusinessUnits.add(gBusinessUnit.getParentBu());
+            List<TCMAllocationStatus> defaultNewAllocList = allocationStatusDAO.getDefaultNewAllocRecords(parentBusinessUnits);
+            if (defaultNewAllocList.size() > 0) {
+                response.setIsDefaultNewAllocInParent("T");
+            }
+        }
+        return response;
     }
 
     public ResponseDTO getInventoryStatus(boolean active) {
@@ -111,6 +125,7 @@ public class TCMCodeMaintenanceService {
     }
 
     public ResponseDTO create(TCMAllocationStatusDTO dto) throws Exception {
+        List <TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
         );
@@ -143,7 +158,20 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {
             e.setDefaultForNewAllocation(dto.getDefaultForNewAlloc());
+            if (dto.getDefaultForNewAlloc().equals("T")) {
+                List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+                businessUnits.add(userInfo.getBusinessUnit());
+                List<TCMAllocationStatus> defaultNewAllocList = allocationStatusDAO.getDefaultNewAllocRecords(businessUnits);
+                for (TCMAllocationStatus defaultNewAllocStatus : defaultNewAllocList) {
+                    if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
+                        defaultNewAllocStatus.setDefaultForNewAllocation("F");
+                        allocationStatusDAO.update(defaultNewAllocStatus);
+                        changedRecords.add(defaultNewAllocStatus);
+                    }
+                }
+            }
         }
+        allocationStatusDAO.saveOrUpdateObjects(changedRecords);
 
         if (!dto.getPreventMaterialUsage().isEmpty()) {
             e.setPreventMaterialUsage(dto.getPreventMaterialUsage());
@@ -153,7 +181,10 @@ public class TCMCodeMaintenanceService {
         e.setAuthoredAt(dateUtils.getDateTime());
 
         allocationStatusDAO.create(e);
-        return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
+        changedRecords.add(e);
+        return new ResponseDTO<>(changedRecords.stream().map(TCMAllocationStatusDTO::new)
+                .collect(Collectors.toList())
+        );
     }
 
     public ResponseDTO create(TCMInventoryStatusDTO dto) {
@@ -218,6 +249,7 @@ public class TCMCodeMaintenanceService {
 
     public ResponseDTO patch(TCMAllocationStatusDTO dto) {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(dto.getId());
+        List <TCMAllocationStatus> changedRecords = new ArrayList<TCMAllocationStatus>();
 
         if (e == null) {
             throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
@@ -245,6 +277,18 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {
             e.setDefaultForNewAllocation(dto.getDefaultForNewAlloc());
+            if (dto.getDefaultForNewAlloc().equals("T")) {
+                List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+                businessUnits.add(userInfo.getBusinessUnit());
+                List<TCMAllocationStatus> defaultNewAllocList = allocationStatusDAO.getDefaultNewAllocRecords(businessUnits);
+                for (TCMAllocationStatus defaultNewAllocStatus : defaultNewAllocList) {
+                    if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
+                        defaultNewAllocStatus.setDefaultForNewAllocation("F");
+                        allocationStatusDAO.update(defaultNewAllocStatus);
+                        changedRecords.add(defaultNewAllocStatus);
+                    }
+                }
+            }
         }
 
         if (!dto.getPreventMaterialUsage().isEmpty()) {
@@ -254,8 +298,13 @@ public class TCMCodeMaintenanceService {
         e.setAuthor(userInfo.getLoginId());
         e.setAuthoredAt(dateUtils.getDateTime());
 
-        allocationStatusDAO.update(e);
-        return new ResponseDTO<>(new TCMAllocationStatusDTO(e));
+        //allocationStatusDAO.update(e);
+        
+        changedRecords.add(e);
+        allocationStatusDAO.saveOrUpdateObjects(changedRecords);
+        return new ResponseDTO<>(changedRecords.stream().map(TCMAllocationStatusDTO::new)
+                .collect(Collectors.toList())
+        );
     }
 
     public ResponseDTO patch(TCMInventoryStatusDTO dto) {

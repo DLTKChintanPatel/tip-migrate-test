@@ -1,9 +1,10 @@
-// LINT_TAG B6F9B89C64D11A7CC518F10256573F3F939A7A4211817676B1953A78AAADFE39
+// LINT_TAG C82857D8C1959136D05B5183100AEA30EACAB04AED2785089A097861178ED6A6
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
@@ -43,16 +44,18 @@ public class TCMAllocationStatusController {
     }
 
     @PutMapping(path = "getStatusList")
-    public ResponseEntity getAllocStatus(
+    public TCMAllocationStatusListResponseDTO getAllocStatus(
             @RequestBody BaseRequestDTO request) {
+        TCMAllocationStatusListResponseDTO response;
         try {
-            return ResponseEntity.status(200)
-                    .body(service.getAllocationStatus("A".equals(request.getrStatus())));
+            response =  service.getAllocationStatus("A".equals(request.getrStatus()));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO<>(e));
+            response = new TCMAllocationStatusListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
     }
 
     @PutMapping(path = "createAllocationStatus")

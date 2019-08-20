@@ -1,4 +1,4 @@
-// LINT_TAG EBBE60F324E590B35ACFC5F5EA6854173D64A9821CE97EFEE2395B6F416B0F18
+// LINT_TAG 202B219078A35BC890BBA1B48C68ED057B581CD727AAD82B29EB1EC89F0B5D87
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -21,7 +21,7 @@ import javax.persistence.criteria.Predicate;
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @Repository
 @Transactional
-public class TCMAllocationStatusDAO {
+public class TCMAllocationStatusDAO extends BaseDAO{
     private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
     private final SessionFactory factory;
 
@@ -94,5 +94,27 @@ public class TCMAllocationStatusDAO {
     public TCMAllocationStatus update(TCMAllocationStatus e) {
         getSession().update(e);
         return e;
+    }
+    
+    public List<TCMAllocationStatus> getDefaultNewAllocRecords(List<String> businessUnits) {
+        if (businessUnits.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<TCMAllocationStatus> c = b.createQuery(TCMAllocationStatus.class);
+        Root<TCMAllocationStatus> r = c.from(TCMAllocationStatus.class);
+
+        Query<TCMAllocationStatus> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("defaultForNewAllocation"), "T"),
+                        r.get("businessUnit").in(businessUnits)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return q.getResultList();
     }
 }
