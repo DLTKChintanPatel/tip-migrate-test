@@ -1,4 +1,4 @@
-// LINT_TAG 90484A628D99C909EF453F49C844B3D75058B45D3FB4C97DA079F7C8A1490A24
+// LINT_TAG 7836FB00CF2019BAE326D0DC29503F2D2AB4A1A6C85980AB5704A453D36247CA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -46,9 +46,10 @@ import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MotdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MotdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
+import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
@@ -561,18 +562,33 @@ public class AccessController {
         return response;
     }
     
-    @RequestMapping(value = "/getMotd", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getMotdLastRead", method = RequestMethod.PUT)
     public @ResponseBody
-    MotdResponseDTO getMotd(@RequestBody MotdRequestDTO request) {
-        MotdResponseDTO response = null;
+    MotdLastReadResponseDTO getMotdLastRead(@RequestBody MotdLastReadRequestDTO request) {
+        MotdLastReadResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = accessControlService.getMotd(request);
+                response = accessControlService.getMotdLastRead(request);
             }
         } catch (Exception e) {
-            response = new MotdResponseDTO();
+            response = new MotdLastReadResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveOrUpdateMotdLastRead", method = RequestMethod.PUT)
+    public SaveMotdLastReadDTO saveOrUpdateMotdLastRead(@RequestBody SaveMotdLastReadDTO request) {
+        SaveMotdLastReadDTO response = null;
+        try {
+            response = accessControlService.saveOrUpdateMotdLastRead(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveMotdLastReadDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

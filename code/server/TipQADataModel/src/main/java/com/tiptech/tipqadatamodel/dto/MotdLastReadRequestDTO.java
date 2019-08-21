@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author mob
  */
-public class MotdRequestDTO extends BaseDTO {
+public class MotdLastReadRequestDTO extends BaseDTO {
     private String moduleCode; 
 
     public String getModuleCode() {

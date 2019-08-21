@@ -1,4 +1,4 @@
-// LINT_TAG C125A845A12E67F123279DE204AD02E86B533173EAE627F959899FAEE194D61A
+// LINT_TAG 5D7322CF6BED435CC69763EC8F807929432875F20DCF5AA41EE01D7DC094831A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2834,12 +2834,13 @@ public class GageAndToolService {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getAssetNumber());
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
-        
+        logger.info("saveUpdateGtProcess: Get GT Master and BU");
         //generate toolCriteria a num results - on init find criteria else check for newly created
         GtCalRecord calRecord = new GtCalRecord();
         
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
+            logger.info("saveUpdateGtProcess: generateGtCalRecord");
             calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
             if(isNull(calRecord)){
                 response.setMessage("NO_CRITERIA_ON_FILE");
@@ -2847,6 +2848,7 @@ public class GageAndToolService {
             }
         } else {
             if(!isNull(req.getToolCriteria())){
+                logger.info("saveUpdateGtProcess: generateGtCalRecord");
                 //updateToolCriteria(gtMaster, req.getToolCriteria());
                 gtToolCriteriaDTO toolCritDTO = updateToolCriteria(gtMaster, req.getToolCriteria());
             	calRecord.setGtsn(toolCritDTO.getGtsn());
@@ -2857,15 +2859,20 @@ public class GageAndToolService {
         }
         if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
             GtCalRecord reqCal = req.getGtCalRecord();
-            
+            logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord start");
             gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
+            logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord end");
+            logger.info("saveUpdateGtProcess: gtCalRecord starts : " + reqCal.getGtsn());
             GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(reqCal.getBusinessUnit(), reqCal.getGtsn());
+            logger.info("saveUpdateGtProcess: getGtCalRecord");
             response.setGtCalRecord(gtCalRecord);
         }
         
         if(isNullorEmpty(response.getMessage()) && calRecord != null){
             response.setGtCalRecord(calRecord);
+            logger.info("saveUpdateGtProcess: transformToolCriteriaResults starts");
             response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn(), false));
+            logger.info("saveUpdateGtProcess: getGtCalRecord ends");
         }
            
         return response;
@@ -2965,8 +2972,11 @@ public class GageAndToolService {
         //pmToolCriteria
         if(("P").equals(initObject.getCalType())){
             //check if nonCompleted GtCalRecord Exists
+            logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
+            logger.info("saveUpdateGtProcess: getGtCalRecordPmNotCompleted");
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
+                logger.info("saveUpdateGtProcess: Create GtCalRecord");
                 gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum());
                 //preview criteria
                 List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
@@ -2977,13 +2987,17 @@ public class GageAndToolService {
                 
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             }
+            logger.info("saveUpdateGtProcess: initiateGtPmToolCriteria starts");
             initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);  
+            logger.info("saveUpdateGtProcess: initiateGtPmToolCriteria ends");
         }
 
         //calibration
         if(("C").equals(initObject.getCalType())){
+            logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
             gtCalRecord.setCalDueDate(gtMaster.getCalDueDate());
+            logger.info("saveUpdateGtProcess: Create GtCalRecord");
             List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
             if(calList.size() <= 0){
                 gtCalRecord = null;
@@ -2991,8 +3005,9 @@ public class GageAndToolService {
             }
             
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+            logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria starts");
             initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
-            
+            logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria ends");
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
             gtProcessDAO.saveOrUpdate(gtMaster);
@@ -3128,7 +3143,9 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //get common criteria list
         List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, gtMaster.getCommRefNum());
+        logger.info("saveUpdateGtProcess: comCritList size: "+ comCritList.size());
         for(GtCommToCrit rel : comCritList) {
+            logger.info("saveUpdateGtProcess: CritCode: "+rel.getCritCode());
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
             if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
@@ -3143,6 +3160,7 @@ public class GageAndToolService {
         specReq.setBusinessUnit(gtMaster.getBusinessUnit());
         specReq.setToolNum(gtMaster.getToolNum());
         List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
+        logger.info("saveUpdateGtProcess: specCritList: "+specCritList.size());
         for(GtCalCriteria rel : specCritList) {
             if((("N").equals(toolsType) && ("T").equals(rel.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(rel.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
@@ -3157,7 +3175,9 @@ public class GageAndToolService {
         if(criteriaList.size() > 0){
             criteriaList = removeDuplicates(criteriaList);
         } else {
+            logger.info("saveUpdateGtProcess: getGtCalCriteriaDefault starts");
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
+            logger.info("saveUpdateGtProcess: getGtCalCriteriaDefault ends");
             if(!isNull(dflt)){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( dflt, gtCriteriaDTO );
@@ -3168,7 +3188,9 @@ public class GageAndToolService {
         }
         
         if(!isPreviewCrit){
+            logger.info("saveUpdateGtProcess: createGtToolCriteria starts");
             createGtToolCriteria(gtCalRecord, criteriaList);
+            logger.info("saveUpdateGtProcess: createGtToolCriteria ends");            
         }
         
         return criteriaList;

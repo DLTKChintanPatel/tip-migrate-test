@@ -1,4 +1,4 @@
-// LINT_TAG 9F6E174D833CA59F25EB5557EFB87DDDFECE5D027403218C991315204B2E091D
+// LINT_TAG 6149D5E86835A2CBF4CC477D3E0592D081B42A6FA17FB82127313D0259527313
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -34,7 +34,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MotdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
@@ -1903,12 +1903,9 @@ public class AccessControlDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public MotdResponseDTO getMotd(String businessUnit, String loginId, String moduleCode) throws SQLException {
-        MotdResponseDTO response = new MotdResponseDTO();
-//        Map<Long, Boolean> motdMap = new HashMap<>();
-//        Boolean readEveryLogin = false;
+    public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {
+        MotdLastReadResponseDTO response = new MotdLastReadResponseDTO();
         List<GMotd> motdList = null;
-        List<GMotdLastRead> motdLastReadList = null;
         String moduleParam = null;
         String lastModuleReadParam = null;
         switch (moduleCode) {
@@ -1982,93 +1979,113 @@ public class AccessControlDAO extends BaseDAO {
                 break;
         }
         
+        Long topSN = 0L;
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GMotd.class);
+        Criteria cr = session.createCriteria(GMotdLastRead.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("readEveryLogin", "T"));
-        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentDBDate()));
-        if (!isNullorEmpty(moduleParam)) {
-            cr.add(Restrictions.eq(moduleParam, "T"));
-            motdList = cr.list();
-            if (!isNull(motdList) && !motdList.isEmpty()) {
-//                for (GMotd motd : motdList) {
-//                    motdMap.putIfAbsent(motd.getMotdMtsn(), "T".equals(motd.getReadEveryLogin()));
-//                    if (!readEveryLogin) {
-//                        readEveryLogin = "T".equals(motd.getReadEveryLogin());
-//                    }
-//                    response.add(motd.getMotdMtsn());
-//                }
-                response.setMotdList(motdList);
-            }
-        }
-        
-        if (!isNull(motdList) && !motdList.isEmpty()) {  // || (!readEveryLogin)
-            cr = session.createCriteria(GMotdLastRead.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("loginId", loginId));
-            if (!isNullorEmpty(lastModuleReadParam)) {
-                cr.add(Restrictions.gt(lastModuleReadParam, 0L));
-                motdLastReadList = cr.list();
-                if (!isNull(motdLastReadList) && !motdLastReadList.isEmpty()) {
-                    for (GMotdLastRead motdLastRead : motdLastReadList) {
-                        switch (moduleCode) {
-                            case "AC":
-                                response.setLastMotdSn(motdLastRead.getLastAcMotdSn());
-                                break;
-                            case "CA":
-                                response.setLastMotdSn(motdLastRead.getLastCaMotdSn());
-                                break;
-                            case "GT":
-                                response.setLastMotdSn(motdLastRead.getLastGtMotdSn());
-                                break;
-                            case "IP":
-                                response.setLastMotdSn(motdLastRead.getLastIpMotdSn());
-                                break;
-                            case "NC":
-                                response.setLastMotdSn(motdLastRead.getLastNcMotdSn());
-                                break;
-                            case "RI":
-                                response.setLastMotdSn(motdLastRead.getLastRiMotdSn());
-                                break;
-                            case "SN":
-                                response.setLastMotdSn(motdLastRead.getLastSnMotdSn());
-                                break;
-                            case "SPC":
-                                response.setLastMotdSn(motdLastRead.getLastSpcMotdSn());
-                                break;
-                            case "SR":
-                                response.setLastMotdSn(motdLastRead.getLastSrMotdSn());
-                                break;
-                            case "AM":
-                                response.setLastMotdSn(motdLastRead.getLastAmMotdSn());
-                                break;
-                            case "CH":
-                                response.setLastMotdSn(motdLastRead.getLastChMotdSn());
-                                break;
-                            case "TM":
-                                response.setLastMotdSn(motdLastRead.getLastTmMotdSn());
-                                break;
-                            case "DM":
-                                response.setLastMotdSn(motdLastRead.getLastDmMotdSn());
-                                break;
-                            case "DMV":
-                                response.setLastMotdSn(motdLastRead.getLastDmvMotdSn());
-                                break;
-                            case "SPR":
-                                response.setLastMotdSn(motdLastRead.getLastSprMotdSn());
-                                break;
-                            case "SFE":
-                                response.setLastMotdSn(motdLastRead.getLastSfeMotdSn());
-                                break;
-                            default:
-                                break;
-                        }
-                    }
+        cr.add(Restrictions.eq("loginId", loginId));
+        if (!isNullorEmpty(lastModuleReadParam)) {
+            cr.add(Restrictions.gt(lastModuleReadParam, 0L));
+            GMotdLastRead motdLastRead = (GMotdLastRead) cr.uniqueResult();
+            if (!isNull(motdLastRead)) {
+                switch (moduleCode) {
+                    case "AC":
+                        topSN = motdLastRead.getLastAcMotdSn();
+                        break;
+                    case "CA":
+                        topSN = motdLastRead.getLastCaMotdSn();
+                        break;
+                    case "GT":
+                        topSN = motdLastRead.getLastGtMotdSn();
+                        break;
+                    case "IP":
+                        topSN = motdLastRead.getLastIpMotdSn();
+                        break;
+                    case "NC":
+                        topSN = motdLastRead.getLastNcMotdSn();
+                        break;
+                    case "RI":
+                        topSN = motdLastRead.getLastRiMotdSn();
+                        break;
+                    case "SN":
+                        topSN = motdLastRead.getLastSnMotdSn();
+                        break;
+                    case "SPC":
+                        topSN = motdLastRead.getLastSpcMotdSn();
+                        break;
+                    case "SR":
+                        topSN = motdLastRead.getLastSrMotdSn();
+                        break;
+                    case "AM":
+                        topSN = motdLastRead.getLastAmMotdSn();
+                        break;
+                    case "CH":
+                        topSN = motdLastRead.getLastChMotdSn();
+                        break;
+                    case "TM":
+                        topSN = motdLastRead.getLastTmMotdSn();
+                        break;
+                    case "DM":
+                        topSN = motdLastRead.getLastDmMotdSn();
+                        break;
+                    case "DMV":
+                        topSN = motdLastRead.getLastDmvMotdSn();
+                        break;
+                    case "SPR":
+                        topSN = motdLastRead.getLastSprMotdSn();
+                        break;
+                    case "SFE":
+                        topSN = motdLastRead.getLastSfeMotdSn();
+                        break;
+                    default:
+                        break;
                 }
             }
         }
 
+        cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentDBDate()));
+
+        // and ((readEveryLogin = T) OR (motdSN > topSN))
+        cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
+
+        if (!isNullorEmpty(moduleParam)) {
+            cr.add(Restrictions.eq(moduleParam, "T"));
+            cr.addOrder(Order.asc("motdSn"));
+
+            motdList = cr.list();
+            if (!isNull(motdList) && !motdList.isEmpty()) {
+                response.setMotdList(motdList);
+                response.setLastMotdSn(topSN);
+            }
+        }
+
         return response;
+    }
+    
+    public boolean saveOrUpdateMotdLastRead(GMotdLastRead motdLastRead) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.saveOrUpdate(motdLastRead);
+            
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
     }
     
 }
