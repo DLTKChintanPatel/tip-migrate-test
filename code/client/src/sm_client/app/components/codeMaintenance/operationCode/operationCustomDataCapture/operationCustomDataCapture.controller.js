@@ -1,4 +1,4 @@
-// LINT_TAG B6B0C0F8C3BA9C77F207173417C9C83F5A2F425D90E89EE43E75F18D0468464F
+// LINT_TAG 64A176FB560662C48D781C4A966950FD4F5BAF7A50300100297FC18060BD373B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -932,16 +932,16 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     initializeCustomVariable() {
         this.retrievalMethods = [
             {
-                "Method": "Entry"
+                "method": "Entry"
             },
             {
-                "Method": "Formula"
+                "method": "Formula"
             },
             {
-                "Method": "Polling"
+                "method": "Polling"
             },
             {
-                "Method": "Static"
+                "method": "Static"
             }
         ];
         this.customDataCalcGridData = {};
