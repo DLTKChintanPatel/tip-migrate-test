@@ -1,4 +1,4 @@
-// LINT_TAG B8071860A0669E967A5C81D2E1482BA86E2A69956BBB4E50E515EF253C562791
+// LINT_TAG 7D234E345D54E8C2FF1F5137798E4DE609E09C0A5E06DE9B0E62ED76C2C97EAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,11 +165,13 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
         sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
-        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n" );
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -297,6 +299,9 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartCriticalityCode((String) item[56] );
             dto.setMoistureSensitivityLevel((String) item[57]);
             dto.setUnitOfMeasure((String) item[58]);
+            if(item[59]!=null){
+                dto.setPlanApprovalStatus((String)item[59]);
+            }
             response.add( dto );
         }
         return response;
@@ -818,18 +823,36 @@ public class ShopFloorDAO extends BaseDAO {
                 + " AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
                 + " AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
                 + " LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n"
-                + " ON (    SIEXT.PLAN_NUMBER = :planNumber )\n"
-                + " AND (    SIEXT.PLAN_REVISION = :planRevision )\n"
-                + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n"
-                + " ORDER BY SI.SPEC_INST_ORDER \n" );
+                + " ON (    SIEXT.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
+                + " AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
+                + " AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
+                + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
+        
+        if (Objects.isNull(planNumber)) {
+            sql.append(" AND SIEXT.PLAN_NUMBER IS NULL \n" );
+        }
+        else {
+            sql.append(" SIEXT.PLAN_NUMBER = :planNumber \n");
+        }
+        if (Objects.isNull(planRevision)) {
+            sql.append(" AND SIEXT.PLAN_REVISION IS NULL \n" );
+        }
+        else {
+            sql.append(" AND SIEXT.PLAN_REVISION = :planRevision \n" );
+        }
+        sql.append(" ORDER BY SI.SPEC_INST_ORDER \n" );
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
-        query.setParameter("planNumber", planNumber);
-        query.setParameter("planRevision", planRevision);
+        if (!Objects.isNull(planNumber)) { 
+            query.setParameter("planNumber", planNumber);
+        }
+        if (!Objects.isNull(planRevision)) {
+            query.setParameter("planRevision", planRevision);
+        }
         List<Object[]> result = query.list();
         for ( Object[] temp : result ) {
             SnSpecInstructions inst = new SnSpecInstructions();

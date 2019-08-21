@@ -1,4 +1,4 @@
-// LINT_TAG FB7E4650F6ECF7511F3BF8A0F4DB52BC8445F66762203A39F9D8C8927B855102
+// LINT_TAG 75F09CC466362FAD2A6567756FBBAE0194A33F3122A37B015E5287FD43742639
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long attachmentGrp;
     
     private String planApprovalStatus;
+    private String manufacturingPlanRequired;
 
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -617,5 +618,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
 }
