@@ -1,4 +1,4 @@
-// LINT_TAG D285CB27CCAF9451C325B234C587041E8A3C0518A4F63534079B832B7E341E38
+// LINT_TAG 31F3F4394018A0BBAB14A254D20B49368E9A2523799BD15D1E4430FE62B1E729
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -494,7 +494,8 @@ public class ShopFloorService {
                                     break;
                                 case "date":
                                 case "datetime":
-                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getDateValue().toString());
+                                    Date customDateElement = savedDataMap.get(String.valueOf(elementDto.getElementId())).getDateValue();
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(customDateElement != null ? customDateElement.toString(): null);
                                     break;
                                 default:
                                     break;
