@@ -1,3 +1,4 @@
+// LINT_TAG C8F1F17A1C25B00F0A177F66693417FA7E4EEA1DB4A588DBABC2BF205760C066
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -15,6 +16,15 @@ public class TimeLapseWarningDataResponseDTO extends BaseDTO{
     private Date currentDate;
     
     private boolean showTimeLapseWarning;
+    private List<Long> nonCompletableTimeLapseOpStepKeys;
+
+    public List<Long> getNonCompletableTimeLapseOpStepKeys() {
+        return nonCompletableTimeLapseOpStepKeys;
+    }
+
+    public void setNonCompletableTimeLapseOpStepKeys(List<Long> nonCompletableTimeLapseOpStepKeys) {
+        this.nonCompletableTimeLapseOpStepKeys = nonCompletableTimeLapseOpStepKeys;
+    }
 
     public boolean isShowTimeLapseWarning() {
         return showTimeLapseWarning;

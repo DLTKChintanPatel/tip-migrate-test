@@ -1,4 +1,4 @@
-// LINT_TAG 4EA83E3365861E533D872CE513B94795B0C33250B62ADC21750F755FDA42C852
+// LINT_TAG D285CB27CCAF9451C325B234C587041E8A3C0518A4F63534079B832B7E341E38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -509,7 +509,7 @@ public class ShopFloorService {
                         }
                     } else if(timeLapseElements.contains(elementDto.getElementId())){
                         //Fill data for Time Lapse Fields
-                        this.fillTimeLapseElementData(elementDto, customDataSegmentsResponse, row, currentTime);
+                        this.fillTimeLapseElementData(elementDto, customDataSegmentsResponse, row);
                     }
                 }
                     
@@ -3191,6 +3191,7 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()));
         List<TimeLapseOperationDataResponseDTO> eventList = new ArrayList<>();
+        List<Long> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){
             GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getOpcodeRevision(), request.getModuleName());
             if (customRecord != null) {
@@ -3217,16 +3218,21 @@ public class ShopFloorService {
                             eventList.add(timeLapseEventData);
                         }
                     }
+                    
+                    if(endDate == null && !nonCompletableTimeLapseOpStepKeys.contains(operation.getGWorkOrderOperStepsPk())) {
+                        nonCompletableTimeLapseOpStepKeys.add(operation.getGWorkOrderOperStepsPk());
+                    }
                 }
             }
         }
 
         response.setTimeLapseEventsData(eventList);
         response.setCurrentDate(utilDAO.getDBCurrentDate());
+        response.setNonCompletableTimeLapseOpStepKeys(nonCompletableTimeLapseOpStepKeys);
         return response;
     }
     
-    private void fillTimeLapseElementData(CustomElementDTO currentElement,  Map<String, OperationCustomElement> customDataSegmentsResponse, SFEWorkOrderDTO workOrderRecord, Date currentTime) throws SQLException, IOException {
+    private void fillTimeLapseElementData(CustomElementDTO currentElement,  Map<String, OperationCustomElement> customDataSegmentsResponse, SFEWorkOrderDTO workOrderRecord) throws SQLException, IOException {
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         
         // get time Lapse Event Data

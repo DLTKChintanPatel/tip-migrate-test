@@ -8900,3 +8900,4 @@ ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS
 ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Shelf Life Days Expiration Date have expired as listed below
 ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Room Life Days Expiration Date have expired as listed below
 MINIMUM_WARMUP_MINUTES = Minimum Warmup Minutes
+NO_TIME_LAPSE_END_TIME = The Shop Data Time Lapse Event "End Time" has not been populated.
