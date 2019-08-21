@@ -1,4 +1,4 @@
-// LINT_TAG 70F461BD460D0A706EDF417920827D56E7DD88B7C374C86ECD658B6727A138D0
+// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7762,8 +7762,8 @@ class DataService {
         return this.doPut("deleteMotd", params);
     }
 
-    getMotd(params) {
-        return this.doPut('/getMotd', params);
+    getMotdLastRead(params) {
+        return this.doPut('/getMotdLastRead', params);
     }
     
     massUpdateInventoryList(params) {

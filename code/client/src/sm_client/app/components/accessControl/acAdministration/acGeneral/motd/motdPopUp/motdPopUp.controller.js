@@ -1,4 +1,4 @@
-// LINT_TAG BEEEBED844FAA7F31F558CAA327B00A3B46CF995562DAC9A4D91CBF64DC088F7
+// LINT_TAG 2C6DDEDB2A71593D3FDC8A6CC4CE0077AB38FEFEB90C6ED6C31CCB0C6812E7C9
 'use strict';
 import $log from 'hlog';
 
@@ -9,7 +9,7 @@ class MotdPopUpController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
         this.name = 'motdPopUp';
         this.dataService = dataService;
-		let self = this;
+        let self = this;
         this.scope = $scope;
         this.$compile = $compile;
         this.dataService = dataService;
@@ -30,23 +30,23 @@ class MotdPopUpController {
     getPopupData() {
         let params = {
             moduleCode: "AC"
-        }
+        };
 
-        this.dataService.getMotd(params).then(data => {
-            if(data.message) {
+        this.dataService.getMotdLastRead(params).then(data => {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#popMotdModal').modal('hide');
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.currentRecordIndex = 0;
-                if(data.data && data.data.motdList && (data.data.motdList.length > 0)) {
+                if (data.data && data.data.motdList && (data.data.motdList.length > 0)) {
                     this.motdList = data.data.motdList;
                     this.currMotd = this.motdList[this.currentRecordIndex];
                     this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
                     //this.loadMotdMemo(data.data);
                 }
             }
-        })
+        });
     }
 
     loadMotdMemo(motdData, index) {
@@ -64,25 +64,6 @@ class MotdPopUpController {
                 } );
         }
     }
-
-    // loadMotdMemo(motdData, index) {
-    //     if (motdData) {
-    //         this.motdList = motdData.motdList;
-    //         this.currentRecordIndex = index;
-    //         this.currMotd = motdData.motdList[index];
-    //         let motdTextParams = {
-    //             "moduleType":   "G",
-    //             "rStatus":      "A",
-    //             "mtsn":         this.currMotd.motdMtsn,
-    //             "businessUnit": this.userData.businessUnit
-    //         };
-
-    //         this.dataService.getMemoText( motdTextParams )
-    //             .then( data => {
-    //                 this.currMotdText = data.data.text;
-    //             } );
-    //     }
-    // }
 
     //navigation
     previous() {
@@ -104,7 +85,6 @@ class MotdPopUpController {
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
         //this.scope.$broadcast('MOTD_POP_RECORD_CHANGED');
     }
-
 }
 
 export function popTheMotdPopUp(pageScope) {
@@ -112,6 +92,5 @@ export function popTheMotdPopUp(pageScope) {
 
     motdChildScope.initialize();
 }
-
 
 export default MotdPopUpController;

@@ -1,4 +1,4 @@
-// LINT_TAG E1B9B3927D89187E5EF58A7958BF4B71E40E184F6856E80D25099E5D3FEA7204
+// LINT_TAG 196E6D54BB605E77BD3ED270A836B116C04C85FEC55D8587950F27EF8D0859C8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2201,6 +2201,10 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caSupplier = supplierRowData.supplierNumber;
             this.focusId = "caSupplier";
             this.doFocus();
+            if (supplierRowData && supplierRowData.siteCode) {
+                this.caRecord.siteCode = supplierRowData.siteCode;
+            }
+            this.dataModified();
         }
     }
 

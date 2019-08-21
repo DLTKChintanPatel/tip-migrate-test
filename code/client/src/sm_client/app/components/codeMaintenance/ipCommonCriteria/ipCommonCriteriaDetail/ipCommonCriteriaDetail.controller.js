@@ -1,4 +1,4 @@
-// LINT_TAG DA1AB1C2CAEB89F5AF7FDE7D6997996F09CA778037CF8E175776764324E35E33
+// LINT_TAG D8F9BE0A47E55140B41DB2313EF87865DFEBFE0DFBFB98D8B3518E6741DC602C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -346,7 +346,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
                 this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
@@ -564,10 +564,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push( "" );
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
