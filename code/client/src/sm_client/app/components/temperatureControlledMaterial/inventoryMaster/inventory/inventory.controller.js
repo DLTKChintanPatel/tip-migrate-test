@@ -1,4 +1,4 @@
-// LINT_TAG A301EC2ED6098170A2AC744E278EC397E7D1CF21B04EA875AD8EA5037466CC3F
+// LINT_TAG 856F576506790D5F19F186F6C5838F0098FA2FBCA6F90C05B92CFF665FB04192
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -34,6 +34,7 @@ class inventoryController extends InventoryMasterController {
             self.record.revision = 1;
             self.record.revisedBy = this.userData.loginId;
             self.record.dateRevised = null;
+            self.record.dateOfInventory = new Date();
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -46,6 +47,7 @@ class inventoryController extends InventoryMasterController {
             this.setAttachmentConfig();
             if (this.domain.newRecord) {
                 self.record = {};
+                self.record.containerOpened = 'F';
                 self.memoText = '';
                 self.memoEdited = false;
                 self.record.poReleaseNum = 0;
@@ -56,6 +58,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.inventoryStatus = this.domain.defaultForNewStatus;
                 self.inventoryMasterAttachSettings.attachmentGrp = 0;
                 self.record.dateRevised = null;
+                self.record.dateOfInventory = new Date();
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
@@ -431,12 +434,32 @@ class inventoryController extends InventoryMasterController {
         this.getAdditionalPartData();
     }
 
+    clearPoRelatedData() {
+        this.record.poLine = "";
+        this.record.poReleaseNum = "";
+        this.record.partNumber = '';
+        this.record.siteCode = '';
+        this.record.supplier = '';
+        this.record.partBuyer = "";
+        this.record.partPlanner = "";
+        this.record.partDesc = "";
+        this.record.supplierName = "";
+        this.record.shelfLife = "";
+        this.record.msdsNumber = "";
+        this.record.roomLifeMinutes = "";
+        this.record.requalificationLimit = "";
+        this.record.shelfLifeWarningDays = "";
+        this.record.mslLevel = "";
+        this.record.shelfLifeWarningHours = "";
+        this.record.shelfLifeExpirationDate = "";
+        this.record.remainingRoomMinutes = "";
+    }
+
     getDataByPoNumber() {
         if (!this.record.poNumber) {
             this.record.poNumber = '';
-            this.record.partNumber = '';
-            this.record.siteCode = '';
-            this.record.supplier = '';
+            this.clearPoRelatedData();
+
             return;
         }
         let params = {
@@ -457,10 +480,9 @@ class inventoryController extends InventoryMasterController {
                     this.record.supplier = data.poLineItemList[0].supplier;
                     this.record.poLine = data.poLineItemList[0].poLine;
                     this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
+                    this.getAdditionalPartData();
                 } else {
-                    this.record.partNumber = '';
-                    this.record.siteCode = '';
-                    this.record.supplier = '';
+                    this.clearPoRelatedData();
                 }
             });
     }
@@ -527,6 +549,15 @@ class inventoryController extends InventoryMasterController {
         this.record.roomLifeMinutes = recExt ? recExt.roomLifeMinutes : null;
         this.record.msdsNumber = rec.msdsNumber;
         this.record.mslLevel = rec.mslLevel;
+        this.record.shelfLifeWarningDays = recExt ? recExt.shelfLifeWarningDays : null;
+        this.record.shelfLifeWarningHours = this.record.shelfLifeWarningDays ? this.record.shelfLifeWarningDays * 24 : null;
+        this.record.remainingRoomMinutes = this.record.roomLifeMinutes ? this.record.roomLifeMinutes : null;
+        if (this.record.shelfLife) {
+            this.record.shelfLifeExpirationDate = new Date();
+            this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
+        } else {
+            this.record.shelfLifeExpirationDate = "";
+        }
     }
 }
 
