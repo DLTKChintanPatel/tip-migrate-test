@@ -1,4 +1,4 @@
-// LINT_TAG 39F4C6935A88448CDB50FD00DA426254E977782556A9F3A193CBBCE84D1E960D
+// LINT_TAG FC2F62CAA5131237877BF811C0B39500359E2D2D247783C6B1E36FDE9E74BF91
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -117,7 +117,10 @@ public class GtCommCode  extends DomainBase {
         this.RStatus = RStatus;
     }
 
-
+    @Override
+    public String toString() {
+        return "GtCommCode{" + "gtCommCodePk=" + gtCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", businessUnit=" + businessUnit + ", appliesToCalibration=" + appliesToCalibration + ", appliesToPm=" + appliesToPm + ", RStatus=" + RStatus + ", revisedBy=" + revisedBy + ", dateRevised=" + dateRevised + '}';
+    }
 
 
 }
