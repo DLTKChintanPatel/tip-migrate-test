@@ -1,4 +1,4 @@
-// LINT_TAG 864D0B8858AA8531600EB1FA7EE8A771929AA253B35BEF0306FB4DB3EB3DDE25
+// LINT_TAG CEA69061B35858FB87BAD497038974B767B117AD8E93C8F93DCE318993A45132
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2962,7 +2962,7 @@ class ShopFloorExecutionController extends ComponentController {
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
             "controlMfg":   currentOp.operation.opControlManufacturing
         };
-        this.checkForTimeLapseWarning().then(() => {
+        this.checkForTimeLapseWarning(true).then(() => {
             let promise1 = this.loadCustomElements();
             Promise.all([ promise1 ]).then(() => {
                 let promise2 = this.getSavedElementsData();
@@ -6893,7 +6893,7 @@ class ShopFloorExecutionController extends ComponentController {
         return Math.round((endTime - completionDate) / (1000 * 60));
     }
 
-    getTimeLapseCommencementGridConfig(columns) {
+    getTimeLapseCommencementGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCommencementGridColumns(this.vari[0]);
         gridConfig.sorting = {
@@ -6936,8 +6936,9 @@ class ShopFloorExecutionController extends ComponentController {
         return gridConfig;
     }
 
-    checkForTimeLapseWarning() {
-        this.timeLapseWarningDeferred = this.$q.defer();
+    checkForTimeLapseWarning(isCompletion) {
+        var deferred = $.Deferred();
+        var self = this;
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -6949,20 +6950,25 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
-                this.timeLapseWarningDeferred.resolve();
+                deferred.reject();
+            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys && data.nonCompletableTimeLapseOpStepKeys.includes(self.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk)) {
+                self.warningMessage = self.vari[0].NO_TIME_LAPSE_END_TIME;
+                angular.element('#sfeWarningMess').modal('show');
+                deferred.reject();
+            } else if (data.showTimeLapseWarning) {
+                this.initiateTimeLapseWarning(data).then(() => {
+                    deferred.resolve();
+                });
             } else {
-                if (data.showTimeLapseWarning) {
-                    this.initiateTimeLapseWarning(data);
-                } else {
-                    this.timeLapseWarningDeferred.resolve();
-                }
+                deferred.resolve();
             }
         });
 
-        return this.timeLapseWarningDeferred.promise;
+        return deferred.promise();
     }
 
     initiateTimeLapseWarning(warningData) {
+        this.timeLapseWarningDeferred = this.$q.defer();
         this.timeLapseCommencementGridConfig = this.getTimeLapseCommencementGridConfig();
         this.timeLapseCompletionGridConfig = this.getTimeLapseCompletionGridConfig();
         var firstData = warningData.timeLapseEventsData[0];
@@ -6988,6 +6994,8 @@ class ShopFloorExecutionController extends ComponentController {
             warnDate.setMinutes( warnDate.getMinutes() + duration );
             return warnDate;
         }
+
+        return this.timeLapseWarningDeferred.promise;
     }
 
     closeTimeLapseWarning() {
