@@ -1,4 +1,4 @@
-// LINT_TAG 61573853E8DA3F539E2C6B895FB0941EE1CFB69724BE84A534BEEB3E5AD2BC38
+// LINT_TAG 864D0B8858AA8531600EB1FA7EE8A771929AA253B35BEF0306FB4DB3EB3DDE25
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7060,8 +7060,6 @@ class ShopFloorExecutionController extends ComponentController {
                     container[0].innerText = options.data.measure;
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
-                    } else {
-                        container.css('background-color', '#ffef00');
                     }
                     if (options.data.toleranceMin && options.data.toleranceMax) {
                         if (options.data.measure) {
@@ -7073,10 +7071,6 @@ class ShopFloorExecutionController extends ComponentController {
                                 container.css('background-color', 'green');
                             } else {
                                 container.css('background-color', 'red');
-                            }
-                        } else  {
-                            if (options.data.retrievalMethod != 'Formula') {
-                                container.css('background-color', '#ffef00');
                             }
                         }
                     }
