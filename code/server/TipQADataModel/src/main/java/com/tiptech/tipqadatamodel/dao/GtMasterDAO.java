@@ -1,4 +1,4 @@
-// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
+// LINT_TAG 42477B6720B682F68ED345CC0069E699A216534BBBBD61FD51B43F6A01887626
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -31,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -300,8 +300,10 @@ public class GtMasterDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-
+        
+        logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
      
@@ -312,8 +314,9 @@ public class GtMasterDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", rStatus));
-
+        logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
@@ -1418,9 +1421,10 @@ public class GtMasterDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("gtsn", gtsn);
         query.setParameter("toolNum", toolNum);
-
+        logger.log(Level.INFO, "05. About to check GtProcCalibResultsResponseDTO uniqueness");
         Object[] queryResponse = (Object[]) query.uniqueResult();
         GtProcCalibResultsResponseDTO response = new GtProcCalibResultsResponseDTO(queryResponse);
+        logger.log(Level.INFO, "06. Finished checking GtProcCalibResultsResponseDTO uniqueness :\n"+response);
         return response;
     }
 }
