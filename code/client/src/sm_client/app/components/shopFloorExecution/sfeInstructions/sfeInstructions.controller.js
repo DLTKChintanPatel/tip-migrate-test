@@ -1,4 +1,4 @@
-// LINT_TAG EA8FC7A0F3958B59CA248D9B870814CF5702B687C9AE14F962509425A17E9671
+// LINT_TAG FEC40C94307A6E42CC58626C23E54F2AA4B2F4347F37124253524C35800FCAE9
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -71,7 +71,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate () {
-
         if ( this.domain.getSfeInstructionData() ) {
             this.instructionData = this.domain.getSfeInstructionData();
             this.setSpecificInstructions();
@@ -85,21 +84,22 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     getSpecificInstructions () {
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
-            && this.domain.current.gridData[this.domain.current.recordIndex]
-            && this.domain.current.gridData[this.domain.current.recordIndex].planNumber
-            && this.domain.current.gridData[this.domain.current.recordIndex].planRevision) {
+            && this.domain.current.gridData[this.domain.current.recordIndex] &&
+            (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
+            || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
+                && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "partNumber"   : this.domain.selectedWorkOrderData.partNumber,
-                "partRevision" : this.domain.selectedWorkOrderData.partRevision,
-                "workOrder"    : this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder"    : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder" : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode"    : this.domain.selectedWorkOrderData.templateRouteCodeUsed,
-                "routeNumber"  : this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit" : this.userData.businessUnit,
-                'planNumber'  : this.domain.current.gridData[this.domain.current.recordIndex].planNumber,
-                'planRevision': this.domain.current.gridData[this.domain.current.recordIndex].planRevision
+                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":  this.domain.selectedWorkOrderData.partRevision,
+                "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode":     this.domain.selectedWorkOrderData.templateRouteCodeUsed,
+                "routeNumber":   this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit":  this.userData.businessUnit,
+                'planNumber':    this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
+                'planRevision':  this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null
             };
 
             this.instructionService.getSFEInstructionData( request )
@@ -109,9 +109,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         self.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.instructionData = data;
-                        if(this.instructionData.instructionData.length > 1){
+                        if (this.instructionData.instructionData.length > 1) {
                             this.currentIndex = -1;
-                        }else{
+                        } else {
                             this.currentIndex = 0;
                         }
                         this.domain.setSfeInstructionData( data );
@@ -131,7 +131,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.instructionAttachSettings.attachmentGrpList = 0;
 
         if (this.instructionData.instructionData.length > 0) {
-            if(this.currentIndex == -1){
+            if (this.currentIndex == -1) {
                 this.memoText = this.instructionData.instructionConcatenated.memoText;
                 this.instructionImage = this.instructionData.instructionConcatenated.visableAttatchment;
                 this.instructionAttachSettings.attachmentGrp = 0;
@@ -140,13 +140,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
-                if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
+                if (this.instructionData.instructionConcatenated.visableAttatchment.length == 0) {
                     $("#instructionsMemo").css("height", 735);
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
                 }
-            }
-            else{
+            } else {
                 let thisInstruction = this.instructionData.instructionData[this.currentIndex];
                 if (thisInstruction) {
                     if (thisInstruction.attatchment) {
@@ -163,8 +162,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $("#ShopFloorSplitter").css("height", 820);
                 }
             }
-        }
-        else{
+        } else {
             $("#panelTest").css("height", 820);
             $("#ShopFloorSplitter").css("height", 820);
             $("#instructionsMemo").css("height", 735);
@@ -198,22 +196,20 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     firstSpec () {
-        if(this.instructionData.instructionData.length > 1){
+        if (this.instructionData.instructionData.length > 1) {
             this.currentIndex = -1;
-        }
-        else{
+        } else {
             this.currentIndex = 0;
         }
         this.setSpecificInstructions();
     }
 
     prevSpec () {
-        if(this.instructionData.instructionData.length > 1){
+        if (this.instructionData.instructionData.length > 1) {
             if ( this.currentIndex > -1 ) {
                 this.currentIndex--;
             }
-        }
-        else{
+        } else {
             if ( this.currentIndex > 0 ) {
                 this.currentIndex--;
             }
@@ -233,39 +229,36 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.setSpecificInstructions();
     }
 
-    firstSpecDisable(){
+    firstSpecDisable() {
         var ok = false;
-        if(this.instructionData && this.instructionData.instructionData.length > 1){
-            if(this.currentIndex == -1){
+        if (this.instructionData && this.instructionData.instructionData.length > 1) {
+            if (this.currentIndex == -1) {
+                ok = true;
+            }
+        } else {
+            if (this.currentIndex == 0) {
                 ok = true;
             }
         }
-        else{
-            if(this.currentIndex == 0){
-                ok = true;
-            }
-        }
-        if(!this.instructionData){
-            ok = true
+        if (!this.instructionData) {
+            ok = true;
         }
         return ok;
     }
 
-
-    nextSpecDisable(){ 
+    nextSpecDisable() {
         var ok = false;
-        if(this.instructionData && this.currentIndex == this.instructionData.instructionData.length-1){
-            ok = true
+        if (this.instructionData && this.currentIndex == this.instructionData.instructionData.length - 1) {
+            ok = true;
         }
-        if(!this.instructionData){
-            ok = true
+        if (!this.instructionData) {
+            ok = true;
         }
-        if(this.instructionData && this.instructionData.instructionData.length == 0){
-            ok = true
+        if (this.instructionData && this.instructionData.instructionData.length == 0) {
+            ok = true;
         }
         return ok;
     }
-
 }
 
 export default SfeInstructionsController;
