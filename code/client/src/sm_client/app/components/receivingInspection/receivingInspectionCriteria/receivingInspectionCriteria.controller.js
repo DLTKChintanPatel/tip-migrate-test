@@ -1,4 +1,4 @@
-// LINT_TAG 5B0D88ADF561D2398BBA1F03DF6EDF5736AF217DC4BE8F6D52913BBB8AC10DDC
+// LINT_TAG 6547B511774B9901A53236E1AA71FA18D5CCDB476CD103CFA5ACF7DC5B34F7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -821,10 +821,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.validatingSkillLevelValue = null;
         this.validatingSKillLevelValueSn = null;
         this.validatedCriteria = validation;
-        let key = `${this.validationData.critCode}:${this.validationData.critSN}`;
+        let key = `${this.validationData.critCode}:${this.validationData.riResultPk}`;
         let mapEntry = {
             "critCode":   this.validationData.critCode,
-            "riResultPk": this.validationData.critSN,
+            "riResultPk": this.validationData.riResultPk,
             "validated":  this.validatedCriteria
         };
         this.validationMap.set(key, mapEntry);
