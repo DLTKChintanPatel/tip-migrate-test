@@ -116,7 +116,7 @@ class GTMasterController extends CodeMaintenanceController {
 
     getGtType() {
         let params = {
-            "gtType":       this.userData.gtData.gtype,
+            "gtType":       this.userData.gtData.gtype || this.domain.userData.gtData.gtype,
             "businessUnit": this.userData.businessUnit
         };
         var self = this;
