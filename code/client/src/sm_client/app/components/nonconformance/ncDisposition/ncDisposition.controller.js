@@ -1,4 +1,4 @@
-// LINT_TAG 7402344C613AB98A3B7499371EFA2F1F01109D6A6135BD3A519045B2ECE930DF
+// LINT_TAG 2B1639D2A148138E43A3EA15F5B696E01A9F68D60928E9BC2BA38611DB57CE73
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -34,6 +34,7 @@ class ncDispositionController extends NonconformanceController {
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.parentScope = $scope.$parent.$parent.vm;
         this.serialAssignGridData = [];
+        this.screenPerm = this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E';
         this.scope = {};
         this.location = $location;
         this.ncLineItem = {};
@@ -161,7 +162,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     updateProcessEnabled () {
-        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD');
+        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T');
     }
 
     loadData ( self ) {
@@ -983,12 +984,11 @@ class ncDispositionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
+
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
-                this.domain.setProcessEnabled( true );
-            } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
-                this.domain.setProcessEnabled( false );
-            }
+            this.updateProcessEnabled();
+        } else {
+            this.domain.setProcessEnabled( false );  
         }
     }
 
@@ -2458,10 +2458,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        this.domain.setProcessEnabled( !disabled );
         if (!canEditThisStatus) {
             this.isStatusViewOnly = disabled;
         }
-        this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -2551,7 +2551,7 @@ class ncDispositionController extends NonconformanceController {
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2569,7 +2569,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
-            let canEditThisStatus = this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse ;
+            let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {

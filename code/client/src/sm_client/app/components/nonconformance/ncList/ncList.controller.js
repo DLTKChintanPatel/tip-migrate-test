@@ -1,4 +1,4 @@
-// LINT_TAG F96CC9FF334C8F7D1398B24707A6949E826B489EDCF1F6798F9D9969A12C07C7
+// LINT_TAG 2BDDF3BB85B210529609FEFC571E0BC2BC620D33760C5D827321718DEC499D8E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -111,8 +111,7 @@ class NcListController extends NonconformanceController {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store": this.ncListGridData,
-
+                "store":    this.ncListGridData,
                 "paginate": false,
                 "pageSize": 8
             });
@@ -335,15 +334,14 @@ class NcListController extends NonconformanceController {
             $log.info('ncList onContentReady', e);
             superOnContentReady(e, true);
 
-            var dataGrid = getGridInstance(self.ncListGridContainer);
-            if (self.domain.getNcList().length > 0 && self.firstLoad) {
+            if (self.domain.getNcList() && self.domain.getNcList().length > 0 && self.firstLoad) {
                 self.firstLoad = false;
-                self.filter = dataGrid.getCombinedFilter();
+                self.filter = e.component.getCombinedFilter();
                 $log.info('filter', self.filter);
-                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                dataGrid.pageIndex(0);
+                self.sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                e.component.pageIndex(0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
+                var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     self.ncRowData = e.component.getSelectedRowsData(0)[0];
@@ -387,12 +385,11 @@ class NcListController extends NonconformanceController {
                 if (self.repaintGrid) { // grid isn't always loading showing all data
                     $log.info("repaint grid");
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
-            }
-            if (self.domain.getNcList().length > 0) {
-                let newFilter = dataGrid.getCombinedFilter();
-                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            } else if (self.domain.getNcList() && self.domain.getNcList().length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
