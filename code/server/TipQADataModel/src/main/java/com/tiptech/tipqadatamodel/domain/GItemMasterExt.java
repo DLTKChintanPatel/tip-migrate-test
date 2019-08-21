@@ -1,4 +1,4 @@
-// LINT_TAG CF0F0A2B6C2CBEF9D3407E69005B2677F10BEAC316877728E03C29B488E15F0D
+// LINT_TAG 936FB34112447F8B1A4E3A7D0DE6D4C62EE8DC4A0969C2C8750144DB65926B90
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -8,7 +8,7 @@ public class GItemMasterExt extends DomainBase {
     private String temperatureControlledItem;
     private Long roomLifeMinutes;
     private Long roomLifeWarningMinutes;
-    private Long minimumWarmupDays;
+    private Long minimumWarmupMinutes;
     private Long requalificationLimit;
     private String cureType;
     private String partNumber;
@@ -72,12 +72,12 @@ public class GItemMasterExt extends DomainBase {
         this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 
-    public Long getMinimumWarmupDays() {
-        return minimumWarmupDays;
+    public Long getMinimumWarmupMinutes() {
+        return minimumWarmupMinutes;
     }
 
-    public void setMinimumWarmupDays(Long minimumWarmupDays) {
-        this.minimumWarmupDays = minimumWarmupDays;
+    public void setMinimumWarmupMinutes(Long minimumWarmupDays) {
+        this.minimumWarmupMinutes = minimumWarmupDays;
     }
 
     public Long getRequalificationLimit() {

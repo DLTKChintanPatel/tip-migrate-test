@@ -1,4 +1,4 @@
-// LINT_TAG BFD5A70CDDC85A7FF98F3A0CB2DCEF3DFA2E020B09BCE9D563ACE3942F37042
+// LINT_TAG 35A213296E4DD65ED041962DC3B87012ECCA38C27BDADDA7E0A757E514C5FE5E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -15,7 +15,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String inventoryItemNumber;
     private String partNumber;
     private String partDesc;
-    private BigDecimal minimumWarmUpDays;
+    private BigDecimal minimumWarmUpMinutes;
     private String supplier;
     private String siteCode;
     private String lotCode;
@@ -57,7 +57,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.inventoryItemNumber = (String) element[i++];
         this.partNumber = (String) element[i++];
         this.partDesc = (String) element[i++];
-        this.minimumWarmUpDays = (BigDecimal) element[i++];
+        this.minimumWarmUpMinutes = (BigDecimal) element[i++];
         this.supplier = (String) element[i++];
         this.siteCode = (String) element[i++];
         this.lotCode = (String) element[i++];

@@ -1,4 +1,4 @@
-// LINT_TAG C3920045051022AA07CE0D9C10A0D55204EFDC334D01E5AE4648BEB82A8606C
+// LINT_TAG 26C6BEB27619E7A7D6A2C5B243D0C68538DC57B23EA562262850A9D1050C206
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -731,7 +731,7 @@ public class TemperatureControlledMaterialService {
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
         label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
-        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpDays().doubleValue();
+        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
         try{
         Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);

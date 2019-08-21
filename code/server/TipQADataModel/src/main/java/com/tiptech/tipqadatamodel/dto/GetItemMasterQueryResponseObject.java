@@ -1,4 +1,4 @@
-// LINT_TAG 4D22771BC9D40A4BA77CB7706CDED50BCA138CE008B022A9B1B25F147CFE9CCA
+// LINT_TAG 43B6336A28B8FCF93A7FF7EB1012EED1530E72DCBF61423D159B57A8898D88A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class GetItemMasterQueryResponseObject {
      private String itemTypeFullName;
      private String modelLoginId;
      private String cureType;
-     private Long minimumWarmupDays;
+     private Long minimumWarmupMinutes;
      private Long requalificationLimit;
      private Long roomLifeMinutes;
      private Long roomLifeWarningMinutes;
@@ -240,7 +240,7 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
         this.cureType = (String)queryResult[89];
-        this.minimumWarmupDays = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
+        this.minimumWarmupMinutes = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
         this.requalificationLimit = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
         this.roomLifeMinutes = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
         this.roomLifeWarningMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
@@ -1029,12 +1029,12 @@ public class GetItemMasterQueryResponseObject {
         this.cureType = cureType;
     }
 
-    public Long getMinimumWarmupDays() {
-        return minimumWarmupDays;
+    public Long getMinimumWarmupMinutes() {
+        return minimumWarmupMinutes;
     }
 
-    public void setMinimumWarmupDays(Long minimumWarmupDays) {
-        this.minimumWarmupDays = minimumWarmupDays;
+    public void setMinimumWarmupMinutes(Long minimumWarmupMinutes) {
+        this.minimumWarmupMinutes = minimumWarmupMinutes;
     }
 
     public Long getRequalificationLimit() {

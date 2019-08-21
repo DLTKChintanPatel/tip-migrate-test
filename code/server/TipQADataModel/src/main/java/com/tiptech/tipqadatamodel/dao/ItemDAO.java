@@ -1,4 +1,4 @@
-// LINT_TAG F8C183813B9C693E580E51A38E55D4DCA7D769D2F43000185C68D61F4BF1ECDD
+// LINT_TAG BFB26183649868403FB643A06F670F484B8140C91A9BA270BC2B204EC4CB2954
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1542,7 +1542,7 @@ public class ItemDAO extends BaseDAO {
             }
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
-                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES,"
                     + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
                     + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
                     + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
@@ -1564,7 +1564,7 @@ public class ItemDAO extends BaseDAO {
             sql.append("SELECT \n"); 
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
-                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
+                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES,"
                     + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
                     + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
                     + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "

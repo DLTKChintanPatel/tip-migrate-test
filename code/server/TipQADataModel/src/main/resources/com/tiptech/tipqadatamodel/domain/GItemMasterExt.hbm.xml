@@ -24,8 +24,8 @@
         <property name="roomLifeWarningMinutes" type="java.lang.Long">
             <column name="ROOM_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
         </property>
-        <property name="minimumWarmupDays" type="java.lang.Long">
-            <column name="MINIMUM_WARMUP_DAYS" precision="10" scale="0"/>
+        <property name="minimumWarmupMinutes" type="java.lang.Long">
+            <column name="MINIMUM_WARMUP_MINUTES" precision="10" scale="0"/>
         </property>
         <property name="requalificationLimit" type="java.lang.Long">
             <column name="REQUALIFICATION_LIMIT" precision="10" scale="0"/>
