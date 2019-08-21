@@ -8266,3 +8266,9 @@ SITE_CODE_ALREADY_EXISTS=Site Code with that name already exists.
 PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a valid Sample Method before continuing.
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Please enter a valid Quantity or % before continuing.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Please enter a valid Quantity or % before continuing.
+DUPLICATE_COMM_CRIT_CODE=A duplicate Active or Inactive record exists. Please re-enter
+
+QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Quantity cannot be less than or equal to zero
+QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY = Quantity cannot be greater than original quantity
+
+THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER = The Sum of Disposition Quantities for current letter must be equal to create qty for this letter.

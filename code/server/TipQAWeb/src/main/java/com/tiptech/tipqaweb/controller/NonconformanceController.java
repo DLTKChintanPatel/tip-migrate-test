@@ -109,6 +109,7 @@ import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -1885,6 +1886,22 @@ public class NonconformanceController {
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.updateNcSerialMasterForSplitTrace(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+        @RequestMapping(value = "/nc/updateNcTraceQty", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateNcTraceQty(@RequestBody UpdateTraceableQtyRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateNcTraceQty(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();
