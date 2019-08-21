@@ -1,4 +1,4 @@
-// LINT_TAG DA75A4BCC534A93A448CB6231E74DC00DD0CA261D1580E931C46F4175740B228
+// LINT_TAG 846B67A935DECF0ADD03D6F68544C20E5218CA59C08182C0E1F2B512D71181BF
 
 'use strict';
 import $log from 'hlog';
@@ -223,7 +223,7 @@ class ItemMasterController extends ComponentController {
                     "temperatureControlledItem":  this.domain.modifiedItemMasterRecord.temperatureControlledItem,
                     "roomLifeMinutes":            this.domain.modifiedItemMasterRecord.roomLifeMinutes,
                     "roomLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    "minimumWarmupDays":          this.domain.modifiedItemMasterRecord.minimumWarmupDays,
+                    "minimumWarmupMinutes":       this.domain.modifiedItemMasterRecord.minimumWarmupMinutes,
                     "requalificationLimit":       this.domain.modifiedItemMasterRecord.requalificationLimit,
                     "cureType":                   this.domain.modifiedItemMasterRecord.cureType,
                     "manufacturingPlanRequired":  this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
