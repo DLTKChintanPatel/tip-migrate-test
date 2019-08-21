@@ -2770,12 +2770,14 @@ class ncDispositionController extends NonconformanceController {
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
-            } else if (e.newData.quantity > e.oldData.quantity) {
-                this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK);
-                e.component.cancelEditData();
-                this.qtyError = true;
-                return;
-            } else {
+            }
+            // else if (e.newData.quantity > e.oldData.quantity) {
+            //     this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK);
+            //     e.component.cancelEditData();
+            //     this.qtyError = true;
+            //     return;
+            // }
+            else {
                 this.qtyError = false;
                 e.cancel = false;
             }
@@ -4110,6 +4112,7 @@ class ncDispositionController extends NonconformanceController {
                         // super.ncDataWasSaved();
                         this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
                         this.updateQuantityBasedOnGrid();
+                        this.saveData(false, false);
                     }
                 });
             }
