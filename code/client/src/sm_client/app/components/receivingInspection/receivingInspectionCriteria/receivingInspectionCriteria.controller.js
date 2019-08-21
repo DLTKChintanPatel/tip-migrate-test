@@ -1,4 +1,4 @@
-// LINT_TAG 6547B511774B9901A53236E1AA71FA18D5CCDB476CD103CFA5ACF7DC5B34F7C
+// LINT_TAG 9D57088A945540E1A9779FD7C8AFB2787968BA5796B84AF7D460A61ADE47A2E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -518,7 +518,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
-                            e.setValue(args.event.target.value);
+                            e.row.data.measure = args.event.target.value;
+                            self.domain.setFlagChange(true);
+                            self.calculatePassFailQty(e.row.data);
+                            // e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
                                 if (selKey.length) {
                                     var currentKey = selKey[0];
