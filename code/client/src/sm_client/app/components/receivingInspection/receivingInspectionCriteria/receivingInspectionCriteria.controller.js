@@ -1,4 +1,4 @@
-// LINT_TAG 9D57088A945540E1A9779FD7C8AFB2787968BA5796B84AF7D460A61ADE47A2E5
+// LINT_TAG 304D0B2D6DFAA160923C7755E28E6944E5B653A22AE3701D393661356259A0C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2206,7 +2206,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         };
                         if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].measure != null) {
@@ -2269,7 +2269,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         };
                         if (dupRows[j].attribute == "PASS") {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].attribute == "FAIL") {
@@ -2316,6 +2316,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         }
         return false;
+    }
+
+    removeSerialPiecePairFromArray(array, pair) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+                array.splice(i, 1);
+                break;
+            }
+        }
     }
 
     isMeasurementPass(measure, specMin, specMax, target, toleranceType) {

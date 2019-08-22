@@ -1,4 +1,4 @@
-// LINT_TAG FBF5E82A7BEC9B66C27A71298DD69E4A4D0B9A0AAD039A2B8472869820A1A4FA
+// LINT_TAG DA7A1BAFC0E676A00E6301906677FD896FBAE5C385A974717BFDE96916337FE3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,7 +23,9 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.$state.previousState.name;
         }
 
-        this.screenPerm = this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E';
+        this.screenPermNew = this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E';
+        this.screenPermSpr = this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E';
+        this.screenPermWpd = this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E';
 
         this.lookUp = {};
         this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
@@ -828,7 +830,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
-        if (readOnlyValue == 'T' || !this.screenPerm || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))) {
+        if (readOnlyValue == 'T' || (this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
+                || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || (element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')));
@@ -948,7 +952,7 @@ class ncDiscrepancyController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' ) {
+            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
                 this.domain.setProcessEnabled( false );
@@ -2412,11 +2416,28 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.scope.letterHighest = '';
                     this.isPopup75ModalReadOnly =  true;
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.screenPerm && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    let usrStatEdit;
+                    switch (this.ncRecord.ncStatus) {
+                        case "NEW":
+                            usrStatEdit = this.screenPermNew ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        case "SPR":
+                            usrStatEdit = this.screenPermSpr ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        case "WPD":
+                            usrStatEdit = this.screenPermWpd ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        default:
+                            usrStatEdit = true;
+                            this.canEditThisStatus = false;
+                            break;
+                    }
+                    let userCanEdit = ( this.domain.userHasEditAccess && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
                     this.canEditWithoutReverse = false;
-                    this.canEditThisStatus = false;
                     if ( userCanEdit ) {
-                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
                         if ( !this.canEditThisStatus ) {
                             switch ( this.ncRecord.ncStatus ) {
                                 case "VD":
@@ -2430,11 +2451,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
-                    let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
+                    let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
-                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.screenPerm || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
+                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
                     || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) )
                     || (this.domain.isNCOnHold())
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
