@@ -14,6 +14,7 @@ public class AgentProcessRequestDTO extends BaseDTO {
     private String businessUnit;
     private String mrpType;
     private String agentType;
+    private String interfaceType;
 
     public AgentProcessRequestDTO() {
     }
@@ -46,6 +47,14 @@ public class AgentProcessRequestDTO extends BaseDTO {
 
     public void setAgentType(String agentType) {
         this.agentType = agentType;
+    }
+
+    public String getInterfaceType() {
+        return interfaceType;
+    }
+
+    public void setInterfaceType(String interfaceType) {
+        this.interfaceType = interfaceType;
     }
 
     @Override

@@ -141,8 +141,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
             response = processAgent(agentInfo);
-            response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
-
+            if (agentProcessRequest.getInterfaceType() != EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue()) {
+                response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+            }
         } catch (Exception e) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Failed to process Agent" + agentInfo.getAgentType());
@@ -166,8 +167,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " + agentType + " interface to staging");
-            switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
+                case ASL_OUT:
                     response = processAgentASL(agentInfo, logId);
                     break;
                 case BOM:

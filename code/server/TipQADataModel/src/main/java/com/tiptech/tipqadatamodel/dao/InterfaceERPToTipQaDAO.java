@@ -11,12 +11,19 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.Date;
 import java.util.List;
+import java.util.StringJoiner;
+
+import static java.util.Objects.isNull;
 
 public class InterfaceERPToTipQaDAO {
 
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+
+    public List<String> organizationIds;
+    public List<String> operatingUnits;
 
     @Autowired
     private InterfaceDAO interfaceDAO;
@@ -59,5 +66,63 @@ public class InterfaceERPToTipQaDAO {
         }
         session.close();
         return isPresent;
+    }
+
+    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
+        if (!isNull(lastRan)) {
+            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
+        }
+        return sql;
+    }
+
+    public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
+        if (!isNull(organizationIds)) {
+            return organizationIds;
+        }
+
+        Session s;
+        SQLQuery q;
+
+        try {
+            getEBSConnection(EnumTypes.MRP_TYPE.ORACLE);
+        } catch (Exception e) {
+        }
+//        if (isNull(sessionFactoryORA)) {
+//            s = sessionFactoryORA.getCurrentSession();
+//        } else {
+        s = sessionFactoryORA.openSession();
+//        }
+
+        StringJoiner b = new StringJoiner(" ");
+
+        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN :orgCodes");
+        q = s.createSQLQuery(b.toString());
+        q.setParameterList("orgCodes", orgCodes);
+
+        organizationIds = (List<String>) q.list();
+        return organizationIds;
+    }
+
+    public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
+        if (!isNull(operatingUnits)) {
+            return operatingUnits;
+        }
+
+        Session s;
+        SQLQuery q;
+//        if (isNull(sessionFactoryORA)) {
+//            s = sessionFactoryORA.getCurrentSession();
+//        } else {
+        s = sessionFactoryORA.openSession();
+//        }
+
+        StringJoiner b = new StringJoiner(" ");
+
+        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in :orgCodes");
+        q = s.createSQLQuery(b.toString());
+        q.setParameterList("orgCodes", orgCodes);
+
+        operatingUnits = (List<String>) q.list();
+        return operatingUnits;
     }
 }
