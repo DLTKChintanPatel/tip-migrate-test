@@ -1,4 +1,4 @@
-// LINT_TAG D3130F80D3B455F43C9ABFE57A9C27665AE45B62E92CB0B0C70ACB88B32B44C0
+// LINT_TAG 71C44F1B77FA5D2D28E83745878CBDE1137EDC3572B9FCA1D1794F56508C4FFD
 
 'use strict';
 import $log from 'hlog';
@@ -2061,22 +2061,24 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
-                    this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
-                    let params1 = {
-                        "moduleType":   "CA",
-                        "rStatus":      "A",
-                        "mtsn":         data.calineCls.closureMtsn,
-                        "businessUnit": data.calineCls.businessUnit
-                    };
-                    if ( params1.mtsn != null && params1.mtsn != 0 ) {
-                        this.caDiscrepancyService.getMemoText(params1).then(data1 => {
-                            if ( data1.message ) {
-                                this.$state.go( 'error', { "data": data1.message } );
-                            } else {
-                                this.closureCommentsModel = data1.text;
-                            }
-                        });
+                    if (data && data.calineCls) {
+                        this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                        this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
+                        let params1 = {
+                            "moduleType":   "CA",
+                            "rStatus":      "A",
+                            "mtsn":         data.calineCls.closureMtsn,
+                            "businessUnit": data.calineCls.businessUnit
+                        };
+                        if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                            this.caDiscrepancyService.getMemoText(params1).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.closureCommentsModel = data1.text;
+                                }
+                            });
+                        }
                     }
                 }
             } );
