@@ -1,4 +1,4 @@
-// LINT_TAG 4667637CD9C93813AFB77D13E060765F24649DA77EF5E19709D483772C691482
+// LINT_TAG 280CFC3592D198C394516C3714AEE866E97E92EC10186C1180C6E2E4392717E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.logging.log4j.Level;
 
 /**
  *
@@ -308,7 +309,9 @@ public class GtProcessDAO extends BaseDAO {
         Criteria cr = session.createCriteria( GtNumResult.class );
         cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        logger.log(Level.INFO, "23. About to check GtNumResult uniqueness");
         GtNumResult num = (GtNumResult) cr.uniqueResult();
+        logger.log(Level.INFO, "24. Finished checking GtNumResult uniqueness :\n"+num);
         return num;
     }
     
@@ -350,7 +353,9 @@ public class GtProcessDAO extends BaseDAO {
         cr.add( Restrictions.eq( "gtsn", gtsn ) );
         cr.add( Restrictions.eq( "critCode", critCode ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        logger.log(Level.INFO, "25. About to check GtCalResult uniqueness");
         GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        logger.log(Level.INFO, "26. Finished checking GtCalResult uniqueness :\n"+inspection);
         return inspection;
     }
         
@@ -361,7 +366,9 @@ public class GtProcessDAO extends BaseDAO {
         cr.add( Restrictions.eq( "critCode", critCode ) );
         cr.add( Restrictions.eq( "critType", critType ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        logger.log(Level.INFO, "27. About to check GtCalResult uniqueness");
         GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        logger.log(Level.INFO, "28. Finished checking GtCalResult uniqueness :\n"+inspection);
         return inspection;
     }
     

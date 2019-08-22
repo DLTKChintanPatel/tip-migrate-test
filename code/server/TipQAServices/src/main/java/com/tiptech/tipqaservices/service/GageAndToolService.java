@@ -1,4 +1,4 @@
-// LINT_TAG 5D7322CF6BED435CC69763EC8F807929432875F20DCF5AA41EE01D7DC094831A
+// LINT_TAG 73008ACA6B564D2F018F07484BC4AA6D0E1C57F24D0581B5D55D9B2EEEC32203
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2969,10 +2969,11 @@ public class GageAndToolService {
     
     private GtCalRecord generateGtCalRecord(GtMaster gtMaster, GtProcessInitDTO initObject) throws Exception {
         GtCalRecord gtCalRecord = new GtCalRecord();
+        
+        logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
         //pmToolCriteria
         if(("P").equals(initObject.getCalType())){
             //check if nonCompleted GtCalRecord Exists
-            logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
             logger.info("saveUpdateGtProcess: getGtCalRecordPmNotCompleted");
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){

@@ -1194,10 +1194,12 @@ public class NonconformanceDAO extends BaseDAO {
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCls.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        if(aLetter != null && forAssigned) {
+        if(forAssigned) {
             detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
-            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
         }
+        if(aLetter != null){
+            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        } 
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
         if(forAssigned) {
             cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));

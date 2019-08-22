@@ -200,6 +200,7 @@ import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
@@ -231,6 +232,7 @@ import java.util.Date;
 import java.util.HashSet;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.logging.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -5833,6 +5835,34 @@ public class NonconformanceService {
                 }
             } 
         }
+        return response;
+    }
+    
+    public BaseDTO updateNcTraceQty(UpdateTraceableQtyRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        List<TraceableElementDTO> traceGridData = request.getTraceGridDataToSave();
+        traceGridData.forEach((TraceableElementDTO traceRec) ->{
+            if("NC_DESC".equals(request.getScreenName())){
+                try {
+                    NcSerialCreate ncSerialCreate = nonconformanceDAO.getNcSerialCreate(request.getNcsn(), request.getNcLetter(), traceRec.getTransactSn(), request.getBusinessUnit());
+                    ncSerialCreate.setQuantity(traceRec.getQuantity());
+                    nonconformanceDAO.updateNcSerialCreate(ncSerialCreate);
+                } catch (IllegalAccessException | InvocationTargetException ex) {
+                    java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+                    response.setMessage(ex.getMessage());
+                }
+            }
+            else if("NC_DISP".equals(request.getScreenName())){
+                try {
+                    NcSerialDisp ncSerialDisp = nonconformanceDAO.getNcSerialDisp(request.getNcsn(), request.getNcLetter(), traceRec.getTransactSn(), request.getBusinessUnit());
+                    ncSerialDisp.setQuantity(traceRec.getQuantity());
+                    nonconformanceDAO.updateNcSerialDisp(ncSerialDisp);
+                } catch (IllegalAccessException | InvocationTargetException ex) {
+                    java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+                    response.setMessage(ex.getMessage());
+                }
+            }
+        });
         return response;
     }
 }
