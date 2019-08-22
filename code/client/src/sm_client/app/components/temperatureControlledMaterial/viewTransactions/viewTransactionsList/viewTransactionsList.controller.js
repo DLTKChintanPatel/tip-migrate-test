@@ -1,4 +1,4 @@
-// LINT_TAG 9CD5E93D07F23CDD2B37FE8B5B116C4BC4A6E0738A6BCE176B6D5756C125ED79
+// LINT_TAG 9565C1F2C529B9DAA37AB07AFBD0DBE63F01F5D849B9079153C7961ED2EFDD40
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -31,7 +31,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
             "loadFunction":        this.queryData,
             "autoLoad":            false,
             "ctx":                 this,
-            "addCol":              this.domain.addCol,
+            //"addCol":              this.domain.addCol,
             "barCodeHandleMethod": this.barCodeHandleMethod
         };
 
@@ -292,7 +292,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         }
 
         params.businessUnit = this.userData.businessUnit;
-        params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
+        params.rStatus = null;
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).then(data => {
@@ -506,7 +506,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         var params = {
             "businessUnit":  this.userData.businessUnit,
             "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
-            "rStatus":       this.domain.addCol.showLine.val ? 'A' : 'I'
+            "rStatus":       null,
         };
         this.dataService.printMaterialLabel(params).then(result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
