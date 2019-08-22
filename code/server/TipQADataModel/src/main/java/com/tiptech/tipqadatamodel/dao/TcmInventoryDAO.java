@@ -1,4 +1,4 @@
-// LINT_TAG 3019EA41763749FC561AA5642CAD0806B3E7CDCA2C57F336D47FD5E451BB45C0
+// LINT_TAG 25A9533875E8006E02A17A94596FD1E14C8515EF552C51214758292E663F32BE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -742,7 +742,7 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         sql.append("        WHERE TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
-        sql.append("        AND TCM_TRANSACTION.R_STATUS = :rStatus ");
+        //sql.append("        AND TCM_TRANSACTION.R_STATUS = :rStatus ");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
@@ -753,7 +753,7 @@ public class TcmInventoryDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("rStatus", rStatus);
+        //query.setParameter("rStatus", rStatus);
         query.setParameterList("businessUnitList", businessUnitList);
         
         Map<String, List> vars = qOptions.getLists();
