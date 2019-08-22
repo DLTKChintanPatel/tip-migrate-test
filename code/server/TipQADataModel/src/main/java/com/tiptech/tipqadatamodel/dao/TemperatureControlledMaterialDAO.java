@@ -1,4 +1,4 @@
-// LINT_TAG 354813877B18EAE82B53D3F808F5982F80CD91168344CD34249C161003720E05
+// LINT_TAG 52C994BD80A54FD6BE167BE5DFE91B594B3638BC4563D59A7AAF35F307F2A79F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -361,6 +361,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         query.setParameter("po_release_num", po_release_num);
         List<String> records = query.list();
         
-        return records.get(0);
+        return (records.size() > 0) ? records.get(0) : null;
    }
 }
