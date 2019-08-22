@@ -1,4 +1,4 @@
-// LINT_TAG 9749DA029813B6BC9AF91065D239ADD6A0C16D2627148436909D4F1D1FDD9AA5
+// LINT_TAG D3130F80D3B455F43C9ABFE57A9C27665AE45B62E92CB0B0C70ACB88B32B44C0
 
 'use strict';
 import $log from 'hlog';
@@ -872,6 +872,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     angular.element( '#warningMessCaDis' ).modal( 'show' );
                                     resolve(true);
                                 } else {
+                                    if (data.caLineCls) {
+                                        this.domain.caData.caClosure = data.caLineCls;
+                                    }
                                     if (!this.caLineItem.riskInitiated) {
                                         this.caDiscrepancyData.calineD = data.caLineDList;
                                         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
