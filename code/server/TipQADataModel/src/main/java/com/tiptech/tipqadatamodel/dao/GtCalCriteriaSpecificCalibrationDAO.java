@@ -169,12 +169,12 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
 
     }
     
-    public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, String critCode) {
+    public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, long critSn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteriahst.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critSn", critSn));
         //snippet to get the latest revision from history table
         /*List<GtCommCritHist> gtCommCritHist = (List<GtCommCritHist>) cr.list();
         if (gtCommCritHist != null && !gtCommCritHist.isEmpty()) {
