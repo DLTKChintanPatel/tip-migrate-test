@@ -1,4 +1,4 @@
-// LINT_TAG 87C136EB554AFE2A6684D0B8181243680E9DEBD286428951C6C7A46F762A1EEE
+// LINT_TAG CF4E931B65E9225CE5DDE85DF719B70123750CBC8538132EBBAA59B658D75220
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -37,7 +37,7 @@ class IpInspectInspectController extends IpInspectController {
         this.domain.setFlagChange( false );
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
-        this.ipInspectInspectiongridCanEdit = this.canEditIP();
+        this.ipInspectInspectiongridCanEdit = this.canEditIP() && (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
 
         // this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -108,7 +108,7 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
-        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C'));
+        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -219,7 +219,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.canEditIP() && self.inspectionData.ipRec.inspStatus != 'C',
+            "allowUpdating": this.canEditIP() && self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -299,7 +299,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
                 this.validatedCriteria = false;
-                if (this.inspectionData.ipRec.inspStatus != 'C') {
+                if (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                     let params = {
                         "value":     this.selectedCriteria.critCode,
                         "valueSn":   this.selectedCriteria.pk,
@@ -327,7 +327,7 @@ class IpInspectInspectController extends IpInspectController {
                     if (!(e1.component.option("opened"))) {
                         e1.component.open();
                         if (!self.validatedCriteria) {
-                            if (self.inspectionData.ipRec.inspStatus != 'C') {
+                            if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                                 let params = {
                                     "value":     e.row.data.critCode,
                                     "valueSn":   e.row.data.pk,
@@ -425,7 +425,7 @@ class IpInspectInspectController extends IpInspectController {
                     // e.component.selectRowsByIndexes( self.selectedRowIndex );
                     self.criteriaStatusUpdate( e );
                 } else {
-                    if (self.inspectionData.ipRec.inspStatus != 'C') {
+                    if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                         let params = {
                             "value":     e.row.data.critCode,
                             "valueSn":   e.row.data.pk,
@@ -464,7 +464,7 @@ class IpInspectInspectController extends IpInspectController {
                     e.component.saveEditData();
                 }
                 if (!self.validatedCriteria) {
-                    if (self.inspectionData.ipRec.inspStatus != 'C') {
+                    if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                         let params = {
                             "value":     e.data.critCode,
                             "valueSn":   e.data.pk,
@@ -513,7 +513,7 @@ class IpInspectInspectController extends IpInspectController {
                 if (currentRow != this.selectedRowIndex) {
                     this.validatedCriteria = false;
 
-                    if (this.inspectionData.ipRec.inspStatus != 'C') {
+                    if (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                         let params = {
                             "value":     selectedRowsData[0].critCode,
                             "valueSn":   selectedRowsData[0].pk,
@@ -548,7 +548,7 @@ class IpInspectInspectController extends IpInspectController {
                             // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
                             this.loadInspectionData();
                             this.validatedCriteria = false;
-                            if (this.inspectionData.ipRec.inspStatus != 'C') {
+                            if (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                                 // Begin newly added code
                                 let params = {
                                     "value":     selectedRowsData[0].critCode,
@@ -574,7 +574,7 @@ class IpInspectInspectController extends IpInspectController {
                         this.selectedRowIndex = currentRow;
                         // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
                         this.validatedCriteria = false;
-                        if (this.inspectionData.ipRec.inspStatus != 'C') {
+                        if (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                             let params = {
                                 "value":     selectedRowsData[0].critCode,
                                 "valueSn":   selectedRowsData[0].pk,
@@ -888,7 +888,7 @@ class IpInspectInspectController extends IpInspectController {
 
     attachmentBarSetup () {
         this.faiAttachSettings = {
-            "isViewOnly":          true,
+            "isViewOnly":          !(this.canEditIP() && (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')),
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -910,7 +910,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.resultRemarksAttachSettings = {
-            "isViewOnly":          !this.canEditIP(),
+            "isViewOnly":          !(this.canEditIP() && (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -921,7 +921,7 @@ class IpInspectInspectController extends IpInspectController {
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
-            "isViewOnly":          !this.canEditIP(),
+            "isViewOnly":          !(this.canEditIP() && (this.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')),
             "moduleType":          "IP",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1755,7 +1755,7 @@ class IpInspectInspectController extends IpInspectController {
                         };
                         if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].measure != null) {
@@ -1818,7 +1818,7 @@ class IpInspectInspectController extends IpInspectController {
                         };
                         if (dupRows[j].attribute == "PASS") {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].attribute == "FAIL") {
