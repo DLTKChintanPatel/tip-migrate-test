@@ -8267,4 +8267,4 @@ PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a valid Samp
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Please enter a valid Quantity or % before continuing.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Please enter a valid Quantity or % before continuing.
 DUPLICATE_COMM_CRIT_CODE=A duplicate Active or Inactive record exists. Please re-enter
-
+ENTER_SUPPLIER=Please enter Supplier
