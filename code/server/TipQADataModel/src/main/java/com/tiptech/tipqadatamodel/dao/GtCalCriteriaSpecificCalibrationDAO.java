@@ -1,4 +1,4 @@
-// LINT_TAG D64F7C446AA6CC74F428A8F9C2FF5E01C0F40A4CD2C37888C258941C23EFABF2
+// LINT_TAG 3F1743B7BFE087B523BA78FD7E80DD940AC902F5981301D644C4AA7699D01872
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -203,21 +203,26 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         return calCrit;
     }
 
-    public GtCalCriteria getSpecificCalibration(List<String> businessUnits, String critCode) {
+    public GtCalCriteria getSpecificCalibrationByCritCode(List<String> businessUnits, String critCode, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteria.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(critCode)){
-            if(critCode.contains("%") || critCode.contains("_")){
-                cr.add(Restrictions.like("critCode", critCode));
-            }
-            else{
-                cr.add(Restrictions.eq("critCode", critCode));
-            }
-        }
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("toolNum", toolNum));
         logger.log(Level.INFO, "15. About to check gtCalCriteria uniqueness for BU list : "+Arrays.toString(businessUnits.toArray()));
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         logger.log(Level.INFO, "16. Finished checking GtCalCriteria uniqueness :\n"+gtCalCriteria);
+        return gtCalCriteria;
+    }
+    
+    public GtCalCriteria getSpecificCalibrationByCritSn(List<String> businessUnits, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("critSn", critSn));
+        logger.log(Level.INFO, "100. About to check gtCalCriteria uniqueness for BU list : "+Arrays.toString(businessUnits.toArray()));
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        logger.log(Level.INFO, "101. Finished checking GtCalCriteria uniqueness :\n"+gtCalCriteria);
         return gtCalCriteria;
     }
     
