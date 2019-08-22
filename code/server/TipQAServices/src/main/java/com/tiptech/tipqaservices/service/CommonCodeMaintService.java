@@ -1,4 +1,4 @@
-// LINT_TAG A54D86EE769B604C848FB59CD087C8D722FBA83093CDA6D0EC9A333EA732FE20
+// LINT_TAG 525BBB1A9E230F8316AFB78828534420F8D156670D701354B95B8F0D78B7B1B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2881,7 +2881,7 @@ public class CommonCodeMaintService {
             businessUnits.clear();
             businessUnits.add(req.getBusinessUnit());
         }
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritCode(businessUnits, req.getCritCode(), req.getToolNum());
         GtCalCriteria newgtCalCriteria = new GtCalCriteria();
         if(req.isIsNew()) {
             if(!isNull(gtCalCriteria)) {
@@ -2916,7 +2916,7 @@ public class CommonCodeMaintService {
             newgtCalCriteria.getInstMtsn())); 
         }
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
         response.setGtCalCriteria(gtCalCriteria);
         return response;
     }
@@ -4388,7 +4388,7 @@ public class CommonCodeMaintService {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCalCriteria gtCalCriteria = null;
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnit, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
         if(gtCalCriteria == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
