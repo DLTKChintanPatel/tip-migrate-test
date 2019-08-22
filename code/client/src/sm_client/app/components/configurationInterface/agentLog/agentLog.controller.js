@@ -109,6 +109,7 @@ class agentLogController extends configurationInterface {
             let params = {
                 "mrpType":      this.queryData.mrpType,
                 "agentType":    this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
                 "businessUnit": this.queryData.businessUnit
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
