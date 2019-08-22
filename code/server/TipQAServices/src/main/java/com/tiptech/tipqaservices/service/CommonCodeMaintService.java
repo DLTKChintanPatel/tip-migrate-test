@@ -1,4 +1,4 @@
-// LINT_TAG D5BAA1F09438AF30081D0F4A04196DD2C0AE1425BE25E95D6D0ABFAA9F76743B
+// LINT_TAG 6CFDD985F4FB18897F8330687909629D67D3B2EC57F629506688ED2D0AE49EB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2916,7 +2916,7 @@ public class CommonCodeMaintService {
             newgtCalCriteria.getInstMtsn())); 
         }
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
         response.setGtCalCriteria(gtCalCriteria);
         return response;
     }
