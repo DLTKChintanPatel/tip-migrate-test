@@ -1,4 +1,4 @@
-// LINT_TAG CEA69061B35858FB87BAD497038974B767B117AD8E93C8F93DCE318993A45132
+// LINT_TAG 97B7CECAB83D0324D7A09A74B44D302A915217D5B531B5435C11D7FE393B91B9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4531,7 +4531,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     okShopDataCollection() {
-        if (this.isCustomElementEdited || this.isOperationNotesEdited) {
+        //checking whether any custom data calculation segment has unsaved changes
+        let customDataEdited = false;
+        for (let key in this.editCustomDataRow) {
+            if (this.editCustomDataRow[key]) {
+                customDataEdited = true;
+            }
+        }
+        if (this.isCustomElementEdited || this.isOperationNotesEdited || customDataEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
