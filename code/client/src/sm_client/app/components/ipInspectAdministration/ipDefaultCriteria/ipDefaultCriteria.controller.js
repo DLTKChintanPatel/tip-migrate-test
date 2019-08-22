@@ -1,4 +1,4 @@
-// LINT_TAG AD35B0FAAE98276D4ACACA97A1B9042D1836C99EFB3EA6556EA25B2A3D8616D7
+// LINT_TAG C458EF8AC40F76635A715033267A3322C75FEBDBB8B8868B684995A1D0C86812
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,6 +101,9 @@ class IpDefaultCriteriaController extends ComponentController {
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
     }
 
     initAttachmentBars() {
@@ -128,7 +131,7 @@ class IpDefaultCriteriaController extends ComponentController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             "insertFileOnly":         true
         };
 
@@ -142,7 +145,7 @@ class IpDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -642,6 +645,7 @@ class IpDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     //Find Form

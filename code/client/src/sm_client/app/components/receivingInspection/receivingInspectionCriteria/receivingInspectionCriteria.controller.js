@@ -1,4 +1,4 @@
-// LINT_TAG 5B0D88ADF561D2398BBA1F03DF6EDF5736AF217DC4BE8F6D52913BBB8AC10DDC
+// LINT_TAG 9D57088A945540E1A9779FD7C8AFB2787968BA5796B84AF7D460A61ADE47A2E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -518,7 +518,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
-                            e.setValue(args.event.target.value);
+                            e.row.data.measure = args.event.target.value;
+                            self.domain.setFlagChange(true);
+                            self.calculatePassFailQty(e.row.data);
+                            // e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
                                 if (selKey.length) {
                                     var currentKey = selKey[0];
@@ -821,10 +824,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.validatingSkillLevelValue = null;
         this.validatingSKillLevelValueSn = null;
         this.validatedCriteria = validation;
-        let key = `${this.validationData.critCode}:${this.validationData.critSN}`;
+        let key = `${this.validationData.critCode}:${this.validationData.riResultPk}`;
         let mapEntry = {
             "critCode":   this.validationData.critCode,
-            "riResultPk": this.validationData.critSN,
+            "riResultPk": this.validationData.riResultPk,
             "validated":  this.validatedCriteria
         };
         this.validationMap.set(key, mapEntry);

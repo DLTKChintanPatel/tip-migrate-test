@@ -1,4 +1,4 @@
-// LINT_TAG D8F9BE0A47E55140B41DB2313EF87865DFEBFE0DFBFB98D8B3518E6741DC602C
+// LINT_TAG D40595B869BC0AE13B0695987096E5C4578687FD7B9E43854225FC1B224C8DB4
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -130,7 +130,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             "insertFileOnly":         true
         };
 
@@ -144,6 +144,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -203,10 +204,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.ipcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
             this.ipcommoncriteriadomain.deleteDisable = true;
             if ( this.ipcommoncriteriadomain.accessType != "E" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
@@ -218,6 +215,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.createNewDisable = false;
             this.ipcommoncriteriadomain.deleteDisable = false;
         }
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
         this.updateButtons();
     }
 

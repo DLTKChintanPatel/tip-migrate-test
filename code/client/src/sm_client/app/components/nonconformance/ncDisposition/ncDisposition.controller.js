@@ -1,4 +1,4 @@
-// LINT_TAG 7402344C613AB98A3B7499371EFA2F1F01109D6A6135BD3A519045B2ECE930DF
+// LINT_TAG 2B1639D2A148138E43A3EA15F5B696E01A9F68D60928E9BC2BA38611DB57CE73
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -34,6 +34,7 @@ class ncDispositionController extends NonconformanceController {
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.parentScope = $scope.$parent.$parent.vm;
         this.serialAssignGridData = [];
+        this.screenPerm = this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E';
         this.scope = {};
         this.location = $location;
         this.ncLineItem = {};
@@ -82,6 +83,7 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionCodes = [];
         this.isMultipleWorkOrderAttachedWithNC = false;
         this.isMultiWorkWithZeroSplit = false;
+        this.isQtyReadOnly = false;
 
         this.getDefectCodes().then(data => {
             if (data && data.length) {
@@ -161,7 +163,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     updateProcessEnabled () {
-        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD');
+        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T');
     }
 
     loadData ( self ) {
@@ -983,12 +985,11 @@ class ncDispositionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
+
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
-                this.domain.setProcessEnabled( true );
-            } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
-                this.domain.setProcessEnabled( false );
-            }
+            this.updateProcessEnabled();
+        } else {
+            this.domain.setProcessEnabled( false );  
         }
     }
 
@@ -2455,13 +2456,14 @@ class ncDispositionController extends NonconformanceController {
         this.investigationAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
+        this.isQtyReadOnly = true;
     }
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        this.domain.setProcessEnabled( !disabled );
         if (!canEditThisStatus) {
             this.isStatusViewOnly = disabled;
         }
-        this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -2551,7 +2553,7 @@ class ncDispositionController extends NonconformanceController {
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';
         } else {
-            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
@@ -2569,7 +2571,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
-            let canEditThisStatus = this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse ;
+            let canEditThisStatus = (this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse);
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {
@@ -2730,6 +2732,10 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.columns = this.ncDispositionService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -2738,6 +2744,48 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.paging = {
             "pageSize": 10
+        };
+        gridConfig.onCellClick = (e) => {
+            if (e.data  && (this.isQtyReadOnly || this.ncRecord.ncSerials == 'T') ) {
+                e.component.columnOption("quantity", "allowEditing", false);
+            } else if ( e.data ) {
+                e.component.columnOption("quantity", "allowEditing", true);
+            } else {
+                e.component.columnOption("quantity", "allowEditing", false);
+            }
+            e.component.columnOption("serialNumber", "allowEditing", false);
+            e.component.columnOption("lotCode", "allowEditing", false);
+            e.component.columnOption("heatCode", "allowEditing", false);
+            e.component.columnOption("dateCode", "allowEditing", false);
+
+            let recIndex = this.serialAssignGridData.indexOf(e.data);
+            e.component.selectRowsByIndexes(recIndex);
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+            e.cancel = true;
+            if (!e.newData.quantity || e.newData.quantity < 1) {
+                this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                e.component.cancelEditData();
+                this.qtyError = true;
+                return;
+            }
+            // else if (e.newData.quantity > e.oldData.quantity) {
+            //     this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK);
+            //     e.component.cancelEditData();
+            //     this.qtyError = true;
+            //     return;
+            // }
+            else {
+                this.qtyError = false;
+                e.cancel = false;
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            this.saveCancelQtyDisable = false;
+            // this.dataModified();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -2752,6 +2800,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loadSerialAssignGridWithData () {
+        this.saveCancelQtyDisable = true;
         this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         this.serialAssignGridData = [];
     }
@@ -3562,6 +3611,7 @@ class ncDispositionController extends NonconformanceController {
             }
         }
         this.serialAssignGridData = this.assignGridData;
+        this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
@@ -4033,6 +4083,86 @@ class ncDispositionController extends NonconformanceController {
             }
         });
     }
+
+    // Save Serial Grid Qty Edit
+    saveQtyEditClick() {
+        getGridInstance(this.serialAssignGridContainer).saveEditData().then(() =>{
+            if (this.validateQtyForSaving()) {
+                let dataToSave = angular.copy(this.serialAssignGridData);
+                dataToSave.forEach(function(elem) {
+                    elem.transactSn = elem.ncTransactSn;
+                });
+                let params = {
+                    "businessUnit":        this.ncRecord.businessUnit,
+                    "traceGridDataToSave": dataToSave,
+                    "screenName":          "NC_DISP",
+                    "ncLetter":            this.ncLineItem.ncLetter,
+                    "ncsn":                this.ncRecord.ncsn
+                };
+                this.dataService.updateNcTraceQty(params).then(data =>{
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+                        this.saveCancelQtyDisable = true;
+                        this.qtyError = false;
+                        // super.ncDataWasSaved();
+                    } else {
+                        this.saveCancelQtyDisable = true;
+                        this.qtyError = false;
+                        // super.ncDataWasSaved();
+                        this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
+                        this.updateQuantityBasedOnGrid();
+                        this.saveData(false, false);
+                    }
+                });
+            }
+        });
+    }
+
+    cancelQtyEditChanges() {
+        this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+        this.saveCancelQtyDisable = true;
+        this.qtyError = false;
+    }
+
+    validateQtyForSaving() {
+        // if (this.checkUpdatingQty()) {
+        for (let i = 0;i < this.serialAssignGridData.length;i++) {
+            if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
+                this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+                this.saveCancelQtyDisable = true;
+                // super.ncDataWasSaved();
+                return false;
+            } else if (this.qtyError) {
+                this.saveCancelQtyDisable = true;
+                // super.ncDataWasSaved();
+                return false;
+            }
+        }
+        return true;
+
+        // else {
+        //     this.messageDialogBoxService.show(this.vari[0].THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //     this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+        //     this.saveCancelQtyDisable = true;
+        // }
+    }
+
+    // checkUpdatingQty() {
+    //     let createLetterLine = this.ncData.nclines.filter(line => line.ncLetter == this.ncLineItem.ncLetter);
+    //     let createLetterQty = createLetterLine[0].lineQty;
+
+    //     let currentLetterDList = this.ncData.nclinesD.filter(line => line.ncLetter == this.ncLineItem.ncLetter);
+    //     let currentLetterTotalQty = 0;
+    //     for (let i = 0;i < currentLetterDList.length;i++) {
+    //         currentLetterTotalQty = currentLetterTotalQty + currentLetterDList[i].lineQty;
+    //     }
+    //     if (currentLetterTotalQty != createLetterQty) {
+    //         return false;
+    //     }
+    //     return true;
+    // }
 }
 
 export default ncDispositionController;

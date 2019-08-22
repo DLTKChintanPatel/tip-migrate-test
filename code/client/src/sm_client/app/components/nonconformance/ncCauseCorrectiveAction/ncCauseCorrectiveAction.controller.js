@@ -1,4 +1,4 @@
-// LINT_TAG 84460BCCF6455E3D2CC5DB192E679DA08E4D7076330FA2C9619786F4A1B1C56C
+// LINT_TAG 92F0EB5BBC7D790BD6A071F59F7F988E2EB6DE4FF4D4A42EA478C948E6873303
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -21,6 +21,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.loginIdContainer = 'loginIdContainer';
         this.location = $location;
         this.scope = {};
+        this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
@@ -643,10 +644,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        this.domain.setProcessEnabled( !disabled );
         if (!canEditThisStatus) {
             this.isStatusViewOnly = disabled;
         }
-        this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -943,7 +944,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked && this.screenPerm);
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
