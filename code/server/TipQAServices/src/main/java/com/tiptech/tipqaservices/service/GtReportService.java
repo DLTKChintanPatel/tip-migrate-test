@@ -1,4 +1,4 @@
-// LINT_TAG 383D5F4197078165EDCA29F79F1408FB39392B947084193E059E5B6F3C5E57D5
+// LINT_TAG 37F5369A49A28036B0227051B02FEA6A6856E5C62646BEF9464722C4FC9765CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,7 +214,7 @@ public class GtReportService {
                     crit.setPassFailRequired(calHist.getPassFailRequired());
 
                 } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
-                    GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritCode());
+                    GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                     crit.setCritDesc(calHist.getCritDesc());
                     crit.setInstructionMtsn(calHist.getInstMtsn());
                     crit.setSpecMin(calHist.getSpecMin());
