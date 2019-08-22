@@ -1,4 +1,4 @@
-// LINT_TAG 6C3C5537D11925117511E4E82633F797894134601CD8CD1122CF0586E3344C20
+// LINT_TAG F487D960821A87A7EF3C79406BCF116857D7D30DD895A4F6F25F1A593B565AB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3221,31 +3221,31 @@ class AppController extends ComponentController {
                     "name": lang.GENERAL,
                     "li":   [
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCommCrit477'),
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.COMMON_CALIBRATION_PM_CRITERIA,
                             "url":        "app.commoncalibration.commoncalibrationquery",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477.accessType : "N"
                         },
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtDfltCrit477'),
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtDfltCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.DEFAULT_CALIBRATION_PM_CRITERIA,
                             "url":        "app.defaultcalibration.defaultcalibrationdetail",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
                         },
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCommToCrit477'),
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.PROCEDURE_TO_COMMON_RELATION,
                             "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
                         },
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCalCrit477'),
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCalCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
                             "url":        "app.specificcalibration.specificcalibrationquery",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
                         },
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtProgramToLogin476'),
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtProgramToLogin476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
                             "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
