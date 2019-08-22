@@ -1,4 +1,4 @@
-// LINT_TAG 26C6BEB27619E7A7D6A2C5B243D0C68538DC57B23EA562262850A9D1050C206
+// LINT_TAG 9DB806C975A6E06BDF821CDEC39F511BBB1FDC7FEBDACDF07454DF7C3D7AD585
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -490,7 +490,6 @@ public class TemperatureControlledMaterialService {
                 if(transactionOutRecord == null) {
                     continue;
                 }
-                transactionOutRecord.setRStatus("I");
                 transactionOutRecord.setRoomTemperatureExpirationDate(null);
 
                 TcmTransaction transactionRecord = new TcmTransaction();
@@ -502,7 +501,7 @@ public class TemperatureControlledMaterialService {
                 transactionRecord.setInDate(dateUtils.getCurrentDBDate());
                 transactionRecord.setOutDate(transactionOutRecord.getOutDate());
                 transactionRecord.setToolNum(req.getToolNum());
-                transactionRecord.setRStatus("I");
+                transactionRecord.setRStatus("A");
                 transactionRecord.setStorageType(req.getStorageType());
 
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
