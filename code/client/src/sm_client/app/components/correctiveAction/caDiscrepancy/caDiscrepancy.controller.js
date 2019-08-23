@@ -1,4 +1,4 @@
-// LINT_TAG 9749DA029813B6BC9AF91065D239ADD6A0C16D2627148436909D4F1D1FDD9AA5
+// LINT_TAG 71C44F1B77FA5D2D28E83745878CBDE1137EDC3572B9FCA1D1794F56508C4FFD
 
 'use strict';
 import $log from 'hlog';
@@ -872,6 +872,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     angular.element( '#warningMessCaDis' ).modal( 'show' );
                                     resolve(true);
                                 } else {
+                                    if (data.caLineCls) {
+                                        this.domain.caData.caClosure = data.caLineCls;
+                                    }
                                     if (!this.caLineItem.riskInitiated) {
                                         this.caDiscrepancyData.calineD = data.caLineDList;
                                         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
@@ -2058,22 +2061,24 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
-                    this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
-                    let params1 = {
-                        "moduleType":   "CA",
-                        "rStatus":      "A",
-                        "mtsn":         data.calineCls.closureMtsn,
-                        "businessUnit": data.calineCls.businessUnit
-                    };
-                    if ( params1.mtsn != null && params1.mtsn != 0 ) {
-                        this.caDiscrepancyService.getMemoText(params1).then(data1 => {
-                            if ( data1.message ) {
-                                this.$state.go( 'error', { "data": data1.message } );
-                            } else {
-                                this.closureCommentsModel = data1.text;
-                            }
-                        });
+                    if (data && data.calineCls) {
+                        this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                        this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
+                        let params1 = {
+                            "moduleType":   "CA",
+                            "rStatus":      "A",
+                            "mtsn":         data.calineCls.closureMtsn,
+                            "businessUnit": data.calineCls.businessUnit
+                        };
+                        if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                            this.caDiscrepancyService.getMemoText(params1).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.closureCommentsModel = data1.text;
+                                }
+                            });
+                        }
                     }
                 }
             } );

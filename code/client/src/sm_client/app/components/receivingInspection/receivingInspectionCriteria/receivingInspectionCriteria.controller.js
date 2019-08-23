@@ -1,4 +1,4 @@
-// LINT_TAG 6547B511774B9901A53236E1AA71FA18D5CCDB476CD103CFA5ACF7DC5B34F7C
+// LINT_TAG 304D0B2D6DFAA160923C7755E28E6944E5B653A22AE3701D393661356259A0C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -518,7 +518,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
-                            e.setValue(args.event.target.value);
+                            e.row.data.measure = args.event.target.value;
+                            self.domain.setFlagChange(true);
+                            self.calculatePassFailQty(e.row.data);
+                            // e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
                                 if (selKey.length) {
                                     var currentKey = selKey[0];
@@ -2203,7 +2206,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         };
                         if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].measure != null) {
@@ -2266,7 +2269,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         };
                         if (dupRows[j].attribute == "PASS") {
                             dupRows[j].isMeasurementFailed = false;
-                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                            if (!this.isSerialPiecePairMember(failures, pair) && !this.isSerialPiecePairMember(passes, pair)) {
                                 passes.push(pair);
                             }
                         } else if (dupRows[j].attribute == "FAIL") {
@@ -2313,6 +2316,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
         }
         return false;
+    }
+
+    removeSerialPiecePairFromArray(array, pair) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+                array.splice(i, 1);
+                break;
+            }
+        }
     }
 
     isMeasurementPass(measure, specMin, specMax, target, toleranceType) {
