@@ -1,4 +1,4 @@
-// LINT_TAG 6149D5E86835A2CBF4CC477D3E0592D081B42A6FA17FB82127313D0259527313
+// LINT_TAG B2D66BA3B712F3D5FB272D3AA94A6FB852D5816B17DB6D5F3961E9C61EA7C74D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -2086,6 +2087,34 @@ public class AccessControlDAO extends BaseDAO {
         }
         
         return isSuccess;
+    }
+    
+    public List<AcModuleAccess> getAcModuleAccessList(String secGroup, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcModuleAccessList(session, secGroup, busUnit);
+    }
+    
+    public List<AcModuleAccess> getAcModuleAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcModuleAccess> criteria = builder.createQuery(AcModuleAccess.class);
+        Root<AcModuleAccess> root = criteria.from(AcModuleAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("moduleType")),
+            builder.asc(root.get("menuId")),
+            builder.asc(root.get("acGtsn"))
+        );
+        
+        List<AcModuleAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
     
 }

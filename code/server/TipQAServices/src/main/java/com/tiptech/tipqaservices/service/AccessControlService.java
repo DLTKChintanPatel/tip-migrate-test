@@ -1,4 +1,4 @@
-// LINT_TAG 70CEBC9F9C9B10D2EB4D75CAFCBC34F01FD6C443673A1938DA5E1E0D78A172E6
+// LINT_TAG A8A3F687D4243C6771B54F3FA6681EB0631D96F93BBEF1D83EFFAC63D6CE546C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
@@ -101,6 +102,8 @@ import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
+import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
@@ -127,6 +130,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service(value = "AccessControlService")
 @Singleton
@@ -1128,6 +1132,67 @@ public class AccessControlService {
             response.setSuccess(accessControlDAO.saveOrUpdateMotdLastRead(request.getMotdLastRead()));
             response.setMotdLastRead(motdLastRead);
         }
+        return response;
+    }
+    
+    @Transactional
+    public SuccessDTO copyMenuItemAccess(CopyMenuItemAccessRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<AcModuleAccess> sourceList = accessControlDAO.getAcModuleAccessList(session, req.getSourceGroup(), req.getSourceBusUnit());
+        
+        List<AcModuleAccess> targetList = accessControlDAO.getAcModuleAccessList(session, req.getTargetGroup(), req.getTargetBusUnit());
+        
+        AcModuleAccess target = null;
+        AcModuleSortModuleMenuGt comp = new AcModuleSortModuleMenuGt();
+        if (!sourceList.isEmpty()) {
+            String[] exclude = { "acModuleAccessPk", "securityGroup" };
+            int tidx = 0;
+            if ( tidx < targetList.size() ) {
+                target = targetList.get(tidx);
+            } else {
+                target = null;
+            }
+            for ( AcModuleAccess source : sourceList ) {
+                
+                int relate = comp.compare(source, target);
+                
+                if (relate < 0) {
+                    AcModuleAccess newRec = new AcModuleAccess();
+                    PropertyHelper.copyProperties(source, target, exclude);
+                    newRec.setSecurityGroup(req.getTargetGroup());
+                    session.save(newRec);
+                } else if (relate == 0) {
+                    target.setAccessType(source.getAccessType());
+                } else {
+                    while(relate > 0) {
+                        tidx++;
+                        if (tidx < targetList.size()) {
+                            target = targetList.get(tidx);
+                        } else {
+                            target = null;
+                        }
+                        relate = comp.compare(source, target);
+                    }
+                    if (relate == 0) {
+                        target.setAccessType(source.getAccessType());
+                        tidx++;
+                        if (tidx < targetList.size()) {
+                            target = targetList.get(tidx);
+                        } else {
+                            target = null;
+                        }
+                    }
+                }
+                
+            }
+            response.setSuccess(true);
+        } else {
+            response.setSuccess(false);
+        }
+        
         return response;
     }
     
