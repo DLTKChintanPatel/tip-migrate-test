@@ -1,4 +1,4 @@
-// LINT_TAG CEA6BCE2A6AA0B60B57FAD9E374BC44A8C91B6F4CA084FD2B31C5EAE6097FC3C
+// LINT_TAG 3374892D3F7235DEF1C5416021E1EEE0BA5ABA2AE1134BECE6715070F6638FE6
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -442,12 +442,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
-        let gtPwadmin = this.domain.userData.gtData.gtPwadmin || {};
+        let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
         this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
         this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", "F");
-
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

@@ -1,4 +1,4 @@
-// LINT_TAG C33999C295F741837246498EFC94D8056AFD4CFDF9CFDBA8D82385DB86BA40CF
+// LINT_TAG 40F2A5232F74D4EDFFDAC85B5127543263E4E047E4F21B05DFF1C1E02BADA5ED
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -57,7 +57,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
 
         this.activateCal(this);
@@ -110,9 +110,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         self.screenViewOnly = false;
         if (self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
+                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
-                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
+                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;
@@ -273,7 +273,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 if (e.dataField == "attribute" || e.dataField == "operationStatus") {
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
-                            e1.component.open();
+                            if (e1.component.open) {
+                                e1.component.open();
+                            }
                             if (self.domain.gtSelectRow.inspStatus != 'C' && !self.hasTriedValidation(e.row.data.critCode, e.row.data.gtCalResultPk)) {
                                 let params = {
                                     "value":     e.row.data.critCode,
