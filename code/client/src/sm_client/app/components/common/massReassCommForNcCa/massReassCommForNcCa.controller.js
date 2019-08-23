@@ -32,6 +32,7 @@ class MassReassCommForNcCaController {
         this.actionHistText = "";
         this.descText = "";
         this.defaultAssignedTo = "";
+        this.tagType = "I";
     }
 
     isNullOrEmpty(field) {
@@ -227,7 +228,9 @@ class MassReassCommForNcCaController {
             "moduleDescText":     this.descText,
             "actionHistText":     this.actionHistText,
             "recordsToBeUpdated": this.documentsListData,
-            "moduelType":         this.moduelType
+            "moduelType":         this.moduelType,
+            "tagType":            this.tagType,
+            "businessUnit":       this.userData.businessUnit
         };
 
         this.dataService.perfromNcMassReassCommUpdate(params).then(data =>{
