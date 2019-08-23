@@ -176,6 +176,9 @@ import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaRequestObj;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
@@ -3334,4 +3337,48 @@ public class CorrectiveActionService extends BaseDAO {
         }
         return isValid;
     }
+    
+    
+    public void performMassReassCommForCa(MassReassignCommNcCaRequestDTO request, MassReassCommNcCaReesponseDTO response) throws SQLException, Exception{
+        boolean isSuccessFull = false;
+        List<MassReassCommNcCaRequestObj> recsToBeUpdated = request.getRecordsToBeUpdated();
+         for(MassReassCommNcCaRequestObj caRecInfo : recsToBeUpdated){
+            Correct caRecord = correctiveActionDAO.getCaRecords(caRecInfo.getBusinessUnit(), caRecInfo.getCasn());
+            if((!isNullorEmpty(caRecord.getCaWhoResp()) && !isNullorEmpty(caRecInfo.getCaWhoResp()) && !caRecord.getCaWhoResp().equals(caRecInfo.getCaWhoResp())) || (isNullorEmpty(caRecord.getCaWhoResp()) && !isNullorEmpty(caRecInfo.getCaWhoResp()))){
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(caRecInfo.getBusinessUnit());
+                CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+                reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, caRecInfo.getCaWhoResp(), false);
+                updateCa(caRecord, request.getActionHistText());
+            }
+            else{
+                if(!isNullorEmpty(request.getActionHistText())){
+                    agingService.saveAgingInfo("CA", caRecord.getCasn(), caRecord.getCaStatus(), caRecord.getCaStatus(),
+                    caRecord.getCaWhoResp(), caRecord.getCaDeptResp(), caRecord.getCaRev(),
+                    request.getActionHistText(), userInfo.getLoginId(), caRecord.getBusinessUnit());
+                }
+            }
+            if(!isNullorEmpty(request.getModuleDescText())){
+                List<CalineD> calines = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
+                for(CalineD calineD : calines){
+                    String existingMemoText = "";
+                    if(!isNull(calineD.getDiscrepMtsn()) && calineD.getDiscrepMtsn() > 0){
+                        MemoRequestDTO memoReq = new MemoRequestDTO();
+                        memoReq.setBusinessUnit(calineD.getBusinessUnit());
+                        memoReq.setModuleType("CA");
+                        memoReq.setMtsn(calineD.getDiscrepMtsn());
+                        memoReq.setrStatus("A");
+                        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, calineD.getBusinessUnit());
+                        existingMemoText = !isNull(memoRes) ?  memoRes.getText() : "";
+                        existingMemoText = existingMemoText.concat("\n \n");
+                    }
+                    existingMemoText = existingMemoText.concat(request.getModuleDescText());
+                    calineD.setDiscrepMtsn(memoService.saveMemo("CA", calineD.getBusinessUnit(), existingMemoText, calineD.getDiscrepMtsn()));
+                    correctiveActionDAO.updateCalineD(calineD);
+                }
+            }
+        }
+        isSuccessFull = true;
+        response.setIsSuccessful(isSuccessFull);
+    }
+
 }
