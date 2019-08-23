@@ -5888,7 +5888,8 @@ public class NonconformanceService {
             }
             if(!isNullorEmpty(request.getModuleDescText())){
                 List<Ncline> ncLines = nonconformanceDAO.getNclines(ncRecInfo.getNcsn(), ncRecInfo.getBusinessUnit());
-                for(Ncline ncLine : ncLines){
+                if(!isNull(ncLines) && !ncLines.isEmpty()){
+                    Ncline ncLine = ncLines.get(0);
                     String existingMemoText = "";
                     if(!isNull(ncLine.getNclineMtsn()) && ncLine.getNclineMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -5905,6 +5906,7 @@ public class NonconformanceService {
                     nonconformanceDAO.updateNcLine(ncLine);
                 }
             }
+            recordLockingService.unLockRecord(ncRecord.getNcsn(), "NC", userInfo.getLoginId(), ncRecord.getBusinessUnit());
         }
         isSuccessFull = true;
         response.setIsSuccessful(isSuccessFull);

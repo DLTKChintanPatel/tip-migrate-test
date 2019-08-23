@@ -963,6 +963,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria ca = session.createCriteria(CalineD.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
+        ca.addOrder(Order.asc("caLetter"));
         List<CalineD> calineDList = (List<CalineD>) ca.list();
         return calineDList;
     }

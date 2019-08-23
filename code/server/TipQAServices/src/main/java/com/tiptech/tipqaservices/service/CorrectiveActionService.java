@@ -3359,7 +3359,8 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if(!isNullorEmpty(request.getModuleDescText())){
                 List<CalineD> calines = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
-                for(CalineD calineD : calines){
+                if(!isNull(calines) && !calines.isEmpty()){
+                    CalineD calineD = calines.get(0);
                     String existingMemoText = "";
                     if(!isNull(calineD.getDiscrepMtsn()) && calineD.getDiscrepMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -3376,6 +3377,7 @@ public class CorrectiveActionService extends BaseDAO {
                     correctiveActionDAO.updateCalineD(calineD);
                 }
             }
+            recordLockingService.unLockRecord(caRecord.getCasn(), "CA", userInfo.getLoginId(), caRecord.getBusinessUnit());
         }
         isSuccessFull = true;
         response.setIsSuccessful(isSuccessFull);
