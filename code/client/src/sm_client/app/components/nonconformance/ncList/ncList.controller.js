@@ -5,6 +5,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
+import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
@@ -644,6 +645,13 @@ class NcListController extends NonconformanceController {
         return false;
     }
 
+    massCommentsReassignEnable() {
+        if (this.domain.pwAdmin.allowMassComments == 'T') {
+            return true;
+        }
+        return false;
+    }
+
     /**
      * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
      * once a security group setup is added for this purpose.
@@ -832,6 +840,56 @@ class NcListController extends NonconformanceController {
             }
         }
     }
+
+    openMassCommentReass() {
+        this.findFormLoaded.massReassComm = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+            if (selectRows.length > 0) {
+                let selectedRowData = [];
+                this.paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
+                for (let i = 0;i < selectRows.length;i++) {
+                    let rec = {
+                        "ncNumber":     selectRows[i].ncNumber,
+                        "ncsn":         selectRows[i].ncsn,
+                        "ncStatus":     selectRows[i].ncStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "ncWhoResp":    selectRows[i].ncWhoResp
+                    };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].ncsn,
+                        "moduleCode":   "NC",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
+                }
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(this.paramsForRecLock);
+                openMassReassCommForNcCa(this, "NC", selectedRowData);
+            }
+        }, 0);
+    }
+
+    cancelMassReassComm() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.dataService.massLockRecords(this.paramsForRecLock);
+    }
+
+    // massReassCommSuccessNc(updatedRecords) {
+    //     // let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+    //     // for (let i = 0; i < selectRows.length;i++) {
+    //     //     let recordList = updatedRecords.filter(row => row.ncsn == selectRows[i].ncsn);
+    //     //     selectRows[i].ncWhoResp = recordList[0].ncWhoResp;
+    //     // }
+    //     this.warningMessage = this.vari[0].MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
+    //     angular.element("#warningMessNcList").modal("show");
+    // }
 }
 
 export default NcListController;

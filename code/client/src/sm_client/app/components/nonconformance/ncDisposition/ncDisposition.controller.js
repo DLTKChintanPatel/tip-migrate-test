@@ -2770,6 +2770,11 @@ class ncDispositionController extends NonconformanceController {
                 e.component.cancelEditData();
                 this.qtyError = true;
                 return;
+            } else if (e.newData.quantity > this.ncRecord.ncQtyNc) {
+                this.messageDialogBoxService.show(this.vari[0].QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                e.component.cancelEditData();
+                this.qtyError = true;
+                return;
             }
             // else if (e.newData.quantity > e.oldData.quantity) {
             //     this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK);
