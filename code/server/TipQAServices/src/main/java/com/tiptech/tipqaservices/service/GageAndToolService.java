@@ -1,4 +1,4 @@
-// LINT_TAG 73008ACA6B564D2F018F07484BC4AA6D0E1C57F24D0581B5D55D9B2EEEC32203
+// LINT_TAG FD1CA62D2AD00FCDFF3FC190F12E14A86D60F15F270CFE85D5BF671488A1BB35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2363,7 +2363,7 @@ public class GageAndToolService {
             if(isNullorEmpty(failureType) && isNullorEmpty(listOfFailedTools)){
                 for(String tool : toolMap.keySet()){
                     GtMaster gtMaster = toolMap.get(tool);
-                    if(EnumTypes.GT_RECORD_TYPE.CALIBRATION.equals(inspType)){
+                    if(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString().equals(inspType)){
                         if(!isNull(gtMaster.getCalDueDate()) && gtMaster.getCalDueDate().before(today)){
                             if(listOfFailedTools.length() == 0){
                                 listOfFailedTools = listOfFailedTools + tool;
@@ -2482,7 +2482,7 @@ public class GageAndToolService {
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
-                if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION)){
+                if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
                     if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
                         Date baseDate = null;
@@ -2718,7 +2718,7 @@ public class GageAndToolService {
         for(GtResultToolUsage record: toolUsageList){
             GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, record.getToolNum());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : null);
-            if(inspType.equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION)){
+            if(inspType.equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                 if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equals(gtMaster.getFrequencyType())){
                     gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
                     gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
