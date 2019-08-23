@@ -2559,7 +2559,11 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            e.component.selectRowsByIndexes( 0 );
+            var dataGrid = getGridInstance(this.serialAssignGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
         };
         gridConfig.onCellClick = (e) => {
             if (e.data && (this.isQtyReadOnly || this.ncRecord.ncSerials == 'T') ) {

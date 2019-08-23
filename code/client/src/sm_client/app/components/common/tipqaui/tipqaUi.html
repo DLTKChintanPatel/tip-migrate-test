@@ -201,6 +201,15 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'QBinputUpper'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-12">
+			<label ng-if="vm.element.showLabel">{{vm.lang[vm.element.displayLabelID]}}</label>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" maxlength="{{vm.element.maxlength}}" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="none" capitalize="true"/>
+		</div>
+	</div>
+</div>
+
 <div ng-if="vm.element.elementType == 'QBfindtext'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
