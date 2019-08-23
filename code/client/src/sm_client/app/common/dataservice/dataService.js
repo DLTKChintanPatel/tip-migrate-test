@@ -7765,7 +7765,7 @@ class DataService {
     getMotdLastRead(params) {
         return this.doPut('/getMotdLastRead', params);
     }
-    
+
     massUpdateInventoryList(params) {
         return this.doPut('tcm/massUpdateInventoryList', params);
     }
@@ -7784,6 +7784,10 @@ class DataService {
 
     updateNcTraceQty(params) {
         return this.doPut("nc/updateNcTraceQty", params);
+    }
+
+    perfromNcMassReassCommUpdate(params) {
+        return this.doPut("cm/performMassReassCommForNcCa", params);
     }
 
     static factory($q, $http, restService) {

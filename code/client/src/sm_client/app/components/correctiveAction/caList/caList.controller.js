@@ -4,6 +4,7 @@ import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
+import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
@@ -526,6 +527,34 @@ class CaListController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    openMassCommentReass() {
+        this.findFormLoaded.massReassComm = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
+            if (selectRows.length > 0) {
+                let selectedRowData = [];
+                for (let i = 0;i < selectRows.length;i++) {
+                    let rec = {
+                        "caNumber":     selectRows[i].caNumber,
+                        "casn":         selectRows[i].casn,
+                        "caStatus":     selectRows[i].caStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "caWhoResp":    selectRows[i].caWhoResp
+                    };
+                    selectedRowData.push(rec);
+                }
+                openMassReassCommForNcCa(this, "CA", selectedRowData);
+            }
+        }, 0);
+    }
+
+    massCommentsReassignEnable() {
+        if (this.domain.caPwadmin.allowMassComments == 'T') {
+            return true;
+        }
+        return false;
     }
 }
 
