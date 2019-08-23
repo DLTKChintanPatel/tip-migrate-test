@@ -1411,6 +1411,7 @@ public class CorrectiveActionService extends BaseDAO {
                 }
             }
         }
+        response.setCaLineCls(calineClsDAO.getCaClosureForCa(req.getBusinessUnit(), req.getCasn()));
         response.setCaLineDList(calineDListResponse);
         return response;
     }

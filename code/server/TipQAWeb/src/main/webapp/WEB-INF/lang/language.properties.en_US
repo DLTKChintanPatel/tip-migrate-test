@@ -8273,6 +8273,7 @@ QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY = Quantity cannot be greater t
 
 THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER = The Sum of Disposition Quantities for current letter must be equal to create qty for this letter.
 QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT = The Quantity Nonconforming for a defect line cannot exceed the Total Nonconforming for the Document.
+ENTER_SUPPLIER=Please enter Supplier
 
 NC_MASS_COMMENT_REASSIGN = Nonconformance Mass Comment Reassign
 CA_MASS_COMMENT_REASSIGN = Corrective Action Mass Comment Reassign
