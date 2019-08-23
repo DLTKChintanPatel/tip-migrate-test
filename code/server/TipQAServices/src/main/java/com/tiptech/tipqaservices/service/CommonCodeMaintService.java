@@ -1,4 +1,4 @@
-// LINT_TAG 525BBB1A9E230F8316AFB78828534420F8D156670D701354B95B8F0D78B7B1B5
+// LINT_TAG FB59146645C639FD24507DBDDCA4D6D01198970790429D44295AECD3500A6D58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3408,6 +3408,10 @@ public class CommonCodeMaintService {
             response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn(), true));
         }
        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GOperationStatus> olist = gOperationStatusDAO.getOperationStatusList(businessUnitList, "GT");
+        response.setOperationStatusList(olist);
+        
         return response;
     }
     
@@ -3500,7 +3504,7 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
                 } else {
                 crit.setInstructionText( "" );
             }
