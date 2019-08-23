@@ -1,4 +1,4 @@
-// LINT_TAG 1ADE13B9708285C479505A420661828AD43F62F6745F89E1A5A8F026E966042A
+// LINT_TAG 7C55F2709BFC2994A2B3BFC64EAB894DE7B30D7992423EBD0D64BD007AE44C7F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,9 +23,9 @@ class GtProcessController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
-        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
-            this.domain.userData = angular.copy(this.userData);
-        }
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
 
         this.activate();
     }

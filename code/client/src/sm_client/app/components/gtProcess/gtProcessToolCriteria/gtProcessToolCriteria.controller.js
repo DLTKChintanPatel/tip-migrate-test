@@ -1,4 +1,4 @@
-// LINT_TAG C33999C295F741837246498EFC94D8056AFD4CFDF9CFDBA8D82385DB86BA40CF
+// LINT_TAG 15DBC90AF97FEBF496D23CAC6569F4967F58A46FB068370604BFA9BBE67AAF3F
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -57,7 +57,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
 
         this.activateCal(this);
@@ -110,9 +110,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         self.screenViewOnly = false;
         if (self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
+                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
-                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
+                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;

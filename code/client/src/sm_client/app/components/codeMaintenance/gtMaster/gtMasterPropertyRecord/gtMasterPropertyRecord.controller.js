@@ -1,4 +1,4 @@
-// LINT_TAG E1DD07195041AAB84AE48A6CF1F33DA003D7D9061468274C0CA24F052BE0A14F
+// LINT_TAG 8EC6D7D921AEBAC6A96EBE67668BCD43E3AE3DB1E64460670167EE366EA758A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -406,7 +406,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
     }
 
     enableDisableFields() {
-        let gtPwadmin =  this.domain.userData.gtData.gtPwadmin || {};
+        let gtPwadmin =  this.userData.gtData.gtPwadmin || {};
         let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
         let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
         this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
