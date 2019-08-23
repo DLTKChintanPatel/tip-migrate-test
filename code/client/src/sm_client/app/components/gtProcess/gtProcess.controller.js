@@ -1,4 +1,4 @@
-// LINT_TAG 7C55F2709BFC2994A2B3BFC64EAB894DE7B30D7992423EBD0D64BD007AE44C7F
+// LINT_TAG 136A9550BA31489988CC626270695592E0D9A4B38268458F1A83F375642C9B78
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -169,6 +169,7 @@ class GtProcessController extends ComponentController {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;
                     self.domain.setToolCriteria(data.data.toolCriteria);
+                    self.domain.setOperationStatusList(data.data.operationStatusList);
                     this.domain.gtSelectRow.inspStatus = "S";
                     this.domain.gtSelectRow.gtsn = crit.gtsn;
                     //this.navigateToState('app.gtprocess.gtprocessident');
@@ -512,6 +513,7 @@ class GtProcessController extends ComponentController {
 
                     //self.domain.toolCriteria = data.data.toolCriteria;
                     self.domain.setToolCriteria(data.data.toolCriteria);
+                    self.domain.setOperationStatusList(data.data.operationStatusList);
                     // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                     self.scope.$broadcast('GT_PROCESS_CHANGED');
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 40F2A5232F74D4EDFFDAC85B5127543263E4E047E4F21B05DFF1C1E02BADA5ED
+// LINT_TAG 223F7248791057544F900245AD9713A12C694A367B124D412922F615A32CF53C
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -244,6 +244,13 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             { "key": '', "value": '' } ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
+                    };
+                }
+                if (col.dataField === 'operationStatus') {
+                    col.lookup = {
+                        "dataSource":  self.domain.operationStatusList,
+                        "valueExpr":   'statusCode',
+                        "displayExpr": 'statusCode'
                     };
                 }
             } );
