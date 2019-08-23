@@ -535,6 +535,11 @@ class CaListController extends CorrectiveActionController {
             let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
+                let paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
                 for (let i = 0;i < selectRows.length;i++) {
                     let rec = {
                         "caNumber":     selectRows[i].caNumber,
@@ -543,8 +548,17 @@ class CaListController extends CorrectiveActionController {
                         "businessUnit": selectRows[i].businessUnit,
                         "caWhoResp":    selectRows[i].caWhoResp
                     };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].casn,
+                        "moduleCode":   "CA",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
                     selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
                 }
+                paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(paramsForRecLock);
                 openMassReassCommForNcCa(this, "CA", selectedRowData);
             }
         }, 0);

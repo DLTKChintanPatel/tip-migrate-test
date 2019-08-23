@@ -7790,6 +7790,10 @@ class DataService {
         return this.doPut("cm/performMassReassCommForNcCa", params);
     }
 
+    massLockRecords(params) {
+        return this.doPut("/performMassRecordLock", params, true);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

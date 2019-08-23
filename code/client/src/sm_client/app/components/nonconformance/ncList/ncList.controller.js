@@ -847,6 +847,11 @@ class NcListController extends NonconformanceController {
             let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
+                let paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
                 for (let i = 0;i < selectRows.length;i++) {
                     let rec = {
                         "ncNumber":     selectRows[i].ncNumber,
@@ -855,8 +860,17 @@ class NcListController extends NonconformanceController {
                         "businessUnit": selectRows[i].businessUnit,
                         "ncWhoResp":    selectRows[i].ncWhoResp
                     };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].ncsn,
+                        "moduleCode":   "NC",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
                     selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
                 }
+                paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(paramsForRecLock);
                 openMassReassCommForNcCa(this, "NC", selectedRowData);
             }
         }, 0);
