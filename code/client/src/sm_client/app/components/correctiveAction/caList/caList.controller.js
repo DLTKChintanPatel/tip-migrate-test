@@ -535,7 +535,7 @@ class CaListController extends CorrectiveActionController {
             let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
-                let paramsForRecLock = {
+                this.paramsForRecLock = {
                     "recordLokingList": [],
                     "operationType":    "LOCK"
                 };
@@ -557,11 +557,16 @@ class CaListController extends CorrectiveActionController {
                     selectedRowData.push(rec);
                     recListForLockingRecord.push(rec2);
                 }
-                paramsForRecLock.recordLokingList = recListForLockingRecord;
-                this.dataService.massLockRecords(paramsForRecLock);
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(this.paramsForRecLock);
                 openMassReassCommForNcCa(this, "CA", selectedRowData);
             }
         }, 0);
+    }
+
+    cancelMassReassComm() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.dataService.massLockRecords(this.paramsForRecLock);
     }
 
     massCommentsReassignEnable() {

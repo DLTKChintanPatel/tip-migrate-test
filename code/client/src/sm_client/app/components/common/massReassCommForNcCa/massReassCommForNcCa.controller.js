@@ -29,6 +29,9 @@ class MassReassCommForNcCaController {
         this.moduleDescLable = this.moduelType === "NC" ? this.vari[0].NC_DESC : this.vari[0].CA_DESC;
         this.defaultAllAssignedToLbl = this.vari[0].DEFAULT_ALL_ASSIGNED_TO;
         this.clearCommentLbl = this.vari[0].CLEAR_COMMENT;
+        this.actionHistText = "";
+        this.descText = "";
+        this.defaultAssignedTo = "";
     }
 
     isNullOrEmpty(field) {
@@ -142,8 +145,11 @@ class MassReassCommForNcCaController {
                         }
                         d.reject();
                     } else {
-                        e.key.assignTo = e.newData.assignTo;
-                        this.isModified = true;
+                        if (this.moduelType == "NC") {
+                            e.key.ncWhoResp = e.newData.ncWhoResp;
+                        } else if (this.moduelType == "CA") {
+                            e.key.caWhoResp = e.newData.caWhoResp;
+                        }
                         d.resolve();
                     }
                 } );
@@ -239,6 +245,10 @@ class MassReassCommForNcCaController {
         });
     }
 
+    cancelMassReassComm() {
+        parentScope.cancelMassReassComm();
+    }
+
     clearComments() {
         this.descText = "";
         this.actionHistText = "";
@@ -310,7 +320,7 @@ class MassReassCommForNcCaController {
     getApprovalLoginIdsListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = [];
-        gridConfig.columns = this.getApprovalIdsListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getApprovalLoginIdsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -407,7 +417,7 @@ export function openMassReassCommForNcCa(pageScope, moduleType, selectedRecs) {
     angular.element('#massReassCommModal').modal('show');
     parentScope = pageScope;
     currentScope.moduelType = moduleType;
-    currentScope.documentsListData = selectedRecs;
+    currentScope.documentsListData = selectedRecs || [];
     currentScope.initialize();
 }
 
