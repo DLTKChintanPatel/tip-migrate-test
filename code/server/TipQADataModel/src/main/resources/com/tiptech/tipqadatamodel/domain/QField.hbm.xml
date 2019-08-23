@@ -64,5 +64,10 @@ Contributor(s):
                 <comment>table.column of db field</comment>
             </column>
         </property>
+        <property name="forceUpper" type="string">
+            <column length="1" name="FORCE_UPPER">
+                <comment>T/F flag to indicate if text values should be forced to uppercase</comment>
+            </column>
+        </property>
     </class>
 </hibernate-mapping>

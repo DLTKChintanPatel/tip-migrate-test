@@ -1,4 +1,4 @@
-// LINT_TAG D84ABD987A1EE20483AA471C243E8CEEE9E633DAA4C15C9FFC256173A9CC345A
+// LINT_TAG 981A92827A2802DC0A37871F45181FE8A730E9D298E6BE4B23B8A4591267F24A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class QField extends DomainBase {
     private String groupingKey;
     private String qOpGroupName;
     private String dbField;
+    private String forceUpper;
     
     public QField() {
     }
@@ -72,9 +73,17 @@ public class QField extends DomainBase {
         this.dbField = dbField;
     }
 
+    public String getForceUpper() {
+        return forceUpper;
+    }
+
+    public void setForceUpper(String forceUpper) {
+        this.forceUpper = forceUpper;
+    }
+
     @Override
     public String toString() {
-        return "QField{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", dbField=" + dbField + '}';
+        return "QField{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", dbField=" + dbField + ", forceUpper=" + forceUpper + '}';
     }
     
     
