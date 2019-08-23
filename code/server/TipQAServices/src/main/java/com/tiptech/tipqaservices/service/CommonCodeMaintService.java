@@ -1,4 +1,4 @@
-// LINT_TAG 6CFDD985F4FB18897F8330687909629D67D3B2EC57F629506688ED2D0AE49EB5
+// LINT_TAG 525BBB1A9E230F8316AFB78828534420F8D156670D701354B95B8F0D78B7B1B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,6 +531,8 @@ import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
@@ -875,6 +877,12 @@ public class CommonCodeMaintService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
     
     
     @Transactional
@@ -5345,6 +5353,23 @@ public class CommonCodeMaintService {
             AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
             response.setExportClassificationRecord(exportClassificationRecord);
         }
+        return response;
+    }
+    
+    public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
+        MassReassCommNcCaReesponseDTO response = new MassReassCommNcCaReesponseDTO();
+        switch(request.getModuelType()){
+            case "NC":
+                nonconformanceService.performMassReassCommForNc(request, response);
+                break;
+            case "CA":
+                correctiveActionService.performMassReassCommForCa(request, response);
+                break;
+            default:
+                response.setMessage("UNSUPPORTED_MODULE_TYPE");
+                break;
+        }
+        
         return response;
     }
 }

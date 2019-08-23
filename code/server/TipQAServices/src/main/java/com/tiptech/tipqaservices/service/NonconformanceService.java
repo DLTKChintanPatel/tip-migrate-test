@@ -152,6 +152,9 @@ import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaRequestObj;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
@@ -5864,5 +5867,48 @@ public class NonconformanceService {
             }
         });
         return response;
+    }
+    
+    public void performMassReassCommForNc(MassReassignCommNcCaRequestDTO request, MassReassCommNcCaReesponseDTO response) throws SQLException, Exception{
+        boolean isSuccessFull = false;
+        List<MassReassCommNcCaRequestObj> recsToBeUpdated = request.getRecordsToBeUpdated();
+         for(MassReassCommNcCaRequestObj ncRecInfo : recsToBeUpdated){
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncRecInfo.getNcNumber(), ncRecInfo.getBusinessUnit());
+            if((!isNullorEmpty(ncRecord.getNcWhoResp()) && !isNullorEmpty(ncRecInfo.getNcWhoResp()) && !ncRecord.getNcWhoResp().equals(ncRecInfo.getNcWhoResp())) || (isNullorEmpty(ncRecord.getNcWhoResp()) && !isNullorEmpty(ncRecInfo.getNcWhoResp()))){
+                NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+                reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, ncRecInfo.getNcWhoResp(), "");
+                updateNc(ncRecord, request.getActionHistText(), true, "REASSIGN");
+            }
+            else{
+                if(!isNullorEmpty(request.getActionHistText())){
+                    agingService.saveAgingInfo("NC", ncRecord.getNcsn(), ncRecord.getNcStatus(), ncRecord.getNcStatus(),
+                        ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
+                        request.getActionHistText(), userInfo.getLoginId(), ncRecord.getBusinessUnit());
+                }
+            }
+            if(!isNullorEmpty(request.getModuleDescText())){
+                List<Ncline> ncLines = nonconformanceDAO.getNclines(ncRecInfo.getNcsn(), ncRecInfo.getBusinessUnit());
+                if(!isNull(ncLines) && !ncLines.isEmpty()){
+                    Ncline ncLine = ncLines.get(0);
+                    String existingMemoText = "";
+                    if(!isNull(ncLine.getNclineMtsn()) && ncLine.getNclineMtsn() > 0){
+                        MemoRequestDTO memoReq = new MemoRequestDTO();
+                        memoReq.setBusinessUnit(ncLine.getBusinessUnit());
+                        memoReq.setModuleType("NC");
+                        memoReq.setMtsn(ncLine.getNclineMtsn());
+                        memoReq.setrStatus("A");
+                        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, ncLine.getBusinessUnit());
+                        existingMemoText = !isNull(memoRes) ?  memoRes.getText() : "";
+                        existingMemoText = existingMemoText.concat("\n \n");
+                    }
+                    existingMemoText = existingMemoText.concat(request.getModuleDescText());
+                    ncLine.setNclineMtsn(memoService.saveMemo("NC", ncLine.getBusinessUnit(), existingMemoText, ncLine.getNclineMtsn()));
+                    nonconformanceDAO.updateNcLine(ncLine);
+                }
+            }
+            recordLockingService.unLockRecord(ncRecord.getNcsn(), "NC", userInfo.getLoginId(), ncRecord.getBusinessUnit());
+        }
+        isSuccessFull = true;
+        response.setIsSuccessful(isSuccessFull);
     }
 }

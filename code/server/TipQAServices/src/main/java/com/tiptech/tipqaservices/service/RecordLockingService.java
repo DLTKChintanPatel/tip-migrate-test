@@ -10,8 +10,10 @@ import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.dto.TimeTrackingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.MassRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
@@ -199,4 +201,28 @@ public class RecordLockingService {
         }
         return response;
     }
+    
+    public RecordLockingResponseDTO performMassRecordLock(MassRecordLockRequestDTO request) throws Exception{
+        RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+        List<RecordLockingRequestDTO> recordLockingList = request.getRecordLokingList();
+        if("LOCK".equals(request.getOperationType())){
+            for(RecordLockingRequestDTO recordLockInfo : recordLockingList){
+                lockRecord(recordLockInfo.getLockSN(), recordLockInfo.getModuleCode(), recordLockInfo.getLoginId(), recordLockInfo.getBusinessUnit(), false);
+            }
+            response.setSuccess(true);
+        }
+        else if("UNLOCK".equals(request.getOperationType())){
+            for(RecordLockingRequestDTO recordLockInfo : recordLockingList){
+                unLockRecord(recordLockInfo.getLockSN(), recordLockInfo.getModuleCode(), recordLockInfo.getLoginId(), recordLockInfo.getBusinessUnit());
+            }
+            response.setSuccess(true);
+        }
+        else{
+            response.setMessage("UNSUPPORTED_OPERATION");
+            response.setSuccess(false);
+        }
+        
+        return response;
+    }
+    
 }
