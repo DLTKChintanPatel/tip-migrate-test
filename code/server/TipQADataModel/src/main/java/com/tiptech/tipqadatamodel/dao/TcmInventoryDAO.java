@@ -1,4 +1,4 @@
-// LINT_TAG 25A9533875E8006E02A17A94596FD1E14C8515EF552C51214758292E663F32BE
+// LINT_TAG ED27CF898EDA2AC4A793FD0C7130B894BF761E797E238F12948687682F62C346
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -629,7 +629,6 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
         } else {
             sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID = :elementId");
-            sql.append("       AND ((IM_MATERIAL_ALLOCATION.IS_CURED = 'F') OR (IM_MATERIAL_ALLOCATION.IS_CURED IS NULL)) ");
         }
 
         Session session = sessionFactory.getCurrentSession();
