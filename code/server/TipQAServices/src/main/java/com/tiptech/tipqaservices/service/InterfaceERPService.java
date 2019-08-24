@@ -1,4 +1,4 @@
-// LINT_TAG 743D1FA5B839CDFB71928C56E7A970B021100D1B168220A75A0EB4A7F28AA672
+// LINT_TAG D0A7FB69744F072DA245191DE678A23EA8A6E9100E374BCA9C6C27A65D3F563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,23 +56,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType());
 
-        // 3 time while loop, how to determine connection is not available, and how to reconnect
-        int reConnectTry = 0;
-        boolean canOpen = false;
-        while (reConnectTry < 3) {
-            SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            canOpen = canConnectionOpen(sessionFactory, agentInfo);
-            if (canOpen) {
-                break;
-            }
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Trying To Reconnect");
-            Thread.sleep(5000);
-            reConnectTry++;
-        }
-        if (!canOpen) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to host database. Tried 3 times");
+
+        boolean canOpenHostConnection = tryToConnectHost(agentInfo);
+
+        if (!canOpenHostConnection) {
             return false;
         }
 
@@ -90,6 +77,30 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
 
         return response;
+    }
+
+    private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
+        // 3 time while loop, how to determine connection is not available, and how to reconnect
+        int reConnectTry = 0;
+        boolean canOpen = false;
+        while (reConnectTry < 3) {
+            SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            canOpen = canConnectionOpen(sessionFactory, agentInfo);
+            if (canOpen) {
+                break;
+            }
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not Connect to host database. Trying To Reconnect");
+            Thread.sleep(5000);
+            reConnectTry++;
+        }
+
+        if (!canOpen) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Cant not Connect to host database. Tried 3 times");
+        }
+
+        return canOpen;
     }
 
     private Boolean canConnectionOpen(SessionFactory sessionFactory, AgentInfoDTO agentInfo) {
@@ -208,7 +219,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		case OPERATION:
+		        case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
