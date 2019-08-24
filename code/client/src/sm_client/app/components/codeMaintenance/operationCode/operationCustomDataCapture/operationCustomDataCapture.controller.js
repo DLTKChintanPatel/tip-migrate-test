@@ -1,4 +1,4 @@
-// LINT_TAG 64A176FB560662C48D781C4A966950FD4F5BAF7A50300100297FC18060BD373B
+// LINT_TAG A44F818E7F540A0675741F08D7A96DA5A91F66EFB5769F2382A7ADD83EF562E4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -332,6 +332,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
+            'cancel':      ".unsortable",
             "stop":        () => {
                 this.dataModified();
             }
@@ -1028,7 +1029,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
         };
-        
+
         gridConfig['filterRow'] = {
             "visible": false
         };
