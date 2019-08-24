@@ -116,6 +116,7 @@ class DMTypeController extends ComponentController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.edited = false;
                 }
             }
         });

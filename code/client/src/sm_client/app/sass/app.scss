@@ -4347,7 +4347,10 @@ input[type=checkbox], input[type=radio] {
   background-color: #364150;
   color: #BFC1C5;}
  
-  
+  #accordion > li > a, .white-bg{
+    background-color: white;
+    color: black
+}
 
 
 /* custom code started */

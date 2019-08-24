@@ -8,17 +8,45 @@ import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStorin
 class MotdListController extends MotdController {
     constructor (dataService, motdDomain, motdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super("motdList", motdListService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
-
+        this.scope = $scope;
+        this.$state = $state;
         this.motdListService = motdListService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.motdListGridContainer = this.enums.MOTD_LIST_GRID_CONTAINER;
+        this.motdListGridGenericName = this.enums.MOTD_LIST_GRID_GENERIC_NAME;
+        //this.motdGridConfig = this.getGridConfig(this);
+        let self = this;
 
-        this.motdGridContainer = this.enums.MOTD_LIST_GRID_CONTAINER;
-        this.motdGenericName = this.enums.MOTD_LIST_GRID_GENERIC_NAME;
-        this.motdGridConfig = this.getGridConfig(this);
+        this.motdListGridData = [];
+
+        $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
+            self.changeSelectedRow();
+        });
+
+        $scope.$on('DELETE_DATA', function (event, arg) {
+            self.loadData();
+            self.changeSelectedRow();
+        });
 
         this.domain.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.domain.motdListGridData,
+            "store":    this.domain.originalGridData.slice(),
             "paginate": false
         } );
+        this.loadData();
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.motdListGridContainer);
+        dataGrid.selectRows(this.domain.selectedRow, false);
+    }
+
+    loadData() {
+        if (this.domain.originalGridData) {
+            this.motdListGridData = this.domain.originalGridData;
+        } else {
+            this.motdListGridData = [];
+        }
+        this.motdGridConfig = this.getGridConfig(this);
     }
 
     clearQuery() {
@@ -43,13 +71,32 @@ class MotdListController extends MotdController {
     //     });
     // }
 
+    loadMotdMemo() {
+        if (this.domain.selectedRow && this.domain.selectedRow.motdMtsn != null && this.domain.selectedRow.motdMtsn != 0) {
+            let motdTextParams = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedRow.motdMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.motdListService.getMemoText( motdTextParams )
+                .then( data => {
+                    this.domain.selectedRow.motdTextUpdated = false;
+                    this.domain.selectedRow.motdCommentText = data.text;
+                    //this.domain.preserveSelectedRow.motdCommentText = data.text;
+                } );
+        }
+    }
+
     getGridConfig(self) {
         $log.info("getGridConfig");
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.motdListService.getMotdListColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            enabled: true
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -65,45 +112,49 @@ class MotdListController extends MotdController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.motdGridContainer );
+            var dataGrid = getGridInstance( this.motdListGridContainer );
 
-            let filter = dataGrid.getCombinedFilter();
-            $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+             let filter = dataGrid.getCombinedFilter();
+             $log.info( 'filter', filter );
+             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-            var lastSelectedRow = self.domain.selectedRow;
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
-                e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
+            if (this.domain.originalGridData.length > 0) {
+                var lastSelectedRow = self.domain.selectedRow;
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes( 0 );
-                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
-                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.currentRecordIndex = 0;
+                    if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
+                        self.domain.currentRecordIndex = 0;
+                    }
+                } else if ( lastSelectedRow ) {
+                    e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
                 }
-            } else if ( lastSelectedRow ) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
-                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
-            }
 
-            this.domain.mapSource.filter( filter ? filter : null );
-            this.domain.mapSource.sort( sortOptions ? sortOptions : null );
+                if (lastSelectedRow) {
+                    this.loadMotdMemo();
+                }
 
-            this.domain.currentGridResults = this.domain.mapSource.store()._array;
+                 this.domain.mapSource.filter( filter ? filter : null );
+                 this.domain.mapSource.sort( sortOptions ? sortOptions : null );
 
-            if ( filter || sortOptions ) {
-                this.domain.mapSource.load()
-                    .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
-                        self.domain.currentGridResults = items;
-                        if ( !self.firstLoad ) {
-                            self.domain.currentRecordIndex = 0;
-                            self.domain.selectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
-                            self.changeSelectedRow();
-                        } else {
-                            self.firstLoad = false;
-                        }
-                    } );
+                 this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
+
+                if ( filter || sortOptions ) {
+                    this.domain.mapSource.load()
+                        .done( function ( items ) {
+                            $log.info( 'My filtered datasource', items );
+                            self.domain.currentMotdGridResults = items;
+                            if ( !self.firstLoad ) {
+                                self.domain.currentRecordIndex = 0;
+                                self.domain.selectedRow = self.domain.currentMotdGridResults[self.domain.currentRecordIndex];
+                                self.changeSelectedRow();
+                            } else {
+                                self.firstLoad = false;
+                            }
+                        } );
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -120,15 +171,10 @@ class MotdListController extends MotdController {
                 this.$state.go("app.motd.motddetail");
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.motdGridContainer, this.motdGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.motdGridContainer, this.motdGenericName, this.motdGridConfig, this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( this, this.motdListGridContainer, this.motdListGridGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.motdListGridContainer, this.motdListGridGenericName, this.gridConfigList, this.vari[0] );
 
         return gridConfig;
-    }
-
-    changeSelectedRow () {
-        let dataGrid = getGridInstance( this.motdGridContainer );
-        dataGrid.selectRows( [ this.domain.selectedRow ], false );
     }
 }
 

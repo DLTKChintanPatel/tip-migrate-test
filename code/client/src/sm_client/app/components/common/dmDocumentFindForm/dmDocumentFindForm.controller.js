@@ -1,4 +1,4 @@
-// LINT_TAG 271E0CA6D96E1AA687479308A19F079679F494136040991A6FC408C0B8983627
+// LINT_TAG BA88C58FEB0EFDB79470A6B5F976D61EC32CF1DD11CB547E39FCE3C7D4A24DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -167,7 +167,7 @@ class DmDocumentFindFormController extends ComponentController {
         $log.info( "clickDmDocumentOkFunction" );
         let dataGrid = getGridInstance( this.dmDocumentListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.showDmDocumentFindForm = false;
+        angular.element('#dmDocumentFindFormModal').modal('hide');
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         if ( selectedRows && selectedRows.length > 0 ) {
@@ -176,7 +176,7 @@ class DmDocumentFindFormController extends ComponentController {
     }
 
     dmDocumentGridClickCancel () {
-        this.showDmDocumentFindForm = false;
+        angular.element('#dmDocumentFindFormModal').modal('hide');
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         // angular.element( '#DmDocumentFind' ).modal( 'hide' );
@@ -197,7 +197,7 @@ class DmDocumentFindFormController extends ComponentController {
 }
 
 export function openDmDocumentFindForm ( pageScope, findFillInTemplates ) {
-    dmTemp.showDmDocumentFindForm = true;
+    angular.element('#dmDocumentFindFormModal').modal('show');
     dmTemp.findDmDocumentQuery = true;
     dmTemp.findDmDocumentQueryResult = false;
     dmTemp.findFillInTemplates = findFillInTemplates;

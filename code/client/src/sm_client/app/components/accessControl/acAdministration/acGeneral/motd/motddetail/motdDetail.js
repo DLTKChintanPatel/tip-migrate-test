@@ -8,17 +8,18 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import motdDetailComponent from './motdDetail.component';
 import motdDetailService from './motdDetail.svc';
+import motdPopUp from '../motdPopUp/motdPopUp';
 
 let motdDetail = angular.module('motdDetail', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', motdPopUp.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.motd.motddetail', {
-                url: '/motddetail',
-                template: '<motddetail></motddetail>'
+                "url":      '/motddetail',
+                "template": '<motddetail></motddetail>'
             });
     })
 .directive('motddetail', motdDetailComponent)

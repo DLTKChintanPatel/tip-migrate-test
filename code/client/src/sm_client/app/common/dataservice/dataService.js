@@ -1,4 +1,4 @@
-// LINT_TAG AC41E234476072DA488F95076A6BE6EA5BA28583D25C9AD5A3C86BB2FCF98DD5
+// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4381,6 +4381,14 @@ class DataService {
         return this.doPut('ri/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/saveData', params);
+    }
+
     //Data segments
     findCustomElement(params) {
         return this.doPut('dataCapture/findElements', params);
@@ -7746,6 +7754,18 @@ class DataService {
         return this.doPut('/getMotdQueryResult', params);
     }
 
+    saveOrUpdateMotd(params) {
+        return this.doPut("saveOrUpdateMotd", params);
+    }
+
+    deleteMotd(params) {
+        return this.doPut("deleteMotd", params);
+    }
+
+    getMotdLastRead(params) {
+        return this.doPut('/getMotdLastRead', params);
+    }
+
     massUpdateInventoryList(params) {
         return this.doPut('tcm/massUpdateInventoryList', params);
     }
@@ -7756,6 +7776,22 @@ class DataService {
 
     saveCa6MPopupData(params) {
         return this.doPut("ca/saveCa6MPopupData", params);
+    }
+
+    performSplitTraceability(params) {
+        return this.doPut("nc/performSplitTraceability", params);
+    }
+
+    updateNcTraceQty(params) {
+        return this.doPut("nc/updateNcTraceQty", params);
+    }
+
+    perfromNcMassReassCommUpdate(params) {
+        return this.doPut("cm/performMassReassCommForNcCa", params);
+    }
+
+    massLockRecords(params) {
+        return this.doPut("/performMassRecordLock", params, true);
     }
 
     static factory($q, $http, restService) {

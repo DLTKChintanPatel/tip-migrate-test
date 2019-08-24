@@ -1,4 +1,4 @@
-// LINT_TAG D115B0529E78847C207E39652448129664FFD57E6247D919801961546678818F
+// LINT_TAG C458EF8AC40F76635A715033267A3322C75FEBDBB8B8868B684995A1D0C86812
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,6 +101,9 @@ class IpDefaultCriteriaController extends ComponentController {
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
     }
 
     initAttachmentBars() {
@@ -128,7 +131,7 @@ class IpDefaultCriteriaController extends ComponentController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             "insertFileOnly":         true
         };
 
@@ -142,7 +145,7 @@ class IpDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -327,19 +330,21 @@ class IpDefaultCriteriaController extends ComponentController {
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
                 this.generateElementArrayFromObjects(this.skillLevelList, this.skillLevelElementArrayList, "skillLevel");
                 this.generateElementArrayFromObjects(this.defectLocationList, this.defectLocationElementArrayList, "defectLocation");
-                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode");
+                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", false);
                 deferred.resolve();
             }
         });
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName) {
-        if (objectArrayToBeConverted) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
+        if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push("");
-            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
+            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
         }
     }
@@ -601,6 +606,10 @@ class IpDefaultCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             if (this.critRecord.planCode == 'F') {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
@@ -611,6 +620,14 @@ class IpDefaultCriteriaController extends ComponentController {
             isValid = false;
         }
         return isValid;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.critRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.critRecord.planCode == 'F' || this.critRecord.planCode == '%') && (!this.critRecord.percentQty || this.critRecord.percentQty < 1 || Math.ceil(this.critRecord.percentQty) != this.critRecord.percentQty);
     }
 
     visibleAttachmentSaveEvent(attachmentGrp) {
@@ -628,6 +645,7 @@ class IpDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     //Find Form

@@ -1,4 +1,4 @@
-// LINT_TAG E6E439C17A31B75F25172380950E082CF0053DD9EA80EA8655CB372BD202034A
+// LINT_TAG 92023567905EDC2263D9E0D0DC32CFE9BDB60073623FDC0F22D2091D494CDF23
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -150,6 +150,7 @@ class SpecificCalibrationController extends ComponentController {
     deleteDataFromDb () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
+                "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };

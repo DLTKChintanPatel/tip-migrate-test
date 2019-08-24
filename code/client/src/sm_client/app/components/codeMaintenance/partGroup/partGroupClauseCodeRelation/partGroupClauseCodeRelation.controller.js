@@ -1,4 +1,4 @@
-// LINT_TAG 47EBC4DF1629EDD6C54ACFF52025C95094D8CD256045EFDCE5F9EA404F95AC9A
+// LINT_TAG 7A6C63B01F2C5612BC2E3BB6DF99313382354C635BA9F965342AB02EDF1A67D
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -67,8 +67,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadPartGroupClauseCodeRelationList();

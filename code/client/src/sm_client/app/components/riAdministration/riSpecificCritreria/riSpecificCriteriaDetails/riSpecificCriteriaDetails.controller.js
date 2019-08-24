@@ -1,4 +1,4 @@
-// LINT_TAG 8B088274DE6969D8B1F3CADBFF970D1ACBA6117D04829C023792511F802779F9
+// LINT_TAG 353CC98751430E0A3EAAC3748ED5184480D10EB63EDBAD2DE47B6E828C24AF62
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -360,7 +360,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.critRecord && this.critRecord.planCode) {
                     this.getInspectionLevelListByPlanCode();
@@ -647,11 +647,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push({ "value": '', "label": '' });
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
@@ -660,7 +662,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 }
             } else {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push( "" );
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }

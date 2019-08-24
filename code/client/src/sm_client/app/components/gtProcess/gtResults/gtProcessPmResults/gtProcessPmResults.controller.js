@@ -1,4 +1,4 @@
-// LINT_TAG BCE8DCED8611D3C40518641D16508EAD2B720A03FCB729E4FA55654D7AD1E5AE
+// LINT_TAG 72A0ABAC23542EEEB3DE083FECCEF6A97968F895300FCC7008EAA6B2BCA32EBC
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -75,7 +75,7 @@ class GtProcessPmResultsController extends GtResultController {
         });
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DA1AB1C2CAEB89F5AF7FDE7D6997996F09CA778037CF8E175776764324E35E33
+// LINT_TAG D40595B869BC0AE13B0695987096E5C4578687FD7B9E43854225FC1B224C8DB4
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -130,7 +130,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             "insertFileOnly":         true
         };
 
@@ -144,6 +144,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -203,10 +204,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.ipcommoncriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
             this.ipcommoncriteriadomain.deleteDisable = true;
             if ( this.ipcommoncriteriadomain.accessType != "E" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
@@ -218,6 +215,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.createNewDisable = false;
             this.ipcommoncriteriadomain.deleteDisable = false;
         }
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
         this.updateButtons();
     }
 
@@ -346,7 +350,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
                 this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
@@ -564,10 +568,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push( "" );
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }

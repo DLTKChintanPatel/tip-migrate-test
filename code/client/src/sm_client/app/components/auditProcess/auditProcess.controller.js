@@ -528,6 +528,10 @@ class AuditProcessController extends ComponentController {
         this.scope.$broadcast('AM_INITIATE');
     }
 
+    clickPreviewCrit() {
+        this.scope.$broadcast('AM_PREVIEW');
+    }
+
     viewReassignButton() {
         let canView = false;
         if (this.$state.current.name == 'app.auditprocess.auditlist') {
