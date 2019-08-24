@@ -1,4 +1,4 @@
-// LINT_TAG 3B17616296CBFD1532E1345BEC64689EB29A0A402C7B1C5317ABB49BEFF2AF51
+// LINT_TAG 570B1BFEDF84BF88171382695D881873B26C4688FDE944C174A007FF7B11B004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -340,8 +340,9 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
         this.toolNum = toolNum;
     }
 
-
-
-    
+    @Override
+    public String toString() {
+        return "GtProcCalibResultsResponseDTO{" + "gtsn=" + gtsn + ", startDate=" + startDate + ", completeDate=" + completeDate + ", calDueDate=" + calDueDate + ", nextCalDate=" + nextCalDate + ", endLogin=" + endLogin + ", supplier=" + supplier + ", siteCode=" + siteCode + ", calComplete=" + calComplete + ", pmComplete=" + pmComplete + ", cirtificateNumber=" + cirtificateNumber + ", calibrationCost=" + calibrationCost + ", calibWithAdj=" + calibWithAdj + ", ncNumber=" + ncNumber + ", ncStatus=" + ncStatus + ", passOrFail=" + passOrFail + ", calRecMtsn=" + calRecMtsn + ", attachmentGrp=" + attachmentGrp + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", calStatus=" + calStatus + ", ncsn=" + ncsn + ", toolNum=" + toolNum + ", frequency=" + frequency + ", frequencyType=" + frequencyType + ", toolStatus=" + toolStatus + ", locationCode=" + locationCode + ", gtMasterRec=" + gtMasterRec + ", statusList=" + statusList + '}';
+    }
     
 }

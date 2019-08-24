@@ -53,7 +53,25 @@ public class SmCreateOrUpdateRequestDTO {
     private String fromHost;
     private boolean manageSupplierBySiteCode;
     private String defaultSiteCode;
-   
+    private BigDecimal VPercentGoal;
+    private BigDecimal VNumberGoal;
+
+    public BigDecimal getVPercentGoal() {
+        return VPercentGoal;
+    }
+
+    public void setVPercentGoal(BigDecimal VPercentGoal) {
+        this.VPercentGoal = VPercentGoal;
+    }
+
+    public BigDecimal getVNumberGoal() {
+        return VNumberGoal;
+    }
+
+    public void setVNumberGoal(BigDecimal VNumberGoal) {
+        this.VNumberGoal = VNumberGoal;
+    }
+
 
     public String getLoginId() {
         return loginId;

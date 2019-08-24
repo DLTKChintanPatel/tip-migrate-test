@@ -1,4 +1,4 @@
-// LINT_TAG 5D9E4BF818F8602D643A84134B0350F65978263BE2CE0CFCAD00E6DDF52EB37F
+// LINT_TAG FA2C2EC349A04074BFF2F0B9677358558302893CF04F0AA45323A97EDFB20515
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -6,9 +6,12 @@ import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
-
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -30,6 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger(GtCalCriteriaSpecificCalibrationDAO.class);	
+        
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -164,12 +169,12 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
 
     }
     
-    public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, String critCode) {
+    public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, long critSn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteriahst.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("critSn", critSn));
         //snippet to get the latest revision from history table
         /*List<GtCommCritHist> gtCommCritHist = (List<GtCommCritHist>) cr.list();
         if (gtCommCritHist != null && !gtCommCritHist.isEmpty()) {
@@ -178,7 +183,9 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             return null;
 
         }*/
+        logger.log(Level.INFO, "11. About to check GtCalCriteriahst uniqueness");
         GtCalCriteriahst calCrit = (GtCalCriteriahst) cr.uniqueResult();
+        logger.log(Level.INFO, "12. Finished checking GtCalCriteriahst uniqueness :\n"+calCrit);
         return calCrit;
     }
     
@@ -190,23 +197,32 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.addOrder(Order.desc("critRev"));
         cr.setMaxResults(1);
+        logger.log(Level.INFO, "13. About to check GtCalCriteriahst uniqueness for BU list : "+Arrays.toString(businessUnitList.toArray()));
         GtCalCriteriahst calCrit = (GtCalCriteriahst) cr.uniqueResult();
+        logger.log(Level.INFO, "14. Finished checking GtCalCriteriahst uniqueness :\n"+calCrit);
         return calCrit;
     }
 
-    public GtCalCriteria getSpecificCalibration(List<String> businessUnits, String critCode) {
+    public GtCalCriteria getSpecificCalibrationByCritCode(List<String> businessUnits, String critCode, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteria.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(critCode)){
-            if(critCode.contains("%") || critCode.contains("_")){
-                cr.add(Restrictions.like("critCode", critCode));
-            }
-            else{
-                cr.add(Restrictions.eq("critCode", critCode));
-            }
-        }
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        logger.log(Level.INFO, "15. About to check gtCalCriteria uniqueness for BU list : "+Arrays.toString(businessUnits.toArray()));
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        logger.log(Level.INFO, "16. Finished checking GtCalCriteria uniqueness :\n"+gtCalCriteria);
+        return gtCalCriteria;
+    }
+    
+    public GtCalCriteria getSpecificCalibrationByCritSn(List<String> businessUnits, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteria.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("critSn", critSn));
+        logger.log(Level.INFO, "100. About to check gtCalCriteria uniqueness for BU list : "+Arrays.toString(businessUnits.toArray()));
+        GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        logger.log(Level.INFO, "101. Finished checking GtCalCriteria uniqueness :\n"+gtCalCriteria);
         return gtCalCriteria;
     }
     
@@ -216,7 +232,9 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         cr.add(Restrictions.like("businessUnit", businessUnits));
         cr.add(Restrictions.like("toolNum", "DFLT"));
         cr.add(Restrictions.like("critCode", "DFLT"));
+        logger.log(Level.INFO, "17. About to check default gtCalCriteria uniqueness for BU: "+businessUnits);
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
+        logger.log(Level.INFO, "18. Finished checking default GtCalCriteria uniqueness");
         return gtCalCriteria;
     }
 

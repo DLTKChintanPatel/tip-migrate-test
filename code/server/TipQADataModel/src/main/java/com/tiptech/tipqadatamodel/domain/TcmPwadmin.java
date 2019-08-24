@@ -12,8 +12,8 @@ public class TcmPwadmin extends DomainBase {
     private String allowPreReleaseCheckOut;
     private String allowInventoryItemSplit;
     private String allowTransAllocLabWork;
-//    private String allowEntryShelflifeExpdate;
-//    private String allowEntryRemRoomMins;
+    private String allowEntryShelflifeExpdate;
+    private String allowEntryRemRoomMins;
 
     public TcmPwadmin() {
     }
@@ -105,21 +105,23 @@ public class TcmPwadmin extends DomainBase {
         this.allowTransAllocLabWork = allowTransAllocLabWork;
     }
 
-//    public String getAllowEntryRemRoomMins() {
-//        return allowEntryRemRoomMins;
-//    }
-//
-//    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
-//        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
-//    }
+    public String getAllowEntryShelflifeExpdate() {
+        return allowEntryShelflifeExpdate;
+    }
 
-//    public String getAllowEntryShelflifeExpdate() {
-//        return allowEntryShelflifeExpdate;
-//    }
-//
-//    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
-//        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
-//    }
+    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
+        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
+    }
+
+    public String getAllowEntryRemRoomMins() {
+        return allowEntryRemRoomMins;
+    }
+
+    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
+        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+    }
+
+  
     
     
 

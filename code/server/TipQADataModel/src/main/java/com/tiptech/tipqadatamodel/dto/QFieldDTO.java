@@ -1,3 +1,4 @@
+// LINT_TAG EA2C6FDA3D2FA9EC44FCB6CFE9190698F3D029AA02296FF8D9D24F7F09934EC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class QFieldDTO {
     private String qOpGroupName;
     private String mruName;
     private String modalName;
+    private boolean forceUpper;
 
     public QFieldDTO () {
     }
@@ -69,9 +71,17 @@ public class QFieldDTO {
         this.modalName = modalName;
     }
 
+    public boolean getForceUpper() {
+        return forceUpper;
+    }
+
+    public void setForceUpper(boolean forceUpper) {
+        this.forceUpper = forceUpper;
+    }
+
     @Override
     public String toString() {
-        return "QFieldDTO{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", mruName=" + mruName + ", modalName=" + modalName + '}';
+        return "QFieldDTO{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", mruName=" + mruName + ", modalName=" + modalName + ", forceUpper=" + forceUpper + '}';
     }
     
 

@@ -1,4 +1,4 @@
-// LINT_TAG 62FFA8BCCCED4E4955C0C4858B6C8122B77DF619E567B569AC94BE66B7E089F4
+// LINT_TAG 4167C7D49DB7B5D59BB38879073E8437B2ADA620BFA0A39F6D4A8D53AA999A35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GtCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -38,6 +39,9 @@ public class SkillValidationService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private GtCriteriaDAO gtCriteriaDAO;
         
     @Autowired
     private UserInfo userInfo;
@@ -62,6 +66,9 @@ public class SkillValidationService {
             case "ipCriteria":
                 skillList = ipCriteriaSkillValidation(req.getValueSn(), req.getValue(), req.getBusinessUnit());
                 break;
+            case "gtCriteria":
+                skillList = gtCriteriaSkillValidation(req.getValueSn(), req.getValue(), req.getBusinessUnit());
+                break;
             default:
                 response.setMessage("NO_VALID_TYPE");
         }
@@ -78,6 +85,11 @@ public class SkillValidationService {
     
     private List<UserSkillLevelAccessInfo> ipCriteriaSkillValidation(Long valueSn, String value, String businessUnit) throws SQLException{
         List<UserSkillLevelAccessInfo> skillList = criteriaDAO.getIpRequiredSkillLevelList(value, valueSn, businessUnitService.getChildrenOrParentBusinessUnits(businessUnit), userInfo.getLoginId());
+        return skillList;
+    }
+    
+    private List<UserSkillLevelAccessInfo> gtCriteriaSkillValidation(Long valueSn, String value, String businessUnit) throws SQLException{
+        List<UserSkillLevelAccessInfo> skillList = gtCriteriaDAO.getGtRequiredSkillLevelList(value, valueSn, businessUnitService.getChildrenOrParentBusinessUnits(businessUnit), userInfo.getLoginId());
         return skillList;
     }
     
