@@ -9,8 +9,8 @@
                 </button>
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button> -->
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button> -->
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || !vm.hasCurrentSkillValidationPassed()" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.gtRecordToolsClick()" data-toggle="modal" data-target="#gtProcessRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
             </div>
         </div>
@@ -78,7 +78,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="criteriaResultContainer">
-                        <div id="resultMemo" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.resultText" style="overflow:auto;height:200px"></div>
+                        <div id="resultMemo" contenteditable="{{vm.hasCurrentSkillValidationPassed()}}" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.resultText" style="overflow:auto;height:200px"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -293,3 +293,4 @@
 <tipmemotextfindform lang="vm.vari[0]" pagescope="vm"></tipmemotextfindform>
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>

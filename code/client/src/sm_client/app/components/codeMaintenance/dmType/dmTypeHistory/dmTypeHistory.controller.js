@@ -1,4 +1,4 @@
-// LINT_TAG 9C83801C2D853223FE9D97B6B77E748604F58E095DDE7C59A46FD17745598A66
+// LINT_TAG 17BD3A175C3ACB73E47BEBB705F30547CCC8F32C2A671EBAB2F320886BBDEA2
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../dmType.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ncTypeSetupHistoryController extends ncTypeSetupController {
-    constructor(dmTypeHistoryService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncTypeSetupHistory', dataService, dmtypedomain, dmTypeHistoryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeHistoryService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('ncTypeSetupHistory', dataService, dmtypedomain, dmTypeHistoryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -41,37 +41,36 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             self.loadDmTypeHistory();
         });
-
     }
 
     loadDmTypeHistory() {
         let params = {
-            businessUnit: this.domain.dmType.businessUnit,
-            dmType: this.domain.dmType.dmTypeCode,
-            getDmTypeFromHist:true
-        }
+            "businessUnit":      this.domain.dmType.businessUnit,
+            "dmType":            this.domain.dmType.dmTypeCode,
+            "getDmTypeFromHist": true
+        };
         this.dataService.getDmTypeHistoryList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message
+                this.warningMessage = data.data.message;
                 angular.element("#warningMess").modal("show");
             } else {
-                this.dmTypeHistoryList = data.data.dmTypeHistList ? data.data.dmTypeHistList : []
+                this.dmTypeHistoryList = data.data.dmTypeHistList ? data.data.dmTypeHistList : [];
             }
-        })
+        });
     }
 
     initAttachmentBars() {
         this.commentAttachmentSetting = {
-            "isViewOnly": true,
-            "moduleType": "DM",
+            "isViewOnly":          true,
+            "moduleType":          "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-        }
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+        };
 
         this.setupAttachBars(this.commentAttachmentSetting);
     }
@@ -114,11 +113,11 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.loadHistoryData(e.data);
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.dmTypeListGridContainer, self.dmTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.dmTypeListGridContainer, self.dmTypeListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 
@@ -133,9 +132,9 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         $('#commentsText').attr('contenteditable', false);
         if (data && data.commentsMtsn > 0) {
             let memoRequestDto = {
-                "moduleType": "DM",
-                "rStatus": "I",
-                "mtsn": data.commentsMtsn,
+                "moduleType":   "DM",
+                "rStatus":      "I",
+                "mtsn":         data.commentsMtsn,
                 "businessUnit": data.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -146,12 +145,10 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             } else {
                 $("#commentsText").html("");
             }
-        }
-        else {
+        } else {
             $("#commentsText").html("");
         }
     }
-
 }
 
 export default ncTypeSetupHistoryController;

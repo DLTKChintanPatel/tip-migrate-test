@@ -45,6 +45,7 @@
     </h4>
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToModule()" ng-if="vm.domain.allowPreviousModule">{{vm.vari[0].DONE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCa()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showCaSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
@@ -55,7 +56,9 @@
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.canumber}}</span></p>
+            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.casn}}</span></p>
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
+            <p>{{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.caRev}}</span></p>
             <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.caStatus}}</span></p>
             <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy()"></i></p>
             <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
@@ -306,6 +309,6 @@
 
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
 <tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>

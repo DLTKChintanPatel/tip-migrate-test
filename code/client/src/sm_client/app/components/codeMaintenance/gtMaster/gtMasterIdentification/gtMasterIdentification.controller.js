@@ -30,8 +30,9 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
-            this.gtType = gttypedomain.gtType;
+            // this.gtType = gttypedomain.gtType;
         } else {
+            this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
         }
 
@@ -43,6 +44,7 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.populateCodes();
             self.updateViews(self);
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -653,21 +655,27 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtType = {};
+        if (this.gttypedomain && this.$state.current.name.includes('gttypeuiconfig')) {
+            gtType = this.gttypedomain.gtType;
+        } else {
+            gtType = this.gtType;
+        }
         if (this.domain.newRecord) {
             let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") ? "T" : "F";
             this.setElementState("toolNum", isToolReadyOnly, "O", "T");
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", this.gttypedomain.gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", this.gttypedomain.gtType.calStdValidate, "F");
-        this.setElementState("category", "F", this.gttypedomain.gtType.categoryValidate, "F");
-        this.setElementState("fedSupplyCode", "F", this.gttypedomain.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("fedSupplyClass", "F", this.gttypedomain.gtType.fedSupplyClassValidate, "F");
-        this.setElementState("manufacturer", "F", this.gttypedomain.gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", this.gttypedomain.gtType.toolClassValidate, "F");
-        this.setElementState("poNumber", "F", this.gttypedomain.gtType.poValidate, "F");
-        this.setElementState("partNumber", "F", this.gttypedomain.gtType.pnValidate, "F");
+        this.setElementState("location", "F", gtType.locValidate, "F");
+        this.setElementState("toolNum", "F", gtType.calStdValidate, "F");
+        this.setElementState("category", "F", gtType.categoryValidate, "F");
+        this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
+        this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
+        this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
+        this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
+        this.setElementState("poNumber", "F", gtType.poValidate, "F");
+        this.setElementState("partNumber", "F", gtType.pnValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -679,7 +687,7 @@ class GTMasterIdentificationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
+        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.location.validationType;
         self.gttypedomain.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
         self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
         self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
@@ -755,10 +763,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "stockRoom",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "custodian",
@@ -919,10 +927,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "locationCmnts",
@@ -1818,7 +1826,6 @@ class GTMasterIdentificationController extends GTMasterController {
 
     /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
     bindDataToScreen(self) {
-        self.populateCodes();
         // getDefaultContacts
         if (self.userData.restrictSupplier) {
             self.domain.gtMaster.businessUnit = self.userData.businessUnit;
@@ -1849,6 +1856,7 @@ class GTMasterIdentificationController extends GTMasterController {
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
         }
+        self.populateCodes();
         self.formatDate(self);
         self.loadUILayout(self);
     }
@@ -1879,23 +1887,7 @@ class GTMasterIdentificationController extends GTMasterController {
             return;
         }
         let self = this;
-        if (!this.domain.gtLocations) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "status":       "A"
-            };
-            this.dataService.listStockRoomLocation(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessGTMasterIdentification').modal('show');
-                } else {
-                    this.domain.gtLocations = data.data.gtLocationList;
-                    this.domain.gtMaster.gtLocations = data.data.gtLocationList;
-                }
-            });
-        } else {
-            this.domain.gtMaster.gtLocations = this.domain.gtLocations;
-        }
+        this.getStockRoomLocationsList();
 
         if (!this.domain.gtCategoryList) {
             let params = {
@@ -1922,6 +1914,30 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
+    }
+
+    getStockRoomLocationsList() {
+        if (this.domain.gtMaster.stockRoom) {
+            if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "status":       "A",
+                    "stockRoom":    this.domain.gtMaster.stockRoom,
+                    "gtype":        this.domain.gtMaster.gtype
+                };
+                this.dataService.listStockRoomLocation(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.gtLocations = data.data.gtLocationList;
+                        this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    }
+                });
+            } else {
+                this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+            }
+        }
     }
 
     getCurrentDate() {

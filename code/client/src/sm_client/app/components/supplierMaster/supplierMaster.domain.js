@@ -1,32 +1,32 @@
-// LINT_TAG 85D0616DBAAF0938356070A7A277B6461B3EF15B65AFC91FA35C80322128AF1B
+// LINT_TAG 9C4546CD22E5C9281C7ED395AD2AE7CFE0FE80E338A86511E2DF722E48858748
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class SupplierMasterDomain {
-    constructor(){
-        AP.set(this,{});
-         this.smResults = {};
-         this.smRecords = {};
-         this.smPwadmin = {};
-         this.dmPwadmin = {};
-         this.supplierList = [];
-         this.query = "";
-         this.siteCodes = null;
-         this.currentSiteCode = null;
-         this.smRatingHistory = {};
-         this.supplierSelected = true;
-         this.supplierReadOnly = false;
-         this.rwChange = false;
-         this.dataEdited = false;
-         this.isCreating = false;
+    constructor() {
+        AP.set(this, {});
+        this.smResults = {};
+        this.smRecords = {};
+        this.smPwadmin = {};
+        this.dmPwadmin = {};
+        this.supplierList = [];
+        this.query = "";
+        this.siteCodes = null;
+        this.currentSiteCode = null;
+        this.smRatingHistory = {};
+        this.supplierSelected = true;
+        this.supplierReadOnly = false;
+        this.rwChange = false;
+        this.dataEdited = false;
+        this.isCreating = false;
     }
 
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
     }
 
-    getSupplierList(){
+    getSupplierList() {
         return this.supplierList;
     }
 
@@ -58,15 +58,15 @@ class SupplierMasterDomain {
         this.setSmRatingHistory({});
     }
 
-    dumpToLog(){
-        $log.info('apDomain ',AP.get(this));
+    dumpToLog() {
+        $log.info('apDomain ', AP.get(this));
     }
 
     setSmPwadmin(smPwadmin) {
         this.smPwadmin = smPwadmin;
     }
 
-    getSmPwadmin(){
+    getSmPwadmin() {
         return this.smPwadmin;
     }
 
@@ -74,11 +74,11 @@ class SupplierMasterDomain {
         this.smResults = smList;
     }
 
-    getSMList(){
+    getSMList() {
         return this.smResults;
     }
 
-    setDomainData(result){
+    setDomainData(result) {
         this.smRecords = result;
     }
 
@@ -86,12 +86,12 @@ class SupplierMasterDomain {
         this.smRecords.smTypes = smType;
     }
 
-    getDomainData(){
+    getDomainData() {
         return this.smRecords;
     }
 
-    setSmRecord(smRecord){
-        if(!this.smRecords){
+    setSmRecord(smRecord) {
+        if (!this.smRecords) {
             this.smRecords = {};
         }
         this.siteCodes = null;
@@ -100,8 +100,8 @@ class SupplierMasterDomain {
         this.smRatingHistory = {};
     }
 
-    getSmRecord(){
-        if(!this.smRecords){
+    getSmRecord() {
+        if (!this.smRecords) {
             this.smRecords = {};
         }
         return this.smRecords.smResults;
@@ -111,23 +111,23 @@ class SupplierMasterDomain {
         this.query = query;
     }
 
-    getQuery(){
+    getQuery() {
         return this.query;
     }
 
-    getSiteCodeList(){
+    getSiteCodeList() {
         return this.siteCodes;
     }
 
-    setSiteCodeList(siteCodes){
+    setSiteCodeList(siteCodes) {
         this.siteCodes = siteCodes;
     }
 
-    getCurrentSiteCode(){
+    getCurrentSiteCode() {
         return this.currentSiteCode;
     }
 
-    setCurrentSiteCode(currentSiteCode){
+    setCurrentSiteCode(currentSiteCode) {
         this.currentSiteCode = currentSiteCode;
     }
 
@@ -138,12 +138,12 @@ class SupplierMasterDomain {
     getSmRatingHistory() {
         return this.smRatingHistory;
     }
-    
-    getCurrentSupplier(){
+
+    getCurrentSupplier() {
         return this.currentSupplier;
     }
 
-    setCurrentSupplier(currentSupplier){
+    setCurrentSupplier(currentSupplier) {
         this.currentSupplier = currentSupplier;
         this.setCurrentSupplierNumber(this.currentSupplier.supplier);
         this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
@@ -174,7 +174,6 @@ class SupplierMasterDomain {
     getDmPwadmin () {
         return this.dmPwadmin;
     }
-
 
     static factory () {
         return new SupplierMasterDomain();

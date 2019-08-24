@@ -1,4 +1,4 @@
-// LINT_TAG 28E2EA40CD586AA40AF8C352EC1441FB491A4D36D2BCA8994B31D22065D4FCFF
+// LINT_TAG E5FA03DF326E518CB0C3BCF37F7CFEF5A3EC8E9663E666510B4D630C3C58D88F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -615,8 +615,7 @@ class DmParentDocumentController extends dmEvaluationController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            'useDmTemplate':       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.commentAttachmentSetting);
     }
@@ -1037,7 +1036,8 @@ class DmParentDocumentController extends dmEvaluationController {
     viewDocFamily() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "showAll":      true
         };
 
         this.dataService.getDMFamilyViewerList(params)

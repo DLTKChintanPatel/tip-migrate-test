@@ -1,4 +1,4 @@
-// LINT_TAG 5E244F841F09DF9253EF8D2C3911F0BBE9AFF6C4482CC70CA3B69F00F564E589
+// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -588,8 +588,8 @@ class DataService {
         return this.doPut('dm/applyTemplate', params);
     }
 
-    findDmTemplateList(params) {
-        return this.doPut('find/dmTemplates', params);
+    findDmDocumentList(params) {
+        return this.doPut('find/dmDocuments', params);
     }
 
     getIpInspectionDetails(qryParms) {
@@ -3229,6 +3229,10 @@ class DataService {
         return this.doPut('/supplierMaster/getSiteDetails', params);
     }
 
+    getSiteDetailsList(params) {
+        return this.doPut('sm/getSiteDetailsList', params);
+    }
+
     getReportSetupRecord(params) {
         return this.doPut('/sm/getReportSetupRecord', params);
     }
@@ -3976,6 +3980,10 @@ class DataService {
         return this.doPut('find/getAlternatePart', params);
     }
 
+    findSurveyApprovalList(params) {
+        return this.doPut('find/findSurveyApprovalList', params);
+    }
+
     findCauseCodeList(params) {
         return this.doPut('find/getCauseCode', params);
     }
@@ -4371,6 +4379,14 @@ class DataService {
 
     saveCustomElementDataForRi(params) {
         return this.doPut('ri/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/saveData', params);
     }
 
     //Data segments
@@ -7738,6 +7754,18 @@ class DataService {
         return this.doPut('/getMotdQueryResult', params);
     }
 
+    saveOrUpdateMotd(params) {
+        return this.doPut("saveOrUpdateMotd", params);
+    }
+
+    deleteMotd(params) {
+        return this.doPut("deleteMotd", params);
+    }
+
+    getMotdLastRead(params) {
+        return this.doPut('/getMotdLastRead', params);
+    }
+
     massUpdateInventoryList(params) {
         return this.doPut('tcm/massUpdateInventoryList', params);
     }
@@ -7748,6 +7776,22 @@ class DataService {
 
     saveCa6MPopupData(params) {
         return this.doPut("ca/saveCa6MPopupData", params);
+    }
+
+    performSplitTraceability(params) {
+        return this.doPut("nc/performSplitTraceability", params);
+    }
+
+    updateNcTraceQty(params) {
+        return this.doPut("nc/updateNcTraceQty", params);
+    }
+
+    perfromNcMassReassCommUpdate(params) {
+        return this.doPut("cm/performMassReassCommForNcCa", params);
+    }
+
+    massLockRecords(params) {
+        return this.doPut("/performMassRecordLock", params, true);
     }
 
     static factory($q, $http, restService) {

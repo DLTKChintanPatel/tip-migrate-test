@@ -1,4 +1,4 @@
-// LINT_TAG CC9901DAA69F3FE70FB6C209283F15BF00C8023F23119953A5ECFB72130B756A
+// LINT_TAG 3A225CFEFD524D889511644B31CB16B1844A776CD47E6D1C93A35DFE304D6E8F
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class dmTypeListController extends dmTypeController {
-    constructor(dmTypeListService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
-        super('dmTypeList', dataService, dmtypedomain, dmTypeListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeListService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeList', dataService, dmtypedomain, dmTypeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.dmTypeListService = dmTypeListService;

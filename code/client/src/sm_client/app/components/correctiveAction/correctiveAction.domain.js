@@ -1,4 +1,4 @@
-// LINT_TAG A1C7A1A105EC449A5147A82B841B5B1A1C5BC977ABC525F3EF253C4E13E96C22
+// LINT_TAG F5CAAC2DDDBEFE5E0374692873E86BBAFFBA1722C0F106A332388CF210D440DF
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,8 @@ class CorrectiveActionDomain {
         this.readyToUpdateHeader = false;
         this.caReturnState = null;
         this.showDetailed = false;
+        this.amIdentificationParams = {};
+        this.allowPreviousModule = false;
     }
 
     clear () {
@@ -35,6 +37,16 @@ class CorrectiveActionDomain {
 
     dumpToLog () {
         $log.info( 'apDomain ', AP.get( this ) );
+    }
+
+    setAmIdentificationParams( data ) {
+        this.amIdentificationParams = data;
+        this.allowPreviousModule = true;
+    }
+
+    clearPreviousStateData() {
+        this.amIdentificationParams = {};
+        this.allowPreviousModule = false;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars

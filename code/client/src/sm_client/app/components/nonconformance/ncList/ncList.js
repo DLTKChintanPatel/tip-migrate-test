@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
+import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
 
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

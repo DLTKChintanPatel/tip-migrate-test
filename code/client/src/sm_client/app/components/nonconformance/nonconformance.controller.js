@@ -1,4 +1,4 @@
-// LINT_TAG 6A8FA1751B75DB0CF8C6152DF15697FC59EA4F6238D9E59176BFDC16AEF380D1
+// LINT_TAG FAEA8BA242390C10E6273DDBC8AE58D9A4A1E65572C6B1DE37F82FA99A18FAA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/ipinspectresult") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult") {
             this.savePreviousState();
         }
 
@@ -102,6 +102,7 @@ class NonconformanceController extends ComponentController {
     setHeaderInfo(rowData, thisScope) {
         if (rowData) {
             thisScope.revision = rowData.revision;
+            thisScope.ncRev = rowData.ncRev;
             thisScope.ncStatus = rowData.ncStatus;
             thisScope.ncType = rowData.ncType;
             thisScope.ncTypeRev = rowData.ncTypeRev;
@@ -924,7 +925,6 @@ class NonconformanceController extends ComponentController {
             this.domain.setSelectedListRow(null);
             this.domain.clear();
             angular.element('#NcTypeSelect').modal('hide');
-
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {

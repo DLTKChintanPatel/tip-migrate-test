@@ -1,4 +1,4 @@
-// LINT_TAG 5443B188751476D434B840DD1E7DE33843D8F0DE595A1822FCFEBBAD91B573D5
+// LINT_TAG C5A0BF2FE35DC371B1B08291C5518A15874FDE7C23E40A3D6FA1C1F33AE564C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -27,6 +27,11 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
+
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
+
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
@@ -264,7 +269,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -296,7 +301,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -346,11 +351,11 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     navToListTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterlist');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToQueryTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterquery');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToFormViewTab( forceReload, params ) {
@@ -520,6 +525,7 @@ class GTMasterController extends CodeMaintenanceController {
                         if (message) {
                             if (message == "DUPLICATE_GTMASTER") {
                                 this.focusId = 'toolNum';
+                                this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
                                 angular.element('#warningMessGTMasterIdentification').modal('show');
                             } else {
                                 this.handleValidationErrors(message);

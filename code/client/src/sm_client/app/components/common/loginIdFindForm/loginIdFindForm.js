@@ -1,3 +1,4 @@
+// LINT_TAG BF37495C19836154E6F4204A321F8989BB99CA4C73789E69205BBB635E968254
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,6 +13,6 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 let loginIdFindFormModule = angular.module('loginidfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
-.directive('tiploginidfindform', loginIdFindFormComponent);
+    .directive('tiploginidfindform', loginIdFindFormComponent);
 
 export default loginIdFindFormModule;

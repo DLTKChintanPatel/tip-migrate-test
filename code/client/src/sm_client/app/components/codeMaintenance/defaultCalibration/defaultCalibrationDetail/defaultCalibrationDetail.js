@@ -21,7 +21,10 @@ let DefaultCalibrationDetail = angular.module( 'defaultcalibrationdetail', [
         $stateProvider
             .state( 'app.defaultcalibration.defaultcalibrationdetail', {
                 "url":      '/defaultcalibrationdetail',
-                "template": '<defaultcalibrationdetail></defaultcalibrationdetail>'
+                "template": '<defaultcalibrationdetail></defaultcalibrationdetail>',
+                "params":   {
+                    "accessType": null,
+                },
             } );
     } )
     .directive( 'defaultcalibrationdetail', defaultCalibrationDetailComponent )

@@ -1,4 +1,4 @@
-// LINT_TAG 4832B3BEB1ADF283A80871A5B6AA687A5EC84FEC9BD5A367CFCDAAD4C29E596A
+// LINT_TAG 294D87AA8328394E1187FA7D8CDB00F97571848EA17FD02B809E85C8C1E9FDA6
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -122,6 +122,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setSmRecord(self.smRowData);
                     super.setHeaderInfo(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
                     super.getSupplierSites();
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
@@ -129,11 +130,12 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
 
-            if ( self.domain.currentRecordIndex != null) {
+            if ( keys.length == 0 && self.domain.currentRecordIndex != null) {
                 self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
                 self.domain.setSmRecord(self.smRowData);
                 super.setHeaderInfo(self.smRowData);
                 self.domain.setCurrentSupplier(self.smRowData);
+                self.domain.setCurrentSiteCode(self.smRowData.siteCode);
                 super.getSupplierSites();
                 self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                 self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
@@ -158,6 +160,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setSmRecord(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setSupplierSelected(true);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
                     $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);

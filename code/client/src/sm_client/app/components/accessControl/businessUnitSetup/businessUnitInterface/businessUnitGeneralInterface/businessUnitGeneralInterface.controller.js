@@ -19,10 +19,28 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     activate() {
         this.getInterfaceProfile();
-        this.getMrpTypes();
         this.getSrCategoryList();
         this.getIpTypeCodeList();
         this.getModuleSetupData();
+    }
+
+    listAllowedMRPTypes() {
+        var allowedMrpTypes = [];
+        console.log(this.mrpTypes);
+        var selectedMrps = this.interfaceProfiles.map(x => x.mrpType);
+        if (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == 'TIPQA')) {
+            allowedMrpTypes = this.mrpTypes;
+        } else {
+            this.mrpTypes.forEach(x => {
+                if (selectedMrps.includes(x)) {
+                    allowedMrpTypes.push(x);
+                }
+            })
+            if (!allowedMrpTypes.includes('TIPQA')) {
+                allowedMrpTypes.push('TIPQA');
+            }
+        }
+        this.mrpTypes = allowedMrpTypes;
     }
 
     getModuleSetupData() {
@@ -55,6 +73,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == 'ORACLE').length;
                 }
             }
+            this.getMrpTypes();
         });
     }
 
@@ -65,6 +84,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             } else {
                 this.mrpTypes = data.data.mrpTypes;
             }
+            this.listAllowedMRPTypes();
         });
     }
 
