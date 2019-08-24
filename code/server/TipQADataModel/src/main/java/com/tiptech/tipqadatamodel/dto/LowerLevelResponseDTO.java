@@ -1,4 +1,4 @@
-// LINT_TAG D0DEA79248C5D6EF095ADB9D158E45D2990C7473FD9288ABBC7E683DD61B44B9
+// LINT_TAG 9E31BEACE221A65F0A0C9954C90019398DCB35CD279905BBBEF0F961E7E97AFE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -209,8 +209,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.partCriticality = (String) queryResult[80];
         this.externallyManaged = (String) queryResult[81];
 //        this.operationCode = (String) queryResult[77];
-        this.stepOrder = queryResult[82] != null ? ( (BigDecimal) queryResult[82] ).longValue() : null;
-	    this.stepOrderSub = queryResult[83] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
+        this.stepOrder = queryResult[82] != null ? ((BigDecimal) queryResult[82]).longValue() : null;
+        this.stepOrderSub = queryResult[83] != null ? ((BigDecimal) queryResult[83]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
