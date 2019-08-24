@@ -1,4 +1,4 @@
-// LINT_TAG 8DA4AEE7248DFDD090C3223D7E4F8EBF80E538632AC2EE2ABCF648446372CF01
+// LINT_TAG 32866BE5DFA8FD1D5F44721C5E81053641CE08985C2750A5228FE55EA2C86315
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -316,7 +317,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -324,14 +325,25 @@ public class InterfaceDAO {
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("and AGENT_TYPE = :agentType ");
-                sql.append("and INTERFACE_TYPE = :interfaceType ");
+        if(!StringHelper.isNullorEmpty(serviceType)) {
+            sql.append("and SERVICE_TYPE = :serviceType ");
+        }
+        if(!StringHelper.isNullorEmpty(interfaceType)) {
+            sql.append("and INTERFACE_TYPE = :interfaceType ");
+        }
                 sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("agentType", agentType);
-        query.setParameter("interfaceType", interfaceType);
+        
+        if(!StringHelper.isNullorEmpty(serviceType)) {
+            query.setParameter("serviceType", serviceType);
+        }
+        if(!StringHelper.isNullorEmpty(interfaceType)) {
+            query.setParameter("interfaceType", interfaceType);
+        }
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
