@@ -482,7 +482,7 @@
                                   </label>
                                   <label>{{vm.vari[0].SHOW_CURRENT_OPERATION}}</label>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getTcLowerLevelListForMassDataEntry()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <div class="row">
@@ -516,7 +516,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
-                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okShopDataCollection()">{{vm.vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>

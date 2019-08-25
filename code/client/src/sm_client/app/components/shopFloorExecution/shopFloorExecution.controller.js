@@ -1,4 +1,4 @@
-// LINT_TAG 9EE64E638365E5D3425EF52354E50A40EEB7B447A6A43348C55E326CA977D121
+// LINT_TAG 4F0E729D0470C0764126F2B009E3D0220DEEB79187910EE215F83136789EE15C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1956,6 +1956,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
+        this.traceabilityEdited = false;
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
         this.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
@@ -4542,6 +4543,11 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    cancelRecordTraceability() {
+        this.traceabilityEdited = false;
+        this.getTcLowerLevelListForMassDataEntry();
+    }
+
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
         let customDataEdited = false;
@@ -4551,7 +4557,7 @@ class ShopFloorExecutionController extends ComponentController {
                 customDataEdited = true;
             }
         }
-        if (this.isCustomElementEdited || this.isOperationNotesEdited || customDataEdited) {
+        if (this.traceabilityEdited || this.isCustomElementEdited || this.isOperationNotesEdited || customDataEdited) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
@@ -5704,9 +5710,11 @@ class ShopFloorExecutionController extends ComponentController {
                         this.newData.data = angular.copy(e.newData);
                         this.newData.rowId = angular.copy(e.oldData.id);
                         this.tcDetailService.rowUpdating(e, this);
+                        this.traceabilityEdited = true;
                     } else {
                         if ( !e.oldData.isInserted ) {
                             e.oldData.isModified = true;
+                            this.traceabilityEdited = true;
                         }
                     }
                 }
@@ -5783,6 +5791,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
                 this.updateRows();
+                this.traceabilityEdited = false;
                 this.startOperationIfNotStarted();
             }
         });
