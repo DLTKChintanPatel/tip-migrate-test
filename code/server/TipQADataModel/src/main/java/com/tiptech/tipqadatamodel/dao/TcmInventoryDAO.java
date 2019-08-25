@@ -1,4 +1,4 @@
-// LINT_TAG ED27CF898EDA2AC4A793FD0C7130B894BF761E797E238F12948687682F62C346
+// LINT_TAG 53C34CCA8085DFC96AAD28BD4CEF9FCA7D6A302D38D54D253C358E8D50B919DC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -601,10 +601,10 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
-        return getMaterialAllocationListWithBlankDataSegment(workOrder, businessUnit, businessUnitList, null);
+        return getMaterialAllocationListWithBlankDataSegment(workOrder, businessUnit, businessUnitList, null, null);
     }
     @Transactional
-    public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList, Long elementId) throws SQLException {
+    public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList, Long elementId, String inventoryItemNumber) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
@@ -631,6 +631,10 @@ public class TcmInventoryDAO extends BaseDAO{
             sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID = :elementId");
         }
 
+        if(inventoryItemNumber != null) {
+            sql.append("       AND TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
@@ -639,6 +643,10 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("businessUnitList", businessUnitList);
         if(elementId != null) {
             query.setParameter("elementId", elementId);
+        }
+
+        if(inventoryItemNumber != null) {
+            query.setParameter("inventoryItemNumber", inventoryItemNumber);
         }
         List<Object[]> queryResponse = query.list();
         List<MaterialAllocationDTO> response = new ArrayList<>();
