@@ -1,4 +1,4 @@
-// LINT_TAG 31F3F4394018A0BBAB14A254D20B49368E9A2523799BD15D1E4430FE62B1E729
+// LINT_TAG 2E218BB1B5AD102D419D2B369B986803A97DA8058BB040749B0F917F4608EAF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2142,7 +2142,7 @@ public class ShopFloorService {
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
-                    boolean clearData = (i == request.getSerialNumbers().size() - 1);
+                    boolean clearData = (i == request.getSerialNumbers().size() - 1) && !request.getWorkOrderOperationStep().getOperationStatus().equals("C");
                     customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
                 }
             }
@@ -2163,9 +2163,13 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = null;
         SnTransHist  snTransHistRecord = new SnTransHist();
         Long snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "");
+        boolean clearFlag = true;
         //Update SnCustomData
         if(snTransHistSn != null) {
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), true);
+            if(request.getWorkOrderOperationStep().getOperationStatus() != null && request.getWorkOrderOperationStep().getOperationStatus().equals("C")) {
+                clearFlag = false;
+            }
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag);
         }
         response = performCompletionUpdates(request);
         return response;
