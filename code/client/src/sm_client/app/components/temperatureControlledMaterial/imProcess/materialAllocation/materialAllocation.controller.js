@@ -1,4 +1,4 @@
-// LINT_TAG 576DD217C382FCCD2541910EAF9724B4B841CC5C0929F687EC631A2046338F2F
+// LINT_TAG 469AA4D4391665267EFE2C2DC0DAEB62B033A1BBF4C0A52D1DFE2F6E612A62CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -561,8 +561,10 @@ class MaterialAllocationController extends ComponentController {
             if (!currentSelectedRecord.workOrder) {
                 resolve();
             } else {
+                let screenName = "materialAllocation";
                 let params = {
                     "parentWorkOrder": currentSelectedRecord.workOrder,
+                    "screenName":      screenName,
                     "rStatus":         "A"
                 };
                 let that = this;

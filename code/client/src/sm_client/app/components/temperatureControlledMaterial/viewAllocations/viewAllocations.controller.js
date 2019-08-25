@@ -1,4 +1,4 @@
-// LINT_TAG CC533E57CCA77539D71CE464A3EE6EBAD19BD069ED9E888DAFA07F054CEF12FB
+// LINT_TAG D1C615B26679FE860213CC70422EAAEE177D61190F633BB2470BA8AEEE1AEB2F
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
@@ -123,8 +123,10 @@ class ViewAllocationsController extends ComponentController {
             if (!currentSelectedRecord.workOrder) {
                 resolve();
             } else {
+                let screenName = "viewAllocation";
                 let params = {
                     "parentWorkOrder": currentSelectedRecord.workOrder,
+                    "screenName":      screenName,
                     "rStatus":         "A"
                 };
                 let that = this;
