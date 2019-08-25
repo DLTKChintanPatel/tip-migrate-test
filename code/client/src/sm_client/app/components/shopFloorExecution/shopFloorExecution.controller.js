@@ -1,4 +1,4 @@
-// LINT_TAG 71F26128B2B094B2A572E8DAAEE0582678A4A88DBC283E8810CD2D36B72681B7
+// LINT_TAG C882E16D69580FA9C27113DDDC56F3404C5C40BE6E1D2DEDB91D122564784D74
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4798,31 +4798,15 @@ class ShopFloorExecutionController extends ComponentController {
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element('#warningMessageTcDetail').modal('show');
                     } else {
-                        this.dataService.getCurrentDBTime().then(data => {
-                            if (data.data.message) {
-                                this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
-                                    this.tempInventoryGridData = result.materialAllocation;
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                    openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                                } else if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
-                                    this.tempInventoryGridData = result.materialAllocation;
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                    openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                                } else {
-                                    let materialAllocationList = data.materialAllocationList;
-                                    if (this.partNumberRecordWithExtention.cureType == 'Multiple Cure') {
-                                        element.promptInvItemNumberGridData = materialAllocationList;
-                                        this.invItemNumberMultipleSelectGridConfig = this.getInvItemNumberMultipleSelectGridConfig(this);
-                                        angular.element('#inventoryItemAllocationModal').modal('show');
-                                    } else {
-                                        // element.invItemNumberGridData = materialAllocationList;
-                                        this.customElementMaterialAllocation[element.id] = materialAllocationList;
-                                    }
-                                }
-                            }
-                        });
+                        let materialAllocationList = data.materialAllocationList;
+                        if (this.partNumberRecordWithExtention.cureType == 'Multiple Cure') {
+                            element.promptInvItemNumberGridData = materialAllocationList;
+                            this.invItemNumberMultipleSelectGridConfig = this.getInvItemNumberMultipleSelectGridConfig(this);
+                            angular.element('#inventoryItemAllocationModal').modal('show');
+                        } else {
+                            // element.invItemNumberGridData = materialAllocationList;
+                            this.customElementMaterialAllocation[element.id] = materialAllocationList;
+                        }
                     }
                 });
         }
@@ -4839,24 +4823,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
-                    this.dataService.getCurrentDBTime().then(data => {
-                        if (data.data.message) {
-                            this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
-                                this.tempInventoryGridData = result.materialAllocation;
-                                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                            } else if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
-                                this.tempInventoryGridData = result.materialAllocation;
-                                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                            } else {
-                                let materialAllocationList = data.materialAllocationList;
-                                this.promptInvItemNumberGridData = materialAllocationList;
-                            }
-                        }
-                    });
+                    let materialAllocationList = data.materialAllocationList;
+                    this.promptInvItemNumberGridData = materialAllocationList;
                 }
             });
     }
