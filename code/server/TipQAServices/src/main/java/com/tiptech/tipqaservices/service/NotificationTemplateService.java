@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -27,6 +28,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
 @Service(value = "NotificationTemplateService")
@@ -55,6 +57,9 @@ public class NotificationTemplateService {
     
     @Autowired
     private EmailMsgWebDAO emailMsgWebDAO;
+    
+    @Autowired
+    private Environment environment;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -191,7 +196,7 @@ public class NotificationTemplateService {
             emailMsg.setSentDate(today);
             String errorMessage = "";
             if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
-                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", emailMsg.getRecipientCode());
+                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", sanitizeString(emailMsg.getRecipientCode()));
             } else {
                 errorMessage = ex.getMessage();
             }
@@ -206,20 +211,20 @@ public class NotificationTemplateService {
     
     public String getNCEmailSuccessfulMessage(Nonconform ncRecord, String templateDescription) {
         String msg = "Successfully Sent <RT> Warning Notification for <RT>: <RN>, to user <USER> using the <RT> Notification Template <NT>";
-        msg = msg.replace(generateKeyForFields("<RT>"), "Nonconformance");
-        msg = msg.replace(generateKeyForFields("<RN>"), ncRecord.getNcnumber());
-        msg = msg.replace(generateKeyForFields("<USER>"), ncRecord.getNcWhoResp());
-        msg = msg.replace(generateKeyForFields("<NT>"), templateDescription);
+        msg = msg.replace("<RT>", "Nonconformance");
+        msg = msg.replace("<RN>", ncRecord.getNcnumber());
+        msg = msg.replace("<USER>", ncRecord.getNcWhoResp());
+        msg = msg.replace("<NT>", templateDescription);
         return msg;
     }
     
     public String getNCEmailErrorTextHeader(Nonconform ncRecord, String templateDescription) {
         String errorMsg = "Error Processing <RT> Warning Notification for <RT>: <RN>, to user <USER> using the <RT> Notification Template <NT>\n"
                 + "\n";
-        errorMsg = errorMsg.replace(generateKeyForFields("<RT>"), "Nonconformance");
-        errorMsg = errorMsg.replace(generateKeyForFields("<RN>"), ncRecord.getNcnumber());
-        errorMsg = errorMsg.replace(generateKeyForFields("<USER>"), ncRecord.getNcWhoResp());
-        errorMsg = errorMsg.replace(generateKeyForFields("<NT>"), templateDescription);
+        errorMsg = errorMsg.replace("<RT>", "Nonconformance");
+        errorMsg = errorMsg.replace("<RN>", ncRecord.getNcnumber());
+        errorMsg = errorMsg.replace("<USER>", ncRecord.getNcWhoResp());
+        errorMsg = errorMsg.replace("<NT>", templateDescription);
         return errorMsg;
     }
     
@@ -257,32 +262,50 @@ public class NotificationTemplateService {
     
     public String populateFieldsForNC(String text, Nonconform ncRecord, boolean forSubject, String comments) {
         // TODO: Record link
+        if(text.contains(generateKeyForFields("Record Link"))) {
+            try{
+                String recordLink = " http://<domain>/TipQAWeb/views/login.html?state=app.nonconformance.ncidentification&ncsn=<ncsn>&businessUnit=<businessUnit> ";
+                String domain = "localhost:8080";
+                recordLink = recordLink.replace("<domain>", domain);
+                recordLink = recordLink.replace("<ncsn>", String.valueOf(ncRecord.getNcsn()));
+                recordLink = recordLink.replace("<businessUnit>",ncRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//                String ip = InetAddress.getLocalHost().getHostAddress();
+//                String port = environment.getProperty("server.port");
+//                if(port == null) {
+//                    port = "8080";
+//                }
+//                System.out.println(ip+":"+port);
+            } catch(Exception e) {
+                System.err.println(e);
+            }
+        }
         text = text.replace(generateKeyForFields("NC Number"), ncRecord.getNcnumber());
         text = text.replace(generateKeyForFields("NC Type"), ncRecord.getNcType());
         text = text.replace(generateKeyForFields("NC Status"), ncRecord.getNcStatus());
-        text = text.replace(generateKeyForFields("Date Created"), getDateString(ncRecord.getNcDateCreat()));
-        text = text.replace(generateKeyForFields("Supplier Number"), ncRecord.getNcSupplier() == null? "": ncRecord.getNcSupplier());
+        text = text.replace(generateKeyForFields("Date Created"), sanitizeString(getDateString(ncRecord.getNcDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(ncRecord.getNcSupplier()));
         String supplierName = "";
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(ncRecord.getBusinessUnit());
         GVendor vendor = supplierDAO.getSupplier(ncRecord.getNcSupplier(), ncRecord.getBusinessUnit(), businessUnit.getParentBu());
         if(vendor != null) {
             supplierName = vendor.getVName();
         }
-        text = text.replace(generateKeyForFields("Supplier Name"), supplierName);
-        text = text.replace(generateKeyForFields("Part Number"), ncRecord.getNcPn());
-        text = text.replace(generateKeyForFields("Work Order"), ncRecord.getWorkOrder());
-        text = text.replace(generateKeyForFields("Receiver Number"), ncRecord.getNcRecNum() == null ? "": ncRecord.getNcRecNum());
-        text = text.replace(generateKeyForFields("PO Number"), ncRecord.getNcPo() == null ? "": ncRecord.getNcPo());
-        text = text.replace(generateKeyForFields("Project"), ncRecord.getNcProject() == null ? "": ncRecord.getNcProject());
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(ncRecord.getNcPn()));
+        text = text.replace(generateKeyForFields("Work Order"), sanitizeString(ncRecord.getWorkOrder()));
+        text = text.replace(generateKeyForFields("Receiver Number"), sanitizeString(ncRecord.getNcRecNum()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(ncRecord.getNcPo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(ncRecord.getNcProject()));
         if(!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("NC_QTY_NC"), "" + ncRecord.getNcQtyNc());
-            text = text.replace(generateKeyForFields("NONCONFORM.NC_WHO_RESP"), ncRecord.getNcWhoResp());
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_WHO_RESP"), sanitizeString(ncRecord.getNcWhoResp()));
             text = text.replace(generateKeyForFields("NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(ncRecord.getNcWhoResp()));
             text = text.replace(generateKeyForFields("NONCONFORM.DATE_MODIFIED"), getDateString(ncRecord.getDateModified()));
             text = text.replace(generateKeyForFields("NONCONFORM.BUSINESS_UNIT"), ncRecord.getBusinessUnit());
-            text = text.replace(generateKeyForFields("NONCONFORM.NC_SUMMARY"), ncRecord.getNcSummary() == null ? "": ncRecord.getNcSummary());
-            text = text.replace(generateKeyForFields("NONCONFORM.WHO_MODIFIED"), ncRecord.getWhoModified());
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_SUMMARY"), sanitizeString(ncRecord.getNcSummary()));
+            text = text.replace(generateKeyForFields("NONCONFORM.WHO_MODIFIED"), sanitizeString(ncRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(ncRecord.getWhoModified()));
 
             if(comments == null || comments.isEmpty()){
@@ -328,5 +351,9 @@ public class NotificationTemplateService {
             return formattedDate;
         }
         return "";
+    }
+    
+    private String sanitizeString(String str) {
+        return str == null ? "": str;
     }
 }
