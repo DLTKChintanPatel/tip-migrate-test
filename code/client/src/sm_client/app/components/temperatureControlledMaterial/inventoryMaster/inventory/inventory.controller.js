@@ -1,4 +1,4 @@
-// LINT_TAG 200C1E837FD6490EE6E40E4B29E789AF489F2A157F701A2E3B677AC84ECC56D6
+// LINT_TAG CCF289389FA14169149A9168DF6197D1E8519E293946B32DAF94755B27FB7459
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -430,7 +430,7 @@ class inventoryController extends InventoryMasterController {
         this.record.supplier = data[0].supplier;
         this.record.poLine = data[0].poLine;
         this.record.poReleaseNum = data[0].releaseNum;
-        if (this.record.workOrder) {
+        if (!this.record.workOrder) {
             this.record.partNumber = data[0].partNumber;
             this.getAdditionalPartData();
         }
@@ -439,22 +439,24 @@ class inventoryController extends InventoryMasterController {
     clearPoRelatedData() {
         this.record.poLine = "";
         this.record.poReleaseNum = "";
-        this.record.partNumber = '';
         this.record.siteCode = '';
         this.record.supplier = '';
-        this.record.partBuyer = "";
-        this.record.partPlanner = "";
-        this.record.partDesc = "";
-        this.record.supplierName = "";
-        this.record.shelfLife = "";
-        this.record.msdsNumber = "";
-        this.record.roomLifeMinutes = "";
-        this.record.requalificationLimit = "";
-        this.record.shelfLifeWarningDays = "";
-        this.record.mslLevel = "";
-        this.record.shelfLifeWarningHours = "";
-        this.record.shelfLifeExpirationDate = "";
-        this.record.remainingRoomMinutes = "";
+        if (!this.record.workOrder) {
+            this.record.partNumber = '';
+            this.record.partBuyer = "";
+            this.record.partPlanner = "";
+            this.record.partDesc = "";
+            this.record.supplierName = "";
+            this.record.shelfLife = "";
+            this.record.msdsNumber = "";
+            this.record.roomLifeMinutes = "";
+            this.record.requalificationLimit = "";
+            this.record.shelfLifeWarningDays = "";
+            this.record.mslLevel = "";
+            this.record.shelfLifeWarningHours = "";
+            this.record.shelfLifeExpirationDate = "";
+            this.record.remainingRoomMinutes = "";
+        }
     }
 
     getDataByPoNumber() {
@@ -481,7 +483,7 @@ class inventoryController extends InventoryMasterController {
                     this.record.supplier = data.poLineItemList[0].supplier;
                     this.record.poLine = data.poLineItemList[0].poLine;
                     this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
-                    if (this.record.workOrder) {
+                    if (!this.record.workOrder) {
                         this.record.partNumber = data.poLineItemList[0].partNumber;
                         this.getAdditionalPartData();
                     }
