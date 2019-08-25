@@ -1,4 +1,4 @@
-// LINT_TAG C882E16D69580FA9C27113DDDC56F3404C5C40BE6E1D2DEDB91D122564784D74
+// LINT_TAG F13C4372ADE6B371F62F5F01C3D94D1BD5DF759F3E686115CEBEA878AB4D17D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -130,6 +130,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tempCompleteWitnessSerials;
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrides = [];
+        this.expirationWarningFromMaterialAllocationLoad = false;
 
         let self = this;
         this.sfeOperationQuickGridConfig = {};
@@ -1389,14 +1390,20 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     cancelClickedFromSkillLevelWarnModal() {
+        if (this.expirationWarningFromMaterialAllocationLoad) {
+            this.okShopDataCollection();
+        }
         if (this.materialExpirSupOverrideFlag === true) {
             this.currentElement.disableStartTime = true;
         }
     }
 
     cancelClickedFromWarnModal() {
-        this.tempInventoryGridData = {};
+        this.materialAllocationList = {};
         this.materialExpirSupOverrideFlag = false;
+        if (this.expirationWarningFromMaterialAllocationLoad) {
+            this.okShopDataCollection();
+        }
         this.currentElement.disableStartTime = true;
     }
 
@@ -1517,12 +1524,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
             };
             this.materialExpirSupOverrides.push(params);
-            this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
-            this.customeElementDataUpdated();
-            this.tempInventoryGridData = {};
+            if (!this.expirationWarningFromMaterialAllocationLoad) {
+                this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
+                this.customeElementDataUpdated();
+                this.currentElement.disableStartTime = false;
+            }
             this.drawRedBorder = false;
             this.materialExpirSupOverrideFlag = false;
-            this.currentElement.disableStartTime = false;
             angular.element("#supervisorOverride").modal("hide");
         } else {
             this.drawRedBorder = true;
@@ -3904,8 +3912,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementData = {};
         this.customElementMaterialAllocation = {};
         this.deletedMaterialAllocation = {};
-        this.loadPromptInventoryGridData();
+        this.loadPromptInventoryGridData(false);
         this.enableCustomDataCapture = false;
+        this.expirationWarningFromMaterialAllocationLoad = false;
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
                 let message = data.message;
@@ -4533,6 +4542,7 @@ class ShopFloorExecutionController extends ComponentController {
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
         let customDataEdited = false;
+        this.expirationWarningFromMaterialAllocationLoad = false;
         for (let key in this.editCustomDataRow) {
             if (this.editCustomDataRow[key]) {
                 customDataEdited = true;
@@ -4812,7 +4822,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    loadPromptInventoryGridData() {
+    loadPromptInventoryGridData(dataCollectionClicked) {
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit
@@ -4822,9 +4832,29 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
-                } else {
-                    let materialAllocationList = data.materialAllocationList;
-                    this.promptInvItemNumberGridData = materialAllocationList;
+                } else if (data.materialAllocationList) {
+                    if (dataCollectionClicked) {
+                        this.dataService.getCurrentDBTime().then(result => {
+                            for ( let i = 0; i < data.materialAllocationList.length; i++ ) {
+                                if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
+                                    this.tempInventoryGridData = data.materialAllocationList[i];
+                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                    this.expirationWarningFromMaterialAllocationLoad = true;
+                                    openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
+                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
+                                    this.tempInventoryGridData = data.materialAllocationList[i];
+                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                    this.expirationWarningFromMaterialAllocationLoad = true;
+                                    openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
+                                }
+                            }
+                            let materialAllocationList = data.materialAllocationList;
+                            this.promptInvItemNumberGridData = materialAllocationList;
+                        });
+                    } else {
+                        let materialAllocationList = data.materialAllocationList;
+                        this.promptInvItemNumberGridData = materialAllocationList;
+                    }
                 }
             });
     }
@@ -7446,6 +7476,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return true;
+    }
+
+    dataCollectionClicked(event) {
+        this.loadPromptInventoryGridData(true);
     }
 }
 
