@@ -1,4 +1,4 @@
-// LINT_TAG 18B730637B7FC28A75FB0E1E6EF43DE19394442859A4296BF8775CAB2CBE402E
+// LINT_TAG AF7BA02D7436EE17E4B7C305447937A2FF3832679851C8D55F954DFD7FB4A4D4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -19,21 +19,37 @@ public class MaterialInfoQueryResultDTO extends Child {
     private String parentPartNumber;
 
     public MaterialInfoQueryResultDTO(Object[] rawQueryResult) {
-        setParentWorkOrder((String) rawQueryResult[0]);
-        setParentPartNumber((String) rawQueryResult[1]);
-        setWorkOrder((String) rawQueryResult[2]);
-        setPartNumber((String) rawQueryResult[3]);
-        setPartDescription((String) rawQueryResult[4]);
-        setMaterialSupplier((String) rawQueryResult[5]);
-        setInventoryItemNumber((String) rawQueryResult[6]);
-        if (!Objects.isNull(Arrays.asList(rawQueryResult).get(7))){
-            setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
-	}
-        if (!Objects.isNull(Arrays.asList(rawQueryResult).get(8))){
-            setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[8]).getTime()));
+        if(rawQueryResult.length > 9) {
+            setParentWorkOrder((String) rawQueryResult[0]);
+            setParentPartNumber((String) rawQueryResult[1]);
+            setWorkOrder((String) rawQueryResult[2]);
+            setPartNumber((String) rawQueryResult[3]);
+            setPartDescription((String) rawQueryResult[4]);
+            setMaterialSupplier((String) rawQueryResult[5]);
+            setInventoryItemNumber((String) rawQueryResult[6]);
+            if (!Objects.isNull(Arrays.asList(rawQueryResult).get(7))){
+                setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
+            }
+            if (!Objects.isNull(Arrays.asList(rawQueryResult).get(8))){
+                setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[8]).getTime()));
+            }
+            setPreReleaseNumber((String) rawQueryResult[9]);
+            setAuthor((String) rawQueryResult[10]);
+            setOven((String) rawQueryResult[11]);
+        } else {
+            setParentWorkOrder((String) rawQueryResult[0]);
+            setParentPartNumber((String) rawQueryResult[1]);
+            setMaterialSupplier((String) rawQueryResult[2]);
+            setInventoryItemNumber((String) rawQueryResult[3]);
+            if (!Objects.isNull(Arrays.asList(rawQueryResult).get(4))){
+                setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[4]).getTime()));
+            }
+            if (!Objects.isNull(Arrays.asList(rawQueryResult).get(5))){
+                setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[5]).getTime()));
+            }
+            setPreReleaseNumber((String) rawQueryResult[6]);
+            setAuthor((String) rawQueryResult[7]);
+            setOven((String) rawQueryResult[8]);            
         }
-        setPreReleaseNumber((String) rawQueryResult[9]);
-        setAuthor((String) rawQueryResult[10]);
-        setOven((String) rawQueryResult[11]);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ED483F1342E5580C2E224671F2F1F47BB4B8D638AF86A1D4317DF1354DBF6EDC
+// LINT_TAG 3B1E16B20642259D2C58B00FDB65D692A7962925D3C8CB9DCF45044CA2C558E3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
@@ -45,10 +45,17 @@ public class LabelController {
     @PutMapping(path = "getWOMaterialInfo")
     public ResponseEntity getWOMaterialInformation(@RequestBody WOMaterialInfoRequestDTO request) {
         try {
-            return ResponseEntity.status(200).body(new ResponseDTO<>(woRelationService.getMaterialInfo(
+            if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
+                return ResponseEntity.status(200).body(new ResponseDTO<>(woRelationService.getMaterialInfoForMaterialAllocation(
                     request.getParentWorkOrder(),
                     "A".equals(request.getrStatus())
-            )));
+                )));
+            } else {
+                return ResponseEntity.status(200).body(new ResponseDTO<>(woRelationService.getMaterialInfo(
+                        request.getParentWorkOrder(),
+                        "A".equals(request.getrStatus())
+                )));
+            }
         } catch (Exception e) {
             return ResponseEntity.status(200).body(new ResponseDTO<>(e));
         }

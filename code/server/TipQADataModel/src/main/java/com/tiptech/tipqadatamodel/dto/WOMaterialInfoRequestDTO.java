@@ -1,4 +1,4 @@
-// LINT_TAG 4393B7BE7854A15FE0F3D43160014643B9AC2617423C037C591AAD8BFE3EE9C6
+// LINT_TAG ADDA8A3138B48A6FC6AAF3A675CFDBAFC948C363AF928A5F7BCF8E3687EFEBDB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -13,5 +13,6 @@ import lombok.Setter;
 public class WOMaterialInfoRequestDTO extends BaseRequestDTO {
     @JsonProperty
     private String parentWorkOrder;
+    private String screenName;
 }
 
