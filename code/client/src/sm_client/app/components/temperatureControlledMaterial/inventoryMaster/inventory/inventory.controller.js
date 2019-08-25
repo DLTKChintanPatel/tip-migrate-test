@@ -1,4 +1,4 @@
-// LINT_TAG 856F576506790D5F19F186F6C5838F0098FA2FBCA6F90C05B92CFF665FB04192
+// LINT_TAG 200C1E837FD6490EE6E40E4B29E789AF489F2A157F701A2E3B677AC84ECC56D6
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -426,12 +426,14 @@ class inventoryController extends InventoryMasterController {
     poNumberFindFormGridClickOK(data) {
         angular.element('#poNumberQuery').modal('hide');
         this.record.poNumber = data[0].poNumber;
-        this.record.partNumber = data[0].partNumber;
         this.record.siteCode = data[0].siteCode;
         this.record.supplier = data[0].supplier;
         this.record.poLine = data[0].poLine;
         this.record.poReleaseNum = data[0].releaseNum;
-        this.getAdditionalPartData();
+        if (this.record.workOrder) {
+            this.record.partNumber = data[0].partNumber;
+            this.getAdditionalPartData();
+        }
     }
 
     clearPoRelatedData() {
@@ -475,12 +477,14 @@ class inventoryController extends InventoryMasterController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.poLineItemList && data.poLineItemList.length) {
                     this.record.poNumber = data.poLineItemList[0].poNumber;
-                    this.record.partNumber = data.poLineItemList[0].partNumber;
                     this.record.siteCode = data.poLineItemList[0].siteCode;
                     this.record.supplier = data.poLineItemList[0].supplier;
                     this.record.poLine = data.poLineItemList[0].poLine;
                     this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
-                    this.getAdditionalPartData();
+                    if (this.record.workOrder) {
+                        this.record.partNumber = data.poLineItemList[0].partNumber;
+                        this.getAdditionalPartData();
+                    }
                 } else {
                     this.clearPoRelatedData();
                 }
