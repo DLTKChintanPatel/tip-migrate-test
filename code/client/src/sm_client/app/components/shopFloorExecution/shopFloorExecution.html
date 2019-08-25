@@ -629,7 +629,35 @@
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
+                                        <label style="padding-left: 15px;">{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                         <div class='col-xs-12 text-right'>
+                                            <div class="col-md-5 text-left" style="padding-left: 0px">
+                                                <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                                    capitalize = "true"
+                                                    class="form-control"
+                                                    ng-keydown="vm.keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off">
+                                                <span
+                                                    ng-click="vm.openInventoryItemNumberFindForm('mtffresult')" 
+                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                                                    class="form-control-feedback">
+                                                    <i class="fa fa-ellipsis-v">
+                                                    </i>
+                                                </span>
+                                                <span
+                                                    ng-click="vm.clearInventoryItemNumber()"
+                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                                                    class="form-control-feedback">
+                                                    <i class="fa fa-eraser">
+                                                    </i>
+                                                </span>
+                                                <span
+                                                    ng-click="vm.clickInvItemNumberResfresh(element)"
+                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                                                    class="form-control-feedback">
+                                                    <i class="fa fa-refresh">
+                                                    </i>
+                                                </span>
+                                            </div>
                                             <button class="btn btn-primary" ng-disabled="element.requireInventoryItems != 'T'" ng-click="vm.getMaterialExpirViewOverrideList()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                             <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
                                                 ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
@@ -734,6 +762,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
@@ -1745,3 +1774,5 @@
         </div>
     </div>
 </div>
+
+<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>

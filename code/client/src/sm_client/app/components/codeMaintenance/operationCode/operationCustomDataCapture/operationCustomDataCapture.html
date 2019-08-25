@@ -122,6 +122,69 @@
                             </div>
                         </div>
 
+                        <div class="equal-margin" ng-if="element.elementType == 'timeControlled' && element.requireInventoryItems == 'T'">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
+                                    <div class="row no-gutters has-feedback">
+                                        <div class="col-md-6">
+                                            <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                                capitalize = "true"
+                                                class="form-control"
+                                                ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
+                                            <span
+                                                ng-click="vm.openInventoryItemNumberFindForm()" 
+                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
+                                                class="form-control-feedback">
+                                                <i class="fa fa-ellipsis-v">
+                                                </i>
+                                            </span>
+                                            <span
+                                                ng-click="vm.clearInventoryItemNumber()"
+                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
+                                                class="form-control-feedback">
+                                                <i class="fa fa-eraser">
+                                                </i>
+                                            </span>
+                                            <span
+                                                ng-click="vm.getInvItemNumberGridDataList()"
+                                                style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
+                                                class="form-control-feedback">
+                                                <i class="fa fa-refresh">
+                                                </i>
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="pull-right">
+                                                <button class="btn" title="New" ng-click="vm.addNew()"><i 
+                                                    class="glyphicon glyphicon-plus noMargin"></i>
+                                                </button>
+                                                <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
+                                                        ng-disabled="vm.domain.buttonDisableState.delete"><i
+                                                        class="glyphicon glyphicon-minus noMargin"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class='col-xs-12'>
+                                    <tipgrid 
+                                        gridcontainer="vm.invItemNumberGridContainer"
+                                        gridconfig="vm.invItemNumberGridConfig"
+                                        results="vm.invItemNumberGridData"
+                                        stategenericname="vm.invItemNumberGridGenericName"
+                                        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer]"
+                                        lang="vm.vari[0]"
+                                        securitygroups= "vm.securityGroups"
+                                        pagescope="vm">
+                                    </tipgrid>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>

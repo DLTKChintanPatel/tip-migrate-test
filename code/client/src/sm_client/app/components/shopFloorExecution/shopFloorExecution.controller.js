@@ -1,4 +1,4 @@
-// LINT_TAG F13C4372ADE6B371F62F5F01C3D94D1BD5DF759F3E686115CEBEA878AB4D17D4
+// LINT_TAG 7466D8D84A344A3687EF8A8FF1DE14082F156354A171DB0E0B3551899C3B4868
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +20,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openMaterialExpirationWarningMessages } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
+import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
@@ -77,6 +78,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.viewTimeGridData = [];
         this.shopToolsGridData = [];
         this.customElementMaterialAllocation = {};
+        this.submitData = {};
+        this.selectedTab = '';
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
@@ -4797,8 +4800,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.currentElement = element;
         if (element.requireInventoryItems == 'T') {
             let params = {
-                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
+                "workOrder":           this.domain.selectedWorkOrderData.workOrder,
+                "inventoryItemNumber": (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '') ? this.submitData.invItemNumber : null,
+                "businessUnit":        this.userData.businessUnit
             };
             this.fromStartTimeStamp = fromStartTimeStamp;
             this.currentElementRecord = element;
@@ -7479,7 +7483,55 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     dataCollectionClicked(event) {
-        this.loadPromptInventoryGridData(true);
+        if (this.selectedTab == '') {
+            this.loadPromptInventoryGridData(true);
+        }
+    }
+
+    clearInventoryItemNumber() {
+        this.submitData.invItemNumber = '';
+    }
+
+    openInventoryItemNumberFindForm(selectedTab) {
+        this.selectedTab = selectedTab;
+
+        openInventoryItemNumberFindForm(this);
+
+        angular.element('#InventoryItemNumberFind').on('hide.bs.modal', () => {
+            angular.element('#' + this.selectedTab).trigger('click');
+            angular.element('#InventoryItemNumberFind').on('hide.bs.modal', () => {
+            });
+        });
+    }
+
+    selectInventoryItemNumberFind(data) {
+        this.submitData.invItemNumber = data.inventoryItemNumber;
+        angular.element('#' + this.selectedTab).trigger('click');
+    }
+
+    keypressOnInvItemNumber(keyEvent, element) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.barCodeHandleMethod();
+            this.timeout(() => {
+                this.initiateInventoryGrid(element);
+            }, 0);
+        }
+    }
+
+    clickInvItemNumberResfresh(element) {
+        if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '') {
+            this.initiateInventoryGrid(element);
+        }
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.submitData.invItemNumber;
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (keyValuePair['INV']) {
+                this.submitData.invItemNumber = keyValuePair['INV'];
+            }
+        }
     }
 }
 

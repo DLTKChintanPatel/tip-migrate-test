@@ -1,4 +1,4 @@
-// LINT_TAG 783918D395BC754F3B820831A6971723F097FCE7F2CDE45307622D7812E69E7D
+// LINT_TAG E9E6E6959E5F2736EF9B1C0E2DE7760D9231C2FB54F55EF7B4450AF1D3D69442
 'use strict';
 import $log from 'hlog';
 
@@ -589,6 +589,43 @@ class OperationCustomDataCaptureService {
                 "dataType":     'text',
                 "caption":      lang.OPERATION_CODE_EVALUATED,
                 "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+    getInvItemNumberGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

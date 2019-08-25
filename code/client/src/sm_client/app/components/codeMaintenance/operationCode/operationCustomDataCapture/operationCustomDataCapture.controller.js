@@ -1,4 +1,4 @@
-// LINT_TAG A44F818E7F540A0675741F08D7A96DA5A91F66EFB5769F2382A7ADD83EF562E4
+// LINT_TAG 9ECC1DC24FED75D9479095642A62C98275086D110BF02EFF0AC15F6C476CB989
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,8 +21,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dateModified = "";
         this.whoModified = "";
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
+        this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
+        this.invItemNumberGridData = [];
+        this.currentInvItemNumberSelectedRecord = {};
+        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -1096,6 +1101,45 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
 
+        return gridConfig;
+    }
+
+    getListInvItemNumberGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.operationCustomDataCaptureService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
+            if (self.invItemNumberGridData.length > 0) {
+                var keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.currentInvItemNumberSelectedRecord;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
+        };
+
+        gridConfig.onRowClick = (e) => {
+        };
         return gridConfig;
     }
 }
