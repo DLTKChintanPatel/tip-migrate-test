@@ -1,4 +1,4 @@
-// LINT_TAG 71E1E1E4D2A8805B80A87841B26DA50FE7F41A5DFD2FCD8F453E90305E2E051F
+// LINT_TAG EBF6ADDA48756A5B42573C64D5DBCF75EF1EC0F737A5785658E0BC10B2291CA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,10 +107,9 @@ public class AgentLog {
     public long pushAgentLogHeader(AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
             
         long response = 0L;
-        
-        //Enum logOption = Enum.valueOf(BACKGROUND_AGENT_LOG_OPTION.class, agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
 
-        BACKGROUND_AGENT_LOG_OPTION logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
+        BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
+
         
         //Ignore the incoming log trace if higher than asked by agent
         //Push the header log only if incoming log level is less than or equal to Agent Option's log setting 
@@ -126,6 +125,24 @@ public class AgentLog {
         }
         
         return response;
+    }
+
+    private BACKGROUND_AGENT_LOG_OPTION getLogOption(AgentInfoDTO agentInfo) {
+        BACKGROUND_AGENT_LOG_OPTION logOption = null;
+
+        if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
+                case RI_ROUTINGS:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().riRoutingsOptions.errorLoggingName);
+                    break;
+                default: break;
+            }
+
+        } else {
+            logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
+        }
+
+        return logOption;
     }
     
     public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {

@@ -1,4 +1,4 @@
-// LINT_TAG D0A7FB69744F072DA245191DE678A23EA8A6E9100E374BCA9C6C27A65D3F563
+// LINT_TAG F3513882CB8D6DD28E1DB86D227AD09856B9C6D8D6CA3877455EF4508D3091EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,9 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 
-import java.util.Date;
+
+import java.util.*;
+
 
 /**
  * @author muntasir
@@ -54,7 +56,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
 
 
         boolean canOpenHostConnection = tryToConnectHost(agentInfo);
@@ -67,6 +69,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
             agentStatusDAO.update(status);
+
             response = processAgent(request, agentInfo);
 
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
@@ -80,6 +83,11 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
+
+        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            return true;
+        }
+
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
         boolean canOpen = false;
@@ -152,7 +160,8 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
             response = processAgent(agentInfo);
-            if (agentProcessRequest.getInterfaceType() != EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue()) {
+
+            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
                 response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
             }
         } catch (Exception e) {
@@ -167,6 +176,20 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
         return response;
+    }
+
+    private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
+        List<String> interfaceToTipQAList = new ArrayList<String>();
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue());
+
+        if (interfaceToTipQAList.contains(interfaceType)) {
+            return true;
+        }
+        return false;
     }
 
     private Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
@@ -200,6 +223,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case PO_LINE:
                     response = processAgentPoLine(agentInfo, logId);
+                    break;
+                case RI_ROUTINGS:
+                    response = processAgentRiROutings(agentInfo, logId);
                     break;
                 case RECEIVER:
                     response = processAgentReceiver(agentInfo, logId);
@@ -272,6 +298,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 
