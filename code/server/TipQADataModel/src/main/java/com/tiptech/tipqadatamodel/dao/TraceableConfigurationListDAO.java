@@ -1,4 +1,4 @@
-// LINT_TAG F73A8A136694BB9E17535E001534B541FC3875520B5EA1EF40E8751C7BBAFDC3
+// LINT_TAG D05FA210EFD3DD9BC1CFC022DA967EA3E5288370A59614FB87780D5CA3129A3B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
@@ -613,6 +614,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
                             snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
+                            snLowerLevelExt.setTraceByInventoryItemNumber(bomLower.getSnBomLowerExt().getTraceByInventoryItemNumber());
+                            snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
+                            snLowerLevelExt.setSnLowerLevel(snLowerLevel);
                             itemDAO.saveSnLowerLevel(snLowerLevel);
                         }
                     }
