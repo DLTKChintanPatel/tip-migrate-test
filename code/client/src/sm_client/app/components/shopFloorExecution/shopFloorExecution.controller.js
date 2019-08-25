@@ -1,4 +1,4 @@
-// LINT_TAG 7466D8D84A344A3687EF8A8FF1DE14082F156354A171DB0E0B3551899C3B4868
+// LINT_TAG 9EE64E638365E5D3425EF52354E50A40EEB7B447A6A43348C55E326CA977D121
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5693,11 +5693,22 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info('onRowUpdating', e);
             if (this.newData && this.newData.rowId && this.newData.data && angular.equals(this.newData.rowId, e.oldData.id) && angular.equals(this.newData.data, e.newData)) {
                 e.cancel = true;
-            } else if (!angular.equals(e.oldData, this.currentLowerRecord)) {
-                if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                    this.newData.data = angular.copy(e.newData);
-                    this.newData.rowId = angular.copy(e.oldData.id);
-                    this.tcDetailService.rowUpdating(e, this);
+            } else {
+                let tempData = angular.copy(e.oldData);
+                let keys = Object.keys(e.newData);
+                for (let i = 0; i < keys.length; i++) {
+                    tempData[keys[i]] = e.newData[keys[i]];
+                }
+                if (!angular.equals(tempData, this.currentLowerRecord)) {
+                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                        this.newData.data = angular.copy(e.newData);
+                        this.newData.rowId = angular.copy(e.oldData.id);
+                        this.tcDetailService.rowUpdating(e, this);
+                    } else {
+                        if ( !e.oldData.isInserted ) {
+                            e.oldData.isModified = true;
+                        }
+                    }
                 }
             }
 
@@ -5786,6 +5797,10 @@ class ShopFloorExecutionController extends ComponentController {
         for (let row of this.tcModifiedLowerLevelList) {
             if (row.isConfigComplete !== 'T') {
                 rows.push(row);
+                if ( row.isModified ) {
+                    row.isModified = false;
+                    row.isInserted = true;
+                }
             }
         }
         let upperLevels = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 42C9A0AB35F1E7E29133DD42618169AE9EAA054FC1F405D0ED6E777D9F938193
+// LINT_TAG 45B9D457B22009FA79583E7E0D1533941E59EDAFED7ECC4AD665E5E8D7D85A86
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -800,7 +800,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 let barCodeString = args.value;
-                if (barCodeString && barCodeString.startsWith('PN:')) {
+                if (barCodeString && ((typeof barCodeString === 'string' && barCodeString instanceof String) && barCodeString.startsWith('PN:'))) {
                     let keyValuePair = self.parseValueFromBarcodeString(barCodeString);
                     if (keyValuePair['INV']) {
                         e.row.data.inventoryItemNumber = keyValuePair['INV'];
@@ -918,8 +918,12 @@ class TcDetailController extends TraceableConfigurationController {
                         }
                     }
                 }
-
-                if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
+                let tempData = angular.copy(e.oldData);
+                let keys = Object.keys(e.newData);
+                for (let i = 0; i < keys.length; i++) {
+                    tempData[keys[i]] = e.newData[keys[i]];
+                }
+                if (!angular.equals(tempData, this.currentLowerRecord) || this.isApplyClicked) {
                     if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
                         this.newData.data = angular.copy(e.newData);
                         this.newData.rowId = angular.copy(e.oldData.id);
