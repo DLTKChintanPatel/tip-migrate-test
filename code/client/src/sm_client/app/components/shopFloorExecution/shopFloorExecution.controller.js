@@ -1,4 +1,4 @@
-// LINT_TAG 3B48081601E251F1EC76D8AE6BE0CB3665E43DE9EABFCBDB9FD266813E31B5FA
+// LINT_TAG FCF9117A2B4E43C08F48BEDA4BC3263C46C945EC0BE73ECDBA85A955335C0189
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1968,7 +1968,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
     }
 
-    getMaterialExpirViewOverrideList() {
+    getMaterialExpirViewOverrideList(element) {
         this.materialExpirViewOverrideGridData = [];
         this.viewOverrideAttachSettings.attachmentGrp = 0;
         let params = {
@@ -1980,7 +1980,22 @@ class ShopFloorExecutionController extends ComponentController {
             if (res.message) {
                 this.domain.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList;
+                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList ? res.materialExpirSupOverrideList : [];
+                if (this.materialExpirSupOverrides.length > 0) {
+                    for (let i = 0; i < this.customElementMaterialAllocation[element.id].length; i++ ) {
+                        let overrideInfo = this.materialExpirSupOverrides.find(obj => {
+                            return obj.inventoryItemNumber === this.customElementMaterialAllocation[element.id][i].inventoryItemNumber;
+                        });
+                        this.dataService.getCurrentDBTime().then(data => {
+                            if (data.data.message) {
+                                this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                overrideInfo.dateApproved = this.frmtDateToDate(data.data.currentDate, true);
+                            }
+                        });
+                        this.materialExpirViewOverrideGridData.push(overrideInfo);
+                    }
+                }
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
@@ -4857,25 +4872,6 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                 }
-                            }
-                            if (this.materialExpirSupOverrides > 0) {
-                                let params = {
-                                    "materialAllocationList":    [],
-                                    "deletedList":               [],
-                                    "ovenAutoclave":             null,
-                                    "elementId":                 null,
-                                    "businessUnit":              this.userData.businessUnit,
-                                    "materialExpirSupOverrides": this.materialExpirSupOverrides
-                                };
-                                return this.dataService.saveMaterialAllocationListForDataSegment(params)
-                                    .then(result => result.data)
-                                    .then(data => {
-                                        if (data.message) {
-                                            // TODO:
-                                        } else {
-                                            this.materialExpirSupOverrides = [];
-                                        }
-                                    });
                             }
                             let materialAllocationList = data.materialAllocationList;
                             this.promptInvItemNumberGridData = materialAllocationList;

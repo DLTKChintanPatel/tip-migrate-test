@@ -658,7 +658,7 @@
                                                     </i>
                                                 </span>
                                             </div>
-                                            <button class="btn btn-primary" ng-disabled="element.requireInventoryItems != 'T'" ng-click="vm.getMaterialExpirViewOverrideList()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
+                                            <button class="btn btn-primary" ng-disabled="element.requireInventoryItems != 'T'" ng-click="vm.getMaterialExpirViewOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                             <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
                                                 ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
                                                     class="glyphicon glyphicon-plus noMargin"></i>
