@@ -1,4 +1,4 @@
-// LINT_TAG 4AD02FD844E97B24D96636FBE098FBE7FE1FA2B0B4F350F6B86AA9F1F7481908
+// LINT_TAG D9762F4491CAAC97EABC568281C814FE13AE4C2169D3017B10028FAB8F2BB1E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,6 +253,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
                 materialAllocation.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
                 materialAllocation.setCoolerExpirationDate(null);
+                materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
                 if(gItemMasterExtRecord != null) {
                     materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
                 } else {
@@ -353,6 +354,7 @@ public class TCMInventoryMasterService {
         inventory.setRevision(inventory.getRevision() + 1);
         inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
         inventory.setDateRevised(new Date());
+        inventory.setShelfLifeWipExpirationDate(request.getRequalificationRecord().getNewShelfLifeWipExpirationDate());
         tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
             
         TcmInventoryHist inventoryHist = new TcmInventoryHist();

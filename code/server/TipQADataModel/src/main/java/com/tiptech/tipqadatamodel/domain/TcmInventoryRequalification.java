@@ -1,4 +1,4 @@
-// LINT_TAG 6E3B47A5633734F1F9DDA0FC2C2655574085E63C48C9C474047805D4565CC734
+// LINT_TAG 1C5C462FE972286AF4E5B6CA7E6E5868CB092990490BB09E46E8F4D0BD36290D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,12 @@ public class TcmInventoryRequalification extends DomainBase {
     private String rStatus;
     private String businessUnit;
     private long tcmInventoryRequalificationPk;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date currentShelfLifeWipExpirationDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newShelfLifeWipExpirationDate;
 
     public TcmInventoryRequalification() {
     }
@@ -160,5 +166,21 @@ public class TcmInventoryRequalification extends DomainBase {
 
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public Date getCurrentShelfLifeWipExpirationDate() {
+        return currentShelfLifeWipExpirationDate;
+    }
+
+    public void setCurrentShelfLifeWipExpirationDate(Date currentShelfLifeWipExpirationDate) {
+        this.currentShelfLifeWipExpirationDate = currentShelfLifeWipExpirationDate;
+    }
+
+    public Date getNewShelfLifeWipExpirationDate() {
+        return newShelfLifeWipExpirationDate;
+    }
+
+    public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
+        this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
     }
 }

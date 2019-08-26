@@ -1,4 +1,4 @@
-// LINT_TAG 3A4DAFD4AFDD8791D2ABBD957E9BACD7519478F7DB354096C0F3FF5D9F21B97F
+// LINT_TAG 2B786D2AF31C3E8BCE0E54C5A9B01B856A5786D8AD4001C7098BF09280C4A5EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -120,7 +120,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_WORK_ORDERS.PROJECT, \n");
         sql.append("    G_WORK_ORDERS.CUSTOMER_ID, \n");
         sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE, \n");
-        sql.append("    TCM_INV_STAT.STATUS \n");
+        sql.append("    TCM_INV_STAT.STATUS, \n");
+        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
+        sql.append("    TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -251,6 +253,10 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setCustomerId((String) item[45]);
             inventory.setCureType((String) item[46]);
             inventory.setStatusType((String) item[47]);
+            if(item[48] != null) {
+                inventory.setShelfLifeDaysWip(((BigDecimal) item[48]).longValue());
+            }
+            inventory.setShelfLifeWipExpirationDate((item[49] != null) ? (Date)item[49] : null);
             results.add(inventory);
         }
         
@@ -407,7 +413,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
-        sql.append("	G_ITEM_MASTER.MSL_LEVEL \n");
+        sql.append("	G_ITEM_MASTER.MSL_LEVEL, \n");
+        sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
         sql.append("LEFT JOIN G_VENDOR ON \n");
@@ -457,6 +464,9 @@ public class TcmInventoryDAO extends BaseDAO{
 
         if (!isNull(item[10])) {
             result.setMslLevel((String) item[10]);
+        }
+        if(item[11] != null) {
+            result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
         }
 
         return result;
@@ -718,7 +728,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
         sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
-        sql.append("        TCM_TRANSACTION.STATUS_TYPE ");
+        sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -742,6 +753,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -825,7 +839,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
         sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
-        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT ");
+        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");

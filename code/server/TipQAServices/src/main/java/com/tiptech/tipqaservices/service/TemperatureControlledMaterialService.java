@@ -1,4 +1,4 @@
-// LINT_TAG 9DB806C975A6E06BDF821CDEC39F511BBB1FDC7FEBDACDF07454DF7C3D7AD585
+// LINT_TAG 67DDE5E9393D7F60EB350B34675845FECA53024EF1BC3859EFDEE76D465627D3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -485,6 +485,18 @@ public class TemperatureControlledMaterialService {
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
                 inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
                 inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
+                
+                if("T".equals(inventoryRecord.getContainerOpened())) {
+                    String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum());
+                    List<String> partNumBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+                    if(inventoryRecordPartNumber != null){
+                       GItemMasterExt itemMaster = itemDAO.getItemMasterExt(inventoryRecordPartNumber, partNumBuList);
+                       if(itemMaster != null && itemMaster.getShelfLifeDaysWip() != null){
+                            Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentDBDate(), itemMaster.getShelfLifeDaysWip().intValue());
+                            inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                       }
+                    }
+                }
 
                 TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
                 if(transactionOutRecord == null) {

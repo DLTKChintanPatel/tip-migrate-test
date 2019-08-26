@@ -1,4 +1,4 @@
-// LINT_TAG CD648D97B4783D6F41B1BF2EDDC0014770B8CB57F7527303DD3F2325E69C4255
+// LINT_TAG 920B7344ECE3E093B0F46B339979E486E7D36A6AD880C409DF6352CD102784A1
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -36,6 +36,7 @@ public class ViewAllocationDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
+    private Date shelfLifeWipExpirationDate;
     
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -127,5 +128,6 @@ public class ViewAllocationDTO {
         if(this.requalificationLimit != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }
+        this.shelfLifeWipExpirationDate = (Date)element[i++];
     }
 }

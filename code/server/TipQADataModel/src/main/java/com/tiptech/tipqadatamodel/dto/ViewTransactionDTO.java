@@ -1,4 +1,4 @@
-// LINT_TAG 10E7EBB883C88A64A2A1B0D121ACA9811D70E5B09EE2BFF34260A9063CCB9848
+// LINT_TAG D6D336C6492F46D6332A0FE4A9444448BD61E98DFCA4CFFDF8CC05A723851313
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -29,6 +29,7 @@ public class ViewTransactionDTO {
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
+    private Date shelfLifeWipExpirationDate;
     
     
     //RI_PO_LINE_ITEM
@@ -105,7 +106,8 @@ public class ViewTransactionDTO {
         this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;i++;
-        this.statusType = (String) element[i];
+        this.statusType = (String) element[i++];
+        this.shelfLifeWipExpirationDate = (Date)element[i++];
         if(this.requalificationLimit != null && this.requalificationPerformed != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }
