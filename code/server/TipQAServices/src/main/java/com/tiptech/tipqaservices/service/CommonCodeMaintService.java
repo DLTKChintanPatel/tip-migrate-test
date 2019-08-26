@@ -1,4 +1,4 @@
-// LINT_TAG FB59146645C639FD24507DBDDCA4D6D01198970790429D44295AECD3500A6D58
+// LINT_TAG 6F789AA45106901E92CC20503BF6B25718538C26F20EF08B84509B892B28408
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2857,7 +2857,8 @@ public class CommonCodeMaintService {
         if("T".equals(req.getIsInstTextRevised())) {
             newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(),newGtCommCrit.getInstMtsn())); 
         }
-        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew());
+        long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
+        gtCommCritDAO.saveOrUpdateCommonCalibration(newGtCommCrit, req.isIsNew(), memoHistMtsn);
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnits);
         response.setCommCrit(gtCommCrit);
         return response;
@@ -2923,7 +2924,8 @@ public class CommonCodeMaintService {
             req.getBusinessUnit(), req.getInstText(),
             newgtCalCriteria.getInstMtsn())); 
         }
-        gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
+        long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
+        gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew(), memoHistMtsn);
         gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
         response.setGtCalCriteria(gtCalCriteria);
         return response;
