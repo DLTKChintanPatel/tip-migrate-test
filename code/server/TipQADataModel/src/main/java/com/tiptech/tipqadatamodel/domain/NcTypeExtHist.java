@@ -1,4 +1,4 @@
-// LINT_TAG 93BB1C82C08688FA7E1C1B7E624A9983DB3EA338A3CA7BC2D7909C03876D6209
+// LINT_TAG 252CA3C252EC6DC33978DEDF01BA0636B6E5AFC3FA8EB857BD460D6DFC1DC306
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ public class NcTypeExtHist {
     private String useEmailForNc;
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
+    private String notiTempltReassigned;
     // one-to-one
     @JsonIgnore
     private NcTypeHist ncTypeHist;
@@ -284,6 +285,14 @@ public class NcTypeExtHist {
 
     public void setUseEmailForTaskCompleted(String useEmailForTaskCompleted) {
         this.useEmailForTaskCompleted = useEmailForTaskCompleted;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
     }
 
 }
