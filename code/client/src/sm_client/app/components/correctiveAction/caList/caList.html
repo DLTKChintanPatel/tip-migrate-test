@@ -2,6 +2,9 @@
     <div id="" class="white-bk">
             <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()">{{vm.vari[0].APPLY}}</button>
         </div> -->
+        <div class="pull-right">
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable()" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
+        </div>
         <div id="QueryParentId" class="white-bk">
             <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
             <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
@@ -139,3 +142,5 @@
         </div>
     </div>
 </div> -->
+
+<tipmassreasscommforncca lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.massReassComm"></tipmassreasscommforncca>

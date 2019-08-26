@@ -1,4 +1,4 @@
-// LINT_TAG 31D96D97184F23634B0160ABAB54FA3FD43AA7A561D2EF86A111349A67ABE4DE
+// LINT_TAG ED551289D87A371A033A1D6BE3D0996D39991E32E1AEBD51C9DD0C37D421041C
 
 'use strict';
 import $log from 'hlog';
@@ -54,8 +54,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true
+            "viewingDoc":          false
         };
 
         this.setupAttachBars( this.coursePurposeAttachmentSettings );

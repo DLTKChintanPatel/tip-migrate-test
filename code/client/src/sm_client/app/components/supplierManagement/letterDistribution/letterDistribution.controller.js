@@ -1,79 +1,79 @@
-// LINT_TAG 34A74543CF0E5A9D8FAAC929E1289ACB800607FEBF900AD4BF743B99B9C3C3A7
+// LINT_TAG 162625DB789C2927626DAF2C14DFF7177C57033F169315CA340E43D95FF420BE
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
-class LetterDistributionController extends SupplierManagementController{
+class LetterDistributionController extends SupplierManagementController {
     constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('letterDistribution', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.restService = restService;
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;   
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
         this.parent = SupplierManagementController;
-        this.letterDistributionService = letterDistributionService;   
-        this.vari = this.dataService.returnLanguage();  
+        this.letterDistributionService = letterDistributionService;
+        this.vari = this.dataService.returnLanguage();
 
         this.letterSetupTypeList = [];
         this.supplierTypeList = [];
         this.srCategoryList = [];
-        this.mrpStatusList = ['', 'A', 'U', 'D'];
-        this.siteCodeList = ['<ALL>'];
+        this.mrpStatusList = [ '', 'A', 'U', 'D' ];
+        this.siteCodeList = [ '<ALL>' ];
         this.siteCode = '<ALL>';
         this.clear();
-        
+
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });          
-         
-        this.getSetupData();    
+        });
+
+        this.getSetupData();
         this.applyMenuItemAccess();
     }
 
-    getSetupData(){
+    getSetupData() {
         let params = this.getParamBase();
         this.letterSetupTypeList = this.letterDistributionService.getLetterSetupTypes(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.letterSetupTypeList = data.letterSetupList;
-               this.setupType = this.letterSetupTypeList[0];
-               $log.info('RESULTS: ', this.letterSetupTypeList);
-           });
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.letterSetupTypeList = data.letterSetupList;
+                this.setupType = this.letterSetupTypeList[0];
+                $log.info('RESULTS: ', this.letterSetupTypeList);
+            });
 
-           this.supplierTypeList = this.letterDistributionService.getSupplierTypeList(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.supplierTypeList = data.srVendorTypeList;
-               $log.info('RESULTS: ', this.supplierTypeList);
-           });
+        this.supplierTypeList = this.letterDistributionService.getSupplierTypeList(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.supplierTypeList = data.srVendorTypeList;
+                $log.info('RESULTS: ', this.supplierTypeList);
+            });
 
-           this.srCategoryList = this.letterDistributionService.getsrCategoryList(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.srCategoryList = data.srCategoryList;
-               $log.info('RESULTS: ', this.srCatagoryList);
-           });
+        this.srCategoryList = this.letterDistributionService.getsrCategoryList(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.srCategoryList = data.srCategoryList;
+                $log.info('RESULTS: ', this.srCatagoryList);
+            });
     }
 
     validateRequestData() {
         let isValid = true;
         if (!this.yearValidation()) {
-            isValid = isValid ? false : isValid;
+            isValid = false;
             angular.element('#warningMess').modal('show');
         } else {
             if (!this.monthValidation()) {
-                isValid = isValid ? false : isValid;
+                isValid = false;
                 angular.element('#warningMess').modal('show');
             }
         }
@@ -116,8 +116,7 @@ class LetterDistributionController extends SupplierManagementController{
         return isValid;
     }
 
-
-    sendRequestForReport(){
+    sendRequestForReport() {
         let params = this.prepParamsForReport();
 
         return this.letterDistributionService.sendReport(params)
@@ -126,29 +125,28 @@ class LetterDistributionController extends SupplierManagementController{
             });
     }
 
-    send(){
-        if(this.validateRequestData()){
+    send() {
+        if (this.validateRequestData()) {
             this.sendRequestForReport()
                 .then(data => {
-                        let message = data.message;
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
-                            angular.element('#warningMess').modal('show');
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0]['PERFORMANCE_REPORT_SENT'];
-                            angular.element('#warningMess').modal('show');
-                        }  
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.warningMessage = this.vari[0]['PERFORMANCE_REPORT_SENT'];
+                        angular.element('#warningMess').modal('show');
                     }
-                );
+                });
         }
     }
 
-    downloadFile(newWindow){
-        if(this.validateRequestData()){
+    downloadFile(newWindow) {
+        if (this.validateRequestData()) {
             let form = this.constructDownloadForm();
             form.submit();
             document.body.removeChild(form);
@@ -173,7 +171,7 @@ class LetterDistributionController extends SupplierManagementController{
 
     addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
-        
+
         Object.keys(params).forEach(function (key) {
             var value = params[key];
 
@@ -181,20 +179,20 @@ class LetterDistributionController extends SupplierManagementController{
             hiddenField.setAttribute("type", "hidden");
             hiddenField.setAttribute("name", key);
             hiddenField.setAttribute("value", value);
-            
+
             form.appendChild(hiddenField);
         });
     }
 
-    clear(){
+    clear() {
         this.reportObj = null;
-        this.month = (new Date()).getMonth() == 0? ((new Date()).getMonth()+1).toString() : ((new Date()).getMonth()).toString();
+        this.month = (new Date()).getMonth() == 0 ? ((new Date()).getMonth() + 1).toString() : ((new Date()).getMonth()).toString();
         this.year = (new Date()).getFullYear();
         this.limitRating = false;
         this.includeMonth = false;
         this.useSupplier = true;
         this.setupType = this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : "";
-        this.siteCodeList = ['<ALL>'];
+        this.siteCodeList = [ '<ALL>' ];
         this.siteCode = '<ALL>';
         this.includeGraphic = true;
         this.reportOption = "supplier";
@@ -219,37 +217,37 @@ class LetterDistributionController extends SupplierManagementController{
         this.overallTwelveMonth = "";
     }
 
-    prepParamsForReport(){
+    prepParamsForReport() {
         let params = {};
         params.month = this.month;
         params.year = this.year;
         params.limitRating = this.limitRating ;
         params.includeMonth = this.includeMonth;
         params.useSupplier = this.useSupplier;
-        params.setupType = this.setupType? this.setupType.configName : "";
+        params.setupType = this.setupType ? this.setupType.configName : "";
         params.includeGraphic = this.includeGraphic;
         params.reportOption = this.reportOption;
 
         params.supplier = this.supplier;
         params.siteCode = this.siteCode;
-        params.useAllSiteCodes = this.siteCode=='<ALL>'? true : false;
+        params.useAllSiteCodes = this.siteCode == '<ALL>' ? true : false;
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.supplierType? this.supplierType.vendorType : "";
+        params.supplierType = this.supplierType ? this.supplierType.vendorType : "";
         params.destGroup = this.destGroup;
         params.mrpStatus = this.mrpStatus;
-        params.srCategory = this.srCategory? this.srCategory.srCategory : "";
+        params.srCategory = this.srCategory ? this.srCategory.srCategory : "";
 
-        params.qualOneMonth = isNaN(parseInt(this.qualOneMonth))? this.qualOneMonth : '='+this.qualOneMonth;
-        params.overallOneMonth = isNaN(parseInt(this.overallOneMonth))? this.overallOneMonth : '='+this.overallOneMonth;
-        params.qualThreeMonth = isNaN(parseInt(this.qualThreeMonth))? this.qualThreeMonth : '='+this.qualThreeMonth;
-        params.delThreeMonth = isNaN(parseInt(this.delThreeMonth))? this.delThreeMonth : '='+this.delThreeMonth;
-        params.overallThreeMonth = isNaN(parseInt(this.overallThreeMonth))? this.overallThreeMonth : '='+this.overallThreeMonth;
-        params.qualSixMonth = isNaN(parseInt(this.qualSixMonth))? this.qualSixMonth : '='+this.qualSixMonth;
-        params.delSixMonth = isNaN(parseInt(this.delSixMonth))? this.delSixMonth : '='+this.delSixMonth;
-        params.overallSixMonth = isNaN(parseInt(this.overallSixMonth))? this.overallSixMonth : '='+this.overallSixMonth;
-        params.qualTwelveMonth = isNaN(parseInt(this.qualTwelveMonth))? this.qualTwelveMonth : '='+this.qualTwelveMonth;
-        params.delTwelveMonth = isNaN(parseInt(this.delTwelveMonth))? this.delTwelveMonth : '='+this.delTwelveMonth;
-        params.overallTwelveMonth = isNaN(parseInt(this.overallTwelveMonth))? this.overallTwelveMonth : '='+this.overallTwelveMonth;
+        params.qualOneMonth = isNaN(parseInt(this.qualOneMonth)) ? this.qualOneMonth : '=' + this.qualOneMonth;
+        params.overallOneMonth = isNaN(parseInt(this.overallOneMonth)) ? this.overallOneMonth : '=' + this.overallOneMonth;
+        params.qualThreeMonth = isNaN(parseInt(this.qualThreeMonth)) ? this.qualThreeMonth : '=' + this.qualThreeMonth;
+        params.delThreeMonth = isNaN(parseInt(this.delThreeMonth)) ? this.delThreeMonth : '=' + this.delThreeMonth;
+        params.overallThreeMonth = isNaN(parseInt(this.overallThreeMonth)) ? this.overallThreeMonth : '=' + this.overallThreeMonth;
+        params.qualSixMonth = isNaN(parseInt(this.qualSixMonth)) ? this.qualSixMonth : '=' + this.qualSixMonth;
+        params.delSixMonth = isNaN(parseInt(this.delSixMonth)) ? this.delSixMonth : '=' + this.delSixMonth;
+        params.overallSixMonth = isNaN(parseInt(this.overallSixMonth)) ? this.overallSixMonth : '=' + this.overallSixMonth;
+        params.qualTwelveMonth = isNaN(parseInt(this.qualTwelveMonth)) ? this.qualTwelveMonth : '=' + this.qualTwelveMonth;
+        params.delTwelveMonth = isNaN(parseInt(this.delTwelveMonth)) ? this.delTwelveMonth : '=' + this.delTwelveMonth;
+        params.overallTwelveMonth = isNaN(parseInt(this.overallTwelveMonth)) ? this.overallTwelveMonth : '=' + this.overallTwelveMonth;
 
         return params;
     }
@@ -257,10 +255,10 @@ class LetterDistributionController extends SupplierManagementController{
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35){
+        if ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35) {
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V"){
+            this.$state.go('error', { "data": this.warningMessage });
+        } else if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -269,37 +267,37 @@ class LetterDistributionController extends SupplierManagementController{
     setScreenViewOnly() {
         this.isLetterDisViewOnly = true;
     }
-          
-    getParamBase(){
+
+    getParamBase() {
         return {
-                "loginId" : this.userData.loginId,
-                "businessUnit" : this.userData.businessUnit,
-                "moduleType" : "SR"
-        } 
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   "SR"
+        };
     }
 
     onPaste(event) {
         let value = event.originalEvent.clipboardData.getData('text/plain');
-        let numbers = /^[0-9]+$/
+        let numbers = /^[0-9]+$/;
 
         if (numbers.test(value))  {
             return;
         }
-        
-        let symbols = ['<', '>'];
+
+        let symbols = [ '<', '>' ];
         let firstChar = String(value).charAt(0);
         let remaining = String(value).substring(1);
-          
+
         if (symbols.indexOf(firstChar) < 0)  {
             event.preventDefault();
         } else if (!numbers.test(remaining)) {
-            event.preventDefault();    
+            event.preventDefault();
         }
     }
 
     limitKeypress(event, value) {
-        let numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
-        let symbols = ['<', '>'];
+        let numbers = [ 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 ];
+        let symbols = [ '<', '>' ];
 
         let characterCode = event.which || event.keyCode;
         let character = String.fromCharCode(characterCode);
@@ -314,32 +312,32 @@ class LetterDistributionController extends SupplierManagementController{
         }
     }
 
-    openAmSupplierFindForm(){
+    openAmSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierRowData){
-        this.supplier = supplierRowData.supplierNumber
+    supplierFindFormGridClickOK(supplierRowData) {
+        this.supplier = supplierRowData.supplierNumber;
         this.updateSiteCode();
     }
 
-    validateSupplierAndGetSiteCodes(){
+    validateSupplierAndGetSiteCodes() {
         $log.info("validateSupplierAndGetSiteCodes");
     }
 
-    updateSiteCode(){
-        this.siteCodeList = ['<ALL>'];
-        if(this.supplier){
-            let params ={ 
-                businessUnit: this.userData.businessUnit,
-                supplier: this.supplier
-            }
+    updateSiteCode() {
+        this.siteCodeList = [ '<ALL>' ];
+        if (this.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.supplier
+            };
             this.letterDistributionService.getSupplierSites(params).then(data=>{
-                if(data.siteCodeList && data.siteCodeList.length > 0){
-                    this.siteCodeList = this.siteCodeList.concat(data.siteCodeList); 
+                if (data.siteCodeList && data.siteCodeList.length > 0) {
+                    this.siteCodeList = this.siteCodeList.concat(data.siteCodeList);
                 }
-            })
+            });
         }
     }
 }

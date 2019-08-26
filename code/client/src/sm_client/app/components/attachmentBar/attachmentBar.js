@@ -1,4 +1,4 @@
-// LINT_TAG 42FD3FCCBAB44BA3040C0EB2C2374F65933A62669973C7830A6D6CDC289F750B
+// LINT_TAG 53E0AA9E951AB3295CE64C635F78220F38FAEFC54F4E4BF5C02EBA23E78E4148
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -335,8 +335,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.linkingDmTemplate = false;
         openDmDocumentFindForm(thisScope, false);
         $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
             thisScope.holdDmDocumentOpen = false;
-            thisScope.$apply();
         });
     };
 
@@ -347,8 +347,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.linkingDmTemplate = true;
         openDmDocumentFindForm(thisScope, true);
         $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
             thisScope.holdDmDocumentOpen = false;
-            thisScope.$apply();
         });
     };
 
@@ -381,6 +381,32 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.selectFile = function(aFile) {
         attachmentUploadDTO = aFile;
     };
+
+    // thisScope.validateFileType = function(fileName) {
+    //     if (fileName && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0) {
+    //         let filenameSplit = fileName.split(".");
+    //         let fileExtention = filenameSplit[filenameSplit.length - 1];
+    //         if (thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1) {
+    //             modalSettings = getDefaultModalSettings();
+    //             modalSettings.size = 'md';
+
+    //             if (thisScope.settings.invalidFileMessage) {
+    //                 modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+    //                 modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
+    //             } else {
+    //                 modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+    //                 modalSettings.modalMessage = thisScope.vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
+    //             }
+    //             showModal(modalSettings);
+
+    //             fileRef = null;
+    //             fileData = null;
+    //             return false;
+    //         }
+    //     }
+
+    //     return true;
+    // }
 
     thisScope.uploadFileChecks = function (isImageOrVideo = false) {
         var modalInstance = null;

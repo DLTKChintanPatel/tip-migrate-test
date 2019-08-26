@@ -468,6 +468,9 @@ class ReassigneeFindFormController {
                         parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
+                case "MASS_CA_NC_COMM":
+                    parentScope.setAssignToValue(this.newWhoResp);
+                    break;
                 default:
                     this.reassign();
                     break;
@@ -511,6 +514,9 @@ class ReassigneeFindFormController {
         this.errorShow = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
+        if (this.fromModuleScreen == "MASS_CA_NC_COMM") {
+            parentScope.cancelReassignModal();
+        }
     }
 
     findAssignee() {
@@ -642,6 +648,9 @@ class ReassigneeFindFormController {
             case "DM_CATEGORY_APPROVALS_NOTIFICATION":
                 parentScope.reassignPersonGroup(this.newWhoResp, this.reassignComntText);
                 break;
+            case "MASS_CA_NC_COMM":
+                parentScope.setAssignToValue(this.newWhoResp);
+                break;
         }
     }
 
@@ -662,19 +671,19 @@ class ReassigneeFindFormController {
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.newWhoResp);
         if (msg) {
-            // parentScope.warningMessage = msg;
-            // $("#newAssigneeId").css("border-color", "red");
-            // this.isNewAssigneeValid = false;
-            // this.errorShow = true;
+            parentScope.warningMessage = msg;
+            $("#newAssigneeId").css("border-color", "red");
+            this.isNewAssigneeValid = false;
+            this.errorShow = true;
             this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {
-                    // parentScope.warningMessage = data.data.message;
-                    // $("#newAssigneeId").css("border-color", "red");
-                    // this.isNewAssigneeValid = false;
-                    // this.errorShow = true;
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    parentScope.warningMessage = data.data.message;
+                    $("#newAssigneeId").css("border-color", "red");
+                    this.isNewAssigneeValid = false;
+                    this.errorShow = true;
+                    // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $("#newAssigneeId").css("border-color", "");
                     this.appGroup = data.data.appGroup;
@@ -709,7 +718,7 @@ class ReassigneeFindFormController {
         angular.element("#commodityQuery").modal("show");
         openCommodityFindForm(this, false);
     }
-    
+
     commodityFindFormGridClickOK(rows) {
         angular.element("#commodityQuery").modal("hide");
         this.assigneeFindForm.commodityCode = rows[0].commRefNum;
@@ -775,6 +784,7 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         case "SI":
         case "RI":
         case "DM":
+        case "MASS_CA_NC_COMM":
         case "DM_CATEGORY_APPROVALS_NOTIFICATION":
             $('#commentSection').hide();
             break;

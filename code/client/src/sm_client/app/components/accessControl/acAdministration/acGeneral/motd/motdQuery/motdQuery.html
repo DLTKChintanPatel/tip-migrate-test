@@ -7,7 +7,6 @@
             </div>
         </div>
     </div>
-
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
@@ -16,27 +15,23 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div style="border: 1px solid #e2e0e1; padding: 10px; margin: 10px 0px !important">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MOTD_EXPIRE_DATE}}">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
-                <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
-                    <div class="col-sm-1">
-                        <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-change="vm.dateChanged('expireDateFrom')">
-                    </div>
-                    <div class="col-sm-1">
-                        <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
-                    </div>
-                    <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-change="vm.dateChanged('expireDateTo')">
-                    </div>
-                </div>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vm.vari[0].MOTD_EXPIRE_DATE}}</legend>
+        <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
+            <div class="col-sm-1">
+                <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+            </div>
+            <div class="col-sm-5">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-change="vm.dateChanged('expireDateFrom')">
+            </div>
+            <div class="col-sm-1">
+                <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+            </div>
+            <div class="col-sm-5" style="padding-left: 0 !important;">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-change="vm.dateChanged('expireDateTo')">
             </div>
         </div>
-    </div>
+    </fieldset>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
@@ -47,7 +42,6 @@
     </div>
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
-
         <div class="row margin-btn-rows">
             <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-click="vm.checkBoxToggled()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
         </div>
@@ -109,6 +103,14 @@
                     <label for="tm">{{vm.vari[0].TM_MODULE}}</label>
                     <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label for="tm">{{vm.vari[0].SFE_MODULE}}</label>
+                    <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"></div>
+                </div>
+                <!-- <div class="row margin-btn-rows">
+                    <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
+                    <div id="appliesToSpr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpr"></div>
+                </div> -->
             </div>
         </div>
     </fieldset>    
