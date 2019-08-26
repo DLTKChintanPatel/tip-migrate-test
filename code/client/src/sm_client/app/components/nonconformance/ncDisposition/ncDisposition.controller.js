@@ -74,8 +74,6 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionManagerIsIncomplete = true;
         this.useDispositionManager = false;
 
-        this.updateProcessEnabled();
-
         this.taskCodeMessage = this.vari[0].SELECTION_SETS_FLAGS_ON_GRID;
 
         this.defectCode = {};
@@ -97,6 +95,8 @@ class ncDispositionController extends NonconformanceController {
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
+
+        this.updateProcessEnabled();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncDisposition tip:logout" );
