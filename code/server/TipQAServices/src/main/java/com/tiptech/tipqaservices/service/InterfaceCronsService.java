@@ -1,4 +1,4 @@
-// LINT_TAG 7D5313F54AA55BDE4D7D67965308FD4701BAD866DA840233A387EDF29780BC2C
+// LINT_TAG 2A972B25A62FDE23BA3D605522B19B112C38E9EF60CF36978FB9C5F2798064AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,19 @@
  */
 package com.tiptech.tipqaservices.service;
 
-
+import com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Service(value = "InterfaceCronsService")
@@ -21,8 +27,31 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceCronsService.class);
 
+    @Autowired
+    private InterfaceCronsDAO interfaceCronsDAO;
+
+    @Autowired
+    private AgentLog agentLog;
+
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return true;
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "RiRoutings";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentRiRoutings(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+        }
+
+        return response;
     }
 }
