@@ -1,4 +1,4 @@
-// LINT_TAG FD1CA62D2AD00FCDFF3FC190F12E14A86D60F15F270CFE85D5BF671488A1BB35
+// LINT_TAG 827A2DC4E8435A157FFA51F7130EBE056948B4154507BDEFBAE50A2F8B3C8B38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
@@ -2529,6 +2530,49 @@ public class GageAndToolService {
                     
                     gtMaster.setCalStatus("C");
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                    
+                    List<GtCalRecordFamilyDTO> gtCalRecordFamilyList = gtMasterDAO.getGtCalRecordFamilyList(request.getBusinessUnit());
+                    for(GtCalRecordFamilyDTO record : gtCalRecordFamilyList){
+                        long passQuantity = gtMasterDAO.getPassQuantity(record.getToolNum(), request.getBusinessUnit());
+                        long failQuantity = gtMasterDAO.getFailQuantity(record.getToolNum(), request.getBusinessUnit());
+                        long frequencyIncrease = 0;
+                        long frequencyDecrease = 0;
+                        long newFrequency = 0;
+                        
+                        if( (passQuantity > 0) && (record.getPrcntGoodFreq() != null) && ((passQuantity >= record.getGtGoodCal()) || record.getGtGoodCal() == 0) ){
+                            frequencyIncrease = (record.getFrequency() * record.getPrcntGoodFreq() / 100);
+                            if(frequencyIncrease == 0){
+                                frequencyIncrease = 1;
+                            }
+                        }
+                        if( (failQuantity > 0) && (record.getPrcntBadFreq() != null) && ((failQuantity >= record.getGtBadCal()) || record.getGtBadCal() == 0) ){
+                            frequencyDecrease = (record.getFrequency() * record.getPrcntBadFreq() / 100);
+                            if(frequencyDecrease == 0){
+                                frequencyDecrease = 1;
+                            }
+                        }
+                        if(frequencyIncrease > 0 || frequencyDecrease > 0){
+                            newFrequency = record.getFrequency() + frequencyIncrease - frequencyDecrease;
+                            
+                            if(record.getMaxFreq() > 0 && newFrequency > record.getMaxFreq()){
+                                newFrequency = record.getMaxFreq();
+                            }
+                            if(record.getMinFreq() > 0 && newFrequency < record.getMinFreq()){
+                                newFrequency = record.getMinFreq();
+                            }
+                            GtMaster gtMasterRecord = gtMasterDAO.getGtMaster(request.getBusinessUnit(), record.getToolNum());
+                            gtMasterRecord.setFrequency(newFrequency);
+                            gtMasterRecord.setOrigFrequency(record.getFrequency());
+                            gtMasterRecord.setFreqChangeDate(today);
+                            gtMasterRecord.setWhoModified("system");
+                            gtMasterRecord.setDateModified(today);
+                            gtMasterRecord.setToolNumRev(record.getToolNumRev() != null ? record.getToolNumRev() + 1 : 1);
+                            gtMasterDAO.saveOrUpdateGtMaster(gtMasterRecord, false);
+                        }
+                    }
+                    List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getGtToolFamilyList(request.getBusinessUnit(), null);
+                    gtToolFamilyList.forEach(item -> item.setGtCronRunDate(today));
+                    gtToolFamilyDAO.saveOrUpdateObjects(gtToolFamilyList);
                 }
                 else{
                     this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);

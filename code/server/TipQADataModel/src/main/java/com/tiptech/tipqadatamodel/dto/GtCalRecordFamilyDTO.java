@@ -1,0 +1,121 @@
+// LINT_TAG E4CD7419B557B2EAACC8627A6F6D879537CB717D12A6BEFEC310921F46809A96
+
+package com.tiptech.tipqadatamodel.dto;
+
+
+public class GtCalRecordFamilyDTO extends BaseDTO{
+    private String toolNum;
+    private Long frequency;
+    private Long toolNumRev;
+    private String toolFamily;
+    private Long gtGoodCal;
+    private Long gtBadCal;
+    private Long prcntGoodFreq;
+    private Long prcntBadFreq;
+    private Long minFreq;
+    private Long maxFreq;
+
+    public GtCalRecordFamilyDTO() {
+    }
+
+    public GtCalRecordFamilyDTO(Object element[]) {
+        int i = 0;
+        this.toolNum = (String) element[i++];
+        this.frequency = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.toolNumRev = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.toolFamily = (String) element[i++];
+        this.gtGoodCal = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.gtBadCal = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.prcntGoodFreq = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.prcntBadFreq = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.minFreq = element[i] != null ? ((Number)element[i]).longValue() : null;
+        i++;
+        this.maxFreq = element[i] != null ? ((Number)element[i]).longValue() : null;
+    }
+    
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public Long getToolNumRev() {
+        return toolNumRev;
+    }
+
+    public void setToolNumRev(Long toolNumRev) {
+        this.toolNumRev = toolNumRev;
+    }
+
+    public String getToolFamily() {
+        return toolFamily;
+    }
+
+    public void setToolFamily(String toolFamily) {
+        this.toolFamily = toolFamily;
+    }
+
+    public Long getGtGoodCal() {
+        return gtGoodCal;
+    }
+
+    public void setGtGoodCal(Long gtGoodCal) {
+        this.gtGoodCal = gtGoodCal;
+    }
+
+    public Long getGtBadCal() {
+        return gtBadCal;
+    }
+
+    public void setGtBadCal(Long gtBadCal) {
+        this.gtBadCal = gtBadCal;
+    }
+
+    public Long getPrcntGoodFreq() {
+        return prcntGoodFreq;
+    }
+
+    public void setPrcntGoodFreq(Long prcntGoodFreq) {
+        this.prcntGoodFreq = prcntGoodFreq;
+    }
+
+    public Long getPrcntBadFreq() {
+        return prcntBadFreq;
+    }
+
+    public void setPrcntBadFreq(Long prcntBadFreq) {
+        this.prcntBadFreq = prcntBadFreq;
+    }
+
+    public Long getMinFreq() {
+        return minFreq;
+    }
+
+    public void setMinFreq(Long minFreq) {
+        this.minFreq = minFreq;
+    }
+
+    public Long getMaxFreq() {
+        return maxFreq;
+    }
+
+    public void setMaxFreq(Long maxFreq) {
+        this.maxFreq = maxFreq;
+    }
+}

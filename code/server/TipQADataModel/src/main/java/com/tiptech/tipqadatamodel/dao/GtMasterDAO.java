@@ -1,4 +1,4 @@
-// LINT_TAG 42477B6720B682F68ED345CC0069E699A216534BBBBD61FD51B43F6A01887626
+// LINT_TAG D0F16F31795FFA91549DB9C13994CA81CF34251E315306695C7B4CF6E21DF9B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -1427,4 +1428,95 @@ public class GtMasterDAO extends BaseDAO {
         logger.log(Level.INFO, "06. Finished checking GtProcCalibResultsResponseDTO uniqueness :\n"+response);
         return response;
     }
+     
+     public List<GtCalRecordFamilyDTO> getGtCalRecordFamilyList(String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT DISTINCT G2.TOOL_NUM, ");
+        sql.append( "                 G2.FREQUENCY, ");
+        sql.append( "                 G2.TOOL_NUM_REV, ");
+        sql.append( "                 G2.TOOL_FAMILY, ");
+        sql.append( "                 G3.GT_GOOD_CAL, ");
+        sql.append( "                 G3.GT_BAD_CAL, ");
+        sql.append( "                 G3.PRCNT_GOOD_FREQ, ");
+        sql.append( "                 G3.PRCNT_BAD_FREQ, ");
+        sql.append( "                 G3.MIN_FREQ, ");
+        sql.append( "                 G3.MAX_FREQ ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE  G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G2.R_STATUS = 'A'  ");
+        sql.append( " AND G2.USE_AS_FREQ_ADJ = 'T'  ");
+        sql.append( " AND G3.ACTIVATE_FREQ_ADJ = 'T'  ");
+        sql.append( " AND G3.R_STATUS = 'A' ");
+        sql.append( " AND G2.BUSINESS_UNIT = :agentOptionsBusinessUnit ");
+        sql.append( " ORDER BY G2.TOOL_FAMILY, G2.TOOL_NUM ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        List<GtCalRecordFamilyDTO> response = new ArrayList<>();
+        List<Object[]> queryResponse = query.list();
+        for(Object[] item : queryResponse) {
+            GtCalRecordFamilyDTO newRec = new GtCalRecordFamilyDTO(item);
+            response.add( newRec );
+        }
+        
+        return response;
+     }
+     
+     public long getPassQuantity(String toolNum, String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT COUNT(*) AS CNT  ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY  ");
+        sql.append( " AND G2.TOOL_NUM = :toolNum  ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND (G2.R_STATUS = 'A')  ");
+        sql.append( " AND (G2.USE_AS_FREQ_ADJ = 'T')  ");
+        sql.append( " AND (G3.ACTIVATE_FREQ_ADJ = 'T')  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G3.R_STATUS = 'A'  ");
+        sql.append( " AND (G1.CAL_PASS_FAIL = 'P')  ");
+        sql.append( " AND ((G1.CAL_ADJ_REQ = 'F') OR (G1.CAL_ADJ_REQ IS NULL)) ");
+        sql.append( " AND (G2.BUSINESS_UNIT = :agentOptionsBusinessUnit) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        Object queryResponse = query.getSingleResult();
+        long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+     }
+     
+     public long getFailQuantity(String toolNum, String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT COUNT(*) AS CNT  ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY  ");
+        sql.append( " AND G2.TOOL_NUM = :toolNum  ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND (G2.R_STATUS = 'A')  ");
+        sql.append( " AND (G2.USE_AS_FREQ_ADJ = 'T')  ");
+        sql.append( " AND (G3.ACTIVATE_FREQ_ADJ = 'T')  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G3.R_STATUS = 'A'  ");
+        sql.append( " AND ((G1.CAL_PASS_FAIL = 'F') OR ((G1.CAL_PASS_FAIL = 'P') AND (G1.CAL_ADJ_REQ = 'T'))) ");
+        sql.append( " AND (G2.BUSINESS_UNIT = :agentOptionsBusinessUnit) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        Object queryResponse = query.getSingleResult();
+        long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+     }
 }
