@@ -1,4 +1,4 @@
-// LINT_TAG FC599C0356DAB4782D60BDF4B77E4F22CCB4688FD1486599BCBCB0A9FBDC3F40
+// LINT_TAG 9D64971944F7C3C429816E1C3989921D32BED61F70325D7BADA696D7F4259CF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -274,6 +274,13 @@ class TcmTransactionOutController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
                 "caption":   lang.PRE_RELEASE_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'shelfLifeWipExpirationDate',
+                "dataType":     'date',
+                "allowEditing": false,
+                "caption":      lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
         ];
         return columns;

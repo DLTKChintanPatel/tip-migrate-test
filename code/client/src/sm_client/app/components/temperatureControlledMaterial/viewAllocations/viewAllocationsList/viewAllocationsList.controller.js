@@ -1,4 +1,4 @@
-// LINT_TAG 82F22B9A370FC25DBA27F0E13C2D54FCA7EA829CCC3C6AFBBEB9F13AC1081842
+// LINT_TAG 2BC96D54213E73048D7863811D84882F1520082E5BF9EFBBE6390D7CA46BA6F4
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -462,7 +462,13 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'ovenAutoclave',
                 "caption":   lang.OVEN_AUTOCLAVE
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
         ];
         return columns;
     }

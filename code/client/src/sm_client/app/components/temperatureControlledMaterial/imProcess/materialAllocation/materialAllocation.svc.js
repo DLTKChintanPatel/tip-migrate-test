@@ -1,4 +1,4 @@
-// LINT_TAG D7447B7B33AE7376591FC413BCA1D9D68E39004D3C2D474F6A5CE0C2463CF729
+// LINT_TAG EA0973C3A2C3F65A0B2D1CB87E789D17CAE6054E6D189A5600D6ACC87CE1595C
 'use strict';
 
 class MaterialAllocationService {
@@ -113,7 +113,13 @@ class MaterialAllocationService {
                 "alignment": 'center',
                 "dataField": 'remainingCoolerMinutes',
                 "caption":   lang.REMAINING_COOLER_MINUTES
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
         ];
         return columns;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG AFA9AE83FC58CEEF06B016E8111870B8D484429BD93F5E5B0898D943F7202D76
+// LINT_TAG 26E9A8C5A6C4A9667859796223C8E204D9BA96C414B678153851099D91E589B4
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -319,6 +319,10 @@ class InventoryMasterController extends ComponentController {
         if (typeof params.inventory.dateReceiverCompleted === 'object') {
             params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
         }
+
+        if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeWipExpirationDate);
+        }
     }
 
     getMemoText() {
@@ -501,18 +505,20 @@ class InventoryMasterController extends ComponentController {
         const self = this;
         const params = {
             "requalificationRecord": {
-                "inventoryItemNumber":            self.domain.currentSelectedIM.inventoryItemNumber,
-                "requalifiedBy":                  self.domain.requalifiedBy,
-                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
-                "authorizingDocument":            self.domain.authorizingDocument,
-                "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
-                "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
-                "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
-                "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
-                "commentsMtsn":                   0,
-                "rStatus":                        'A',
-                "businessUnit":                   self.userData.businessUnit,
-                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
+                "inventoryItemNumber":               self.domain.currentSelectedIM.inventoryItemNumber,
+                "requalifiedBy":                     self.domain.requalifiedBy,
+                "dateOfRequalification":             self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
+                "authorizingDocument":               self.domain.authorizingDocument,
+                "currentShelfLifeExpirationDate":    self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                "currrentRemainingRoomMinutes":      self.domain.currentSelectedIM.remaininingRoomMinutes,
+                "newShelfLifeExpirationDate":        self.domain.newShelfLifeExpirationDate,
+                "newRemainingRoomMinutes":           self.domain.newRemainingRoomMinutes,
+                "commentsMtsn":                      0,
+                "rStatus":                           'A',
+                "businessUnit":                      self.userData.businessUnit,
+                "attachmentGrp":                     self.domain.requalificationAttachmentGrp,
+                "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
+                "newShelfLifeWipExpirationDate":     self.domain.newShelfLifeWipExpirationDate
             },
             "commentText":    self.requalificationCommentText,
             "commentUpdated": true,
@@ -536,6 +542,7 @@ class InventoryMasterController extends ComponentController {
                                 const newRequalificationPerformed = self.domain.currentSelectedIM.requalificationPerformed + 1;
                                 self.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
                                 self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
+                                self.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', self.domain.newShelfLifeWipExpirationDate);
                                 self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
                                 self.updateCurrentImAfterRequalification('dateRevised', new Date());
                                 self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
@@ -567,6 +574,14 @@ class InventoryMasterController extends ComponentController {
         if (typeof record.newShelfLifeExpirationDate === 'object') {
             record.newShelfLifeExpirationDate = self.dateToFrmtDate(record.newShelfLifeExpirationDate);
         }
+
+        if (typeof record.currentShelfLifeWipExpirationDate === 'object') {
+            record.currentShelfLifeWipExpirationDate = self.dateToFrmtDate(record.currentShelfLifeWipExpirationDate);
+        }
+
+        if (typeof record.newShelfLifeWipExpirationDate === 'object') {
+            record.newShelfLifeWipExpirationDate = self.dateToFrmtDate(record.newShelfLifeWipExpirationDate);
+        }
     }
 
     validateRequalificationData(record) {
@@ -578,6 +593,9 @@ class InventoryMasterController extends ComponentController {
             } else if (!record.newShelfLifeExpirationDate) {
                 let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
                 resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
+            } else if (!record.newShelfLifeWipExpirationDate) {
+                let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
+                resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
             } else if (!record.newRemainingRoomMinutes) {
                 let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
                 resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });

@@ -1,4 +1,4 @@
-// LINT_TAG EE228CAE0C09175FF41CCC3C82BB9C78443AF2B1DDEF49DB5C2A679D93EE6F7B
+// LINT_TAG CE66DBB26E2C0EDA2C4C53B9083D68ED8B65A2048D94F4F2610FD56A4C65D378
 'use strict';
 
 class inventoryMasterListService {
@@ -160,34 +160,44 @@ class inventoryMasterListService {
                 "caption":   lang.PRE_RELEASE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'msdsNumber',
-                caption: lang.SDS_NUMBER
+                "alignment": 'center',
+                "dataField": 'msdsNumber',
+                "caption":   lang.SDS_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'dateContainerOpened',
-                caption: lang.DATE_CONTAINER_OPENED
+                "alignment": 'center',
+                "dataField": 'dateContainerOpened',
+                "caption":   lang.DATE_CONTAINER_OPENED
             },
             {
-                alignment: 'center',
-                dataField: 'containerOpened',
-                caption: lang.CONTAINER_OPENED
+                "alignment": 'center',
+                "dataField": 'containerOpened',
+                "caption":   lang.CONTAINER_OPENED
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'customerId',
-                caption: lang.CUSTOMER
+                "alignment": 'center',
+                "dataField": 'customerId',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeDaysWip',
+                "caption":   lang.SHELF_LIFE_WIP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
         ];
     }

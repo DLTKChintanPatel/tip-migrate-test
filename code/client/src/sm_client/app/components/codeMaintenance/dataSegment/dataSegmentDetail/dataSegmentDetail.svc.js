@@ -1,4 +1,4 @@
-// LINT_TAG FC9581C368EC36C11FEE62CD2D1F269BC4DF89BF0A055F0968014390C732B8F9
+// LINT_TAG CD160FDB0892ADD56C2895B5E1356382FC3C55EA854180B0BCF9FBC5A44FDE2B
 'use strict';
 
 class dataSegmentDetailService {
@@ -112,7 +112,7 @@ class dataSegmentDetailService {
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
                 "dataType":  'date',
-                "caption":   lang.EXPIRATION_DATE
+                "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
                 "alignment": 'center',
@@ -123,7 +123,13 @@ class dataSegmentDetailService {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang.DATE_REVISED
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
+            },
         ];
         return columns;
     }

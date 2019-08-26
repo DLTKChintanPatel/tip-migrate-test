@@ -1,4 +1,4 @@
-// LINT_TAG 9565C1F2C529B9DAA37AB07AFBD0DBE63F01F5D849B9079153C7961ED2EFDD40
+// LINT_TAG F2A59C35B7AC551B9CEFAA3023480463130FE68BB78B2820CA7DDCDFE2C0317A
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -469,6 +469,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
                 "caption":   lang.PRE_RELEASE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             }
         ];
         return columns;
