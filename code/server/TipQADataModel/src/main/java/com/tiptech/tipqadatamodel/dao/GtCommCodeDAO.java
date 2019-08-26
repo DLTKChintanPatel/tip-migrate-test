@@ -1,4 +1,4 @@
-// LINT_TAG E588881F3EC5AA1A225740E11B338C6E00889AEB27D889B3B8EE34A26F0B95ED
+// LINT_TAG 6AF78A1F56900B292E5068244B6C5AFB5EE1CA5592912687F03E4F3CA215B7B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -25,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GtCommCodeDAO")
 @Transactional
 public class GtCommCodeDAO {
+    
+    final static Logger logger = LogManager.getLogger(GtCommCodeDAO.class);	
     
      @Autowired
     private SessionFactory sessionFactory;
@@ -81,7 +86,9 @@ public class GtCommCodeDAO {
         cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
+        logger.log(Level.INFO, "19. About to check GtCommCode uniqueness");
         GtCommCode response = (GtCommCode) cr.uniqueResult();
+        logger.log(Level.INFO, "20. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }
     
@@ -90,7 +97,9 @@ public class GtCommCodeDAO {
         Criteria cr = session.createCriteria(GtCommCode.class);
         cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        logger.log(Level.INFO, "21. About to check GtCommCode uniqueness");
         GtCommCode response = (GtCommCode) cr.uniqueResult();
+        logger.log(Level.INFO, "22. Finished checking GtCommCode uniqueness :\n"+response);
         return response;
     }
 

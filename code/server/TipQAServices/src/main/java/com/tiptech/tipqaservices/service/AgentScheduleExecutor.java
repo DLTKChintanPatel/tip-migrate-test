@@ -38,6 +38,9 @@ public class AgentScheduleExecutor implements Runnable {
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
 
     @Autowired
+    private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
+
+    @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
 
     private final InterfaceDAO interfaceDAO;
@@ -113,11 +116,16 @@ public class AgentScheduleExecutor implements Runnable {
 
             AgentETLScheduler processAgent = null;
 
-            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())) {
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
                 processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
-            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())) {
+            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
                 processAgent = new AgentETLScheduler(interfaceDeltekToTipQaService, agent, c);
-            } else {
+            } else if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                processAgent = new AgentETLScheduler(interfaceTipQaToOracleService, agent, c);
+            }  else {
                 continue;
             }
 

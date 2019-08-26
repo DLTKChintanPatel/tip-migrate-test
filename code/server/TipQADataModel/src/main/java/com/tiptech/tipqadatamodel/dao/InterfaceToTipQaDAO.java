@@ -592,7 +592,7 @@ public class InterfaceToTipQaDAO {
 
     public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE)) {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {   
             return processAgentBomForOracle(businessUnit, agentInfo, logId);
         } else {
             return processAgentBomForDeltek(businessUnit, agentInfo, logId);
@@ -3105,6 +3105,22 @@ public class InterfaceToTipQaDAO {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+        }
+        return response;
+    }
+
+    public Boolean processAgentOperations(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+            response = processSubAgentOperations(businessUnit, agentInfo, logId, logs);
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation");
         }
         return response;
     }

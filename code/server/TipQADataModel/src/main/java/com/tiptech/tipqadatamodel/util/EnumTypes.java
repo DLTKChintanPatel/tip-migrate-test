@@ -353,6 +353,7 @@ public final class EnumTypes {
         ASL_OUT ("ASLOut"),
         RCEIVER_OUT ("ReceiverOut"),
         DEPARTMENT ("Department"),
+        OPERATION ("Operation"),
         WORK_CENTER ("WorkCenter");
 
         private final String value;

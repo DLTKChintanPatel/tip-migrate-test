@@ -1,4 +1,4 @@
-// LINT_TAG CA8639A103078CB44D58A21C33ABEF5D8EB022385533DB7060E49E023848542C
+// LINT_TAG DA329F5882A19FC8AD135EF1DB90D45E9D9EA9D5B457F8D96AF5D8263D52FA2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -520,6 +520,17 @@ public class QueryService {
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
+        
+        if( "T".equals(field.getForceUpper()) && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text") ) {
+            for(int i = 0; i < value.size(); i++) {
+                Object o = value.get(i);
+                if( o instanceof String) {
+                    String val = (String) o;
+                    String newVal = val.toUpperCase();
+                    value.set(i, newVal);
+                }
+            }
+        }
 
         if(colName.startsWith("SHAND_")) {
             QuerySpecificDTO querySpec = new QuerySpecificDTO();
