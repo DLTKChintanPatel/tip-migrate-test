@@ -1,6 +1,7 @@
-// LINT_TAG B2D66BA3B712F3D5FB272D3AA94A6FB852D5816B17DB6D5F3961E9C61EA7C74D
+// LINT_TAG AEA18527D05D8FEFE791E243C21259F6A870DA50DB3161763B78DA2F2DC94CBF
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
@@ -2117,4 +2118,25 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
     
+    public List<AcGtAccess> getAcGtAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcGtAccess> criteria = builder.createQuery(AcGtAccess.class);
+        Root<AcGtAccess> root = criteria.from(AcGtAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("gtype")),
+            builder.asc(root.get("stockRoom"))
+        );
+        
+        List<AcGtAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
 }

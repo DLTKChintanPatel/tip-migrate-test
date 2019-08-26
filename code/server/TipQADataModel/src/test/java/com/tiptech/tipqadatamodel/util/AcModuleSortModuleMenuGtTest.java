@@ -1,4 +1,4 @@
-// LINT_TAG E3818F952AB6E4F74A0F7902EEF39EED09218A7D6885DAC642B44C55FCBD1A96
+// LINT_TAG 97F2C684856B0FD9CFAC85FAFDEF91ED6750B3FFE01BCFEC5BDD95C7C382FDFC
 /*
  */
 package com.tiptech.tipqadatamodel.util;
@@ -36,6 +36,7 @@ public class AcModuleSortModuleMenuGtTest {
         e.setModuleType("AC");
         e.setMenuId(4);
         e.setAcGtsn(0);
+        AcModuleAccess f = null;
         
         AcModuleSortModuleMenuGt comp = new AcModuleSortModuleMenuGt();
         
@@ -47,6 +48,7 @@ public class AcModuleSortModuleMenuGtTest {
         assertTrue("d and a", comp.compare(d,a) > 0);
         assertTrue("a and e", comp.compare(a,e) == 0);
         assertTrue("e and a", comp.compare(e,a) == 0);
-        
+        assertTrue("a and f", comp.compare(a,f) < 0);
+        assertTrue("f and a", comp.compare(f,a) > 0);
     }
 }
