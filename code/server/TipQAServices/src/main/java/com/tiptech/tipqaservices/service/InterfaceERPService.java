@@ -1,4 +1,4 @@
-// LINT_TAG 743D1FA5B839CDFB71928C56E7A970B021100D1B168220A75A0EB4A7F28AA672
+// LINT_TAG 8EF5990A91F7F2EC344D1AA072F1ABAE0D8F90CBFF8E0CBAFCDD3DD9B771A580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentStatusDAO.update(status);
         } else {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    agentInfo.getAgentType() + " has status: " + agentInfo.getAgentStatus() + ". RunOnce aborted.");
+                    agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
         }
 
         return response;
@@ -141,8 +141,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
             response = processAgent(agentInfo);
-            response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
-
+            if (agentProcessRequest.getInterfaceType() != EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue()) {
+                response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+            }
         } catch (Exception e) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Failed to process Agent" + agentInfo.getAgentType());
@@ -166,8 +167,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " + agentType + " interface to staging");
-            switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
+                case ASL_OUT:
                     response = processAgentASL(agentInfo, logId);
                     break;
                 case BOM:

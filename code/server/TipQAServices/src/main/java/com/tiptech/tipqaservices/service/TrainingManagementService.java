@@ -240,7 +240,7 @@ public class TrainingManagementService {
     //            riMaster.setCritDate(dateUtils.getCurrentDBDate());
     //            riCriteria.setWhoModified(userInfo.getLoginId());
     
-            String[] excluded = {"gInspSkillLevelPk", "dateModified"};
+            String[] excluded = {"GInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
                 requestData.setRevision(skillLevelRec.getRevision() + 1);
@@ -273,7 +273,7 @@ public class TrainingManagementService {
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, true);
             }
             else if(request.isIsUpdating()){
-                String[] excludedProperties = {"dateModified", "isCommentTextRevised", "isTrainingTextRevised","isAttachmentRevised","gInspSkillLevelPk","commentText","trainingText"};
+                String[] excludedProperties = {"dateModified", "isCommentTextRevised", "isTrainingTextRevised","isAttachmentRevised","GInspSkillLevelPk","commentText","trainingText"};
                 boolean canSave = (PropertyHelper.isModified(skillLevelRec, requestData, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(requestData.getIsCommentTextRevised()))  ||
                             ( !isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()) ||

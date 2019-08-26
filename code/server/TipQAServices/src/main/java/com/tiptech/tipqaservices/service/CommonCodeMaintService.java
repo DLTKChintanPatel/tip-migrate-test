@@ -1,4 +1,4 @@
-// LINT_TAG 8B0F5F0C716F4D021D1B9090F9C02E69C016D54C173CF1FBA1D7FDE0F0001CD
+// LINT_TAG FB59146645C639FD24507DBDDCA4D6D01198970790429D44295AECD3500A6D58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,6 +531,8 @@ import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
@@ -876,6 +878,12 @@ public class CommonCodeMaintService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
+    @Autowired
+    private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
+    
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -976,6 +984,8 @@ public class CommonCodeMaintService {
         GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
         if(defectCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_CODE");
+        } else if (!request.isIsNew() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
+            response.setMessage("DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED");
         } else {
             defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
             response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
@@ -2879,7 +2889,7 @@ public class CommonCodeMaintService {
             businessUnits.clear();
             businessUnits.add(req.getBusinessUnit());
         }
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritCode(businessUnits, req.getCritCode(), req.getToolNum());
         GtCalCriteria newgtCalCriteria = new GtCalCriteria();
         if(req.isIsNew()) {
             if(!isNull(gtCalCriteria)) {
@@ -2914,7 +2924,7 @@ public class CommonCodeMaintService {
             newgtCalCriteria.getInstMtsn())); 
         }
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
         response.setGtCalCriteria(gtCalCriteria);
         return response;
     }
@@ -3398,6 +3408,10 @@ public class CommonCodeMaintService {
             response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn(), true));
         }
        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GOperationStatus> olist = gOperationStatusDAO.getOperationStatusList(businessUnitList, "GT");
+        response.setOperationStatusList(olist);
+        
         return response;
     }
     
@@ -3448,7 +3462,7 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
-                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritCode());
+                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
                 crit.setSpecMin(calHist.getSpecMin());
@@ -3490,7 +3504,7 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
+                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
                 } else {
                 crit.setInstructionText( "" );
             }
@@ -4386,7 +4400,7 @@ public class CommonCodeMaintService {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtCalCriteria gtCalCriteria = null;
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnit, req.getCritCode());
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnit, req.getCritSn());
         if(gtCalCriteria == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
         }
@@ -5343,6 +5357,23 @@ public class CommonCodeMaintService {
             AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
             response.setExportClassificationRecord(exportClassificationRecord);
         }
+        return response;
+    }
+    
+    public MassReassCommNcCaReesponseDTO performMassReassCommForNcCa(MassReassignCommNcCaRequestDTO request) throws Exception {
+        MassReassCommNcCaReesponseDTO response = new MassReassCommNcCaReesponseDTO();
+        switch(request.getModuelType()){
+            case "NC":
+                nonconformanceService.performMassReassCommForNc(request, response);
+                break;
+            case "CA":
+                correctiveActionService.performMassReassCommForCa(request, response);
+                break;
+            default:
+                response.setMessage("UNSUPPORTED_MODULE_TYPE");
+                break;
+        }
+        
         return response;
     }
 }

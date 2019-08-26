@@ -1318,6 +1318,13 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDeltek)) {
                 Session session = sessionFactoryDeltek.openSession();
                 try {
+                    
+                    boolean mainViewPresent = isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Subagent WoPickList Error: " + mainViewName + " not found");
+                        return false;
+                    }
                     SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
@@ -1480,6 +1487,13 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDeltek)) {
                 Session session = sessionFactoryDeltek.openSession();
                 try {
+                    boolean mainViewPresent = isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "SubAgentWoOperation Error: " + mainViewName + " not found");
+                        return false;
+                    }
+                    
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     String[] orgIds = getOrganizationIDFilters(agentOptions);
                     if (!agentOptions.companyID.isEmpty()) {
@@ -1583,6 +1597,11 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (routingDeletionViewPresent) {
                         woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
                     }
+                    else{
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                           "Wo Rounting SubAgent Warning: " + "TIPQA_WO_ROUTING_DV" + " not found");
+                    }
+                    
 
                     woRoutingSql.append(") T ");
                     woRoutingSql.append("ORDER BY T.HOST_ORGANIZATION, T.ROUTE_CODE, T.WORK_ORDER ");
@@ -2544,6 +2563,22 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
+                    String routeViewName = "TIPQA_ROUTINGS_V";
+                    boolean mainViewPresent = isViewPresent(sessionFactoryDEL, routeViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Routing agent Error: " + routeViewName + " not found");
+                        return false;
+                    }
+                    String operationViewName="TIPQA_ROUTE_OPERATIONS_V";
+                    mainViewPresent = isViewPresent(sessionFactoryDEL, operationViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Routing agent Error: " + operationViewName + " not found");
+                        return false;
+                    }
+                    
+                    
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     String[] organizationIds = getOrganizationIDFilters(agentOptions);
@@ -2620,6 +2655,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
+            String mainViewName = "TIPQA_OPERATION_V";
             sql.append("select * from TIPQA_OPERATION_V ");
             sql.append("WHERE 1=1 ");
             if (!agentOptions.companyID.isEmpty()) {
@@ -2639,6 +2675,14 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDEL)) {
                 Session session = sessionFactoryDEL.openSession();
                 try {
+                    
+                    boolean mainViewPresent = isViewPresent(sessionFactoryDEL, mainViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "SubAgentOperations Error: " + mainViewName + " not found");
+                        return false;
+                    }
+                    
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     orgIds = getOrganizationIDFilters(agentOptions);
                     query.setParameterList("orgIds", orgIds);

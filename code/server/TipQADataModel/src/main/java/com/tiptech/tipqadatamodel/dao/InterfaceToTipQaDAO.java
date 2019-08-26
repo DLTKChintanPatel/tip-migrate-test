@@ -592,7 +592,7 @@ public class InterfaceToTipQaDAO {
 
     public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE)) {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {   
             return processAgentBomForOracle(businessUnit, agentInfo, logId);
         } else {
             return processAgentBomForDeltek(businessUnit, agentInfo, logId);

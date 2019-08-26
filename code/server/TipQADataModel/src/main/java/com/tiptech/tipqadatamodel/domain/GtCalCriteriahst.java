@@ -1,4 +1,4 @@
-// LINT_TAG AE6CACD28248213E283B04D1D1DCF70560A7462D3A46A5EA804C80CD5CC0E61F
+// LINT_TAG 56ADEBDAEFB2DDFB2E2F9E3F997A1B86FB28653057CBE40681F7C1F3A514B361
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -471,6 +471,11 @@ public class GtCalCriteriahst  extends DomainBase {
     
     public void setGtCalCriteriaPk(Long gtCalCriteriaPk) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
+    }
+
+    @Override
+    public String toString() {
+        return "GtCalCriteriahst{" + "gtCalCriteriahstPk=" + gtCalCriteriahstPk + ", critSn=" + critSn + ", toolNum=" + toolNum + ", critCode=" + critCode + ", critRev=" + critRev + ", critDesc=" + critDesc + ", measurementReq=" + measurementReq + ", alwNumValues=" + alwNumValues + ", critDate=" + critDate + ", whoModified=" + whoModified + ", specMin=" + specMin + ", specMax=" + specMax + ", target=" + target + ", newArticle=" + newArticle + ", calArticle=" + calArticle + ", instMtsn=" + instMtsn + ", critCodeOrder=" + critCodeOrder + ", skillLevel=" + skillLevel + ", classification=" + classification + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", passFailRequired=" + passFailRequired + ", units2=" + units2 + ", appliesToPmNewArticle=" + appliesToPmNewArticle + ", appliesToPmMonthly=" + appliesToPmMonthly + ", appliesToPmQuarterly=" + appliesToPmQuarterly + ", appliesToPmSemiAnnual=" + appliesToPmSemiAnnual + ", appliesToPmAnnual=" + appliesToPmAnnual + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", appliesToPmWeekly=" + appliesToPmWeekly + ", negativeTolerance=" + negativeTolerance + ", bilateralTolerance=" + bilateralTolerance + ", positiveTolerance=" + positiveTolerance + ", measurementType=" + measurementType + ", toleranceType=" + toleranceType + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", attachmentGrpViewable=" + attachmentGrpViewable + ", gdtPrimary=" + gdtPrimary + ", gdtDescription=" + gdtDescription + ", toolNumbersRequired=" + toolNumbersRequired + ", minimumNumberToolsRequired=" + minimumNumberToolsRequired + ", componentPartNumber=" + componentPartNumber + ", allowAttributeSpecs=" + allowAttributeSpecs + ", appliesToPmUses=" + appliesToPmUses + ", appliesToPmIntervals=" + appliesToPmIntervals + ", gtCalCriteriaPk=" + gtCalCriteriaPk + '}';
     }
 
 

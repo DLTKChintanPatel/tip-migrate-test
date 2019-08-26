@@ -331,6 +331,8 @@ import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -3550,6 +3552,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcExportClassificationSaveResponeDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/performMassReassCommForNcCa", method = RequestMethod.PUT)
+    public MassReassCommNcCaReesponseDTO saveOrUpdateExportClassificationForCodeMaintenance(@RequestBody MassReassignCommNcCaRequestDTO request) {
+        MassReassCommNcCaReesponseDTO response = null;
+        try {
+            response = commonCodeMaintService.performMassReassCommForNcCa(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MassReassCommNcCaReesponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

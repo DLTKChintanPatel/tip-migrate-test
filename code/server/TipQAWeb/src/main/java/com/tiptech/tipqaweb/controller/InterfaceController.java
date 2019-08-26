@@ -34,6 +34,7 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
@@ -62,6 +63,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+
+    @Autowired
+    private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
 
     @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
@@ -411,12 +415,18 @@ public class InterfaceController {
         BaseDTO response = new BaseDTO();
         Boolean result = true;
         try {
-            if (request != null && request.validate()) { 
-                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+            if (request != null && request.validate()) {
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
                     result = (interfaceOracleToTipQaService.processAgent(request));
-                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
                     result = (interfaceDeltekToTipQaService.processAgent(request));
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                            && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                    result = (interfaceTipQaToOracleService.processAgent(request));
                 }
+
                 if (result) {
                     response.setMessage("processed Agent successfully!");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

@@ -1,4 +1,4 @@
-// LINT_TAG EC78091F4B692B249B55FC98CF5706F399E71E52F5AC2423B3E1B7D6D0E35151
+// LINT_TAG 50F7CCDBDB7951BD2CA7D00EF3B814BF21E53BE992544525D8FF6A1CFA21D3CE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2267,7 +2267,7 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
         
-        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(riRecord.getLotQty()) > 0) {
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(riRecord.getLotQty().multiply(new BigDecimal(critList.get(0).getNumberRowsPerPiece()))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
