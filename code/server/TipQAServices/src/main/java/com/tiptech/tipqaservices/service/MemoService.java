@@ -1,4 +1,4 @@
-// LINT_TAG AD63E3D931A05DC700EDAB0A579E386F1941A7624B6916D4D961D47FB1601CFB
+// LINT_TAG 842D3E699F3655577029BA1D228D426B09857125BA0D35795F672F4145BC83EF
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -259,6 +259,20 @@ public class MemoService {
         }
         //TODO lgh: check to see if memo text is already the same?
         long mtsn = memosDAO.updateMemo(moduleType, instTextInRtf, businessUnit, tempMtsn);
+        return mtsn;
+    }
+    
+    public long saveMemoHistHtml(String moduleType, String businessUnit,String htmlStringMemo) throws InvalidParameterException, IOException {
+        return this.saveMemoHistHtml(moduleType, businessUnit, htmlStringMemo, true);
+    }
+    
+    public long saveMemoHistHtml(String moduleType, String businessUnit,String htmlStringMemo, boolean isConvertToRTF) throws InvalidParameterException, IOException{
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlStringMemo;
+        if(isConvertToRTF && !isNullorEmpty(htmlStringMemo)) {
+            instTextInRtf = htmlToRtfConverter.covertHTMLToRTF((htmlStringMemo));
+        }
+        //TODO lgh: check to see if memo text is already the same?
+        long mtsn = memosDAO.updateMemoHist(moduleType, instTextInRtf, businessUnit);
         return mtsn;
     }
     
