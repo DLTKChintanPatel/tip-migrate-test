@@ -1,4 +1,4 @@
-// LINT_TAG 4F0E729D0470C0764126F2B009E3D0220DEEB79187910EE215F83136789EE15C
+// LINT_TAG 3B48081601E251F1EC76D8AE6BE0CB3665E43DE9EABFCBDB9FD266813E31B5FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4857,6 +4857,25 @@ class ShopFloorExecutionController extends ComponentController {
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                 }
+                            }
+                            if (this.materialExpirSupOverrides > 0) {
+                                let params = {
+                                    "materialAllocationList":    [],
+                                    "deletedList":               [],
+                                    "ovenAutoclave":             null,
+                                    "elementId":                 null,
+                                    "businessUnit":              this.userData.businessUnit,
+                                    "materialExpirSupOverrides": this.materialExpirSupOverrides
+                                };
+                                return this.dataService.saveMaterialAllocationListForDataSegment(params)
+                                    .then(result => result.data)
+                                    .then(data => {
+                                        if (data.message) {
+                                            // TODO:
+                                        } else {
+                                            this.materialExpirSupOverrides = [];
+                                        }
+                                    });
                             }
                             let materialAllocationList = data.materialAllocationList;
                             this.promptInvItemNumberGridData = materialAllocationList;
