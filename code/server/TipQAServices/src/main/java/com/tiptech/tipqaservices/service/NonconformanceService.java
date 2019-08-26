@@ -5871,6 +5871,7 @@ public class NonconformanceService {
     
     public void performMassReassCommForNc(MassReassignCommNcCaRequestDTO request, MassReassCommNcCaReesponseDTO response) throws SQLException, Exception{
         boolean isSuccessFull = false;
+        GBusinessUnit gBu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<MassReassCommNcCaRequestObj> recsToBeUpdated = request.getRecordsToBeUpdated();
          for(MassReassCommNcCaRequestObj ncRecInfo : recsToBeUpdated){
             Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncRecInfo.getNcNumber(), ncRecInfo.getBusinessUnit());
@@ -5890,6 +5891,26 @@ public class NonconformanceService {
                 List<Ncline> ncLines = nonconformanceDAO.getNclines(ncRecInfo.getNcsn(), ncRecInfo.getBusinessUnit());
                 if(!isNull(ncLines) && !ncLines.isEmpty()){
                     Ncline ncLine = ncLines.get(0);
+                    String newText = request.getModuleDescText();
+                    String tagStart = "";
+                    String tagEnd = "";
+                    if("I".equals(request.getTagType())){
+                        if(!isNullorEmpty(gBu.getInsertTagStart())){
+                            tagStart = gBu.getInsertTagStart();
+                        }
+                        if(!isNullorEmpty(gBu.getInsertTagEnd())){
+                            tagEnd = gBu.getInsertTagEnd();
+                        }
+                    }
+                    else if("U".equals(request.getTagType())){
+                        if(!isNullorEmpty(gBu.getUpdateTagStart())){
+                            tagStart = gBu.getUpdateTagStart();
+                        }
+                        if(!isNullorEmpty(gBu.getUpdateTagEnd())){
+                            tagEnd = gBu.getUpdateTagEnd();
+                        }
+                    }
+                    newText = tagStart.concat(newText).concat(tagEnd);
                     String existingMemoText = "";
                     if(!isNull(ncLine.getNclineMtsn()) && ncLine.getNclineMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -5901,7 +5922,7 @@ public class NonconformanceService {
                         existingMemoText = !isNull(memoRes) ?  memoRes.getText() : "";
                         existingMemoText = existingMemoText.concat("\n \n");
                     }
-                    existingMemoText = existingMemoText.concat(request.getModuleDescText());
+                    existingMemoText = existingMemoText.concat(newText);
                     ncLine.setNclineMtsn(memoService.saveMemo("NC", ncLine.getBusinessUnit(), existingMemoText, ncLine.getNclineMtsn()));
                     nonconformanceDAO.updateNcLine(ncLine);
                 }

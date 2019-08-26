@@ -27,6 +27,9 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     private List<AmAuditToPn> amAuditToPnList;
     private List<AmAuditToPgrp> amAuditToPartGrp;
     private List<AmAuditToProc> amAuditToProcessCode;
+    
+    // For Preview response
+    private List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO;
 
     public AmRecord getAmRecord() {
         return amRecord;
@@ -90,6 +93,14 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
 
     public void setAmAuditToProcessCode(List<AmAuditToProc> amAuditToProcessCode) {
         this.amAuditToProcessCode = amAuditToProcessCode;
+    }
+
+    public List<CriteriaDetailsResponseDTO> getCriteriaDetailsResponseListDTO() {
+        return criteriaDetailsResponseListDTO;
+    }
+
+    public void setCriteriaDetailsResponseListDTO(List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO) {
+        this.criteriaDetailsResponseListDTO = criteriaDetailsResponseListDTO;
     }
     
     @Override

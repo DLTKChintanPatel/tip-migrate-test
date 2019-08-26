@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
@@ -58,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -356,6 +358,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private WorkCenterDAO workCenterDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3342,6 +3347,7 @@ public class CorrectiveActionService extends BaseDAO {
     
     public void performMassReassCommForCa(MassReassignCommNcCaRequestDTO request, MassReassCommNcCaReesponseDTO response) throws SQLException, Exception{
         boolean isSuccessFull = false;
+        GBusinessUnit gBu = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<MassReassCommNcCaRequestObj> recsToBeUpdated = request.getRecordsToBeUpdated();
          for(MassReassCommNcCaRequestObj caRecInfo : recsToBeUpdated){
             Correct caRecord = correctiveActionDAO.getCaRecords(caRecInfo.getBusinessUnit(), caRecInfo.getCasn());
@@ -3362,6 +3368,26 @@ public class CorrectiveActionService extends BaseDAO {
                 List<CalineD> calines = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
                 if(!isNull(calines) && !calines.isEmpty()){
                     CalineD calineD = calines.get(0);
+                    String newText = request.getModuleDescText();
+                    String tagStart = "";
+                    String tagEnd = "";
+                    if("I".equals(request.getTagType())){
+                        if(!isNullorEmpty(gBu.getInsertTagStart())){
+                            tagStart = gBu.getInsertTagStart();
+                        }
+                        if(!isNullorEmpty(gBu.getInsertTagEnd())){
+                            tagEnd = gBu.getInsertTagEnd();
+                        }
+                    }
+                    else if("U".equals(request.getTagType())){
+                        if(!isNullorEmpty(gBu.getUpdateTagStart())){
+                            tagStart = gBu.getUpdateTagStart();
+                        }
+                        if(!isNullorEmpty(gBu.getUpdateTagEnd())){
+                            tagEnd = gBu.getUpdateTagEnd();
+                        }
+                    }
+                    newText = tagStart.concat(newText).concat(tagEnd);
                     String existingMemoText = "";
                     if(!isNull(calineD.getDiscrepMtsn()) && calineD.getDiscrepMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -3373,7 +3399,7 @@ public class CorrectiveActionService extends BaseDAO {
                         existingMemoText = !isNull(memoRes) ?  memoRes.getText() : "";
                         existingMemoText = existingMemoText.concat("\n \n");
                     }
-                    existingMemoText = existingMemoText.concat(request.getModuleDescText());
+                    existingMemoText = existingMemoText.concat(newText);
                     calineD.setDiscrepMtsn(memoService.saveMemo("CA", calineD.getBusinessUnit(), existingMemoText, calineD.getDiscrepMtsn()));
                     correctiveActionDAO.updateCalineD(calineD);
                 }
