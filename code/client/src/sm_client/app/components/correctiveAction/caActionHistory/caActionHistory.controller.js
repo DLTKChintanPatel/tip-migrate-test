@@ -42,7 +42,7 @@ class CaActionHistoryController extends CorrectiveActionController {
 
         this.loadData();
 
-        $scope.$on( 'NC_RECORD_CHANGED', function () {
+        $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 

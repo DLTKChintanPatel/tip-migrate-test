@@ -1,4 +1,4 @@
-// LINT_TAG F487D960821A87A7EF3C79406BCF116857D7D30DD895A4F6F25F1A593B565AB7
+// LINT_TAG 7DC8BA0516919AB337061F5E5A28726E0B1F729D8ACED6753EB8143348EF7693
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4261,11 +4261,12 @@ class AppController extends ComponentController {
     loadMenuItemAccessByStockRoom() {
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
         if (this.selectedStockRoom) {
-            this.userData.gtData.gtype = this.selectedStockRoom.gtype,
-            this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom,
+            this.userData.gtData.gtype = this.selectedStockRoom.gtype;
+            this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom);
             this.updatePwAdminForGt();
+            this.dataService.getUser().setUserData(this.userData);
         }
     }
 
@@ -4298,6 +4299,7 @@ class AppController extends ComponentController {
                     this.gtMenuItemAccess = data.data.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
+                    this.dataService.getUser().setUserData(this.userData);
                     // Object.assign(this.userData.menuAccessMap, data.data.menuItemAccess); //Merge in current user data???
                 }
             });

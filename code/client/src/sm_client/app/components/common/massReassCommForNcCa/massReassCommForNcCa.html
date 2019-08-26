@@ -1,13 +1,13 @@
 <!-- manufacturer Find Form -->
 <div class="modal" id="massReassCommModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.massCommentHeader }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-4">
+                    <div class="col-sm-3">
                         <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.defaultAllAssignedToLbl}}" ng-click="vm.defaultAssignBtnClick()" >Default All Assigned To</button>
                     </div>
                     <div class="col-sm-3 has-feedback">
@@ -35,10 +35,16 @@
                     </div>
                 </div>  
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-1">
+                    <div class="col-sm-2">
                         <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.clearCommentLbl}}" ng-click="vm.clearComments()" >Clear Comment</button>
                     </div>
-                    <div class="col-sm-offset-7 col-sm-4">
+                    <div class="col-sm-3">
+                        <input type="radio" ng-model="vm.tagType" value="I"> <label>Use Insert Tag</label>                
+                     </div>
+                     <div class="col-sm-3">
+                        <input type="radio" ng-model="vm.tagType" value="U"> <label>Use Update Tag</label>                
+                     </div>
+                    <div class="col-sm-4">
                         <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.performMassUpdate()" >{{vm.vari[0].OK }}</button>
                         <button type="button" ng class="btn btn-sm btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelMassReassComm()" >{{vm.vari[0].CANCEL }}</button>
                     </div>
@@ -61,7 +67,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <!-- <button type="button" class="btn btn-default"  data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.approvalLoginIdsCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                     -->
+                <button type="button" class="btn btn-default"  data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                    
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.approvalLoginIdsOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>

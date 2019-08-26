@@ -32,6 +32,7 @@ class MassReassCommForNcCaController {
         this.actionHistText = "";
         this.descText = "";
         this.defaultAssignedTo = "";
+        this.tagType = "I";
     }
 
     isNullOrEmpty(field) {
@@ -71,7 +72,6 @@ class MassReassCommForNcCaController {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                // this.manufacturerRowData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig.onCellClick = (e) => {
@@ -109,19 +109,19 @@ class MassReassCommForNcCaController {
                 }
             });
         };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            if (e.dataField == "ncWhoResp" || e.dataField == "caWhoResp") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (e.dataField == "ncWhoResp" ) {
-                        e.row.data.ncWhoResp = args.value;
-                    } else if (e.dataField == "caWhoResp" ) {
-                        e.row.data.caWhoResp = args.value;
-                    }
-                };
-            }
-        };
+        // gridConfig.onEditorPreparing = (e) => {
+        //     $log.info('onEditorPreparing', e);
+        //     if (e.dataField == "ncWhoResp" || e.dataField == "caWhoResp") {
+        //         e.editorOptions.onValueChanged = function (args) {
+        //             $log.info('onValueChanged', args);
+        //             if (e.dataField == "ncWhoResp" ) {
+        //                 e.row.data.ncWhoResp = args.value;
+        //             } else if (e.dataField == "caWhoResp" ) {
+        //                 e.row.data.caWhoResp = args.value;
+        //             }
+        //         };
+        //     }
+        // };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             let d = $.Deferred();
@@ -228,7 +228,9 @@ class MassReassCommForNcCaController {
             "moduleDescText":     this.descText,
             "actionHistText":     this.actionHistText,
             "recordsToBeUpdated": this.documentsListData,
-            "moduelType":         this.moduelType
+            "moduelType":         this.moduelType,
+            "tagType":            this.tagType,
+            "businessUnit":       this.userData.businessUnit
         };
 
         this.dataService.perfromNcMassReassCommUpdate(params).then(data =>{
@@ -308,7 +310,7 @@ class MassReassCommForNcCaController {
                     this.approvalLoginIdsListGridContainer = 'approvalLoginIdsListGridContainer';
                     this.approvalLoginIdsListGridConfig = this.getApprovalLoginIdsListGridConfig();
                     this.approvalLoginIdsListGridData = data.data.approvalGroupRelOverview;
-                    angular.element('#approvalIds').modal('show');
+                    angular.element('#approvalLoginIds').modal('show');
                 } else {
                     this.warningMessage = this.vari[0]["INVALID_APPROVAL_SETUP"] || "INVALID_APPROVAL_SETUP";
                     angular.element("#warningMessMassReassCommCaNc").modal("show");
@@ -392,13 +394,14 @@ class MassReassCommForNcCaController {
         return columns;
     }
 
-    approvalIdsOkClick() {
+    approvalLoginIdsOkClick() {
         var dataGrid = getGridInstance(this.approvalLoginIdsListGridContainer);
         let assigneeRowData = dataGrid.getSelectedRowsData()[0];
         if (assigneeRowData) {
             this.defaultAssignedTo = assigneeRowData.loginid;
             this.assignDeafultValueToRecords();
             this.doNotValidate = true;
+            angular.element("#approvalLoginIds").modal("hide");
         }
     }
 

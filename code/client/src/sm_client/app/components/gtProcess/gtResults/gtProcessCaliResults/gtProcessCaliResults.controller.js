@@ -1,4 +1,4 @@
-// LINT_TAG 9A582DCD60C38FAFDC21A64DC3022AB991EB0A67A6733CE856E4236FEBC4DFAD
+// LINT_TAG 476C8B5E5AD438843090C5C612CBC93B0AB615D147ED25C5C1D47FF7A7049055
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -67,7 +67,7 @@ class GtProcessCaliResultsController extends GtResultController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
     }
 
@@ -96,13 +96,13 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    covertDateFieldsForDB() {
-        if (this.currentCalibRec) {
-            // this.currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentCalibRec.dateModified);
-            this.currentCalibRec.completeDate = this.dateToFrmtDate(this.currentCalibRec.completeDate);
-            this.currentCalibRec.calDueDate = this.dateToFrmtDate(this.currentCalibRec.calDueDate);
-            this.currentCalibRec.nextCalDate = this.dateToFrmtDate(this.currentCalibRec.nextCalDate);
-            this.currentCalibRec.startDate = this.dateToFrmtDate(this.currentCalibRec.startDate);
+    covertDateFieldsForDB(currentCalibRec) {
+        if (currentCalibRec) {
+            // currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(currentCalibRec.dateModified);
+            currentCalibRec.completeDate = this.dateToFrmtDate(currentCalibRec.completeDate);
+            currentCalibRec.calDueDate = this.dateToFrmtDate(currentCalibRec.calDueDate);
+            currentCalibRec.nextCalDate = this.dateToFrmtDate(currentCalibRec.nextCalDate);
+            currentCalibRec.startDate = this.dateToFrmtDate(currentCalibRec.startDate);
         }
     }
 
@@ -714,12 +714,13 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     saveOrCompleteCalibration(isComplete) {
-        this.covertDateFieldsForDB();
-        this.currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentCalibRec.remarkText);
+        let currentCalibRec = angular.copy(this.currentCalibRec);
+        this.covertDateFieldsForDB(currentCalibRec);
+        currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(currentCalibRec.remarkText);
         let params = {
             "isCompleting":             isComplete ? true : false,
             "isUpdating":               !isComplete,
-            "gtCalRecordDTO":           this.currentCalibRec,
+            "gtCalRecordDTO":           currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
             "gtType":                   this.userData.gtData.gtype,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,

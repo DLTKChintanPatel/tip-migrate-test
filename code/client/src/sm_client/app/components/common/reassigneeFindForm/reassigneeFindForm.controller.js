@@ -671,19 +671,19 @@ class ReassigneeFindFormController {
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.newWhoResp);
         if (msg) {
-            // parentScope.warningMessage = msg;
-            // $("#newAssigneeId").css("border-color", "red");
-            // this.isNewAssigneeValid = false;
-            // this.errorShow = true;
+            parentScope.warningMessage = msg;
+            $("#newAssigneeId").css("border-color", "red");
+            this.isNewAssigneeValid = false;
+            this.errorShow = true;
             this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {
-                    // parentScope.warningMessage = data.data.message;
-                    // $("#newAssigneeId").css("border-color", "red");
-                    // this.isNewAssigneeValid = false;
-                    // this.errorShow = true;
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    parentScope.warningMessage = data.data.message;
+                    $("#newAssigneeId").css("border-color", "red");
+                    this.isNewAssigneeValid = false;
+                    this.errorShow = true;
+                    // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $("#newAssigneeId").css("border-color", "");
                     this.appGroup = data.data.appGroup;

@@ -1,4 +1,4 @@
-// LINT_TAG 5443B188751476D434B840DD1E7DE33843D8F0DE595A1822FCFEBBAD91B573D5
+// LINT_TAG C5A0BF2FE35DC371B1B08291C5518A15874FDE7C23E40A3D6FA1C1F33AE564C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -28,9 +28,9 @@ class GTMasterController extends CodeMaintenanceController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
 
-        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
-            this.domain.userData = angular.copy(this.userData);
-        }
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
 
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
@@ -116,7 +116,7 @@ class GTMasterController extends CodeMaintenanceController {
 
     getGtType() {
         let params = {
-            "gtType":       this.userData.gtData.gtype || this.domain.userData.gtData.gtype,
+            "gtType":       this.userData.gtData.gtype,
             "businessUnit": this.userData.businessUnit
         };
         var self = this;
