@@ -1,4 +1,4 @@
-// LINT_TAG 2B786D2AF31C3E8BCE0E54C5A9B01B856A5786D8AD4001C7098BF09280C4A5EC
+// LINT_TAG 8E9BF3DA495BFA012E5143A1BFF61F8A89D0356AEBDDF6CA7BD183A6B2A40369
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -716,7 +716,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -747,8 +747,16 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN TCM_INVENTORY ");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_2 ");
+        sql.append("        ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY_2.INVENTORY_ITEM_NUMBER ");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY_2.BUSINESS_UNIT ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY_2.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY_2.BUSINESS_UNIT \n");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY_2.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -826,7 +834,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
         sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
         sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
@@ -862,8 +870,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -872,7 +882,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON IM_MATERIAL_ALLOCATION.ELEMENT_ID = G_WORK_ORDER_OPERATION_STEPS.STEP_SN ");
         sql.append("        AND IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_TRANSACTION ");

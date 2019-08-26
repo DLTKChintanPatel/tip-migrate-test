@@ -1,4 +1,4 @@
-// LINT_TAG A4F684B9A469F5E666CB36D37ECF50456396369B09D788BFDD2A0C9308E62696
+// LINT_TAG 11E7481CA2E06EB4ED121DE3E165B993E5E47C503F68B87B0BA1B52C76D0E9B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -82,8 +82,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("               ON ( G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
+        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
-        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END)  ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -155,8 +158,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE  ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM  ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("               ON ( G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
+        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER  ");
-        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END)  ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT  ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
@@ -241,8 +247,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("               ON (G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
+        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
-        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
