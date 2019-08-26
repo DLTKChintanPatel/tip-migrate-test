@@ -1,4 +1,4 @@
-// LINT_TAG 15B88171E740D18FFF0B1F46B5A6A88B0B55ADAE4A545DF7F99EB95CE147C074
+// LINT_TAG 9259B71A8FC7B04EEB65EF72A831033EFE13E62C192F9720CCC17A2A86547770
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,11 @@ public class AgentOptions {
     
     @JsonProperty("TEscalationOptions.Data")
     public TEscalationOptions tEscalationOptions;
-
+    
+    //TRIWarningOptions.Data
+    @JsonProperty("TRIWarningOptions.Data")
+    public TRIWarningOptions tRIWarningOptions;
+    
     public AgentOptions() {
         
     }
@@ -36,7 +40,7 @@ public class AgentOptions {
 
     @Override
     public String toString() {
-        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + ", tEmailOptions=" + tEmailOptions + ", tEscalationOptions=" + tEscalationOptions + '}';
+        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + ", tEmailOptions=" + tEmailOptions + ", tEscalationOptions=" + tEscalationOptions + ", tRIWarningOptions=" + tRIWarningOptions + '}';
     }
 
 }

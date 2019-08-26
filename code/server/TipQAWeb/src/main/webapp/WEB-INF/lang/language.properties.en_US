@@ -8249,3 +8249,6 @@ TRACEABLE_MFG=Traceable Manufacturer
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Specify a valid sampling Quantity.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Specify a valid sampling Percentage.
 SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
+RI_WARNING = RI Warning
+RECIPIENT = Recipient
+THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE = This Login ID is not associated with a valid email address. Do you wish to continue?
