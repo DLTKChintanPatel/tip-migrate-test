@@ -1,4 +1,4 @@
-// LINT_TAG AF7BA02D7436EE17E4B7C305447937A2FF3832679851C8D55F954DFD7FB4A4D4
+// LINT_TAG 82A8BFE076DC5C581132F8938BE25BA3E1ED28DB98AF12DB61D93C38D98AE75F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -19,7 +19,7 @@ public class MaterialInfoQueryResultDTO extends Child {
     private String parentPartNumber;
 
     public MaterialInfoQueryResultDTO(Object[] rawQueryResult) {
-        if(rawQueryResult.length > 9) {
+        if(rawQueryResult.length > 10) {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);
             setWorkOrder((String) rawQueryResult[2]);
@@ -39,6 +39,8 @@ public class MaterialInfoQueryResultDTO extends Child {
         } else {
             setParentWorkOrder((String) rawQueryResult[0]);
             setParentPartNumber((String) rawQueryResult[1]);
+            setPartNumber((String) rawQueryResult[1]);
+            setPartDescription((String) rawQueryResult[9]);
             setMaterialSupplier((String) rawQueryResult[2]);
             setInventoryItemNumber((String) rawQueryResult[3]);
             if (!Objects.isNull(Arrays.asList(rawQueryResult).get(4))){

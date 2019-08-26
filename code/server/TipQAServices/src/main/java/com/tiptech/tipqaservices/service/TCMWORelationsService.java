@@ -1,4 +1,4 @@
-// LINT_TAG FC4B94DA5EB619D457F67C8C3E69673A0CB590675F3DEB192D3B463212696A0B
+// LINT_TAG 5B2F5BDFF0B4850D6F19736D6AFF5918822838F6903435CF9C9923BD8102367B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.error.Conflict;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
@@ -313,7 +314,8 @@ public class TCMWORelationsService {
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE");
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE,")
+                .add("G_ITEM_MASTER.PART_DESC");
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
 
@@ -338,6 +340,11 @@ public class TCMWORelationsService {
                 .add("G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER")
                 .add("AND")
                 .add("G_WORK_ORDERS.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
+        
+        sql.add("LEFT JOIN G_ITEM_MASTER ON (")
+                .add("G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
+                .add("AND")
+                .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
                 
 
         sql.add("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder")
@@ -365,16 +372,21 @@ public class TCMWORelationsService {
             MaterialInfoQueryResultDTO first = results.get(0);
             result.setPartNumber(first.getParentPartNumber());
             results.forEach(result::appendChild);
-
-            if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
-                result.setCured(true);
+            
+            boolean isCured = true;
+            for(MaterialInfoQueryResultDTO record : results) {
+                if(StringHelper.isNullorEmpty(record.getAuthor())) {
+                   isCured = false;
+                }
+            }
+            if(isCured) {
+                result.setCured(isCured);
                 return result;
             }
 
             result.setCured(false);
             result.setEarliestNonCuredAt(results.stream()
-                    .filter(k -> !Objects.isNull(k.getAuthor()))
-                    .filter(k -> k.getAuthor().isEmpty())
+                    .filter(k -> Objects.isNull(k.getAuthor()) || k.getAuthor().isEmpty())
                     .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                     .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                     .map(k -> k.getRoomExpiresAt().getTime())
