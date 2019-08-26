@@ -1,4 +1,4 @@
-// LINT_TAG 629162D4A81F3041B976A343C14E9F3A6E4827552606B65737EB52670A69D100
+// LINT_TAG 7AE50A1E85B43860AC7720D56FFB7BB8D9F71E0E92E194850C61882308F7B0BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
@@ -19,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -200,6 +203,16 @@ public class InterfaceService {
     public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        
+        for(AgentInfoDTO agentInfoIterator  : agentsInfo){
+            AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
+            agentOptions.tEmailOptions.smtpPwd = "";
+            ObjectMapper mapper = new ObjectMapper();
+            AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
+            res.tEmailOptions.smtpPwd = "";
+            String jsonString = mapper.writeValueAsString(res);
+            agentInfoIterator.setAgentOptionsString(jsonString);
+        }
         response.setAgentInfoList(agentsInfo);
         return response;
     }
@@ -293,6 +306,16 @@ public class InterfaceService {
             return new UpdateAgentStatusViewResponseDTO();
         }
         if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            ObjectMapper mapper = new ObjectMapper();
+            AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
+            String pwd = res.tEmailOptions.smtpPwd;
+            char arr[] = pwd.toCharArray();
+            for(int i = 0 ;i < pwd.length() ;i++){
+                arr[i] = (char) ((arr[i]+128)&0x000F);
+            }
+            res.tEmailOptions.smtpPwd = String.copyValueOf(arr);
+            String jsonString = mapper.writeValueAsString(res);
+            request.setAgentOptions(jsonString);
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
