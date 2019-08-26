@@ -3,8 +3,8 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
-import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller'; 
 
 class CaListController extends CorrectiveActionController {
     constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
@@ -146,6 +146,9 @@ class CaListController extends CorrectiveActionController {
             'allowUpdating': false,
             'allowDeleting': false,
             'allowAdding':   false,
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.export = {
             "enabled":                 this.domain.getCaPwadmin().alwProcessGridExport == 'T',
