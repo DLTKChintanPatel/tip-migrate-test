@@ -147,6 +147,9 @@ class CaListController extends CorrectiveActionController {
             'allowDeleting': false,
             'allowAdding':   false,
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         gridConfig.export = {
             "enabled":                 this.domain.getCaPwadmin().alwProcessGridExport == 'T',
             "allowExportSelectedData": this.domain.getCaPwadmin().alwProcessGridExport == 'T'
