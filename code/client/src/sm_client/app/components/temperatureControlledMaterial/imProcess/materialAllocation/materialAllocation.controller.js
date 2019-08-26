@@ -1,4 +1,4 @@
-// LINT_TAG 469AA4D4391665267EFE2C2DC0DAEB62B033A1BBF4C0A52D1DFE2F6E612A62CB
+// LINT_TAG D98542C542B87F93A5C02A2F7AD8ACACBBFBC43458AC288F1DF82C925EFE4534
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -162,11 +162,10 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentLowerSelectedRecord = e.component.getSelectedRowsData()[0];
-            if (this.domain.currentLowerSelectedRecord) {
+            if (this.domain.currentLowerSelectedRecord && this.domain.currentLowerSelectedRecord.allocationStatus) {
                 this.submitData.allocationStatus = this.domain.currentLowerSelectedRecord.allocationStatus;
-            } else {
-                this.submitData.allocationStatus = '';
             }
+
             this.getExpireWarining(this.domain.currentLowerSelectedRecord);
         };
 
