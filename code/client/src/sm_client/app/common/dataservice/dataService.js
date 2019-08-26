@@ -1,4 +1,4 @@
-// LINT_TAG AC41E234476072DA488F95076A6BE6EA5BA28583D25C9AD5A3C86BB2FCF98DD5
+// LINT_TAG C4D99DB3949B0E6BF35B6C9BBE0879EFD066A0C67DC6518C868D1273FF174DE5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7664,6 +7664,10 @@ class DataService {
 
     getAgentDetail(params) {
         return this.doPut("interface/getAgentDetail", params);
+    }
+
+    getLoginIdDetailList(params) {
+        return this.doPut("find/getLoginIdDetailList", params);
     }
 
     saveAgentsInfo(params) {

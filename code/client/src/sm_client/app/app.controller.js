@@ -1,4 +1,4 @@
-// LINT_TAG A9962198AD4767087903CE952E127120C1AB3237A3F734E98ED607E4E3CE8B6F
+// LINT_TAG 51766C0E9E89B03EC9B31BE820795D3DEC5DD55A735BF9A69A24E6071DDD6466
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2028,6 +2028,17 @@ class AppController extends ComponentController {
                                 "name":       lang.PURCHASING_DETAIL,
                                 "url":        "app.suppliermanagement.purchasingdetail.querybuild",
                                 "accessType": (this.userData.menuAccessMap.RIfrmRiPoLineItem2 ? this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType : "N")
+                            }
+                        ]
+                    },
+                    {
+                        "name": lang.REPORTS,
+                        "li":   [
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "name":       lang.RI_WARNING,
+                                "url":        "app.riwarning.riwarningschedule",
+                                "accessType": this.userData.menuAccessMap.RIfrmPriorityReceiver23 ? this.userData.menuAccessMap.RIfrmPriorityReceiver23.accessType : "N"
                             }
                         ]
                     },

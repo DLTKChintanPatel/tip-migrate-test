@@ -1,4 +1,4 @@
-// LINT_TAG 297F922737EE0FA13562245CFCDA1343C2CDDBB762A6D996FD0460CF5D7B4AE9
+// LINT_TAG EA3222BA421BA8C29D64A5ADFE4932BB0D68764F3C41CC4C6C62375F40703C6E
 'use strict';
 
 class Enums {
@@ -430,6 +430,10 @@ class Enums {
         this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryList";
         this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListContainer";
         this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageList";
+
+        // RI Warning Recipient
+        this.RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer";
+        this.RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -1119,7 +1123,7 @@ class Enums {
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
 
-        // Popup 75 
+        // Popup 75
         this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
         this.POP_UP_75_PN_CONTAINER = "popUp75PnContainer";
 
