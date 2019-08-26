@@ -1,4 +1,4 @@
-// LINT_TAG C2319AD8FD99618C624DF9CB5E255417F06F5353D941AEB793B43A20269D4C6
+// LINT_TAG D0F16F31795FFA91549DB9C13994CA81CF34251E315306695C7B4CF6E21DF9B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1468,7 +1468,7 @@ public class GtMasterDAO extends BaseDAO {
         sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
         sql.append( " WHERE G1.TOOL_NUM = G2.TOOL_NUM  ");
         sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY  ");
-        sql.append( " AND G2.TOOL_NUM = :TN  ");
+        sql.append( " AND G2.TOOL_NUM = :toolNum  ");
         sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
         sql.append( " AND (G2.R_STATUS = 'A')  ");
         sql.append( " AND (G2.USE_AS_FREQ_ADJ = 'T')  ");

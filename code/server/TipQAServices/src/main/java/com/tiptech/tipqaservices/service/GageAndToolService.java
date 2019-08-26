@@ -1,4 +1,4 @@
-// LINT_TAG 8A3CDA36A0299BCD9725A9873B7730FF47B7BAD7FE80286D73A8F4E5044A56FB
+// LINT_TAG 827A2DC4E8435A157FFA51F7130EBE056948B4154507BDEFBAE50A2F8B3C8B38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2483,7 +2483,7 @@ public class GageAndToolService {
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
-                if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION)){
+                if(request.getRecordType().equals("CALIBRATION")){
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
                     if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
                         Date baseDate = null;
