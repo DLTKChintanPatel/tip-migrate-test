@@ -1,4 +1,4 @@
-// LINT_TAG 50F7CCDBDB7951BD2CA7D00EF3B814BF21E53BE992544525D8FF6A1CFA21D3CE
+// LINT_TAG 4E2D4DB3C8096FDCBAB432B037B248E1C6FDCA3043726B376FB236E0FA843051
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -955,15 +955,15 @@ public class ReceivingInspectionService {
         // handle checkbox options
         StringBuilder insp = new StringBuilder(128);
         StringBuilder inspSrc = new StringBuilder(128);
-        if(req.getWaitingInspection() || req.getStartedInspection() || req.getCompletedInspection()) {
+        if(Boolean.TRUE.equals(req.getWaitingInspection()) || Boolean.TRUE.equals(req.getStartedInspection()) || Boolean.TRUE.equals(req.getCompletedInspection())) {
             List<String> inspList = new ArrayList<>();
-            if(req.getWaitingInspection()) {
+            if(Boolean.TRUE.equals(req.getWaitingInspection())) {
                 inspList.add("'W'");
             }
-            if(req.getStartedInspection()) {
+            if(Boolean.TRUE.equals(req.getStartedInspection())) {
                 inspList.add("'S'");
             }
-            if(req.getCompletedInspection()) {
+            if(Boolean.TRUE.equals(req.getCompletedInspection())) {
                 inspList.add("'C'");
             }
 
@@ -985,15 +985,15 @@ public class ReceivingInspectionService {
             }
             insp.append(")");
         }
-        if(req.getWaitingSourceInspection() || req.getStartedSourceInspection() || req.getCompletedSourceInspection()) {
+        if(Boolean.TRUE.equals(req.getWaitingSourceInspection()) || Boolean.TRUE.equals(req.getStartedSourceInspection()) || Boolean.TRUE.equals(req.getCompletedSourceInspection()) ) {
             List<String> inspList = new ArrayList<>();
-            if(req.getWaitingSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getWaitingSourceInspection())) {
                 inspList.add("'W'");
             }
-            if(req.getStartedSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getStartedSourceInspection())) {
                 inspList.add("'S'");
             }
-            if(req.getCompletedSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getCompletedSourceInspection())) {
                 inspList.add("'C'");
             }
 
