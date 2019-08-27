@@ -1,4 +1,4 @@
-// LINT_TAG 327A53855DC595C66EB929D46166C8C65665342F151C8A5A4AD54DA1D3A43CD0
+// LINT_TAG A59CCA5EA8D06F7FF7F35902B1C958107F47D268BDF48484D37F4E12F08C044
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
+import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -72,6 +73,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
+
+    @Autowired
+    private InterfaceCronsService interfaceCronsService;
 
     @Autowired
     private TipQaCommodityAgent tipQaCommodityAgent;
@@ -244,7 +248,7 @@ public class InterfaceController {
         AgentInfoListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType());
+                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType(), request.getServiceType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -425,6 +429,8 @@ public class InterfaceController {
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
                             && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
                     result = (interfaceTipQaToOracleService.processAgent(request));
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
+                    result = (interfaceCronsService.processAgent(request));
                 }
 
                 if (result) {
