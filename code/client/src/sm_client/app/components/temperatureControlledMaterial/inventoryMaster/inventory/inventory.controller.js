@@ -1,4 +1,4 @@
-// LINT_TAG BCF46403ADDBF5C04D6AAE600C8CC8081210544E2AF020BDA6ADB7C15A1E72AE
+// LINT_TAG 2F71134FBC78015B043B2E9AF4F33273817D747567A7B37D4CBFAFACF22742FE
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -572,11 +572,18 @@ class inventoryController extends InventoryMasterController {
         this.record.shelfLifeWarningDays = recExt ? recExt.shelfLifeWarningDays : null;
         this.record.shelfLifeWarningHours = this.record.shelfLifeWarningDays ? this.record.shelfLifeWarningDays * 24 : null;
         this.record.remainingRoomMinutes = this.record.roomLifeMinutes ? this.record.roomLifeMinutes : null;
+        this.record.shelfLifeDaysWip = recExt.shelfLifeDaysWip;
         if (this.record.shelfLife) {
             this.record.shelfLifeExpirationDate = new Date();
             this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
         } else {
             this.record.shelfLifeExpirationDate = "";
+        }
+        if (this.record.shelfLifeDaysWip) {
+            this.record.shelfLifeWipExpirationDate = new Date();
+            this.record.shelfLifeWipExpirationDate.setDate(this.record.shelfLifeWipExpirationDate.getDate() + this.record.shelfLifeDaysWip);
+        } else {
+            this.record.shelfLifeWipExpirationDate = "";
         }
     }
 }
