@@ -1,4 +1,4 @@
-// LINT_TAG EFBC14E8BD62BDF6905362F4BEA91C7E7B3A9B3ACAB69D93301EA3888C1CA1FD
+// LINT_TAG E1400C8A10FCC91DBB88D8189CA1D0853099377EABD6FD4DD8F3D8396F54CA05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case WORK_CENTER:
                 response = processAgentWorkCenter(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case PERSONNEL:
+                response = processAgentPersonnel(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
 
@@ -375,6 +378,21 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
+    private Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Personnel staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentPersonnel(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Personnel staging to TipQa");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentPersonnel Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         return response;

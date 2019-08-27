@@ -1,11 +1,10 @@
-// LINT_TAG 8EF5990A91F7F2EC344D1AA072F1ABAE0D8F90CBFF8E0CBAFCDD3DD9B771A580
+// LINT_TAG 2B5DD32BB491F7C042DC761FA37FEC55125CCA54837BC0EF628D5D21CA61EA48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
-
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -214,6 +213,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
                     break;
+                case PERSONNEL:
+                    response = processAgentPersonnel(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -285,6 +287,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

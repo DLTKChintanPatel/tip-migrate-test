@@ -1,4 +1,4 @@
-// LINT_TAG 56CC8EAC6C8343A9D168B1F42F2C81C1F4BC3D88E3AB8D993A152E46EE7FE206
+// LINT_TAG A17699C1DCA92F0767C6CD7BF54D84A9DFC8F0F20A24B16BF5934A0830FD3536
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -354,8 +354,8 @@ public final class EnumTypes {
         RCEIVER_OUT ("ReceiverOut"),
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
-        WORK_CENTER ("WorkCenter");
-
+        WORK_CENTER ("WorkCenter"),
+	PERSONNEL("Personnel");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;

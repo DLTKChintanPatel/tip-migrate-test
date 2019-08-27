@@ -1,4 +1,4 @@
-// LINT_TAG CD49A9CD4A72466F8CF3A9E18DE6C23C00457DD08B8740AA8474338D605E8664
+// LINT_TAG 2E01C9BE3C624792390250159354AB44F746DF0B26A19CFC444C49CD437B132B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,6 +131,20 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         GApprGroupsToLoginRel record = session.createQuery(criteria).getSingleResult();
 
         return record;
+    }
+
+    public Boolean deleteGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList) throws Exception {
+        Boolean response = false;
+        try {
+            Session session = sessionFactory.openSession();
+            List<GApprGroupsToLoginRel> records = getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
+            session.delete(records);
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+        }
+        return response;
     }
 
     public boolean deleteGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {

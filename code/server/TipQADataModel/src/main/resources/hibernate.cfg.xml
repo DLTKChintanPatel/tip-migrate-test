@@ -713,6 +713,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/Ca6MPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/Ca6MPopupCodesRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmAging.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailMsgWeb.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgPersonnel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgPersonnelBum.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

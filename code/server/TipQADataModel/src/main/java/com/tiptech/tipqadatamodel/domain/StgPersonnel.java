@@ -1,0 +1,312 @@
+// LINT_TAG A7FA186A7D2F1DB6358B58E90D91BE31DE72E55056BC968CCBCBB0E6F034B157
+package com.tiptech.tipqadatamodel.domain;
+import java.util.Date;
+
+public class StgPersonnel extends StgMasterBase {
+
+    private long stgPersonnelPk;
+    private long stgPersonnelId;
+    private String tmAcRecord;
+    private String personnelId;
+    private String loginid;
+    private String loginidAlias;
+    private String firstname;
+    private String middleInitial;
+    private String lastname;
+    private String phone;
+    private String phoneExtension;
+    private String email;
+    private String personnelType;
+    private String personnelClass;
+    private Date dateHired;
+    private Date dateAssigned;
+    private String inspStampId;
+    private String workCenter;
+    private String validDl;
+    private String devPlanCreated;
+    private String dfltBusinessUnit;
+    private String showStatus;
+    private String receiveAmEmail;
+    private String receiveCaEmail;
+    private String receiveChEmail;
+    private String receiveDmEmail;
+    private String receiveNcEmail;
+    private String receiveTmEmail;
+    private String receiveSprEmail;
+    private String receiveRiEmail;
+    private String receiveGtEmail;
+
+    public StgPersonnel() {
+    }
+
+    public StgPersonnel(long stgPersonnelPk, long stgPersonnelId, String tmAcRecord, String personnelId, String loginid, String loginidAlias, String firstname, String middleInitial, String lastname, String phone, String phoneExtension, String email, String personnelType, String personnelClass, Date dateHired, Date dateAssigned, String inspStampId, String workCenter, String validDl, String devPlanCreated, String dfltBusinessUnit, String showStatus) {
+        this.stgPersonnelPk = stgPersonnelPk;
+        this.stgPersonnelId = stgPersonnelId;
+        this.tmAcRecord = tmAcRecord;
+        this.personnelId = personnelId;
+        this.loginid = loginid;
+        this.loginidAlias = loginidAlias;
+        this.firstname = firstname;
+        this.middleInitial = middleInitial;
+        this.lastname = lastname;
+        this.phone = phone;
+        this.phoneExtension = phoneExtension;
+        this.email = email;
+        this.personnelType = personnelType;
+        this.personnelClass = personnelClass;
+        this.dateHired = dateHired;
+        this.dateAssigned = dateAssigned;
+        this.inspStampId = inspStampId;
+        this.workCenter = workCenter;
+        this.validDl = validDl;
+        this.devPlanCreated = devPlanCreated;
+        this.dfltBusinessUnit = dfltBusinessUnit;
+        this.showStatus = showStatus;
+    }
+
+    public void setStgPersonnelPk(long stgPersonnelPk) {
+        this.stgPersonnelPk = stgPersonnelPk;
+    }
+
+    public void setStgPersonnelId(long stgPersonnelId) {
+        this.stgPersonnelId = stgPersonnelId;
+    }
+
+    public void setTmAcRecord(String tmAcRecord) {
+        this.tmAcRecord = tmAcRecord;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+
+    public void setLoginidAlias(String loginidAlias) {
+        this.loginidAlias = loginidAlias;
+    }
+
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
+
+    public void setMiddleInitial(String middleInitial) {
+        this.middleInitial = middleInitial;
+    }
+
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setPhoneExtension(String phoneExtension) {
+        this.phoneExtension = phoneExtension;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPersonnelType(String personnelType) {
+        this.personnelType = personnelType;
+    }
+
+    public void setPersonnelClass(String personnelClass) {
+        this.personnelClass = personnelClass;
+    }
+
+    public void setDateHired(Date dateHired) {
+        this.dateHired = dateHired;
+    }
+
+    public void setDateAssigned(Date dateAssigned) {
+        this.dateAssigned = dateAssigned;
+    }
+
+    public void setInspStampId(String inspStampId) {
+        this.inspStampId = inspStampId;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public void setValidDl(String validDl) {
+        this.validDl = validDl;
+    }
+
+    public void setDevPlanCreated(String devPlanCreated) {
+        this.devPlanCreated = devPlanCreated;
+    }
+
+    public void setDfltBusinessUnit(String dfltBusinessUnit) {
+        this.dfltBusinessUnit = dfltBusinessUnit;
+    }
+
+    public void setShowStatus(String showStatus) {
+        this.showStatus = showStatus;
+    }
+
+    public void setReceiveAmEmail(String receiveAmEmail) {
+        this.receiveAmEmail = receiveAmEmail;
+    }
+
+    public void setReceiveCaEmail(String receiveCaEmail) {
+        this.receiveCaEmail = receiveCaEmail;
+    }
+
+    public void setReceiveChEmail(String receiveChEmail) {
+        this.receiveChEmail = receiveChEmail;
+    }
+
+    public void setReceiveDmEmail(String receiveDmEmail) {
+        this.receiveDmEmail = receiveDmEmail;
+    }
+
+    public void setReceiveNcEmail(String receiveNcEmail) {
+        this.receiveNcEmail = receiveNcEmail;
+    }
+
+    public void setReceiveTmEmail(String receiveTmEmail) {
+        this.receiveTmEmail = receiveTmEmail;
+    }
+
+    public void setReceiveSprEmail(String receiveSprEmail) {
+        this.receiveSprEmail = receiveSprEmail;
+    }
+
+    public void setReceiveRiEmail(String receiveRiEmail) {
+        this.receiveRiEmail = receiveRiEmail;
+    }
+
+    public void setReceiveGtEmail(String receiveGtEmail) {
+        this.receiveGtEmail = receiveGtEmail;
+    }
+
+    public long getStgPersonnelPk() {
+        return stgPersonnelPk;
+    }
+
+    public long getStgPersonnelId() {
+        return stgPersonnelId;
+    }
+
+    public String getTmAcRecord() {
+        return tmAcRecord;
+    }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public String getLoginidAlias() {
+        return loginidAlias;
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public String getMiddleInitial() {
+        return middleInitial;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getPhoneExtension() {
+        return phoneExtension;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPersonnelType() {
+        return personnelType;
+    }
+
+    public String getPersonnelClass() {
+        return personnelClass;
+    }
+
+    public Date getDateHired() {
+        return dateHired;
+    }
+
+    public Date getDateAssigned() {
+        return dateAssigned;
+    }
+
+    public String getInspStampId() {
+        return inspStampId;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public String getValidDl() {
+        return validDl;
+    }
+
+    public String getDevPlanCreated() {
+        return devPlanCreated;
+    }
+
+    public String getDfltBusinessUnit() {
+        return dfltBusinessUnit;
+    }
+
+    public String getShowStatus() {
+        return showStatus;
+    }
+
+    public String getReceiveAmEmail() {
+        return receiveAmEmail;
+    }
+
+    public String getReceiveCaEmail() {
+        return receiveCaEmail;
+    }
+
+    public String getReceiveChEmail() {
+        return receiveChEmail;
+    }
+
+    public String getReceiveDmEmail() {
+        return receiveDmEmail;
+    }
+
+    public String getReceiveNcEmail() {
+        return receiveNcEmail;
+    }
+
+    public String getReceiveTmEmail() {
+        return receiveTmEmail;
+    }
+
+    public String getReceiveSprEmail() {
+        return receiveSprEmail;
+    }
+
+    public String getReceiveRiEmail() {
+        return receiveRiEmail;
+    }
+
+    public String getReceiveGtEmail() { return receiveGtEmail; }
+}

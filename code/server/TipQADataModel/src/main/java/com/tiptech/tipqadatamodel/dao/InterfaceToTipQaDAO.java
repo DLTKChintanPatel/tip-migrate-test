@@ -1,4 +1,4 @@
-// LINT_TAG ED6CA4090FDFF63235C17068B824113DA3C54E8CC99B24D2CB6D919729B057BB
+// LINT_TAG C150E95AFE76CD33A83ACCCCE26C6849E431C9C3B676F2CDE40F74E72E6BBAD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,88 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.Identifiable;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
-import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
-import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiSerial;
-import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrQicWeights;
-import com.tiptech.tipqadatamodel.domain.SrReceiver;
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgAslStatus;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCommon;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
-import com.tiptech.tipqadatamodel.domain.StgOperation;
-import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgReceiver;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgSerialNum;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
-import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -112,8 +30,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.domain.StgDepartment;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
 
 import java.io.IOException;
 
@@ -351,6 +267,36 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private WorkCenterDAO gWorkCenterDAO;
+
+    @Autowired
+    private StgPersonnelDAO stgPersonnelDAO;
+
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
+
+    @Autowired
+    private TmPersonnelBumDAO tmPersonnelBumDAO;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
+
+    @Autowired
+    private AcIdsAuditDAO acIdsAuditDAO;
+
+    @Autowired
+    private TmPersonnelAuditDAO tmPersonnelAuditDAO;
+
+    @Autowired
+    private TmPersonnelBumAuditDAO tmPersonnelBumAuditDAO;
+
+    @Autowired
+    private AcIdsBumDAO acIdsBumDAO;
+
+    @Autowired
+    private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+
+    @Autowired
+    private AcIdsBumAuditDAO acIdsBumAuditDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -4037,5 +3983,121 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
         }
         return  response;
+    }
+
+    public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
+            List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
+            for (StgPersonnel stgPersonnel : stgPersonnelList) {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Personnel record: " + stgPersonnel.getWorkCenter(), logs);
+
+                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
+                Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
+
+                if ("A".equals(tmPersonnel.getRStatus())) {
+                    if ("D".equals(stgPersonnel.getTransType()) && !newRecord) {
+                        tmPersonnel.setRStatus("I");
+                    }
+                    tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
+
+                    AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId());
+                    if (acIds != null) {
+                        tmPersonnel.setLoginid(acIds.getLoginid());
+                    }
+
+                    /*Inserting into TmPersonnel*/
+                    Boolean saveResult = insertToTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId, newRecord, logs);
+
+                    /*Inserting into TmPersonnelAudit*/
+                    TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
+                    applyOverwriteSettings(logId, agentInfo,tmPersonnel, tmPersonnelAudit,
+                            newRecord, new HashMap<>(),  getNullPropertyNames(tmPersonnel));
+                    tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, logId);
+
+                    /*Update AcIds*/
+                    if (acIds != null) {
+                        copyProperties(tmPersonnel, acIds, getNullPropertyNames(tmPersonnel));
+                        if (stgPersonnel.getrStatus().equals("I")) {
+                            acIds.setRStatus("I");
+                        }
+                        acIdsDAO.saveOrUpdateAcIds(acIds, false);
+
+                        /*Inserting into AcIdsAudit*/
+                        AcIdsAudit acIdsAudit = new AcIdsAudit();
+                        copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
+                        acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true);
+                    }
+
+                    /*Inserting into TmPersonnelBum*/
+                    TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(tmPersonnel.getPersonnelId(), businessUnit);
+                    Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0L);
+                    tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
+
+                    /*Inserting into TmPersonnelBumAudit*/
+                    TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
+                    copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnel));
+                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, newRecord, logId, agentInfo, logs);
+
+                    /*Inserting into AcIdsBum*/
+                    if (acIds != null) {
+                        AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(tmPersonnel.getLoginid(), businessUnit);
+                        if (acIdsBum != null) {
+                            copyProperties(tmPersonnelBum, acIdsBum, getNullPropertyNames(tmPersonnel));
+                            if (stgPersonnel.getrStatus().equals("I")) {
+                                acIdsBum.setAllowBuAccess("F");
+                            }
+                            acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, bumNewRecord);
+                        }
+                        /*Inserting into AcIdsBumAudit*/
+                        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                        copyProperties(tmPersonnelBum, acIdsBumAudit, getNullPropertyNames(tmPersonnelBum));
+                        acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true);
+                    }
+
+                    if (stgPersonnel.getrStatus().equals("I")) {
+                        List<String> businessUnitList = new ArrayList<>();
+                        businessUnitList.add(businessUnit);
+                        gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(stgPersonnel.getLoginid(), businessUnitList);
+                    }
+
+                    /*Updating rstatus of stgPersonnel*/
+                    stgPersonnel.setrStatus(saveResult ? "C" : "E");
+                    stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
+                }
+            }
+            response = true;
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
+        }
+        return  response;
+    }
+
+    public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
+        Boolean saveResult = true;
+        String errorMessage = null;
+        applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
+                new HashMap<>(), getNullPropertyNames(stgPersonnel));
+        Long maxPisn = tmPersonnelDAO.getMaxPisn();
+        tmPersonnel.setPisn(maxPisn + 1);
+        tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);
+        try {
+            tmPersonnelDAO.saveOrUpdateObject(tmPersonnel);
+        } catch (Exception e) {
+            saveResult = false;
+            errorMessage = e.getMessage();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+        }
+        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
+        return saveResult;
     }
 }
