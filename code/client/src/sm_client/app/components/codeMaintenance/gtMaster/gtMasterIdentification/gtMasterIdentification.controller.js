@@ -1,4 +1,4 @@
-// LINT_TAG 7B1A55F5BE61A4E084EE2A3158257187715066DB0399E59241B6C0D577AB2772
+// LINT_TAG 56D54C84B5A9498890ECA64033283E0B81CB8FDCF4822468827A9169C2FB898F
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -11,8 +11,8 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
-    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,7 +20,6 @@ class GTMasterIdentificationController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterIdentificationService = gtMasterIdentificationService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.dataLoading = false;
         this.warningMessOkClickAction = null;
@@ -662,13 +661,12 @@ class GTMasterIdentificationController extends GTMasterController {
             gtType = this.gtType;
         }
         if (this.domain.newRecord) {
-            let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") ? "T" : "F";
+            let isToolReadyOnly = (gtType && gtType.autoSequenceToolnumbers == "T" && gtType.forceAutoSequenceUse == "T") ? "T" : "F";
             this.setElementState("toolNum", isToolReadyOnly, "O", "T");
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
         this.setElementState("location", "F", gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", gtType.calStdValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
         this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
@@ -688,7 +686,6 @@ class GTMasterIdentificationController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.location.validationType;
-        self.gttypedomain.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
         self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
         self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
         self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
@@ -797,9 +794,9 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "toolNumDesc",
@@ -1842,6 +1839,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
             } else if (self.gtType && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "F") {
                 self.isToolNumDisabled = false;
+                if (self.gtType.toolNumPrefix) {
+                    self.domain.gtMaster.toolNum = self.gtType.toolNumPrefix + '-';
+                }
+                self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
             }
             self.domain.gtMaster.gtype = self.userData.gtData.gtype;
             self.domain.gtMaster.stockRoom = self.userData.gtData.stockRoom;
