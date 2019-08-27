@@ -308,16 +308,13 @@ public class InterfaceService {
             return new UpdateAgentStatusViewResponseDTO();
         }
         if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
-            ObjectMapper mapper = new ObjectMapper();
-            AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
-            String pwd = res.tEmailOptions.smtpPwd;
-            char arr[] = pwd.toCharArray();
-            for(int i = 0 ;i < pwd.length() ;i++){
-                arr[i] = (char) ((arr[i]+128)&0x000F);
+            if("CRONS".equals(agentStatus.getMrpType()) && "EMAIL".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
             }
-            res.tEmailOptions.smtpPwd = String.copyValueOf(arr);
-            String jsonString = mapper.writeValueAsString(res);
-            request.setAgentOptions(jsonString);
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
