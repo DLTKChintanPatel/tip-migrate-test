@@ -205,6 +205,8 @@ class ncDispositionController extends NonconformanceController {
                         }
                     }
                 });
+            } else {
+                this.dispositionManagerIsIncomplete = false;
             }
             // END FROM DISPOSITION MANAGER;
         }

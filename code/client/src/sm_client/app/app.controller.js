@@ -251,6 +251,12 @@ class AppController extends ComponentController {
             self.userData = self.dataService.getUser().getUserData();
         });
 
+        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+            //assign the "from" parameter to something
+            console.log('toState ' + toState);
+            self.modifyOpenItemsArray( toState );
+        });
+
         Layout.init();
 
         this.dropdownSettings = {
