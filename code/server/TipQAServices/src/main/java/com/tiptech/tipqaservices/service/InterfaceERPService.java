@@ -1,4 +1,4 @@
-// LINT_TAG DC94EE8FE46F0B897EBC8D28B69A897A7F788928DD00B10EFF6B8670934884FF
+// LINT_TAG 2982E624F08BFA7A4C37C3FFC6035B4A5568003440AE9AFA0302D3B1BA14C890
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 
-import java.util.Date;
+import java.util.*;
 import javax.servlet.ServletContext;
 
 /**
@@ -63,7 +63,37 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
+
+
+        boolean canOpenHostConnection = tryToConnectHost(agentInfo);
+
+        if (!canOpenHostConnection) {
+            return false;
+        }
+
+        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
+            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
+            agentStatusDAO.update(status);
+
+            response = processAgent(request, agentInfo);
+
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+            agentStatusDAO.update(status);
+        } else {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
+        }
+
+        return response;
+    }
+
+    private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
+
+        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            return true;
+        }
 
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
@@ -79,26 +109,13 @@ public class InterfaceERPService extends BaseBackgroundService {
             Thread.sleep(5000);
             reConnectTry++;
         }
+
         if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Cant not Connect to host database. Tried 3 times");
-            return false;
         }
 
-        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            agentStatusDAO.update(status);
-            response = processAgent(request, agentInfo);
-
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-            agentStatusDAO.update(status);
-        } else {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
-        }
-
-        return response;
+        return canOpen;
     }
 
     private Boolean canConnectionOpen(SessionFactory sessionFactory, AgentInfoDTO agentInfo) {
@@ -220,7 +237,8 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
             response = processAgent(agentInfo);
-            if (agentProcessRequest.getInterfaceType() != EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue()) {
+
+            if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
                 response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
             }
         } catch (Exception e) {
@@ -235,6 +253,20 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
         return response;
+    }
+
+    private Boolean shouldRunInterfaceToTipQA(String interfaceType) {
+        List<String> interfaceToTipQAList = new ArrayList<String>();
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue());
+
+        if (interfaceToTipQAList.contains(interfaceType)) {
+            return true;
+        }
+        return false;
     }
 
     private Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
@@ -269,6 +301,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case PO_LINE:
                     response = processAgentPoLine(agentInfo, logId);
                     break;
+                case RI_ROUTINGS:
+                    response = processAgentRiROutings(agentInfo, logId);
+                    break;
                 case RECEIVER:
                     response = processAgentReceiver(agentInfo, logId);
                     break;
@@ -287,7 +322,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		case OPERATION:
+		        case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
@@ -340,6 +375,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 
