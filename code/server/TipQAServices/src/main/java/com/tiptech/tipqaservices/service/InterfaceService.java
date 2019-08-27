@@ -1,4 +1,4 @@
-// LINT_TAG 7AE50A1E85B43860AC7720D56FFB7BB8D9F71E0E92E194850C61882308F7B0BC
+// LINT_TAG DB5CBF8831050CC6C988399C3146840FABED6E7FB990C545AD132B42BE233E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -200,18 +200,20 @@ public class InterfaceService {
         return response;
     }
             
-    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType, serviceType);
         
         for(AgentInfoDTO agentInfoIterator  : agentsInfo){
             AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
-            agentOptions.tEmailOptions.smtpPwd = "";
-            ObjectMapper mapper = new ObjectMapper();
-            AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
-            res.tEmailOptions.smtpPwd = "";
-            String jsonString = mapper.writeValueAsString(res);
-            agentInfoIterator.setAgentOptionsString(jsonString);
+            if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
+                agentOptions.tEmailOptions.smtpPwd = "";
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = "";
+                String jsonString = mapper.writeValueAsString(res);
+                agentInfoIterator.setAgentOptionsString(jsonString);
+            }
         }
         response.setAgentInfoList(agentsInfo);
         return response;
