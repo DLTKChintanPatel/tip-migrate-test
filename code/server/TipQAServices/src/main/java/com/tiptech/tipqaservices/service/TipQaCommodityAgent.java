@@ -1,4 +1,4 @@
-// LINT_TAG 3C72D4A06B3C5C07AEBD10208967EAE5DE5AC61C98AE8764A7A801C845750619
+// LINT_TAG 102E83BC3541E76F32C60D6C6827071A3D0D965EA99A6A3E439CF9916C3F381D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +93,7 @@ public class TipQaCommodityAgent implements TipQaCommodity {
     public Boolean processCommodity(StgCommCode commodity) throws Exception {
         logger.info(commodity.toString());
         
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo("M15", "SAP", "Certifications");
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo("M15", "SAP", "Certifications", "QATOSAP");
 
         Boolean response = false;
         long logId = 0L;

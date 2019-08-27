@@ -1,4 +1,4 @@
-// LINT_TAG 56CC8EAC6C8343A9D168B1F42F2C81C1F4BC3D88E3AB8D993A152E46EE7FE206
+// LINT_TAG 9BE1C5A6E22D7723A526A5AA07F0C9E572B7ED3240050310D9CACA4310BDCCF1
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -266,6 +266,7 @@ public final class EnumTypes {
         MANUGISTICS ("MANU"),
         ORACLE ("ORACLE"),
         SAP ("SAP"),
+        CRONS ("CRONS"),
         TIPQA ("TIPQA");
 
         private final String value;
@@ -304,7 +305,8 @@ public final class EnumTypes {
         SAPTOQA ("SAPTPQA"),
         QATOSAP ("QATOSAP"),
         HOSTTOQA ("HOSTTOQA"),
-        QATOHOST ("QATOHOST");
+        QATOHOST ("QATOHOST"),
+        CRONS ("CRONS");
 
         private final String value;
         private INTERFACE_TYPE(String value) {
@@ -346,6 +348,7 @@ public final class EnumTypes {
         PO_LINE ("POLine"),
         RECEIVER ("Receiver"),
         REPAIR_ORDER ("RepairOrder"),
+        RI_ROUTINGS ("RIROUTINGS"),
         ROUTING ("Routing"),
         SN_ASSIGN ("SNAssign"),
         VENDOR ("Vendor"),
