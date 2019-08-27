@@ -1,4 +1,4 @@
-// LINT_TAG F023FF3FBF3C470AB02F5723CC472730B7D19630CBEE0C6707C42D08895BBD6
+// LINT_TAG 4654C5DF215757BD9DB08E1E3EBBDD376D3E022AF869D1A87C985E761C563482
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -303,19 +303,23 @@ class QueryBuilderController extends ComponentController {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                         this.supplierField = item.id;
                     }
-                    let newc = { "id":      item.id,
-                        "name":    this.getVariMessage(item.displayKey),
-                        "group":   this.lang[item.groupingKey],
-                        "opGroup": item.qOpGroupName
+                    let newc = {
+                        "id":         item.id,
+                        "name":       this.getVariMessage(item.displayKey),
+                        "group":      this.getVariMessage(item.groupingKey),
+                        "opGroup":    item.qOpGroupName,
+                        "forceUpper": item.forceUpper
                     };
                     this.columns.push(newc);
                 }
 
                 let firstQuick = null;
                 for ( let item of this.setup.quickFields ) {
-                    let newc = { "id":      item.id,
-                        "name":    this.lang[item.displayKey],
-                        "opGroup": item.qOpGroupName
+                    let newc = {
+                        "id":         item.id,
+                        "name":       this.lang[item.displayKey],
+                        "opGroup":    item.qOpGroupName,
+                        "forceUpper": item.forceUpper
                     };
                     this.quickFields.push(newc);
                     if ( !firstQuick ) {
@@ -324,8 +328,9 @@ class QueryBuilderController extends ComponentController {
                 }
                 this.colsrc["column-1"] = firstQuick;
 
-                for ( var item2 of this.setup.operations ) {
-                    var newo = { "id":         item2.id,
+                for ( let item2 of this.setup.operations ) {
+                    let newo = {
+                        "id":         item2.id,
                         "name":       this.getVariMessage(item2.displayKey),
                         "opGroup":    item2.qOpGroupName,
                         "valAllowed": item2.valueAllowed,
@@ -340,8 +345,8 @@ class QueryBuilderController extends ComponentController {
                     if ( item2.choices ) {
                         let myOptName = "op" + item2.id;
                         let choices = [];
-                        for ( var choice of item2.choices ) {
-                            var newSelect = {
+                        for ( let choice of item2.choices ) {
+                            let newSelect = {
                                 "id": choice.id
                             };
                             if ( choice.name && choice.name.length > 0 ) {
@@ -909,7 +914,17 @@ class QueryBuilderController extends ComponentController {
                         element.dropdownselection = "op" + oid;
                         break;
                     default:
-                        element.elementType = "QBinput";
+                        {
+                            let cid = id - 1;  // this is the column choice field
+                            let cmenu = this.lookUpUIElementById[cid];
+                            let coid = cmenu.dataSource[cmenu.bindValue];
+                            let field = id >= 0 ? this.getColumnById(coid) : this.getQuickColumnById(coid);
+                            if (field.forceUpper) {
+                                element.elementType = "QBinputUpper";
+                            } else {
+                                element.elementType = "QBinput";
+                            }
+                        }
                         break;
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 9FF1BD42923FA54F5CF22C7288F851F0F05923621A061BBCB6C5FAD952E90F1F
+// LINT_TAG C091597355E3EE90C124DB8526B6C9F1D11440D4FC0B48825DC5D1D621FB5582
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -63,7 +63,7 @@ class GtProcessListController extends GtProcessController {
 
     init() {
         super.initialize();
-        if ( this.userData.gtData && this.domain.userData.gtData.gtPwadmin) {
+        if ( this.userData.gtData && this.userData.gtData.gtPwadmin) {
             this.initialLoad(this);
         }
     }
@@ -321,8 +321,8 @@ class GtProcessListController extends GtProcessController {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
-        params.type = this.domain.userData.gtData.gtype;
-        params.skippable = this.domain.userData.gtData.stockRoom;
+        params.type = this.userData.gtData.gtype;
+        params.skippable = this.userData.gtData.stockRoom;
         this.domain.lastQuery = params;
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
@@ -374,6 +374,7 @@ class GtProcessListController extends GtProcessController {
 
                         //self.domain.toolCriteria = data.data.toolCriteria;
                         self.domain.setToolCriteria(data.data.toolCriteria);
+                        self.domain.setOperationStatusList(data.data.operationStatusList);
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if (navigateToPage) {
                             //self.navigateToIdentification();

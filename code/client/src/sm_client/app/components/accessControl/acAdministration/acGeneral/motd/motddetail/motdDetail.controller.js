@@ -1,12 +1,12 @@
-// LINT_TAG 3F784FC602638E8466F47077C60C6A2601544A7DD538C0224A939658795E1D0E
+// LINT_TAG 4D8AA669EE4BDA382E9ADDBC24425778070F36F0347C77D84938CBD58F5C7223
 'use strict';
 import $log from 'hlog';
-import MotdController from '../motd.controller'
+import MotdController from '../motd.controller';
+import { popTheMotdPopUp } from '../motdPopUp/motdPopUp.controller';
 
 class MotdDetailController extends MotdController {
     constructor(motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("motdDetail",motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService)
-
+        super("motdDetail", motdDetailService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,20 +14,20 @@ class MotdDetailController extends MotdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
         let self = this;
-        this.changeRecordTo(this.domain.currentSelectedRecord);
+        this.changeRecordTo(this.domain.selectedRow);
 
         $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            self.changeRecordTo(self.domain.selectedRow);
         });
 
         $scope.$on('CANCEL_MOTD_CHANGES', function() {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            self.changeRecordTo(self.domain.selectedRow);
         });
 
         $scope.$on('DELETE_MOTD_RECORD', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            self.changeRecordTo(self.domain.selectedRow);
         } );
-        
+
         $scope.$on('SAVE_MOTD_CHANGES', (event) => {
             this.saveData();
         });
@@ -38,81 +38,82 @@ class MotdDetailController extends MotdController {
             this.record = angular.copy(record);
         }, 0);
     }
-    
+
     valueChanged() {
         this.recordIsEdited();
     }
 
     motdTextUpdated() {
-        this.domain.currentSelectedRecord.motdTextUpdated = true;
-        this.dataModified();
+        this.domain.selectedRow.motdTextUpdated = true;
+        this.valueChanged();
     }
-    
-    saveData(){
+
+    saveData() {
         let params = {
-            motd: {
+            "motd": {
                 ...this.record,
-                readEveryLogin: this.record.readEveryLoginValue == true ? 'T' : 'F',
-                appliesToAc: this.record.appliesToAcValue == true ? 'T' : 'F',
-                appliesToCa: this.record.appliesToCaValue == true ? 'T' : 'F',
-                appliesToGt: this.record.appliesToGtValue == true ? 'T' : 'F',
-                appliesToIp: this.record.appliesToIpValue == true ? 'T' : 'F',
-                appliesToNc: this.record.appliesToNcValue == true ? 'T' : 'F',
-                appliesToRi: this.record.appliesToRiValue == true ? 'T' : 'F',
-                appliesToSn: this.record.appliesToSnValue == true ? 'T' : 'F',
-                appliesToSpc: this.record.appliesToSpcValue == true ? 'T' : 'F',
-                appliesToSr: this.record.appliesToSrValue == true ? 'T' : 'F',
-                appliesToAm: this.record.appliesToAmValue == true ? 'T' : 'F',
-                appliesToCh: this.record.appliesToChValue == true ? 'T' : 'F',
-                appliesToTm: this.record.appliesToTmValue == true ? 'T' : 'F',
-                appliesToDm: this.record.appliesToDmValue == true ? 'T' : 'F',
-                appliesToDmv: this.record.appliesToDmvValue == true ? 'T' : 'F',
-                appliesToSpr: this.record.appliesToSprValue == true ? 'T' : 'F',
-                appliesToSfe: this.record.appliesToSfeValue == true ? 'T' : 'F',
-                dmvUnrestricted: this.record.dmvUnrestrictedValue == true ? 'T' : 'F'
+                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
+                "expireDate":      this.record.expireDateValue,
+                "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
+                "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
+                "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
+                "appliesToIp":     this.record.appliesToIp == true ? 'T' : 'F',
+                "appliesToNc":     this.record.appliesToNc == true ? 'T' : 'F',
+                "appliesToRi":     this.record.appliesToRi == true ? 'T' : 'F',
+                "appliesToSn":     this.record.appliesToSn == true ? 'T' : 'F',
+                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' : 'F',
+                "appliesToSr":     this.record.appliesToSr == true ? 'T' : 'F',
+                "appliesToAm":     this.record.appliesToAm == true ? 'T' : 'F',
+                "appliesToCh":     this.record.appliesToCh == true ? 'T' : 'F',
+                "appliesToTm":     this.record.appliesToTm == true ? 'T' : 'F',
+                "appliesToDm":     this.record.appliesToDm == true ? 'T' : 'F',
+                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
+                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
+                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
             }
         };
 
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.motd){
+            } else if (data.motd) {
                 let motd = data.motd;
-                motd.expireDateValue = this.dateToFrmtDateDetailed(motd.expireDate);
-                motd.readEveryLoginValue = motd.readEveryLogin == 'T' ? true : false;
-                motd.appliesToAcValue = motd.appliesToAc == 'T' ? true : false;
-                motd.appliesToCaValue = motd.appliesToCa == 'T' ? true : false;
-                motd.appliesToGtValue = motd.appliesToGt == 'T' ? true : false;
-                motd.appliesToIpValue = motd.appliesToIp == 'T' ? true : false;
-                motd.appliesToNcValue = motd.appliesToNc == 'T' ? true : false;
-                motd.appliesToRiValue = motd.appliesToRi == 'T' ? true : false;
-                motd.appliesToSnValue = motd.appliesToSn == 'T' ? true : false;
-                motd.appliesToSpcValue = motd.appliesToSpc == 'T' ? true : false;
-                motd.appliesToSrValue = motd.appliesToSr == 'T' ? true : false;
-                motd.appliesToAmValue = motd.appliesToAm == 'T' ? true : false;
-                motd.appliesToChValue = motd.appliesToCh == 'T' ? true : false;
-                motd.appliesToTmValue = motd.appliesToTm == 'T' ? true : false;
-                motd.appliesToDmValue = motd.appliesToDm == 'T' ? true : false;
-                motd.appliesToSprValue = motd.appliesToSpr == 'T' ? true : false;
-                motd.appliesToSfeValue = motd.appliesToSfe == 'T' ? true : false;
-                motd.dmvUnrestrictedValue = motd.dmvUnrestricted == 'T' ? true : false;
+                motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
+                motd.readEveryLogin = motd.readEveryLogin == 'T' ? true : false;
+                motd.appliesToAc = motd.appliesToAc == 'T' ? true : false;
+                motd.appliesToCa = motd.appliesToCa == 'T' ? true : false;
+                motd.appliesToGt = motd.appliesToGt == 'T' ? true : false;
+                motd.appliesToIp = motd.appliesToIp == 'T' ? true : false;
+                motd.appliesToNc = motd.appliesToNc == 'T' ? true : false;
+                motd.appliesToRi = motd.appliesToRi == 'T' ? true : false;
+                motd.appliesToSn = motd.appliesToSn == 'T' ? true : false;
+                motd.appliesToSpc = motd.appliesToSpc == 'T' ? true : false;
+                motd.appliesToSr = motd.appliesToSr == 'T' ? true : false;
+                motd.appliesToAm = motd.appliesToAm == 'T' ? true : false;
+                motd.appliesToCh = motd.appliesToCh == 'T' ? true : false;
+                motd.appliesToTm = motd.appliesToTm == 'T' ? true : false;
+                motd.appliesToDm = motd.appliesToDm == 'T' ? true : false;
+                motd.appliesToSpr = motd.appliesToSpr == 'T' ? true : false;
+                motd.appliesToSfe = motd.appliesToSfe == 'T' ? true : false;
+                motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
 
                 let index = this.domain.originalGridData.findIndex(row => row.GMotdPk == motd.GMotdPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = motd;
                 }
 
                 index = this.domain.currentMotdGridResults.findIndex(row => row.GMotdPk == motd.GMotdPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.currentMotdGridResults[index] = motd;
                 }
 
-                this.domain.currentSelectedRecord = motd;
-                this.changeRecordTo(this.domain.currentSelectedRecord);
+                this.domain.selectedRow = motd;
+                this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
-        })
+        });
     }
 
     checkGoingToStateToSaveModifiedData () {
@@ -130,7 +131,7 @@ class MotdDetailController extends MotdController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -148,6 +149,12 @@ class MotdDetailController extends MotdController {
                 break;
         }
         return doLogout;
+    }
+
+    popMotd() {
+        this.motdPopUpLoaded = true;
+        angular.element('#popMotdModal').modal('show');
+        popTheMotdPopUp(this, false);
     }
 }
 

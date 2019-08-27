@@ -1,4 +1,4 @@
-// LINT_TAG 7B1A55F5BE61A4E084EE2A3158257187715066DB0399E59241B6C0D577AB2772
+// LINT_TAG 358887539C0842A51DC3A6FAF49070104F9851F2ABBD1E8CC1FF7C77C7C8E578
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1887,23 +1887,7 @@ class GTMasterIdentificationController extends GTMasterController {
             return;
         }
         let self = this;
-        if (!this.domain.gtLocations) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "status":       "A"
-            };
-            this.dataService.listStockRoomLocation(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessGTMasterIdentification').modal('show');
-                } else {
-                    this.domain.gtLocations = data.data.gtLocationList;
-                    this.domain.gtMaster.gtLocations = data.data.gtLocationList;
-                }
-            });
-        } else {
-            this.domain.gtMaster.gtLocations = this.domain.gtLocations;
-        }
+        this.getStockRoomLocationsList();
 
         if (!this.domain.gtCategoryList) {
             let params = {
@@ -1930,6 +1914,30 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
+    }
+
+    getStockRoomLocationsList() {
+        if (this.domain.gtMaster.stockRoom) {
+            if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "status":       "A",
+                    "stockRoom":    this.domain.gtMaster.stockRoom,
+                    "gtype":        this.domain.gtMaster.gtype
+                };
+                this.dataService.listStockRoomLocation(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else {
+                        this.domain.gtLocations = data.data.gtLocationList;
+                        this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    }
+                });
+            } else {
+                this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+            }
+        }
     }
 
     getCurrentDate() {

@@ -1,4 +1,4 @@
-// LINT_TAG D037B2FC3B9806C208CDBD4C042BD9BBB42CF81E7A8BC115EBF81AE9D4A76D82
+// LINT_TAG 7E21498AC123F6F5FC14885061A0250A9E715A360BE5858DD9B908B7447DFC58
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,20 +8,20 @@ var parentScope = {};
 var controller = {};
 var multiSelect = false;
 
-class CaStdTextsFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
-        this.$state = $state
+class CaStdTextsFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
+        this.$state = $state;
         this.name = 'caStdTextsFindForm';
-        this.dataService = dataService
-        this.caStdTextsListGridContainer = 'caStdTextsListGridContainer'
+        this.dataService = dataService;
+        this.caStdTextsListGridContainer = 'caStdTextsListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         controller = this;
         this.currentStdTextCode = null;
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.caStdTextAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "NC",
@@ -31,14 +31,13 @@ class CaStdTextsFindFormController{
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.caStdTextAttachmentSettings );
         this.caStdTextsListGridConfig = this.getCaStdTextsListGridConfig();
         this.caStdTextsListGridData = [];
     }
-    
+
     setupAttachBars(settings) {
         settings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
         settings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
@@ -46,15 +45,15 @@ class CaStdTextsFindFormController{
         settings.businessUnit = this.userData.businessUnit;
     }
 
-    findCaStdTexts(){
+    findCaStdTexts() {
         this.caStdTextsListGridData = [];
         let params = {
-            businessUnit: this.userData.businessUnit,
-            useCaToStdText: 'F'
+            "businessUnit":   this.userData.businessUnit,
+            "useCaToStdText": 'F'
         };
 
         this.dataService.getStandardText(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessCaFindForm').modal('show');
             } else {
@@ -63,17 +62,17 @@ class CaStdTextsFindFormController{
         });
     }
 
-    getCaStdTextsListGridConfig(){
+    getCaStdTextsListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCaStdTextsListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
@@ -85,17 +84,17 @@ class CaStdTextsFindFormController{
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
+            }
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info( 'onSelectionChanged', e );
-            if(e.selectedRowsData.length === 1) {
+            if (e.selectedRowsData.length === 1) {
                 let rowData = e.selectedRowsData[0];
                 this.currentStdTextCode = rowData.messagenum;
                 let memoRequestDto = {
-                    "moduleType": "NC",
-                    "rStatus": "A",
-                    "mtsn": rowData.standMessMtsn,
+                    "moduleType":   "NC",
+                    "rStatus":      "A",
+                    "mtsn":         rowData.standMessMtsn,
                     "businessUnit": rowData.businessUnit
                 };
                 if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -115,45 +114,45 @@ class CaStdTextsFindFormController{
                 this.setupAttachBars(this.caStdTextAttachmentSettings);
             }
         };
-        return gridConfig; 
+        return gridConfig;
     }
 
-    getCaStdTextsListGridColumns(lang){
+    getCaStdTextsListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'messagenum',
-                caption: lang.STANDARD_TEXT_CODE
+                "alignment": 'center',
+                "dataField": 'messagenum',
+                "caption":   lang.STANDARD_TEXT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
 
         return this.columns;
     }
 
-    caStdTextsGridClickOK(){
+    caStdTextsGridClickOK() {
         let rows = getGridInstance(this.caStdTextsListGridContainer).getSelectedRowsData();
-        if(multiSelect) {
+        if (multiSelect) {
             parentScope.caStdTextsFindFormGridMutipleClickOK(rows);
         } else {
             parentScope.caStdTextsFindFormGridClickOK(rows[0]);
         }
     }
 
-    caStdTextsGridClickCancel(){
+    caStdTextsGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.caStdTextsListGridData = [];
     }
 }
 
-export function openCaStdTextsFindForm(pageScope, selectMultiple){
+export function openCaStdTextsFindForm(pageScope, selectMultiple) {
     multiSelect = selectMultiple;
     angular.element('#caStdTextsQuery').modal('show');
     parentScope = pageScope;

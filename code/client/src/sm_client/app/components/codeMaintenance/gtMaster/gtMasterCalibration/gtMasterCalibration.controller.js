@@ -1,4 +1,4 @@
-// LINT_TAG FCDF3EE47CE9CF2334D34CF025810E1A3973DCFBD9DA9D3C391C74B0646B0E9C
+// LINT_TAG D358F73CB9EDC3EA2FF11CA280EF95DD038A5FA5D6E5FA35CC8A50F67FCAB2EE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -340,8 +340,10 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
         this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
+        this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

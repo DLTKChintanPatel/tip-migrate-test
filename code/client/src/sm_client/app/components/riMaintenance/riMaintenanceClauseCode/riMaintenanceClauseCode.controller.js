@@ -1,4 +1,4 @@
-// LINT_TAG E1AE3607491987B3377CB4940550FB5EA8B2B51713E28EB7EBFEFA9C52A0CC42
+// LINT_TAG D1782FAEF7CA3F1C77D3505757EDEEF63CC2F9E6B4084182C53E3C4D067C4094
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -61,8 +61,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadRiMaintenanceClauseCodeList();

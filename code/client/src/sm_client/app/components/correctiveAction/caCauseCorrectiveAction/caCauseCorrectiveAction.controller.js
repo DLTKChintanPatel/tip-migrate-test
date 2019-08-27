@@ -1,4 +1,4 @@
-// LINT_TAG 1A683D513BC63488591FB81DD0C08CECC96E43FFD49BE8292ED5A176B8AA8918
+// LINT_TAG 791E5A5E19721A6B97F36235D073A2E1C5EE8E442B6537D1A41B6C11686EEF59
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -274,7 +274,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
         this.standardTextAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CA",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -871,7 +871,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
-        this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit != 'T', "O", "F" );
+        this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
     }
 
     populateCodes () {

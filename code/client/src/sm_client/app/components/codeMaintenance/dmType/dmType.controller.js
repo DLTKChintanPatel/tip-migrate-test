@@ -1,4 +1,4 @@
-// LINT_TAG 6D3933111D7A5102B95CECFC256A500ADD4674BC17F424FB54F052E30B64C19A
+// LINT_TAG BDB6501BEAE9C34388B2A6E663D8EAF01545A2D824CCC9727D54C2891B6E75F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -116,6 +116,7 @@ class DMTypeController extends ComponentController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.edited = false;
                 }
             }
         });

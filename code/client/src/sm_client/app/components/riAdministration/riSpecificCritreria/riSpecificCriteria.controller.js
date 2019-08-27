@@ -1,4 +1,4 @@
-// LINT_TAG BB7E25A08D8A960FFA54B75E18D84F43B5C7C62F1A766E3E8C70A7DB2A72B99B
+// LINT_TAG ECB7B492748862458FE81C594787F68AE0FBE454CBBAB5908664DF0540DF2817
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -317,6 +317,11 @@ class RiSpecificCriteriaController extends ComponentController {
             if (this.checkIfInspectionTypesSelected()) {
                 this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
                 angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoMethodSpecified()) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                angular.element("#specCriteriaParentWarningModal").modal("show");
                 return;
             }
             if (this.checkIfNoQuantityOrPercentageSpecified()) {
@@ -659,6 +664,10 @@ class RiSpecificCriteriaController extends ComponentController {
             result = true;
         }
         return result;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.modifiedCritRecord.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {

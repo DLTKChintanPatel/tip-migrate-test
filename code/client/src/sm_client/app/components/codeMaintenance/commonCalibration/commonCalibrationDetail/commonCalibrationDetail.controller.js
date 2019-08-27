@@ -1,4 +1,4 @@
-// LINT_TAG A1BDAAB9A718C414CBDD87A0EC2D52D941B22D897B78AFBF75A95DEE76106926
+// LINT_TAG 96BE87AD9329C9F08C5DF8E5C5F11774EA29071EA7C2E8A82B8C84C5FFADCD92
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -268,7 +268,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else {
             this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
-            this.critRecord.measurementReq = "F";
+            this.critRecord.measurementReq = "T";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
             // if (!this.dataLoading) {

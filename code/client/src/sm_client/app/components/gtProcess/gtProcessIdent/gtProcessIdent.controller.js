@@ -1,4 +1,4 @@
-// LINT_TAG 309639E2DD298332C3520B91CF01212206A9A8ECA27B97BAB8001F12156B4064
+// LINT_TAG D61297763E555CB4C528008ECA80B2331777BCECBE91856A5FA3A1180507E06D
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -41,11 +41,11 @@ class GtProcessIdentController extends GtProcessController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
 
         this.sro = true;
-        
+
         self.domain.gtProcessIdent = {};
         if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);

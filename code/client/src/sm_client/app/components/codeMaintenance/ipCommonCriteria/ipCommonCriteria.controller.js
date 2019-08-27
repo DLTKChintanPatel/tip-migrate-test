@@ -1,4 +1,4 @@
-// LINT_TAG 7E270F4D142C2E86250714F86BABA182B685E61BEB0EF1FEF7E1CBBA5544AC0D
+// LINT_TAG 1F607E1CAD4B62945F1DE5B2B2E90F067F5E43DEFE9ED8F6EEE3B3EF5CD9CCA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -260,6 +260,11 @@ class IpCommonCriteriaController extends ComponentController {
                 angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
                 return;
             }
+            if (this.checkIfNoMethodSpecified()) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
             if (this.checkIfNoQuantityOrPercentageSpecified()) {
                 if (this.domain.modifiedCritRecord.planCode == 'F') {
                     this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
@@ -276,6 +281,10 @@ class IpCommonCriteriaController extends ComponentController {
 
     checkIfNoApplies () {
         return (this.domain.modifiedCritRecord.firstarticle != 'T' && this.domain.modifiedCritRecord.lotByLot != 'T' && this.domain.modifiedCritRecord.rework != 'T' && this.domain.modifiedCritRecord.engineering != 'T');
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.modifiedCritRecord.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {

@@ -1,4 +1,4 @@
-// LINT_TAG BEEEBED844FAA7F31F558CAA327B00A3B46CF995562DAC9A4D91CBF64DC088F7
+// LINT_TAG 83C6C3D5036A0A9302F99D80834F657AC7499F8ABBE1CE8BC3E6DDFCD56A15B5
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -54,29 +54,29 @@ class MotdQueryController extends MotdController {
         expireDateTo = expireDateTo ? moment(new Date(expireDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         let params = {
-            "motdSn": this.domain.queryData.motdSn,
-            "motdTitle": this.domain.queryData.motdTitle,
-            "expireDateFrom": expireDateFrom,
-            "expireDateTo": expireDateTo,
-            "readEveryLogin": this.domain.queryData.readEveryLogin == null ? null : (this.domain.queryData.readEveryLogin ? 'T' : 'F'),
-            "appliesToAc": this.domain.queryData.appliesToAc == null ? null : (this.domain.queryData.appliesToAc ? 'T' : 'F'),
-            "appliesToCa": this.domain.queryData.appliesToCa == null ? null : (this.domain.queryData.appliesToCa ? 'T' : 'F'),
-            "appliesToGt": this.domain.queryData.appliesToGt == null ? null : (this.domain.queryData.appliesToGt ? 'T' : 'F'),
-            "appliesToIp": this.domain.queryData.appliesToIp == null ? null : (this.domain.queryData.appliesToIp ? 'T' : 'F'),
-            "appliesToNc": this.domain.queryData.appliesToNc == null ? null : (this.domain.queryData.appliesToNc ? 'T' : 'F'),
-            "appliesToRi": this.domain.queryData.appliesToRi == null ? null : (this.domain.queryData.appliesToRi ? 'T' : 'F'),
-            "appliesToSn": this.domain.queryData.appliesToSn == null ? null : (this.domain.queryData.appliesToSn ? 'T' : 'F'),
-            "appliesToSpc": this.domain.queryData.appliesToSpc == null ? null : (this.domain.queryData.appliesToSpc ? 'T' : 'F'),
-            "appliesToSr": this.domain.queryData.appliesToSr == null ? null : (this.domain.queryData.appliesToSr ? 'T' : 'F'),
-            "appliesToAm": this.domain.queryData.appliesToAm == null ? null : (this.domain.queryData.appliesToAm ? 'T' : 'F'),
-            "appliesToCh": this.domain.queryData.appliesToCh == null ? null : (this.domain.queryData.appliesToCh ? 'T' : 'F'),
-            "appliesToTm": this.domain.queryData.appliesToTm == null ? null : (this.domain.queryData.appliesToTm ? 'T' : 'F'),
-            "appliesToDm": this.domain.queryData.appliesToDm == null ? null : (this.domain.queryData.appliesToDm ? 'T' : 'F'),
-            "appliesToDmv": this.domain.queryData.appliesToDmv == null ? null : (this.domain.queryData.appliesToDmv ? 'T' : 'F'),
-            "appliesToSpr": this.domain.queryData.appliesToSpr == null ? null : (this.domain.queryData.appliesToSpr ? 'T' : 'F'),
-            "appliesToSfe": this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
+            "motdSn":          this.domain.queryData.motdSn,
+            "motdTitle":       this.domain.queryData.motdTitle,
+            "expireDateFrom":  expireDateFrom,
+            "expireDateTo":    expireDateTo,
+            "readEveryLogin":  this.domain.queryData.readEveryLogin == null ? null : (this.domain.queryData.readEveryLogin ? 'T' : 'F'),
+            "appliesToAc":     this.domain.queryData.appliesToAc == null ? null : (this.domain.queryData.appliesToAc ? 'T' : 'F'),
+            "appliesToCa":     this.domain.queryData.appliesToCa == null ? null : (this.domain.queryData.appliesToCa ? 'T' : 'F'),
+            "appliesToGt":     this.domain.queryData.appliesToGt == null ? null : (this.domain.queryData.appliesToGt ? 'T' : 'F'),
+            "appliesToIp":     this.domain.queryData.appliesToIp == null ? null : (this.domain.queryData.appliesToIp ? 'T' : 'F'),
+            "appliesToNc":     this.domain.queryData.appliesToNc == null ? null : (this.domain.queryData.appliesToNc ? 'T' : 'F'),
+            "appliesToRi":     this.domain.queryData.appliesToRi == null ? null : (this.domain.queryData.appliesToRi ? 'T' : 'F'),
+            "appliesToSn":     this.domain.queryData.appliesToSn == null ? null : (this.domain.queryData.appliesToSn ? 'T' : 'F'),
+            "appliesToSpc":    this.domain.queryData.appliesToSpc == null ? null : (this.domain.queryData.appliesToSpc ? 'T' : 'F'),
+            "appliesToSr":     this.domain.queryData.appliesToSr == null ? null : (this.domain.queryData.appliesToSr ? 'T' : 'F'),
+            "appliesToAm":     this.domain.queryData.appliesToAm == null ? null : (this.domain.queryData.appliesToAm ? 'T' : 'F'),
+            "appliesToCh":     this.domain.queryData.appliesToCh == null ? null : (this.domain.queryData.appliesToCh ? 'T' : 'F'),
+            "appliesToTm":     this.domain.queryData.appliesToTm == null ? null : (this.domain.queryData.appliesToTm ? 'T' : 'F'),
+            "appliesToDm":     this.domain.queryData.appliesToDm == null ? null : (this.domain.queryData.appliesToDm ? 'T' : 'F'),
+            "appliesToDmv":    this.domain.queryData.appliesToDmv == null ? null : (this.domain.queryData.appliesToDmv ? 'T' : 'F'),
+            "appliesToSpr":    this.domain.queryData.appliesToSpr == null ? null : (this.domain.queryData.appliesToSpr ? 'T' : 'F'),
+            "appliesToSfe":    this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
             "dmvUnrestricted": this.domain.queryData.dmvUnrestricted == null ? null : (this.domain.queryData.dmvUnrestricted ? 'T' : 'F'),
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit":    this.userData.businessUnit
         };
 
         this.motdQueryService.getMotdQueryResult( params ).then( data => {
@@ -85,25 +85,25 @@ class MotdQueryController extends MotdController {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let modifiedData = data.motdList.map(row => {
-                    row.expireDateValue = this.dateToFrmtDateDetailed(row.expireDate);
-                    row.readEveryLoginValue = row.readEveryLogin == 'T' ? true : false;
-                    row.appliesToAcValue = row.appliesToAc == 'T' ? true : false;
-                    row.appliesToCaValue = row.appliesToCa == 'T' ? true : false;
-                    row.appliesToGtValue = row.appliesToGt == 'T' ? true : false;
-                    row.appliesToIpValue = row.appliesToIp == 'T' ? true : false;
-                    row.appliesToNcValue = row.appliesToNc == 'T' ? true : false;
-                    row.appliesToRiValue = row.appliesToRi == 'T' ? true : false;
-                    row.appliesToSnValue = row.appliesToSn == 'T' ? true : false;
-                    row.appliesToSpcValue = row.appliesToSpc == 'T' ? true : false;
-                    row.appliesToSrValue = row.appliesToSr == 'T' ? true : false;
-                    row.appliesToAmValue = row.appliesToAm == 'T' ? true : false;
-                    row.appliesToChValue = row.appliesToCh == 'T' ? true : false;
-                    row.appliesToTmValue = row.appliesToTm == 'T' ? true : false;
-                    row.appliesToDmValue = row.appliesToDm == 'T' ? true : false;
-                    row.appliesToDmvValue = row.appliesToDmv == 'T' ? true : false;
-                    row.appliesToSprValue = row.appliesToSpr == 'T' ? true : false;
-                    row.appliesToSfeValue = row.appliesToSfe == 'T' ? true : false;
-                    row.dmvUnrestrictedValue = row.dmvUnrestricted == 'T' ? true : false;
+                    row.expireDateValue = this.dateToFrmtDate(row.expireDate);
+                    row.readEveryLogin = row.readEveryLogin == 'T' ? true : false;
+                    row.appliesToAc = row.appliesToAc == 'T' ? true : false;
+                    row.appliesToCa = row.appliesToCa == 'T' ? true : false;
+                    row.appliesToGt = row.appliesToGt == 'T' ? true : false;
+                    row.appliesToIp = row.appliesToIp == 'T' ? true : false;
+                    row.appliesToNc = row.appliesToNc == 'T' ? true : false;
+                    row.appliesToRi = row.appliesToRi == 'T' ? true : false;
+                    row.appliesToSn = row.appliesToSn == 'T' ? true : false;
+                    row.appliesToSpc = row.appliesToSpc == 'T' ? true : false;
+                    row.appliesToSr = row.appliesToSr == 'T' ? true : false;
+                    row.appliesToAm = row.appliesToAm == 'T' ? true : false;
+                    row.appliesToCh = row.appliesToCh == 'T' ? true : false;
+                    row.appliesToTm = row.appliesToTm == 'T' ? true : false;
+                    row.appliesToDm = row.appliesToDm == 'T' ? true : false;
+                    row.appliesToDmv = row.appliesToDmv == 'T' ? true : false;
+                    row.appliesToSpr = row.appliesToSpr == 'T' ? true : false;
+                    row.appliesToSfe = row.appliesToSfe == 'T' ? true : false;
+                    row.dmvUnrestricted = row.dmvUnrestricted == 'T' ? true : false;
                     return row;
                 });
                 this.domain.originalGridData = modifiedData;
@@ -115,13 +115,12 @@ class MotdQueryController extends MotdController {
     }
 
     dateChanged(dateField) {
-        if(this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
+        if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
             this.domain.queryData[dateField] = null;
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
-
 }
 
 export default MotdQueryController;

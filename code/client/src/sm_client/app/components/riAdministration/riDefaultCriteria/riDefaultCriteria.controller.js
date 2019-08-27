@@ -1,4 +1,4 @@
-// LINT_TAG F4EFF90AB80E11965B73F003B6BB4A9E6B6135850935538A7DA2EE63E27EDDF0
+// LINT_TAG D8BAE5F91EABEBD4D08DF6A6FA1D7C4087C61485D7125002AA255EE7CE5EA276
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -350,29 +350,33 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification", "description");
                 this.generateElementArrayFromObjects(this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc");
                 this.generateElementArrayFromObjects(this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc");
-                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", "planName");
+                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", "planName", false);
                 deferred.resolve();
             }
         });
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc) {
-        if (objectArrayToBeConverted) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
+        if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push({ "value": '', "label": '' });
-                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                    resultElementArrayList.push({
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
-                    });
+                    } );
                 }
             } else {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push("");
-                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                    resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
             }
         }
@@ -645,6 +649,10 @@ class RiDefaultCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             if (this.critRecord.planCode == 'F') {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
@@ -655,6 +663,10 @@ class RiDefaultCriteriaController extends ComponentController {
             isValid = false;
         }
         return isValid;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.critRecord.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {

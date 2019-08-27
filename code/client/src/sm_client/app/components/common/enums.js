@@ -1,4 +1,4 @@
-// LINT_TAG EA3222BA421BA8C29D64A5ADFE4932BB0D68764F3C41CC4C6C62375F40703C6E
+// LINT_TAG 8FCA8F0A9307AC92ABB37B8DDDA25EA1FA9C9DF94EAAFE8315E90F75B71D0B87
 'use strict';
 
 class Enums {
@@ -576,6 +576,8 @@ class Enums {
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
         this.EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer";
         this.EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification";
+        this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
+        this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";

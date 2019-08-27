@@ -1,4 +1,4 @@
-// LINT_TAG 5367BCB04F07349E96F1F537CCBDCD0147227ACD5502E5905F291FB7BF21D49A
+// LINT_TAG 6CF4D8DE26C30C027A49A8C6407D7014C97BC5BB64FE4A074810234097D971A3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -280,14 +280,14 @@ class CaClosureController extends CorrectiveActionController {
     drilldownRevisedBy () {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
     }
 
     drilldownTeamRecognizedBy () {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
         }, 0);
     }
 
@@ -316,11 +316,14 @@ class CaClosureController extends CorrectiveActionController {
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
         this.caData = this.domain.getCaData();
-        this.caLineItem = this.getCALine( this.caData.caClosure, 'A' );
+        this.caLineItem = this.getCALine( this.caData.caClosure, this.getLowestCALine( this.caData.caClosure ).caLetter );
         if ( !this.objectIsEmpty( this.caLineItem ) ) {
             this.scope.currentNumber = 0;
             this.scope.letterHighest = this.getHighestCALine( this.caData.caClosure ).caLetter;
             this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        } else if (this.caData.caClosure) {
+            this.scope.currentNumber = 0;
+            this.scope.letterHighest = this.getHighestCALine( this.caData.caClosure ).caLetter;
         }
         this.loadUILayout();
     }
@@ -379,26 +382,30 @@ class CaClosureController extends CorrectiveActionController {
 
     clickPrevious () {
         $log.info( 'clickPrevious' );
-        if ( this.scope.currentNumber <= 0 ) {
+        let nextLine = this.getPrevCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        if ( this.scope.currentNumber <= 0 || (!nextLine || !nextLine.caLetter)) {
             return;
         }
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber--;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = nextLine;
             self.updateViews();
         } );
     }
 
     clickNext () {
         $log.info( 'clickNext' );
-        if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter( this.scope.letterHighest ) ) {
+        let nextLine = this.getNextCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || (!nextLine || !nextLine.caLetter) ) {
             return;
         }
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber++;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = nextLine;
             self.updateViews();
         } );
     }
@@ -411,7 +418,8 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber = 0;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = self.getLowestCALine( self.caData.caClosure );
             self.updateViews();
         } );
     }
@@ -424,7 +432,8 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber = self.getNumberFromLetter( self.scope.letterHighest );
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
+            self.caLineItem = self.getHighestCALine( self.caData.caClosure );
             self.updateViews();
         } );
     }

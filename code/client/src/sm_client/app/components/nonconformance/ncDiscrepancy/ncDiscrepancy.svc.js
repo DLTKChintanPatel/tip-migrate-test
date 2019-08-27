@@ -1,4 +1,4 @@
-// LINT_TAG DD75C5F3E66ABDE52CE8C3ADF18C6C868320CE12607B4EBE7A21BF213B55E640
+// LINT_TAG 4550FCC677479DE11A0142B7C7B864BCC8276DF96AE58EC233F89F853E0F4EAF
 'use strict';
 import $log from 'hlog';
 
@@ -94,27 +94,32 @@ class ncDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang.QUANTITY
+                "caption":   lang.QUANTITY,
+                "dataType":  "number"
             },
             {
-                "alignment": 'center',
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE,
+                "allowEditing": false
             }
         ];
         return columns;

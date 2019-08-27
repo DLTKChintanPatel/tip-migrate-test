@@ -1,4 +1,4 @@
-// LINT_TAG 6A10B64F65F03ED620D88863E45852776A073CF7A8DCAFD5793202A8A96FE472
+// LINT_TAG A5AEFDF71D0C703A004423B95361757613417096E0C518C377682E6A1D396199
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -17,11 +17,9 @@ class ItemMasterControl extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
 
         var self = this;
-
-
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "itemMasterControl tip:logout" );
@@ -59,13 +57,13 @@ class ItemMasterControl extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
-        this.itemMasterControlListGridContainer = this.enums.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER
-        this.itemMasterControlListGenericName = this.enums.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME
-        this.itemMasterControlList = []
+        this.itemMasterControlListGridContainer = this.enums.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER;
+        this.itemMasterControlListGenericName = this.enums.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME;
+        this.itemMasterControlList = [];
 
-        this.itemMasterControlAuditListGridContainer = this.enums.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER
-        this.itemMasterControlAuditListGenericName = this.enums.ITEM_MASTER_CONTROL_AUDIT_LIST_GENERIC_NAME
-        this.itemMasterControlAuditList = []
+        this.itemMasterControlAuditListGridContainer = this.enums.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER;
+        this.itemMasterControlAuditListGenericName = this.enums.ITEM_MASTER_CONTROL_AUDIT_LIST_GENERIC_NAME;
+        this.itemMasterControlAuditList = [];
 
         if ( this.vari ) {
             this.itemMasterControlListGridConfig = this.listGetGridConfig( this );
@@ -75,21 +73,21 @@ class ItemMasterControl extends ItemMasterController {
                 self.itemMasterControlListGridConfig = self.listGetGridConfig( self );
             } );
         }
-        
+
         // this.itemmasterdomain.createNewDisable = false
         // this.itemmasterdomain.deleteDisable = false
 
         // this.isDataModified = false
         this.initAttachmentBars();
         this.loadDataOnScreen();
-        this.currentRecord ={};
+        this.currentRecord = {};
     }
 
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? angular.copy( this.itemmasterdomain.modifiedItemMasterRecord ) : angular.copy( this.itemmasterdomain.selectedListRow );
-        if(this.itemMasterRecord) {
+        if (this.itemMasterRecord) {
             this.itemMasterHoldListData();
         }
         this.manageScreenAccess();
@@ -98,18 +96,17 @@ class ItemMasterControl extends ItemMasterController {
         }, 300 );
     }
 
-    itemMasterHoldListData(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            partNumber: this.itemMasterRecord.partNumber
-        }
+    itemMasterHoldListData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.itemMasterRecord.partNumber
+        };
         this.itemMasterControlService.getItemMasterHoldList(params).then( data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                angular.element("#warningMess").modal("show")
-            }
-            else{
-                this.itemMasterControlList = data.gItemMasterHoldList? data.gItemMasterHoldList : [];
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else {
+                this.itemMasterControlList = data.gItemMasterHoldList ? data.gItemMasterHoldList : [];
             }
         });
     }
@@ -119,15 +116,14 @@ class ItemMasterControl extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
-            if(this.itemmasterdomain.accessType != "E"){
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
+            if (this.itemmasterdomain.accessType != "E") {
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
             }
-        }
-        else if(this.itemmasterdomain.modifiedItemMasterRecord){
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
+        } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+            this.itemmasterdomain.createNewDisable = true;
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
@@ -141,11 +137,10 @@ class ItemMasterControl extends ItemMasterController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true
+            "viewingDoc":          false
         };
 
-        this.itemHoldAttachSettings ={
+        this.itemHoldAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -155,8 +150,7 @@ class ItemMasterControl extends ItemMasterController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
-
+        };
 
         this.setupAttachBars( this.itemHoldAuditAttachSettings );
         this.setupAttachBars( this.itemHoldAttachSettings );
@@ -187,27 +181,25 @@ class ItemMasterControl extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.firstLoad = false;
             var dataGrid = getGridInstance( self.itemMasterControlListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
-            } 
-            else{
-                if(this.itemMasterControlAuditList.length && this.itemMasterControlAuditList.length && this.itemMasterControlAuditList){
+            } else {
+                if (this.itemMasterControlAuditList.length && this.itemMasterControlAuditList.length && this.itemMasterControlAuditList) {
                     let index = this.itemMasterControlAuditList.indexOf(this.currentRecord);
-                    if(index == -1){
+                    if (index == -1) {
                         e.component.selectRowsByIndexes( 0 );
                     }
                 }
             }
-        
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.loadMemoText(e.currentSelectedRowKeys);
-            if(e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]){
+            if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
                 this.currentRecord = e.currentSelectedRowKeys[0];
                 this.itemHoldAttachSettings.attachmentGrp = this.currentRecord.attachGrpReason;
             }
@@ -234,7 +226,7 @@ class ItemMasterControl extends ItemMasterController {
     }
 
     loadMemoText (currentSelectedRowKeys) {
-        if(currentSelectedRowKeys && currentSelectedRowKeys[0]){
+        if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
             let memoRequestDto = {
                 "moduleType":   "G",
                 "rStatus":      "A",
@@ -249,73 +241,70 @@ class ItemMasterControl extends ItemMasterController {
             } else {
                 $("#reasonForHold").html("");
             }
-        }
-        else{
+        } else {
             $("#reasonForHold").html("");
         }
     }
 
-    getItemMasterControlListGridColumns(lang, isFromAudit){
+    getItemMasterControlListGridColumns(lang, isFromAudit) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'holdsn',
-                caption: lang.SEQUENCE_NUMBER
+                "alignment": 'center',
+                "dataField": 'holdsn',
+                "caption":   lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION,
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'partIsOnHold',
-                caption: lang.PART_IS_ON_HOLD,
-                dataType: 'boolean',
+                "alignment":          'center',
+                "dataField":          'partIsOnHold',
+                "caption":            lang.PART_IS_ON_HOLD,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                     let cellvalue = ( data.partIsOnHold == 'T' || data.partIsOnHold == true ) ? true : false;
-                     return cellvalue;
-                 },
-                 visible: !isFromAudit
+                    let cellvalue = ( data.partIsOnHold == 'T' || data.partIsOnHold == true ) ? true : false;
+                    return cellvalue;
+                },
+                "visible": !isFromAudit
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType: "date"
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  "date"
             },
             {
-                alignment: 'center',
-                dataField: 'whoHeld',
-                caption: lang.HELD_BY
+                "alignment": 'center',
+                "dataField": 'whoHeld',
+                "caption":   lang.HELD_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateHeld',
-                caption: lang.DATE_HELD,
-                dataType: "date"
-            },
-            {            
-                alignment: 'center',
-                dataField: 'whoReleased',
-                caption: lang.RELEASED_BY,
+                "alignment": 'center',
+                "dataField": 'dateHeld',
+                "caption":   lang.DATE_HELD,
+                "dataType":  "date"
             },
             {
-                alignment: 'center',
-                dataField: 'dateReleased',
-                caption: lang.DATE_RELEASED,
-                dataType: "date"
+                "alignment": 'center',
+                "dataField": 'whoReleased',
+                "caption":   lang.RELEASED_BY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateReleased',
+                "caption":   lang.DATE_RELEASED,
+                "dataType":  "date"
             },
         ];
         return columns;
     }
-
-
 
     listGetAuditGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -331,7 +320,7 @@ class ItemMasterControl extends ItemMasterController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height =200;
+        gridConfig.height = 200;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
@@ -342,23 +331,21 @@ class ItemMasterControl extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.firstLoad = false;
             var dataGrid = getGridInstance( self.itemMasterControlAuditListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
-            } 
-        
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.loadAuditMemoText(e.currentSelectedRowKeys);
-            this.currentAuditRecord = {}
-            if(e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]){
-                this.currentAuditRecord = e.currentSelectedRowKeys[0]
-                this.itemHoldAuditAttachSettings.attachmentGrp = this.currentAuditRecord.attachGrpReason
-                
+            this.currentAuditRecord = {};
+            if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
+                this.currentAuditRecord = e.currentSelectedRowKeys[0];
+                this.itemHoldAuditAttachSettings.attachmentGrp = this.currentAuditRecord.attachGrpReason;
             }
             this.formatDates(this.currentAuditRecord);
             // self.domain.clear();
@@ -382,7 +369,7 @@ class ItemMasterControl extends ItemMasterController {
     }
 
     loadAuditMemoText (currentSelectedRowKeys) {
-        if(currentSelectedRowKeys && currentSelectedRowKeys[0]){
+        if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
             let memoRequestDto = {
                 "moduleType":   "G",
                 "rStatus":      "A",
@@ -397,36 +384,34 @@ class ItemMasterControl extends ItemMasterController {
             } else {
                 $("#reasonForHoldAudit").html("");
             }
-        }
-        else{
+        } else {
             $("#reasonForHoldAudit").html("");
         }
     }
-    
-    openAuditTrail(){
-        this.itemMasterControlAuditList= []
-        
-        if(this.currentRecord && this.currentRecord.holdsn > 0){
-            this.currentAuditRecord ={}
-            let params ={
-                holdsn: this.currentRecord.holdsn,
-                businessUnit: this.currentRecord.businessUnit,
-            }
+
+    openAuditTrail() {
+        this.itemMasterControlAuditList = [];
+
+        if (this.currentRecord && this.currentRecord.holdsn > 0) {
+            this.currentAuditRecord = {};
+            let params = {
+                "holdsn":       this.currentRecord.holdsn,
+                "businessUnit": this.currentRecord.businessUnit,
+            };
             this.itemMasterControlService.getItemMasterAuditTrail(params).then(data => {
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#warningMess").modal("show");
-                }
-                else{
-                    this.itemMasterControlAuditList = data.gItemMasterHoldAuditList? data.gItemMasterHoldAuditList : [];
+                } else {
+                    this.itemMasterControlAuditList = data.gItemMasterHoldAuditList ? data.gItemMasterHoldAuditList : [];
                     angular.element("#itemMasterControlAuditModal").modal("show");
                     this.itemMasterControlAuditListGridConfig = this.listGetAuditGridConfig( this );
                 }
-            })
+            });
         }
     }
 
-    formatDates(record){
+    formatDates(record) {
         this.dateModified = (record && record.dateModified)  ? this.dateToFrmtDateDetailed(record.dateModified) : null;
         this.dateHeld = (record && record.dateHeld)  ? this.dateToFrmtDateDetailed(record.dateHeld) : null;
         this.dateReleased = (record && record.dateReleased)  ?  this.dateToFrmtDateDetailed(record.dateReleased) : null;
@@ -471,12 +456,12 @@ class ItemMasterControl extends ItemMasterController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
-
 }
 
 export default ItemMasterControl;

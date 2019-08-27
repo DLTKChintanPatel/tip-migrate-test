@@ -1,4 +1,4 @@
-// LINT_TAG CEF44849102490E72299836632701872F8BDDDEEE8E815EC25D94768B79D994
+// LINT_TAG 62BA6034145B32FABF1924AC74C8123122664CD3D550146AA525ED43C56279E8
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,10 @@ class ncDispositionService {
 
     getAllocatedBasedOnLetter(request) {
         return this.dataService.getAllocatedBasedOnLetterForDisp(request).then(result => result.data);
+    }
+
+    performSplitTraceability(request) {
+        return this.dataService.performSplitTraceability(request).then(result => result.data);
     }
 
     saveNcSerialDispPerLetterPerTracebility(request) {
@@ -76,27 +80,32 @@ class ncDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang.QUANTITY
+                "caption":   lang.QUANTITY,
+                "dataType":  "number"
             },
             {
-                "alignment": 'center',
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',

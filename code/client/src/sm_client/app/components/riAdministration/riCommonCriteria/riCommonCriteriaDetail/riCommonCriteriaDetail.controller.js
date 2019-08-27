@@ -1,4 +1,4 @@
-// LINT_TAG 20E37090DC3F5E051DC12D45019E3AE46C7AD0DEFDD39FBD4BB2980DB9A63934
+// LINT_TAG C040109A148F26DE183444B39054B82662EB842F23317C3C8210BE83D03A1754
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -265,7 +265,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
                     this.getInspectionLevelListByPlanCode();
@@ -540,11 +540,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push({ "value": '', "label": '' });
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
@@ -553,7 +555,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
             } else {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push( "" );
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }

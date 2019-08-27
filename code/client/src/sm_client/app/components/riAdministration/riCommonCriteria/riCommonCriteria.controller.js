@@ -1,4 +1,4 @@
-// LINT_TAG 3CA1338D2F6BCEDAF99493501DF35F9894ADFFD7F2C9A8C8C507E3E51D040252
+// LINT_TAG 6446CE146C8F39B56EE4A561C7C925A50FDB3712634B879D978111F9699391DD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -138,6 +138,10 @@ class RiCommonCriteriaController extends ComponentController {
             this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
             angular.element("#riCommCriteriaParentWarningModal").modal("show");
             isValid = false;
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             if (this.domain.selectedListRow.planCode == 'F') {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
@@ -152,6 +156,10 @@ class RiCommonCriteriaController extends ComponentController {
 
     checkIfNoApplies () {
         return (this.domain.selectedListRow.firstarticle != 'T' && this.domain.selectedListRow.lotByLot != 'T' && this.domain.selectedListRow.rework != 'T' && this.domain.selectedListRow.engineering != 'T' && this.domain.selectedListRow.sourceInsp != 'T' && this.domain.selectedListRow.appliesToCertify != 'T');
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.selectedListRow.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {

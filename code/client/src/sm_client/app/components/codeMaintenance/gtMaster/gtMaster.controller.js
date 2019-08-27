@@ -1,4 +1,4 @@
-// LINT_TAG 5443B188751476D434B840DD1E7DE33843D8F0DE595A1822FCFEBBAD91B573D5
+// LINT_TAG 9CCBCC70946833E12A5BE16F4303A3EA4DAFB811AB7B6F290D55F8D6D5417101
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -28,9 +28,9 @@ class GTMasterController extends CodeMaintenanceController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
 
-        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
-            this.domain.userData = angular.copy(this.userData);
-        }
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
 
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();

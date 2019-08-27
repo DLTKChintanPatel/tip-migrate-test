@@ -1,4 +1,4 @@
-// LINT_TAG 6534325167CD8D331A3296D3A7C1F8EFF27CF38BAED362BA4B816877DC331BFD
+// LINT_TAG D9E4440B974DC59AB0253A72AFEA8F3A68673E865DEE07E2D8E077C72E883068
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -229,7 +229,7 @@ class NcIdentificationController extends NonconformanceController {
                 "modLinkFrom":  '',
                 "ncnumber":     this.domain.getNcType().typeCode + '-NEW'
             };
-            this.setHeaderInfo( newNcRecord, this.parentScope ); 
+            this.setHeaderInfo( newNcRecord, this.parentScope );
         }
         this.lookUp = {};
         this.ncRecord = {};
@@ -3919,7 +3919,11 @@ class NcIdentificationController extends NonconformanceController {
 
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.dataModified();
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber;
+        if (supplierRowData && supplierRowData.siteCode) {
+            this.ncRecord.siteCode = supplierRowData.siteCode;
+        }
     }
 
     changeState() {

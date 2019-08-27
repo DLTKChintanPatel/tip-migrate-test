@@ -1,4 +1,4 @@
-// LINT_TAG 1BDF44880A24EFF185FA751379D89803525DAF6EE3DD4C6C924879F6C4B75688
+// LINT_TAG 2780865449746959230311B44BBD6202FF64DD3D44BEDE44D21543B89C36C91
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,18 @@ class GtProcessDomain {
     setToolCriteria(data) {
         this.toolCriteria = angular.copy(data);
         this.toolCriteriaOrg = angular.copy(data);
+    }
+
+    getOperationStatusList() {
+        return this.operationStatusList;
+    }
+
+    setOperationStatusList(data) {
+        data = data ? data : [];
+        data.push({
+            "statusCode": ''
+        });
+        this.operationStatusList = angular.copy(data);
     }
 
     resetToolCriteria() {

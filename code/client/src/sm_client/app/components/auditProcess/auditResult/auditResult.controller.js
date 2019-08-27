@@ -1,4 +1,4 @@
-// LINT_TAG 74740175CC9521AB35C18EA4E40E3796EA31B6ED86AA20B88294CE62E9E07C77
+// LINT_TAG 480699EBAA292CB7F97EDEE1C6E11821E41A8AB4B3658FC27023DA81C8140273
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -289,6 +289,25 @@ class AuditResultController extends AuditProcessController {
                         "displayExpr": 'statusCode'
                     };
                 }
+                if (col.dataField === 'amResult.caNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.amResult.caNumber) {
+                            container.append(`${options.data.amResult.caNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
+                            //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCategoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.validationRules = [
+                        {
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CATEGORY_CODE
+                        },
+                    ];
+                }
             });
         };
         let superOnContentReady = this.gridConfig.onContentReady;
@@ -457,6 +476,20 @@ class AuditResultController extends AuditProcessController {
         };
 
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList;
+    }
+
+    goToCA(index) {
+        if (this.auditCriteriaGridData[index] && this.auditCriteriaGridData[index].amResult.caNumber && this.auditToCaListGridData.length > 0) {
+            for (var i = 0; i < this.auditToCaListGridData.length;i++) {
+                if (this.auditCriteriaGridData[index].amResult.caNumber == this.auditToCaListGridData[i].canumber) {
+                    let params = {
+                        "casn":                   this.auditToCaListGridData[i].casn,
+                        "amIdentificationParams": this.params
+                    };
+                    this.$state.go('app.correctiveaction.caidentification', params);
+                }
+            }
+        }
     }
 
     changeRow(rowData, gridInstance) {

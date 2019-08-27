@@ -1,4 +1,4 @@
-// LINT_TAG 7CE81D0F3FACD2F089D34C16C4630FD0D05D4959B286A15193806AC528041533
+// LINT_TAG C8B85AD9C7DF160AE706DA6BA689B8CA34F016B1AFA3CB120313718065DC5F3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,13 +7,14 @@ import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.control
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SmAddressController extends SupplierMasterController {
-    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location =  $location;
         this.smAddressService = smAddressService;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
@@ -30,11 +31,11 @@ class SmAddressController extends SupplierMasterController {
         this.activate();
         this.addressList = [];
         this.initUISortingOptions();
-        this.uilayoutPromise.then( res => {
+        this.uilayoutPromise.then( () => {
             this.loadSMAddressData();
-            if (this.domain.currentSupplierNumber && this.domain.currentSiteCode) {
+            if (this.activateBySiteCode) {
                 this.getSiteDetails();
-            } else if (!this.activateBySiteCode) {
+            } else {
                 this.getSiteDetailsList();
             }
         });
@@ -151,7 +152,7 @@ class SmAddressController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "SITE_CODE",
                 "isVisible":         true,
-                "isReadOnly":        (this.domain.currentSupplier.siteCode ? true : false),
+                "isReadOnly":        (this.activateBySiteCode ? true : false),
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -161,7 +162,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                      "internalContact",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "INTERNAL_CONTACT",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -175,10 +176,11 @@ class SmAddressController extends SupplierMasterController {
                 "ngBlurEventName":         "validateInternalContact1",
                 "maxlength":               "8",
                 "ngChangeEventName":       "dataModified",
+                "cssStyle":                ".lowercase"
             },
             {
                 "id":                      "internalContact2",
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "INTERNAL_CONTACT2",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -192,10 +194,11 @@ class SmAddressController extends SupplierMasterController {
                 "ngBlurEventName":         "validateInternalContact2",
                 "maxlength":               "8",
                 "ngChangeEventName":       "dataModified",
+                "cssStyle":                ".lowercase"
             },
             {
                 "id":                "hostSiteId",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "HOST_SITE_ID",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -208,7 +211,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "phone",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "PHONE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -221,7 +224,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "entidLdDoDaac",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "IAC_LD_DO_DAAC",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -234,7 +237,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add1",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "ADDRESS",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -248,7 +251,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "fax",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "FAX",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -261,7 +264,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "entidUnDuns",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "IAC_UN_DUNS",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -274,7 +277,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add2",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    " ",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -288,7 +291,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "contact1",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT1",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -301,7 +304,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "entidDCageCode",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "IAC_D_CAGE_CODE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -314,7 +317,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add3",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    " ",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -328,7 +331,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "contact1Phone",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT1_PHONE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -341,7 +344,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "city",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CITY",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -354,7 +357,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add4",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    " ",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -368,7 +371,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "contact1Email",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT1_EMAIL",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -394,7 +397,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add5",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    " ",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -408,7 +411,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "qualityContact",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT2",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -421,7 +424,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "county",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "COUNTY",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -434,7 +437,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "add6",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    " ",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -448,7 +451,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "contact2Phone",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT2_PHONE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -461,7 +464,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "zip",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "ZIP",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -474,7 +477,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "www",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "WWW",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -487,7 +490,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "contact2Email",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "CONTACT2_EMAIL",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -500,7 +503,7 @@ class SmAddressController extends SupplierMasterController {
             },
             {
                 "id":                "province",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "PROVINCE",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -552,9 +555,54 @@ class SmAddressController extends SupplierMasterController {
         this.$state.go('app.suppliermaster.smaddress', params);
     }
 
+    clickDeleteAddress() {
+        if (this.smRecord.useForReports == 'T') {
+            //shouldn't ever get here.
+            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteAddress();
+                }
+            });
+        }
+    }
+
+    deleteAddress() {
+        $log.info("deleteAddress");
+        if (this.smRecord.useForReports == 'T') {
+            //shouldn't ever get here.
+            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
+            var self = this;
+            //
+            let params = angular.copy(this.smRecord);
+            params.rstatus = 'I'; // We don't actually delete, just mark inactive
+            params.srCategory = this.domain.currentSupplier.srCategory;
+            params.isReportsUpdating = "F";
+            this.smAddressService.saveSmAddress(params).then(data => {
+                $log.info('deleteAddress received: ', data);
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newrec = data.smRecord;
+                    if (newrec.isSuccess) {
+                        self.addressList.splice(self.addressIdx, 1);
+                        if (self.addressList.length <= self.addressIdx) {
+                            self.addressIdx--;
+                        }
+                        self.gotoAddress();
+                    } else {
+                        self.messageDialogBoxService.show("DELETE_FAILED", self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
+    }
+
     saveData() {
         $log.info("saveData");
-        if (this.validateRequiredField()) {
+        if (this.validateRequiredField() && this.validateSiteCode()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
@@ -571,7 +619,7 @@ class SmAddressController extends SupplierMasterController {
                 } else {
                     let newrec = data.smRecord;
                     if ( self.smRecord.isSmCreating === "T" ) {
-                        if ( self.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                        if ( self.activateBySiteCode ) {
                             self.domain.currentSupplier.siteCode = newrec.siteCode;
                             self.domain.setCurrentSiteCode(newrec.siteCode);
                             self.addressList[0] = newrec;
@@ -585,8 +633,9 @@ class SmAddressController extends SupplierMasterController {
                     self.gotoAddress();
                     self.formatDate();
                     self.eraseRedBorders();
-                    self.lookUpUIElementById["siteCode"].isReadOnly = true;
-                    self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+                    if ( self.activateBySiteCode ) {
+                        self.lookUpUIElementById["siteCode"].isReadOnly = true;
+                    }
 
                     if (data.smRecord.useForReports == "T") {
                         self.addressList.forEach( (site) => {
@@ -610,6 +659,20 @@ class SmAddressController extends SupplierMasterController {
         this.isSmAddressViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    validateSiteCode() {
+        $log.info("validateSiteCode");
+        let site = this.addressList.find( (item) => {
+            return item.siteCode == this.smRecord.siteCode;
+        });
+
+        if (!site || (site && site.gvendorSitesPk == this.smRecord.gvendorSitesPk)) {
+            return true;
+        } else {
+            this.messageDialogBoxService.show("SITE_CODE_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
     }
 
     /**Validate required fields */
@@ -886,6 +949,8 @@ class SmAddressController extends SupplierMasterController {
                 if (self.addressList && self.addressList.length) {
                     self.addressIdx = 0;
                     self.gotoAddress();
+                } else {
+                    self.createAddress();
                 }
             }
         });
@@ -977,6 +1042,7 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.lookUpUIElementById.useForReports.isReadOnly = false;
         }
+        this.lookUpUIElementById.siteCode.isReadOnly = false;
         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
     }
 

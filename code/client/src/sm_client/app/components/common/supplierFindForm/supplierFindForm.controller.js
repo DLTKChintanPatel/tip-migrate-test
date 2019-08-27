@@ -1,4 +1,4 @@
-// LINT_TAG 65BA586D094A2F10AEA1E807F378AF693EF73734D7ADEDD0817B404C6ADC5416
+// LINT_TAG 93FDECD8DAA315C90D2BAC1E035FD1A6338F8615BE50433370A6CCE0FA4271F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,7 +8,7 @@ var parentScope = {};
 var currentScope = null;
 
 class SupplierFindFormController extends ComponentController {
-	constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         super('supplierFindForm', dataService, $state, $q, $scope);
         this.name = 'supplierFindForm';
         this.dataService = dataService;
@@ -18,180 +18,182 @@ class SupplierFindFormController extends ComponentController {
         this.initializeForm();
         currentScope = this;
     }
-    
-    initializeForm(){
+
+    initializeForm() {
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
-        this.findForm ={};
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
             return true;
         }
         return false;
     }
 
-    findSuppliers(){
+    findSuppliers() {
         angular.element('#supplierListTab').trigger('click');
-        if(this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo){
-            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom
+        if (this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo) {
+            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom;
         }
         this.supplierListGridData = [];
-        let params ={
-            supplier:this.findForm.supplier,
-            siteCode:this.findForm.siteCode,
-            supplierName: this.findForm.supplierName,
-            supplierName2: this.findForm.supplierName2,
-            srCategory: this.findForm.srCategory,
-            city: this.findForm.city,
-            state: this.findForm.state,
-            purchasingContact: this.findForm.purchasingContact,
-            qualityContact: this.findForm.qualityContact,
-            supplierType: this.findForm.supplierType,
-            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-            certified: this.findForm.certified == true ? 'T' : (this.findForm.certified == false ? 'F' : this.findForm.certified),
-            mrpStatus: this.findForm.mrpStatus,
-            mfgOnly: this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
-            parentSupplierId: this.findForm.parentSupplierId,
-            businessUnit: this.userData.businessUnit,
-            subtierType:null
-        }
+        let params = {
+            "supplier":             this.findForm.supplier,
+            "siteCode":             this.findForm.siteCode,
+            "supplierName":         this.findForm.supplierName,
+            "supplierName2":        this.findForm.supplierName2,
+            "srCategory":           this.findForm.srCategory,
+            "city":                 this.findForm.city,
+            "state":                this.findForm.state,
+            "purchasingContact":    this.findForm.purchasingContact,
+            "qualityContact":       this.findForm.qualityContact,
+            "supplierType":         this.findForm.supplierType,
+            "dateLastSurvayedFrom": this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+            "dateLastSurvayedTo":   this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+            "certified":            this.findForm.certified == true ? 'T' : (this.findForm.certified == false ? 'F' : this.findForm.certified),
+            "mrpStatus":            this.findForm.mrpStatus,
+            "mfgOnly":              this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
+            "parentSupplierId":     this.findForm.parentSupplierId,
+            "businessUnit":         this.userData.businessUnit,
+            "subtierType":          null
+        };
 
-        if(parentScope.name == "smAssociatedSubtiers"){
+        if (parentScope.name == "smAssociatedSubtiers") {
             params.subtierType = "subtier";
             params.mfgOnly = null;
             params.certified = null;
         }
 
         this.dataService.findSupplierList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.supplierListGridData = data.data.gVendorDataList;
             }
         });
     }
 
-    getSupplierListGridConfig(){
+    getSupplierListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
+            "dataSource": 'vm.results'
+        };
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.supplierListGridContainer);
 
             if (this.userData.activateSupplierBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn(
-                    {
-                        alignment: 'center',
-                        dataField: 'siteCode',
-                        caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 2
-                    }
-                );
+                dataGrid.addColumn({
+                    "alignment":    'center',
+                    "dataField":    'siteCode',
+                    "caption":      this.vari[0].SITE_CODE,
+                    "visibleIndex": 2
+                });
             }
 
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.supplierRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.supplierRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getSupplierListGridColumns(lang){
+    getSupplierListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'supplierNumber',
-                caption: lang.NUMBER,
+                "alignment": 'center',
+                "dataField": 'supplierNumber',
+                "caption":   lang.NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'vName',
-                caption: lang.NAME,
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE,
             },
             {
-                id:"subtierType",
-                alignment: 'center',
-                dataField: 'subtierType',
-                caption: lang.SM_SUPPLIER_TYPE,
+                "alignment": 'center',
+                "dataField": 'vName',
+                "caption":   lang.NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'vStatus',
-                caption: lang.MRP_STATUS,
+                "id":        "subtierType",
+                "alignment": 'center',
+                "dataField": 'subtierType',
+                "caption":   lang.SM_SUPPLIER_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'parentVNumber',
-                caption: lang.PARENT_SUPPLIER_ID,
+                "alignment": 'center',
+                "dataField": 'vStatus',
+                "caption":   lang.MRP_STATUS,
             },
             {
-                alignment: 'center',
-                dataField: 'toolMfgOnly',
-                caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+                "alignment": 'center',
+                "dataField": 'parentVNumber',
+                "caption":   lang.PARENT_SUPPLIER_ID,
             },
             {
-                alignment: 'center',
-                dataField: 'issuingAgencyCode',
-                caption: lang.ISSUING_AGENCY_CODE,
+                "alignment": 'center',
+                "dataField": 'toolMfgOnly',
+                "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
             },
             {
-                alignment: 'center',
-                dataField: 'enterprizeIdentifier',
-                caption: lang.ENTERPRISE_IDENTIFIER,
+                "alignment": 'center',
+                "dataField": 'issuingAgencyCode',
+                "caption":   lang.ISSUING_AGENCY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'enterprizeIdentifier',
+                "caption":   lang.ENTERPRISE_IDENTIFIER,
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
+        ];
 
         return this.columns;
     }
 
-    supplierGridClickOK(){
+    supplierGridClickOK() {
         parentScope.supplierFindFormGridClickOK(this.supplierRowData);
         parentScope.validateSupplierAndGetSiteCodes();
     }
 
-    supplierGridClickCancel(){
+    supplierGridClickCancel() {
         this.clearFields();
-        if(parentScope.supplierFindFormClickCancel) {
+        if (parentScope.supplierFindFormClickCancel) {
             parentScope.supplierFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.supplierRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.supplierRowData = {};
     }
 }
 
-export function openSupplierFindForm(pageScope, params){
+export function openSupplierFindForm(pageScope, params) {
     angular.element('#supplierQueryTab').trigger('click');
     parentScope = pageScope;
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
-    if(params && params.mfgOnly){
+    if (params && params.mfgOnly) {
         currentScope.findForm.mfgOnly = true;
         currentScope.mfgReadOnly = true;
     }

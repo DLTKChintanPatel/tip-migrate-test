@@ -1,4 +1,4 @@
-// LINT_TAG B790FB2AEDD29C6F8E7B7BA174D179A7014B65F289CF3458422A27F6E954EA1B
+// LINT_TAG 43DDBC560C1386310B410CF19496C7F53D5509E672D9D5522F11C0BA4BBF3568
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -526,6 +526,10 @@ class AuditProcessController extends ComponentController {
 
     clickInitiate() {
         this.scope.$broadcast('AM_INITIATE');
+    }
+
+    clickPreviewCrit() {
+        this.scope.$broadcast('AM_PREVIEW');
     }
 
     viewReassignButton() {

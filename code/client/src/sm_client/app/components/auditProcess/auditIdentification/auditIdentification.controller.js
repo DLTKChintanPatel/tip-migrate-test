@@ -1,4 +1,4 @@
-// LINT_TAG 94A14740216EB65CEFA79969C7E2FA9248590BB585471D9C39F5F15CB18F276A
+// LINT_TAG C4957166377C6652B0B8FD523B454C22C91D47FD0C608D43E8DB0C2A19CD91B0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -111,6 +111,10 @@ class AuditIdentificationController extends AuditProcessController {
 
         $scope.$on('AM_INITIATE', () => {
             self.openAuditSetParameters();
+        });
+
+        $scope.$on('AM_PREVIEW', () => {
+            self.openAuditSetParameters(true);
         });
 
         $scope.$on('AM_REASSIGN', () => {
@@ -2128,7 +2132,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     // Audit set Parameters
-    openAuditSetParameters() {
+    openAuditSetParameters(isPreview) {
         angular.element('#setAuditParams').modal('show');
         this.setParams = {
             "supplier":     this.auditIdentificationData.amRecord.supplier,
@@ -2187,9 +2191,11 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.lookUpUIElementById["5"].isRequired == true) {
             this.isSiteCodeReq = true;
         }
+
+        this.isFromPreview = isPreview ? true : false;
     }
 
-    clickOkSetAuditParameters() {
+    clickOkSetAuditParameters(isPreview) {
         if (this.domain && this.domain.getAmType() && this.domain.getAmType().reqSupSiteCode == 'T' &&
             (!this.setParams.siteCode || !this.setParams.supplier)) {
             this.warningMessage = this.vari[0]["SUPPLIER_SITECODE_REQ_ON_AM_INITIATE"];
@@ -2207,7 +2213,8 @@ class AuditIdentificationController extends AuditProcessController {
             "factoryCode":  this.setParams.factoryCode,
             "auditType":    this.auditIdentificationData.amRecord.auditType,
             "typeRev":      this.auditIdentificationData.amRecord.auditTypeRev,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "isPreview":    isPreview ? true : false
         };
         this.auditIdentificationService.auditInitiate(params).then(data =>{
             if (data.message == "NO_CRITERIA_EXIST") {
@@ -2217,15 +2224,21 @@ class AuditIdentificationController extends AuditProcessController {
                 this.warningMessage = data.message;
                 angular.element('#warningMess').modal('show');
             } else {
-                this.auditIdentificationData.amRecord = data.amRecord;
-                this.amRecord = data.amRecord;
-                this.domain.amRecord = data.amRecord;
-                this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
-                this.updateViews();
-                this.setHeaderInfo(this.amRecord, this.parentScope);
-                this.dataChanged = false;
-                this.clearRecordChanged();
-                self.$state.go('app.auditprocess.auditresult');
+                if (isPreview) {
+                    this.domain.previewCritDataList = data.criteriaDetailsResponseListDTO || [];
+                    this.openPreviewCritGridModal();
+                } else {
+                    this.auditIdentificationData.amRecord = data.amRecord;
+                    this.amRecord = data.amRecord;
+                    this.domain.amRecord = data.amRecord;
+                    this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
+                    this.updateViews();
+                    this.setHeaderInfo(this.amRecord, this.parentScope);
+                    this.dataChanged = false;
+                    this.clearRecordChanged();
+                    self.$state.go('app.auditprocess.auditresult');
+                }
+                this.isFromPreview = false;
             }
         });
     }
@@ -2511,6 +2524,50 @@ class AuditIdentificationController extends AuditProcessController {
         }
         combinedArrayOfAllSection.push(this.adminDrawerView);
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateAmType);
+    }
+
+    openPreviewCritGridModal() {
+        angular.element("#previewCritModal").modal("show");
+        this.previewCritGridContainer = "previewCritGridContainer";
+        this.previewCritGridConfig = this.getPreviewCritGridConfig();
+    }
+
+    getPreviewCritGridConfig() {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.auditIdentificationService.getCriteriaColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 250;
+        // gridConfig.width = "100%";
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(this.previewCritGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if ((!selectedRows || selectedRows.length == 0) && this.domain.previewCritDataList[0]) {
+                dataGrid.selectRows(this.domain.previewCritDataList[0], false);
+            }
+        };
+
+        return gridConfig;
     }
 }
 

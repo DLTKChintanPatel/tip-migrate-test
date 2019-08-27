@@ -1,4 +1,4 @@
-// LINT_TAG 71BE009C55C33AB54CF8D0B5A997E3BA699A1168415FE3049BC399B5CBA7FD58
+// LINT_TAG B300B55B8449B987A4A7E1780951CD8C32E5DA0950914B9E0DF6D90DB8315348
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -659,7 +659,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.setElementState( "caDateEff", "F", "O", "F", this.caType.editDateEffOnFlwTab );
             this.setElementState( "caEffectQty", "F", "O", "F", this.caType.editQtyEffOnFlwTab );
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
-            this.setElementState( "caFlwActionDue", "F", "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
+            this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
         }
     }

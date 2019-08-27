@@ -1,4 +1,4 @@
-// LINT_TAG FF644D391A9F5F27341AFCC0044372D515A15A0B6FC75D2879E7CAECFE376F12
+// LINT_TAG B7E4398D92180E0BCA6B18660A55A0C4AD70C38DBD2ABC479DD6F4C5B3FD4BD6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,9 +9,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
+import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
 
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

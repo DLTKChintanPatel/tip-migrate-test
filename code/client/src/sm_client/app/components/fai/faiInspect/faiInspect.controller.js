@@ -1,4 +1,4 @@
-// LINT_TAG F9F712E010DDB8CC3C44D3BF2A5098A77E46177BEB97C36DAC9F3BDAE224B02C
+// LINT_TAG C744C37E6A644077C2889D5C527C91BD8B2D7A9BA19FB01B9A4704D0BD65C84B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -15,6 +15,7 @@ class FaiInspectController extends FaiController {
     constructor ( faiInspectService, dataService, $state, faidomain, $stateParams, $q, $scope, $timeout ) {
         super( 'faiInspect', dataService, faidomain, faiInspectService, $state, $stateParams, $q, $scope, $timeout );
 
+        this.timeout = $timeout;
         this.$stateParams = $stateParams;
 
         if ( this.domain.isNewRecord ) {
@@ -825,7 +826,9 @@ class FaiInspectController extends FaiController {
     }
 
     warningClickOk () {
-        this.doFocus();
+        this.timeout(() => {
+            this.doFocus();
+        }, 0);
     }
 
     handleValidationErrors ( message ) {

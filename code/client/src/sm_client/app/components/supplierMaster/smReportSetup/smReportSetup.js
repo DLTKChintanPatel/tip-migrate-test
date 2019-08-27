@@ -1,3 +1,4 @@
+// LINT_TAG 4E1A1FEE79A25684FC66897E48F4B046CB746AB704C4FD904AB88814680B380E
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -11,23 +12,24 @@ import smReportSetupComponent from './smReportSetup.component';
 import smReportSetupService from './smReportSetup.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let smReportSetup = angular.module('smReportSetup', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.suppliermaster.smreportsetup', {
-                url: '/smreportsetup',
-                template: '<smreportsetup></smreportsetup>',
-                params: { 
-                    smType : null   //Used on create of new CA
+                "url":      '/smreportsetup',
+                "template": '<smreportsetup></smreportsetup>',
+                "params":   {
+                    "smType": null   //Used on create of new CA
                 },
             });
     })
-.directive('smreportsetup', smReportSetupComponent)
-.factory('smReportSetupService', smReportSetupService.factory);
+    .directive('smreportsetup', smReportSetupComponent)
+    .factory('smReportSetupService', smReportSetupService.factory);
 
 export default smReportSetup;

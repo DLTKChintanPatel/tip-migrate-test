@@ -1,4 +1,4 @@
-// LINT_TAG AA9A2844A15487653FA74EA25D779C796B4FADE435E5CB7FEBD166683D366C8
+// LINT_TAG 16F8EBC69FEA261128E9BF5595E19E3228B57DF79E13D6AF7761BAF0E04F919
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -228,8 +228,7 @@ class DefaultCalibrationController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
-                } 
-                
+                }
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
@@ -239,7 +238,7 @@ class DefaultCalibrationController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
@@ -248,13 +247,15 @@ class DefaultCalibrationController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
-        };
+        let params = angular.copy(this.domain.modifiedCritRecord);
+        if (params.critSn == 0) {
+            params.isNew = true;
+        } else {
+            params.isNew = false;
+        }
+        if (useHist) {
+            params.useHist = useHist;
+        }
         //this.defaultCalibrationService.saveDefaultCalibration( params ).then( data =>{
         this.defaultCalibrationService.SaveOrUpdateDefaultCalibration( this.domain.modifiedCritRecord ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
@@ -305,7 +306,7 @@ class DefaultCalibrationController extends ComponentController {
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
                 this.deleteDataFromDb();
                 break;
-            default:
+            default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
@@ -317,6 +318,7 @@ class DefaultCalibrationController extends ComponentController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
     }
 
@@ -328,13 +330,6 @@ class DefaultCalibrationController extends ComponentController {
                 this.doFocus();
                 break;
         }
-    }
-
-    checkIfHeaderValuesEmpty () {
-        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.critCode ) ) ) {
-            return true;
-        }
-        return false;
     }
 
     handleValidationErrors ( message ) {

@@ -1,4 +1,4 @@
-// LINT_TAG B72ED2A0B1670EF2525BFEE306E371BDA0ACF42B7116A056082270E09E79EF9B
+// LINT_TAG D8812EC27388E21C27B83E89631F89E3F5D6AB2A9376CB3591CB496BBFFBC807
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class NonconformanceDomain {
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
+        this.modLinkList = [ 'NC', 'CH', 'RI', 'IP' ];
     }
 
     dumpToLog () {

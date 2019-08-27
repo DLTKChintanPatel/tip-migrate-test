@@ -21,6 +21,15 @@
                     </div>
                     <div style="clear: both;"></div>
                 </div>
+                <div class="tipitem col-md-10" ui-sortable="vm.sortableOptionsRatingGoalsView" ng-model="vm.ratingGoals">
+                    <div>
+                        <label>{{vm.vari[0].RATING_GOALS}}</label>
+                    </div>
+                    <div class="form-group col-xs-8 col-sm-6 col-md-4" ng-repeat="element in vm.ratingGoals">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
             </div>
         </div>     
     </div>

@@ -1,9 +1,13 @@
-// LINT_TAG 67313BC8781D7A83C15DB5DE255832D847796BAF1678BA2268B7AF334E74E50D
+// LINT_TAG DBAD133E185FC66BD854E61A0924B26B56B25EF1427DBE9BCF020B29D6079066
 'use strict';
 
 class MotdService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    deleteMotd(params) {
+        return this.dataService.deleteMotd(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG F6E642624D6072B519FAD11AE3FA227CB76DC8B6188D6F0E23CEDB2176B39206
+// LINT_TAG 40F9ECD24293480C0DCE789FFD53BF9D5211201768CD4318F4E7358652C89E38
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -199,6 +199,8 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.editContract = self.lookUpUIElementById.contract.isLocked ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired ? "T" : "F";
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
+
+        self.iptypeparamsdomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -274,6 +276,10 @@ class IpInspectIdentController extends IpInspectController {
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
                     }
+                    this.loadCustomElementsData();
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
                 } );
             });
         }
@@ -1240,8 +1246,8 @@ class IpInspectIdentController extends IpInspectController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         this.saveIpType().then(success => {
             if (success) {
-                // this.updateRecordsToElementsRelation();
-                let ncType = this.iptypeparamsdomain.selectedListRow.typeCode;
+                this.updateRecordsToElementsRelation();
+                let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
                 let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
@@ -1252,7 +1258,7 @@ class IpInspectIdentController extends IpInspectController {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     ncType,
+                    "typeCode":     ipType,
                     "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
@@ -1543,11 +1549,13 @@ class IpInspectIdentController extends IpInspectController {
                     self.domain.inspectDetails.ipRec.orderDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.orderDate);
                     self.domain.inspectDetails.ipRec.dueDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.dueDate);
                     self.domain.origDetails = angular.copy( self.domain.inspectDetails );
-                    self.domain.setFlagChange( false );
-                    super.ipDataWasSaved();
+                    this.saveCustomElementsData().then(() => {
+                        self.domain.setFlagChange( false );
+                        super.ipDataWasSaved();
+                    });
                 }
                 //TODO
-                self.loadUILayout( self );
+                // self.loadUILayout( self );
             }
         } );
     }

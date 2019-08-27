@@ -1,4 +1,4 @@
-// LINT_TAG 46BA08FC6595CD83B777EDED576FC7211BC113A4E95659B201726DA74E9DD45F
+// LINT_TAG 36748ACB8A87EB174CB7BAD0FA77F22E724C4A564C53801A6350CF936B875661
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -282,6 +282,49 @@ class CorrectiveActionController extends ComponentController {
                 }
             }
             return lines[largestCALineIndex];
+        }
+        return {};
+    }
+
+    getLowestCALine ( lines ) {
+        if ( lines && lines.length > 0 ) {
+            let lowestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( lines[lowestCALineIndex].caLetter ) ) {
+                    lowestCALineIndex = i;
+                }
+            }
+            return lines[lowestCALineIndex];
+        }
+        return {};
+    }
+
+    getNextCaLine( lines, currentLetter ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = 99999;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) < newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getPrevCaLine( lines, currentLetter ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = -1;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) > newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
         }
         return {};
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 9D441428F7BB460096C34D3A5293F93372084AE3CCD107E862308D6754302BE0
+// LINT_TAG 5E88919B60ADACE3EF2216AA236308408A0B8242E3000AC55255CA39785E77E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -108,19 +108,6 @@ class MotdController extends ComponentController {
         this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
     }
 
-    undeleteMotd() {
-        this.saveMotd("A");
-    }
-
-    deleteMotd() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.saveMotd("I");
-            }
-        });
-    }
-
     canSaveOrCancel() {
         if (this.domain.recordEdited) {
             return true;
@@ -141,13 +128,66 @@ class MotdController extends ComponentController {
                 this.domain.currentRecordIndex = -1;
                 this.domain.selectedRow = {};
                 this.domain.origRow = angular.copy(this.domain.selectedRow);
-                this.scope.$broadcast('MOTD_CHANGED');
+                this.scope.$broadcast('MOTD_RECORD_CHANGED');
             }
         });
     }
 
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0]['DELETE_RECORD'];
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
+    }
+
+    deleteSelectedRecord() {
+        let params = {
+            "motd": {
+                ...this.domain.selectedRow
+            }
+        };
+
+        this.motdService.deleteMotd(params).then(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+                this.scope.$broadcast('DELETE_DATA');
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.currentMotdGridResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.selectedRow));
+        if (this.domain.currentMotdGridResults.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.selectedRow = null;
+        } else if (this.domain.currentRecordIndex == this.domain.currentMotdGridResults.length) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+        } else {
+            this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    saveChanges() {
+        this.scope.$broadcast('SAVE_MOTD_CHANGES');
+    }
+
     cancelChanges() {
-        this.domain.selectedRow = angular.copy(this.domain.origRow);
+        //this.domain.selectedRow = angular.copy(this.domain.origRow);
+        this.clearDomainFlags();
+        //this.scope.$broadcast('CANCEL_MOTD_CHANGES');
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.saveDataDisable = true;
     }
 
     // navigation
@@ -172,37 +212,42 @@ class MotdController extends ComponentController {
 
     //navigation
     previous() {
-        if (this.domain.motdListGridData && this.domain.motdListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentMotdGridResults && this.domain.currentMotdGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.changeRecord();
         }
     }
 
     next() {
-        if (this.domain.motdListGridData && this.domain.motdListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.motdListGridData.length - 1) {
+        if (this.domain.currentMotdGridResults && this.domain.currentMotdGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentMotdGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.changeRecord();
         }
     }
 
     first() {
-        if (this.domain.motdListGridData && this.domain.motdListGridData.length > 1) {
+        if (this.domain.currentMotdGridResults && this.domain.currentMotdGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.changeRecord();
         }
     }
 
     last() {
-        if (this.domain.motdListGridData && this.domain.motdListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.motdListGridData.length - 1;
+        if (this.domain.currentMotdGridResults && this.domain.currentMotdGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentMotdGridResults.length - 1;
             this.changeRecord();
         }
     }
 
     changeRecord() {
-        this.domain.selectedRow = this.domain.motdListGridData[this.domain.currentRecordIndex];
+        this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         this.domain.origRow = angular.copy(this.domain.selectedRow);
-        this.scope.$broadcast('MOTD_CHANGED');
+        this.scope.$broadcast('MOTD_RECORD_CHANGED');
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
     }
 }
 

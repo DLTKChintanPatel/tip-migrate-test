@@ -1,4 +1,4 @@
-// LINT_TAG 1DEA9F45C7EA3EE909581521F6A9650FF89317BD4BC2735F9C5064F69CCCB996
+// LINT_TAG 3E0C9492F3CC5BD0A39AC0AF8FDC5B72DDE09E1C8E489923737DAAA004F862F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1145,6 +1145,9 @@ class RIResultController extends ReceivingInspectionController {
         this.isInspectionComplete = false;
         this.saveRiResult();
         this.loadData();
+        this.timeout(() => {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.$state.current.name });
+        }, 0);
     }
 
     // Standard Remarks

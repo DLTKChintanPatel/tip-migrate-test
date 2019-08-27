@@ -1,4 +1,4 @@
-// LINT_TAG 1E7EF757894E29DA52ACB7FA84332DB39CEF201B10307288E7D47AB33C1314A1
+// LINT_TAG 28E3C942C3378BC3C568031615462C49DCFE4558AAED312E7761CDB99D08450
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -68,8 +68,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.getClauseList();

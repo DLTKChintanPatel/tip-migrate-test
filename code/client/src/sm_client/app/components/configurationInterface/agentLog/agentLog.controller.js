@@ -1,4 +1,4 @@
-// LINT_TAG A36869E4DC6AC323FE35CF1783F3FF4EEB8C6B3B9A7BC2757DBD6E3F79B2FC7D
+// LINT_TAG 99CC2808E009F602839588AD83D74E7B9A9E937CE9F75B6B7DB030900268CF7C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -107,9 +107,10 @@ class agentLogController extends configurationInterface {
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
-                "mrpType":      this.queryData.mrpType,
-                "agentType":    this.queryData.agentType,
-                "businessUnit": this.queryData.businessUnit
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
