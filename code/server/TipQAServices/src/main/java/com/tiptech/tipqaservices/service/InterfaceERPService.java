@@ -1,4 +1,4 @@
-// LINT_TAG F3513882CB8D6DD28E1DB86D227AD09856B9C6D8D6CA3877455EF4508D3091EA
+// LINT_TAG 2982E624F08BFA7A4C37C3FFC6035B4A5568003440AE9AFA0302D3B1BA14C890
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -27,9 +29,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 
-
 import java.util.*;
-
+import javax.servlet.ServletContext;
 
 /**
  * @author muntasir
@@ -49,6 +50,12 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     AgentStatusDAO agentStatusDAO;
+    
+    @Autowired
+    private LicenseService licenseService;
+    
+    @Autowired
+    private ServletContext context;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -76,7 +83,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentStatusDAO.update(status);
         } else {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    agentInfo.getAgentType() + " has status: " + agentInfo.getAgentStatus() + ". RunOnce aborted.");
+                    agentInfo.getAgentType() + " is already in RunOnce state. Previous one should be stopped before running again.");
         }
 
         return response;
@@ -136,6 +143,74 @@ public class InterfaceERPService extends BaseBackgroundService {
         session.close();
         return response;
     }
+    
+    private Boolean licenseVerification (AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
+        licenseRequestDTO.setBusinessUnit(agentInfo.getBusinessUnit());
+        String mrpType = "";
+        
+        switch (agentInfo.getMrpType()) {
+            case "ORACLE" :
+                mrpType = "IOracle";
+                break;
+            case "DELTEK" :
+                mrpType = "IDeltek";
+                break;
+            case "SAP" :
+                mrpType = "ISAP";
+                break;
+            case "TIPQA" :
+                mrpType = "IGeneric";
+                break;
+            case "MANUGISTICS" :
+                mrpType = "IManu";
+                break;
+            case "INFOR" :
+                mrpType = "IInfor";
+                break;
+            default :
+                break;
+        }
+        
+        licenseRequestDTO.setModuleId(mrpType);
+        String absoluteContextPath = context.getRealPath("");
+        LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
+        response = isValidLicense(agentInfo, licenseResponseDTO);
+        
+        return response;
+    }
+    private Boolean isValidLicense(AgentInfoDTO agentInfo,LicenseResponseDTO licenseResponseDTO ) throws Exception {
+        
+        if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())  && (!licenseResponseDTO.isiOracle() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the ORACLE Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) && (!licenseResponseDTO.isiDeltek() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the DELTEK Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && (!licenseResponseDTO.isiSAP() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the SAP Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && (!licenseResponseDTO.isiGeneric() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the GENERIC Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.MANUGISTICS.getValue()) && (!licenseResponseDTO.isiManu() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the MANUGISTICS Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.INFOR.getValue()) && (!licenseResponseDTO.isiInfor() || licenseResponseDTO.getMessage()!=null)) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "This TIPQA Instance is not licensed for the INFOR Interface. Please contact Tip Technologies Customer Support");
+            return false;
+        }
+        
+        return true;
+    }
 
     @Override
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
@@ -150,7 +225,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
                 return false;
             }
-
+            if (!licenseVerification(agentInfo)) {
+                return false;
+            }
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
                 status.setLastRunTime(new Date());
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));

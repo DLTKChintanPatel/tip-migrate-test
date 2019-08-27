@@ -1,4 +1,4 @@
-// LINT_TAG C999762695BAF72BB99F802E9D1F5BE9E2AA05E5B996D7D1219DE70B638A4F38
+// LINT_TAG C8070F54A7E9747E64143C319FA2BF71051157F14403893401DBBACA0AD36DD2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -399,6 +399,9 @@ public class NonconformanceService {
     
     @Autowired
     private NcTracePopupDAO ncTracePopupDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -4577,6 +4580,14 @@ public class NonconformanceService {
         updateNc(ncRecord, req.getReassignComntText(), true, "REASSIGN");
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
+        NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(nonconform.getNcType(), nonconform.getNcTypeRev(), nonconform.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
+        if(ncTypeHistObj.getUseEmailForNc() == null || ncTypeHistObj.getUseEmailForNc().isEmpty()) {
+            ncTypeHistObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+        }
+        if("T".equals(ncTypeHistObj.getUseEmailForNc())) {
+            notificationTemplateService.writeEmailRecordForNc(nonconform, ncTypeHistObj.getNotiTempltReassigned(), req.getReassignComntText(), false);
+        }
         return response;
 
     }
