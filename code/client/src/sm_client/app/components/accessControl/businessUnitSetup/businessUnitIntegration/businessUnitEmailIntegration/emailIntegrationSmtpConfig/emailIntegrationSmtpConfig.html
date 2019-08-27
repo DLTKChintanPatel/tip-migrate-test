@@ -84,7 +84,8 @@
                             <label style="float:right">{{vm.vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="password" class="form-control" ng-model="vm.TEmailOptions.SMTPPwd" readonly/>
+                            <input type="password" class="form-control" ng-model="vm.TEmailOptions.SMTPPwd"
+                                ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"/>
                         </div>
                     </div>
                 </fieldset>
