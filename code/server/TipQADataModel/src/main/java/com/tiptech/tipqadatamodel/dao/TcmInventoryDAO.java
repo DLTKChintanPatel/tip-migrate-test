@@ -1,4 +1,4 @@
-// LINT_TAG 8E9BF3DA495BFA012E5143A1BFF61F8A89D0356AEBDDF6CA7BD183A6B2A40369
+// LINT_TAG 333972043551BB4DF328BA9D07C94B6B2CBD57350D8403B24C1FCBEE88C84B2E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -729,7 +729,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
-        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
+        sql.append("        TCM_INVENTORY_1.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -747,9 +747,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN TCM_INVENTORY ");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
-        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_1");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY_1.TRANSACTION_SN ");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY_1.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_2 ");
         sql.append("        ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY_2.INVENTORY_ITEM_NUMBER ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY_2.BUSINESS_UNIT ");
@@ -761,9 +761,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
-        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_3 ");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY_3.TRANSACTION_SN ");
+        sql.append("        AND TCM_INVENTORY_3.BUSINESS_UNIT IN ( :businessUnitList ) ");
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
