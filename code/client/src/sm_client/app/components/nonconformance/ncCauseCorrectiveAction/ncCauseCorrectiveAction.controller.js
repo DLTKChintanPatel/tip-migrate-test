@@ -1,4 +1,4 @@
-// LINT_TAG 92F0EB5BBC7D790BD6A071F59F7F988E2EB6DE4FF4D4A42EA478C948E6873303
+// LINT_TAG 268B0D7F7BFB6443BF98D864B9E47055F04A23C818F78F7FEA2A303C2B76A698
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -82,6 +82,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("NCCauseParentId", displayAdminPane);
+
+        if ($stateParams.reverse) {
+            this.handleReverse();
+        }
     }
 
     loadData ( self ) {
@@ -795,6 +799,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                     self.loginIdGridData = result.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
                                         self.loginIdGridConfig = self.getLoginIdGridConfig();
+                                        self.doProcessToNextStatus = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = result.approvalGroup;
@@ -810,6 +815,43 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } );
     }
 
+    handleReverse () {
+        let self = this;
+        let nextStatusAssignee = self.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            self.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params = {
+                "businessUnit":  self.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            self.ncCaCoService.getApprovalData(params)
+                .then(appData => {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
+                        }
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        self.displayErrorMessage(self.warningMessage);
+                    } else {
+                        self.loginIdGridData = appData.loginIdList;
+                        if (self.loginIdGridData && self.loginIdGridData.length > 0) {
+                            self.loginIdGridConfig = self.getLoginIdGridConfig();
+                            self.doProcessToNextStatus = false;
+                            angular.element('#loginIdModal').modal('show');
+                        } else {
+                            self.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo( this.ncRecord, this.parentScope );
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
+        }
+    }
+
     clickOkWarnModal () {
         angular.element( '#warningMess' ).modal( 'hide' );
         this.doFocus();
@@ -818,7 +860,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     loginIdModalClickOk () {
         this.ncRecord.ncWhoResp = this.assignToTemp;
         angular.element( '#loginIdModal' ).modal( 'hide' );
-        this.processToNextStatus();
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo( this.ncRecord, this.parentScope );
+            this.domain.isNcUpdating = true;
+            super.saveNcData(this.ncRecord);
+        }
     }
 
     loginIdModalClickCancel () {
