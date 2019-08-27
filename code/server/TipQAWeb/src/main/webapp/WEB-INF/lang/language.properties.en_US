@@ -8278,11 +8278,12 @@ ENTER_SUPPLIER=Please enter Supplier
 NC_MASS_COMMENT_REASSIGN = Nonconformance Mass Comment Reassign
 CA_MASS_COMMENT_REASSIGN = Corrective Action Mass Comment Reassign
 
-NC_DESC = Nonconformance Descrepancy Description
-CA_DESC = Descrepancy Description
+NC_DESC = Nonconformance Discrepancy Description
+CA_DESC = Discrepancy Description
 
 ACTION_HISTORY_COMMENTS = Action History Comments
 MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS = Mass Update successfully performed. Please perform query to see updated records
 
 MASS_COMMENTS_REASSIGN = Mass Comments/Reassign
 
+PLEASE_ENTER_A_VALID_RECORD_COUNT_VALUE_BEFORE_CONTINUING = Please enter a valid Max Record Count Value before continuing.

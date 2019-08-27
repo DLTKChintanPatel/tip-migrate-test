@@ -1,4 +1,4 @@
-// LINT_TAG 6F789AA45106901E92CC20503BF6B25718538C26F20EF08B84509B892B28408
+// LINT_TAG 548D10C8546F9AC1CAF672799942E541CF23BB5C64C25B3524836B16D70BB0CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2852,7 +2852,7 @@ public class CommonCodeMaintService {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
         }
         newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
-        //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
+        newGtCommCrit.setCritDate(dateUtils.getCurrentDBDate());
         newGtCommCrit.setWhoModified(userInfo.getLoginId());
         if("T".equals(req.getIsInstTextRevised())) {
             newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(),newGtCommCrit.getInstMtsn())); 
@@ -2917,7 +2917,7 @@ public class CommonCodeMaintService {
             newgtCalCriteria.setBusinessUnit(req.getBusinessUnit());
         }
         newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
-        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        newgtCalCriteria.setCritDate(dateUtils.getCurrentDBDate());
         newgtCalCriteria.setWhoModified(userInfo.getLoginId());
         if("T".equals(req.getIsInstTextRevised())) {
             newgtCalCriteria.setInstMtsn(memoService.saveMemo("GT",
@@ -3444,10 +3444,21 @@ public class CommonCodeMaintService {
         }
         
         for(gtToolCriteriaDTO crit : critList){
-            
+            boolean useHistoryMtsn = true;
             //get Common or Specific Criteria
             if(("C").equals(crit.getCritType())){
                 GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                if(calHist == null) {
+                    //If history doesn't have criteria then return the latest crit record from regular table
+                    GtCommCrit commCrit = gtCommCritDAO.getCommonCalibration(crit.getCritCode(), businessUnits);
+                    //if regular table don't have crit than skip the criteria
+                    if(commCrit == null) {
+                        continue;
+                    }
+                    calHist = new GtCommCritHist();
+                    PropertyHelper.copyProperties(commCrit, calHist);
+                    useHistoryMtsn = false;
+                }
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
                 crit.setSpecMin(calHist.getSpecMin());
@@ -3465,6 +3476,17 @@ public class CommonCodeMaintService {
                 
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                //If history doesn't have criteria then return the latest crit record from regular table
+                if(calHist == null) {
+                    GtCalCriteria specCrit = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, crit.getCritSn());
+                    //if regular table don't have crit than skip the criteria
+                    if(specCrit == null) {
+                        continue;
+                    }
+                    calHist = new GtCalCriteriahst();
+                    PropertyHelper.copyProperties(specCrit, calHist);
+                    useHistoryMtsn = false;
+                }
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
                 crit.setSpecMin(calHist.getSpecMin());
@@ -3506,7 +3528,7 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
+                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), useHistoryMtsn ).getText() );
                 } else {
                 crit.setInstructionText( "" );
             }
