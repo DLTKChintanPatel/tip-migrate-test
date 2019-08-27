@@ -1,4 +1,4 @@
-// LINT_TAG 99AB8449642CD862318C15414EA25DB3454A060DDA22FAB71DFB39ABE2037E14
+// LINT_TAG 7A580F10B26AB3A467F613976A7B4E8641CBDCC033C0727A2C907FF8919C0B1A
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -128,12 +128,8 @@ class RiWarningRecipientController extends RiWarningController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            if (self.isDataModified == false || self.isCreatingNewRecipient == true) {
-                self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
-                self.selectedRelation = self.gridData[self.selectedRelationIndex];
-            } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
-            }
+            self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
+            self.selectedRelation = self.gridData[self.selectedRelationIndex];
         };
 
         gridConfig.onCellClick = (e) => {
@@ -201,22 +197,47 @@ class RiWarningRecipientController extends RiWarningController {
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
         if (rows && rows[0] && rows[0].loginId) {
-            if (rows[0].email && this.isEmailValid(rows[0].email)) {
-                this.selectedRelation.loginId = rows[0].loginId;
-                this.selectedRelation.firstName = rows[0].firstName;
-                this.selectedRelation.lastName = rows[0].lastName;
-                this.dataChanged();
-            } else {
+            if (rows[0].email == null || !this.isEmailValid(rows[0].email)) {
                 let warningMessage = this.getVariMessage("THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                        this.selectedRelation.loginId = rows[0].loginId;
-                        this.selectedRelation.firstName = rows[0].firstName;
-                        this.selectedRelation.lastName = rows[0].lastName;
-                        this.dataChanged();
+                        this.addEditRowInDataGrid(rows[0]);
+                    } else {
+                        this.isCreatingNewRecipient = false;
                     }
                 });
+            } else if (rows[0].receiveRiEmail == null || rows[0].receiveRiEmail == 'F') {
+                let warningMessage = this.getVariMessage("THIS_LOGIN_ID_IS_NOT_CONFIGURED_TO_RECEIVE_EMAILS_FROM_RI_DO_YOU_WISH_TO_CONTINUE");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        this.addEditRowInDataGrid(rows[0]);
+                    } else {
+                        this.isCreatingNewRecipient = false;
+                    }
+                });
+            } else {
+                this.addEditRowInDataGrid(rows[0]);
             }
+        } else {
+            this.isCreatingNewRecipient = false;
+        }
+    }
+
+    addEditRowInDataGrid(row) {
+        this.dataChanged();
+        let newRelation = {
+            "loginId":   row.loginId,
+            "firstName": row.firstName,
+            "lastName":  row.lastName
+        };
+        if (!this.isCreatingNewRecipient) {
+            this.gridData[this.selectedRelationIndex] = newRelation;
+        } else {
+            this.gridData.push(newRelation);
+            this.selectedRelationIndex = this.gridData.length - 1;
+            this.selectedRelation = this.gridData[this.gridData.length - 1];
+            let dataGrid = getGridInstance(this.gridContainer);
+            dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         }
     }
 
@@ -226,17 +247,6 @@ class RiWarningRecipientController extends RiWarningController {
 
     addNewRecipient() {
         this.isCreatingNewRecipient = true;
-        this.dataChanged();
-        let newRelation = {
-            "loginId":   null,
-            "firstName": null,
-            "lastName":  null
-        };
-        this.gridData.push(newRelation);
-        this.selectedRelationIndex = this.gridData.length - 1;
-        this.selectedRelation = this.gridData[this.gridData.length - 1];
-        let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.lookupAssignedTo();
     }
 

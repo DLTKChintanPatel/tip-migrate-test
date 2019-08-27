@@ -65,6 +65,24 @@
                 </div>
             </div>
         </div>
+        <div class="col-sm-5 col-md-5">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"/>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
