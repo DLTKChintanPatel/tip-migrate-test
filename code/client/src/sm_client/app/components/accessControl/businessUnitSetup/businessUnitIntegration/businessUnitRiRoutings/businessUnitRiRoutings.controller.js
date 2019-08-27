@@ -1,4 +1,4 @@
-// LINT_TAG AAEFD16D22CA6100B1E2B3730CDD87B46FEF3421BE6D6ECE070089A5D70AB726
+// LINT_TAG 43B709AF1B94ED88BA3A62F3FFC87E6FDB2FC42A543C53D344D4B08709D77D8B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -68,7 +68,7 @@ class businessUnitRiRoutingsController extends ComponentController {
 
     getResults() {
         let params = {
-            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };

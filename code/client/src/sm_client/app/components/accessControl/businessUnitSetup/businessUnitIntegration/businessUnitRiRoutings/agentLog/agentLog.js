@@ -1,4 +1,4 @@
-// LINT_TAG FB950F7B6DFE468D392F6F336870DCD3C62065A87FAEF9E7756C3FEF6FE85B25
+// LINT_TAG 4287DF55413EE30AEB886B869E67BB42D461AB5487DA03CE21A7600E0FB7572A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,5 +21,5 @@ let agentLog = angular.module('businessunitriroutingsagentlog', [
             } );
     } )
     .directive( 'riroutingsagentlog', agentLogComponent )
-    .factory( 'riroutingsAgentLogService', agentLogService.factory );
+    .factory( 'riRoutingsAgentLogService', agentLogService.factory );
 export default agentLog;
