@@ -79,7 +79,6 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
