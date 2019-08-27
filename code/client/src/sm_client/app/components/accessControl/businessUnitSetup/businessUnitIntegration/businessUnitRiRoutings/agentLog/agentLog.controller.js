@@ -1,8 +1,8 @@
-// LINT_TAG 9A9F17CF592821085FBDBA3B41BE9802393D11D339901300AEA96D9091407E44
+// LINT_TAG 1E5E42BE42EEFE1231665D09999DDCF18B42F344F6EBC325E2F8F1C14796D8FC
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
-import ComponentController from '../../../../components.controller';
+import ComponentController from '../../../../../components.controller';
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'riRoutings';
