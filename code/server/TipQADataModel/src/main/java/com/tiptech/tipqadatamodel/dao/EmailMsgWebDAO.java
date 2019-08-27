@@ -50,13 +50,10 @@ public class EmailMsgWebDAO extends BaseDAO {
                 + "       CONTENT, \n"
                 + "       SUBJECT, \n"
                 + "       FROM_EMAIL"
-                + "FROM G_EMAIL_MSG_WEB ");
-        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
+                + " FROM G_EMAIL_MSG_WEB ");
+        sb.append(" WHERE BUSINESS_UNIT = :businessUnit ");
         if (msgId != null && !msgId.isEmpty()) {
             sb.append(" AND MSG_ID = :msgId ");
-        }
-        if (businessUnit != null && !businessUnit.isEmpty()) {
-            sb.append(" AND BUSINESS_UNIT = :businessUnit ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -65,9 +62,7 @@ public class EmailMsgWebDAO extends BaseDAO {
         if (msgId != null && !msgId.isEmpty()) {
             query.setParameter("msgId", msgId);
         }
-        if (businessUnit != null && !businessUnit.isEmpty()) {
-            query.setParameter("businessUnit", businessUnit);
-        }
+        query.setParameter("businessUnit", businessUnit);
 
         query.addEntity(GEmailMsgWeb.class);
         List<GEmailMsgWeb> response = query.list();

@@ -503,4 +503,20 @@ public class InterfaceController {
         return response;
     }
 
+    @RequestMapping(value = "/interface/testSMTPConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testSMTPConnection(@RequestBody SmtpConnectionTestRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.testSMTPConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }

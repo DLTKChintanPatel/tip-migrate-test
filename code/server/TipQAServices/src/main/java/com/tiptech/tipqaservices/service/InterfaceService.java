@@ -8,11 +8,13 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
@@ -34,6 +36,7 @@ import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
@@ -85,6 +88,9 @@ public class InterfaceService {
     
     @Autowired
     private EmailDAO emailDAO;
+    
+    @Autowired
+    private EmailMsgWebDAO emailMsgWebDAO;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -206,7 +212,7 @@ public class InterfaceService {
     
     public EmailMsgResponseDTO getEmailMsg(String businessUnit) throws SQLException, IOException {
         EmailMsgResponseDTO response = new EmailMsgResponseDTO();
-        List<GEmailMsg> gEmailMsgs = emailDAO.getEmailMsg(businessUnit);
+        List<GEmailMsgWeb> gEmailMsgs = emailMsgWebDAO.getEmailMsgWebs(null, businessUnit);
         response.setgEmailMsg(gEmailMsgs);
         return response;
     }
@@ -327,4 +333,15 @@ public class InterfaceService {
         return response;
     }
     
+    public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
+                Long.toString(request.getSmtpPort()),
+                request.getSmtpUsername(),
+                request.getSmtpPassword(),
+                request.isSmtpUserAuth(),
+                request.isSmtpUseTls()
+        ));
+        return response;
+    }
 }
