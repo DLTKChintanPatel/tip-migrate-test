@@ -1,4 +1,4 @@
-// LINT_TAG 43B709AF1B94ED88BA3A62F3FFC87E6FDB2FC42A543C53D344D4B08709D77D8B
+// LINT_TAG 5926DDC3A4DF9728A3FE7A3D031D2E346CE00A766902A88F2EAC701BB571C7A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -51,7 +51,7 @@ class businessUnitRiRoutingsController extends ComponentController {
     }
 
     initializeComponent() {
-        if (this.businessSetupDomain && !this.objectIsEmpty(this.businessSetupDomain.currentBuRecord)) {
+        if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
             this.activate();
@@ -110,10 +110,11 @@ class businessUnitRiRoutingsController extends ComponentController {
         const agent = this.domain.agentData;
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions.riRoutingsOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.riRoutingsOptionsData.ScheduleType,
+            "scheduleInterval": agent.agentOptions.tRiRoutingsOptions.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.tRiRoutingsOptions.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus,
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
             params.status = AGENT_STATUS_OPTIONS.ACTIVE;
