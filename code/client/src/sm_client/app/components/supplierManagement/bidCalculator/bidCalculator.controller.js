@@ -1,4 +1,4 @@
-// LINT_TAG 5CDBEC5909DB6C720AFD8B2CC03B45C9599162726E4190A55C26BE6A947AD89
+// LINT_TAG 895F628D2821E6ABECB1771EA783371FD3F0A48D8691F562B9C815FCB9670407
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -146,10 +146,37 @@ class BidCalculatorController extends ComponentController {
                         });
                 };
             }
+            if (e.row && e.row.data && e.dataField == "bidPrice" ) {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.bidPrice = args.value;
+                    //calculate relative cost and adjusted cost
+                    e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
+                    e.row.data.adjustedCost = (e.row.data.costFactor * args.value).toFixed(2);
+                };
+            }
         };
 
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
+            if (e && e.data && e.data.businessUnit) {
+                //nothing
+            } else {
+                e.data.partNumber = self.partNumber;
+                e.data.businessUnit = self.userData.businessUnit;
+                e.component.saveEditData();
+                e.component.clearSelection();
+                //e.component.repaint();
+                //e.component.refresh();
+            }
+        };
+
+        gridConfig['initNewRow'] = (e) => {
+            $log.info('initNewRow', e);
+        };
+
+        gridConfig['rowInserting'] = (e) => {
+            $log.info('rowInserting', e);
         };
 
         gridConfig['onRowInserted'] = (e) => {

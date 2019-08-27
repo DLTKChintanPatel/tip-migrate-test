@@ -845,6 +845,7 @@ class NcListController extends NonconformanceController {
         this.findFormLoaded.massReassComm = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+            selectRows = this.arrayUnique(selectRows);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
@@ -874,6 +875,12 @@ class NcListController extends NonconformanceController {
                 openMassReassCommForNcCa(this, "NC", selectedRowData);
             }
         }, 0);
+    }
+
+    arrayUnique (arr) {
+        return arr.filter(function(item, index) {
+            return arr.indexOf(item) >= index;
+        });
     }
 
     cancelMassReassComm() {
