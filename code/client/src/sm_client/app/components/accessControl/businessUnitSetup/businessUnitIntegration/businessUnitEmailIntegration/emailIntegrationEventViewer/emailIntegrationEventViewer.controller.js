@@ -1,4 +1,4 @@
-// LINT_TAG 647CD0AB768D30624B5E66E860AA3934F15392DA0F9B367E325C167E432736FC
+// LINT_TAG 849CA18A7B13595655E5BF32B59DBDCA44E396DA4FADEB40C2A67C48D839467C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -146,7 +146,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             },
             {
                 "alignment":    'center',
-                "dataField":    'messageText',
+                "dataField":    'contentText',
                 "caption":      lang.MESSAGE_TEXT,
                 "allowEditing": false,
             },
@@ -166,7 +166,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             },
             {
                 "alignment":    'center',
-                "dataField":    'rstatus',
+                "dataField":    'rStatus',
                 "caption":      lang.RECORD_STATUS,
                 "allowEditing": false,
             },

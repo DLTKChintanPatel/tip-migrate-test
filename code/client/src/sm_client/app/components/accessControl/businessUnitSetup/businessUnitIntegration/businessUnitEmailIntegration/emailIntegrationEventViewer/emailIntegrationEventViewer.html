@@ -113,7 +113,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSG_STATUS}}">{{vm.vari[0].MSG_STATUS}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.rstatus" />
+                        <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.rStatus" />
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSG_TYPE}}">{{vm.vari[0].MSG_TYPE}}</label>
@@ -124,7 +124,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.resendEmailMsg()">{{vm.vari[0].RESEND}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.currentSelectedMsg.rStatus != 'E'"
+                    ng-click="vm.resendEmailMsg()">{{vm.vari[0].RESEND}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.emailModalHide()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
