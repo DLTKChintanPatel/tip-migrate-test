@@ -1,4 +1,4 @@
-// LINT_TAG BA98D090EFC0E61F85836852708473F59014A30FADD112338CF93223419D1C63
+// LINT_TAG 548D10C8546F9AC1CAF672799942E541CF23BB5C64C25B3524836B16D70BB0CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2852,7 +2852,7 @@ public class CommonCodeMaintService {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
         }
         newGtCommCrit.setCritRev(newGtCommCrit.getCritRev() + 1);
-        //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
+        newGtCommCrit.setCritDate(dateUtils.getCurrentDBDate());
         newGtCommCrit.setWhoModified(userInfo.getLoginId());
         if("T".equals(req.getIsInstTextRevised())) {
             newGtCommCrit.setInstMtsn(memoService.saveMemo("GT", newGtCommCrit.getBusinessUnit(), req.getInstText(),newGtCommCrit.getInstMtsn())); 
@@ -2917,7 +2917,7 @@ public class CommonCodeMaintService {
             newgtCalCriteria.setBusinessUnit(req.getBusinessUnit());
         }
         newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
-        //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
+        newgtCalCriteria.setCritDate(dateUtils.getCurrentDBDate());
         newgtCalCriteria.setWhoModified(userInfo.getLoginId());
         if("T".equals(req.getIsInstTextRevised())) {
             newgtCalCriteria.setInstMtsn(memoService.saveMemo("GT",
