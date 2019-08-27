@@ -1,4 +1,4 @@
-// LINT_TAG 629162D4A81F3041B976A343C14E9F3A6E4827552606B65737EB52670A69D100
+// LINT_TAG DB5CBF8831050CC6C988399C3146840FABED6E7FB990C545AD132B42BE233E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
@@ -19,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -197,9 +200,21 @@ public class InterfaceService {
         return response;
     }
             
-    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType, serviceType);
+        
+        for(AgentInfoDTO agentInfoIterator  : agentsInfo){
+            AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
+            if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
+                agentOptions.tEmailOptions.smtpPwd = "";
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = "";
+                String jsonString = mapper.writeValueAsString(res);
+                agentInfoIterator.setAgentOptionsString(jsonString);
+            }
+        }
         response.setAgentInfoList(agentsInfo);
         return response;
     }
@@ -293,6 +308,13 @@ public class InterfaceService {
             return new UpdateAgentStatusViewResponseDTO();
         }
         if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            if("CRONS".equals(agentStatus.getMrpType()) && "EMAIL".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
@@ -311,6 +333,15 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
+        if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
+            AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
+            agentOptions.tEmailOptions.smtpPwd = "";
+            ObjectMapper mapper = new ObjectMapper();
+            AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
+            res.tEmailOptions.smtpPwd = "";
+            String jsonString = mapper.writeValueAsString(res);
+            response.getAgentInfo().setAgentOptionsString(jsonString);
+        }
         return response;
     }
     

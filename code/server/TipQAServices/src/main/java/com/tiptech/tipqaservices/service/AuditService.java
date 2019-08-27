@@ -2801,32 +2801,63 @@ public class AuditService {
         }
         else{
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
-            for(AmResult amResult: amResultCriteriaList){
-                this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
-                auditDAO.updateAmResult(amResult, true);
+            if(!request.isIsPreview()){
+                for(AmResult amResult: amResultCriteriaList){
+                    this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
+                    auditDAO.updateAmResult(amResult, true);
+                }
+                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+                Date now = dateUtils.getCurrentDBDate();
+                amRecord.setAuditStatus("S");
+                amRecord.setStartedBy(userInfo.getLoginId());
+                amRecord.setWhoModified(userInfo.getLoginId());
+                amRecord.setDateModified( now );
+                amRecord.setDateStarted( now );
+                amRecord.setRevision(amRecord.getRevision() + 1);
+                if(!isNullorEmpty(request.getFactoryCode())){
+                    amRecord.setFactoryCode(request.getFactoryCode());
+                }
+                if(!isNullorEmpty(request.getProject())){
+                    amRecord.setProject(request.getProject());
+                }
+                if(!isNullorEmpty(request.getLocationCode())){
+                    amRecord.setLocation(request.getLocationCode());
+                }
+                auditDAO.updateAmRecord(amRecord, false);
+                response.setAmRecord(amRecord);
             }
-            AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
-            Date now = dateUtils.getCurrentDBDate();
-            amRecord.setAuditStatus("S");
-            amRecord.setStartedBy(userInfo.getLoginId());
-            amRecord.setWhoModified(userInfo.getLoginId());
-            amRecord.setDateModified( now );
-            amRecord.setDateStarted( now );
-            amRecord.setRevision(amRecord.getRevision() + 1);
-            if(!isNullorEmpty(request.getFactoryCode())){
-                amRecord.setFactoryCode(request.getFactoryCode());
+            else{
+                List<CriteriaDetailsResponseDTO> criteriaList = generateResponseForPreview(amResultCriteriaList, request.getAmsn(), businessUnits);
+                response.setCriteriaDetailsResponseListDTO(criteriaList);
             }
-            if(!isNullorEmpty(request.getProject())){
-                amRecord.setProject(request.getProject());
-            }
-            if(!isNullorEmpty(request.getLocationCode())){
-                amRecord.setLocation(request.getLocationCode());
-            }
-            auditDAO.updateAmRecord(amRecord, false);
-            response.setAmRecord(amRecord);
         }
         
         return response;
+    }
+    
+    private List<CriteriaDetailsResponseDTO> generateResponseForPreview(List<AmResult> amResultCriteriaList, long amsn, List<String> businessUnits){
+        List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
+        for(AmResult amResult : amResultCriteriaList){
+            CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
+            criteriaDetail.setAmResult(amResult);
+            
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
+            PropertyHelper.copyProperties(commonCrit, criteriaDetail);
+            
+            if(!amResult.getCritType().equals("Specific")){
+                CriteriaRowOrderResponseDTO criteriaRowOrder =  this.getProcessByCriteria(amResult.getCritCode(), amsn, businessUnits);
+                PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetail);
+            }
+            if("X".equals(amResult.getCritType())) {
+                criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
+            }
+            
+            criteriaList.add(criteriaDetail);
+        }
+        
+        criteriaList = sortCriteria(criteriaList);
+        addRowOrderToCriteriaList(criteriaList);
+        return criteriaList;
     }
     
     private List<AmResult> removeDuplicatesCriterias(List<AmResult> duplicateList) {

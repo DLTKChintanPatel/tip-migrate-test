@@ -1,4 +1,4 @@
-// LINT_TAG 829F21D5BF92DD1D13143621E5283D42564E7F5201AF1ACB946E9748D469A7D1
+// LINT_TAG F0F245F8C4D0F22FCF720B908791D2932902016B25E128017B221FC337D86FB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,9 +136,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    private List<String> organizationIds;
-    private List<String> operatingUnits;
-
     @Autowired
     private StgPoLineDAO stgPoLineDAO;
     
@@ -188,64 +185,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @PostConstruct
     public void getEBSConnection() throws Exception {
         getEBSConnection(MRP_TYPE.ORACLE);
-    }
-
-    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
-        if (!isNull(lastRan)) {
-            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  
-        }
-        return sql;
-    }
-
-    public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
-        if (!isNull(organizationIds)) {
-            return organizationIds;
-        }
-
-        Session s;
-        SQLQuery q;
-
-        try {
-            getEBSConnection();
-        } catch (Exception e) {
-        }
-//        if (isNull(sessionFactoryORA)) {
-//            s = sessionFactoryORA.getCurrentSession();
-//        } else {
-        s = sessionFactoryORA.openSession();
-//        }
-
-        StringJoiner b = new StringJoiner(" ");
-
-        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN :orgCodes");
-        q = s.createSQLQuery(b.toString());
-        q.setParameterList("orgCodes", orgCodes);
-
-        organizationIds = (List<String>) q.list();
-        return organizationIds;
-    }
-
-    public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
-        if (!isNull(operatingUnits)) {
-            return operatingUnits;
-        }
-
-        Session s;
-        SQLQuery q;
-//        if (isNull(sessionFactoryORA)) {
-//            s = sessionFactoryORA.getCurrentSession();
-//        } else {
-            s = sessionFactoryORA.openSession();
-//        }
-
-        StringJoiner b = new StringJoiner(" ");
-
-        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in :orgCodes");
-        q = s.createSQLQuery(b.toString());
-        q.setParameterList("orgCodes", orgCodes);
-
-        operatingUnits = (List<String>) q.list();
-        return operatingUnits;
     }
 
     @PreDestroy
@@ -426,7 +365,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if (agentOptions.commCode.isEmpty()) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity filter 'Commodity Category Set' is empty", logs);
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Commodity filter 'Commodity Category Set' is empty"));
                 return false;
             }
 
@@ -3627,10 +3566,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             
             if(!agentOptions.repairTypes.isEmpty()) {
                 if(!isNull(lastRan)){
-                    sql.append(" and upper(REQUEST_TYPE) = :repairTypes");
+                    sql.append(" and UPPER(REQUEST_TYPE) in (:repairTypes) ");
                 }
                 else{
-                    sql.append(" where upper(REQUEST_TYPE) in :repairTypes");
+                    sql.append(" where UPPER(REQUEST_TYPE) in (:repairTypes) ");
                 }
             }
              
@@ -3650,7 +3589,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if (!agentOptions.repairTypes.isEmpty()) {
-                        query.setParameterList("repairTypes", agentOptions.repairTypes.split((";")));  //"PURCHASING"
+                        String repairTypes = agentOptions.repairTypes.toUpperCase();  
+                        query.setParameterList("repairTypes", repairTypes.split((";")));  //"PURCHASING"
                     }
                     
                     if (!isNull(lastRan)) {

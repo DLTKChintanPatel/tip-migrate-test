@@ -1,4 +1,4 @@
-// LINT_TAG AA5F101846278B717F7A5CE13A6B2C3967FCF55655DB4CF0E7BB6B1AF8DA5EF1
+// LINT_TAG 44C8612AE2E464D8EE4CB0A666DF7DF07DF9FD014FCF24451FD92938C8F203E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -28,6 +33,30 @@ public class GVendorSitesDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public GVendorSites getVendorDetails(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getVendorDetails(session, pk);
+    }
+    
+    public GVendorSites getVendorDetails(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GVendorSites> criteria = builder.createQuery(GVendorSites.class);
+        Root<GVendorSites> root = criteria.from(GVendorSites.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("GVendorSitesPk"), pk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GVendorSites> siteList = session.createQuery(criteria).getResultList();
+        
+        if(siteList.isEmpty()) {
+            return null;
+        }
+        return siteList.get(0);
+    }
     
     public GVendorSites getVendorDetails(String businessUnit,String siteCode, String VNumber){
        Session session = sessionFactory.getCurrentSession();
