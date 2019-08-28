@@ -1,4 +1,4 @@
-// LINT_TAG 3F784FC602638E8466F47077C60C6A2601544A7DD538C0224A939658795E1D0E
+// LINT_TAG 26C8AB84409AA0099497E715DAAB31242C49967913015173DD8D47E04EF040C6
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -27,7 +27,7 @@ class MotdDetailController extends MotdController {
         $scope.$on('DELETE_MOTD_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.selectedRow);
         } );
-        
+
         $scope.$on('SAVE_MOTD_CHANGES', (event) => {
             this.saveData();
         });
@@ -35,52 +35,76 @@ class MotdDetailController extends MotdController {
 
     changeRecordTo(record) {
         this.timeout(() => {
+            record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
+            this.loadMotdMemo(this.record.motdMtsn);
+            this.initializeAttachmentBar();
         }, 0);
     }
-    
+
     valueChanged() {
         this.recordIsEdited();
     }
 
     motdTextUpdated() {
-        this.domain.selectedRow.motdTextUpdated = true;
+        this.record.commentsUpdated = true;
         this.valueChanged();
     }
-    
+
+    initializeAttachmentBar() {
+        this.motdAttachmentSettings = {
+            "isViewOnly":          this.readOnly,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.record.attachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.motdAttachmentSettings);
+    }
+
+    saveMotdAttachment(attachmentGrp) {
+        this.record.attachmentGrp = attachmentGrp;
+        this.valueChanged();
+    }
+
     saveData() {
         let params = {
-            motd: {
+            "motd": {
                 ...this.record,
-                readEveryLogin: this.record.readEveryLogin == true ? 'T' : 'F',
-                expireDate: this.record.expireDateValue,
-                appliesToAc: this.record.appliesToAc == true ? 'T' : 'F',
-                appliesToCa: this.record.appliesToCa == true ? 'T' : 'F',
-                appliesToGt: this.record.appliesToGt == true ? 'T' : 'F',
-                appliesToIp: this.record.appliesToIp == true ? 'T' : 'F',
-                appliesToNc: this.record.appliesToNc == true ? 'T' : 'F',
-                appliesToRi: this.record.appliesToRi == true ? 'T' : 'F',
-                appliesToSn: this.record.appliesToSn == true ? 'T' : 'F',
-                appliesToSpc: this.record.appliesToSpc == true ? 'T' : 'F',
-                appliesToSr: this.record.appliesToSr == true ? 'T' : 'F',
-                appliesToAm: this.record.appliesToAm == true ? 'T' : 'F',
-                appliesToCh: this.record.appliesToCh == true ? 'T' : 'F',
-                appliesToTm: this.record.appliesToTm == true ? 'T' : 'F',
-                appliesToDm: this.record.appliesToDm == true ? 'T' : 'F',
-                appliesToDmv: this.record.appliesToDmv == true ? 'T' : 'F',
-                appliesToSpr: this.record.appliesToSpr == true ? 'T' : 'F',
-                appliesToSfe: this.record.appliesToSfe == true ? 'T' : 'F',
-                dmvUnrestricted: this.record.dmvUnrestricted == true ? 'T' : 'F'
+                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
+                "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
+                "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
+                "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
+                "appliesToIp":     this.record.appliesToIp == true ? 'T' : 'F',
+                "appliesToNc":     this.record.appliesToNc == true ? 'T' : 'F',
+                "appliesToRi":     this.record.appliesToRi == true ? 'T' : 'F',
+                "appliesToSn":     this.record.appliesToSn == true ? 'T' : 'F',
+                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' : 'F',
+                "appliesToSr":     this.record.appliesToSr == true ? 'T' : 'F',
+                "appliesToAm":     this.record.appliesToAm == true ? 'T' : 'F',
+                "appliesToCh":     this.record.appliesToCh == true ? 'T' : 'F',
+                "appliesToTm":     this.record.appliesToTm == true ? 'T' : 'F',
+                "appliesToDm":     this.record.appliesToDm == true ? 'T' : 'F',
+                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
+                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
+                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
             }
         };
-
+        delete params.motd.expireDateValue;
+        //params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
                 let motd = data.motd;
-                motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
+                //motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
+                motd.expireDate = this.frmtDateToDate(motd.expireDate);
                 motd.readEveryLogin = motd.readEveryLogin == 'T' ? true : false;
                 motd.appliesToAc = motd.appliesToAc == 'T' ? true : false;
                 motd.appliesToCa = motd.appliesToCa == 'T' ? true : false;
@@ -100,12 +124,12 @@ class MotdDetailController extends MotdController {
                 motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
 
                 let index = this.domain.originalGridData.findIndex(row => row.GMotdPk == motd.GMotdPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = motd;
                 }
 
                 index = this.domain.currentMotdGridResults.findIndex(row => row.GMotdPk == motd.GMotdPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.currentMotdGridResults[index] = motd;
                 }
 
@@ -131,7 +155,7 @@ class MotdDetailController extends MotdController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
+                if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -153,8 +177,28 @@ class MotdDetailController extends MotdController {
 
     popMotd() {
         this.motdPopUpLoaded = true;
-        angular.element('#popMotdModal').modal('show');
-        popTheMotdPopUp(this, false);
+        let popupList = [];
+        popupList.push(this.record);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#popMotdModal').modal('show');
+            popTheMotdPopUp(this, popupList);
+        }, 0);
+    }
+
+    loadMotdMemo(motdData) {
+        if (motdData) {
+            let motdTextParams = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         motdData,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.dataService.getMemoText( motdTextParams )
+                .then( data => {
+                    this.record.motdCommentText = data.data.text;
+                } );
+        }
     }
 }
 

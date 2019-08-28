@@ -7,27 +7,34 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-sm-12'>
-                        <fieldset class="scheduler-border">
-                            <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.currMotd.motdTitle" readonly name="none" autocomplete="off"/>
-                            <div class="pull-right">
-                                <button class="btn" title="Back" ng-click="vm.previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                <button class="btn" title="Forward" ng-click="vm.next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <div class="row">
+                            <div class="col-md-10">
+                                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.currMotd.motdTitle" readonly name="none" autocomplete="off"/>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-12 col-md-12">
-                                    <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                        <textarea id="popMotdMemo" class="form-control" ng-disabled="true" rows="15" ng-model="vm.currMotdText"></textarea>
-                                    </div>
+                            <div class="col-md-2">
+                                <div class="pull-right">
+                                    <button class="btn" title="Back" ng-disabled="vm.prevDisabled()" ng-click="vm.previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button class="btn" title="Forward" ng-disabled="vm.nextDisabled()" ng-click="vm.next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                 </div>
                             </div>
-                        </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div style="margin-top:6px">
+                                    <textarea id="popMotdMemo" class="form-control" ng-disabled="true" rows="15" ng-model="vm.currMotdText"></textarea>
+                                    <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"></attachmentbar>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer text-center">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
-                </button>
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                        <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
