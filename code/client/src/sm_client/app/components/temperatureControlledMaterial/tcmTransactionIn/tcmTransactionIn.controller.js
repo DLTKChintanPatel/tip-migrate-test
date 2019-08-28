@@ -1,4 +1,4 @@
-// LINT_TAG 4BE2C06D45BE5E9D93D30B66C11EA3D9F5EA9D03E44643CC7086BEEA2742A286
+// LINT_TAG 29AF491DF9B7DAC1B7A7DD5AD1DE3CDB6DC2960187DABACD233369EBF450951E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -385,6 +385,14 @@ class TcmTransactionInController extends ComponentController {
                         this.tempInventoryGridData = data.inventoryList;
                         let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                         openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                    } else if (data.message === "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN") {
+                        let warningMessage = this.vari[0].THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN;
+                        warningMessage = warningMessage.replace("%1%", '(' + data.remainingCoolerMinutes + ')');
+                        warningMessage = warningMessage.replace("%2%", '(' + data.coolerLifeWarningMinutes + ')');
+
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                            this.appendGridData(data.inventoryList);
+                        });
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
