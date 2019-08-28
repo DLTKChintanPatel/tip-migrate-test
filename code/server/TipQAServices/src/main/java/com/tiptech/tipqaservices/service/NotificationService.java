@@ -1,4 +1,4 @@
-// LINT_TAG 1AF13C94A1C6A272239DF0772E79A06DD3CA4271EA8DA612A0ABEA6176E4AB70
+// LINT_TAG B427E017809C6EE734889E10C3FB814AEA9BD88E1813427A1102EEC99E919A13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -290,10 +290,10 @@ public class NotificationService {
                 PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD"));
     }
     
-    private static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
         return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
     }
-    private static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
        Properties props = new Properties();
         // need to test first
         props.put("mail.smtp.auth", userAuth);
