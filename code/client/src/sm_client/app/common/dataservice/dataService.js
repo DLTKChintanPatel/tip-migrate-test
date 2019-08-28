@@ -1,4 +1,4 @@
-// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
+// LINT_TAG F0D557B84EC7F11D65FEA0F30F1342CC6534883839CBAC542F64D1E63644C345
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7792,6 +7792,14 @@ class DataService {
 
     massLockRecords(params) {
         return this.doPut("/performMassRecordLock", params, true);
+    }
+
+    resendErroredEmail(params) {
+        return this.doPut("interface/resendErroredEmail", params);
+    }
+
+    testSMTPConnection(params) {
+        return this.doPut("interface/testSMTPConnection", params);
     }
 
     static factory($q, $http, restService) {

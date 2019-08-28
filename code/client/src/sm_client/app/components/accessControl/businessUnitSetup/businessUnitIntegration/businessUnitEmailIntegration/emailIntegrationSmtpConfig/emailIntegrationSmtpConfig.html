@@ -94,7 +94,8 @@
         <div class="row margin-btn-rows">
             <div class="col-md-5 col-sm-5"></div>
             <div class="col-md-2 col-sm-2">
-                <button style="float:right" type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                <button style="float:right" type="button" class="btn btn-default" ng-disabled="vm.screenIsViewOnly"
+                    ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}" ng-click="vm.testConnection()">
                     {{vm.vari[0].TEST_CONNECTION}}
                 </button>
             </div>

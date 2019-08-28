@@ -124,7 +124,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.currentSelectedMsg.rStatus != 'E'"
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-disabled="vm.screenIsViewOnly || vm.currentSelectedMsg.rStatus != 'E'"
                     ng-click="vm.resendEmailMsg()">{{vm.vari[0].RESEND}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.emailModalHide()">{{vm.vari[0].OK}}</button>
             </div>
