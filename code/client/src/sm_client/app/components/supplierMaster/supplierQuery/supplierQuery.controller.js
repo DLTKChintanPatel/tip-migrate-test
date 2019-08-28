@@ -132,15 +132,17 @@ class SupplierQueryController extends SupplierMasterController {
 
             if ( keys.length == 0 && self.domain.currentRecordIndex != null) {
                 self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
-                self.domain.setSmRecord(self.smRowData);
-                super.setHeaderInfo(self.smRowData);
-                self.domain.setCurrentSupplier(self.smRowData);
-                self.domain.setCurrentSiteCode(self.smRowData.siteCode);
-                super.getSupplierSites();
-                self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                self.changeSelectedRow();
+                if (self.smRowData) {
+                    self.domain.setSmRecord(self.smRowData);
+                    super.setHeaderInfo(self.smRowData);
+                    self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
+                    super.getSupplierSites();
+                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.changeSelectedRow();
+                }
             } else {
                 self.firstLoad = false;
             }
