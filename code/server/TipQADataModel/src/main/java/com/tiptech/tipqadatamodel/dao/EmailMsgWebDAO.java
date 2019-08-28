@@ -1,4 +1,4 @@
-// LINT_TAG FE3EADAD382E11330D56921DE32F8553528A6B282DE7F7CF3FE3543FE133658E
+// LINT_TAG 8FC48FDA2D2A807DAAA66F431215B0173E41134E21EDC97659F45C1B24271264
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
@@ -21,7 +21,7 @@ public class EmailMsgWebDAO extends BaseDAO {
     SessionFactory sessionFactory;
 
     public List<GEmailMsgWeb> getEmailMsgWebs(
-            String msgId,
+            Long msgId,
             String businessUnit
     ) {
         StringBuilder sb = new StringBuilder();
@@ -50,24 +50,19 @@ public class EmailMsgWebDAO extends BaseDAO {
                 + "       CONTENT, \n"
                 + "       SUBJECT, \n"
                 + "       FROM_EMAIL"
-                + "FROM G_EMAIL_MSG_WEB ");
-        sb.append(" WHERE BUSINESS_UNIT IN :businessUnit ");
-        if (msgId != null && !msgId.isEmpty()) {
+                + " FROM G_EMAIL_MSG_WEB ");
+        sb.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        if ( msgId != null ) {
             sb.append(" AND MSG_ID = :msgId ");
-        }
-        if (businessUnit != null && !businessUnit.isEmpty()) {
-            sb.append(" AND BUSINESS_UNIT = :businessUnit ");
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
 
-        if (msgId != null && !msgId.isEmpty()) {
+        if (msgId != null) {
             query.setParameter("msgId", msgId);
         }
-        if (businessUnit != null && !businessUnit.isEmpty()) {
-            query.setParameter("businessUnit", businessUnit);
-        }
+        query.setParameter("businessUnit", businessUnit);
 
         query.addEntity(GEmailMsgWeb.class);
         List<GEmailMsgWeb> response = query.list();

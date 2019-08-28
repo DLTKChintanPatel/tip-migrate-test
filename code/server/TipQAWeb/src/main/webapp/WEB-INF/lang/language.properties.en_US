@@ -8285,6 +8285,10 @@ ACTION_HISTORY_COMMENTS = Action History Comments
 MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS = Mass Update successfully performed. Please perform query to see updated records
 
 MASS_COMMENTS_REASSIGN = Mass Comments/Reassign
+
+PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION = Please enter a valid Username / Password Combination
+CONNECTION_FAILED = Connection Failed
+CONNECTION_SUCCESS = Connection Success
 OBTAIN_ROUTE_CODE_FROM_ITEM_MASTER_AND_UPDATE_PURCHASE_DETAIL_RECORD_WHEN_REPROCESSING_A_LINE_ITEM = Obtain Route Code from Item Master and Update Purchase Detail record when Reprocessing a Line Item
 PO_DETAIL = PO Detail
 ENABLE = Enable

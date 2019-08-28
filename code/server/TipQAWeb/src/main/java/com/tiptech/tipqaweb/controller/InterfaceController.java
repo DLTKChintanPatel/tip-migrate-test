@@ -1,4 +1,4 @@
-// LINT_TAG A59CCA5EA8D06F7FF7F35902B1C958107F47D268BDF48484D37F4E12F08C044
+// LINT_TAG EEFB157D2C29D6AB446853D70DACBD6550F4204B08C81C0DF12EB3DF39905303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
@@ -508,5 +510,37 @@ public class InterfaceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/interface/resendErroredEmail", method = RequestMethod.PUT)
+    public @ResponseBody
+    EmailMsgResponseDTO resendErroredEmail(@RequestBody ResendErroredEmailRequest request) {
+        EmailMsgResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.resendErroredEmail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EmailMsgResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/interface/testSMTPConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testSMTPConnection(@RequestBody SmtpConnectionTestRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.testSMTPConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }
