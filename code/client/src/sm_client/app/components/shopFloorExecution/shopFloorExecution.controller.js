@@ -1,4 +1,4 @@
-// LINT_TAG 3413F53B23D003ECF8F0005B6E31692A6E7CEDB1C237D090CE6639CCB5ED9C1E
+// LINT_TAG B927B8BB9274C0A52E382CA9F2B0364523F15699E784B92EBC595D097C696DEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4869,6 +4869,13 @@ class ShopFloorExecutionController extends ComponentController {
                                 } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                    this.expirationWarningFromMaterialAllocationLoad = true;
+                                    openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
+                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
+                                    this.tempInventoryGridData = data.materialAllocationList[i];
+                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                    warningMessage = warningMessage.replace("%1%", '(' + data.materialAllocationList[i].inventoryItemNumber + ')');
+                                    warningMessage = warningMessage.replace("%2%", '(' + data.materialAllocationList[i].roomTemperatureExpirationDate + ')');
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
                                 }
