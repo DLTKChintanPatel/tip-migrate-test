@@ -1,4 +1,4 @@
-// LINT_TAG 548D10C8546F9AC1CAF672799942E541CF23BB5C64C25B3524836B16D70BB0CE
+// LINT_TAG D43065F0AE3D1FD22111CB519B8F102A656B20AFD9A26A86135F9FAFEF21D72D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
@@ -59,7 +61,6 @@ import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtIndustrialSecClassDAO;
-
 import com.tiptech.tipqadatamodel.dao.GtIntervalDAO;
 import com.tiptech.tipqadatamodel.dao.GtInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
@@ -136,6 +137,8 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GDllCodes;
+import com.tiptech.tipqadatamodel.domain.GDllForms;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -223,6 +226,7 @@ import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
@@ -275,6 +279,7 @@ import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
+import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
@@ -303,7 +308,6 @@ import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
-
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
@@ -359,6 +363,8 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
@@ -484,7 +490,6 @@ import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
-
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
@@ -882,7 +887,13 @@ public class CommonCodeMaintService {
     private NonconformanceService nonconformanceService;
     
     @Autowired
+    private GDllFormsDAO gDllFormsDAO;
+    
+    @Autowired
     private CorrectiveActionService correctiveActionService;
+    
+    @Autowired
+    private GDllCodesDAO gDllCodesDAO;
     
     
     @Transactional
@@ -5399,5 +5410,86 @@ public class CommonCodeMaintService {
         }
         
         return response;
+    }
+    
+    public PopupSetupResponseDTO getPopupCodeSetupData(BaseRequestDTO request) {
+        PopupSetupResponseDTO response = new PopupSetupResponseDTO();
+        
+        List<GDllForms> gDllForms = gDllFormsDAO.getGDllForms(request.getBusinessUnit());
+        List<GDllCodeTypesDTO> gDllCodeTypes = gDllCodesDAO.getGDllCodeTypes(request.getBusinessUnit());
+        List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(request.getBusinessUnit());
+        
+        response.setgDllForms(gDllForms);
+        response.setgDllCodeTypes(gDllCodeTypes);
+        response.setgDllCodes(gDllCodes);
+
+        return response;
+    }
+    
+    public PopupSetupResponseDTO savePopupCodeSetupData(PopupSetupDataSaveRequestDTO request) throws Throwable {
+        PopupSetupResponseDTO response = new PopupSetupResponseDTO();
+        
+        GDllCodes gDllCodeRecord = request.getgDllCodeRecord();
+        
+        if (request.getIsNewRecord()) {
+            List<GDllCodes> duplicateGDllCodes = gDllCodesDAO.checkForDuplicateGDllCodes(gDllCodeRecord.getGDllCodesPk(), gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
+            if (duplicateGDllCodes.size() > 0) {
+                response.setMessage("DUPLICATE_POPUP_CODE");
+                return response;
+            } else {
+                gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            }
+        } else if (request.getIsDeleting()) {
+            gDllCodeRecord.setRStatus("I");
+            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            if ("T".equals(request.getAllowNestedCodes())) {
+                List<Long> pkNumberList = new ArrayList<>();
+                pkNumberList.add(gDllCodeRecord.getGDllCodesPk());
+                deleteNestedPopupCodes(pkNumberList, gDllCodeRecord.getBusinessUnit());
+            }
+        } else if (request.getIsReactivation()) {
+            if ("T".equals(request.getAllowNestedCodes()) && gDllCodeRecord.getParentPk() != 0) {
+                reactivateNestedPopupCodes(gDllCodeRecord);
+            } else {
+                gDllCodeRecord.setRStatus("A");
+                gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+            }            
+        } else {
+            gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);            
+        }
+        
+        List<GDllCodes> gDllCodes = gDllCodesDAO.getFullGDllCodeList(gDllCodeRecord.getBusinessUnit());
+        
+        response.setgDllCodes(gDllCodes);
+
+        return response;
+    }
+    
+    private Boolean deleteNestedPopupCodes(List<Long> pkNumberList, String businessUnit) throws Throwable {
+        while (pkNumberList.size() > 0) {
+            List<GDllCodes> childRecords = gDllCodesDAO.getChildGDllCodeList(pkNumberList.get(0), businessUnit);
+            for (int i = 0; i < childRecords.size(); i++) {
+                GDllCodes gDllCodeRecord = childRecords.get(i);
+                gDllCodeRecord.setRStatus("I");
+                gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+                pkNumberList.add(gDllCodeRecord.getGDllCodesPk());
+            }
+            pkNumberList.remove(pkNumberList.get(0));
+        }
+          
+        Boolean response = true;
+        return response;                
+    }
+    
+    private Boolean reactivateNestedPopupCodes(GDllCodes gDllCodeRecord) throws Throwable {
+        gDllCodeRecord.setRStatus("A");
+        gDllCodesDAO.saveGDllCodesData(gDllCodeRecord);
+        GDllCodes parentRecord = gDllCodesDAO.getParentGDllCodeRecord(gDllCodeRecord.getParentPk(), gDllCodeRecord.getBusinessUnit());
+        if (parentRecord != null) {
+            reactivateNestedPopupCodes(parentRecord);
+        }
+        
+        Boolean response = true;
+        return response;        
     }
 }

@@ -44,5 +44,8 @@
         <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
       </column>
     </property>
+    <property name="parentPk" type="long">
+      <column name="PARENT_PK" not-null="true" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

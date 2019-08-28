@@ -134,5 +134,8 @@
     <property name="appliesToComp" type="string">
       <column length="1" name="APPLIES_TO_COMP" not-null="true"/>
     </property>
+    <property name="allowNestedCodes" type="string">
+      <column length="1" name="ALLOW_NESTED_CODES" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>
