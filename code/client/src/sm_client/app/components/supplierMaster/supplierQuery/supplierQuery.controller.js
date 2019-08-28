@@ -685,39 +685,41 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     loadGVendor() {
-        let gVendorRequestDto = {
-            "vnumber":      this.domain.getCurrentSupplierNumber(),
-            "businessUnit": this.domain.getSupplierBusinessUnit()
-        };
-        this.dataService.getGVendor(gVendorRequestDto)
-            .then(data => {
-                this.smRecord.supplier = data.data.vnumber;
-                this.smRecord.supplierName = data.data.vname;
-                this.smRecord.mrp_Status = data.data.mrp_Status;
-                this.smRecord.parentSupplierID = data.data.parentVNumber;
-                this.smRecord.poYearToDate = data.data.poYrToDateAmt;
-                this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
-                this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
-                this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
-                this.smRecord.attachmentGrp = data.data.attachmentGrp;
-                this.smLineItem.vtype = data.data.vtype;
-                this.smRecord.supplierMtsn = data.data.supplierMtsn;
-                this.smRecord.appliesToFracas = data.data.appliesToFracas;
-                this.smRecord.fromHost = data.data.fromHost;
-                this.smRecord.vstatus = data.data.vstatus;
-                this.smRecord.rstatus = data.data.rstatus;
-                this.smRecord.supplierStatus = data.data.supplierStatus;
-                this.smRecord.businessUnit = data.data.businessUnit;
-                this.smRecord.dateLastLogin = data.data.dateLastLogin;
-                this.smRecord.lastReceipt = data.data.VLastRec;
+        if (this.domain.getCurrentSupplierNumber() && this.domain.getSupplierBusinessUnit()) {
+            let gVendorRequestDto = {
+                "vnumber":      this.domain.getCurrentSupplierNumber(),
+                "businessUnit": this.domain.getSupplierBusinessUnit()
+            };
+            this.dataService.getGVendor(gVendorRequestDto)
+                .then(data => {
+                    this.smRecord.supplier = data.data.vnumber;
+                    this.smRecord.supplierName = data.data.vname;
+                    this.smRecord.mrp_Status = data.data.mrp_Status;
+                    this.smRecord.parentSupplierID = data.data.parentVNumber;
+                    this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+                    this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+                    this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
+                    this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+                    this.smRecord.attachmentGrp = data.data.attachmentGrp;
+                    this.smLineItem.vtype = data.data.vtype;
+                    this.smRecord.supplierMtsn = data.data.supplierMtsn;
+                    this.smRecord.appliesToFracas = data.data.appliesToFracas;
+                    this.smRecord.fromHost = data.data.fromHost;
+                    this.smRecord.vstatus = data.data.vstatus;
+                    this.smRecord.rstatus = data.data.rstatus;
+                    this.smRecord.supplierStatus = data.data.supplierStatus;
+                    this.smRecord.businessUnit = data.data.businessUnit;
+                    this.smRecord.dateLastLogin = data.data.dateLastLogin;
+                    this.smRecord.lastReceipt = data.data.VLastRec;
 
-                // super.setHeaderInfo(this.smRecord);
-                if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
-                    this.domain.setSupplierReadOnly(false);
-                } else {
-                    this.domain.setSupplierReadOnly(true);
-                }
-            });
+                    // super.setHeaderInfo(this.smRecord);
+                    if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
+                        this.domain.setSupplierReadOnly(false);
+                    } else {
+                        this.domain.setSupplierReadOnly(true);
+                    }
+                });
+        }
     }
 
     applyMenuItemAccess() {
