@@ -1,4 +1,4 @@
-// LINT_TAG E9F6D24E976EA0E3D7690C70CA749865FCB016D9E299EE6D71D6C6EA5D268620
+// LINT_TAG 8C88DFDDC11D1CD143472FE209F291A250CBAE69B1A51B68D09B5ABA501B113C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -706,7 +706,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }

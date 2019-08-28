@@ -1,4 +1,4 @@
-// LINT_TAG A5BE1823DFF70A83C642ECF958AA048A6D022606F7A0C1B163DE631170AA8F45
+// LINT_TAG 871C1F295B049DCF039377DECC1C83AF749A07C10C7E5C72B3167B1A46F64DFB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -191,7 +191,10 @@ public class SecurityDAO extends BaseDAO {
         sql.append("AND AC_GT_ACCESS.SECURITY_GROUP = :secGroup \n");
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.addEntity("GtPwadmin");
+        query.addEntity(GtPwadmin.class);
+        
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("secGroup", secGroup);
         
         List<GtPwadmin> result = query.list();
         if (result == null) {
