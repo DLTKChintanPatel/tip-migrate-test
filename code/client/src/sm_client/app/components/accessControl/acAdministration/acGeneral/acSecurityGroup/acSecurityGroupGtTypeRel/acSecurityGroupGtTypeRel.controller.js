@@ -1,4 +1,4 @@
-// LINT_TAG 4CF2E9130982FE1B4A0E796C7FB11EF659C983FCDA48FBDC22309A8ABBE536DC
+// LINT_TAG FE16A48ACB3E2E0DA338596E5A150B900BF8C12AAE139823A889514DE86D0A86
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -19,7 +19,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
-
+        this.gridListConfig = this.getListGridConfigs();
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToGtTypeRelationGridData();
         }
@@ -28,6 +28,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let promise2 = this.getStockRoomList();
         Promise.all( [ promise1, promise2 ] ).then( () => {
             this.gridListConfig = this.getListGridConfigs();
+            getGridInstance(this.gridListContainer).refresh();
         } );
         this.relationDataEdited = false;
         this.relationNewRecord = false;
