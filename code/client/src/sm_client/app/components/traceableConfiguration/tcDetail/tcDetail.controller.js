@@ -1,4 +1,4 @@
-// LINT_TAG 34A840F648239C7E450B8AF7EE5DCEDAF1DA9A14FFECEBBE1E1519BCE3C84718
+// LINT_TAG D963271CD0D92EC33BEC38978BB5CB4D1EF2C46FDFCEC0200C0C0C994B679FA7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -854,18 +854,18 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
 
-                if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
-                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                        this.newData.data = angular.copy(e.newData);
-                        this.newData.rowId = angular.copy(e.oldData.id);
-                        // thisScope.e = e;
-                        this.tcDetailService.rowUpdating(e, this);
-                    } else {
-                        if ( !e.oldData.isInserted ) {
-                            e.oldData.isModified = true;
-                        }
+                // if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
+                if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                    this.newData.data = angular.copy(e.newData);
+                    this.newData.rowId = angular.copy(e.oldData.id);
+                    // thisScope.e = e;
+                    this.tcDetailService.rowUpdating(e, this);
+                } else {
+                    if ( !e.oldData.isInserted ) {
+                        e.newData.isModified = true;
                     }
                 }
+                // }
             }
             // if ( e.newData.llPartNumber ) {
             //     let params = {
@@ -2038,7 +2038,9 @@ class TcDetailController extends TraceableConfigurationController {
             selectedRowData.validateReceiverNumber = false;
         }
 
-        gridSaveEditData( this.tcLowerLevelGridContainer );
+        getGridInstance( this.tcLowerLevelGridContainer ).saveEditData().then(() => {
+            this.validateRowChanges();
+        });
     }
 
     clickNo () {
@@ -2113,9 +2115,12 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
+        this.isApplyClicked = true;
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
-            this.isApplyClicked = true;
             if (this.validateStepOrderSub()) {
+                for (let row of this.tcLowerLevelList) {
+                    row.validateSerialNumber = row.traceBySerialNumber == 'T';
+                }
                 this.validateRowChanges();
             }
         });
@@ -2126,8 +2131,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     saveGridChanges() {
+        this.isApplyClicked = true;
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
-            this.isApplyClicked = true;
             this.skipDupRowValidation = true;
             if (this.validateStepOrderSub()) {
                 this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
