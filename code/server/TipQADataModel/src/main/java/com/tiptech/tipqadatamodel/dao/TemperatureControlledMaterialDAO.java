@@ -1,4 +1,4 @@
-// LINT_TAG 48FBA054BAE24B1025DFFCBC6D7863BC5271919B6623466A77078B8E26B5E1AD
+// LINT_TAG 163CAFC6CF016C872F82D1BCE1FACF86EFFC7A381741F4A3EFFD292E152FA437
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -327,8 +327,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append(" 	AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
-        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( ");
-        sql.append(" 	RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
+        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
         sql.append(" 	AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" LEFT JOIN G_ITEM_MASTER_EXT ON ( ");

@@ -1,4 +1,4 @@
-// LINT_TAG ED74505208E76027C427072A8B5E14DE7D81F00249536E485E45F04A00224EB7
+// LINT_TAG 377E0FC71D5684B5033887C3F5EFCBEFB70BFEAFCDC3D3D30707516226ED0AEF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -716,7 +716,11 @@ public class TemperatureControlledMaterialService {
         String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        String roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+        label.setRoomTemperatureExpirationDate("-");
+        String roomTemperatureExpirationDate = "-";
+        if (bondingMaterialInfo.getRoomTemperatureExpirationDate() != null) {
+            roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+        }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
         label.setContainer(bondingMaterialInfo.getContainer());
