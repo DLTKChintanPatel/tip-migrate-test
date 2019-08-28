@@ -2,17 +2,17 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import java.util.List;
 
 public class EmailMsgResponseDTO extends BaseDTO {
-    private List<GEmailMsg> gEmailMsg;
+    private List<GEmailMsgWeb> gEmailMsg;
 
-    public List<GEmailMsg> getgEmailMsg() {
+    public List<GEmailMsgWeb> getgEmailMsg() {
         return gEmailMsg;
     }
 
-    public void setgEmailMsg(List<GEmailMsg> gEmailMsg) {
+    public void setgEmailMsg(List<GEmailMsgWeb> gEmailMsg) {
         this.gEmailMsg = gEmailMsg;
     }
 }

@@ -8156,7 +8156,6 @@ USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS = Use Payment Dispo
 DEFAULT_PAYMENT_DISPOSITION = Default Payment Disposition
 PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST = Payment Disposition for Destroyed in Test
 COSTPOINT_ORDER_PAYMENT_DISPOSITION = Costpoint Order / Payment Disposition
-
 ASSEMBLY_PART_INFORMATION = Assembly Part Information
 NONCONFORMANCE_NUMBER = Nonconformance Number
 ASSEMBLY_PART_NUMBER = Assembly Part Number
@@ -8207,7 +8206,6 @@ MOTD_DM_VIEWER=DM viewer
 APPLIES_TO_AC=Applies To AC
 MANUGISTICS = JDA
 THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT = The Inventory Status is set for lab work only and you do not have permission to transact
-
 PLEASE_SELECT_AN_INVENTORY_STATUS = Please select an Inventory Status
 MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY = Mass Update has been performed successfully
 TRANSACTIONS_IN_FROM_SUPPLIER=Transactions In From Supplier
@@ -8250,7 +8248,6 @@ SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
 CANNOT_DELETE_USE_FOR_REPORTS= You cannot delete a record that is marked "Use for Reports"
 SUB_TIER_SUPPLIER_NAME = Sub-Tier Supplier Name
 SUB_TIER_SUPPLIER_NUMBER = Sub-Tier Supplier Number
-
 SPLIT_QTY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Split Quantity cannot be Less than or equals to zero.
 SPLIT_QTY_MUST_BE_LESS_THAN_THE_QUANTITY_OF_ROW_BEING_SPLIT = Split Quantity Must be less then the quantity of row being split.
 PLEASE_SELECT_SINGLE_ROW_TO_PERFORM_SPLIT = Please select a single row to perform split.
@@ -8267,24 +8264,29 @@ PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a valid Samp
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Please enter a valid Quantity or % before continuing.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Please enter a valid Quantity or % before continuing.
 DUPLICATE_COMM_CRIT_CODE=A duplicate Active or Inactive record exists. Please re-enter
-
 QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Quantity cannot be less than or equal to zero
 QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY = Quantity cannot be greater than original quantity
-
 THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER = The Sum of Disposition Quantities for current letter must be equal to create qty for this letter.
 QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT = The Quantity Nonconforming for a defect line cannot exceed the Total Nonconforming for the Document.
 ENTER_SUPPLIER=Please enter Supplier
-
 NC_MASS_COMMENT_REASSIGN = Nonconformance Mass Comment Reassign
 CA_MASS_COMMENT_REASSIGN = Corrective Action Mass Comment Reassign
-
-NC_DESC = Nonconformance Descrepancy Description
-CA_DESC = Descrepancy Description
-
+NC_DESC = Nonconformance Discrepancy Description
+CA_DESC = Discrepancy Description
 ACTION_HISTORY_COMMENTS = Action History Comments
 MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS = Mass Update successfully performed. Please perform query to see updated records
-
 MASS_COMMENTS_REASSIGN = Mass Comments/Reassign
+PLEASE_ENTER_A_VALID_RECORD_COUNT_VALUE_BEFORE_CONTINUING = Please enter a valid Max Record Count Value before continuing.
+APPLIES_TO_DMV=Applies To DMV
+POPUP=Pop Up
+POPUP_SETUP=Pop Up Setup
+POPUP_NAME=Pop Up Name
+POPUP_CODE=Pop Up Code
+CA_6M_ADD_CODE_PROMPT=Insert as child code of %1%?
+DUPLICATE_POPUP_CODE=A duplicate popup code already exists in the database. Please re-enter.
+PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION = Please enter a valid Username / Password Combination
+CONNECTION_FAILED = Connection Failed
+CONNECTION_SUCCESS = Connection Success
 OBTAIN_ROUTE_CODE_FROM_ITEM_MASTER_AND_UPDATE_PURCHASE_DETAIL_RECORD_WHEN_REPROCESSING_A_LINE_ITEM = Obtain Route Code from Item Master and Update Purchase Detail record when Reprocessing a Line Item
 PO_DETAIL = PO Detail
 ENABLE = Enable
