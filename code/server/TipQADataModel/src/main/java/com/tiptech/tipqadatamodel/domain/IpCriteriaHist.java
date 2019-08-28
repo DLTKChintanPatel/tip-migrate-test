@@ -1,4 +1,4 @@
-// LINT_TAG A7127AC499AB4E3F2D9092886B08A9323BF11D56CB332BF58E1DDDEFD4A67D2F
+// LINT_TAG 48DCC9070F9714CA3801D3AAA02DABC47CB1C1A576EA6229CF9D9AEAA0B08E64
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -86,6 +86,9 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
      private String hostOrganization;
      private Long stepOrderSub;
      private Long minimumDecimalPrecision;
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
      
     public IpCriteriaHist() {
         super();
@@ -726,6 +729,30 @@ public class IpCriteriaHist  extends DomainBase implements IpCriteriaIntfc {
     @Override
     public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
         this.minimumDecimalPrecision = minDecimalPrecision;
+    }
+     
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 }
 
