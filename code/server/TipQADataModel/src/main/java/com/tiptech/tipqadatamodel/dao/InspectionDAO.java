@@ -1,4 +1,4 @@
-// LINT_TAG 6608BB0D39FD296A9F7AD9937060837E1825997713106EA1E7C27D97B4D5E214
+// LINT_TAG 3744D7A07E8A9DF212F840274AD6751D2A465E6182714A9CEFB5F63AC4F12CF3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2172,6 +2172,15 @@ public class InspectionDAO extends BaseDAO {
                 sb.append( " AND (DATE_COMPLETED IS NULL)\n" ); 
             }
         }
+        
+        if ( !isNullorEmpty( request.getMachineDataDeviceId() ) ) {
+            if ( request.getMachineDataDeviceId().contains( "%" ) || request.getMachineDataDeviceId().contains( "_" ) ) {
+                sb.append( "         AND (MACHINE_DATA_DEVICE_ID like :machineDataDeviceId)\n" );
+            } else {
+                sb.append( "         AND (MACHINE_DATA_DEVICE_ID = :machineDataDeviceId)\n" );
+            }
+        }
+        
         sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
 //        sb.append("  AND (CRIT_STATUS = :activeDeactive)\n" );
 //                    "         AND ( (DATE_APPROVED >= :dateApprovedFrom) AND (DATE_APPROVED < :dateApprovedTo))\n" +
@@ -2237,6 +2246,9 @@ public class InspectionDAO extends BaseDAO {
         }        
         if(!isNullorEmpty(request.getRevisionRequired())){
             query.setParameter( "requireRevision", request.getRevisionRequired());
+        }
+        if(!isNullorEmpty(request.getMachineDataDeviceId())){
+            query.setParameter( "machineDataDeviceId", request.getMachineDataDeviceId());
         }
         if(request.getDateApproved() != null){
             query.setParameter( "dateApprovedFrom", request.getDateApproved());
