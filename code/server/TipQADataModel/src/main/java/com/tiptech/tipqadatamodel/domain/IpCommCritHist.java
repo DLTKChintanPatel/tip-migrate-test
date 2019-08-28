@@ -1,4 +1,4 @@
-// LINT_TAG CF28E5A463AC116740478EC597DB76201BAD1C8396C745C6DC460BB0BCCC8A8D
+// LINT_TAG FFC22EA0ADAE98D0D4BB4FAE7E35A185541EBAC8E153A0660D43C434AA7A143B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -639,7 +639,7 @@ public class IpCommCritHist  extends DomainBase implements IpCommCritIntfc{
     }
 
     public String getMachineCapable() {
-        return machineCapable;
+        return machineCapable == null || "".equals(machineCapable) ? "F" : machineCapable;
     }
 
     public void setMachineCapable(String machineCapable) {
@@ -647,7 +647,7 @@ public class IpCommCritHist  extends DomainBase implements IpCommCritIntfc{
     }
 
     public String getMachineDataRetrievalMethod() {
-        return machineDataRetrievalMethod;
+        return machineDataRetrievalMethod == null || "".equals(machineDataRetrievalMethod) ? "S" : machineDataRetrievalMethod;
     }
 
     public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
@@ -662,5 +662,3 @@ public class IpCommCritHist  extends DomainBase implements IpCommCritIntfc{
         this.machineDataDeviceId = machineDataDeviceId;
     }
 }
-
-
