@@ -1,4 +1,4 @@
-// LINT_TAG FCF9117A2B4E43C08F48BEDA4BC3263C46C945EC0BE73ECDBA85A955335C0189
+// LINT_TAG 3413F53B23D003ECF8F0005B6E31692A6E7CEDB1C237D090CE6639CCB5ED9C1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1516,25 +1516,32 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
-            let params = {
-                "modLinkFrom":           "SFE_MAT_ALLOC",
-                "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                "whoApproved":           this.supervisorLoginId,
-                "overriddenFor":         this.userData.loginId,
-                "businessUnit":          this.userData.businessUnit,
-                "comments":              this.overrideComments,
-                "workOrder":             this.domain.selectedWorkOrderData.workOrder,
-                "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
-            };
-            this.materialExpirSupOverrides.push(params);
-            if (!this.expirationWarningFromMaterialAllocationLoad) {
-                this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
-                this.customeElementDataUpdated();
-                this.currentElement.disableStartTime = false;
-            }
-            this.drawRedBorder = false;
-            this.materialExpirSupOverrideFlag = false;
-            angular.element("#supervisorOverride").modal("hide");
+            this.dataService.getCurrentDBTime().then(data => {
+                if (data.data.message) {
+                    this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let params = {
+                        "modLinkFrom":           "SFE_MAT_ALLOC",
+                        "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                        "whoApproved":           this.supervisorLoginId,
+                        "overriddenFor":         this.userData.loginId,
+                        "businessUnit":          this.userData.businessUnit,
+                        "comments":              this.overrideComments,
+                        "workOrder":             this.domain.selectedWorkOrderData.workOrder,
+                        "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber,
+                        "dateApproved":          data.data.currentDate
+                    };
+                    this.materialExpirSupOverrides.push(params);
+                    if (!this.expirationWarningFromMaterialAllocationLoad) {
+                        this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
+                        this.customeElementDataUpdated();
+                        this.currentElement.disableStartTime = false;
+                    }
+                    this.drawRedBorder = false;
+                    this.materialExpirSupOverrideFlag = false;
+                    angular.element("#supervisorOverride").modal("hide");
+                }
+            });
         } else {
             this.drawRedBorder = true;
             angular.element("#supervisorOverride").modal("hide");
@@ -1985,13 +1992,6 @@ class ShopFloorExecutionController extends ComponentController {
                     for (let i = 0; i < this.customElementMaterialAllocation[element.id].length; i++ ) {
                         let overrideInfo = this.materialExpirSupOverrides.find(obj => {
                             return obj.inventoryItemNumber === this.customElementMaterialAllocation[element.id][i].inventoryItemNumber;
-                        });
-                        this.dataService.getCurrentDBTime().then(data => {
-                            if (data.data.message) {
-                                this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                overrideInfo.dateApproved = this.frmtDateToDate(data.data.currentDate, true);
-                            }
                         });
                         this.materialExpirViewOverrideGridData.push(overrideInfo);
                     }
