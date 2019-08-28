@@ -249,8 +249,8 @@
                                         <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> {{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}}</label>
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
-                                        <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F' || vm.domain.screenIsViewOnly" capitalize="true" name="category" autocomplete="off">
+                                        <input type="number" id="toolNumIndex" class="form-control" ng-model="vm.domain.gtType.toolNumIndex"
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.domain.screenIsViewOnly" capitalize="true" name="toolNumIndex" autocomplete="off">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> 

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
 class CaListController extends CorrectiveActionController {
@@ -146,6 +146,9 @@ class CaListController extends CorrectiveActionController {
             'allowUpdating': false,
             'allowDeleting': false,
             'allowAdding':   false,
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.export = {
             "enabled":                 this.domain.getCaPwadmin().alwProcessGridExport == 'T',
@@ -533,6 +536,7 @@ class CaListController extends CorrectiveActionController {
         this.findFormLoaded.massReassComm = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
+            selectRows = this.arrayUnique(selectRows);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
@@ -542,7 +546,7 @@ class CaListController extends CorrectiveActionController {
                 let recListForLockingRecord = [];
                 for (let i = 0;i < selectRows.length;i++) {
                     let rec = {
-                        "caNumber":     selectRows[i].caNumber,
+                        "caNumber":     selectRows[i].canumber,
                         "casn":         selectRows[i].casn,
                         "caStatus":     selectRows[i].caStatus,
                         "businessUnit": selectRows[i].businessUnit,
@@ -562,6 +566,12 @@ class CaListController extends CorrectiveActionController {
                 openMassReassCommForNcCa(this, "CA", selectedRowData);
             }
         }, 0);
+    }
+
+    arrayUnique (arr) {
+        return arr.filter(function(item, index) {
+            return arr.indexOf(item) >= index;
+        });
     }
 
     cancelMassReassComm() {

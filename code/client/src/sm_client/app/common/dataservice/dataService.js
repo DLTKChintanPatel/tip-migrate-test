@@ -1,4 +1,4 @@
-// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
+// LINT_TAG 4A04D49C1E380005A5E2ED7972871EE76AAD66BE6FAB229F844A0B7B8C11A316
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1916,7 +1916,7 @@ class DataService {
     }
 
     listPartCriticalities(params) {
-        return this.doPut('cm/listPartCriticalities', params);
+        return this.doPut('licm/stPartCriticalities', params);
     }
 
     saveOrUpdatePartCriticality(params) {
@@ -7792,6 +7792,22 @@ class DataService {
 
     massLockRecords(params) {
         return this.doPut("/performMassRecordLock", params, true);
+    }
+
+    getPopupCodeSetupData(params) {
+        return this.doPut("cm/getPopupCodeSetupData", params);
+    }
+
+    savePopupCodeSetupData(params) {
+        return this.doPut("cm/savePopupCodeSetupData", params);
+    }
+
+    resendErroredEmail(params) {
+        return this.doPut("interface/resendErroredEmail", params);
+    }
+
+    testSMTPConnection(params) {
+        return this.doPut("interface/testSMTPConnection", params);
     }
 
     static factory($q, $http, restService) {

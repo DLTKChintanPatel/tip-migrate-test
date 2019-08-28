@@ -1,4 +1,4 @@
-// LINT_TAG FAEA8BA242390C10E6273DDBC8AE58D9A4A1E65572C6B1DE37F82FA99A18FAA7
+// LINT_TAG D19FADD43F11BCBD3CE2E74BD3265F9C8ABD7B5E3E9B65BE3AB5C73E0BA6A1C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -730,7 +730,7 @@ class NonconformanceController extends ComponentController {
                             this.domain.setNcData(data1.data);
                             let ncData = this.domain.getNcData();
                             this.updateWithNcRecord(ncData.ncRecord);
-                            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                            this.$state.go(this.$state.current.name, { "reverse": true }, { "reload": this.$state.current.name });
                             this.domain.setProcessEnabled();
                         }
                     });

@@ -1,4 +1,4 @@
-// LINT_TAG 7DC8BA0516919AB337061F5E5A28726E0B1F729D8ACED6753EB8143348EF7693
+// LINT_TAG E0B7BEC2B8B06A925F14B14DA183DFFD6F2CCCC9A57F52247AB1976F78BDC058
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -249,6 +249,12 @@ class AppController extends ComponentController {
 
         $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
+        });
+
+        $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
+            //assign the "from" parameter to something
+            console.log('toState ' + toState);
+            self.modifyOpenItemsArray( toState );
         });
 
         Layout.init();
@@ -4211,6 +4217,17 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.RIfrmGSampleMthdToAql99 ? this.userData.menuAccessMap.RIfrmGSampleMthdToAql99.accessType : "N"
                                     }
 
+                                ]
+                            },
+                            {
+                                "name": lang.POPUP,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGDllCodesMaint953'),
+                                        "name":       lang.POPUP_SETUP,
+                                        "url":        "app.codemaintenance.popupcodesetup",
+                                        "accessType": this.userData.menuAccessMap.MDfrmGDllCodesMaint953 ? this.userData.menuAccessMap.MDfrmGDllCodesMaint953.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
