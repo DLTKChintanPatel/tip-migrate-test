@@ -1,4 +1,4 @@
-// LINT_TAG 28FE80D5B1CE566ED6A4485E184AA1530157F9948557A9412BB4DD63319BCCA1
+// LINT_TAG CBD1F700BCAB80D66A545410DEEE34D38318608DA7E12EF39D731FC668FBBD7C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -901,6 +901,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         // this.critRecord.dateExpires = null;
         // this.dateExpires = null;
         this.critRecord.critDate = null;
+        this.critRecord.machineCapable = "F";
+        this.critRecord.machineDataRetrievalMethod = "S";
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
