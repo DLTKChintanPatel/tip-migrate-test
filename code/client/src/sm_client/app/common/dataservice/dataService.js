@@ -1,4 +1,4 @@
-// LINT_TAG 4A04D49C1E380005A5E2ED7972871EE76AAD66BE6FAB229F844A0B7B8C11A316
+// LINT_TAG 9F9AE60DB3B5533BCEF7335C1D118F5F838455A49E62FF982D6F55D56D160C8F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5290,6 +5290,10 @@ class DataService {
 
     getApprGrpRelationOverview(params) {
         return this.doPut("ac/getApprGrpRelationOverview", params);
+    }
+
+    copyMenuItemAccess(params) {
+        return this.doPut("ac/copyMenuItemAccess", params);
     }
 
     //Record Lock
