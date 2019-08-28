@@ -1,4 +1,4 @@
-// LINT_TAG 377E0FC71D5684B5033887C3F5EFCBEFB70BFEAFCDC3D3D30707516226ED0AEF
+// LINT_TAG 8B9B519AB9011E82F559919499AB502F30F12339485EFDA54E29CE06C49594AB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -431,8 +431,8 @@ public class TemperatureControlledMaterialService {
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
-                List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
-                for(ImMaterialAllocation allocRecord : materialAllocations){
+                List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                for(ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations){
                     if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && gItemMasterExtRecord != null && gItemMasterExtRecord.getCoolerLifeWarningMinutes()!= null
                             && allocRecord.getRemainingCoolerMinutes().compareTo(gItemMasterExtRecord.getCoolerLifeWarningMinutes()) < 0) {
                         response.setTakeConfirmation(true);
@@ -466,17 +466,36 @@ public class TemperatureControlledMaterialService {
             if(!StringHelper.isNullorEmpty(req.getTransactionType()) && !StringHelper.isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
-                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
-                for(ImMaterialAllocationTransactionInDTO materialAllocation : materialAllocationRecords) {
+                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                List<ImMaterialAllocation> materialAllocationRecords = new ArrayList<>();
 
-                    if(materialAllocation.getCoolerLifeMinutes() != null &&  materialAllocation.getRemainingCoolerMinutes() != null) {
+                for(ImMaterialAllocationTransactionInDTO materialData : materialAllocationRecordData) {
+                    ImMaterialAllocation materialAllocationRecord = new ImMaterialAllocation();
+                    materialAllocationRecord.setImMaterialAllocationPk(materialData.getImMaterialAllocationPk());
+                    materialAllocationRecord.setWorkOrder(materialData.getWorkOrder());
+                    materialAllocationRecord.setInventoryItemNumber(materialData.getInventoryItemNumber());
+                    materialAllocationRecord.setAllocationStatus(materialData.getAllocationStatus());
+                    materialAllocationRecord.setWhoModified(materialData.getWhoModified());
+                    materialAllocationRecord.setDateModified(materialData.getDateModified());
+                    materialAllocationRecord.setBusinessUnit(materialData.getBusinessUnit());
+                    materialAllocationRecord.setElementId(materialData.getElementId());
+                    materialAllocationRecord.setIsCured(materialData.getIsCured());
+                    materialAllocationRecord.setCureLoginId(materialData.getCureLoginId());
+                    materialAllocationRecord.setDateCured(materialData.getDateCured());
+                    materialAllocationRecord.setOvenAutoclave(materialData.getOvenAutoclave());
+                    materialAllocationRecord.setCoolerExpirationDate(materialData.getCoolerExpirationDate());
+                    materialAllocationRecord.setRemainingCoolerMinutes(materialData.getRemainingCoolerMinutes());
+
+                    if(materialData.getCoolerLifeMinutes() != null &&  materialData.getRemainingCoolerMinutes() != null) {
                         Date updatedCoolerExpirationDate = dateUtils.getCurrentDBDate();
                         Calendar cal = Calendar.getInstance();
                         cal.setTime(updatedCoolerExpirationDate);
-                        cal.add(Calendar.MINUTE, materialAllocation.getRemainingCoolerMinutes().intValue());
+                        cal.add(Calendar.MINUTE, materialData.getRemainingCoolerMinutes().intValue());
                         Date result = cal.getTime();
-                        materialAllocation.setCoolerExpirationDate(result);
+                        materialAllocationRecord.setCoolerExpirationDate(result);
                     }
+
+                    materialAllocationRecords.add(materialAllocationRecord);
                 }  
                 tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
             }

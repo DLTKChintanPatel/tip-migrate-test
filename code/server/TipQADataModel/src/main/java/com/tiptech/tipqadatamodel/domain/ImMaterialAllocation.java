@@ -1,4 +1,4 @@
-// LINT_TAG 54D1C422EACF254B335F0D86EEB20CF25DA86A781746FD3CD0744F6658713D05
+// LINT_TAG 4CF61F9C2FEF63B9D35EB4B7850A578119FE2757D34DE0F05C581B4441EE8BD8
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -20,7 +20,7 @@ public class ImMaterialAllocation {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
     
-    ImMaterialAllocation() {
+    public ImMaterialAllocation() {
         
     }
 

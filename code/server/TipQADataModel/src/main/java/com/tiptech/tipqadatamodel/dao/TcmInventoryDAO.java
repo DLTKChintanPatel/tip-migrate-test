@@ -1,4 +1,4 @@
-// LINT_TAG 1931C7E416F566C976B5ADE1742A93FF1B9A6A1111A9E9D0F139C1ADA2147955
+// LINT_TAG DC9E306B8BC33D55BFB3E1CED7042984844B7FE50C0156496E5EFFB3AEDE7C1F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -493,12 +493,21 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByWorkOrderExt(String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(2056);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.*, G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES");
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.*, G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
-        sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
-        sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
-        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
-        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ) ");
+        sql.append("       LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER ");
+        sql.append("       AND RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM ");
+        sql.append("       AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE ");
+        sql.append("       LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER ");
+        sql.append("       ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
+        sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT =  TCM_INVENTORY.BUSINESS_UNIT");
+        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -650,15 +659,19 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
-        sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT) ");
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
-        sql.append("       LEFT JOIN G_ITEM_MASTERThe Remaining Cooler Minutes G_ITEM_MASTER ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
@@ -698,6 +711,7 @@ public class TcmInventoryDAO extends BaseDAO{
             newRecord.setWhoModified((String) element[i++]);
             newRecord.setDateModified((Date) element[i++]);
             newRecord.setShelfLifeWipExpirationDate((Date) element[i++]);
+            newRecord.setRoomTemperatureExpirationDate((Date) element[i++]);
             response.add(newRecord);
         };
         

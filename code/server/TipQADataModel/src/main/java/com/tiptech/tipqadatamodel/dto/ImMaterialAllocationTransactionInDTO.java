@@ -1,4 +1,4 @@
-// LINT_TAG 481E0C53FE8C5DF51947C155162E5F314FDF385596B78EFD2B23871CE6324CB8
+// LINT_TAG 42F312D08EC154EB56151C7E50042A92E5E98039CCE40D98E3AB4EC738401D65
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -20,21 +20,20 @@ public class ImMaterialAllocationTransactionInDTO {
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
     private Long coolerLifeMinutes;
-
-    ImMaterialAllocationTransactionInDTO() {
-
-    }
+    private Long coolerLifeWarningMinutes;
 
     public ImMaterialAllocationTransactionInDTO(Object[] element) {
         int i = 0;
-        this.imMaterialAllocationPk = ((Number)element[i++]).longValue();
+        this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
+        i++;
         this.workOrder = (String)element[i++];
         this.inventoryItemNumber = (String)element[i++];
         this.allocationStatus = (String)element[i++];
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
         this.businessUnit = (String)element[i++];
-        this.elementId = ((Number)element[i++]).longValue();
+        this.elementId = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.isCured = (String)element[i++];
         this.cureLoginId = (String)element[i++];
         this.dateCured = (Date) element[i++];
@@ -43,6 +42,8 @@ public class ImMaterialAllocationTransactionInDTO {
         this.remainingCoolerMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.coolerLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.coolerLifeWarningMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 
     public void setImMaterialAllocationPk(long imMaterialAllocationPk) {
@@ -163,5 +164,13 @@ public class ImMaterialAllocationTransactionInDTO {
 
     public Long getCoolerLifeMinutes(){
         return this.coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }
