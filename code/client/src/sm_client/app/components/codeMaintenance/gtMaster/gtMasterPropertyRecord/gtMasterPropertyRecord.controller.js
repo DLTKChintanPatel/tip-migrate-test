@@ -1,4 +1,4 @@
-// LINT_TAG 8EC6D7D921AEBAC6A96EBE67668BCD43E3AE3DB1E64460670167EE366EA758A
+// LINT_TAG 5F6B04BA8D2BE1C7B205FFC0F33D9AAA876EF3EAA920F3AB7957E7B3143B2A16
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -10,8 +10,8 @@ import { openContractFindForm } from './../../../common/contractFindForm/contrac
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
-    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -19,7 +19,6 @@ class GTMasterPropertyRecordController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterPropertyRecordService = gtMasterPropertyRecordService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.warningMessOkClickAction = null;

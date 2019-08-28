@@ -1,4 +1,4 @@
-// LINT_TAG 6965EF2F142D955B43C460C3FC531C8BC3E0D2402558A203FC173275F6DBB09E
+// LINT_TAG 35D3ADA4FAC4830E8880E29369B36CDEFFE7EDD0DE2A376D19F903A6983DB06B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,7 +13,9 @@ class CommonCalibrationController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
-
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

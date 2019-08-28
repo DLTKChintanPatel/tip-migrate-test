@@ -1,4 +1,4 @@
-// LINT_TAG 2B1639D2A148138E43A3EA15F5B696E01A9F68D60928E9BC2BA38611DB57CE73
+// LINT_TAG 5E4C95B146F07CFC4F3A947DC9C21FCA25A55E459A707248283547826A2365C9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -74,8 +74,6 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionManagerIsIncomplete = true;
         this.useDispositionManager = false;
 
-        this.updateProcessEnabled();
-
         this.taskCodeMessage = this.vari[0].SELECTION_SETS_FLAGS_ON_GRID;
 
         this.defectCode = {};
@@ -97,6 +95,8 @@ class ncDispositionController extends NonconformanceController {
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
+
+        this.updateProcessEnabled();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncDisposition tip:logout" );
@@ -160,6 +160,10 @@ class ncDispositionController extends NonconformanceController {
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+
+        if ($stateParams.reverse) {
+            this.handleReverse();
+        }
     }
 
     updateProcessEnabled () {
@@ -201,6 +205,8 @@ class ncDispositionController extends NonconformanceController {
                         }
                     }
                 });
+            } else {
+                this.dispositionManagerIsIncomplete = false;
             }
             // END FROM DISPOSITION MANAGER;
         }
@@ -1689,6 +1695,7 @@ class ncDispositionController extends NonconformanceController {
                                     self.loginIdGridData = appData.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
                                         self.loginIdGridConfig = self.getLoginIdGridConfig();
+                                        self.doValidateDispositionCodes = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = appData.approvalGroup;
@@ -1705,13 +1712,56 @@ class ncDispositionController extends NonconformanceController {
         } );
     }
 
+    handleReverse () {
+        let self = this;
+        let nextStatusAssignee = self.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            self.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params = {
+                "businessUnit":  self.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            self.ncDispositionService.getApprovalData(params)
+                .then(appData => {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
+                        }
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        self.displayErrorMessage(self.warningMessage);
+                    } else {
+                        self.loginIdGridData = appData.loginIdList;
+                        if (self.loginIdGridData && self.loginIdGridData.length > 0) {
+                            self.loginIdGridConfig = self.getLoginIdGridConfig();
+                            self.doValidateDispositionCodes = false;
+                            angular.element('#loginIdModal').modal('show');
+                        } else {
+                            self.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo( this.ncRecord, this.parentScope );
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
+        }
+    }
+
     loginIdModalClickOk () {
         let dataGrid = getGridInstance( this.loginIdContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         if (selectedRows) {
             this.ncRecord.ncWhoResp = selectedRows[0].loginid;
             angular.element( '#loginIdModal' ).modal( 'hide' );
-            this.validateDispositionCodes();
+            if (this.doValidateDispositionCodes) {
+                this.validateDispositionCodes();
+            } else {
+                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                this.domain.isNcUpdating = true;
+                super.saveNcData(this.ncRecord);
+            }
         }
     }
 

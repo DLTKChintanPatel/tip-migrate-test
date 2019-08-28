@@ -1,4 +1,4 @@
-// LINT_TAG E0937A1E169AB8FB19CAA62D749C3E88A09E0EC49E64FF5297856C17CE619364
+// LINT_TAG ED4E404AD1EC478B3BF25299175DADBF6073E46457DE147C26EB1D411A1C754D
 'use strict';
 
 class GtProcessCaliResultsService {
@@ -6,7 +6,7 @@ class GtProcessCaliResultsService {
         this.dataService = dataService;
     }
 
-    getGtCalibrationRecord(request){
+    getGtCalibrationRecord(request) {
         return this.dataService.getGtCalibrationRecord(request).then(result => result.data);
     }
 
@@ -14,11 +14,11 @@ class GtProcessCaliResultsService {
         return this.dataService.getGtCalResultList(request).then(result => result.data);
     }
 
-    getGtStdToolsUsed(request){
+    getGtStdToolsUsed(request) {
         return this.dataService.getGtStdToolsUsed(request).then(result => result.data);
     }
 
-    getGtStdToolsUsedHistoryList(request){
+    getGtStdToolsUsedHistoryList(request) {
         return this.dataService.getGtStdToolsUsedHistoryList(request).then(result => result.data);
     }
 
@@ -26,12 +26,16 @@ class GtProcessCaliResultsService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    saveUpdateDeleteCalibStdTools(request){
+    saveUpdateDeleteCalibStdTools(request) {
         return this.dataService.saveUpdateDeleteCalibStdTools(request).then(result => result.data);
     }
 
-    updateGtCalibResultRecord(request){
+    updateGtCalibResultRecord(request) {
         return this.dataService.updateGtCalibResultRecord(request).then(result => result.data);
+    }
+
+    getCalRecord(request) {
+        return this.dataService.getCalRecord(request).then(result => result.data);
     }
 
     static factory(dataService) {
@@ -39,5 +43,5 @@ class GtProcessCaliResultsService {
     }
 }
 
-GtProcessCaliResultsService.factory.$inject = ['dataService'];
+GtProcessCaliResultsService.factory.$inject = [ 'dataService' ];
 export default GtProcessCaliResultsService;
