@@ -1,4 +1,4 @@
-// LINT_TAG 11E7481CA2E06EB4ED121DE3E165B993E5E47C503F68B87B0BA1B52C76D0E9B8
+// LINT_TAG 48FBA054BAE24B1025DFFCBC6D7863BC5271919B6623466A77078B8E26B5E1AD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -142,10 +142,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
         sql.append("                 G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,  ");
+        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
-        sql.append("                 TCM_WO_RELATION.P_NAME,  ");
-        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
+        sql.append("                 TCM_WO_RELATION.P_NAME  ");
         sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
         sql.append("        JOIN TCM_INVENTORY  ");
         sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");

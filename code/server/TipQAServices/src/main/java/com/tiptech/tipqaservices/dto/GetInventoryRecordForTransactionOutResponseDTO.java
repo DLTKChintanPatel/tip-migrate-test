@@ -1,4 +1,4 @@
-// LINT_TAG 37D147D3107D1389CA3CB898668658ED7939E2D399F5F74BA71F472DAF8010F7
+// LINT_TAG D778AC4F1FD6DBCB6122F835F785F91D7D33C889B9A08A7FB7095E1597061A53
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -19,6 +19,10 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private String toolNum;
     private String containerTransacCB;
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
+    private Long remainingCoolerMinutes;
+    private Long coolerLifeWarningMinutes;
+    private Long remainingRoomMinutes;
+    private Long roomLifeWarningMinutes;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
@@ -110,5 +114,36 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
         this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
-    
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+
+    public Long getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
 }

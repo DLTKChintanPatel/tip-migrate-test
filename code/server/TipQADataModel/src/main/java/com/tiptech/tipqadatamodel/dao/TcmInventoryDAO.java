@@ -1,4 +1,4 @@
-// LINT_TAG 333972043551BB4DF328BA9D07C94B6B2CBD57350D8403B24C1FCBEE88C84B2E
+// LINT_TAG 1931C7E416F566C976B5ADE1742A93FF1B9A6A1111A9E9D0F139C1ADA2147955
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.commons.lang.StringUtils;
@@ -488,6 +489,32 @@ public class TcmInventoryDAO extends BaseDAO{
         List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
         return inventory;
     }
+
+    @Transactional
+    public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByWorkOrderExt(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.*, G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES");
+        sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
+        sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
+        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
+        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> resultList = query.list();
+        List<ImMaterialAllocationTransactionInDTO> response = new ArrayList<>();
+        for(Object[] element: resultList) {
+            ImMaterialAllocationTransactionInDTO record = new ImMaterialAllocationTransactionInDTO(element);
+            response.add(record);
+        }
+
+        return response;
+    }
     
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationList(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
@@ -631,7 +658,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
-        sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
+        sql.append("       LEFT JOIN G_ITEM_MASTERThe Remaining Cooler Minutes G_ITEM_MASTER ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
