@@ -1,4 +1,4 @@
-// LINT_TAG D1C615B26679FE860213CC70422EAAEE177D61190F633BB2470BA8AEEE1AEB2F
+// LINT_TAG 84867A4AC9C1BEF5152E8988ABA39E709255D143171F3D01B1CF09E5C479E3D8
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
@@ -142,6 +142,8 @@ class ViewAllocationsController extends ComponentController {
                                 that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", {
                                     "hour12": false
                                 });
+                            } else {
+                                that.labelData['earliestNonCuredAt'] = "";
                             }
                             that.labelData.children = that.labelData.children.map((item) => {
                                 if (item['shelfExpiresAt']) {
