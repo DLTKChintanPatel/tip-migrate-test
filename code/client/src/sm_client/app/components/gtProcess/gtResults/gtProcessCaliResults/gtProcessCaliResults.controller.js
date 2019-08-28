@@ -1,4 +1,4 @@
-// LINT_TAG 476C8B5E5AD438843090C5C612CBC93B0AB615D147ED25C5C1D47FF7A7049055
+// LINT_TAG 9A6F8DF0D4794E40D6D47A174F390720526B8D2B6DF2DA472B738BD836AFC548
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1215,6 +1215,75 @@ class GtProcessCaliResultsController extends GtResultController {
                 break;
         }
         return doLogout;
+    }
+
+    printCert() {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.gtSelectRow.businessUnit) {
+            let params = {
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+            };
+            this.gtProcessCaliResultsService.getCalRecord(params)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#gtCalibResultsWarningModal').modal('show');
+                    } else {
+                        if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
+                            this.downloadCertReport();
+                        } else {
+                            this.warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
+                            angular.element('#gtCalibResultsWarningModal').modal('show');
+                        }
+                    }
+                });
+        }
+    }
+
+    downloadCertReport () {
+        let form = this.constructCertDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    constructCertDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'gt/gtCertificationLetter';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadCertForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+
+    addFieldsToDownloadCertForm ( form ) {
+        let params = this.prepParamsForCertReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForCertReport () {
+        let params = {
+            "gtsn":         this.domain.gtSelectRow.gtsn,
+            "showImage":    true,
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+        };
+        return params;
     }
 }
 

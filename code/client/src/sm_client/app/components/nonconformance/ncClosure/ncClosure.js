@@ -1,4 +1,4 @@
-// LINT_TAG 80FB2D2729D509F8CE15CF89932B10549E09FA2DBF58F2AC7353E3A01EF7973F
+// LINT_TAG 97B15557ACB5F7764B7527815DD9934FB03EBB7F78634739069C30205C9250A6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let ncClosure = angular.module('ncclosure', [
         $stateProvider
             .state('app.nonconformance.ncclosure', {
                 "url":      '/ncclosure',
-                "template": '<ncclosure></ncclosure>'
+                "template": '<ncclosure></ncclosure>',
+                "params":   {
+                    "reverse": false
+                },
             });
     })
     .directive('ncclosure', ncClosureComponent)
