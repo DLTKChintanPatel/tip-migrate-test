@@ -1,4 +1,4 @@
-// LINT_TAG 5E4C95B146F07CFC4F3A947DC9C21FCA25A55E459A707248283547826A2365C9
+// LINT_TAG 9C41D99AE0D24415FF42C5AF455C2A40F30E5C840CB7DE7A15B409EECC5191EB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1405,13 +1405,11 @@ class ncDispositionController extends NonconformanceController {
                     this.ncDispositionService.saveNcDisposition(params).then(data => {
                         $log.info('Received: ', data);
                         let message = data.message;
-                        if (message) {
+                        if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                                 //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                                 this.displayErrorMessage(this.warningMessage);
-                            } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                                this.processChildNc();
                             } else {
                                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                                 this.displayErrorMessage(this.warningMessage);
@@ -1432,11 +1430,15 @@ class ncDispositionController extends NonconformanceController {
                                 }
                                 this.textLoadedSet.clear();
                                 this.investTextLoadedSet.clear();
-                                this.checkModifyNclineD();
-                                this.updateViews();
-                                setTimeout(function () {
-                                    self.dataLoading = false;
-                                }, 250);
+                                if (message == "FORCE_TO_CREATE_CHILD_NC") {
+                                    this.processChildNc();
+                                } else {
+                                    this.checkModifyNclineD();
+                                    this.updateViews();
+                                    setTimeout(function () {
+                                        self.dataLoading = false;
+                                    }, 250);
+                                } 
                                 resolve([]);
                             });
                         }

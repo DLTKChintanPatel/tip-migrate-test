@@ -1,4 +1,4 @@
-// LINT_TAG FB749D19A523EE87AB6E2BF26D2B989AEBFDEFB9BD3E3FA9F7E912031AB3B2B0
+// LINT_TAG 9F9AE60DB3B5533BCEF7335C1D118F5F838455A49E62FF982D6F55D56D160C8F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1916,7 +1916,7 @@ class DataService {
     }
 
     listPartCriticalities(params) {
-        return this.doPut('cm/listPartCriticalities', params);
+        return this.doPut('licm/stPartCriticalities', params);
     }
 
     saveOrUpdatePartCriticality(params) {
@@ -5292,6 +5292,10 @@ class DataService {
         return this.doPut("ac/getApprGrpRelationOverview", params);
     }
 
+    copyMenuItemAccess(params) {
+        return this.doPut("ac/copyMenuItemAccess", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -7792,6 +7796,14 @@ class DataService {
 
     massLockRecords(params) {
         return this.doPut("/performMassRecordLock", params, true);
+    }
+
+    getPopupCodeSetupData(params) {
+        return this.doPut("cm/getPopupCodeSetupData", params);
+    }
+
+    savePopupCodeSetupData(params) {
+        return this.doPut("cm/savePopupCodeSetupData", params);
     }
 
     static factory($q, $http, restService) {

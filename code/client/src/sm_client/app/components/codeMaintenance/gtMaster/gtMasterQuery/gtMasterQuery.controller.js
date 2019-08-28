@@ -1,36 +1,35 @@
-// LINT_TAG DB5DAF34001F2DC654618BD4AC592A7B647EC42F39F8F0D8846E01E07391927
+// LINT_TAG 62FBE435116ACA7E05C9227125498B561353EFFACAE1A655B9DBFA66186AEA9E
 'use strict';
 import $log from 'hlog';
-import GTMasterController from '../gtMaster.controller'
+import GTMasterController from '../gtMaster.controller';
 
 class GTMasterQueryController extends GTMasterController {
-    constructor(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterQueryService = gtMasterQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
+    }
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
             //category: this.domain.queryData.category,
             //categoryDesc: this.domain.queryData.categoryDesc,
             //status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            "businessUnit": this.userData.businessUnit,
+
         };
         this.listGTMaster( params )
             .then( data => {
@@ -51,7 +50,7 @@ class GTMasterQueryController extends GTMasterController {
         return this.dataService.listGTMaster(params).then(result => result.data);
     }
     navToListTab() {
-        this.$state.go('app.gtmaster.gtmastergridview'); 
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 }
 

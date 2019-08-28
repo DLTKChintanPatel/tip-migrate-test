@@ -1,4 +1,4 @@
-// LINT_TAG F3BE8EA4AFC7320E8B21185C25E991551A82B30ECF9F5B0EAD408AE9C998512C
+// LINT_TAG 31F2550C7D4701B4A900FAE91D8335140B691E03756D23B045054738911899B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -56,12 +56,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         if (!params) {
             params = {};
         }
-        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
-        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
-        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
-        params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
-        params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
-        params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+        // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
+        if (params.conditions.includes(':868,') || params.conditions.includes(':862,')) {
+            this.domain.queryCheckBoxData.waitingInspection = false;
+            this.domain.queryCheckBoxData.startedInspection = false;
+            this.domain.queryCheckBoxData.completedInspection = false;
+            this.domain.queryCheckBoxData.waitingSourceInspection = false;
+            this.domain.queryCheckBoxData.startedSourceInspection = false;
+            this.domain.queryCheckBoxData.completedSourceInspection = false;
+        } else {
+            params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+            params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+            params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+            params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
+            params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
+            params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+        }
         if ( this.domain.queryCheckBoxData.skippable ) {
             params.skippable = "T";
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
