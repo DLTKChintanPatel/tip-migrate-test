@@ -1,4 +1,4 @@
-// LINT_TAG 4F7829F4A04F3DAA8E3BBBE2C1343102731913E92B769C319DBFF63C1B78DCFB
+// LINT_TAG 3EDCDE7C6812B70B4B9A81A7959C87D0F32A6819E18BDF5F712704830E1F63F5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -285,8 +285,8 @@ class NcApprovalsController extends NonconformanceController {
 
     saveComments () {
         let coRecordParams = angular.copy( this.ncRecord );
-        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
-        coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
+        // coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
+        // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
         let descriptionMemoReqDto = {
             "ncsn":                this.ncRecord.ncsn,
             "approvalDescription": this.ncData.descriptionText,
