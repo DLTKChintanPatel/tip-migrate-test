@@ -1,4 +1,4 @@
-// LINT_TAG 310A428807962E1DAA5F2E9F6082684D84269BD7C4C88874ED9B0A0090CD3BC2
+// LINT_TAG 4CF2E9130982FE1B4A0E796C7FB11EF659C983FCDA48FBDC22309A8ABBE536DC
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -19,14 +19,16 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
 
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToGtTypeRelationGridData();
         }
         this.gtypeList = [];
-        this.getGtTypeList();
-        this.getStockRoomList();
+        let promise1 = this.getGtTypeList();
+        let promise2 = this.getStockRoomList();
+        Promise.all( [ promise1, promise2 ] ).then( () => {
+            this.gridListConfig = this.getListGridConfigs();
+        } );
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
@@ -409,7 +411,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getGTTypeList(params)
+        return this.dataService.getGTTypeList(params)
             .then( result => {
                 $log.info( 'Received: ', result );
                 if ( result.data.message ) {
@@ -425,7 +427,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.listStockRoom(params)
+        return this.dataService.listStockRoom(params)
             .then( result => {
                 $log.info( 'Received: ', result );
                 if ( result.data.message ) {
