@@ -1,0 +1,26 @@
+<div class=" white-bk" style="padding:20px">
+  <div class="row">
+    <div class="col-xs-12">
+      <tipgrid
+          gridcontainer="vm.gridAgentLogContainer"
+          gridconfig="vm.gridAgentLogConfig"
+          results="vm.agentLogList"
+          lang="vm.vari[0]">
+      </tipgrid>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 text-left">
+      <button class="btn btn-default"
+              ng-click="vm.changeEnableButton()"
+              ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
+              ng-disabled="vm.screenIsViewOnly"
+      >{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}</button>
+      <button class="btn btn-default"
+              ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus != 'Stopped'"
+              ng-attr-title="{{vm.vari[0].RUN_ONCE}}"
+              ng-click="vm.triggerRunOnce()"
+      >{{vm.vari[0].RUN_ONCE}}</button>
+    </div>
+  </div>
+</div>
