@@ -1,4 +1,4 @@
-// LINT_TAG D963271CD0D92EC33BEC38978BB5CB4D1EF2C46FDFCEC0200C0C0C994B679FA7
+// LINT_TAG F0823CBE81929CD6E5969AF276205F87055293DEB45D849F9041C76194CA77CE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -104,6 +104,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.skipDupRowValidation = false;
         this.newData = {} ;
         this.warningMessageOk = null;
+        this.llPartNumberChanged = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
@@ -815,7 +816,7 @@ class TcDetailController extends TraceableConfigurationController {
                         $('<div style="z-index: 1000;"/>').dxTextBox({
                             "value":          options.value,
                             "onValueChanged": (e) => {
-                                options.setValue(e.value);
+                                options.setValue(e.value.toUpperCase());
                             }
                         }).appendTo(container);
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
@@ -896,17 +897,24 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.onRowClick( e );
         };
         gridConfig.onRowUpdated = ( e ) => {
-            if ( !this.skipDupRowValidation ) {
-                let rowdata = {};
-                getGridInstance( this.tcLowerLevelGridContainer ).byKey( e.key ).then( result => {
-                    rowdata = result;
-                } );
-                if ( ( rowdata.llSerialNumber ) && ( rowdata.llSerialNumber.trim() ) ) { //JPC 8/2/16 ID#32909
-                    this.tcDetailService.checkDoubles( rowdata ).then( rtn =>{
-                        this.tcDetailService.checkDupCount( rtn, rowdata, this );
-                    } );
+            let rowdata = {};
+            getGridInstance( this.tcLowerLevelGridContainer ).byKey( e.key ).then( result => {
+                rowdata = result;
+                if (!this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
-            }
+                if (this.llPartNumberChanged) {
+                    this.tcDetailService.updateTraceByFields(rowdata).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llPartNumberChanged = false;
+                }
+            } );
         };
         gridConfig.onInitNewRow = ( e ) => {
             this.setNewRowValues(e);
@@ -2319,8 +2327,10 @@ class TcDetailController extends TraceableConfigurationController {
                     dataGrid.saveEditData().then(() => {
                         this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
                         this.lowerLevelToSet.isModified = true;
-                        // dataGrid.editRow(this.lowerLevelToSetRowIndex);
-                        dataGrid.repaint();
+                        this.tcDetailService.updateTraceByFields(this.lowerLevelToSet).then(() => {
+                            dataGrid.refresh();
+                            dataGrid.repaint();
+                        });
                     });
                 }
             }
@@ -2534,7 +2544,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.domain.partList.push({ "partNo": data.snUpperLevelList[0].ulPartNumber, "ulsn": data.snUpperLevelList[0].ulsn });
                     this.$timeout(() => {
-                        this.$state.go( "app.traceableconfiguration.tcdetail", {},  { "reload": 'app.traceableconfiguration.tcdetail' } );
+                        this.$state.go( "app.traceableconfiguration.tcdetail", { "reload": 'app.traceableconfiguration.tcdetail' } );
                     }, 0);
                 }
                 angular.element('#tcCreateModal').modal('hide');
