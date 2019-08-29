@@ -96,7 +96,7 @@ class MotdDetailController extends MotdController {
             }
         };
         delete params.motd.expireDateValue;
-        //params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
+        params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
