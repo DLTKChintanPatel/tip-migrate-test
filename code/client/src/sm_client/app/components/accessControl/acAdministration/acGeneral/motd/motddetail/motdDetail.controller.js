@@ -92,7 +92,7 @@ class MotdDetailController extends MotdController {
                 "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
                 "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
             }
         };
         delete params.motd.expireDateValue;
@@ -122,6 +122,7 @@ class MotdDetailController extends MotdController {
                 motd.appliesToSpr = motd.appliesToSpr == 'T' ? true : false;
                 motd.appliesToSfe = motd.appliesToSfe == 'T' ? true : false;
                 motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
+                motd.appliesToDmv = motd.appliesToDmv == 'T' ? true : false;
 
                 let index = this.domain.originalGridData.findIndex(row => row.GMotdPk == motd.GMotdPk);
                 if (index != -1) {

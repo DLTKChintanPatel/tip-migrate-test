@@ -7,6 +7,7 @@ class MotdController extends ComponentController {
     // constructor(name, dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
     constructor(name, motdService, dataService, $state, motdDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, motdDomain);
+        this.stateName = $state.current.name;
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = motdDomain;
@@ -104,6 +105,24 @@ class MotdController extends ComponentController {
 
     addMotd() {
         this.domain.selectedRow = {};
+        this.domain.selectedRow.readEveryLogin = false;
+        this.domain.selectedRow.appliesToAc = false;
+        this.domain.selectedRow.appliesToCa = false;
+        this.domain.selectedRow.appliesToGt = false;
+        this.domain.selectedRow.appliesToIp = false;
+        this.domain.selectedRow.appliesToNc = false;
+        this.domain.selectedRow.appliesToRi = false;
+        this.domain.selectedRow.appliesToSn = false;
+        this.domain.selectedRow.appliesToSpc = false;
+        this.domain.selectedRow.appliesToSr = false;
+        this.domain.selectedRow.appliesToAm = false;
+        this.domain.selectedRow.appliesToCh = false;
+        this.domain.selectedRow.appliesToTm = false;
+        this.domain.selectedRow.appliesToDm = false;
+        this.domain.selectedRow.appliesToSpr = false;
+        this.domain.selectedRow.appliesToSfe = false;
+        this.domain.selectedRow.dmvUnrestricted = false;
+        this.domain.selectedRow.appliesToDmv = false;
         this.domain.selectedRow.businessUnit = this.userData.businessUnit;
         this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
     }
@@ -145,7 +164,7 @@ class MotdController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            motd: {
+            "motd": {
                 ...this.domain.selectedRow
             }
         };
@@ -169,10 +188,13 @@ class MotdController extends ComponentController {
             this.domain.selectedRow = null;
         } else if (this.domain.currentRecordIndex == this.domain.currentMotdGridResults.length) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+            this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
+            //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+            this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
+        this.$state.go( this.stateName, {}, { "reload": this.stateName } );
     }
 
     saveChanges() {
