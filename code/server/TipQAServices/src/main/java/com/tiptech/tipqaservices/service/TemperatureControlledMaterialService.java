@@ -1,4 +1,4 @@
-// LINT_TAG 8B9B519AB9011E82F559919499AB502F30F12339485EFDA54E29CE06C49594AB
+// LINT_TAG 95C9B196369921BBF70EAFEE2B0FCE194C88C39758C23532D92F5200EEC60C3D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -471,20 +471,7 @@ public class TemperatureControlledMaterialService {
 
                 for(ImMaterialAllocationTransactionInDTO materialData : materialAllocationRecordData) {
                     ImMaterialAllocation materialAllocationRecord = new ImMaterialAllocation();
-                    materialAllocationRecord.setImMaterialAllocationPk(materialData.getImMaterialAllocationPk());
-                    materialAllocationRecord.setWorkOrder(materialData.getWorkOrder());
-                    materialAllocationRecord.setInventoryItemNumber(materialData.getInventoryItemNumber());
-                    materialAllocationRecord.setAllocationStatus(materialData.getAllocationStatus());
-                    materialAllocationRecord.setWhoModified(materialData.getWhoModified());
-                    materialAllocationRecord.setDateModified(materialData.getDateModified());
-                    materialAllocationRecord.setBusinessUnit(materialData.getBusinessUnit());
-                    materialAllocationRecord.setElementId(materialData.getElementId());
-                    materialAllocationRecord.setIsCured(materialData.getIsCured());
-                    materialAllocationRecord.setCureLoginId(materialData.getCureLoginId());
-                    materialAllocationRecord.setDateCured(materialData.getDateCured());
-                    materialAllocationRecord.setOvenAutoclave(materialData.getOvenAutoclave());
-                    materialAllocationRecord.setCoolerExpirationDate(materialData.getCoolerExpirationDate());
-                    materialAllocationRecord.setRemainingCoolerMinutes(materialData.getRemainingCoolerMinutes());
+                    BeanUtils.copyProperties(materialData, materialAllocationRecord);
 
                     if(materialData.getCoolerLifeMinutes() != null &&  materialData.getRemainingCoolerMinutes() != null) {
                         Date updatedCoolerExpirationDate = dateUtils.getCurrentDBDate();
