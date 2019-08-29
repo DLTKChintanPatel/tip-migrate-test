@@ -6627,6 +6627,10 @@ class DataService {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
 
+    saveRiTransactListFromNC(params) {
+        return this.doPut('ri/saveRiTransactListFromNC', params);
+    }
+
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
     }

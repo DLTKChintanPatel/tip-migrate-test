@@ -1,6 +1,7 @@
 // LINT_TAG 10A30AE5990904678BA5D6DBB4F7557579BE99DB65A7C495921E518DA28892
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -130,6 +131,9 @@ class NcIdentificationController extends NonconformanceController {
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
         // }
+        if (this.stateParams.isCreateFromOtherMod) {
+            this.handleIncomingDataFromOtherModule();
+        }
 
         $scope.$on('tip:logout', () => {
             $log.info("ncIdent tip:logout");
@@ -353,6 +357,8 @@ class NcIdentificationController extends NonconformanceController {
                     this.createAndUpdateNcSerialMasterList(this.dataService.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
+            } else if (this.stateParams.isCreateFromOtherMod) {
+                this.assignDatafromOtherModToNc();
             }
         }
         this.loadTraceBySerialGridData();
@@ -536,7 +542,7 @@ class NcIdentificationController extends NonconformanceController {
                     self.partInfo = null;
                 }
 
-                if (self.domain.isNcCreating && !self.serialsAlreadyAssigned) {
+                if (self.domain.isNcCreating && (!self.serialsAlreadyAssigned && !this.stateParams.isCreateFromOtherMod)) {
                     if (pprom) {
                         pprom.then( () => {
                             if (self.isSfeLinkedSerializedNc()) {
@@ -755,6 +761,10 @@ class NcIdentificationController extends NonconformanceController {
                                     super.ncDataWasSaved();
                                     if (this.domain.isShopFloorNc) {
                                         this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                                    } else {
+                                        if (this.stateParams.isCreateFromOtherMod) {
+                                            this.handleCreatedNcRecordFromOtherMods(this.ncRecord);
+                                        }
                                     }
                                 });
                             });
@@ -815,7 +825,9 @@ class NcIdentificationController extends NonconformanceController {
                     } else {
                         // this.domain.setNcType({});
                         super.ncDataWasSaved();
-                        super.navigateToPage('ncdiscrepancy');
+                        if (!this.stateParams.isCreateFromOtherMod) {
+                            super.navigateToPage('ncdiscrepancy');
+                        }
                     }
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
@@ -5443,6 +5455,285 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.workCenterDesc = "";
         }
+    }
+
+    // Handle creating NC from other mods
+
+    handleIncomingDataFromOtherModule() {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+                this.initializeDataToCreateNcFromRI();
+                break;
+            default:
+                break;
+        }
+    }
+
+    handleCreatedNcRecordFromOtherMods() {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+                this.handleCreatedNcRecordFromRI(this.ncRecord);
+                break;
+            default:
+                break;
+        }
+    }
+
+    initializeDataToCreateNcFromRI() {
+        this.domain.isNcCreating = true;
+        this.domain.isNcCreateInit = true;
+        this.domain.isNcUpdating = false;
+        this.domain.ncTypeModified = false;
+        if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
+            this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+        }
+        if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
+            $('#ncDisposition').hide();
+        }
+        this.domain.setSelectedListRow(null);
+        this.domain.clear();
+        this.domain.setNcType(this.stateParams.ncType);
+    }
+
+    assignDatafromOtherModToNc() {
+        switch (this.stateParams.fromModule) {
+            case "RI":
+                this.setRiDataToNc();
+                break;
+            default:
+                break;
+        }
+    }
+
+    setRiDataToNc() {
+        this.ncRecord = this.stateParams.ncDataInfo.ncRecordParams.nonconformance;
+        this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+        this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
+    }
+
+    handleCreatedNcRecordFromRI(ncRecord) {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveNcDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        this.createLinkedNcFromRICallback(ncRecord);
+                        // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+                    }
+                });
+        } else {
+            this.createLinkedNcFromRICallback(ncRecord);
+            // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+        }
+    }
+
+    getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
+        let ncLineItem = {
+            "attachmentGrp":              0,
+            "attachmentGrpInvestigation": 0,
+            "businessUnit":               businessUnit,
+            "canumber":                   "",
+            "causeCode":                  "",
+            "causeCodeDescription":       "",
+            "childDocNcsn":               0,
+            "complainCode":               "",
+            "defectCode":                 defectCode ? defectCode : '',
+            "defectCodeDescription":      "",
+            "defectLocation":             defectLocation ? defectLocation : '',
+            "defectQty":                  0,
+            "detailTaskPlanReq":          "F",
+            "dispPn":                     "",
+            "dispPnSn":                   "",
+            "disposition":                "",
+            "investigationMtsn":          0,
+            "isAttachmentRevised":        "F",
+            "isInvestAttachmentRevised":  "F",
+            "isInvestTextRevised":        ncInvestigation ? 'T' : 'F',
+            "isLetterDeleted":            "F",
+            "isPopupRevised":             "F",
+            "isTextRevised":              ncDesc ? 'T' : 'F',
+            "lineQty":                    0,
+            "loginid":                    null,
+            "modLinkFrom":                null,
+            "modLinkSn":                  0,
+            "ncDesc":                     ncDesc ? ncDesc : '',
+            "ncInvestigation":            ncInvestigation ? ncInvestigation : '',
+            "ncLetter":                   this.getLetterFromNumber(currentNumber),
+            "ncLetterOrd":                0,
+            "nclineMtsn":                 0,
+            "ncsn":                       ncsn,
+            "ndate":                      null,
+            "popupComplete":              "F",
+            "preDispCodeDescription":     "",
+            "processCode":                processCode ? processCode : '',
+            "processCodeDescription":     "",
+            "referenceDesignator":        null,
+            "revision":                   1
+        };
+        return ncLineItem;
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    createLinkedNcFromRICallback(ncRecord) {
+        let selectedFailedCriteria = this.stateParams.ncDataInfo.selectedFailedCriteria;
+        for (let criterion of selectedFailedCriteria) {
+            criterion.childNcsn = ncRecord.ncsn;
+        }
+        this.saveMultiRow(selectedFailedCriteria);
+        this.saveRiTransactForTraceable();
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    saveRiTransactForTraceable() {
+        let serialNumberArray = this.stateParams.ncDataInfo.ncRecordParams.serialMaster.map(row=> row.serialNumber);
+        let tranactList = this.stateParams.ncDataInfo.transactionList;
+        if (tranactList && tranactList.length > 0 ) {
+            let transListToSave =  [];
+            for (let transRec of  tranactList) {
+                if (serialNumberArray.indexOf(transRec.beginningSn) >= 0) {
+                    transRec.riNcsn = this.ncRecord.ncsn;
+                    transListToSave.push(transRec);
+                }
+            }
+            let parentRecord = this.stateParams.ncDataInfo.parentRecord;
+            let updateRiTransactList = {
+                "transactList": transListToSave,
+                "businessUnit": parentRecord.businessUnit,
+                "risn":         parentRecord.risn
+            };
+            this.dataService.saveRiTransactListFromNC(updateRiTransactList);
+        }
+    }
+
+    saveMultiRow(rowData) {
+        let parentRecord = this.stateParams.ncDataInfo.parentRecord;
+        let deferred = this.$q.defer();
+
+        if (!rowData || rowData.length == 0) {
+            deferred.resolve([]);
+            return deferred;
+        }
+
+        let saveInspectionRowRequestDTO = {
+            "risn":                 parentRecord.risn,
+            "businessUnit":         parentRecord.businessUnit,
+            "riCriteriaRecords":    [],
+            "userAcceptedWarnings": []
+        };
+        let saveChecks = {
+            "isNewCriteriaRow":             false,
+            "isNewMeasurement":             false,
+            "isTextRevised":                false,
+            "isBlankInstRevised":           false,
+            "isSuppressedCriteriaClearing": false
+        };
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                if (!rowData[i].isNewCriteriaRow) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if (!rowData[i].isNewMeasurement) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if (!rowData[i].isTextRevised) {
+                    rowData[i].isTextRevised = false;
+                }
+                if (!rowData[i].isBlankInstRevised) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if (!rowData[i].isSuppressedCriteriaClearing) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
+            }
+        }
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
+            }
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+
+        this.dataService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).then(data => {
+            let result = data.data;
+            if (!result.message) {
+                deferred.resolve(true);
+            }
+        });
+        return deferred.promise;
+    }
+
+    getNcRecordInfoAfterDescrpCreation() {
+        let reqParams = {
+            "ncnumber":       this.ncRecord.ncnumber,
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           this.ncRecord.ncsn,
+            "siteCode":       this.ncRecord.siteCode,
+            "supplierNumber": this.ncRecord.ncSupplier,
+            "securityGroups": this.userData.securityGroups
+        };
+
+        return this.ncIdentificationService.getNcRecord(reqParams)
+            .then(ncData => {
+                $log.info("getNcRecord: ", ncData);
+                if (ncData.message) {
+                    this.warningMessage = ncData.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    let self = this;
+                    if (this.ncRecord.ncsn) {
+                        this.domain.setNcData(ncData);
+                        this.ncData = this.domain.getNcData();
+                    }
+                    super.navigateToPage('ncdiscrepancy');
+                }
+            });
     }
 }
 

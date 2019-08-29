@@ -24,10 +24,13 @@ let ncIdentification = angular.module('ncIdentification', [
                 "url":      '/ncidentification',
                 "template": '<ncidentification></ncidentification>',
                 "params":   {
-                    "ncType":        null,   //Used on create of new NC
-                    "ncsn":          null,
-                    "stateToReturn": null,
-                    "reverse":       false
+                    "ncType":               null,   //Used on create of new NC
+                    "ncsn":                 null,
+                    "stateToReturn":        null,
+                    "reverse":              false,
+                    "isCreateFromOtherMod": false,
+                    "ncDataInfo":           null,
+                    "fromModule":           null
                 },
             });
     })

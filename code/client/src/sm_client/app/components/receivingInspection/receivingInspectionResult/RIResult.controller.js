@@ -1127,7 +1127,9 @@ class RIResultController extends ReceivingInspectionController {
             }) : null,
             "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":                mrbSerials && mrbSerials.length > 0,
-            "selectLinesNotSerialNumbers": true
+            "selectLinesNotSerialNumbers": true,
+            "selectedFailedCriteria":      this.selectedFailedCriteria,
+            "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
         openLinkedNcCreationPrompt(this, params);
     }
@@ -1167,6 +1169,28 @@ class RIResultController extends ReceivingInspectionController {
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
         this.valueChanged();
+    }
+
+    initializeRiIdentificationFields() {
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        return this.dataService.getRIIdent(params).then(data => {
+            $log.info("getRIIdent results: ", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningMessRiIdent').modal('show');
+            } else {
+                this.formatDate(data.data.riRecord);
+                this.domain.riIdentRec = data.data;
+                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+            }
+        });
+    }
+
+    formatDate(riRecord) {
+        riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+        riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
     }
 }
 

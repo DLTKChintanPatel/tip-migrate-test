@@ -34,6 +34,8 @@ class LinkedNcCreationPromptController {
         this.defaultLine = params.defaultLine;
         this.isSerialized = params.isSerialized;
         this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
+        this.selectedFailedCriteria = params.selectedFailedCriteria;
+        this.transactionList = params.transactionList;
     }
 
     isNullOrEmpty(field) {
@@ -152,7 +154,7 @@ class LinkedNcCreationPromptController {
 
     createNcWithNcType(ncType) {
         //Return if no parentRecordSelected
-        let params = {
+        let ncRecordParams = {
             "loginId":                 this.userData.loginId,
             "isLotControlled":         false,
             "isNcCreating":            true,
@@ -212,21 +214,35 @@ class LinkedNcCreationPromptController {
             },
             "serialMaster": this.isSerialized ? this.generateSerialList() : []
         };
-        this.dataService.saveNcIdentification(params).then(data => {
-            $log.info("saveNcIdentification result: ", data);
-            data = data.data;
-            if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
-                this.handleCreatedNcRecord(data.nonconformance);
-            } else {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (this.warningMessage) {
-                    angular.element('#warningMessLinedNcCreate').modal('show');
-                } else {
-                    this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
-                    angular.element('#warningMessLinedNcCreate').modal('show');
-                }
-            }
-        });
+
+        let ncDataInfo = {
+            "ncRecordParams":              ncRecordParams,
+            "parentLines":                 this.parentLines,
+            "selectedLetters":             this.selectedLetters,
+            "letterFieldName":             this.letterFieldName,
+            "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
+            "selectedFailedCriteria":      this.selectedFailedCriteria,
+            "parentRecord":                this.parentRecord,
+            "transactionList":             this.transactionList
+        };
+        this.$timeout(() => {
+            this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+        }, 0);
+        // this.dataService.saveNcIdentification(params).then(data => {
+        //     $log.info("saveNcIdentification result: ", data);
+        //     data = data.data;
+        //     if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
+        //         this.handleCreatedNcRecord(data.nonconformance);
+        //     } else {
+        //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        //         if (this.warningMessage) {
+        //             angular.element('#warningMessLinedNcCreate').modal('show');
+        //         } else {
+        //             this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
+        //             angular.element('#warningMessLinedNcCreate').modal('show');
+        //         }
+        //     }
+        // });
     }
 
     generateSerialList() {

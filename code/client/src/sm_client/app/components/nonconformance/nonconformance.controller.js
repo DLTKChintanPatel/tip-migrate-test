@@ -1665,12 +1665,13 @@ class NonconformanceController extends ComponentController {
     }
 
     onDoneClick() {
+        let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
-            let params = {};
+            let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
         } else if (this.domain.stateToReturn) {
-            let params = {};
+            let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
