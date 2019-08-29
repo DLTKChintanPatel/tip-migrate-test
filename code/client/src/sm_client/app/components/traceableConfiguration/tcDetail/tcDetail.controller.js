@@ -1,4 +1,4 @@
-// LINT_TAG F0823CBE81929CD6E5969AF276205F87055293DEB45D849F9041C76194CA77CE
+// LINT_TAG 6BAA9F0CC9B802E1E4AE6D949A1A333A2739B62517F259E2EB3ED65F6A8C3672
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -814,6 +814,7 @@ class TcDetailController extends TraceableConfigurationController {
                     col.editCellTemplate = (container, options) => {
                         container.empty();
                         $('<div style="z-index: 1000;"/>').dxTextBox({
+                            "inputAttr":      { 'style': 'text-transform: uppercase' },
                             "value":          options.value,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value.toUpperCase());
