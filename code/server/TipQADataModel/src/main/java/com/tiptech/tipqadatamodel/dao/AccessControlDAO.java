@@ -1,4 +1,4 @@
-// LINT_TAG 2BEBC08AE985C40A304895C596610F897027AF1C750F09E2AE48A5D364106B81
+// LINT_TAG 77E7C9E2B1F450BE2B0DA4E4A063F8BEA526C49D0A3987FEA4234903AB690FE7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -1890,6 +1891,12 @@ public class AccessControlDAO extends BaseDAO {
     public boolean saveOrUpdateMotd(GMotd motd, boolean isDelete) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
+        
+        ZNextId zNextId = null;
+        if(motd.getMotdSn() == 0){
+            zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
+            motd.setMotdSn(zNextId.getNextId());
+        }
         boolean isSuccess = false;
         try{
             transaction = session.beginTransaction();
