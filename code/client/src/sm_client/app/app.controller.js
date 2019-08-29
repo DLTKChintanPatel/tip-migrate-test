@@ -1,10 +1,11 @@
-// LINT_TAG E0B7BEC2B8B06A925F14B14DA183DFFD6F2CCCC9A57F52247AB1976F78BDC058
+// LINT_TAG D0B7FE744609B7A7B1E98D584B6F612FE5E9926ACBAED52928B8F4F196330E43
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
+import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
 import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
@@ -28,6 +29,7 @@ class AppController extends ComponentController {
         var self = this;
         this.megaMenuItem = {};
         this.openItemsArray = [];
+        this.openedModules = [];
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
@@ -254,6 +256,7 @@ class AppController extends ComponentController {
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
             //assign the "from" parameter to something
             console.log('toState ' + toState);
+            self.checkMotd(toState, fromState);
             self.modifyOpenItemsArray( toState );
         });
 
@@ -399,6 +402,7 @@ class AppController extends ComponentController {
                 } else {
                     this.dataService.getUser().setUserData(result.data);
                     console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
+                    this.openedModules = [];
                     this.userData = this.dataService.getUser().getUserData();
                     super.updateUserData(this.newBU);
                     angular.element("#selectBU").modal("hide");
@@ -4349,6 +4353,149 @@ class AppController extends ComponentController {
             return (obj.name === moduleName && obj.enabled);
         });
         return moduleEnabled;
+    }
+
+    checkMotd(toState, fromState) {
+        //get Message of the day total list
+        let modList = [];
+        if (this.userData == undefined) {
+            modList = this.dataService.getUser().getUserData().motdList;
+        } else {
+            modList = this.userData.motdList;
+        }
+
+        // extract list of going to state
+        if (toState.name == "app.dashboard") {
+            if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
+                modList = modList.filter(row => row.readEveryLogin === "T");
+                this.openedModules.push("DASH");
+            } else {
+                modList = [];
+            }
+        } else if (toState.name == "app.documentviewer.documentviewerquery") {
+            if ((this.openedModules.filter(row => row === "DM_VIEWER")).length == 0) {
+                modList = modList.filter(row => row.appliesToDmv === "T");
+                this.openedModules.push("DM_VIEWER");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getAccessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "AC")).length == 0) {
+                modList = modList.filter(row => row.appliesToAc === "T");
+                this.openedModules.push("AC");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getAuditManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "AM")).length == 0) {
+                modList = modList.filter(row => row.appliesToAm === "T");
+                this.openedModules.push("AM");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "CA")).length == 0) {
+                modList = modList.filter(row => row.appliesToCa === "T");
+                this.openedModules.push("CA");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getComplaintHandling(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "CH")).length == 0) {
+                modList = modList.filter(row => row.appliesToCh === "T");
+                this.openedModules.push("CH");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getDocumentManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "DM")).length == 0) {
+                modList = modList.filter(row => row.appliesToDm === "T");
+                this.openedModules.push("DM");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "GT")).length == 0) {
+                modList = modList.filter(row => row.appliesToGt === "T");
+                this.openedModules.push("GT");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getInProcessInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "IP")).length == 0) {
+                modList = modList.filter(row => row.appliesToIp === "T");
+                this.openedModules.push("IP");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getNonconformance(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "NC")).length == 0) {
+                modList = modList.filter(row => row.appliesToNc === "T");
+                this.openedModules.push("NC");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getReceivingInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "RI")).length == 0) {
+                modList = modList.filter(row => row.appliesToRi === "T");
+                this.openedModules.push("RI");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
+                modList = modList.filter(row => row.appliesToSfe === "T");
+                this.openedModules.push("SFE");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "SN")).length == 0) {
+                modList = modList.filter(row => row.appliesToSn === "T");
+                this.openedModules.push("SN");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "SPC")).length == 0) {
+                modList = modList.filter(row => row.appliesToSpc === "T");
+                this.openedModules.push("SPC");
+            } else {
+                modList = [];
+            }
+        // } else if ((this.buildFavoritesMenu(this.(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        //     if ((this.openedModules.filter(row => row === "SPR")).length == 0) {
+        //         modList = modList.filter(row => row.appliesToSpr === "T");
+        //         this.openedModules.push("SPR");
+        //     } else {
+        //         modList = [];
+        //     }
+        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "SR")).length == 0) {
+                modList = modList.filter(row => row.appliesToSr === "T");
+                this.openedModules.push("SR");
+            } else {
+                modList = [];
+            }
+        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "TM")).length == 0) {
+                modList = modList.filter(row => row.appliesToTm === "T");
+                this.openedModules.push("TM");
+            } else {
+                modList = [];
+            }
+        } else {
+            modList = [];
+        }
+
+        //if list still exists desplay
+        if (modList.length > 0) {
+            this.motdPopUpLoaded = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                angular.element('#popMotdModal').modal('show');
+                popTheMotdPopUp(this, modList);
+            }, 0);
+        }
     }
 }
 
