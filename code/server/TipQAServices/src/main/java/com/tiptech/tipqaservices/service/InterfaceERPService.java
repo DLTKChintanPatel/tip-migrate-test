@@ -1,4 +1,4 @@
-// LINT_TAG 2982E624F08BFA7A4C37C3FFC6035B4A5568003440AE9AFA0302D3B1BA14C890
+// LINT_TAG 79D706803F9E867B923247F8F4895D77CCEFD34D15568AA2AD66580D5017CDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,12 +65,6 @@ public class InterfaceERPService extends BaseBackgroundService {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType(), request.getInterfaceType());
 
-
-        boolean canOpenHostConnection = tryToConnectHost(agentInfo);
-
-        if (!canOpenHostConnection) {
-            return false;
-        }
 
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
@@ -218,6 +212,12 @@ public class InterfaceERPService extends BaseBackgroundService {
         GAgentStatus status = null;
 
         try {
+
+            boolean canOpenHostConnection = tryToConnectHost(agentInfo);
+            if (!canOpenHostConnection) {
+                return false;
+            }
+
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
             InterfaceAgentOptions agentOptions;
             agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;

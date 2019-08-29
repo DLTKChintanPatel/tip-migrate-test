@@ -1,4 +1,4 @@
-// LINT_TAG A0652B41E116F6808101F5438E8B1B2EE8F0793DB630984377900E894DBB8143
+// LINT_TAG 82308C98F8B8A86A0D84B469BE95A9CA7D7D53859652DC4D35C9CC08835E076D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,13 +13,16 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 
@@ -51,28 +54,68 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
+        String tableName = agentInfo.getAgentOptions().riRoutingsOptions.tableName;
+
         if ("F".equals(businessUnit.getActivateOutboundPoRouting())) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Create Outbound Purchase Detail Routing Records not enabled in AC\\Admin\\Product Setup\\Business Unit", logs);
             return false;
         }
 
-        evaluatePoDetailsForRoutingCron(businessUnit);
+        evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs);
 
         return true;
     }
 
-    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit) {
-        List<Object[]> poDetailList = getPoDetailsForRoutingCron(businessUnit);
+    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
+        Transaction tx = null;
+        Session session = null;
+        int poDetailProcessCount = 0;
 
-        for (Object[] element : poDetailList) {
-            addRowsInTable(element);
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            List<Object[]> poDetailList = getPoDetailsForRoutingCron(businessUnit, session);
+
+            for (Object[] element : poDetailList) {
+                String businessUnitName = (String) element[0];
+                String poNumber = (String) element[1];
+                Long poLine = ((BigDecimal) element[2]).longValue();
+                String partNumber = (String) element[3];
+                String partRevision = (String) element[4];
+                String poLineStatus = (String) element[8];
+                String insRequired = (String) element[9];
+                String routeCodeSn = (String) element[12];
+                Long transId = ((BigDecimal) element[35]).longValue();;
+                String partGroup = (String) element[37];
+
+
+                Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
+                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+
+                if (response) {
+                    poDetailProcessCount++;
+                }
+
+                updateRiRoutingsTransTmp(transId, businessUnitName, session);
+
+            }
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + poDetailProcessCount +" Purchase Detail records", logs);
+            session.close();
         }
-
-
 
     }
 
-    private List<Object[]> getPoDetailsForRoutingCron(GBusinessUnit businessUnit) {
+    private List<Object[]> getPoDetailsForRoutingCron(GBusinessUnit businessUnit, Session session) throws Exception {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT rp.*,  rr.trans_id, gi.COMM_REF_NUM, gi.PART_GROUP ");
@@ -89,7 +132,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         sql.append(" and rp.business_unit = rr.business_unit ");
         sql.append(" and rp.R_STATUS = 'A'; ");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
@@ -99,9 +141,56 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return poDetailList;
     }
 
-    private Boolean addRowsInTable(Object element) {
-        logger.debug(element);
+    private Boolean addRowsInTable(String tableName, String businessUnit, String poNumber, Long poLine, String poLineStatus, String routeCodeSn,
+                                   String partNumber, String partRevision, String partGroup, String insRequired, Session session,
+                                   long logId, List<AgentLogDTO> logs) throws Exception {
+
+        try {
+            StringBuilder sb = new StringBuilder(2000);
+            sb.append(" INSERT INTO " + tableName + " ( \n" +
+                    "   BUSINESS_UNIT, PO_NUMBER, PO_LINE, PO_LINE_STATUS, ROUTE_CODE_SN, PART_NUMBER, PART_REVISION, PART_GROUP, INSP_REQUIRED  \n" +
+                    "      ) values (  \n" +
+                    "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
+
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+
+
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("PO_NUMBER", poNumber);
+            query.setParameter("PO_LINE", poLine);
+            query.setParameter("PO_LINE_STATUS", poLineStatus);
+            query.setParameter("ROUTE_CODE_SN", routeCodeSn);
+            query.setParameter("PART_NUMBER", partNumber);
+            query.setParameter("PART_REVISION", partRevision);
+            query.setParameter("PART_GROUP", partGroup);
+            query.setParameter("INSP_REQUIRED", insRequired);
+            query.executeUpdate();
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs);
+            return false;
+        }
         return true;
     }
 
+    private void updateRiRoutingsTransTmp(Long transId, String businessUnit, Session session) {
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" UPDATE RI_ROUTINGS_TRANS_TMP \n" +
+                "   SET R_STATUS = :R_STATUS  \n" +
+                "   WHERE TRANS_ID = :TRANS_ID AND BUSINESS_UNIT = :BUSINESS_UNIT ");
+
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("TRANS_ID", transId);
+        query.setParameter("R_STATUS", "D");
+        query.executeUpdate();
+    }
 }
