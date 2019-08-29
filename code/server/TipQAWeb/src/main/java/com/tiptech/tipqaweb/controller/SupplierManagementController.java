@@ -389,6 +389,22 @@ public class SupplierManagementController {
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
-}
+        }
+    }
+    
+    @RequestMapping(value = "/getPurchasingDetailForByReceiver", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetailForByReceiver(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }
