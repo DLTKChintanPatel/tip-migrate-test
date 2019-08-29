@@ -6,10 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiFirstRcptHist;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
@@ -23,6 +26,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
@@ -35,6 +39,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -855,5 +860,132 @@ public class RiMasterDAO extends BaseDAO {
        }
        return riSkipLotHist;
     }
+    public List<RiMaster> getRiMasterListByBu(Session session, String businessUnit) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
+        Root<RiMaster> root = criteria.from(RiMaster.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), businessUnit)
+        );
+        List<RiMaster> list = session.createQuery(criteria).getResultList();
+        return list;
+    }
     
+    public void addPredicatesToFetchRiRecordFromRiMaster(Root root, CriteriaBuilder builder, RiSetup riSetup, RiMaster riMaster, List<Predicate> predicates) {
+        boolean queryByPartNumber = "SMB".contains(riSetup.getAutoSampKeyRel());
+        boolean queryByManufacturer = "MBO".contains(riSetup.getAutoSampKeyRel());
+        boolean queryBySupplierSite = "SBF".contains(riSetup.getAutoSampKeyRel());
+        boolean queryByPartFamily = "F".equals(riSetup.getAutoSampKeyRel());
+//        String excludePn = "O".equals(riSetup.getAutoSampKeyRel())
+//                ? riSetup.getExcludePn()
+//                : "";
+
+        predicates.add(builder.equal(root.get("businessUnit"),riMaster.getBusinessUnit()));
+        
+        if(queryByPartNumber && !isNullorEmpty(riMaster.getPartNumber())) {
+            predicates.add(builder.equal(root.get("partNumber"), riMaster.getPartNumber()));
+        }
+        
+        if(queryByManufacturer && !isNullorEmpty(riMaster.getManufacturer())) {
+            predicates.add(builder.equal(root.get("manufacturer"), riMaster.getManufacturer()));
+        }
+        
+        if(queryBySupplierSite && !isNullorEmpty(riMaster.getSupplier())) {
+            predicates.add(builder.equal(root.get("supplier"), riMaster.getSupplier()));
+        }
+        
+        if(queryBySupplierSite && !isNullorEmpty(riMaster.getSiteCode())) {
+            predicates.add(builder.equal(root.get("siteCode"), riMaster.getSiteCode()));
+        }
+        
+        if(queryByPartFamily && !isNullorEmpty(riMaster.getPartFamily())) {
+            predicates.add(builder.equal(root.get("partFamily"), riMaster.getPartFamily()));
+        }
+        
+//        if(!isNullorEmpty(excludePn)) {
+//            predicates.add(builder.notLike(root.get("partNumber"), "%"+excludePn));
+//        }
+    }
+    
+    public List<RiRecord> getRiRecordListForRiMaster(RiMaster riMaster, RiSetup riSetup, boolean activeOnly) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+        List<Predicate> predicates = new ArrayList<>();
+        
+        addPredicatesToFetchRiRecordFromRiMaster(root, builder, riSetup, riMaster, predicates);
+        
+        if(activeOnly) {
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiRecord> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+    
+    public List<Nonconform> getNcListForRiMaster(RiMaster riMaster, RiSetup riSetup) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Nonconform> criteria = builder.createQuery(Nonconform.class);
+        Root<Nonconform> root = criteria.from(Nonconform.class);
+        
+        boolean queryByPartNumber = "SMB".contains(riSetup.getAutoSampKeyRel());
+        boolean queryByManufacturer = "MBO".contains(riSetup.getAutoSampKeyRel());
+        boolean queryBySupplierSite = "SBF".contains(riSetup.getAutoSampKeyRel());
+        boolean queryByPartFamily = "F".equals(riSetup.getAutoSampKeyRel());
+//        String excludePn = "O".equals(riSetup.getAutoSampKeyRel())
+//                ? riSetup.getExcludePn()
+//                : "";
+        
+        final List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"),riMaster.getBusinessUnit()));
+        
+        if(queryByPartNumber && !isNullorEmpty(riMaster.getPartNumber())) {
+            predicates.add(builder.equal(root.get("ncPn"), riMaster.getPartNumber()));
+        }
+        
+        if(queryByManufacturer && !isNullorEmpty(riMaster.getManufacturer())) {
+            predicates.add(builder.equal(root.get("manufacturer"), riMaster.getManufacturer()));
+        }
+        
+        if(queryBySupplierSite && !isNullorEmpty(riMaster.getSupplier())) {
+            predicates.add(builder.equal(root.get("ncSupplier"), riMaster.getSupplier()));
+        }
+        
+        if(queryBySupplierSite && !isNullorEmpty(riMaster.getSiteCode())) {
+            predicates.add(builder.equal(root.get("siteCode"), riMaster.getSiteCode()));
+        }
+        
+        if(queryByPartFamily && !isNullorEmpty(riMaster.getPartFamily())) {
+            predicates.add(builder.equal(root.get("partFamily"), riMaster.getPartFamily()));
+        }
+        
+//        if(!isNullorEmpty(excludePn)) {
+//            predicates.add(builder.notLike(root.get("ncPn"), "%"+excludePn));
+//        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<Nonconform> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+    
+    public void saveOrUpdateRiSampLevel(RiSampLevel sampleRecord) {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+            RiSampLevelHist hist = new RiSampLevelHist();
+            BeanUtils.copyProperties(sampleRecord, hist);
+            session.saveOrUpdate(sampleRecord);
+            session.save(hist);
+        } catch (Exception e) {
+            throw e;
+        }
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2A972B25A62FDE23BA3D605522B19B112C38E9EF60CF36978FB9C5F2798064AE
+// LINT_TAG AC28303AAE4351B485EA536FD371392B9F97547D2311F3075617CDEEEF22A2B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,28 @@ public class InterfaceCronsService extends InterfaceERPService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+        }
+
+        return response;
+    }
+    
+    @Override
+    Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "AUTOSAMP";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentAutoSamp(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Auto Sampling");
         }
 
         return response;
