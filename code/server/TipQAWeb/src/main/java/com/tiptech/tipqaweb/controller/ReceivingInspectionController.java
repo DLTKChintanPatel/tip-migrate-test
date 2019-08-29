@@ -994,4 +994,17 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ri/saveRiTransactListFromNC", method = RequestMethod.PUT)
+    public BaseDTO saveRiTransactListFromNC (@RequestBody RITransactListRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = receivingInspectionService.saveRiTransactListFromNC(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new BaseDTO();
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
 }
