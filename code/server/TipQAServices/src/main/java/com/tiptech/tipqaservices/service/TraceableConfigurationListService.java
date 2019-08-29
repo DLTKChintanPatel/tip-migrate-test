@@ -1,4 +1,4 @@
-// LINT_TAG EDF68DD7559897C464306D32D39EEAF30D292E2BB88B93B5DC2FB055DE4E7FA9
+// LINT_TAG 3DD40010B60E803D8A025E5B8C7E4974F661FC96A776630208178213CE54A7C0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2521,7 +2521,7 @@ public class TraceableConfigurationListService {
         }
 
         List<SnUpperLevel> snUpperList = null;
-        if(isNullorEmpty(requestDTO.getUlSerialNumber())) {
+        if(isNullorEmpty(requestDTO.getUlSerialNumber()) && isNullorEmpty(requestDTO.getUlPartNumber())) {
             snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(requestDTO.getWorkOrder(), requestDTO.getUlReceiverNumber(), requestDTO.getUlLotCode(), requestDTO.getUlHeatCode(), requestDTO.getUlDateCode(), requestDTO.getUlTraceCode(), businessUnit, null, null);
             if(snUpperList != null && snUpperList.size() > 0) {
                 errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012

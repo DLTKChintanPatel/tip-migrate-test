@@ -1,4 +1,4 @@
-// LINT_TAG AEA18527D05D8FEFE791E243C21259F6A870DA50DB3161763B78DA2F2DC94CBF
+// LINT_TAG 77E7C9E2B1F450BE2B0DA4E4A063F8BEA526C49D0A3987FEA4234903AB690FE7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -1877,9 +1878,25 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
     
+    public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", expireDate));
+        List<GMotd> response = cr.list();
+        return response;
+    }
+    
+    
     public boolean saveOrUpdateMotd(GMotd motd, boolean isDelete) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
+        
+        ZNextId zNextId = null;
+        if(motd.getMotdSn() == 0){
+            zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
+            motd.setMotdSn(zNextId.getNextId());
+        }
         boolean isSuccess = false;
         try{
             transaction = session.beginTransaction();

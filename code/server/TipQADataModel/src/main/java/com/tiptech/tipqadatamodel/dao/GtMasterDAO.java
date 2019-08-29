@@ -1,4 +1,4 @@
-// LINT_TAG 49DD119E6F26E033AAF3F00DADCE7E86BA4129D683F3A280D7B92474EC7E75C
+// LINT_TAG B9D99E77FF97749B0B4DECAC2CCA47BB4F871E2A69C7BE6C68E65ADD65340303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,9 +398,8 @@ public class GtMasterDAO extends BaseDAO {
         } else {
             session.update(gtMaster);
         }
-        String[] excluded = {"gtMasterPk"};
         GtMasterHist gtMasterHist = new GtMasterHist();
-        PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
+        PropertyHelper.copyProperties(gtMaster, gtMasterHist);
         session.save(gtMasterHist);
     }
     
