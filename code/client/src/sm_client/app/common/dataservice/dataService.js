@@ -7794,6 +7794,10 @@ class DataService {
         return this.doPut("nc/updateNcTraceQty", params);
     }
 
+    getPurchasingDetailForByReceiver(params) {
+        return this.doPut('/getPurchasingDetailForByReceiver', params);
+    }
+
     perfromNcMassReassCommUpdate(params) {
         return this.doPut("cm/performMassReassCommForNcCa", params);
     }

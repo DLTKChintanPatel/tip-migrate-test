@@ -990,6 +990,10 @@ class NonconformanceController extends ComponentController {
         return this.domain.getReassignEnabled();
     }
 
+    isPurchasingDetailEnabled() {
+        return this.domain.getPwadmin() && this.domain.getPwadmin().allowViewPurchDetailsBtn == 'T';
+    }
+
     reassignNcPrompt() {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
@@ -3318,6 +3322,116 @@ class NonconformanceController extends ComponentController {
             return false;
         }
         return false;
+    }
+
+    // Getting Purchasing Detail data
+
+    getPurchasingDetailInfo() {
+        if (this.ncRecord && this.ncRecord.ncRecNum) {
+            let params = {
+                "businessUnit":   this.ncRecord.businessUnit,
+                "receiverNumber": this.ncRecord.ncRecNum
+            };
+            this.dataService.getPurchasingDetailForByReceiver(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][message] || message;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    this.purchasingDetailsData = data.data.receipts || [];
+                    angular.element("#purchasingDetailModal").modal("show");
+                    this.loadPurchasingDetailGrid();
+                }
+            });
+        }
+    }
+
+    loadPurchasingDetailGrid() {
+        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER;
+        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
+        this.puchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
+    }
+
+    getPuchasingDetailGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getReceiptsGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig.height = 300;
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.puchasingDetailGridContainer, this.purchasingDetailGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.puchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.vari[0]);
+        return gridConfig;
+    }
+
+    getReceiptsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateReceived',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionType',
+                "caption":   lang.TRANSACTION_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poDistributionId',
+                "caption":   lang.PO_DISTRIBUTION_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectId',
+                "caption":   lang.PROJECT_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskId',
+                "caption":   lang.TASK_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang.LOT_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOrdered',
+                "caption":   lang.QUANTITY_ORDERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDelivered',
+                "caption":   lang.QUANTITY_DELIVERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyCancelled',
+                "caption":   lang.QUANTITY_CANCELED,
+            }
+        ];
+        return columns;
     }
 }
 

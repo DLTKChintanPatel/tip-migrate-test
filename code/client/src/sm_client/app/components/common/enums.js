@@ -1133,6 +1133,10 @@ class Enums {
 
         // Select BOM part revision container
         this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
+
+        // Puchasing details for NC
+        this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME = "purchasingDetailGenericName";
+        this.PURCHASING_DETAILS_FOR_NC_CONTAINER = "purchasingDetailGridContainer";
     }
 }
 
