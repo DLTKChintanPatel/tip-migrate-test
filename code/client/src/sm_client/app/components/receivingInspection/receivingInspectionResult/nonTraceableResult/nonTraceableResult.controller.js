@@ -21,6 +21,7 @@ class NonTraceableResultController extends RIResultController {
         this.$state = $state;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
+        this.$stateParams = $stateParams;
         this.nonTraceableResultService = nonTraceableResultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
@@ -37,7 +38,13 @@ class NonTraceableResultController extends RIResultController {
                 this.$state.go('app.receivinginspection.traceableresult');
             }
         });
-        this.loadGridData();
+        if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
+            this.initializeRiIdentificationFields().then(() =>{
+                this.loadGridData(this);
+            });
+        } else {
+            this.loadGridData();
+        }
     }
 
     cancelChanges() {

@@ -9,7 +9,7 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 
 let RINonTraceableResult = angular.module('RINonTraceableResult', [
-	'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
@@ -18,11 +18,14 @@ let RINonTraceableResult = angular.module('RINonTraceableResult', [
 
         $stateProvider
             .state('app.receivinginspection.nontraceableresult', {
-                url: '/nontraceableresult',
-                template: '<nontraceableresult></nontraceableresult>'
+                "url":      '/nontraceableresult',
+                "template": '<nontraceableresult></nontraceableresult>',
+                "params": {
+                    "ncsn": null,
+                },
             });
     })
-.directive('nontraceableresult', nonTraceableResultComponent)
-.factory('nonTraceableResultService', nonTraceableResultService.factory);
+    .directive('nontraceableresult', nonTraceableResultComponent)
+    .factory('nonTraceableResultService', nonTraceableResultService.factory);
 
 export default RINonTraceableResult;
