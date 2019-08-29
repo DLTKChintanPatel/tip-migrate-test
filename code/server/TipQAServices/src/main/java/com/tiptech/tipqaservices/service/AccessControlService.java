@@ -1,4 +1,4 @@
-// LINT_TAG 5A83903EC15FD0C1595CD74C1B978AE273F65F1CE875E19BD5F14538147B9C88
+// LINT_TAG 2FF85B8ABEC75B68F1AFB0D773E79CEF8E3A89C1B13911D4ABFD5BA43CA928AC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1131,7 +1131,9 @@ public class AccessControlService {
             if(motd.isCommentsUpdated()){
                 motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
             }
-            response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
+            motd = accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete);
+            motd = accessControlDAO.getMotd(motd.getMotdSn(), motd.getBusinessUnit());
+            //response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
             response.setMotd(motd);
         }
         return response;
