@@ -1,4 +1,4 @@
-// LINT_TAG 77E7C9E2B1F450BE2B0DA4E4A063F8BEA526C49D0A3987FEA4234903AB690FE7
+// LINT_TAG EE416E79C8815D551B9D0FEFE1223ECE264D19B0AB83BF086D22A663B0145755
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1888,7 +1888,7 @@ public class AccessControlDAO extends BaseDAO {
     }
     
     
-    public boolean saveOrUpdateMotd(GMotd motd, boolean isDelete) {
+    public GMotd saveOrUpdateMotd(GMotd motd, boolean isDelete) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         
@@ -1897,7 +1897,7 @@ public class AccessControlDAO extends BaseDAO {
             zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
             motd.setMotdSn(zNextId.getNextId());
         }
-        boolean isSuccess = false;
+        //boolean isSuccess = false;
         try{
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -1909,17 +1909,26 @@ public class AccessControlDAO extends BaseDAO {
             
             transaction.commit();
             session.close();
-            isSuccess = true;
+            //isSuccess = true;
         } catch(Exception e) {
             if(transaction != null) {
                 transaction.rollback();
             }
             session.close();
-            isSuccess = false;
+            //isSuccess = false;
             throw e;
         }
         
-        return isSuccess;
+        return motd;
+    }
+    
+    public GMotd getMotd(long sn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdSn", sn));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
     }
     
     public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {
