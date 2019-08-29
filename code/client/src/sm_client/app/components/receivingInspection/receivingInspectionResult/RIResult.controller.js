@@ -1,4 +1,4 @@
-// LINT_TAG A7648499F56BFE8244E41A2D6A5EC052D47EB2CF7D893629FAF5B72DE3101FC0
+// LINT_TAG 8B2420FEBA847D364ABE5220BCB148CAA12ED742B30402C22849D01EE1184271
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1020,7 +1020,11 @@ class RIResultController extends ReceivingInspectionController {
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             angular.element('#adjustQtysModal').modal('show');
         } else if (mrbSerials.length > 0) {
-            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, mrbSerials.length);
+            let ncQty = 0;
+            for (let row in mrbSerials) {
+                ncQty += mrbSerials[row].qtySn;
+            }
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, ncQty);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
@@ -1127,11 +1131,25 @@ class RIResultController extends ReceivingInspectionController {
             }) : null,
             "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":                mrbSerials && mrbSerials.length > 0,
+            "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
         openLinkedNcCreationPrompt(this, params);
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }    
+        }
+        return isLotControlled;
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
