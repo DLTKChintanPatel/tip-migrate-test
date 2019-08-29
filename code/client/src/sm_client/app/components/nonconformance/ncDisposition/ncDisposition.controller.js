@@ -1,4 +1,4 @@
-// LINT_TAG 9C41D99AE0D24415FF42C5AF455C2A40F30E5C840CB7DE7A15B409EECC5191EB
+// LINT_TAG 37DC62F0C35E0DD34DDE7A2BCFDE95C0626F50EA80A72715270CA6EB2464486A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3324,10 +3324,21 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveExistingNCData(data, cleanup) {
+        let dataToSave = angular.copy(data);
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.ncDateCreat) {
+            dataToSave.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(dataToSave.ncRecord.ncDateCreat);
+        } 
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dateModified) {
+            dataToSave.ncRecord.dateModified = this.dateToFrmtDateDetailed(dataToSave.ncRecord.dateModified);
+        }
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dueDate) {
+            dataToSave.ncRecord.dueDate = this.dateToFrmtDate(dataToSave.ncRecord.dueDate);
+        }
         $log.info('saveExistingNCData: beginning', data);
         if (!cleanup) {
-            return this.ncDispositionService.saveExistingNonConformance(data, cleanup).then(data1 => {
+            return this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup).then(data1 => {
                 $log.info('saveExistingNCData: end', data1);
+                super.ncDataWasSaved();
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,
                     "loginId":        this.userData.loginId,
@@ -3358,7 +3369,7 @@ class ncDispositionController extends NonconformanceController {
                 //this.ncData = data1;
             });
         } else {
-            return this.ncDispositionService.saveExistingNonConformance(data, cleanup);
+            return this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup);
         }
     }
 

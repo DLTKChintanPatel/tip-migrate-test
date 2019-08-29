@@ -1,4 +1,4 @@
-// LINT_TAG 37A2B2B0593DCCB81566203E4677C8F897710CE6517E9327D3341499742D72E7
+// LINT_TAG 347E31594515A823855378F7DE3539B5173F1BD0AF748866FAB9EE2CCD0B132F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,6 +33,7 @@ class LinkedNcCreationPromptController {
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
         this.isSerialized = params.isSerialized;
+        this.lotControlled = params.lotControlled;
         this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
         this.selectedFailedCriteria = params.selectedFailedCriteria;
         this.transactionList = params.transactionList;
@@ -156,7 +157,7 @@ class LinkedNcCreationPromptController {
         //Return if no parentRecordSelected
         let ncRecordParams = {
             "loginId":                 this.userData.loginId,
-            "isLotControlled":         false,
+            "isLotControlled":         this.lotControlled,
             "isNcCreating":            true,
             "isNcUpdating":            false,
             "userAcceptedAllWarnings": true,
@@ -212,7 +213,7 @@ class LinkedNcCreationPromptController {
                 "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
                 "workSupervisor":       this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
             },
-            "serialMaster": this.isSerialized ? this.generateSerialList() : []
+            "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
         };
 
         let ncDataInfo = {
@@ -252,8 +253,12 @@ class LinkedNcCreationPromptController {
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord = {
                         "businessUnit": this.userData.businessUnit,
-                        "quantity":     1,
-                        "serialNumber": this.selectedLetters[j].sn
+                        "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                        "serialNumber": this.serialList[j].sn,
+                        "dateCode":     this.serialList[j].dateCode,
+                        "heatCode":     this.serialList[j].heatCode,
+                        "lotCode":      this.serialList[j].lotCode,
+                        "traceCode":    this.serialList[j].traceCode,
                     };
                     serialMaster.push(serialMasterRecord);
                 }
@@ -262,8 +267,12 @@ class LinkedNcCreationPromptController {
             for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord = {
                     "businessUnit": this.userData.businessUnit,
-                    "quantity":     1,
-                    "serialNumber": this.serialList[j].sn
+                    "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                    "serialNumber": this.serialList[j].sn,
+                    "dateCode":     this.serialList[j].dateCode,
+                    "heatCode":     this.serialList[j].heatCode,
+                    "lotCode":      this.serialList[j].lotCode,
+                    "traceCode":    this.serialList[j].traceCode,
                 };
                 serialMaster.push(serialMasterRecord);
             }
