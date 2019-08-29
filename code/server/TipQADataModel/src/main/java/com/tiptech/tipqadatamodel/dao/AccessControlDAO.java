@@ -1,4 +1,4 @@
-// LINT_TAG AEA18527D05D8FEFE791E243C21259F6A870DA50DB3161763B78DA2F2DC94CBF
+// LINT_TAG 2BEBC08AE985C40A304895C596610F897027AF1C750F09E2AE48A5D364106B81
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1876,6 +1876,16 @@ public class AccessControlDAO extends BaseDAO {
         List<GMotd> response = cr.list();
         return response;
     }
+    
+    public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", expireDate));
+        List<GMotd> response = cr.list();
+        return response;
+    }
+    
     
     public boolean saveOrUpdateMotd(GMotd motd, boolean isDelete) {
         Transaction transaction = null;

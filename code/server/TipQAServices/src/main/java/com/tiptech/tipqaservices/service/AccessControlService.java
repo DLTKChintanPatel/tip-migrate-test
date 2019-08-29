@@ -1128,6 +1128,9 @@ public class AccessControlService {
         SaveMotdDTO response = new SaveMotdDTO();
         GMotd motd = request.getMotd();
         if (!isNull(motd)) {
+            if(motd.isCommentsUpdated()){
+                motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
+            }
             response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
             response.setMotd(motd);
         }
@@ -1316,7 +1319,7 @@ public class AccessControlService {
                     session.saveOrUpdate(tgtPw);
                     if ( isNew ) {
                         pwTargetList.add(tgtPw);
-                    }
+                }
                 }
                 // ensure Pwadmin for each AC_GT_ACCESS
                 for ( AcGtAccess acAccess : gtAccessList ) {
