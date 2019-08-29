@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	INSERT INTO AC_MENU (MENU_ID, MODULE_TYPE, MODULE_SEQ, MENU_COLUMN, MENU_ROW, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC, MENU_SUB_LVL, SHOW_MODAL, SUBTYPE, MASTER_BU, PORTAL_SYSTEM) VALUES (1030, 'CH', 70, 3, 50, 506, 'F', 'frmNotificationTemplate', 'NOTIFICATION_TEMPLATE', 1, 'F', 'ALL', 'T', 'F');
+	if Not exists (select * from dbo.AC_MENU where MENU_ID = 1030)
+		INSERT INTO AC_MENU (MENU_ID, MODULE_TYPE, MODULE_SEQ, MENU_COLUMN, MENU_ROW, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC, MENU_SUB_LVL, SHOW_MODAL, SUBTYPE, MASTER_BU, PORTAL_SYSTEM) VALUES (1030, 'CH', 70, 3, 50, 506, 'F', 'frmNotificationTemplate', 'NOTIFICATION_TEMPLATE', 1, 'F', 'ALL', 'T', 'F');
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
