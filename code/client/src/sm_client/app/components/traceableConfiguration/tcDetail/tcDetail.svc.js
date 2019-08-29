@@ -1,4 +1,4 @@
-// LINT_TAG D40604774CC7E45CF1DB1CB579F03335111591F157EC0756D70D38448A44D208
+// LINT_TAG 7AD4E80496D35EEAC017D61ABB5A4C863FD0EEFC55C2C1AE88431E06B13273DE
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -116,7 +116,13 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'llPartNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
-                "caption":      lang.LOWER_LEVEL_PART_NUMBER
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER,
+                // "calculateCellValue": function ( data ) {
+                //     return data.llPartNumber.toUpperCase();
+                // },
+                // "setCellValue": function ( rowData, value ) {
+                //     this.defaultSetCellValue( rowData, value.toUpperCase() );
+                // }
             },
             {
                 "alignment":    'center',
@@ -1760,6 +1766,34 @@ class tcDetailService {
         }
     }
 
+    updateTraceByFields (row) {
+        if (row.llPartNumber) {
+            let params = {
+                "partNumber":   row.llPartNumber,
+                "businessUnit": row.businessUnit ? row.businessUnit : this.dataService.getUser().getUserData().businessUnit
+            };
+            return this.dataService.getItemMaster(params, true).then(data => {
+                if (!data.data.message && data.data.itemMaster) {
+                    let itemMaster = data.data.itemMaster;
+                    row.traceBySerialNumber = itemMaster.traceBySerialNumber;
+                    row.traceByLotCode = itemMaster.traceByLotCode;
+                    row.traceByDateCode = itemMaster.traceByDateCode;
+                    row.traceByReceiverNumber = itemMaster.traceByReceiverNumber;
+                    row.traceByHeatCode = itemMaster.traceByHeatCode;
+                    row.traceByTraceCode = itemMaster.traceByTraceCode;
+                    row.traceByUid = itemMaster.traceByUid;
+                    row.traceByWorkOrder = itemMaster.traceByWorkOrder;
+                    row.traceByShelfLife = itemMaster.traceByShelfLife;
+                    if (!row.isInserted) {
+                        row.isModified = true;
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve([]);
+        }
+    }
+
     needValidations ( e, snSetupObj ) {
         if ( snSetupObj.validateConfigAfterChange == "F" ) {
             return false;
@@ -1827,6 +1861,7 @@ class tcDetailService {
                 thisScope.skipLowerLevelValidation = false;
             }
         }
+
         if ( !e.newData.lotCode ) {
             e.newData.validateLotCode = false;
         }
@@ -1985,6 +2020,8 @@ class tcDetailService {
             }
 
             e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+            thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
+
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }

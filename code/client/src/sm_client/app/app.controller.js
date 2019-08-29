@@ -1,4 +1,4 @@
-// LINT_TAG D0B7FE744609B7A7B1E98D584B6F612FE5E9926ACBAED52928B8F4F196330E43
+// LINT_TAG CD445E31F388715DB834930CCC3D85ED15E787C4D4980385E3C694B89CF45E85
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4414,7 +4414,7 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "GT")).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T");
                 this.openedModules.push("GT");
