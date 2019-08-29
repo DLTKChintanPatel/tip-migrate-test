@@ -3730,6 +3730,14 @@ public class ReceivingInspectionService {
     }
     
     @Transactional
+    public BaseDTO saveRiTransactListFromNC(RITransactListRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        saveRiTransactListFromNc(session, req.getTransactList());
+        return response;
+    }
+    
+    @Transactional
     public RITransactListResponseDTO saveRiTransactList(RITransactListRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return saveRiTransactList(session, req);
@@ -4322,6 +4330,17 @@ public class ReceivingInspectionService {
                 t.setBusinessUnit(riRecord.getBusinessUnit());
                 riTransactDAO.saveRiTransact(session, t);
             }
+        }
+    }
+    
+    private void saveRiTransactListFromNc(Session session, List<RiTransact> tlist) {
+        for(RiTransact t : tlist) {
+            if(t.getRiTransactPk() > 0) {
+                t.setRevision(t.getRevision() + 1);
+                t.setDateTransact(utilDAO.getDBCurrentDate());
+                t.setWhoResp(userInfo.getLoginId());
+                riTransactDAO.saveRiTransact(session, t);
+            } 
         }
     }
 
