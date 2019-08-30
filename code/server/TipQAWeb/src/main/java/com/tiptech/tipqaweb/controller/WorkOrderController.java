@@ -470,7 +470,7 @@ public class WorkOrderController {
     }
     
     @RequestMapping(value = "/wo/getGSerialAssignRecordsForWos", method = RequestMethod.PUT)
-    public GSerialAssignRecordsForWosResponse getgetGSerialAssignRecordsForWosGSerialAssignRecordsForWos(@RequestBody GSerialAssignRecordsForWosRequest request) {
+    public GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(@RequestBody GSerialAssignRecordsForWosRequest request) {
         GSerialAssignRecordsForWosResponse response = null;
         try {
             if (request != null && request.validate()) {
