@@ -991,7 +991,7 @@ class NonconformanceController extends ComponentController {
     }
 
     isPurchasingDetailEnabled() {
-        return this.domain.getPwadmin() && this.domain.getPwadmin().allowViewPurchDetailsBtn == 'T';
+        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwadmin() && this.domain.getPwadmin().allowViewPurchDetailsBtn == 'T';
     }
 
     reassignNcPrompt() {
@@ -3327,14 +3327,17 @@ class NonconformanceController extends ComponentController {
     // Getting Purchasing Detail data
 
     getPurchasingDetailInfo() {
-        if (this.ncRecord && this.ncRecord.ncRecNum) {
+        let ncRecord = this.domain.getNcData().ncRecord;
+        if (ncRecord && ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
             let params = {
-                "businessUnit":   this.ncRecord.businessUnit,
-                "receiverNumber": this.ncRecord.ncRecNum
+                "businessUnit":   ncRecord.businessUnit,
+                "receiverNumber": ncRecord.ncRecNum,
+                "poNumber":       ncRecord.ncPo,
+                "poLine":         ncRecord.ncLn
             };
             this.dataService.getPurchasingDetailForByReceiver(params).then(data =>{
                 if (data.data.message) {
-                    this.warningMessage = this.vari[0][message] || message;
+                    this.warningMessage = this.vari[0][data.data.message] || data.data.message;
                     angular.element('#warningMessNc').modal('show');
                 } else {
                     this.purchasingDetailsData = data.data.receipts || [];
@@ -3348,7 +3351,7 @@ class NonconformanceController extends ComponentController {
     loadPurchasingDetailGrid() {
         this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER;
         this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
-        this.puchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
+        this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 
     getPuchasingDetailGridConfig() {
@@ -3357,13 +3360,18 @@ class NonconformanceController extends ComponentController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.height = 300;
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.puchasingDetailGridContainer, this.purchasingDetailGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.puchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
     }
 
     getReceiptsGridColumns(lang) {
         let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVER_NUMBER,
+            },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
@@ -3373,11 +3381,6 @@ class NonconformanceController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'siteCode',
                 "caption":   lang.SITE_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'receiverNumber',
-                "caption":   lang.RECEIVE_NUMBER,
             },
             {
                 "alignment": 'center',
