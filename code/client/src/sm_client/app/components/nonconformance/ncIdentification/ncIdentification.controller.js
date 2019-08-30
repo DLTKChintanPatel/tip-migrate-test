@@ -1,4 +1,4 @@
-// LINT_TAG 10A30AE5990904678BA5D6DBB4F7557579BE99DB65A7C495921E518DA28892
+// LINT_TAG 272E766DA78F02E57A69D470A781AADDA429F3782EEC1D4B29F704643D74A1C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1201,21 +1201,50 @@ class NcIdentificationController extends NonconformanceController {
         this.getSerialWo();
     }
 
+    // getSerialWo() {
+    //     if (this.ncRecord.workOrder) {
+    //         let params = {
+    //             "workOrder":    this.ncRecord.workOrder,
+    //             "businessUnit": this.userData.businessUnit
+    //         };
+    //         this.workOrderSerials = [];
+    //         let self = this;
+    //         this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+    //             $log.info("getWoSerialNumbers: ", data);
+    //             if (data.message) {
+    //                 self.warningMessage = self.getVariMessage(data.message);
+    //                 angular.element('#warningMessNcIdent').modal('show');
+    //             } else {
+    //                 for (let entry of data.snTransCurrList) {
+    //                     let serialNumObj = {
+    //                         "serialNumber": entry.serialnum
+    //                     };
+    //                     self.workOrderSerials.push(serialNumObj);
+    //                 }
+    //                 self.getSerialCreate();
+    //             }
+    //         });
+    //     } else {
+    //         this.getSerialCreate();
+    //     }
+    // }
+
+    //should be getting serials from gserialassign not nctransaction
     getSerialWo() {
-        if (this.ncRecord.workOrder) {
+        if (this.ncRecord.workOrder && this.ncRecord.ncsn) {
             let params = {
-                "workOrder":    this.ncRecord.workOrder,
+                "ncsn":         this.ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.workOrderSerials = [];
             let self = this;
-            this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+            this.ncIdentificationService.getGSerialAssignRecordsForWos(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    for (let entry of data.snTransCurrList) {
+                    for (let entry of data.serialList) {
                         let serialNumObj = {
                             "serialNumber": entry.serialnum
                         };

@@ -1,4 +1,4 @@
-// LINT_TAG 9F9AE60DB3B5533BCEF7335C1D118F5F838455A49E62FF982D6F55D56D160C8F
+// LINT_TAG 79E2C2258B3DFEFE124F27AB09AEEBFA1262AE27217C7618DAE0AE44FE3B9B08
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2871,6 +2871,11 @@ class DataService {
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
     }
+
+    getGSerialAssignRecordsForWos(params) {
+        return this.doPut('wo/getGSerialAssignRecordsForWos', params);
+    }
+
     updateAssociatedWorkOrders(params) {
         return this.doPut('nc/updateAssociatedWorkOrders', params);
     }
