@@ -1,4 +1,4 @@
-// LINT_TAG 10A30AE5990904678BA5D6DBB4F7557579BE99DB65A7C495921E518DA28892
+// LINT_TAG CC3FB2B4CD36E14A043594C6C067115ABCEB64EE6F0FB0557564AE9F03038F52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5508,6 +5508,7 @@ class NcIdentificationController extends NonconformanceController {
     setRiDataToNc() {
         this.ncRecord = this.stateParams.ncDataInfo.ncRecordParams.nonconformance;
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+        this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
     }
 
