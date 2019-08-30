@@ -1,4 +1,4 @@
-// LINT_TAG 10A30AE5990904678BA5D6DBB4F7557579BE99DB65A7C495921E518DA28892
+// LINT_TAG CD1B2BA7C47C070D661C09885E3E694410B83956C84D450E9A03A66087C0A70E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -360,6 +360,7 @@ class NcIdentificationController extends NonconformanceController {
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDatafromOtherModToNc();
             }
+            this.getAssociatedWo();
         }
         this.loadTraceBySerialGridData();
     }
@@ -1201,21 +1202,50 @@ class NcIdentificationController extends NonconformanceController {
         this.getSerialWo();
     }
 
+    // getSerialWo() {
+    //     if (this.ncRecord.workOrder) {
+    //         let params = {
+    //             "workOrder":    this.ncRecord.workOrder,
+    //             "businessUnit": this.userData.businessUnit
+    //         };
+    //         this.workOrderSerials = [];
+    //         let self = this;
+    //         this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+    //             $log.info("getWoSerialNumbers: ", data);
+    //             if (data.message) {
+    //                 self.warningMessage = self.getVariMessage(data.message);
+    //                 angular.element('#warningMessNcIdent').modal('show');
+    //             } else {
+    //                 for (let entry of data.snTransCurrList) {
+    //                     let serialNumObj = {
+    //                         "serialNumber": entry.serialnum
+    //                     };
+    //                     self.workOrderSerials.push(serialNumObj);
+    //                 }
+    //                 self.getSerialCreate();
+    //             }
+    //         });
+    //     } else {
+    //         this.getSerialCreate();
+    //     }
+    // }
+
+    //should be getting serials from gserialassign not nctransaction
     getSerialWo() {
-        if (this.ncRecord.workOrder) {
+        if (this.ncRecord.workOrder && this.ncRecord.ncsn) {
             let params = {
-                "workOrder":    this.ncRecord.workOrder,
+                "ncsn":         this.ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.workOrderSerials = [];
             let self = this;
-            this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+            this.ncIdentificationService.getGSerialAssignRecordsForWos(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    for (let entry of data.snTransCurrList) {
+                    for (let entry of data.serialList) {
                         let serialNumObj = {
                             "serialNumber": entry.serialnum
                         };
@@ -1777,6 +1807,9 @@ class NcIdentificationController extends NonconformanceController {
 
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
+        if (this.associatedWoListGridData.length > 0) {
+            this.lookUpUIElementById.workOrder.isReadOnly = true;
+        }
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
         if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
             if (!this.ncRecord || (this.ncRecord && (
@@ -4928,26 +4961,36 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getAssociatedWo() {
-        let params = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit
-        };
+        if (this.ncRecord && this.ncRecord.ncsn) {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.ncRecord.businessUnit
+            };
 
-        this.dataService.getAssociatedWorkOrders(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
-                this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
-                this.addingAssociatedWO = true;
-                this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
-                this.assocWoCount = this.associatedWoListGridData.length;
-                this.assocWoIndex = 0;
-                self.repaintGrid = true;
-            }
-        });
+            this.dataService.getAssociatedWorkOrders(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
+                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
+                    this.addingAssociatedWO = true;
+                    this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
+                    this.assocWoCount = this.associatedWoListGridData.length;
+                    this.assocWoIndex = 0;
+                    self.repaintGrid = true;
+                    // lock workorder field
+                    if (this.lookUpUIElementById) {
+                        if (this.associatedWoListGridData.length > 0) {
+                            this.lookUpUIElementById.workOrder.isReadOnly = true;
+                        } else {
+                            this.lookUpUIElementById.workOrder.isReadOnly = false;
+                        }
+                    }
+                }
+            });
+        }
     }
 
     navigateAssocWo(indexMove) {
@@ -5246,6 +5289,14 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
 
+                if (this.lookUpUIElementById) {
+                    if (this.associatedWoListGridData.length > 0) {
+                        this.lookUpUIElementById.workOrder.isReadOnly = true;
+                    } else {
+                        this.lookUpUIElementById.workOrder.isReadOnly = false;
+                    }
+                }
+
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,
                     "loginId":        this.userData.loginId,
@@ -5508,6 +5559,7 @@ class NcIdentificationController extends NonconformanceController {
     setRiDataToNc() {
         this.ncRecord = this.stateParams.ncDataInfo.ncRecordParams.nonconformance;
         this.isTraceBySerial = this.stateParams.ncDataInfo.ncRecordParams.isSerialized;
+        this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
     }
 

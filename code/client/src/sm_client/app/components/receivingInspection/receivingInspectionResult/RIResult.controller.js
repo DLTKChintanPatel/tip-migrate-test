@@ -1,4 +1,4 @@
-// LINT_TAG A7648499F56BFE8244E41A2D6A5EC052D47EB2CF7D893629FAF5B72DE3101FC0
+// LINT_TAG F36309DFCE023DC6E5805DBBCA8F981D204A9166F4BFF123721E1B14574E7344
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1020,7 +1020,11 @@ class RIResultController extends ReceivingInspectionController {
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             angular.element('#adjustQtysModal').modal('show');
         } else if (mrbSerials.length > 0) {
-            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, mrbSerials.length);
+            let ncQty = 0;
+            for (let row in mrbSerials) {
+                ncQty += mrbSerials[row].qtySn;
+            }
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, ncQty);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
@@ -1126,12 +1130,39 @@ class RIResultController extends ReceivingInspectionController {
                 let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
             }) : null,
             "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                mrbSerials && mrbSerials.length > 0,
+            "isSerialized":                this.isSerialControlled(mrbSerials),
+            "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
         openLinkedNcCreationPrompt(this, params);
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].sn) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }    
+        }
+        return isLotControlled;
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {

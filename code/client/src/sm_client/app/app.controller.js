@@ -1,4 +1,4 @@
-// LINT_TAG D0B7FE744609B7A7B1E98D584B6F612FE5E9926ACBAED52928B8F4F196330E43
+// LINT_TAG 96576988E33250694C3238E860E60C6559708C126CD4791CDDA04621AA9A074F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4359,7 +4359,9 @@ class AppController extends ComponentController {
         //get Message of the day total list
         let modList = [];
         if (this.userData == undefined) {
-            modList = this.dataService.getUser().getUserData().motdList;
+            //modList = this.dataService.getUser().getUserData().motdList;
+            //transefer state return because no data is setup yet
+            return;
         } else {
             modList = this.userData.motdList;
         }
@@ -4414,7 +4416,7 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "GT")).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T");
                 this.openedModules.push("GT");
