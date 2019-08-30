@@ -4985,7 +4985,9 @@ class NcIdentificationController extends NonconformanceController {
                         if (this.associatedWoListGridData.length > 0) {
                             this.lookUpUIElementById.workOrder.isReadOnly = true;
                         } else {
-                            this.lookUpUIElementById.workOrder.isReadOnly = false;
+                            if (!this.isStatusViewOnly) {
+                                this.lookUpUIElementById.workOrder.isReadOnly = false;
+                            }
                         }
                     }
                 }
@@ -5293,7 +5295,9 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.associatedWoListGridData.length > 0) {
                         this.lookUpUIElementById.workOrder.isReadOnly = true;
                     } else {
-                        this.lookUpUIElementById.workOrder.isReadOnly = false;
+                        if (!this.isStatusViewOnly) {
+                            this.lookUpUIElementById.workOrder.isReadOnly = false;
+                        }
                     }
                 }
 
