@@ -70,7 +70,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="orderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                <input id="orderQty" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty" capitalize="true">
+                <input id="orderQty" type="number" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_RELEASED}}</label>
