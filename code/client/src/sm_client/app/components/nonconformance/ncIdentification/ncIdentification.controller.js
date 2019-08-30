@@ -1,4 +1,4 @@
-// LINT_TAG CC3FB2B4CD36E14A043594C6C067115ABCEB64EE6F0FB0557564AE9F03038F52
+// LINT_TAG 6AA1A94A878BDCF5B5BD59158046EC72C13E92F31D1A0A857D606E01F875C3D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -360,6 +360,7 @@ class NcIdentificationController extends NonconformanceController {
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDatafromOtherModToNc();
             }
+            this.getAssociatedWo();
         }
         this.loadTraceBySerialGridData();
     }
@@ -1806,6 +1807,9 @@ class NcIdentificationController extends NonconformanceController {
 
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
+        if (this.associatedWoListGridData.length > 0) {
+            this.lookUpUIElementById.workOrder.isReadOnly = true;
+        }
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
         if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
             if (!this.ncRecord || (this.ncRecord && (
@@ -4975,6 +4979,14 @@ class NcIdentificationController extends NonconformanceController {
                 this.assocWoCount = this.associatedWoListGridData.length;
                 this.assocWoIndex = 0;
                 self.repaintGrid = true;
+                // lock workorder field
+                if (this.lookUpUIElementById) {
+                    if (this.associatedWoListGridData.length > 0) {
+                        this.lookUpUIElementById.workOrder.isReadOnly = true;
+                    } else {
+                        this.lookUpUIElementById.workOrder.isReadOnly = false;
+                    }
+                }
             }
         });
     }
@@ -5274,6 +5286,14 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMessNcIdent').modal('show');
             } else {
                 this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
+
+                if (this.lookUpUIElementById) {
+                    if (this.associatedWoListGridData.length > 0) {
+                        this.lookUpUIElementById.workOrder.isReadOnly = true;
+                    } else {
+                        this.lookUpUIElementById.workOrder.isReadOnly = false;
+                    }
+                }
 
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,
