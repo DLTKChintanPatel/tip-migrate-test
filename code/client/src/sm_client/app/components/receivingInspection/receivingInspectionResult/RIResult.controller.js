@@ -1,4 +1,4 @@
-// LINT_TAG 8B2420FEBA847D364ABE5220BCB148CAA12ED742B30402C22849D01EE1184271
+// LINT_TAG F36309DFCE023DC6E5805DBBCA8F981D204A9166F4BFF123721E1B14574E7344
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1130,13 +1130,26 @@ class RIResultController extends ReceivingInspectionController {
                 let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
             }) : null,
             "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                mrbSerials && mrbSerials.length > 0,
+            "isSerialized":                this.isSerialControlled(mrbSerials),
             "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
         openLinkedNcCreationPrompt(this, params);
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].sn) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
     }
 
     isLotControlled(mrbSerials) {
