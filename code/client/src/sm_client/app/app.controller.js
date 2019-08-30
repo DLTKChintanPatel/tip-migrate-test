@@ -1,4 +1,4 @@
-// LINT_TAG CD445E31F388715DB834930CCC3D85ED15E787C4D4980385E3C694B89CF45E85
+// LINT_TAG 96576988E33250694C3238E860E60C6559708C126CD4791CDDA04621AA9A074F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4359,7 +4359,9 @@ class AppController extends ComponentController {
         //get Message of the day total list
         let modList = [];
         if (this.userData == undefined) {
-            modList = this.dataService.getUser().getUserData().motdList;
+            //modList = this.dataService.getUser().getUserData().motdList;
+            //transefer state return because no data is setup yet
+            return;
         } else {
             modList = this.userData.motdList;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6AA1A94A878BDCF5B5BD59158046EC72C13E92F31D1A0A857D606E01F875C3D
+// LINT_TAG CD1B2BA7C47C070D661C09885E3E694410B83956C84D450E9A03A66087C0A70E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4961,34 +4961,36 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getAssociatedWo() {
-        let params = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit
-        };
+        if (this.ncRecord && this.ncRecord.ncsn) {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.ncRecord.businessUnit
+            };
 
-        this.dataService.getAssociatedWorkOrders(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
-                this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
-                this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
-                this.addingAssociatedWO = true;
-                this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
-                this.assocWoCount = this.associatedWoListGridData.length;
-                this.assocWoIndex = 0;
-                self.repaintGrid = true;
-                // lock workorder field
-                if (this.lookUpUIElementById) {
-                    if (this.associatedWoListGridData.length > 0) {
-                        this.lookUpUIElementById.workOrder.isReadOnly = true;
-                    } else {
-                        this.lookUpUIElementById.workOrder.isReadOnly = false;
+            this.dataService.getAssociatedWorkOrders(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessNcIdent').modal('show');
+                } else {
+                    var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
+                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+                    this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
+                    this.addingAssociatedWO = true;
+                    this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
+                    this.assocWoCount = this.associatedWoListGridData.length;
+                    this.assocWoIndex = 0;
+                    self.repaintGrid = true;
+                    // lock workorder field
+                    if (this.lookUpUIElementById) {
+                        if (this.associatedWoListGridData.length > 0) {
+                            this.lookUpUIElementById.workOrder.isReadOnly = true;
+                        } else {
+                            this.lookUpUIElementById.workOrder.isReadOnly = false;
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     navigateAssocWo(indexMove) {
