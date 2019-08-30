@@ -1,4 +1,4 @@
-// LINT_TAG 6BAA9F0CC9B802E1E4AE6D949A1A333A2739B62517F259E2EB3ED65F6A8C3672
+// LINT_TAG E563C852842EC929C6D5AC1ECD57021F8B14AA96BCBC71D7AF74855EA30B4821
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -731,6 +731,9 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, this.gridCanEdit, this.domain );
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
+        gridConfig.selection = {
+            "mode": 'single'
+        };
         gridConfig.editing = {
             "mode":          'row',
             'allowUpdating': 'vm.gridcanedit'
@@ -794,6 +797,9 @@ class TcDetailController extends TraceableConfigurationController {
         };
         gridConfig.onEditorPrepared = ( e ) => {
             this.tcDetailService.onEditorPrepared( e );
+        };
+        gridConfig.onEditingStart = (e) => {
+            e.component.selectRows(e.key, false);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -1609,12 +1615,28 @@ class TcDetailController extends TraceableConfigurationController {
         this.isTcDetailFromChange = false;
     }
 
+    hasEditData () {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        if (dataGrid) {
+            return dataGrid.hasEditData();
+        } else {
+            return false;
+        }
+    }
+
+    cancelGridChanges () {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        if (dataGrid.hasEditData()) {
+            dataGrid.cancelEditData();
+        }
+    }
+
     confirmRow () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
         this.validateRows( rows ).then( () => {
             let today = new Date();
-            let date = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
+            let date = this.dateToFrmtDate(today);
             for ( let row of rows ) {
                 row.qaConfirmed = 'T';
                 row.whoQaConfirmed = this.userData.loginId;
@@ -2047,9 +2069,7 @@ class TcDetailController extends TraceableConfigurationController {
             selectedRowData.validateReceiverNumber = false;
         }
 
-        getGridInstance( this.tcLowerLevelGridContainer ).saveEditData().then(() => {
-            this.validateRowChanges();
-        });
+        this.validateRowChanges();
     }
 
     clickNo () {
@@ -2079,13 +2099,6 @@ class TcDetailController extends TraceableConfigurationController {
         }
 
         selectedRowData.isModified = true;
-        dataGrid.saveEditData();
-        dataGrid.refresh();
-        // dataGrid.
-        // // let rowIndex = dataGrid.getRowIndexByKey();
-        // // if(selectedRowData && selectedRowData.length > 0){
-        // //     this.tcLowerLevelList[selectedRowData[0].id]
-        // // }
     }
 
     updateLowerLevelCommentsText () {
@@ -2124,29 +2137,17 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        this.isApplyClicked = true;
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
-            if (this.validateStepOrderSub()) {
-                for (let row of this.tcLowerLevelList) {
-                    row.validateSerialNumber = row.traceBySerialNumber == 'T';
-                }
-                this.validateRowChanges();
+        if (this.validateStepOrderSub()) {
+            for (let row of this.tcLowerLevelList) {
+                row.validateSerialNumber = row.traceBySerialNumber == 'T';
             }
-        });
-        // else{
-        //      this.warningMessage = "An error occured while saving changes.";
-        //      angular.element('#warningMess').modal('show');
-        // }
+            this.validateRowChanges();
+        }
     }
 
     saveGridChanges() {
         this.isApplyClicked = true;
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
-            this.skipDupRowValidation = true;
-            if (this.validateStepOrderSub()) {
-                this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-            }
-        });
+        this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
     }
 
     validateStepOrderSub () {
