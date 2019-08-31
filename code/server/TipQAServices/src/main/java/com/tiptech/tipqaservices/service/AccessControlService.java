@@ -1,4 +1,4 @@
-// LINT_TAG 2EA6827E8B60ED15A063B285A2E1A4834D2DB22C3AF5747C7E93236B50DEF4E9
+// LINT_TAG 7183269F41B31B76EA25650E41228EB28D162B4F502F8E71A8CE19C613B629CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1128,7 +1128,12 @@ public class AccessControlService {
         SaveMotdDTO response = new SaveMotdDTO();
         GMotd motd = request.getMotd();
         if (!isNull(motd)) {
-            response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
+            if(motd.isCommentsUpdated()){
+                motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
+            }
+            motd = accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete);
+            motd = accessControlDAO.getMotd(motd.getMotdSn(), motd.getBusinessUnit());
+            //response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
             response.setMotd(motd);
         }
         return response;
@@ -1182,7 +1187,7 @@ public class AccessControlService {
                 
                 if (relate < 0) {
                     AcModuleAccess newRec = new AcModuleAccess();
-                    PropertyHelper.copyProperties(source, target, exclude);
+                    PropertyHelper.copyProperties(source, newRec, exclude);
                     newRec.setSecurityGroup(req.getTargetGroup());
                     newRec.setBusinessUnit(req.getTargetBusUnit());
                     session.save(newRec);
@@ -1196,7 +1201,7 @@ public class AccessControlService {
                 }
             }
             // copy pwadmin entries 
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TM" };
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             
             String[] excludes = { "securityGroup", "businessUnit", "pkName" };
             StringBuilder className = new StringBuilder(44);
@@ -1269,7 +1274,7 @@ public class AccessControlService {
                     
                     if (relate < 0) {
                         AcGtAccess newRec = new AcGtAccess();
-                        PropertyHelper.copyProperties(source, target, excluded);
+                        PropertyHelper.copyProperties(source, newRec, excluded);
                         newRec.setSecurityGroup(req.getTargetGroup());
                         newRec.setBusinessUnit(req.getTargetBusUnit());
                         gtTypeDao.saveOrUpdateAcGtAccessOnly(session, newRec, userInfo.getLoginId());
@@ -1305,13 +1310,18 @@ public class AccessControlService {
                             .findFirst()
                             .orElse(null);
                     
+                    boolean isNew = false;
                     if (tgtPw == null) {
                         tgtPw = new GtPwadmin();
                         tgtPw.setAcGtsn(tgtAcAccess.getAcGtsn());
+                        isNew = true;
                     }
                     PropertyHelper.copyProperties(srcPw, tgtPw, ignore);
                     
                     session.saveOrUpdate(tgtPw);
+                    if ( isNew ) {
+                        pwTargetList.add(tgtPw);
+                }
                 }
                 // ensure Pwadmin for each AC_GT_ACCESS
                 for ( AcGtAccess acAccess : gtAccessList ) {
@@ -1326,7 +1336,7 @@ public class AccessControlService {
                     }
                 }
             } else {
-                response.setMessage("");
+                response.setMessage("GAGE_TOOL_NOT_COPIED");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
             

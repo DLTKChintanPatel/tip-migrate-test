@@ -1,4 +1,4 @@
-// LINT_TAG 876C6F8A148B5C5DE8FCC45549437B77C1E5E2C9C76851E2DBE82A36EA1A5BC5
+// LINT_TAG DF8893998906D1C674E97C78A6DDDC0D2D6E7E13E33D7A1D9ACE8511287649E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -934,14 +934,19 @@ public class GageAndToolService {
                     response.setMessage("GT_MASTER_RECORD_NOT_FOUND");
                     return response;
                 } else {
-                    req.setWhoModified(userInfo.getLoginId());
-                    req.setDateModified(now);
-                    req.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                    Set<String> names = PropertyHelper.getNullPropertyNamesSet(req);
+                    names.add("gtMasterPk");
+                    names.add("toolNum");
+                    names.add("businessUnit");
+                    String[] propertiesToIgnore = names.toArray(new String[0]);
+                    copyProperties(req, gtMaster, propertiesToIgnore);
+                    gtMaster.setWhoModified(userInfo.getLoginId());
+                    gtMaster.setDateModified(now);
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                     if(gtMaster.getGtStatusCode() != null && !gtMaster.getGtStatusCode().equals(req.getGtStatusCode())) {
-                        req.setStatusCodeLogin(userInfo.getLoginId());
-                        req.setStatusCodeDate(now);
+                        gtMaster.setStatusCodeLogin(userInfo.getLoginId());
+                        gtMaster.setStatusCodeDate(now);
                     }
-                    copyProperties(req, gtMaster);
                     this.updateMemoText(req, gtMaster);
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());

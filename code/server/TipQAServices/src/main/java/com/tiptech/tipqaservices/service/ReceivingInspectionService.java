@@ -1,4 +1,4 @@
-// LINT_TAG FE262559ED1E933927A9B7B1E1A635BDDD0130E289297C8A077BB57576F2CB52
+// LINT_TAG 8D3186220CCC59653EC7259321B561DE487A3D0EBAD2B83512652C569637501F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2267,7 +2267,10 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
         
-        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(riRecord.getLotQty().multiply(new BigDecimal(critList.get(0).getNumberRowsPerPiece()))) > 0) {
+        BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
+        Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
+        
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
@@ -3727,6 +3730,14 @@ public class ReceivingInspectionService {
     }
     
     @Transactional
+    public BaseDTO saveRiTransactListFromNC(RITransactListRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        saveRiTransactListFromNc(session, req.getTransactList());
+        return response;
+    }
+    
+    @Transactional
     public RITransactListResponseDTO saveRiTransactList(RITransactListRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return saveRiTransactList(session, req);
@@ -4319,6 +4330,17 @@ public class ReceivingInspectionService {
                 t.setBusinessUnit(riRecord.getBusinessUnit());
                 riTransactDAO.saveRiTransact(session, t);
             }
+        }
+    }
+    
+    private void saveRiTransactListFromNc(Session session, List<RiTransact> tlist) {
+        for(RiTransact t : tlist) {
+            if(t.getRiTransactPk() > 0) {
+                t.setRevision(t.getRevision() + 1);
+                t.setDateTransact(utilDAO.getDBCurrentDate());
+                t.setWhoResp(userInfo.getLoginId());
+                riTransactDAO.saveRiTransact(session, t);
+            } 
         }
     }
 

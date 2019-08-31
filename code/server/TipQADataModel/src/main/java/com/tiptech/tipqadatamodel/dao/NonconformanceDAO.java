@@ -1,4 +1,4 @@
-// LINT_TAG 211DDF776F38E22E6334D216AF6BBCA9F1879798DE64AD96C3DC5FEEDBF07AB9
+// LINT_TAG C2C52150C1D0D188D2DE9959429E2F5F0265F7CB200F7853A0470E0DE83813E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4185,7 +4185,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
  
  public List<LinkedNcDTO> getLinkedNcRecords(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         List<LinkedNcDTO> response = new ArrayList<>();
         SQLQuery query = null;
         StringBuilder sql = new StringBuilder(2048);
