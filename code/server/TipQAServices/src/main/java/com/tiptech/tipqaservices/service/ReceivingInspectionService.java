@@ -1,4 +1,4 @@
-// LINT_TAG C50D5A3ED3AD3D865AA13CCFAAEE074DD9707B04EE3E11171CDFEF0F6009401E
+// LINT_TAG FDE1818E17C25E067E9F5B6B11C9E89FC2B29E62A4CF0448910655E40B8625AB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4251,7 +4251,7 @@ public class ReceivingInspectionService {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
             for(RiResult riResult : resList) {
-                if(BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
                         && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
