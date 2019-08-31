@@ -7036,7 +7036,7 @@ class DataService {
     }
 
     getAgentLog(params) {
-        return this.doPut('interface/getAgentLog', params);
+        return this.doPut('interface/getAgentLog', params, true);
     }
 
     getMassDocReassignmentQueryList(params) {
@@ -7707,7 +7707,7 @@ class DataService {
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
-        return this.doPut("interface/processAgent", params);
+        return this.doPut("interface/processAgent", params, true);
     }
 
     runOnceAgentBackgroundProcess(params) {

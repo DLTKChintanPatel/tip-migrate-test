@@ -5,7 +5,7 @@ import configurationInterface from '../configurationInterface.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 class agentLogController extends configurationInterface {
-    constructor(agentLogService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(agentLogService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $interval) {
         super('agentLog', dataService, configurationInterfacedomain, agentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
@@ -26,6 +26,25 @@ class agentLogController extends configurationInterface {
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
+
+    }
+    refreshDataFields() {
+        let params = {
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.dataService.getAgentInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                    //this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                }
+            });
+
+        this.getAgentLog();
     }
 
     getGridConfigs(self) {
@@ -36,13 +55,13 @@ class agentLogController extends configurationInterface {
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 10
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
-            "showInfo":             true
+            "allowedPageSizes": [20, 50, 100],
+            "showInfo": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -65,15 +84,16 @@ class agentLogController extends configurationInterface {
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
 
-    getAgentLog() {
+    getAgentLog(pageNo) {
         if (this.objectIsEmpty(this.queryData)) {
             return;
         }
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "serviceType":  this.queryData.mrpType,
-            "processType":  this.queryData.interfaceType,
-            "agentType":    this.queryData.agentType
+            "serviceType": this.queryData.mrpType,
+            "processType": this.queryData.interfaceType,
+            "agentType": this.queryData.agentType,
+            "pageNo": pageNo
         };
         this.agentLogService.getAgentLog(params).then(data => {
             if (data.agentLogList) {
@@ -82,7 +102,7 @@ class agentLogController extends configurationInterface {
                 this.agentLogList = [];
             }
             this.mapSource = new DevExpress.data.DataSource({
-                "store":    this.agentLogList,
+                "store": this.agentLogList,
                 "paginate": false
             });
             this.domain.currentRecordIndex = null;
@@ -92,7 +112,7 @@ class agentLogController extends configurationInterface {
 
     dateTimeConvertion(dateObj) {
         if (dateObj) {
-            var months = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
+            var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
             let d = dateObj;
             let year = d.getFullYear();
             let mnth = months[d.getMonth() + 1];
@@ -107,8 +127,8 @@ class agentLogController extends configurationInterface {
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
-                "mrpType":      this.queryData.mrpType,
-                "agentType":    this.queryData.agentType,
+                "mrpType": this.queryData.mrpType,
+                "agentType": this.queryData.agentType,
                 "interfaceType": this.queryData.interfaceType,
                 "businessUnit": this.queryData.businessUnit
             };
