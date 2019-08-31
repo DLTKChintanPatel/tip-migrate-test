@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -145,16 +146,18 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                                    String partNumber, String partRevision, String partGroup, String insRequired, Session session,
                                    long logId, List<AgentLogDTO> logs) throws Exception {
 
+        if (session == null) {
+            SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration("dbType", "connectionUrl", "username", "password");
+            //todo use interfaceSessionFactory instead of sessionFactory
+            session = sessionFactory.openSession();
+        }
+
         try {
             StringBuilder sb = new StringBuilder(2000);
             sb.append(" INSERT INTO " + tableName + " ( \n" +
                     "   BUSINESS_UNIT, PO_NUMBER, PO_LINE, PO_LINE_STATUS, ROUTE_CODE_SN, PART_NUMBER, PART_REVISION, PART_GROUP, INSP_REQUIRED  \n" +
                     "      ) values (  \n" +
                     "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
-
-            if (session == null) {
-                session = sessionFactory.getCurrentSession();
-            }
 
 
             SQLQuery query = session.createSQLQuery(sb.toString());
@@ -172,6 +175,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs);
             return false;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
