@@ -1,4 +1,4 @@
-// LINT_TAG 4A04D49C1E380005A5E2ED7972871EE76AAD66BE6FAB229F844A0B7B8C11A316
+// LINT_TAG 79E2C2258B3DFEFE124F27AB09AEEBFA1262AE27217C7618DAE0AE44FE3B9B08
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2871,6 +2871,11 @@ class DataService {
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
     }
+
+    getGSerialAssignRecordsForWos(params) {
+        return this.doPut('wo/getGSerialAssignRecordsForWos', params);
+    }
+
     updateAssociatedWorkOrders(params) {
         return this.doPut('nc/updateAssociatedWorkOrders', params);
     }
@@ -5292,6 +5297,10 @@ class DataService {
         return this.doPut("ac/getApprGrpRelationOverview", params);
     }
 
+    copyMenuItemAccess(params) {
+        return this.doPut("ac/copyMenuItemAccess", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -6623,6 +6632,10 @@ class DataService {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
 
+    saveRiTransactListFromNC(params) {
+        return this.doPut('ri/saveRiTransactListFromNC', params);
+    }
+
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
     }
@@ -7784,6 +7797,10 @@ class DataService {
 
     updateNcTraceQty(params) {
         return this.doPut("nc/updateNcTraceQty", params);
+    }
+
+    getPurchasingDetailForByReceiver(params) {
+        return this.doPut('/getPurchasingDetailForByReceiver', params);
     }
 
     perfromNcMassReassCommUpdate(params) {

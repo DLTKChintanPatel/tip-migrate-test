@@ -1,4 +1,4 @@
-// LINT_TAG 5FCD9467BD04A5A767C6AA1BB29DBF956D08AED03F92D2A1F13CAB77CB11E434
+// LINT_TAG C547648979870CB8E86DDF1AB2ACD93295D7FC9F99425B136EBEDBC3889A56D9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -283,7 +283,7 @@ class IpInspectListController extends IpInspectController {
         }
         this.domain.lastQuery = params;
         // 871 is the inspection status field
-        if (params.conditions.includes(':871,')) {
+        if (params.conditions && params.conditions.includes(':871,')) {
             this.domain.queryCheckBoxData.waitingInspection = false;
             this.domain.queryCheckBoxData.startedInspection = false;
             this.domain.queryCheckBoxData.completedInspection = false;
