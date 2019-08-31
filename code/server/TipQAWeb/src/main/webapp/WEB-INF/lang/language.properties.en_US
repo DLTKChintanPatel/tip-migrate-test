@@ -8292,3 +8292,4 @@ PO_DETAIL = PO Detail
 ENABLE = Enable
 DISABLE = Disable
 RI_ROUTINGS = Ri Routings
+SERVER_URL_FOR_HTTP_LINK_IN_EMAIL = Server URL for HTTP link in Email (Server URL must start with HTTP:// or HTTPS://)
