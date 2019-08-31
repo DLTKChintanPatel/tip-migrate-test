@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -42,6 +43,7 @@ import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -340,6 +342,15 @@ public class PurchasingDetailService {
 
         response.setInspectionPlans(inspectionPlans);
 
+        return response;
+    }
+    
+    public PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(PurchasingDetailRequestDTO request) throws Exception {
+        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+        List<PurchasingDetailReceipt> receipts = purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(),
+                    request.getPoLine(), request.getBusinessUnit());
+        List<PurchasingDetailReceipt> filteredReceipts = receipts.stream().filter(rec -> request.getReceiverNumber().equals(rec.getReceiverNumber())).collect(Collectors.toList());
+        response.setReceipts(filteredReceipts);
         return response;
     }
 }

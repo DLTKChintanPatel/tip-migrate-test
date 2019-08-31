@@ -17,6 +17,7 @@ public class PurchasingDetailRequestDTO {
     private String masterBusinessUnit;
     private Long releaseNumber;
     private long shipmentNumber;
+    private String receiverNumber;
 
     public String getPoNumber() {
         return poNumber;
@@ -65,6 +66,16 @@ public class PurchasingDetailRequestDTO {
     public void setShipmentNumber(long shipmentNumber) {
         this.shipmentNumber = shipmentNumber;
     }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
