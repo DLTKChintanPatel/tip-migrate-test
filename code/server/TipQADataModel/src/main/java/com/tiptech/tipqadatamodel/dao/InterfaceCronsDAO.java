@@ -1,4 +1,4 @@
-// LINT_TAG A0652B41E116F6808101F5438E8B1B2EE8F0793DB630984377900E894DBB8143
+// LINT_TAG 64AFD06B5583323098F194E69BCE70E7287AC171B46AB266472057CA64285830
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
-import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -21,6 +20,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -30,9 +32,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.*;
-import java.util.stream.Collectors;
-import org.springframework.beans.BeanUtils;
 
 
 @Repository(value = "InterfaceCronsDAO")
@@ -141,8 +140,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         
         List<GAutoLevel> autoLevelListForAUTO = autoLevelDAO.getAutoLevelsList("AUTO",
                 businessUnit.getBusinessUnit());
-        List<GAutoLevel> autoLevelListFor1916 = autoLevelDAO.getAutoLevelsList("1916",
-                businessUnit.getBusinessUnit());
         for(RiMaster riMaster: riMasterList) {
             List<RiSampLevel> riSampLevelList = riMasterDAO.getRiSampleLevelListForRiMaster(
                     riMaster.getRiMasterPk(), riMaster.getBusinessUnit());
@@ -150,7 +147,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 if("AUTO".equals(riSampLevel.getPlanCode())) {
                     processAutoSamplingForAUTO(agentInfo, logId, logs, agentName, riSetup, riMaster, autoLevelListForAUTO, riSampLevel);
                 } else if ("1916".equals(riSampLevel.getPlanCode())) {
-                    
+                    processAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, riSetup, riMaster, riSampLevel);
                 }
             }
         }
@@ -245,12 +242,12 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return sql;
     }
     
-    private String getCondiotionsForGoodReceiptsByPlanType(RiSetup riSetup, RiMaster riMaster, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
+    private String getCondiotionsForGoodReceiptsByPlanType(RiSetup riSetup, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
         String sql = "";
         if("AUTO".equals(planType)) {
             sql += " RI_RECORD.USED_IN_AUTO_SAMP  = 'F' ";
             if(riSetup.getRiGoodDays() != null) {
-                sql += " AND RI_RECORD.DATE_COMPLETED >= :dateCompleted ";
+                sql += " AND RI_RECORD.DATE_COMPLETED <= :dateCompleted ";
                 conditionString.add("dateCompleted");
                 conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getRiGoodDays().intValue())));
             }
@@ -259,38 +256,32 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 conditionString.add("excludePn");
                 conditionValue.add("%"+riSetup.getExcludePn());
             }
-        } else if("1916".equals(planType)) {
+        } else if("1916N".equals(planType)) {
             sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
             if(riSetup.getRiGoodDays1916()!= null) {
-                sql += " AND RI_RECORD.DATE_COMPLETED >= :dateCompleted ";
+                sql += " AND RI_RECORD.DATE_COMPLETED <= :dateCompleted ";
                 conditionString.add("dateCompleted");
                 conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getRiGoodDays1916().intValue())));
             }
+        } else if("1916R".equals(planType)) {
+            sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
+            if(riSetup.getRiBadDays1916()!= null) {
+                sql += " AND RI_RECORD.DATE_COMPLETED <= :dateCompleted ";
+                conditionString.add("dateCompleted");
+                conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getRiBadDays1916().intValue())));
+            }
+        } else if("1916T".equals(planType)) {
+            sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
         }
         return sql;
     }
     
-    private String getCondiotionsForNCByPlanType(RiSetup riSetup, RiMaster riMaster, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
+    private String getCondiotionsForNCByPlanType(RiSetup riSetup, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
         String sql = "";
-        if("AUTO".equals(planType)) {
-            sql += " RI_RECORD.USED_IN_AUTO_SAMP  = 'F' ";
-            if(riSetup.getRiGoodDays() != null) {
-                sql += " AND RI_RECORD.DATE_COMPLETED >= :dateCompleted ";
-                conditionString.add("dateCompleted");
-                conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getRiGoodDays().intValue())));
-            }
-            if("O".equals(riSetup.getAutoSampKeyRel()) && !isNullorEmpty(riSetup.getExcludePn())) {
-                sql += " AND RI_RECORD.PART_NUMBER NOT LIKE :excludePn ";
-                conditionString.add("excludePn");
-                conditionValue.add("%"+riSetup.getExcludePn());
-            }
-        } else if("1916".equals(planType)) {
-            sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
-            if(riSetup.getRiGoodDays1916()!= null) {
-                sql += " AND RI_RECORD.DATE_COMPLETED >= :dateCompleted ";
-                conditionString.add("dateCompleted");
-                conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getRiGoodDays1916().intValue())));
-            }
+        if("AUTO".equals(planType) && riSetup.getNcBadDays() != null) {
+            sql += " AND NONCONFORM.NC_DATE_CLS <= :dateBadCls ";
+            conditionString.add("dateBadCls");
+            conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getNcBadDays().intValue())));
         }
         return sql;
     }
@@ -325,7 +316,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         List<String> conditionString = new ArrayList<>();
         List<Object> conditionValue = new ArrayList<>();
         
-        sql += " AND " + getCondiotionsForGoodReceiptsByPlanType(riSetup, riMaster, conditionString, conditionValue, today, planType);
+        sql += " AND " + getCondiotionsForGoodReceiptsByPlanType(riSetup, conditionString, conditionValue, today, planType);
         
         sql += " AND " + getConditionsToFetchRiRecordForRiMaster(riSetup, riMaster, conditionString, conditionValue);
         
@@ -367,7 +358,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
     
-    public List<Nonconform> getNonconformsRelatedToRiSampleAuto(RiMaster riMaster, RiSetup riSetup, RiSampLevel sampleLevel, Date today) {
+    public List<Nonconform> getNonconformsRelatedToRiSampleAuto(RiMaster riMaster, RiSetup riSetup, RiSampLevel sampleLevel, Date today, String planType) {
         String sql = "SELECT NONCONFORM.* FROM NONCONFORM\n"
                 + "	LEFT JOIN NC_TYPE_HIST\n"
                 + "		ON  NONCONFORM.NC_TYPE = NC_TYPE_HIST.TYPE_CODE\n"
@@ -390,11 +381,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         conditionString.add("dateCls");
         conditionValue.add(sampleLevel.getChangeDate());
         
-        if(riSetup.getNcBadDays() != null) {
-            sql += " AND NONCONFORM.NC_DATE_CLS >= :dateBadCls ";
-            conditionString.add("dateBadCls");
-            conditionValue.add(dateUtils.addDay(today, 0 - (riSetup.getNcBadDays().intValue())));
-        }
+        sql += getCondiotionsForNCByPlanType(riSetup, conditionString, conditionValue, today, planType);
+        
         if("F".equals(riSetup.getAllowAllNcSamp())) {
             sql += " AND NONCONFORM.MOD_LINK_FROM = 'RI' ";
         }
@@ -419,7 +407,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             RiSampLevel sampleRecord) throws SQLException {
         Date today = dateUtils.getCurrentDBDate();
         List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "AUTO");
-        List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today);
+        List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today, "AUTO");
         boolean tightenEvent = (riSetup.getNcBadQty() != null) 
                 && (ncList.size() >= riSetup.getNcBadQty());
         boolean reduceEvent = !tightenEvent && (riSetup.getRiGoodRcpts() != null) 
@@ -481,17 +469,24 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             String agentName,
             RiSetup riSetup,
             RiMaster riMaster,
-            List<GAutoLevel> autoLevelList,
             RiSampLevel sampleRecord) throws SQLException {
         Date today = dateUtils.getCurrentDBDate();
-        List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916");
-        List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today);
-        boolean tightenEvent = (riSetup.getNcBadQty() != null) 
-                && (ncList.size() >= riSetup.getNcBadQty());
-        boolean reduceEvent = !tightenEvent && (riSetup.getRiGoodRcpts() != null) 
-                && (goodReceipts.size() >= riSetup.getRiGoodRcpts());
+        List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today, "1916");
         if("1916N".equals(sampleRecord.getCurrLevel())) {
-            if(goodReceipts.size() > 10) {
+            List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916N");
+            if(goodReceipts.size() <=5 && ncList.size() >= 2) {
+                sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                sampleRecord.setCurrLevel("1916T");
+                sampleRecord.setUseAsSamp("T");
+                sampleRecord.setChangeReason("NONCONFORMANCE");
+                sampleRecord.setChangeDirection("T");
+                sampleRecord.setChangeDate(today);
+                sampleRecord.setChangeId("system");
+                sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                        ? 1
+                        : sampleRecord.getCurrLvlRev() + 1);
+                riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+            } else if(goodReceipts.size() > 10) {
                 sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
                 sampleRecord.setCurrLevel("1916R");
                 sampleRecord.setUseAsSamp("T");
@@ -508,7 +503,56 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 }
                 riMasterDAO.saveOrUpdateObjects(goodReceipts);
             }
-            
+        } else if("1916R".equals(sampleRecord.getCurrLevel())) {
+            List<RiRecord> reducedReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916R");
+            if(reducedReceipts.isEmpty() || !ncList.isEmpty()) {
+                sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                sampleRecord.setCurrLevel("1916N");
+                sampleRecord.setUseAsSamp("T");
+                sampleRecord.setChangeReason(!ncList.isEmpty() ? "NONCONFORMANCE": "Irregular Production");
+                sampleRecord.setChangeDirection("T");
+                sampleRecord.setChangeDate(today);
+                sampleRecord.setChangeId("system");
+                sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                        ? 1
+                        : sampleRecord.getCurrLvlRev() + 1);
+                riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+            }
+        } else if("1916T".equals(sampleRecord.getCurrLevel())) {
+            List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916T");
+            if(!ncList.isEmpty()) {
+                sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                sampleRecord.setDiscontinue("T");
+                sampleRecord.setUseAsSamp("T");
+                sampleRecord.setChangeReason("Nonconformance on Tightened");
+                sampleRecord.setChangeDirection("T");
+                sampleRecord.setChangeDate(today);
+                sampleRecord.setChangeId("system");
+                sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                        ? 1
+                        : sampleRecord.getCurrLvlRev() + 1);
+                riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+                for(RiRecord record: goodReceipts) {
+                    record.setUsedIn1916Samp("T");
+                }
+                riMasterDAO.saveOrUpdateObjects(goodReceipts);
+            } else if (goodReceipts.size() >= 5) {
+                sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                sampleRecord.setCurrLevel("1916N");
+                sampleRecord.setUseAsSamp("T");
+                sampleRecord.setChangeReason("GOOD RECEIPTS");
+                sampleRecord.setChangeDirection("R");
+                sampleRecord.setChangeDate(today);
+                sampleRecord.setChangeId("system");
+                sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                        ? 1
+                        : sampleRecord.getCurrLvlRev() + 1);
+                riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+                for(RiRecord record: goodReceipts) {
+                    record.setUsedIn1916Samp("T");
+                }
+                riMasterDAO.saveOrUpdateObjects(goodReceipts);
+            }
         }
         
         
