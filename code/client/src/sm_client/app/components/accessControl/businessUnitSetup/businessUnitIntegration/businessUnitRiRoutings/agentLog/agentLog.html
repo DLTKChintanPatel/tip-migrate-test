@@ -12,7 +12,7 @@
   <div class="row">
     <div class="col-md-12 text-left">
       <button class="btn btn-default"
-              ng-click="vm.changeEnableButton()"
+              ng-click="vm.changeStatus()"
               ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
               ng-disabled="vm.screenIsViewOnly"
       >{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}</button>

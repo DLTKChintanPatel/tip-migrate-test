@@ -1,4 +1,4 @@
-// LINT_TAG C3106F7F9B14156CE30D4D79951836E26E4A990F9D90037A72A161BCEDD63457
+// LINT_TAG EDCCB00840DFBDB328C3FACE43467864CEFA3ECD37E6E729C3E328F8F4D8B478
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -7,6 +7,10 @@ import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'RIROUTINGS';
+const AGENT_STATUS_OPTIONS = {
+    "ACTIVE":  'Active',
+    "STOPPED": 'Stopped'
+};
 class agentLogController extends businessUnitRiRoutings {
     constructor(riRoutingsAgentLogService, dataService, $state, businessUnitRiRoutingsDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('agentLog', dataService, businessUnitRiRoutingsDomain, businessUnitSetupDomain, riRoutingsAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -76,30 +80,52 @@ class agentLogController extends businessUnitRiRoutings {
             }
         });
     }
-    changeEnableButton() {
-        let agent = this.domain.agentData;
-        if (agent.agentStatus == "Stopped") {
-            this.domain.agentData.agentStatus = "Active";
+    changeStatus() {
+        const agent = this.domain.agentData;
+
+        let params = {
+            "agentStatusPk":    agent.agentStatusPk,
+            "scheduleInterval": agent.agentOptions.tRiRoutingsOptions.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.tRiRoutingsOptions.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType,
+            "status":           this.domain.agentData.agentStatus,
+        };
+
+        if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
+            params.status = AGENT_STATUS_OPTIONS.ACTIVE;
         } else {
-            this.domain.agentData.agentStatus = "Stopped";
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
+            params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
+
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.getResults();
+                }
+            });
     }
     triggerRunOnce() {
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params = {
-                "mrpType":      this.domain.agentData.mrpType,
-                "agentType":    this.domain.agentData.agentType,
-                "businessUnit": this.domain.agentData.businessUnit
+                "mrpType":       this.domain.agentData.mrpType,
+                "agentType":     this.domain.agentData.agentType,
+                "businessUnit":  this.domain.agentData.businessUnit,
+                "interfaceType": this.domain.agentData.interfaceType,
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
                     if (data.messageType == 'ERROR' && data.message) {
-                        // this.showWarningMessage(data2.message);
+                        this.showWarningMessage(data.message);
                     } else {
-                        //todo: update log
+                        this.getAgentLog();
                     }
-                    this.getAgentLog();
                 });
         }
     }

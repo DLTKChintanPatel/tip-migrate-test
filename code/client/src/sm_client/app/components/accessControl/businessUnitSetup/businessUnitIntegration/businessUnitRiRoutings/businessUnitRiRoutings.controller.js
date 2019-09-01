@@ -1,4 +1,4 @@
-// LINT_TAG 5926DDC3A4DF9728A3FE7A3D031D2E346CE00A766902A88F2EAC701BB571C7A2
+// LINT_TAG 9B4C616AEDFFD556CDD2C8A0F8265E467D9BB393BE75EFA2E4475E30110B0426
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -117,8 +117,10 @@ class businessUnitRiRoutingsController extends ComponentController {
             "status":           agent.agentStatus,
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
             params.status = AGENT_STATUS_OPTIONS.ACTIVE;
         } else {
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
         this.dataService.changeAgentStatus(params)
