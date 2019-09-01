@@ -1,4 +1,4 @@
-// LINT_TAG 2982E624F08BFA7A4C37C3FFC6035B4A5568003440AE9AFA0302D3B1BA14C890
+// LINT_TAG C646EBCF18E602EBD76DAE83D9E12385700D6113CB7642BCDAAD5507FB03FC03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+                //todo add log here about returning under TQ-633
                 return false;
             }
             if (!licenseVerification(agentInfo)) {
@@ -277,6 +278,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         String agentType = agentInfo.getAgentType();
 
         try {
+            //todo add dynamic log for different service type under TQ-633
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " + agentType + " interface to staging");
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
@@ -332,9 +334,12 @@ public class InterfaceERPService extends BaseBackgroundService {
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
             }
+
+            //todo add dynamic log for different service type under TQ-633
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed " + agentType + " interface to staging");
 
         } catch (Exception e) {
+            //todo add dynamic log for different service type under TQ-633
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Interface" + agentInfo.getMrpType() + "ToTipQaService.processAgent" + agentType + " Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
