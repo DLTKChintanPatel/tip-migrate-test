@@ -1,4 +1,4 @@
-// LINT_TAG 8D0C8CB4C27DAA3C984227D19E95AC261457B81C843B40D4973ECF22CB7D2D92
+// LINT_TAG 7C2814201182B635FF906FC6E13BFF9196CF844752C91AE9CE00CE469E465B78
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -3591,6 +3592,16 @@ public class NonconformanceService {
                     String canCompleteIP = doIpModLinkClose(nonconformRes);
                     response.setMessage(canCompleteIP);
             }
+            }
+            
+            if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus)) {
+                if(ncTypeHistObj.getNcTypeExtHist() == null) {
+                    ncTypeHistObj.setNcTypeExtHist(new NcTypeExtHist());
+                }
+                NcTypeExtHist ncTypeExt = ncTypeHistObj.getNcTypeExtHist();
+                if("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeExt.getNotiTempltApproved(), null, true);
+                }
             }
 
             response.setNcRecord(nonconformRes);

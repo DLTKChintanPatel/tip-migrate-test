@@ -1,4 +1,4 @@
-// LINT_TAG 8C3B6251B33AD8E1498848A93A6EE1F4B3F4D03854A4A395A30C392E49548FB9
+// LINT_TAG B5BBAF4BA58AAE6B7A2F88440B427C26E3EB923DA175128A5D10D1EC7BE055D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -1877,10 +1878,26 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
     
-    public boolean saveOrUpdateMotd(GMotd motd, boolean isDelete) {
+    public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", expireDate));
+        List<GMotd> response = cr.list();
+        return response;
+    }
+    
+    
+    public GMotd saveOrUpdateMotd(GMotd motd, boolean isDelete) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
-        boolean isSuccess = false;
+        
+        ZNextId zNextId = null;
+        if(motd.getMotdSn() == 0){
+            zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
+            motd.setMotdSn(zNextId.getNextId());
+        }
+        //boolean isSuccess = false;
         try{
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -1892,17 +1909,26 @@ public class AccessControlDAO extends BaseDAO {
             
             transaction.commit();
             session.close();
-            isSuccess = true;
+            //isSuccess = true;
         } catch(Exception e) {
             if(transaction != null) {
                 transaction.rollback();
             }
             session.close();
-            isSuccess = false;
+            //isSuccess = false;
             throw e;
         }
         
-        return isSuccess;
+        return motd;
+    }
+    
+    public GMotd getMotd(long sn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdSn", sn));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
     }
     
     public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {

@@ -1,4 +1,4 @@
-// LINT_TAG B398B776D7C1600FE713291C7DC83D891211AAFDF09715C3EA7FFE729E60ECC3
+// LINT_TAG D1EA9CF5388D47E2D53BC61B434C422572698BA54B587E511DE49AC85C633859
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -990,6 +990,19 @@ public class ReceivingInspectionController {
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new RICriteriaListResponseDTO();
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/saveRiTransactListFromNC", method = RequestMethod.PUT)
+    public BaseDTO saveRiTransactListFromNC (@RequestBody RITransactListRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = receivingInspectionService.saveRiTransactListFromNC(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new BaseDTO();
             response.setMessage(th.getMessage());
         }
         return response;
