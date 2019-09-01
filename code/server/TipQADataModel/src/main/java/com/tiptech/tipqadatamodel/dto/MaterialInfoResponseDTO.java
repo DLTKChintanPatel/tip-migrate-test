@@ -1,4 +1,4 @@
-// LINT_TAG 39A4A14A8C0659B8EDD7F402D7CD683D15FF2B098A7497B83E399A8E4D769ACB
+// LINT_TAG 1F59B929A696C823B2EE9D8730C67DD311AE95E995482F81298BC57CFDCE7A05
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -25,7 +25,7 @@ public class MaterialInfoResponseDTO {
     @JsonProperty(value = "dateOfInventory")
     private Date inAt;
     @JsonProperty
-    private long lotCode;
+    private String lotCode;
     @JsonProperty
     private String containerCode;
     @JsonProperty(value = "dateOfExpiration")
@@ -38,7 +38,7 @@ public class MaterialInfoResponseDTO {
         setSupplier((String)rawQResult[3]);
         setSiteCode((String)rawQResult[4]);
         setInAt(new Date(((Timestamp) rawQResult[5]).getTime()));
-        setLotCode(Long.parseLong((String)rawQResult[6]));
+        setLotCode((String)rawQResult[6]);
         setContainerCode((String)rawQResult[7]);
         setExpiresAt(new Date(((Timestamp) rawQResult[8]).getTime()));
         setRemainingRoomMinutes((BigDecimal) rawQResult[9]);

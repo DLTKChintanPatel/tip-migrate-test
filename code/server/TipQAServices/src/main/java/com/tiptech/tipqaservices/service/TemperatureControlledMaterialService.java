@@ -1,4 +1,4 @@
-// LINT_TAG 67DDE5E9393D7F60EB350B34675845FECA53024EF1BC3859EFDEE76D465627D3
+// LINT_TAG 95C9B196369921BBF70EAFEE2B0FCE194C88C39758C23532D92F5200EEC60C3D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
+import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
@@ -211,7 +212,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
                 }
                 
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
@@ -223,7 +224,9 @@ public class TemperatureControlledMaterialService {
                 if(inventoryRecord !=null && inventoryRecord.getRemainingRoomMinutes()!= null && gItemMasterExtRecord != null && gItemMasterExtRecord.getRoomLifeWarningMinutes()!= null
                          && inventoryRecord.getRemainingRoomMinutes().compareTo(gItemMasterExtRecord.getRoomLifeWarningMinutes()) < 0) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES");
+                    response.setRemainingRoomMinutes(inventoryRecord.getRemainingRoomMinutes());
+                    response.setRoomLifeWarningMinutes(gItemMasterExtRecord.getRoomLifeWarningMinutes());
+                    response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
                 }
             }
         }
@@ -428,12 +431,14 @@ public class TemperatureControlledMaterialService {
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
-                List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
-                for(ImMaterialAllocation allocRecord : materialAllocations){
+                List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                for(ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations){
                     if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && gItemMasterExtRecord != null && gItemMasterExtRecord.getCoolerLifeWarningMinutes()!= null
                             && allocRecord.getRemainingCoolerMinutes().compareTo(gItemMasterExtRecord.getCoolerLifeWarningMinutes()) < 0) {
                         response.setTakeConfirmation(true);
-                        response.setMessage("THE_REMAINING_COOLER MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES");
+                        response.setRemainingCoolerMinutes(allocRecord.getRemainingCoolerMinutes());
+                        response.setCoolerLifeWarningMinutes(gItemMasterExtRecord.getCoolerLifeWarningMinutes());
+                        response.setMessage("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN");
                     }
                 }
             }
@@ -461,16 +466,23 @@ public class TemperatureControlledMaterialService {
             if(!StringHelper.isNullorEmpty(req.getTransactionType()) && !StringHelper.isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
-                List<ImMaterialAllocation> materialAllocationRecords = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
-                for(ImMaterialAllocation materialAllocation : materialAllocationRecords) {
-                    if(materialAllocation.getRemainingCoolerMinutes() != null) {
+                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                List<ImMaterialAllocation> materialAllocationRecords = new ArrayList<>();
+
+                for(ImMaterialAllocationTransactionInDTO materialData : materialAllocationRecordData) {
+                    ImMaterialAllocation materialAllocationRecord = new ImMaterialAllocation();
+                    BeanUtils.copyProperties(materialData, materialAllocationRecord);
+
+                    if(materialData.getCoolerLifeMinutes() != null &&  materialData.getRemainingCoolerMinutes() != null) {
                         Date updatedCoolerExpirationDate = dateUtils.getCurrentDBDate();
                         Calendar cal = Calendar.getInstance();
                         cal.setTime(updatedCoolerExpirationDate);
-                        cal.add(Calendar.MINUTE, materialAllocation.getRemainingCoolerMinutes().intValue());
+                        cal.add(Calendar.MINUTE, materialData.getRemainingCoolerMinutes().intValue());
                         Date result = cal.getTime();
-                        materialAllocation.setCoolerExpirationDate(result);
+                        materialAllocationRecord.setCoolerExpirationDate(result);
                     }
+
+                    materialAllocationRecords.add(materialAllocationRecord);
                 }  
                 tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
             }
@@ -710,7 +722,11 @@ public class TemperatureControlledMaterialService {
         String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        String roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+        label.setRoomTemperatureExpirationDate("-");
+        String roomTemperatureExpirationDate = "-";
+        if (bondingMaterialInfo.getRoomTemperatureExpirationDate() != null) {
+            roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+        }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
         label.setContainer(bondingMaterialInfo.getContainer());

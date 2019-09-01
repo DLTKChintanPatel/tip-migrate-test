@@ -1,4 +1,4 @@
-// LINT_TAG D9762F4491CAAC97EABC568281C814FE13AE4C2169D3017B10028FAB8F2BB1E1
+// LINT_TAG 91599AF1EBBAF822F834376111450A936C152B04B9CACED775AE705A6F7EB71E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -640,7 +640,7 @@ public class TCMInventoryMasterService {
 
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()));
-        label.setLotCode(Long.toString(materialLabelInfo.getLotCode()));
+        label.setLotCode(materialLabelInfo.getLotCode());
         if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A")){
             label.setManufacturer(materialLabelInfo.getSupplier());
         }
@@ -651,7 +651,7 @@ public class TCMInventoryMasterService {
             label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
         }
         label.setPartNumber(materialLabelInfo.getPartNumber());
-        label.setInventoryItemNumber(Long.toString(materialLabelInfo.getLotCode()) + "/" + materialLabelInfo.getContainerCode());
+        label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         Date date = materialLabelInfo.getExpiresAt();
         date.setTime(86340000);
