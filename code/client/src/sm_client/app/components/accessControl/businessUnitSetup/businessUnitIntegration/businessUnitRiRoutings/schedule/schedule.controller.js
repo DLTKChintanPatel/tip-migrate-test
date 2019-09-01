@@ -1,4 +1,4 @@
-// LINT_TAG 94A45860D270A15314E592BEA4CA87FC5D3A89095B0556B028F0B08300935D24
+// LINT_TAG A2B4B925BB437E089A571AA8B87C09DE14022A7D014ABCF958CA892447B12C72
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -22,12 +22,13 @@ class scheduleController extends businessUnitRiRoutings {
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData');
+
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions');
             this.setScheduleTime();
         }
         $scope.$on('CANCEL_RI_ROUTINGS_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
@@ -35,7 +36,7 @@ class scheduleController extends businessUnitRiRoutings {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_RI_ROUTINGS_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
             this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
@@ -151,7 +152,7 @@ class scheduleController extends businessUnitRiRoutings {
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
@@ -194,7 +195,7 @@ class scheduleController extends businessUnitRiRoutings {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.agentData = data.agentInfoList[0] ? data.agentInfoList[0] : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
                     this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
