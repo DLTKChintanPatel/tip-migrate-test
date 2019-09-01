@@ -8292,3 +8292,6 @@ PO_DETAIL = PO Detail
 ENABLE = Enable
 DISABLE = Disable
 RI_ROUTINGS = Ri Routings
+INTERFACE_DATABASE = Interface Database
+INTERFACE_DATABASE_TYPE = Interface Database Type
+TABLE_NAME = Table Name

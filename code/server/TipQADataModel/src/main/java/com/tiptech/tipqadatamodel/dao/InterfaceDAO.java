@@ -1,4 +1,4 @@
-// LINT_TAG 613BA1F6E6E122CAC73C0D735A6084B22B886FD3D0886181CBE6E2DAE8350893
+// LINT_TAG C1CE8E72B786EA1B6A00FBCB652BCC2A6A90CC1217AA1994478FDBF2FCA99442
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,8 +357,7 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-
-        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType)) {
+        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
             sql.append("select V.*");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
