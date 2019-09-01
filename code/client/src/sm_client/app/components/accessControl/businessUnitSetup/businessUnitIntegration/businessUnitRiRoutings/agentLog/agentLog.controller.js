@@ -1,4 +1,4 @@
-// LINT_TAG EDCCB00840DFBDB328C3FACE43467864CEFA3ECD37E6E729C3E328F8F4D8B478
+// LINT_TAG F95F895B0F91F8B1569E860CFC30C4229F3BC4952C56782B1846D87D403972CD
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -121,13 +121,38 @@ class agentLogController extends businessUnitRiRoutings {
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    if (data.messageType == 'ERROR' && data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.getAgentLog();
-                    }
+                    this.showWarningMessage(data.message);
+                    this.refreshLogs();
                 });
         }
+    }
+
+    refreshLogs() {
+        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
+            return o.agentLogDetailId;
+        }));
+
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "serviceType":   this.domain.agentData.mrpType,
+            "processType":   this.domain.agentData.interfaceType,
+            "agentType":     this.domain.agentData.agentType,
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "lastLogId":     lastLogId
+        };
+
+        this.dataService.getAgentLogUpdates(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
+                    this.domain.agentData = data.agentInfoList[0];
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                }
+            });
     }
 }
 

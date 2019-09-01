@@ -1,4 +1,4 @@
-// LINT_TAG 79E2C2258B3DFEFE124F27AB09AEEBFA1262AE27217C7618DAE0AE44FE3B9B08
+// LINT_TAG 301878FB4729450FC7B0AACA71C22863BE6C0AFEDE7EEDD009F1FD332765B8FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7049,7 +7049,7 @@ class DataService {
     }
 
     getAgentLog(params) {
-        return this.doPut('interface/getAgentLog', params);
+        return this.doPut('interface/getAgentLog', params, true);
     }
 
     getMassDocReassignmentQueryList(params) {
@@ -7720,7 +7720,7 @@ class DataService {
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
-        return this.doPut("interface/processAgent", params);
+        return this.doPut("interface/processAgent", params, true);
     }
 
     runOnceAgentBackgroundProcess(params) {
@@ -7825,6 +7825,10 @@ class DataService {
 
     testSMTPConnection(params) {
         return this.doPut("interface/testSMTPConnection", params);
+    }
+
+    getAgentLogUpdates(params) {
+        return this.doPut("interface/getAgentLogUpdate", params);
     }
 
     static factory($q, $http, restService) {
