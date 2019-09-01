@@ -1,4 +1,4 @@
-// LINT_TAG 4C5334FE6F2B9900137D2C1D2F6FEE94F50D509FE926C7F119C464917F77DE93
+// LINT_TAG 3803EC2E23AC38EF88A20AC09F294D495F7A2F8FD225FAD0D0FF9F04D4F2DD13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,13 +11,12 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-//import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -56,35 +55,45 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
         String tableName = agentInfo.getAgentOptions().riRoutingsOptions.tableName;
+        Session sessionForInterface = null;
 
         if ("F".equals(businessUnit.getActivateOutboundPoRouting())) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Create Outbound Purchase Detail Routing Records not enabled in AC\\Admin\\Product Setup\\Business Unit", logs);
             return false;
         }
-        
-        //sessionFactior  .. get factory
-        //Session sessionForInterface = SessionFactory.openSession();
-
-        evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs);
-        evaluateItemMasterForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluateClauseCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluatePartGroupsForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluateCommodityCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-
-        
-        //close sessionForInterface in finally 
+        try{
+            sessionForInterface = getSessionForInterface(agentInfo);
+            
+            evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateItemMasterForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateClauseCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluatePartGroupsForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateCommodityCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+        } finally {            
+            sessionForInterface.close();
+        }
         return true;
     }
     
-    private void evaluateCommodityCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private Session getSessionForInterface(AgentInfoDTO agentInfo)throws Exception{
+        Session sessionForInterface = null;
+        try{
+            String dbType = agentInfo.getAgentOptions().riRoutingsOptions.interfaceDbType;
+            String connUrl = agentInfo.getAgentOptions().riRoutingsOptions.dbConnUrl;
+            String userName = agentInfo.getAgentOptions().riRoutingsOptions.schemaName;
+            String password = agentInfo.getAgentOptions().riRoutingsOptions.decryptPassword(agentInfo.getAgentOptions().riRoutingsOptions.password);
+            SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration(dbType, connUrl, userName, password);
+            sessionForInterface = interfaceSessionFactory.openSession();
+        }catch(Exception e){
+            throw e;
+        }
+        return sessionForInterface;       
+    }
+    
+    private void evaluateCommodityCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int commodityCodesProcessCount = 0;
-
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> commodityCodesList = getCommodityCodesForRoutingCron(agentInfo, businessUnit, session);
 
@@ -102,7 +111,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     commodityCodesProcessCount++;
@@ -112,15 +121,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + commodityCodesProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -152,15 +156,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
     
     
-    private void evaluatePartGroupsForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluatePartGroupsForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int partGroupsProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> partGroupsList = getPartGroupsForRoutingCron(agentInfo, businessUnit, session);
 
@@ -178,7 +178,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     partGroupsProcessCount++;
@@ -188,15 +188,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + partGroupsProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -227,15 +222,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return partGroupsList;
     }
     
-    private void evaluateClauseCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluateClauseCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int clauseCodesProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> clauseCodesList = getClauseCodesForRoutingCron(agentInfo, businessUnit, session);
 
@@ -253,7 +244,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     clauseCodesProcessCount++;
@@ -262,16 +253,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 updateRiRoutingsTransTmp(transId, businessUnitName, session);
 
             }
-
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + clauseCodesProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -305,15 +290,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return clauseCodesList;
     }
     
-    private void evaluateItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluateItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int itemMasterProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> itemMasterList = getItemMasterForRoutingCron(agentInfo, businessUnit, session);
 
@@ -331,7 +312,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     itemMasterProcessCount++;
@@ -341,15 +322,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + itemMasterProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
     }
     private List<Object[]> getItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
@@ -372,21 +348,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MBU", businessUnit.getParentBu());
-        query.setParameter("RUN_DATE",agentInfo.getLastRunTime());
+        query.setParameter("RUN_DATE", agentInfo.getLastRunTime());
 
         List<Object[]> itemMasterList = query.list();
         return itemMasterList;
     }
 
-    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int poDetailProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> poDetailList = getPoDetailsForRoutingCron(businessUnit, session);
 
@@ -404,7 +376,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     poDetailProcessCount++;
@@ -414,15 +386,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + poDetailProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -454,14 +421,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean addRowsInTable(String tableName, String businessUnit, String poNumber, Long poLine, String poLineStatus, String routeCodeSn,
-                                   String partNumber, String partRevision, String partGroup, String insRequired, Session session,
+                                   String partNumber, String partRevision, String partGroup, String insRequired, Session sessionForInterface,
                                    long logId, List<AgentLogDTO> logs) throws Exception {
-
-        if (session == null) {
-            //SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration("dbType", "connectionUrl", "username", "password");
-            //todo use interfaceSessionFactory instead of sessionFactory
-            session = sessionFactory.openSession();
-        }
 
         try {
             StringBuilder sb = new StringBuilder(2000);
@@ -471,7 +432,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
 
 
-            SQLQuery query = session.createSQLQuery(sb.toString());
+            SQLQuery query = sessionForInterface.createSQLQuery(sb.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("PO_NUMBER", poNumber);
             query.setParameter("PO_LINE", poLine);
@@ -486,10 +447,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs);
             return false;
-        } finally {
-            if (session != null) {
-                session.close();
-            }
         }
         return true;
     }

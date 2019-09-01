@@ -1,4 +1,4 @@
-// LINT_TAG FD30AC4D2AF637E7452FDD1C1D5D1AAEC8A4B30AC984599CFC7E4D1DC57F38D7
+// LINT_TAG 88787284C6D86391EDBB019C6FDE17A7E1794261BC5CFAE20CFD03B99B5FA84A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,13 +17,11 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
-import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
-//import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
-//import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -322,8 +320,8 @@ public class InterfaceService {
             
             if("CRONS".equals(agentStatus.getMrpType()) && "RIROUTINGS".equals(agentStatus.getAgentType())) {
                 ObjectMapper mapper = new ObjectMapper();
-                TRIRoutingsOptions res = mapper.readValue((String)request.getAgentOptions(), TRIRoutingsOptions.class);
-                res.password = res.encryptPassword(res.password);
+                AgentTRIRoutingsOptions res = mapper.readValue((String)request.getAgentOptions(), AgentTRIRoutingsOptions.class);
+                res.tRIRoutingsOptions.password = res.tRIRoutingsOptions.encryptPassword(res.tRIRoutingsOptions.password);
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
