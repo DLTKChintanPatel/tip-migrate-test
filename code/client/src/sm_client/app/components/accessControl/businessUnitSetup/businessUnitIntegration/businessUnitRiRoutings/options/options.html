@@ -8,20 +8,29 @@
                         <div class="col-md-12 col-xs-12">
                             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwAddEditInterfaceProfile == 'F'"
                              ng-click="vm.addInterfaceProfile()">{{vm.vari[0].ADD_INTERFACE_PROFILE}}</button>
-
-                             <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="row margin-btn-rows">
-                                <div class="col-md-2" style="text-align:right; padding-top:8px">
-                                    <label  ng-attr-title="{{vm.vari[0].TABLE_NAME}}">{{vm.vari[0].TABLE_NAME}}</label> 
-                                </div>
-                                <div class="col-md-3">
-                                    <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.tableName"/>  
-                                </div>
+                            <div class="col-md-2" style="text-align:right; padding-top:8px">
+                                <label  ng-model = "vm.interfaceAgentOptionsData.HostProfileName" ng-attr-title="{{vm.interfaceAgentOptionsData.HostProfileName}}" >{{vm.interfaceAgentOptionsData.HostProfileName}}</label> 
                             </div>
+                            <div class="col-md-3">
+                                <button style="width:30px" ng-disabled="vm.screenIsViewOnly" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(interfaceAgentOptionsData)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button> 
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-2" style="text-align:right; padding-top:8px">
+                                <label  ng-attr-title="{{vm.vari[0].TABLE_NAME}}">{{vm.vari[0].TABLE_NAME}}</label> 
+                            </div>
+                            <div class="col-md-3">
+                                <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.TableName"/>  
+                            </div>
+                        </div>
                     </div>
             </fieldset>
             <fieldset class="scheduler-border">
