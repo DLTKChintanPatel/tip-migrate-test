@@ -1,4 +1,4 @@
-// LINT_TAG 4A04D49C1E380005A5E2ED7972871EE76AAD66BE6FAB229F844A0B7B8C11A316
+// LINT_TAG 301878FB4729450FC7B0AACA71C22863BE6C0AFEDE7EEDD009F1FD332765B8FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7808,6 +7808,10 @@ class DataService {
 
     testSMTPConnection(params) {
         return this.doPut("interface/testSMTPConnection", params);
+    }
+
+    getAgentLogUpdates(params) {
+        return this.doPut("interface/getAgentLogUpdate", params);
     }
 
     static factory($q, $http, restService) {

@@ -1,9 +1,10 @@
-// LINT_TAG A36869E4DC6AC323FE35CF1783F3FF4EEB8C6B3B9A7BC2757DBD6E3F79B2FC7D
+// LINT_TAG 8F8DEB442D9852220653520623784CBBA7DB558E13FB1CD97044C152077B59C1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import lodash from 'lodash';
 class agentLogController extends configurationInterface {
     constructor(agentLogService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $interval) {
         super('agentLog', dataService, configurationInterfacedomain, agentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -26,25 +27,31 @@ class agentLogController extends configurationInterface {
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
-
     }
-    refreshDataFields() {
+    refreshLogs() {
+        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
+            return o.agentLogDetailId;
+        }));
+
         let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "serviceType":   this.queryData.mrpType,
+            "processType":   this.queryData.interfaceType,
+            "agentType":     this.queryData.agentType,
             "agentStatusPk": this.queryData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "lastLogId":     lastLogId
         };
-        this.dataService.getAgentInfo(params)
+
+        this.dataService.getAgentLogUpdates(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
                     lodash.merge(this.queryData, data.agentInfoList[0]);
-                    //this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                 }
             });
-
-        this.getAgentLog();
     }
 
     getGridConfigs(self) {
@@ -55,13 +62,13 @@ class agentLogController extends configurationInterface {
         };
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled": true,
+            "enabled":  true,
             "pageSize": 10
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes": [20, 50, 100],
-            "showInfo": true
+            "allowedPageSizes":     [ 20, 50, 100 ],
+            "showInfo":             true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,10 +97,10 @@ class agentLogController extends configurationInterface {
         }
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "serviceType": this.queryData.mrpType,
-            "processType": this.queryData.interfaceType,
-            "agentType": this.queryData.agentType,
-            "pageNo": pageNo
+            "serviceType":  this.queryData.mrpType,
+            "processType":  this.queryData.interfaceType,
+            "agentType":    this.queryData.agentType,
+            "pageNo":       pageNo
         };
         this.agentLogService.getAgentLog(params).then(data => {
             if (data.agentLogList) {
@@ -102,7 +109,7 @@ class agentLogController extends configurationInterface {
                 this.agentLogList = [];
             }
             this.mapSource = new DevExpress.data.DataSource({
-                "store": this.agentLogList,
+                "store":    this.agentLogList,
                 "paginate": false
             });
             this.domain.currentRecordIndex = null;
@@ -112,7 +119,7 @@ class agentLogController extends configurationInterface {
 
     dateTimeConvertion(dateObj) {
         if (dateObj) {
-            var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            var months = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
             let d = dateObj;
             let year = d.getFullYear();
             let mnth = months[d.getMonth() + 1];
@@ -127,20 +134,16 @@ class agentLogController extends configurationInterface {
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
-                "mrpType": this.queryData.mrpType,
-                "agentType": this.queryData.agentType,
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
                 "interfaceType": this.queryData.interfaceType,
-                "businessUnit": this.queryData.businessUnit
+                "businessUnit":  this.queryData.businessUnit
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    if (data.messageType == 'ERROR' && data.message) {
-                        // this.showWarningMessage(data2.message);
-                    } else {
-                        //todo: update log
-                    }
-                    this.getAgentLog();
+                    this.showWarningMessage(data.message);
+                    this.refreshLogs();
                 });
         }
     }
