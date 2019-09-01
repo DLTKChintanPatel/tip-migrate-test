@@ -1,4 +1,4 @@
-// LINT_TAG 33CF28BBC2325FCDDF32CF5BD312A3A3DE61C190ACC42B419575600EA5B6CA49
+// LINT_TAG 800C040AC24E375FF15EAB3AA1CD4139B3B6BC793FEDE5710C3371C918AEA5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.IpMaster;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -61,6 +65,9 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private InspectionDAO inspectionDAO;
 
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
@@ -149,6 +156,21 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     processRIAutoSamplingForAUTO(agentInfo, logId, logs, agentName, riSetup, riMaster, autoLevelListForAUTO, riSampLevel);
                 } else if ("1916".equals(riSampLevel.getPlanCode())) {
                     processRIAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, riSetup, riMaster, riSampLevel);
+                }
+            }
+        }
+        
+        List<IpMaster> ipMasterList = inspectionDAO.getIpMasterRecordByBu(agentInfo.getBusinessUnit());
+        IpSetup ipSetup = inspectionDAO.getIpSetup(agentInfo.getBusinessUnit());
+        for(IpMaster ipMaster: ipMasterList) {
+            List<IpSampLevel> ipSampLevelList = inspectionDAO.getIpSampLevelList(
+                    ipMaster.getIpMasterPk(), ipMaster.getBusinessUnit());
+            
+            for(IpSampLevel ipSampLevel: ipSampLevelList) {
+                if("AUTO".equals(ipSampLevel.getPlanCode())) {
+                    processIPAutoSamplingForAUTO(agentInfo, logId, logs, agentName, ipSetup, ipMaster, autoLevelListForAUTO, ipSampLevel);
+                } else if ("1916".equals(ipSampLevel.getPlanCode())) {
+                    processIPAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, ipSetup, ipMaster, ipSampLevel);
                 }
             }
         }
@@ -331,34 +353,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
     
-    public List<Nonconform> getNonconformsRelatedToRisnAutoSamp(Long risn, String businessUnit) {
-        String sql = "SELECT NONCONFORM.* FROM NONCONFORM\n"
-                + "	LEFT JOIN NC_TYPE_HIST\n"
-                + "		ON  NONCONFORM.NC_TYPE = NC_TYPE_HIST.TYPE_CODE\n"
-                + "		AND  NONCONFORM.NC_TYPE_REV = NC_TYPE_HIST.TYPE_REV\n"
-                + "		AND  NONCONFORM.BUSINESS_UNIT = NC_TYPE_HIST.BUSINESS_UNIT\n"
-                + "	WHERE MOD_LINK_FROM = 'RI'\n"
-                + "	AND MOD_LINK_SN = :risn \n"
-                + "	AND BUSINESS_UNIT = :businessUnit \n"
-                + "	AND NC_STATUS <> 'VD'\n"
-                + "	AND NC_TYPE_HIST.APPLIES_TO_SAMPLING = 'T'\n"
-                + "	AND (\n"
-                + "		SELECT COUNT(*) FROM NCLINE_D\n"
-                + "		LEFT JOIN G_CAUSE_CODES\n"
-                + "			ON NCLINE_D.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n"
-                + "			AND NCLINE_D.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n"
-                + "		WHERE NCLINE_D.NCSN = NONCONFORM.NCSN\n"
-                + "		AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n"
-                + "		AND G_CAUSE_CODES.APPLIES_TO_SAMPLING = 'T'\n"
-                + "	) > 0";
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("risn", risn);
-        query.setParameter("businessUnit", businessUnit);
-        query.addEntity(Nonconform.class);
-        return query.list();
-    }
-    
     public List<Nonconform> getNonconformsRelatedToRiSampleAuto(RiMaster riMaster, RiSetup riSetup, RiSampLevel sampleLevel, Date today, String planType) {
         String sql = "SELECT NONCONFORM.* FROM NONCONFORM\n"
                 + "	LEFT JOIN NC_TYPE_HIST\n"
@@ -388,7 +382,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             sql += " AND NONCONFORM.MOD_LINK_FROM = 'RI' ";
         }
         
-        getConditionsToFetchNCForRiMaster(riSetup, riMaster, conditionString, conditionValue);
+        sql += " AND " + getConditionsToFetchNCForRiMaster(riSetup, riMaster, conditionString, conditionValue);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         for( int i=0; i<conditionString.size(); i++) {
@@ -528,7 +522,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                             ? 1
                             : sampleRecord.getCurrLvlRev() + 1);
                     riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
-                } else if(goodReceipts.size() > 10) {
+                } else if(goodReceipts.size() >= 10) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             String.format("Initiating Normal to Reduced event: New Level = 1916R"),
                             logs);
@@ -633,4 +627,390 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     "InterfaceCronsDAO.processRIAutoSamplingForMILSTD1916 Exception: " + ex.getMessage(), logs);
         }
     }
+    
+    public String getConditionsToFetchIpRecordForIpMaster(IpSetup ipSetup, IpMaster ipMaster, List<String> conditionString, List<Object> conditionValue) {
+        
+        String sql = "";
+        
+        sql = " IP_RECORD.BUSEINSS_UNIT = :businessUnit ";
+        conditionString.add("businessUnit");
+        conditionValue.add(ipMaster.getBusinessUnit());
+        
+        if(!"N/A".equals(ipMaster.getPartNumber())) {
+            sql += " AND IP_RECORD.PART_NUMBER = :partNumber ";
+            conditionString.add("partNumber");
+            conditionValue.add(ipMaster.getPartNumber());
+        }
+        
+        if(!"N/A".equals(ipMaster.getOperationCode())) {
+            sql += " AND IP_RECORD.OPERATION_CODE = :operationCode ";
+            conditionString.add("operationCode");
+            conditionValue.add(ipMaster.getOperationCode());
+        }
+        
+        return sql;
+    }
+    
+    public String getConditionsToFetchNCForIpMaster(IpSetup ipSetup, IpMaster ipMaster, List<String> conditionString, List<Object> conditionValue) {
+        String sql = "";
+        
+        sql = " NONCONFORM.BUSEINSS_UNIT = :businessUnit ";
+        conditionString.add("businessUnit");
+        conditionValue.add(ipMaster.getBusinessUnit());
+        
+        if(!"N/A".equals(ipMaster.getPartNumber())) {
+            sql += " AND NONCONFORM.PART_NUMBER = :partNumber ";
+            conditionString.add("partNumber");
+            conditionValue.add(ipMaster.getPartNumber());
+        }
+        
+        if(!"N/A".equals(ipMaster.getOperationCode())) {
+            sql += " AND NONCONFORM.OPERATION_CODE = :operationCode ";
+            conditionString.add("operationCode");
+            conditionValue.add(ipMaster.getOperationCode());
+        }
+        
+        return sql;
+    }
+    
+    private String getConditionsForGoodInspectionsByPlanType(IpSetup ipSetup, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
+        String sql = "";
+        if("AUTO".equals(planType)) {
+            sql += " 1 = 1 ";// "IP_RECORD.USED_IN_AUTO_SAMP  = 'F' ";
+            if(ipSetup.getIpGoodDays()!= null) {
+                sql += " AND IP_RECORD.DATE_COMPLETED <= :dateCompleted ";
+                conditionString.add("dateCompleted");
+                conditionValue.add(dateUtils.addDay(today, 0 - (ipSetup.getIpGoodDays().intValue())));
+            }
+        } else if("1916N".equals(planType)) {
+            sql += " IP_RECORD.USED_IN_1916_SAMP  = 'F' ";
+            if(ipSetup.getIpGoodDays1916()!= null) {
+                sql += " AND IP_RECORD.DATE_COMPLETED <= :dateCompleted ";
+                conditionString.add("dateCompleted");
+                conditionValue.add(dateUtils.addDay(today, 0 - (ipSetup.getIpGoodDays1916().intValue())));
+            }
+        } else if("1916R".equals(planType)) {
+            sql += " IP_RECORD.USED_IN_1916_SAMP  = 'F' ";
+            if(ipSetup.getIpBadDays1916()!= null) {
+                sql += " AND IP_RECORD.DATE_COMPLETED <= :dateCompleted ";
+                conditionString.add("dateCompleted");
+                conditionValue.add(dateUtils.addDay(today, 0 - (ipSetup.getIpBadDays1916().intValue())));
+            }
+        } else if("1916T".equals(planType)) {
+            sql += " IP_RECORD.USED_IN_1916_SAMP  = 'F' ";
+        }
+        return sql;
+    }
+    
+    private String getConditionsForNCByIpPlanType(IpSetup ipSetup, List<String> conditionString, List<Object> conditionValue, Date today, String planType) {
+        String sql = "";
+        if("AUTO".equals(planType) && ipSetup.getNcBadDays() != null) {
+            sql += " AND NONCONFORM.NC_DATE_CLS <= :dateBadCls ";
+            conditionString.add("dateBadCls");
+            conditionValue.add(dateUtils.addDay(today, 0 - (ipSetup.getNcBadDays().intValue())));
+        }
+        return sql;
+    }
+    
+    public List<IpRecord> getGoodInspectionsForMethodAuto(IpMaster ipMaster, IpSetup ipSetup, Date today, String planType) {
+        String sql = "SELECT * FROM IP_RECORD\n"
+                + "WHERE\n"
+                + "(\n"
+                + "	SELECT COUNT(*) FROM NONCONFORM\n"
+                + "	LEFT JOIN NC_TYPE_HIST\n"
+                + "		ON  NONCONFORM.NC_TYPE = NC_TYPE_HIST.TYPE_CODE\n"
+                + "		AND  NONCONFORM.NC_TYPE_REV = NC_TYPE_HIST.TYPE_REV\n"
+                + "		AND  NONCONFORM.BUSINESS_UNIT = NC_TYPE_HIST.BUSINESS_UNIT\n"
+                + "	WHERE MOD_LINK_FROM = 'IP'\n"
+                + "	AND MOD_LINK_SN = IP_RECORD.IPSN\n"
+                + "	AND NC_STATUS <> 'VD'\n"
+                + "	AND NC_TYPE_HIST.APPLIES_TO_SAMPLING = 'T'\n"
+                + "	AND (\n"
+                + "		SELECT COUNT(*) FROM NCLINE_D\n"
+                + "		LEFT JOIN G_CAUSE_CODES\n"
+                + "			ON NCLINE_D.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n"
+                + "			AND NCLINE_D.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n"
+                + "		WHERE NCLINE_D.NCSN = NONCONFORM.NCSN\n"
+                + "		AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n"
+                + "		AND G_CAUSE_CODES.APPLIES_TO_SAMPLING = 'T'\n"
+                + "	) > 0\n"
+                + ") = 0 "
+                + " AND IP_RECORD.R_STATUS = 'A' "
+                + " AND IP_RECORD.INSP_STATUS = 'C' "
+                + " AND IP_RECORD.REINSPECT = 'F' ";
+        
+        List<String> conditionString = new ArrayList<>();
+        List<Object> conditionValue = new ArrayList<>();
+        
+        sql += " AND " + getConditionsForGoodInspectionsByPlanType(ipSetup, conditionString, conditionValue, today, planType);
+        
+        sql += " AND " + getConditionsToFetchIpRecordForIpMaster(ipSetup, ipMaster, conditionString, conditionValue);
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        for( int i=0; i<conditionString.size(); i++) {
+            query.setParameter(conditionString.get(i), conditionValue.get(i));
+        }
+        query.addEntity(IpRecord.class);
+        return query.list();
+    }
+    
+    public List<Nonconform> getNonconformsRelatedToIpSampleAuto(IpMaster ipMaster, IpSetup ipSetup, IpSampLevel sampleLevel, Date today, String planType) {
+        String sql = "SELECT NONCONFORM.* FROM NONCONFORM\n"
+                + "	LEFT JOIN NC_TYPE_HIST\n"
+                + "		ON  NONCONFORM.NC_TYPE = NC_TYPE_HIST.TYPE_CODE\n"
+                + "		AND  NONCONFORM.NC_TYPE_REV = NC_TYPE_HIST.TYPE_REV\n"
+                + "		AND  NONCONFORM.BUSINESS_UNIT = NC_TYPE_HIST.BUSINESS_UNIT\n"
+                + "	WHERE NC_TYPE_HIST.APPLIES_TO_SAMPLING = 'T'\n"
+                + "	AND (\n"
+                + "		SELECT COUNT(*) FROM NCLINE_D\n"
+                + "		LEFT JOIN G_CAUSE_CODES\n"
+                + "			ON NCLINE_D.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT\n"
+                + "			AND NCLINE_D.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE\n"
+                + "		WHERE NCLINE_D.NCSN = NONCONFORM.NCSN\n"
+                + "		AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n"
+                + "		AND G_CAUSE_CODES.APPLIES_TO_SAMPLING = 'T'\n"
+                + "	) > 0 ";
+        List<String> conditionString = new ArrayList<>();
+        List<Object> conditionValue = new ArrayList<>();
+        
+        sql += "     AND NONCONFORM.NC_DATE_CLS > :dateCls ";
+        conditionString.add("dateCls");
+        conditionValue.add(sampleLevel.getChangeDate());
+        
+        sql += getConditionsForNCByIpPlanType(ipSetup, conditionString, conditionValue, today, planType);
+        
+        sql += " AND " + getConditionsToFetchNCForIpMaster(ipSetup, ipMaster, conditionString, conditionValue);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        for( int i=0; i<conditionString.size(); i++) {
+            query.setParameter(conditionString.get(i), conditionValue.get(i));
+        }
+        query.addEntity(Nonconform.class);
+        return query.list();
+    }
+    
+    public void processIPAutoSamplingForAUTO(AgentInfoDTO agentInfo,
+            long logId,
+            List<AgentLogDTO> logs,
+            String agentName,
+            IpSetup ipSetup,
+            IpMaster ipMaster,
+            List<GAutoLevel> autoLevelList,
+            IpSampLevel sampleRecord) throws SQLException {
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Process IP Auto Sampling: Sample Method = %s, Current Level = %s",
+                            sampleRecord.getPlanCode(), sampleRecord.getCurrLevel()),
+                    logs);
+            Date today = dateUtils.getCurrentDBDate();
+            List<IpRecord> goodInspections = getGoodInspectionsForMethodAuto(ipMaster, ipSetup, today, "AUTO");
+            List<Nonconform> ncList = getNonconformsRelatedToIpSampleAuto(ipMaster, ipSetup, sampleRecord, today, "AUTO");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Number of good inspections: %d",
+                            goodInspections.size()),
+                    logs);
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Number of nonconformance: %d",
+                            ncList.size()),
+                    logs);
+            boolean tightenEvent = (ipSetup.getNcBadQty() != null) 
+                    && (ncList.size() >= ipSetup.getNcBadQty());
+            boolean reduceEvent = !tightenEvent && (ipSetup.getIpGoodRcpts() != null) 
+                    && (goodInspections.size() >= ipSetup.getIpGoodRcpts());
+            if(reduceEvent) {
+                int index = 0;
+                for(GAutoLevel level: autoLevelList) {
+                    if(level.getAutoLevel() == null ? sampleRecord.getCurrLevel() == null : level.getAutoLevel().equals(sampleRecord.getCurrLevel())) {
+                        break;
+                    }
+                    index++;
+                }
+                if(index < (autoLevelList.size() - 1)) {
+                    GAutoLevel nextLevel = autoLevelList.get(index + 1);
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Reduce event: New Level = ", nextLevel.getAutoLevel()),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel(nextLevel.getAutoLevel());
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("GOOD RECEIPTS");
+                    sampleRecord.setChangeDirection("R");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+//                    for(IpRecord record: goodInspections) {
+//                        record.s("T");
+//                    }
+//                    riMasterDAO.saveOrUpdateObjects(goodReceipts);
+                }
+
+            } else if (tightenEvent) {
+                int index = 0;
+                for(GAutoLevel level: autoLevelList) {
+                    if(level.getAutoLevel() == null ? sampleRecord.getCurrLevel() == null : level.getAutoLevel().equals(sampleRecord.getCurrLevel())) {
+                        break;
+                    }
+                    index++;
+                }
+                if(index > 0) {
+                    GAutoLevel prevLevel = autoLevelList.get(index - 1);
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Tighten event: New Level = ", prevLevel.getAutoLevel()),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel(prevLevel.getAutoLevel());
+                    sampleRecord.setChangeReason("NONCONFORMANCE");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                }
+            }
+        } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processIPAutoSamplingForAUTO Exception: " + ex.getMessage(), logs);
+        }
+    }
+    
+    public void processIPAutoSamplingForMILSTD1916(AgentInfoDTO agentInfo,
+            long logId,
+            List<AgentLogDTO> logs,
+            String agentName,
+            IpSetup ipSetup,
+            IpMaster ipMaster,
+            IpSampLevel sampleRecord) throws SQLException {
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Process IP Auto Sampling: Sample Method = %s, Current Level = %s",
+                            sampleRecord.getPlanCode(), sampleRecord.getCurrLevel()),
+                    logs);
+            Date today = dateUtils.getCurrentDBDate();
+            List<Nonconform> ncList = getNonconformsRelatedToIpSampleAuto(ipMaster, ipSetup, sampleRecord, today, "1916");
+            if("1916N".equals(sampleRecord.getCurrLevel())) {
+                List<IpRecord> goodInspections = getGoodInspectionsForMethodAuto(ipMaster, ipSetup, today, "1916N");
+
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive good inspections: %d",
+                                goodInspections.size()),
+                        logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of nonconformance: %d",
+                                ncList.size()),
+                        logs);
+
+                if(goodInspections.size() <=5 && ncList.size() >= 2) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Normal to Tighten event: New Level = 1916T"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("1916T");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("NONCONFORMANCE");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                } else if(goodInspections.size() >= 10) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Normal to Reduced event: New Level = 1916R"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("1916R");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("Good Inspections");
+                    sampleRecord.setChangeDirection("R");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                    for(IpRecord record: goodInspections) {
+                        record.setUsedIn1916Samp("T");
+                    }
+                    riMasterDAO.saveOrUpdateObjects(goodInspections);
+                }
+            } else if("1916R".equals(sampleRecord.getCurrLevel())) {
+                List<IpRecord> reducedInspections = getGoodInspectionsForMethodAuto(ipMaster, ipSetup, today, "1916R");
+
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive good inspections: %d",
+                                reducedInspections.size()),
+                        logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of nonconformance: %d",
+                                ncList.size()),
+                        logs);
+
+                if(reducedInspections.isEmpty() || !ncList.isEmpty()) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Reduced to Normal event: New Level = 1916N"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("1916N");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason(!ncList.isEmpty() ? "NONCONFORMANCE": "Irregular Production");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                }
+            } else if("1916T".equals(sampleRecord.getCurrLevel())) {
+                List<IpRecord> tightenInspections = getGoodInspectionsForMethodAuto(ipMaster, ipSetup, today, "1916T");
+
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive good inspections: %d",
+                                tightenInspections.size()),
+                        logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of nonconformance: %d",
+                                ncList.size()),
+                        logs);
+
+                if(!ncList.isEmpty()) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Discontinue Sampling event: New Level = 1916T"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setDiscontinue("T");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("Nonconformance on Tightened");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                    for(IpRecord record: tightenInspections) {
+                        record.setUsedIn1916Samp("T");
+                    }
+                    riMasterDAO.saveOrUpdateObjects(tightenInspections);
+                } else if (tightenInspections.size() >= 5) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Tighten to Normal event: New Level = 1916N"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("1916N");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("Good Inspections");
+                    sampleRecord.setChangeDirection("R");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() + 1);
+                    inspectionDAO.saveOrUpdateIpSampLevel(sampleRecord);
+                    for(IpRecord record: tightenInspections) {
+                        record.setUsedIn1916Samp("T");
+                    }
+                    riMasterDAO.saveOrUpdateObjects(tightenInspections);
+                }
+            }
+        } catch(Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processIPAutoSamplingForMILSTD1916 Exception: " + ex.getMessage(), logs);
+        }
+    }
+    
 }

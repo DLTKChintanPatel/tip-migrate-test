@@ -1,4 +1,4 @@
-// LINT_TAG 6608BB0D39FD296A9F7AD9937060837E1825997713106EA1E7C27D97B4D5E214
+// LINT_TAG 375EADF5B183CFDFEBAFB17E604C969A810601721D54237667CA8FB065BC75E3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -67,6 +68,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -3060,4 +3062,46 @@ public class InspectionDAO extends BaseDAO {
                 
         return response;
     }
+    
+    @Transactional
+    public List<IpMaster> getIpMasterRecordByBu(String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpMasterRecordByBu(session, busUnit);
+    }
+    
+    public List<IpMaster> getIpMasterRecordByBu(Session session, String busUnit) {
+        Criteria cr = session.createCriteria(IpMaster.class);
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        List<IpMaster> response = cr.list();
+        return response;
+    }
+    
+    @Transactional
+    public List<IpSampLevel> getIpSampLevelList(Long masterPk, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpSampLevelList(session, masterPk, busUnit);
+    }
+
+    public List<IpSampLevel> getIpSampLevelList(Session session, Long masterPk, String busUnit) {
+
+        Criteria cr = session.createCriteria(IpSampLevel.class);
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        cr.add(Restrictions.eq("ipMasterPk", masterPk));
+        List<IpSampLevel> response = cr.list();
+
+        return response;
+    }
+    
+    public void saveOrUpdateIpSampLevel(IpSampLevel sampleRecord) {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+            IpSampLevelHist hist = new IpSampLevelHist();
+            BeanUtils.copyProperties(sampleRecord, hist);
+            session.saveOrUpdate(sampleRecord);
+            session.save(hist);
+        } catch (Exception e) {
+            throw e;
+        }
+    }
+
 }
