@@ -1,4 +1,4 @@
-// LINT_TAG BF8274B1508EC85E136366D516FE91EAB1B87C61C973597BEC70EFCC6D9336F8
+// LINT_TAG C1CE8E72B786EA1B6A00FBCB652BCC2A6A90CC1217AA1994478FDBF2FCA99442
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,12 +357,19 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select V.*, P.MRP_VERSION ");
-        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where AGENT_SERVER = :agentServer ");
-        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
-        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
-        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
+            sql.append("select V.*");
+            sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" WHERE AGENT_SERVER = :agentServer ");
+        }  else {
+            sql.append("select V.*, P.MRP_VERSION ");
+            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append("where AGENT_SERVER = :agentServer ");
+            sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+            sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        }
+
 
         if (mrpType != null) {
             sql.append("  and V.SERVICE_TYPE = :mrpType ");

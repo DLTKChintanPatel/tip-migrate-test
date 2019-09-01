@@ -1,4 +1,4 @@
-// LINT_TAG 8A722755D5FD24FFBB74259EBC23CF0C68C0CD8F839A023AD70BC50D3EA9642C
+// LINT_TAG FD30AC4D2AF637E7452FDD1C1D5D1AAEC8A4B30AC984599CFC7E4D1DC57F38D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -318,6 +319,15 @@ public class InterfaceService {
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
+            
+            if("CRONS".equals(agentStatus.getMrpType()) && "RIROUTINGS".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                TRIRoutingsOptions res = mapper.readValue((String)request.getAgentOptions(), TRIRoutingsOptions.class);
+                res.password = res.encryptPassword(res.password);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
+            
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
@@ -336,6 +346,7 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
+        
         if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
             AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
             agentOptions.tEmailOptions.smtpPwd = "";
