@@ -1,4 +1,4 @@
-// LINT_TAG 1B3A5102B7C6D308FC1A9884B20C55B0504866C4BB3332E9E2FAC4FFA68472F7
+// LINT_TAG 17B6D198369DF5FE543A22B0E10758D35F1CED6C975FFAB0ECE97FA7BDE67F43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.SessionFactory;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -237,8 +238,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Boolean insertIntoPoRcvTransInterface(List<GHostTrans> gHostTrans, SessionFactory sessionFactoryORA,
                                                  long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        Session session = sessionFactoryORA.openSession();
+        Session session = null;
+        Transaction tx = null;
         try {
+            session = sessionFactoryORA.openSession();
+            tx = session.beginTransaction();
             StringBuilder sql = new StringBuilder(9000);
             sql.append(" SELECT PO.RCV_INTERFACE_GROUPS_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
@@ -251,7 +255,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 for (String status: acceptReject) {
                     sql.delete(0, sql.length());
                     sql.append("  INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
-                    sql.append(" INTERFACE_TRANSACTION_ID, PARENT_TRANSACTION_ID,TRANSACTION_TYPE,INSPECTION_STATUS_CODE, ");
+                    sql.append(" INTERFACE_TRANSACTION_ID, PARENT_TRANSACTION_ID, TRANSACTION_TYPE,INSPECTION_STATUS_CODE, ");
                     sql.append(" LAST_UPDATE_DATE,LAST_UPDATED_BY,CREATION_DATE,CREATED_BY, ");
                     sql.append(" LAST_UPDATE_LOGIN,TRANSACTION_DATE,PROCESSING_STATUS_CODE,PROCESSING_MODE_CODE, ");
                     sql.append(" TRANSACTION_STATUS_CODE,INTERFACE_SOURCE_CODE,AUTO_TRANSACT_CODE,RECEIPT_SOURCE_CODE, ");
@@ -300,10 +304,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 record.setTranstat("C");/*TODO UPDATE IN DATABASE*/
             }
 
+            tx.commit();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "ReceiverOut Agent, Successfull insertion on PO.RCV_TRANSACTIONS_INTERFACE", logs);
             response = true;
         } catch (Exception e) {
+
+            if (tx != null) {
+                tx.rollback();
+            }
+
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in insertion: " + e.getMessage(), logs);
         } finally {
