@@ -14,3 +14,7 @@ TipQABase/TipQAWeb/TipQAWeb.iml
 TipQABase/TipQADataModel/TipQADataModel.iml
 TipQABase/.project
 TipQABase/TipQAWeb/nb-configuration.xml  
+/DbUpdater/Db Updater/nbproject/private/
+/DbUpdater/Db Updater/build/
+/DbUpdater/Db Updater/.idea/
+/DbUpdater/Db Updater/resources/
