@@ -1,4 +1,4 @@
-// LINT_TAG BBCE5FC8783C3F57E7B71C12CB747F558276D37E54C620227D50325144AA1042
+// LINT_TAG BA59972B970F1B76DF12163C42B031133A5593DDF35C3DB2FA53EFC0709DC26B
 'use strict';
 import $log from 'hlog';
 
@@ -561,7 +561,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE
             },
             {

@@ -1,3 +1,4 @@
+
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="" class="white-bk">
         <div>
@@ -181,20 +182,20 @@
                     </div>
                 </div>
             </div>
-            <div class="rotate-left-180" ng-if="vm.domain.fullView">
+            <div class="rotate-left-180">
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.upperLevelAudit()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.upperLevelAudit()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                     </div>
                 </div>
             </div>
