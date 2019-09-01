@@ -21,6 +21,7 @@ public class AuditInitiateRequestDTO {
     private long typeRev;
     private String businessUnit;
     private String partNumber;
+    private boolean isPreview;
 
     public String getSupplier() {
         return supplier;
@@ -101,6 +102,16 @@ public class AuditInitiateRequestDTO {
     public void setTypeRev(long typeRev) {
         this.typeRev = typeRev;
     }
+
+    public boolean isIsPreview() {
+        return isPreview;
+    }
+
+    public void setIsPreview(boolean isPreview) {
+        this.isPreview = isPreview;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

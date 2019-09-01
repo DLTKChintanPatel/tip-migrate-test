@@ -1,4 +1,4 @@
-// LINT_TAG 6E5D419C955EBEB520649E94DC6FD77F1E6169E15C0F6D3FE371861076CF50BF
+// LINT_TAG B427E017809C6EE734889E10C3FB814AEA9BD88E1813427A1102EEC99E919A13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,9 +30,12 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
+import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
 import javax.mail.Message;
+import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
+import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
@@ -275,6 +278,91 @@ public class NotificationService {
         } catch (Exception e) {
 	    e.printStackTrace();
 	}
+    }
+    
+    /**
+     * @return javax Email session
+     */
+    public static Session getDefaultEmailSession() {
+        return createEmailSession(PropertyUtil.getSystemPropertiesValue("SMTP_HOST"),
+                PropertyUtil.getSystemPropertiesValue("SMTP_PORT"),
+                PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME"),
+                PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD"));
+    }
+    
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+        return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
+    }
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
+       Properties props = new Properties();
+        // need to test first
+        props.put("mail.smtp.auth", userAuth);
+        props.put("mail.smtp.starttls.enable", useTls);
+        props.put("mail.smtp.host", smtpHost); //SMTP Host
+        props.put("mail.smtp.port", smtpPort); //SMTP Port
+
+        //create Authenticator object to pass in Session.getInstance argument
+        Authenticator auth = new Authenticator() {
+            //override the getPasswordAuthentication method
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(smtpUserName, smtpPassword);
+            }
+        };
+        Session session = Session.getInstance(props, auth);
+        return session; 
+    }
+    
+    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+        return testSmtpConnection(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
+    }
+    
+    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
+        Session session = createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, userAuth, useTls);
+        String statusMessage = "CONNECTION_SUCCESS";
+        try {
+            Transport transport = session.getTransport("smtp");
+            transport.connect(smtpHost, Integer.parseInt(smtpPort), smtpUserName, smtpPassword);
+            transport.close();
+        } catch (AuthenticationFailedException e) {
+            statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+        } catch (MessagingException ex) {
+            statusMessage = ex.toString();
+        }
+        return statusMessage;
+    }
+    
+    /** 
+     * @param session javax.mail.Session, if null will load the default configuration
+     * @param fromEmail alias for from email
+     * @param userName SMTP user name
+     * @param toEmail the email recipients email address
+     * @param subject email subject
+     * @param htmlBody the content of the email
+     * @param sentDate date of sending email
+     * @throws Exception when error occurred
+     */
+    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String htmlBody, Date sentDate) throws Exception {
+        try {
+            if(session == null) {
+                session = getDefaultEmailSession();
+            }
+            MimeMessage msg = new MimeMessage(session);
+            msg.addHeader("format", "flowed");
+//            msg.addHeader("Content-Transfer-Encoding", "8bit");
+            msg.setFrom(new InternetAddress(fromEmail, userName));
+            msg.setSubject(subject, "UTF-8");
+            msg.setContent(
+                  htmlBody,
+                 "text/html");
+            msg.setSentDate(sentDate);
+            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+            Transport.send(msg);
+        } catch (SendFailedException ex) {
+            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
+                throw new Exception("INVALID_EMAIL_ADDRESS");
+            }
+            throw ex;
+        }
     }
     
     public void reinitializeNotifications() throws SQLException, Exception {

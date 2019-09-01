@@ -1,4 +1,4 @@
-// LINT_TAG 629162D4A81F3041B976A343C14E9F3A6E4827552606B65737EB52670A69D100
+// LINT_TAG FD30AC4D2AF637E7452FDD1C1D5D1AAEC8A4B30AC984599CFC7E4D1DC57F38D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,19 +6,24 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
-import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -33,7 +38,9 @@ import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
+import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
@@ -84,7 +91,7 @@ public class InterfaceService {
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private EmailDAO emailDAO;
+    private EmailMsgWebDAO emailMsgWebDAO;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -197,16 +204,28 @@ public class InterfaceService {
         return response;
     }
             
-    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType, serviceType);
+        
+        for(AgentInfoDTO agentInfoIterator  : agentsInfo){
+            AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
+            if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
+                agentOptions.tEmailOptions.smtpPwd = "";
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = "";
+                String jsonString = mapper.writeValueAsString(res);
+                agentInfoIterator.setAgentOptionsString(jsonString);
+            }
+        }
         response.setAgentInfoList(agentsInfo);
         return response;
     }
     
     public EmailMsgResponseDTO getEmailMsg(String businessUnit) throws SQLException, IOException {
         EmailMsgResponseDTO response = new EmailMsgResponseDTO();
-        List<GEmailMsg> gEmailMsgs = emailDAO.getEmailMsg(businessUnit);
+        List<GEmailMsgWeb> gEmailMsgs = emailMsgWebDAO.getEmailMsgWebs(null, businessUnit);
         response.setgEmailMsg(gEmailMsgs);
         return response;
     }
@@ -293,6 +312,22 @@ public class InterfaceService {
             return new UpdateAgentStatusViewResponseDTO();
         }
         if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            if("CRONS".equals(agentStatus.getMrpType()) && "EMAIL".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
+            
+            if("CRONS".equals(agentStatus.getMrpType()) && "RIROUTINGS".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                TRIRoutingsOptions res = mapper.readValue((String)request.getAgentOptions(), TRIRoutingsOptions.class);
+                res.password = res.encryptPassword(res.password);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
+            
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
@@ -311,6 +346,16 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
+        
+        if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
+            AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
+            agentOptions.tEmailOptions.smtpPwd = "";
+            ObjectMapper mapper = new ObjectMapper();
+            AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
+            res.tEmailOptions.smtpPwd = "";
+            String jsonString = mapper.writeValueAsString(res);
+            response.getAgentInfo().setAgentOptionsString(jsonString);
+        }
         return response;
     }
     
@@ -327,4 +372,80 @@ public class InterfaceService {
         return response;
     }
     
+    public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
+                Long.toString(request.getSmtpPort()),
+                request.getSmtpUsername(),
+                request.getSmtpPassword(),
+                request.isSmtpUserAuth(),
+                request.isSmtpUseTls()
+        ));
+        return response;
+    }
+
+    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws SQLException, IOException {
+        EmailMsgResponseDTO response = new EmailMsgResponseDTO();
+        List<GEmailMsgWeb> emailMsgList = emailMsgWebDAO.getEmailMsgWebs(request.getMsgId(), request.getBusinessUnit());
+        GEmailMsgWeb emailMsg = null;
+        if(emailMsgList != null && !emailMsgList.isEmpty()) {
+            emailMsg = emailMsgList.get(0);
+        }
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(request.getBusinessUnit(), "EMAIL", "CRONS", "CRONS");
+        AgentInfoDTO agentInfo = null;
+        if(agentsInfo != null && !agentsInfo.isEmpty()) {
+            agentInfo = agentsInfo.get(0);
+        }
+        Date today = dateUtils.getCurrentDBDate();
+        if(emailMsg != null && agentInfo != null) {
+            String commonMessage = "";
+            if(emailMsg.getMessageText() != null) {
+                commonMessage += emailMsg.getMessageText();
+            }
+            if(emailMsg.getMessageText2() != null) {
+                commonMessage += emailMsg.getMessageText2();
+            }
+            String[] msgList = commonMessage.split("\n");
+            commonMessage = msgList[0];
+
+            String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
+            String errorMsgHeader = commonMessage;
+            try {
+                TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
+                NotificationService.sendHTMLEmail(
+                        NotificationService.createEmailSession(
+                                emailConfig.smtpServer,
+                                emailConfig.smtpPort != null ? Long.toString(emailConfig.smtpPort): "",
+                                emailConfig.smtpUserName,
+                                emailConfig.decryptPassword(emailConfig.smtpPwd),
+                                Boolean.parseBoolean(emailConfig.smtpUserAuth),
+                                Boolean.parseBoolean(emailConfig.smtpUseTLS)
+                        ),
+                        emailMsg.getFromEmail(),
+                        emailConfig.smtpUserName,
+                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().split(";")[0] : "",
+                        emailMsg.getSubject(),
+                        emailMsg.getContentText(),
+                        today);
+                emailMsg.setrStatus("D");
+                emailMsg.setSentDate(today);
+                emailMsg.setBothMessageText(successMessage);
+            } catch (Exception ex) {
+                emailMsg.setrStatus("E");
+                emailMsg.setSentDate(today);
+                String errorMessage = "";
+                if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
+                    errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", emailMsg.getRecipientCode() == null ? "": emailMsg.getRecipientCode());
+                } else {
+                    errorMessage = ex.getMessage();
+                }
+                emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
+            }
+            emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+            List<GEmailMsgWeb> updatedMsgs = new ArrayList<>();
+            updatedMsgs.add(emailMsg);
+            response.setgEmailMsg(emailMsgList);
+        }
+        return response;
+    }
 }

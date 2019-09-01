@@ -1,4 +1,4 @@
-// LINT_TAG 8DA4AEE7248DFDD090C3223D7E4F8EBF80E538632AC2EE2ABCF648446372CF01
+// LINT_TAG C1CE8E72B786EA1B6A00FBCB652BCC2A6A90CC1217AA1994478FDBF2FCA99442
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -316,7 +317,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -324,14 +325,25 @@ public class InterfaceDAO {
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("and AGENT_TYPE = :agentType ");
-                sql.append("and INTERFACE_TYPE = :interfaceType ");
+        if(!StringHelper.isNullorEmpty(serviceType)) {
+            sql.append("and SERVICE_TYPE = :serviceType ");
+        }
+        if(!StringHelper.isNullorEmpty(interfaceType)) {
+            sql.append("and INTERFACE_TYPE = :interfaceType ");
+        }
                 sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("agentType", agentType);
-        query.setParameter("interfaceType", interfaceType);
+        
+        if(!StringHelper.isNullorEmpty(serviceType)) {
+            query.setParameter("serviceType", serviceType);
+        }
+        if(!StringHelper.isNullorEmpty(interfaceType)) {
+            query.setParameter("interfaceType", interfaceType);
+        }
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
@@ -345,12 +357,19 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select V.*, P.MRP_VERSION ");
-        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where AGENT_SERVER = :agentServer ");
-        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
-        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
-        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
+            sql.append("select V.*");
+            sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" WHERE AGENT_SERVER = :agentServer ");
+        }  else {
+            sql.append("select V.*, P.MRP_VERSION ");
+            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append("where AGENT_SERVER = :agentServer ");
+            sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+            sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        }
+
 
         if (mrpType != null) {
             sql.append("  and V.SERVICE_TYPE = :mrpType ");
@@ -410,17 +429,26 @@ public class InterfaceDAO {
         return response == null || response.isEmpty() ? null : response.get(0);
     }
     
-    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent) throws SQLException, IOException {
+    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select V.*, P.MRP_VERSION ");
-		sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
-		sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
-		sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
-		sql.append("  and V.BUSINESS_UNIT = :businessUnit ");
-		sql.append("  and V.SERVICE_TYPE = :serviceType ");
-		sql.append("  and AGENT_TYPE = :agentType ");
-		
+
+        if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            sql.append("select V.*");
+            sql.append("from G_AGENT_STATUS_V V");
+            sql.append("  where V.BUSINESS_UNIT = :businessUnit ");
+            sql.append("  and V.SERVICE_TYPE = :serviceType ");
+            sql.append("  and AGENT_TYPE = :agentType ");
+        } else {
+            sql.append("select V.*, P.MRP_VERSION ");
+            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+            sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+            sql.append("  and V.BUSINESS_UNIT = :businessUnit ");
+            sql.append("  and V.SERVICE_TYPE = :serviceType ");
+            sql.append("  and AGENT_TYPE = :agentType ");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);

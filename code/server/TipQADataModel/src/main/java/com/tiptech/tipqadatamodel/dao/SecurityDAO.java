@@ -1,4 +1,4 @@
-// LINT_TAG DE9F6369A41B1887797E3247B91C666BEE15612AD1C383280E5E14944043C009
+// LINT_TAG 5DA0643D742488CF6A866FD9AA1DFD21F00A3DDD4D98DA898543C2E0AFB6C0D3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -49,7 +49,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -100,6 +99,23 @@ public class SecurityDAO extends BaseDAO {
         List<IpPwadmin> IpPwadminList = getIpPwadminList(securityGroupList, businessUnit);
         IpPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(IpPwadminList, IpPwadmin.class);
         return consolidatedAdmin;
+    }
+    
+    public <T> List<T> getPwadmin(Session session, String secGroup, String busUnit, Class<T> classType) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(classType);
+        Root<T> root = criteria.from(classType);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<T> result = session.createQuery(criteria).getResultList();
+        
+        return result;
     }
 
     //Returns generic object of any module's Pwadmin record
@@ -166,6 +182,27 @@ public class SecurityDAO extends BaseDAO {
         return consolidatedAdmin;
     }
     
+    public List<GtPwadmin> getGtPwadminList(Session session, String businessUnit, String secGroup) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT GT_PWADMIN.* \n");
+        sql.append("FROM GT_PWADMIN \n");
+        sql.append("INNER JOIN AC_GT_ACCESS on AC_GT_ACCESS.AC_GTSN = GT_PWADMIN.AC_GTSN AND AC_GT_ACCESS.BUSINESS_UNIT = GT_PWADMIN.BUSINESS_UNIT \n");
+        sql.append("WHERE GT_PWADMIN.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND AC_GT_ACCESS.SECURITY_GROUP = :secGroup \n");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GtPwadmin.class);
+        
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("secGroup", secGroup);
+        
+        List<GtPwadmin> result = query.list();
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        return result;
+    }
+    
     private AcSecurityGroupDTO secGroupDtoFromSecGroup(Session session, AcSecurityGroup secGrp) {
         AcSecurityGroupDTO dto = new AcSecurityGroupDTO();
         PropertyHelper.copyProperties(secGrp, dto);
@@ -200,7 +237,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("   and (asg.R_STATUS = 'A')");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(AcSecurityGroup.class);
         query.setParameter("LOGINID", loginId);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -250,6 +287,8 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("RStatus"), "A"));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.orderBy(builder.asc(root.get("securityGroup")));
         
         List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
         
@@ -310,7 +349,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if (securityGroupList != null && !securityGroupList.isEmpty()) {
             query.setParameterList("SECURITYGROUP", securityGroupList);
@@ -352,7 +391,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SECURITYGROUP", securityGroup);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MODULE_TYPE", moduleType);
@@ -724,7 +763,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append(" WHERE AGA.SECURITY_GROUP = :SECURITYGROUP AND AGA.BUSINESS_UNIT = :BUSINESS_UNIT");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SECURITYGROUP", securityGroup);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 
@@ -800,7 +839,7 @@ public class SecurityDAO extends BaseDAO {
         //Now we build the query from the query string.
         logger.debug(sqlStr.toString());
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sqlStr.toString());
+        NativeQuery query = session.createNativeQuery(sqlStr.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List allowTypes = query.list();
         return allowTypes;
@@ -849,7 +888,7 @@ public class SecurityDAO extends BaseDAO {
         logger.debug(sqlStr.toString());
         //Now we build the query from the query string.
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sqlStr.toString());
+        NativeQuery query = session.createNativeQuery(sqlStr.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List denyTypes = query.list();
         return denyTypes;
@@ -1005,7 +1044,7 @@ public class SecurityDAO extends BaseDAO {
                 + "  where BUSINESS_UNIT = :BUSINESS_UNIT \n"
                 + "  AND LOGINID = :LOGINID");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
         List<Object[]> queryResponse = query.list();
@@ -1144,6 +1183,15 @@ public class SecurityDAO extends BaseDAO {
         GSecToApprGrp secGrpToApp = (GSecToApprGrp) cr.uniqueResult();
         return secGrpToApp;
     }
+    
+    public List<GSecToApprGrp> getSecGrpAssociatedToApprovalGrp(String approvalGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<GSecToApprGrp> secGrpToAppList = cr.list();
+        return secGrpToAppList;
+    }
 
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
@@ -1178,7 +1226,7 @@ public class SecurityDAO extends BaseDAO {
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
-        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID \n"
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = :businessUnit) AS PERSONNEL_TITLE \n"
                 + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
                 + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
                 + " AND (ID.R_STATUS = 'A') \n"
@@ -1200,6 +1248,10 @@ public class SecurityDAO extends BaseDAO {
             dto.setLastName((String) item[3]);
             dto.setSupervisor((String) item[4]);
             dto.setInspStampId((String) item[5]);
+            dto.setPhone((String) item[6]);
+            dto.setPhoneExtension((String) item[7]);
+            dto.setEmail((String) item[8]);
+            dto.setPersonnelTitle((String) item[9]);
             response.add(dto);
         }
         return response;

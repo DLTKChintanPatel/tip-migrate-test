@@ -17,6 +17,10 @@ public class SecGroupLoginRelDTO {
     private String lastName;
     private String supervisor;
     private String inspStampId;
+    private String phone;
+    private String phoneExtension;
+    private String email;
+    private String personnelTitle;
 
     public String getLoginId() {
         return loginId;
@@ -64,6 +68,38 @@ public class SecGroupLoginRelDTO {
 
     public void setInspStampId(String inspStampId) {
         this.inspStampId = inspStampId;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getPhoneExtension() {
+        return phoneExtension;
+    }
+
+    public void setPhoneExtension(String phoneExtension) {
+        this.phoneExtension = phoneExtension;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPersonnelTitle() {
+        return personnelTitle;
+    }
+
+    public void setPersonnelTitle(String personnelTitle) {
+        this.personnelTitle = personnelTitle;
     }
 
 

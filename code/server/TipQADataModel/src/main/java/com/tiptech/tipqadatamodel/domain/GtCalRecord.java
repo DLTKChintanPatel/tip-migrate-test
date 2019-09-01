@@ -1,4 +1,4 @@
-// LINT_TAG EF74F937C9A0157FF84C319BB805B8A9E19323B147998B5F449345D5441E0FEA
+// LINT_TAG E664763AC40DD05C518ECE2233DD95D0311E920D1EEAC92B844E54D6B12EF386
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -298,13 +298,18 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
         this.siteCode = siteCode;
     }
 
-
     @Override
     public GtCalRecord clone() throws CloneNotSupportedException {
         GtCalRecord clonedObj = (GtCalRecord) super.clone();
         return clonedObj;
     }
 
+    @Override
+    public String toString() {
+        return "GtCalRecord{" + "gtCalRecordPk=" + gtCalRecordPk + ", gtsn=" + gtsn + ", toolNum=" + toolNum + ", startDate=" + startDate + ", completeDate=" + completeDate + ", calDueDate=" + calDueDate + ", nextCalDate=" + nextCalDate + ", endLoginid=" + endLoginid + ", calComplete=" + calComplete + ", certificateNum=" + certificateNum + ", ncsn=" + ncsn + ", calPassFail=" + calPassFail + ", calRecordMtsn=" + calRecordMtsn + ", calAdjReq=" + calAdjReq + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", VNumber=" + VNumber + ", startedBy=" + startedBy + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", temperature=" + temperature + ", humidity=" + humidity + ", pmType=" + pmType + ", calType=" + calType + ", pmComplete=" + pmComplete + ", calibrationCost=" + calibrationCost + ", siteCode=" + siteCode + ", commRefNum=" + commRefNum + '}';
+    }
+
+    
 }
 
 

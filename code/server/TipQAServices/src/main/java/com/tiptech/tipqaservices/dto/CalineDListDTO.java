@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CalineDDTO;
 import java.util.List;
@@ -16,9 +17,18 @@ import java.util.List;
  */
 public class CalineDListDTO extends CaBaseDTO{
     private List<CalineDDTO> caLineDList;
+    private List<CalineCls> caLineCls;
     //added for risk assesment 
     private Correct correct;
     private boolean riskInitiated;
+
+    public List<CalineCls> getCaLineCls() {
+        return caLineCls;
+    }
+
+    public void setCaLineCls(List<CalineCls> caLineCls) {
+        this.caLineCls = caLineCls;
+    }
 
     public boolean isRiskInitiated() {
         return riskInitiated;

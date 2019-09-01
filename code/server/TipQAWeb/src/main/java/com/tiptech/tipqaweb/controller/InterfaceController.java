@@ -1,4 +1,4 @@
-// LINT_TAG 327A53855DC595C66EB929D46166C8C65665342F151C8A5A4AD54DA1D3A43CD0
+// LINT_TAG EEFB157D2C29D6AB446853D70DACBD6550F4204B08C81C0DF12EB3DF39905303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,14 +29,18 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
+import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -64,10 +68,16 @@ public class InterfaceController {
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
 
     @Autowired
+    private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
+
+    @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
+
+    @Autowired
+    private InterfaceCronsService interfaceCronsService;
 
     @Autowired
     private TipQaCommodityAgent tipQaCommodityAgent;
@@ -240,7 +250,7 @@ public class InterfaceController {
         AgentInfoListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType());
+                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType(), request.getServiceType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -411,12 +421,20 @@ public class InterfaceController {
         BaseDTO response = new BaseDTO();
         Boolean result = true;
         try {
-            if (request != null && request.validate()) { 
-                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+            if (request != null && request.validate()) {
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
                     result = (interfaceOracleToTipQaService.processAgent(request));
-                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
                     result = (interfaceDeltekToTipQaService.processAgent(request));
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                            && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                    result = (interfaceTipQaToOracleService.processAgent(request));
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
+                    result = (interfaceCronsService.processAgent(request));
                 }
+
                 if (result) {
                     response.setMessage("processed Agent successfully!");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -492,5 +510,37 @@ public class InterfaceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/interface/resendErroredEmail", method = RequestMethod.PUT)
+    public @ResponseBody
+    EmailMsgResponseDTO resendErroredEmail(@RequestBody ResendErroredEmailRequest request) {
+        EmailMsgResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.resendErroredEmail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EmailMsgResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/interface/testSMTPConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testSMTPConnection(@RequestBody SmtpConnectionTestRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.testSMTPConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }

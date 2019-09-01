@@ -1,4 +1,4 @@
-// LINT_TAG 9A3B3C92422DD29358CF4F96B36D7CDFE6CF9A4CC105BA690C6D06E20DE91626
+// LINT_TAG 148DC47283C21C2DCD412D3F03D913DA79281BE1637B3BD7AA04D335374B5AB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,9 @@ public class AgentScheduleExecutor implements Runnable {
 
     @Autowired
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+
+    @Autowired
+    private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
 
     @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
@@ -113,13 +116,19 @@ public class AgentScheduleExecutor implements Runnable {
 
             AgentETLScheduler processAgent = null;
 
-            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())) {
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
                 processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
-            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())) {
+            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
                 processAgent = new AgentETLScheduler(interfaceDeltekToTipQaService, agent, c);
-            } else {
+            } else if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                processAgent = new AgentETLScheduler(interfaceTipQaToOracleService, agent, c);
+            }  else {
                 continue;
             }
+            //todo add cron under TQ-633
 
             try {
                 AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
