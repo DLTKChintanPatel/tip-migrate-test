@@ -8292,3 +8292,4 @@ PO_DETAIL = PO Detail
 ENABLE = Enable
 DISABLE = Disable
 RI_ROUTINGS = Ri Routings
+PROCESS_STARTED_CLICK_REFRESH = The process has started. Please Click refresh button to see the updates.
