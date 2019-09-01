@@ -1,4 +1,4 @@
-// LINT_TAG 2BD261275AC546793171FC55778CC6F6FB9CA16DAB5634C1EA83035033378F5D
+// LINT_TAG E20E710487119874A91DAF5BC8A367785CEA180FACF802CC19DCD284A5566FEB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2035,10 +2035,10 @@ class AppController extends ComponentController {
                         "name": lang.REPORTS,
                         "li":   [
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmPriorityReceiver23'),
+                                "isVisible":  this.userCanViewPage('frmRiWarning'),
                                 "name":       lang.RI_WARNING,
                                 "url":        "app.riwarning.riwarningschedule",
-                                "accessType": this.userData.menuAccessMap.RIfrmPriorityReceiver23 ? this.userData.menuAccessMap.RIfrmPriorityReceiver23.accessType : "N"
+                                "accessType": this.userData.menuAccessMap.frmRiWarning ? this.userData.menuAccessMap.frmRiWarning.accessType : "N"
                             }
                         ]
                     },

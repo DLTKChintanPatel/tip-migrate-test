@@ -84,6 +84,19 @@
             </div>
         </div>
     </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-3 col-sm-3" style="float: right;">
+            <button type="button" class="btn btn-default" ng-click="vm.changeAgentStatus()" ng-disabled="vm.screenIsViewOnly">
+                {{vm.enableDisableBtn}}
+            </button>
+            <button type="button" class="btn btn-default" ng-click="vm.triggerRunOnce()"
+                ng-disabled="vm.screenIsViewOnly || vm.isAgentActive">
+                {{vm.vari[0].RUN_ONCE}}
+            </button>
+        </div>
+    </div>
 </div>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <style>

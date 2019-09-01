@@ -1,4 +1,4 @@
-// LINT_TAG 49427613C0515F89CDE1728A7EB0A5B69A973B2399EC2FCF6FCB9DAF720646AB
+// LINT_TAG 57600E79614CD43360873F8834839193B1B7FCEAAC8CB6EBB8FE8F232A874187
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -6,12 +6,13 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../../grid/grid.controller';
 
 class RiWarningScheduleController extends RiWarningController {
-    constructor(dataService, riWarningDomain, riWarningService, riWarningScheduleService, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(dataService, riWarningDomain, riWarningService, riWarningScheduleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('riwarningschedule', dataService, riWarningDomain, riWarningService, $state, $stateParams, $q, $scope, $timeout);
         this.domain = riWarningDomain;
         this.scope = $scope;
         this.dataService = dataService;
         this.riWarningScheduleService = riWarningScheduleService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -38,6 +39,8 @@ class RiWarningScheduleController extends RiWarningController {
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
+        this.enableDisableBtn = this.getVariMessage("ACTIVE_AGENT");
+        this.isAgentActive = false;
 
         this.getAgentDetailRiWarningSchedule();
     }
@@ -142,6 +145,8 @@ class RiWarningScheduleController extends RiWarningController {
         this.dataService.getAgentDetail(params).then(data => {
             if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
                 this.queryData = angular.copy(data.data.agentInfoList[0]);
+                this.isAgentActive = this.queryData.agentStatus != 'Stopped';
+                this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
                 this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.OriginalTRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.setScheduleTime();
@@ -182,6 +187,50 @@ class RiWarningScheduleController extends RiWarningController {
         this.recordEdited = false;
         this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
         this.setScheduleTime();
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    triggerRunOnce() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
+            };
+            this.dataService.runOnceAgentBackgroundProcessSendEmail(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.messageType == 'ERROR' && data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        //todo: update log
+                    }
+                });
+        }
+    }
+
+    changeAgentStatus() {
+        let params = {
+            "agentStatusPk":    this.queryData.agentStatusPk,
+            "status":           this.queryData.agentStatus == "Stopped" ? "Running" : "Stopped",
+            "scheduleInterval": this.tRIWarningOptions.ScheduleInterval,
+            "scheduleType":     this.tRIWarningOptions.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          this.queryData.mrpType
+        };
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.getAgentDetailRiWarningSchedule();
+                }
+            });
     }
 }
 
