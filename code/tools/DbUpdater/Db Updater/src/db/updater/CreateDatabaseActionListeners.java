@@ -1,10 +1,11 @@
 package db.updater;
 
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextArea;
 import java.awt.TextArea;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
 import java.sql.Connection;
 import java.sql.SQLException;
 

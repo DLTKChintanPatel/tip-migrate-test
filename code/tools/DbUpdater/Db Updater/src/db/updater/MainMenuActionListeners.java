@@ -1,6 +1,7 @@
 package db.updater;
 
-import java.awt.*;
+import java.awt.FileDialog;
+import java.awt.TextArea;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
