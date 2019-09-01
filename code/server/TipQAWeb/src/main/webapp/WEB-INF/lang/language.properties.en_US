@@ -8303,3 +8303,4 @@ SERVER_URL_FOR_HTTP_LINK_IN_EMAIL = Server URL for HTTP link in Email (Server UR
 INTERFACE_DATABASE = Interface Database
 INTERFACE_DATABASE_TYPE = Interface Database Type
 TABLE_NAME = Table Name
+PROCESS_STARTED_CLICK_REFRESH = The process has started. Please Click refresh button to see the updates.
