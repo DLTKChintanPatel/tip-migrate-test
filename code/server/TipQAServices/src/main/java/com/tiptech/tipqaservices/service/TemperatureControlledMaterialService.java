@@ -1,4 +1,4 @@
-// LINT_TAG 95C9B196369921BBF70EAFEE2B0FCE194C88C39758C23532D92F5200EEC60C3D
+// LINT_TAG CE5F8F1CBA589F9DD5975CC631EDF7331D9A39E78D9DD487342568B0FACFEC47
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -207,26 +207,31 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                Calendar compareDate = Calendar.getInstance();
-                compareDate.setTime(dateUtils.getCurrentDBDate());
-                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
-                }
-                
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
-                }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
                 if(inventoryRecord !=null && inventoryRecord.getRemainingRoomMinutes()!= null && gItemMasterExtRecord != null && gItemMasterExtRecord.getRoomLifeWarningMinutes()!= null
-                         && inventoryRecord.getRemainingRoomMinutes().compareTo(gItemMasterExtRecord.getRoomLifeWarningMinutes()) < 0) {
+                        && inventoryRecord.getRemainingRoomMinutes().compareTo(gItemMasterExtRecord.getRoomLifeWarningMinutes()) < 0) {
                     response.setTakeConfirmation(true);
                     response.setRemainingRoomMinutes(inventoryRecord.getRemainingRoomMinutes());
                     response.setRoomLifeWarningMinutes(gItemMasterExtRecord.getRoomLifeWarningMinutes());
                     response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
+                }
+                Calendar currentDate = Calendar.getInstance();
+                currentDate.setTime(dateUtils.getCurrentDBDate());
+                Calendar compareDate = Calendar.getInstance();
+                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                }
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                }
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_WARN");
                 }
             }
         }

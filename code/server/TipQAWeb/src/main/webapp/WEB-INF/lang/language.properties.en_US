@@ -8907,3 +8907,4 @@ CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE = Current Shelf Life WIP Expiration Date
 NEW_SHELF_LIFE_WIP_EXPIRATION_DATE = New Shelf Life WIP Expiration Date
 THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN = The Remaining Cooler Minutes %1% is less than the Cooler Life Warning Minutes %2%.
 THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN = The Remaining Room Minutes %1% is less than the Room Life Warning Minutes %2%. Do you wish to continue?
+THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_WARN = The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration. Do you wish to continue?
