@@ -28,6 +28,7 @@ public class GHostVendorPartStatus  extends DomainBase {
      private String errorMsg;
      private Date effectiveFrom;
      private Date effectiveTo;
+     private Integer errorCode;
 
     public GHostVendorPartStatus() {
     }
@@ -184,9 +185,11 @@ public class GHostVendorPartStatus  extends DomainBase {
         this.effectiveTo = effectiveTo;
     }
 
+    public Integer getErrorCode() {
+        return errorCode;
+    }
 
-
-
+    public void setErrorCode(Integer errorCode) {
+        this.errorCode = errorCode;
+    }
 }
-
-

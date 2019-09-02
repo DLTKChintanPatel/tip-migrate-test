@@ -24,6 +24,8 @@ public class GHostVendorCommodityStatus  extends DomainBase {
      private String transtat;
      private String transType;
      private String hostOrganizationVendor;
+     private Integer errorCode;
+     private String errorMsg;
 
     public GHostVendorCommodityStatus() {
     }
@@ -146,6 +148,22 @@ public class GHostVendorCommodityStatus  extends DomainBase {
     
     public void setHostOrganizationVendor(String hostOrganizationVendor) {
         this.hostOrganizationVendor = hostOrganizationVendor;
+    }
+
+    public Integer getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(Integer errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public String getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
     }
 
 
