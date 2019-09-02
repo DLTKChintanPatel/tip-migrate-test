@@ -1,4 +1,4 @@
-// LINT_TAG C646EBCF18E602EBD76DAE83D9E12385700D6113CB7642BCDAAD5507FB03FC03
+// LINT_TAG FFD5444B897913D21E6A60E3F7B086CDD75D4810D832AB328394EB2C82B6778
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,12 +65,6 @@ public class InterfaceERPService extends BaseBackgroundService {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType(), request.getInterfaceType());
 
-
-        boolean canOpenHostConnection = tryToConnectHost(agentInfo);
-
-        if (!canOpenHostConnection) {
-            return false;
-        }
 
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
@@ -218,6 +212,12 @@ public class InterfaceERPService extends BaseBackgroundService {
         GAgentStatus status = null;
 
         try {
+
+            boolean canOpenHostConnection = tryToConnectHost(agentInfo);
+            if (!canOpenHostConnection) {
+                return false;
+            }
+
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
             InterfaceAgentOptions agentOptions;
             agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
@@ -229,12 +229,14 @@ public class InterfaceERPService extends BaseBackgroundService {
             if (!licenseVerification(agentInfo)) {
                 return false;
             }
+
+            status.setLastRunTime(new Date());
+
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setLastRunTime(new Date());
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
-                agentStatusDAO.update(status);
             }
+            agentStatusDAO.update(status);
 
 
             response = processAgent(agentInfo);
