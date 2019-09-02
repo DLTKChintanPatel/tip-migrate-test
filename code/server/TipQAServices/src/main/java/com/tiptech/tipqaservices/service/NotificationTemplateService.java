@@ -1,8 +1,9 @@
 
-// LINT_TAG 3042F8F2ECC87AF59F05B4C9C72EC1010E66DAD1203F1CEB6955A6C72018D3D1
+// LINT_TAG A66A0B30EF588FED3474E3795CED2D9FEEB218BB4611A669F96CE425A388627F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -15,6 +16,9 @@ import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChProductStd;
+import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
@@ -50,6 +54,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private SupplierDAO supplierDAO;
+
+    @Autowired
+    private ComplaintHandlingDAO complaintHandlingDAO;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
