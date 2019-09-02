@@ -1,4 +1,4 @@
-// LINT_TAG C1CE8E72B786EA1B6A00FBCB652BCC2A6A90CC1217AA1994478FDBF2FCA99442
+// LINT_TAG E8708974FBC8E1CF0BE9D9E1A78848A02BA4F771CAACAC06DB6E319A3469496B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -706,6 +706,45 @@ public class InterfaceDAO {
             response = response || columnName.endsWith("_GRP");
             response = response || columnName.endsWith("_MTSN");
         }
+        return response;
+    }
+    
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(domain);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>();
+        if(hostMrpType != null) {
+            predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
+        }
+        if(statuses != null && statuses.size() > 0){
+            if(boundType.equalsIgnoreCase("in")) {
+                predicates.add(builder.in(root.get("rStatus")).value(statuses));
+            } else if(boundType.equalsIgnoreCase("out")) {
+                predicates.add(builder.in(root.get("transtat")).value(statuses));
+            }
+        } else {
+            List<String> excludedStatuses = new ArrayList(){
+                {
+                    add("E");
+                    add("C");
+                }  
+            };
+            if(boundType.equalsIgnoreCase("in")) {
+                excludedStatuses.add("A");
+                predicates.add(root.get("rStatus").in(excludedStatuses).not());
+            } else if(boundType.equalsIgnoreCase("out")) {
+                excludedStatuses.add("R");
+                predicates.add(root.get("transtat").in(excludedStatuses).not());
+            }
+        }
+        if(moduleCode != null) {
+            predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<T> response = session.createQuery(criteria).list();
         return response;
     }
 

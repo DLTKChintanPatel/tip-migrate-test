@@ -4,14 +4,14 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgAsl" optimistic-lock="version" table="STG_ASL">
         <id name="id" type="long">
-            <column name="STG_ASL_PK" precision="10" scale="0"/>
+            <column name="ASL_ID" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">STG_ASL_SEQ</param>
             </generator>
         </id>
         <!--vendorNumber-->
         <property name="supplierNumber" type="string">
-            <column length="30" name="VENDOR_NUMBER">
+            <column length="30" name="SUPPLIER_NUMBER">
                 <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
             </column>
         </property>
@@ -24,7 +24,7 @@
             <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
         <property name="status" type="string">
-            <column length="20" name="STATUS"/>
+            <column length="20" name="SUPPLIER_STATUS"/>
         </property>
         <!--common-->
         <!--transactionType-->
