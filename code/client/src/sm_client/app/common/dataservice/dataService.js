@@ -1,4 +1,4 @@
-// LINT_TAG 79E2C2258B3DFEFE124F27AB09AEEBFA1262AE27217C7618DAE0AE44FE3B9B08
+// LINT_TAG 3A96D6E78CD3D8D86C695F878A2BD1DB285B6F7192F202C45098BC75528919E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7049,7 +7049,7 @@ class DataService {
     }
 
     getAgentLog(params) {
-        return this.doPut('interface/getAgentLog', params);
+        return this.doPut('interface/getAgentLog', params, true);
     }
 
     getMassDocReassignmentQueryList(params) {
@@ -7720,7 +7720,7 @@ class DataService {
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
-        return this.doPut("interface/processAgent", params);
+        return this.doPut("interface/processAgent", params, true);
     }
 
     runOnceAgentBackgroundProcess(params) {
@@ -7825,6 +7825,22 @@ class DataService {
 
     testSMTPConnection(params) {
         return this.doPut("interface/testSMTPConnection", params);
+    }
+
+    getAgentMaintenanceGridColumns(params) {
+        return this.doPut('interface/getAgentMaintenanceGridColumns', params);
+    }
+
+    getAgentMaintenanceGridData(params) {
+        return this.doPut('interface/getAgentMaintenanceGridData', params);
+    }
+
+    saveAgentMaintenanceGridData(params) {
+        return this.doPut('interface/saveOrUpdateAgentGridMaintenanceData', params);
+    }
+
+    getAgentLogUpdates(params) {
+        return this.doPut("interface/getAgentLogUpdate", params);
     }
 
     static factory($q, $http, restService) {

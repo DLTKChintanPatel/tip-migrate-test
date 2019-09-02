@@ -1,4 +1,4 @@
-// LINT_TAG 1C352D09490302D4230E9113C5822A7E6F42E300426DBF5AA0595D226E524CE2
+// LINT_TAG DB437F25038B6A9D68247D8C1969AFC817FF2AEE8627DC19C139F14744ADD29D
 'use strict';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
 import lodash from 'lodash';
@@ -12,46 +12,93 @@ class optionsController extends businessUnitRiRoutings {
         this.scope = $scope;
         this.domain = businessUnitRiRoutingsDomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
-        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}))) {
-            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData');
+        this.queryData = {};
+        this.interfaceDBType = [ "Oracle", "MSSQL" ];
+        this.TRIRoutingsOptions = {};
+
+        if (!this.objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}))) {
+            this.interfaceAgentOptionsData = lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions');
         }
         $scope.$on('CANCEL_RI_ROUTINGS_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
         });
         $scope.$on('SAVE_RI_ROUTINGS_CHANGES', () => {
             this.saveScheduleData();
         });
         $scope.$on('INITIALIZE_RI_ROUTINGS_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        });
+
+        this.activate();
+    }
+
+    activate() {
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+    }
+
+    addInterfaceProfile() {
+        this.queryData = {};
+        angular.element("#interfaceProfileModal").modal("show");
+    }
+
+    testConnection() {
+        const params = {
+            "dbConnUrl":      this.queryData.DbConnUrl,
+            "schemaName":     this.queryData.SchemaName,
+            "schemaPassword": this.queryData.SchemaPassword
+        };
+
+        this.dataService.testDbConnection(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } else {
+                angular.element("#interfaceProfileModal").modal("hide");
+            }
         });
     }
 
+    editProfile(query) {
+        this.queryData = query;
+        angular.element("#interfaceProfileModal").modal("show");
+    }
+
     saveScheduleData() {
-        let agentOptionsString = this.queryData.agentOptionsString;
-        let agentOptionsJson = JSON.parse(agentOptionsString);
-        agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
-        agentOptionsString = JSON.stringify(agentOptionsJson);
+        let agentOptionsJson = {};
+        this.TRIRoutingsOptions = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        this.TRIRoutingsOptions.InterfaceDbType = this.queryData.InterfaceDbType;
+        this.TRIRoutingsOptions.DbConnUrl = this.queryData.DbConnUrl;
+        this.TRIRoutingsOptions.SchemaName = this.queryData.SchemaName;
+        this.TRIRoutingsOptions.Password = this.queryData.SchemaPassword;
+        if (this.queryData.HostProfileName) {
+            this.TRIRoutingsOptions.HostProfileName = this.queryData.HostProfileName;
+        }
+        agentOptionsJson["TRIRoutingsOptions.Data"] = angular.copy(this.TRIRoutingsOptions);
+        let agentOptionsString = JSON.stringify(agentOptionsJson);
+
         let params = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.domain.agentData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false
         };
+
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
-                    this.showWarningMessage(data.message);
+                    this.warningMessage = data.data.message;
+                    angular.element("#interfaceProfileWarningModal").modal("show");
                 } else {
-                    this.domain.recordEdited = false;
-                    this.domain.agentData = data.agentInfo ? data.agentInfo : [];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                    // this.recordEdited = false;
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
+                    this.queryData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
+                    angular.element("#interfaceProfileModal").modal("hide");
                 }
             });
     }
