@@ -1,4 +1,4 @@
-// LINT_TAG 67305953CFCF8095E9269C72CBD3FA18400ED30B1CC730EE02C12ECE04462DBF
+// LINT_TAG 7EC88490E6AD42D3B87773ABFE55E02C963F7994C96B0712805503F2F40A5C90
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -138,6 +138,19 @@ class TransferController extends ComponentController {
                         "ncsn": url.searchParams.get("casn")
                     };
                     if (state !== "" && params.casn !== "") {
+                        this.$state.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
+            //This is for redirecting to CH identification from other app
+            if (this.userData.menuAccessMap.CHfrmChProcess502 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.complainthandling")) {
+                    let params = {
+                        "chsn": url.searchParams.get("chsn")
+                    };
+                    if (state !== "" && params.chsn !== "") {
                         this.$state.go(state, params, { "inherit": false });
                         return;
                     }
