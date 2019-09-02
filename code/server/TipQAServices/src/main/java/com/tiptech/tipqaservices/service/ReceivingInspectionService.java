@@ -1,4 +1,4 @@
-// LINT_TAG 8D3186220CCC59653EC7259321B561DE487A3D0EBAD2B83512652C569637501F
+// LINT_TAG DE8FD643E9CD473580B9AC9CB26CB479EF1504E9D04CA22854E40ACC76BB289F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1680,6 +1680,10 @@ public class ReceivingInspectionService {
     }
 
     private void addCriteriaRows(Session session, boolean doSave, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList, List<String> buList) throws Throwable {
+        addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList, false);
+    }
+    
+    private void addCriteriaRows(Session session, boolean doSave, RiResult riResult, List<RiNumResult> numList, RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, List<RiTransact> transactList, List<String> buList, boolean fromInitiation) throws Throwable {
         copyProperties(dto, riResult);
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
@@ -1709,10 +1713,29 @@ public class ReceivingInspectionService {
 
         String planCode = dto.getPlanCode();
         riResult.setPlanCode(planCode);
-
+        RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
+        boolean discontinueSampling = fromInitiation
+                && sl != null
+                && "T".equals(sl.getDiscontinue())
+                && ("Z14".equals(planCode)
+                || "1916".equals(planCode));
+        
         String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
-
+        
+        if(discontinueSampling) {
+            currentLevel = "%";
+        }
+        
+        if(discontinueSampling) {
+            dto.setInspectionLevel("%");
+        }
+        
         String inspectLevel = this.getInspectionLevel(session, planCode, currentLevel, businessUnit, dto);
+        
+        if(discontinueSampling) {
+            inspectLevel = "%";
+        }
+        
         riResult.setInspectionLevel(inspectLevel);
 
         BigDecimal aql = this.getAql(session, planCode, currentLevel, businessUnit, dto);
@@ -1720,7 +1743,12 @@ public class ReceivingInspectionService {
 
         BigDecimal sampleSize = this.getSampleSize(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         riResult.setSampleSize(sampleSize);
-
+        
+        if(discontinueSampling) {
+            riResult.setPercentQty(100L);
+            riResult.setSampleSize(riRecord.getLotQty());
+        }
+        
         BigDecimal rejectQty = this.getRejectQty(session, planCode, currentLevel, inspectLevel, aql, businessUnit, dto, riRecord.getLotQty());
         riResult.setRejectQty(rejectQty);
 
@@ -1955,7 +1983,7 @@ public class ReceivingInspectionService {
 
                 ordCnt += 10;
 
-                addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList);
+                addCriteriaRows(session, doSave, riResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList, req.isInitialize());
                 if(!"H".equals(riResult.getCritType())) {
                     for(RiNumResult numRes : numList) {
                         RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
@@ -4251,7 +4279,7 @@ public class ReceivingInspectionService {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
             for(RiResult riResult : resList) {
-                if(BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
                         && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);

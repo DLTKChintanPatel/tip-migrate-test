@@ -1,4 +1,4 @@
-// LINT_TAG 2A972B25A62FDE23BA3D605522B19B112C38E9EF60CF36978FB9C5F2798064AE
+// LINT_TAG 24C93C6978DD05A1D5436BEA62FB3D97B327BD13BB560D1DB4252374603D41ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,7 +49,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Ri Routings");
         }
 
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG F73C488360B43444DA0E4F8A89B337C7CF4E649317707A1F2D098BBD1422E065
+// LINT_TAG A3E170ED5FB7F612D658A7951812AB08E86A0EFB7A4616EAD5486D0632BD0D77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
-import java.util.Objects;
 import java.util.concurrent.Callable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -26,31 +24,25 @@ public class ProcessAgentThreadRunOnce implements Callable<Boolean> {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaService.class);
 
-    private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+    private final InterfaceERPService processHandlerService;
             
-    private AgentProcessRequestDTO agentProcessRequest;
-    private AgentInfoDTO agentInfo;
+    private final AgentProcessRequestDTO agentProcessRequest;
     
-    public ProcessAgentThreadRunOnce() {
-    }
-    
-    public ProcessAgentThreadRunOnce(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo, InterfaceOracleToTipQaService interfaceOracleToTipQaService) {
+    public ProcessAgentThreadRunOnce(AgentProcessRequestDTO agentProcessRequest, InterfaceERPService processHandlerService) {
         this.agentProcessRequest = agentProcessRequest;
-        this.agentInfo = agentInfo;
-        this.interfaceOracleToTipQaService = interfaceOracleToTipQaService;
+        this.processHandlerService = processHandlerService;
     }
 
     @Override
     public Boolean call() throws Exception {
         Boolean response = false;
         String debugStr = "Thread: " + Thread.currentThread().getName();
-        if (!Objects.isNull(agentInfo)) {
-            debugStr = debugStr.concat(String.format(" - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
-        }
+
+        debugStr = debugStr.concat(String.format(" - %s-%s-%s", agentProcessRequest.getBusinessUnit(), agentProcessRequest.getInterfaceType(), agentProcessRequest.getAgentType()));
         logger.debug(debugStr);  
 
        try {
-            response = this.interfaceOracleToTipQaService.processAgent(agentProcessRequest, agentInfo);
+            response = this.processHandlerService.processAgent(agentProcessRequest);
         }
         catch (Exception ex) {
             logger.error("ProcessAgentThreadService: " + ex);
