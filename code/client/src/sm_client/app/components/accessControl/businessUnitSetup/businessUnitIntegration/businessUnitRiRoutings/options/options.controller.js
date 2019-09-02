@@ -1,4 +1,4 @@
-// LINT_TAG E5B0729EEA0009CDEC47CC1A384A56D830E830DAC5A73B7B185FCF142C4A42B9
+// LINT_TAG DB437F25038B6A9D68247D8C1969AFC817FF2AEE8627DC19C139F14744ADD29D
 'use strict';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
 import lodash from 'lodash';
@@ -74,8 +74,8 @@ class optionsController extends businessUnitRiRoutings {
         this.TRIRoutingsOptions.DbConnUrl = this.queryData.DbConnUrl;
         this.TRIRoutingsOptions.SchemaName = this.queryData.SchemaName;
         this.TRIRoutingsOptions.Password = this.queryData.SchemaPassword;
-        if (this.queryData.ProfileName) {
-            this.TRIRoutingsOptions.HostProfileName = this.queryData.ProfileName;
+        if (this.queryData.HostProfileName) {
+            this.TRIRoutingsOptions.HostProfileName = this.queryData.HostProfileName;
         }
         agentOptionsJson["TRIRoutingsOptions.Data"] = angular.copy(this.TRIRoutingsOptions);
         let agentOptionsString = JSON.stringify(agentOptionsJson);
