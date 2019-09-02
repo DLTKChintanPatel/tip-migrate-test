@@ -1,4 +1,4 @@
-// LINT_TAG BB7381D52B03975487C7AC7FF0D21E094B4E4C76CC6B2A3806093CE3ED96882F
+// LINT_TAG A46B3B96D4AA816D948108AF4FE193E77F899C878E3847BA9B2CC43E093D468F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -1263,13 +1263,6 @@ public class NonconformanceGeneralDAO extends BaseDAO {
             ProcessAgentEscalationNcDTO record = new ProcessAgentEscalationNcDTO(element);
             response.add(record);
         });
-        return response;
-    }
-    
-    public Nonconform getNonconformanceByPk(long nonconformPk){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "nonconformPk", nonconformPk));
-        Nonconform response = querySingle(Nonconform.class, conditions);
         return response;
     }
     

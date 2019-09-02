@@ -1,4 +1,4 @@
-// LINT_TAG 1BD3022BD65B28BE1E925EFF33094E4887ABB7B033450FEA509F8A76D78BD169
+// LINT_TAG 18AD9DDCC120275488CB42FEDF68E616CA8234B645A3F36FCD057DD69D4DD218
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -245,7 +245,9 @@ public class NotificationTemplateService {
         AcIds acIds = null;
         if (sendToSupervisor) {
             AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(ncRecord.getNcWhoResp(), ncRecord.getBusinessUnit());
-            acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
+            if(acIdsBums != null){
+                acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
+            }
         } else {
             acIds = businessUnitDAO.getAcIds(ncRecord.getNcWhoResp());
         }

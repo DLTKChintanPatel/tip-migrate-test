@@ -1,4 +1,4 @@
-// LINT_TAG CD45721E5010C8C9653BABBC103A963E8E28C3281865DF9A26FEAFC38445C002
+// LINT_TAG 60A32D2628C33CAD561682B8B41059568D9A5BB41267CB896EA93A2C14B79C01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,20 +100,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         try {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
-
-//            response = interfaceCronsDAO.processAgentEscalation(agentInfo, logId, logs, agentName);
-        List<String> statusList = new ArrayList<>();
-        statusList.add("NEW");
-        statusList.add("SPR");
-        statusList.add("WCA");
-        statusList.add("WPD");
-        statusList.add("WD");
-        statusList.add("WA");
-        statusList.add("WCL");
-        
-        processAgentEscalationForNc(agentInfo, statusList);
-        processAgentEscalationForNcTaskPlanning(agentInfo);
-//        processAgentEscalationForCa(agentInfo, statusList);
+            processAgentEscalationForNc(agentInfo);
+            processAgentEscalationForNcTaskPlanning(agentInfo);
+    //        processAgentEscalationForCa(agentInfo);
         
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
@@ -156,19 +145,32 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private void processAgentEscalationForNc (AgentInfoDTO agentInfo, List<String> ncStatusList) throws Exception{
-        for(String ncStatus : ncStatusList){
+    private void processAgentEscalationForNc (AgentInfoDTO agentInfo) throws Exception{
+        List<String> ncStatusList = new ArrayList<>();
+        ncStatusList.add("NEW");
+        ncStatusList.add("SPR");
+        ncStatusList.add("WCA");
+        ncStatusList.add("WPD");
+        ncStatusList.add("WD");
+        ncStatusList.add("WA");
+        ncStatusList.add("WCL");
+        
+        for(String ncStatus : ncStatusList){            
             List<ProcessAgentEscalationNcDTO> nonconformList = nonconformanceGeneralDAO.getNonconformanceList(ncStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
 
             if(nonconformList != null && nonconformList.size() > 0){
                   for(ProcessAgentEscalationNcDTO record : nonconformList){
-                    Nonconform nonconformRecord = nonconformanceGeneralDAO.getNonconformanceByPk(record.getNonconformPk());
-                    NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev(), record.getBusinessUnit());
+                    Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+                    NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
+                    if(ncTypeHist == null){
+                       ncTypeHist = new NcTypeHist(); 
+                    }
                     if(ncTypeHist.getNcTypeExtHist() == null) {
                         ncTypeHist.setNcTypeExtHist(new NcTypeExtHist());
                     }
                     Date compareDateWarnUser = dateUtils.addDay(currentDate, ncTypeHist.getEscNotifyNew() != null ? ncTypeHist.getEscNotifyNew() : 0);
+                    
                     if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
                         Nonconform ncEscalationRecord = nonconformanceGeneralDAO.getNcEscalationRecord(record.getNcnumber(), record.getNcStatus(), record.getBusinessUnit());
                         Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByNcStatus(ncTypeHist, ncStatus));
@@ -215,7 +217,10 @@ public class InterfaceCronsService extends InterfaceERPService {
               for(NcTaskPlan record : ncTaskPlanList){
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
-                NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev(), record.getBusinessUnit());
+                NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
+                if(ncTypeHist == null){
+                    ncTypeHist = new NcTypeHist();
+                }
                 if(ncTypeHist.getNcTypeExtHist() == null) {
                     ncTypeHist.setNcTypeExtHist(new NcTypeExtHist());
                 }
@@ -238,22 +243,21 @@ public class InterfaceCronsService extends InterfaceERPService {
                             nonconformanceTaskDAO.saveNcTaskPlan(record);
                         }
                     }
-                } else if(((record.getDateActionDue() != null && record.getDateActionDue().compareTo(compareDateEscalation) == -1) && record.getNextEscDate() != null) 
-                        && ((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
-                        || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
-                        || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F"))))
-                    {
-                        String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
-                        Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
-                        if(sendSuccess){
-                            Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
-                            record.setNextEscDate(newNextEscalationDate);
-                            record.setLastEscLoginid(record.getAssignTo());
-                            record.setRevision(record.getRevision() + 1);
-                            nonconformanceTaskDAO.saveNcTaskPlan(record);
-                        }
+                } else if(((record.getDateActionDue() != null && record.getDateActionDue().compareTo(compareDateEscalation) == -1) && record.getNextEscDate() != null)
+                    && ((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
+                    || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
+                    || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F"))))
+                {
+                    String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
+                    Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
+                    if(sendSuccess){
+                        Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
+                        record.setNextEscDate(newNextEscalationDate);
+                        record.setLastEscLoginid(record.getAssignTo());
+                        record.setRevision(record.getRevision() + 1);
+                        nonconformanceTaskDAO.saveNcTaskPlan(record);
                     }
-                
+                }
             }
         }
     }
