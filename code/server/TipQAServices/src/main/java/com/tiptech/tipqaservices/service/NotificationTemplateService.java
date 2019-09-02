@@ -1,4 +1,5 @@
-// LINT_TAG B1FA725B62A0E1E8E3F7673F18E87EE705F9E322F314789B48FA91A2F7E3820A
+
+// LINT_TAG 8C08462FEB984EE447350F9FBA802BB5D5843F061E0CDB20357252F0859D84FF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -16,7 +17,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
@@ -377,7 +377,7 @@ public class NotificationTemplateService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(caRecord.getBusinessUnit());
             GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "CA", businessUnitList);
-            populateTemplateFieldsForCA(notificationTemplate, caRecord);
+            populateTemplateFieldsForCA(notificationTemplate, caRecord, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(caRecord.getCaWhoResp());
             Date today = dateUtils.getCurrentDBDate();
@@ -393,35 +393,29 @@ public class NotificationTemplateService {
         }
     }
 
-    public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord) {
-        template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false));
-        template.setSubject(populateFieldsForCA(template.getSubject(), caRecord, true));
+    public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, TEmailOptions emailOptions) {
+        template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false, emailOptions));
+        template.setSubject(populateFieldsForCA(template.getSubject(), caRecord, true, emailOptions));
         // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME"));
+        if("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
         }
     }
 
-    public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject) {
+    public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, TEmailOptions emailOptions) {
 //         TODO: Record link Need to add when Shakil vhaia says
-        /* if(text.contains(generateKeyForFields("Record Link"))) {
-            try{
-                String recordLink = " http://<domain>/TipQAWeb/views/login.html?state=app.nonconformance.ncidentification&ncsn=<ncsn>&businessUnit=<businessUnit> ";
-                String domain = "localhost:8080";
-                recordLink = recordLink.replace("<domain>", domain);
-                recordLink = recordLink.replace("<ncsn>", String.valueOf(ncRecord.getNcsn()));
-                recordLink = recordLink.replace("<businessUnit>",ncRecord.getBusinessUnit());
+
+         if(text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
+                String recordLink = " <baseUrl>?state=app.correctiveaction.caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<casn>", String.valueOf(caRecord.getCasn()));
+                recordLink = recordLink.replace("<businessUnit>",caRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
-//                String ip = InetAddress.getLocalHost().getHostAddress();
-//                String port = environment.getProperty("server.port");
-//                if(port == null) {
-//                    port = "8080";
-//                }
-//                System.out.println(ip+":"+port);
-            } catch(Exception e) {
-                System.err.println(e);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
             }
-        }*/
+        }
         text = text.replace(generateKeyForFields("CA Number"), caRecord.getCanumber());
         text = text.replace(generateKeyForFields("CA Type"), caRecord.getCaType());
         text = text.replace(generateKeyForFields("CA Status"), caRecord.getCaStatus());
