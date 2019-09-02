@@ -1,4 +1,4 @@
-// LINT_TAG FC720639E287E988A255FBCAF0ACCB3566D032E3BB31E06F0C8E0B7324ECCECF
+// LINT_TAG DB437F25038B6A9D68247D8C1969AFC817FF2AEE8627DC19C139F14744ADD29D
 'use strict';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
 import lodash from 'lodash';
@@ -47,9 +47,9 @@ class optionsController extends businessUnitRiRoutings {
 
     testConnection() {
         const params = {
-            "dbConnUrl":      this.queryData.dbConnUrl,
-            "schemaName":     this.queryData.schemaName,
-            "schemaPassword": this.queryData.schemaPassword
+            "dbConnUrl":      this.queryData.DbConnUrl,
+            "schemaName":     this.queryData.SchemaName,
+            "schemaPassword": this.queryData.SchemaPassword
         };
 
         this.dataService.testDbConnection(params).then(data => {
@@ -70,12 +70,12 @@ class optionsController extends businessUnitRiRoutings {
     saveScheduleData() {
         let agentOptionsJson = {};
         this.TRIRoutingsOptions = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-        this.TRIRoutingsOptions.InterfaceDbType = this.queryData.interfaceDbType;
-        this.TRIRoutingsOptions.DbConnUrl = this.queryData.dbConnUrl;
-        this.TRIRoutingsOptions.SchemaName = this.queryData.schemaName;
-        this.TRIRoutingsOptions.Password = this.queryData.schemaPassword;
-        if (this.queryData.profileName) {
-            this.TRIRoutingsOptions.HostProfileName = this.queryData.profileName;
+        this.TRIRoutingsOptions.InterfaceDbType = this.queryData.InterfaceDbType;
+        this.TRIRoutingsOptions.DbConnUrl = this.queryData.DbConnUrl;
+        this.TRIRoutingsOptions.SchemaName = this.queryData.SchemaName;
+        this.TRIRoutingsOptions.Password = this.queryData.SchemaPassword;
+        if (this.queryData.HostProfileName) {
+            this.TRIRoutingsOptions.HostProfileName = this.queryData.HostProfileName;
         }
         agentOptionsJson["TRIRoutingsOptions.Data"] = angular.copy(this.TRIRoutingsOptions);
         let agentOptionsString = JSON.stringify(agentOptionsJson);

@@ -17,7 +17,7 @@
                                 <label  ng-model = "vm.interfaceAgentOptionsData.HostProfileName" ng-attr-title="{{vm.interfaceAgentOptionsData.HostProfileName}}" >{{vm.interfaceAgentOptionsData.HostProfileName}}</label> 
                             </div>
                             <div class="col-md-3">
-                                <button style="width:30px" ng-disabled="vm.screenIsViewOnly" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(interfaceAgentOptionsData)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button> 
+                                <button style="width:30px" ng-disabled="vm.screenIsViewOnly" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(vm.interfaceAgentOptionsData)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button> 
                             </div>
                         </div>
                     </div>
@@ -55,7 +55,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.profileName"/>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.HostProfileName"/>
                     </div>
                 </div>
                
@@ -64,7 +64,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE_TYPE}}">{{vm.vari[0].INTERFACE_DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.interfaceDbType">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.InterfaceDbType">
                             <option ng-repeat="select in vm.interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -75,7 +75,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.DbConnUrl"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -83,7 +83,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].SCHEMA_NAME}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.SchemaName" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -91,7 +91,7 @@
                         <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
+                        <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.SchemaPassword">
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
                         <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
