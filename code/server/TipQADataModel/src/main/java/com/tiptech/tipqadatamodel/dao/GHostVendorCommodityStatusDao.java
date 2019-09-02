@@ -1,4 +1,4 @@
-// LINT_TAG A3EF00FBB16D107BA5EC8CFBE8AB557A1CCEB53F5F3A8E7F582BB6A1F1121792
+// LINT_TAG AB2123AFD3012988C97309860E2CEF432C692069CD543927A7436A8B55655902
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,10 +19,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.IOException;
-import java.sql.SQLException;
+
 import java.util.List;
-import java.util.Objects;
+
 
 
 @Repository(value = "GHostVendorCommodityStatusDao")
@@ -38,8 +33,6 @@ public class GHostVendorCommodityStatusDao {
     @Autowired
     private SessionFactory sessionFactory;
     
-    @Autowired
-    private AgentLog agentLog;
     
     public List<GHostVendorCommodityStatus> getHostVendorCommodityStatuses(String businessUnit, EnumTypes.MRP_TYPE mrpType){
         Session session = sessionFactory.getCurrentSession();
@@ -52,7 +45,22 @@ public class GHostVendorCommodityStatusDao {
         List<GHostVendorCommodityStatus> vendorCommodityStatuses = cr.list();
         return vendorCommodityStatuses;
     }
-    
+    public Boolean updateHostVendorCommodityStatus(GHostVendorCommodityStatus status, Transaction tx) throws Exception{
+        
+        Session session = sessionFactory.getCurrentSession();
+        Boolean isSuccess = false;
+        
+        try {        
+            session.update(status);
+            
+            isSuccess = true;
+        } catch (Exception e) {       
+            isSuccess = false;
+            
+            throw e; 
+        } 
+        return isSuccess;
+    }
 
     
 }
