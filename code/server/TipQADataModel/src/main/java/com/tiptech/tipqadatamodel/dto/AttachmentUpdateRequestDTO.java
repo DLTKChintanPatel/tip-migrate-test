@@ -1,4 +1,4 @@
-// LINT_TAG 4F68ED867DD302AF1254C19F63014D14542ACF6051F361CE1FC203396D4A6326
+// LINT_TAG EDCBAFADD53001D85D0F1CFEDEAC30B4F300F35E837E9EFDA5483EC9ACFD6EC4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
@@ -17,6 +17,7 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     private String proprietary;
     private String docViewed;
     private boolean reuseAttachGrp;
+    private String loginId;
 
     public UpdateKind getUpdateKind() {
         return updateKind;
@@ -99,7 +100,16 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     
     public void setReuseAttachGrp(boolean reuseAttachGrp) {
         this.reuseAttachGrp = reuseAttachGrp;
-    }    
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
     @Override
     public String toString(){
         StringBuilder strBu = new StringBuilder(super.toString())

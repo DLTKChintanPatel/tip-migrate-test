@@ -141,18 +141,42 @@
     <bean id="metadata" class="org.springframework.security.saml.metadata.CachingMetadataManager">
         <constructor-arg>
             <list>
-                <!-- Example of HTTP metadata without Extended Metadata -->
-                <bean class="org.opensaml.saml2.metadata.provider.HTTPMetadataProvider">
-                    <!-- URL containing the metadata -->
+                <!--Use this block to use IDP metadata accessible over http-->
+                <bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
                     <constructor-arg>
-                        <value type="java.lang.String">${saml.metadata.url}</value>
-                    </constructor-arg> 
-                    <!-- Timeout for metadata loading in ms -->
-                    <constructor-arg>
-                        <value type="int">15000</value>
+                        <bean class="org.opensaml.saml2.metadata.provider.HTTPMetadataProvider">
+                            <constructor-arg>
+                                <value type="java.lang.String">${saml.metadata.url}</value>
+                            </constructor-arg>
+                            <constructor-arg>
+                                <value type="int">15000</value>
+                            </constructor-arg>
+                            <property name="parserPool" ref="parserPool"/>
+                        </bean>
                     </constructor-arg>
-                    <property name="parserPool" ref="parserPool"/>
+                    <constructor-arg>
+                        <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
+                        </bean>
+                    </constructor-arg>
+                    <property name="metadataTrustCheck" value="false"/>
                 </bean>
+                
+                <!--Use this block to use IDP metadata stored locally-->
+                <!--<bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
+                    <constructor-arg>
+                        <bean class="org.opensaml.saml2.metadata.provider.FilesystemMetadataProvider">
+                            <constructor-arg>
+                                <value type="java.io.File">classpath:metadata/FederationMetadata.xml</value>
+                            </constructor-arg>
+                            <property name="parserPool" ref="parserPool"/>
+                        </bean>
+                    </constructor-arg>
+                    <constructor-arg>
+                        <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
+                        </bean>
+                    </constructor-arg>
+                    <property name="metadataTrustCheck" value="false"/>
+                </bean>-->
             </list>
         </constructor-arg>
     </bean>

@@ -1,4 +1,4 @@
-// LINT_TAG 4480844ACE6786DA5826889771C36EAA4C3C408411BF48767B0FA309D0E2704B
+// LINT_TAG ED6CA4090FDFF63235C17068B824113DA3C54E8CC99B24D2CB6D919729B057BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -592,7 +592,7 @@ public class InterfaceToTipQaDAO {
 
     public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
-        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE)) {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {   
             return processAgentBomForOracle(businessUnit, agentInfo, logId);
         } else {
             return processAgentBomForDeltek(businessUnit, agentInfo, logId);
@@ -2830,6 +2830,7 @@ public class InterfaceToTipQaDAO {
                             attachmentUpdateRequestDTO.setDocRev("1A");
                             attachmentUpdateRequestDTO.setDocViewed("F");
                             attachmentUpdateRequestDTO.setAtSn(atsn);
+                            attachmentUpdateRequestDTO.setLoginId("system");
                             AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
                             gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
                         } else {
@@ -3104,6 +3105,22 @@ public class InterfaceToTipQaDAO {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+        }
+        return response;
+    }
+
+    public Boolean processAgentOperations(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+            response = processSubAgentOperations(businessUnit, agentInfo, logId, logs);
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation");
         }
         return response;
     }

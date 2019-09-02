@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import java.util.Date;
 
 /**
@@ -17,6 +19,7 @@ public class TcmInventoryMassUpdateRespObj {
     private Long commentMtsn;
     private Long attachmentGrp;
     private String revisedBy;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private long revision;
     

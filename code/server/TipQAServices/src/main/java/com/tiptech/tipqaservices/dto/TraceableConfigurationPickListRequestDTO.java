@@ -1,3 +1,4 @@
+// LINT_TAG 2F0357160DF9F783B59AF8B745629B66FFF415E2E8E170716E13943A830F352A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -18,7 +19,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateHeatCode;
     private boolean validateReceiverNumber;
     private boolean validateWorkOrder;
-//    private boolean validateSerialNumber;
+    private boolean validateSerialNumber;
     private Integer id;
 
     public boolean isValidateLotCode() {
@@ -148,14 +149,14 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     public void setValidateWorkOrder(boolean validateWorkOrder) {
         this.validateWorkOrder = validateWorkOrder;
     }
-//
-//    public boolean isValidateSerialNumber() {
-//        return validateSerialNumber;
-//    }
-//
-//    public void setValidateSerialNumber(boolean validateSerialNumber) {
-//        this.validateSerialNumber = validateSerialNumber;
-//    }
+
+    public boolean isValidateSerialNumber() {
+        return validateSerialNumber;
+    }
+
+    public void setValidateSerialNumber(boolean validateSerialNumber) {
+        this.validateSerialNumber = validateSerialNumber;
+    }
     
     
     

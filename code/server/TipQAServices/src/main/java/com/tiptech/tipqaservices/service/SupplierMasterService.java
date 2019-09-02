@@ -1,4 +1,4 @@
-// LINT_TAG 9CA43EB6E90E3CE5BE9417EAFD0F233B96B0C26BCF24FE7B9B46E789E8E4CB4E
+// LINT_TAG E5259C448B1884EE498228F5D559316E9A95351C11C213765CC667F1DAAAB6A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,10 +139,12 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -185,7 +187,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import static org.terracotta.context.query.Matchers.context;
 
 /**
  *
@@ -520,7 +521,8 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            BeanUtils.copyProperties( request, smRecord );
+            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec" };
+            BeanUtils.copyProperties( request, smRecord, excluded);
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };
@@ -556,8 +558,9 @@ public class SupplierMasterService {
 
     private void createDefaultSite ( SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request ) throws Exception {
         SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
+        String siteCode = StringUtils.isNotEmpty(request.getDefaultSiteCode()) ? request.getDefaultSiteCode() : "N/A";
         siteCreateReq.setVNumber( request.getVNumber() );
-        siteCreateReq.setSiteCode( request.getDefaultSiteCode() );
+        siteCreateReq.setSiteCode( siteCode );
         siteCreateReq.setBusinessUnit( request.getBusinessUnit() );
         siteCreateReq.setSrCategory( request.getSrCategory() );
         siteCreateReq.setIsSmCreating( "T" );
@@ -602,6 +605,35 @@ public class SupplierMasterService {
             }
         }
         return temp;
+    }
+    
+    public SiteDetailsListResultDTO getSiteDetailsList ( BaseSupplierRequestDTO req ) {
+        SiteDetailsListResultDTO response = new SiteDetailsListResultDTO();
+        boolean listHasAddress = false;
+        
+        List<GVendorSites> siteList =  supplierMasterDAO.getSiteDetailsList(req.getBusinessUnit(), req.getSupplierNumber(), "A");
+        boolean onlySiteCode = (siteList.size() == 1);
+        
+        for ( GVendorSites site : siteList ) {
+            if ( !isSiteDetailsAddressEmpty( site ) ) {
+                listHasAddress = true;
+                break;
+            }
+        }
+        
+        List<SiteDetailsResultDTO> dtoList = new ArrayList<>();
+        for ( GVendorSites site : siteList ) {
+            SiteDetailsResultDTO dto = new SiteDetailsResultDTO();
+            PropertyHelper.copyProperties(site, dto);
+            dto.setIsOnlySiteCode(onlySiteCode);
+            dto.setListHasAddress(listHasAddress);
+            
+            dtoList.add(dto);
+        }
+        
+        response.setAddressDtoList(dtoList);
+        
+        return response;
     }
 
 //    private void initializeOrUpdateSM ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
@@ -680,6 +712,14 @@ public class SupplierMasterService {
             response.setMessage( "INVALID_SUBTIER_SUPPLIER" );
             return response;
         }
+        
+        SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
+        for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+            if(temp.getgVendorPk() == subvend.getGVendorPk()){
+                return currentList;
+            }
+        }
+        
         // get site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
@@ -741,16 +781,30 @@ public class SupplierMasterService {
         GVendorSites smRecord = null;
         GVendorSites originalSmRecord = new GVendorSites();
 
-        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
-            smRecord = gVendorSitesDAO.getVendorDetails( request.getBusinessUnit(), request.getSiteCode(), request.getVNumber() );
-            BeanUtils.copyProperties( smRecord, originalSmRecord );
-            if ( smRecord == null ) {
-                response.setMessage( "VENDOR_NOT_FOUND" );
+        if ( "T".equalsIgnoreCase(request.getIsSmUpdating()) ) {
+            if (request.getGVendorSitesPk() != null) {
+                smRecord = gVendorSitesDAO.getVendorDetails( request.getGVendorSitesPk().longValue() );
+                if ( smRecord == null ) {
+                    response.setMessage( "VENDOR_NOT_FOUND" );
+                    response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+                } else {
+                    BeanUtils.copyProperties( smRecord, originalSmRecord );
+                }
+            } else {
+                response.setMessage( "INVALID_REQUEST" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
             }
-        } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
-            smRecord = new GVendorSites();
-            canSave = true;
+        } else {
+            // creating
+            // check for existing
+            smRecord = gVendorSitesDAO.getVendorDetails( request.getBusinessUnit(), request.getSiteCode(), request.getVNumber() );
+            if ( smRecord == null ) {
+                smRecord = new GVendorSites();
+                canSave = true;
+            } else {
+                response.setMessage( "SITE_CODE_ALREADY_EXISTS" );
+                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            }
         }
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {

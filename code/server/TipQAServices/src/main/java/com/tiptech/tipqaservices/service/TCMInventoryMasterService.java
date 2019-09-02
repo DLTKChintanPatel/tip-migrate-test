@@ -552,8 +552,8 @@ public class TCMInventoryMasterService {
                         memoReq.setMtsn(inventory.getCommentMtsn());
                         memoReq.setrStatus("A");
                         MemoResponseDTO memoRes = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                        existingMemoText = memoRes.getMemoHtml();
-                        existingMemoText = existingMemoText.concat("\n \n");
+                        existingMemoText = !isNull(memoRes) ?  memoRes.getMemoHtml() : "";
+                        existingMemoText = existingMemoText.concat(" <br> <br>");
                     }
                     existingMemoText = existingMemoText.concat(req.getMassComments());
                     inventory.setCommentMtsn(memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, inventory.getCommentMtsn()));

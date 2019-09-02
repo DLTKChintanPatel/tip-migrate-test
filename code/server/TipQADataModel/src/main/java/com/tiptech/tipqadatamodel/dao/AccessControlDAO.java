@@ -1,6 +1,7 @@
-// LINT_TAG B325549CC5DB41A4022DDDF6A8BA89EB0290AD71F72D2ADDA14CE91316067B08
+// LINT_TAG B5BBAF4BA58AAE6B7A2F88440B427C26E3EB923DA175128A5D10D1EC7BE055D
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -21,8 +23,10 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.GMotd;
+import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -33,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
@@ -44,6 +49,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -1788,88 +1794,375 @@ public class AccessControlDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GMotd.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 
-        if(!isNullorEmpty(motdTitle)) {
+        if (!isNullorEmpty(motdTitle)) {
             cr.add(Restrictions.eq("motdTitle", motdTitle));
         }
 
-        if(expireDateFrom != null) {
+        if (expireDateFrom != null) {
             cr.add(Restrictions.ge("expireDate", expireDateFrom));
         }
         
-        if(expireDateTo != null) {
+        if (expireDateTo != null) {
             cr.add(Restrictions.le("expireDate", expireDateTo));
         }
         
-        if(!isNullorEmpty(appliesToAc)) {
+        if (!isNullorEmpty(appliesToAc)) {
             cr.add(Restrictions.eq("appliesToAc", appliesToAc));
         }
 
-        if(!isNullorEmpty(appliesToCa)) {
+        if (!isNullorEmpty(appliesToCa)) {
             cr.add(Restrictions.eq("appliesToCa", appliesToCa));
         }
 
-        if(!isNullorEmpty(appliesToGt)) {
+        if (!isNullorEmpty(appliesToGt)) {
             cr.add(Restrictions.eq("appliesToGt,", appliesToGt));
         }
 
-        if(!isNullorEmpty(appliesToIp)) {
+        if (!isNullorEmpty(appliesToIp)) {
             cr.add(Restrictions.eq("appliesToIp", appliesToIp));
         }
 
-        if(!isNullorEmpty(appliesToNc)) {
+        if (!isNullorEmpty(appliesToNc)) {
             cr.add(Restrictions.eq("appliesToNc", appliesToNc));
         }
 
-        if(!isNullorEmpty(appliesToRi)) {
+        if (!isNullorEmpty(appliesToRi)) {
             cr.add(Restrictions.eq("appliesToRi", appliesToRi));
         }
 
-        if(!isNullorEmpty(appliesToSn)) {
+        if (!isNullorEmpty(appliesToSn)) {
             cr.add(Restrictions.eq("appliesToSn", appliesToSn));
         }
 
-        if(!isNullorEmpty(appliesToSpc)) {
+        if (!isNullorEmpty(appliesToSpc)) {
             cr.add(Restrictions.eq("appliesToSpc", appliesToSpc));
         }
 
-        if(!isNullorEmpty(appliesToSr)) {
+        if (!isNullorEmpty(appliesToSr)) {
             cr.add(Restrictions.eq("appliesToSr", appliesToSr));
         }
 
-        if(!isNullorEmpty(appliesToAm)) {
+        if (!isNullorEmpty(appliesToAm)) {
             cr.add(Restrictions.eq("appliesToAm", appliesToAm));
         }
 
-        if(!isNullorEmpty(appliesToCh)) {
+        if (!isNullorEmpty(appliesToCh)) {
             cr.add(Restrictions.eq("appliesToCh", appliesToCh));
         }
 
-        if(!isNullorEmpty(appliesToTm)) {
+        if (!isNullorEmpty(appliesToTm)) {
             cr.add(Restrictions.eq("appliesToTm", appliesToTm));
         }
 
-        if(!isNullorEmpty(appliesToDm)) {
+        if (!isNullorEmpty(appliesToDm)) {
             cr.add(Restrictions.eq("appliesToDm", appliesToDm));
         }
 
-        if(!isNullorEmpty(appliesToDmv)) {
+        if (!isNullorEmpty(appliesToDmv)) {
             cr.add(Restrictions.eq("appliesToDmv", appliesToDmv));
         }
 
-        if(!isNullorEmpty(appliesToSpr)) {
+        if (!isNullorEmpty(appliesToSpr)) {
             cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
         }
 
-        if(!isNullorEmpty(appliesToSfe)) {
+        if (!isNullorEmpty(appliesToSfe)) {
             cr.add(Restrictions.eq("appliesToSfe", appliesToSfe));
         }
 
-        if(!isNullorEmpty(dmvUnrestricted)) {
+        if (!isNullorEmpty(dmvUnrestricted)) {
             cr.add(Restrictions.eq("dmvUnrestricted", dmvUnrestricted));
         }
 
         List<GMotd> response = cr.list();
         return response;
-   }
+    }
     
+    public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", expireDate));
+        List<GMotd> response = cr.list();
+        return response;
+    }
+    
+    
+    public GMotd saveOrUpdateMotd(GMotd motd, boolean isDelete) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        
+        ZNextId zNextId = null;
+        if(motd.getMotdSn() == 0){
+            zNextId = getNext("G_MOTD", motd.getBusinessUnit(), "MOTD_SN");
+            motd.setMotdSn(zNextId.getNextId());
+        }
+        //boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (!isDelete) {
+                session.saveOrUpdate(motd);
+            } else {
+                session.delete(motd);
+            }
+            
+            transaction.commit();
+            session.close();
+            //isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            //isSuccess = false;
+            throw e;
+        }
+        
+        return motd;
+    }
+    
+    public GMotd getMotd(long sn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdSn", sn));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
+    }
+    
+    public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {
+        MotdLastReadResponseDTO response = new MotdLastReadResponseDTO();
+        List<GMotd> motdList = null;
+        String moduleParam = null;
+        String lastModuleReadParam = null;
+        switch (moduleCode) {
+            case "AC":
+                moduleParam = "appliesToAc";
+                lastModuleReadParam = "lastAcMotdSn";
+                break;
+            case "CA":
+                moduleParam = "appliesToCa";
+                lastModuleReadParam = "lastCaMotdSn";
+                break;
+            case "GT":
+                moduleParam = "appliesToGt";
+                lastModuleReadParam = "lastGtMotdSn";
+                break;
+            case "IP":
+                moduleParam = "appliesToIp";
+                lastModuleReadParam = "lastIpMotdSn";
+                break;
+            case "NC":
+                moduleParam = "appliesToNc";
+                lastModuleReadParam = "lastNcMotdSn";
+                break;
+            case "RI":
+                moduleParam = "appliesToRi";
+                lastModuleReadParam = "lastRiMotdSn";
+                break;
+            case "SN":
+                moduleParam = "appliesToSn";
+                lastModuleReadParam = "lastSnMotdSn";
+                break;
+            case "SPC":
+                moduleParam = "appliesToSpc";
+                lastModuleReadParam = "lastSpcMotdSn";
+                break;
+            case "SR":
+                moduleParam = "appliesToSr";
+                lastModuleReadParam = "lastSrMotdSn";
+                break;
+            case "AM":
+                moduleParam = "appliesToAm";
+                lastModuleReadParam = "lastAmMotdSn";
+                break;
+            case "CH":
+                moduleParam = "appliesToCh";
+                lastModuleReadParam = "lastChMotdSn";
+                break;
+            case "TM":
+                moduleParam = "appliesToTm";
+                lastModuleReadParam = "lastTmMotdSn";
+                break;
+            case "DM":
+                moduleParam = "appliesToDm";
+                lastModuleReadParam = "lastDmMotdSn";
+                break;
+            case "DMV":
+                moduleParam = "appliesToDmv";
+                lastModuleReadParam = "lastDmvMotdSn";
+                break;
+            case "SPR":
+                moduleParam = "appliesToSpr";
+                lastModuleReadParam = "lastSprMotdSn";
+                break;
+            case "SFE":
+                moduleParam = "appliesToSfe";
+                lastModuleReadParam = "lastSfeMotdSn";
+                break;
+            default:
+                moduleParam = null;
+                lastModuleReadParam = null;
+                break;
+        }
+        
+        Long topSN = 0L;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotdLastRead.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("loginId", loginId));
+        if (!isNullorEmpty(lastModuleReadParam)) {
+            cr.add(Restrictions.gt(lastModuleReadParam, 0L));
+            GMotdLastRead motdLastRead = (GMotdLastRead) cr.uniqueResult();
+            if (!isNull(motdLastRead)) {
+                switch (moduleCode) {
+                    case "AC":
+                        topSN = motdLastRead.getLastAcMotdSn();
+                        break;
+                    case "CA":
+                        topSN = motdLastRead.getLastCaMotdSn();
+                        break;
+                    case "GT":
+                        topSN = motdLastRead.getLastGtMotdSn();
+                        break;
+                    case "IP":
+                        topSN = motdLastRead.getLastIpMotdSn();
+                        break;
+                    case "NC":
+                        topSN = motdLastRead.getLastNcMotdSn();
+                        break;
+                    case "RI":
+                        topSN = motdLastRead.getLastRiMotdSn();
+                        break;
+                    case "SN":
+                        topSN = motdLastRead.getLastSnMotdSn();
+                        break;
+                    case "SPC":
+                        topSN = motdLastRead.getLastSpcMotdSn();
+                        break;
+                    case "SR":
+                        topSN = motdLastRead.getLastSrMotdSn();
+                        break;
+                    case "AM":
+                        topSN = motdLastRead.getLastAmMotdSn();
+                        break;
+                    case "CH":
+                        topSN = motdLastRead.getLastChMotdSn();
+                        break;
+                    case "TM":
+                        topSN = motdLastRead.getLastTmMotdSn();
+                        break;
+                    case "DM":
+                        topSN = motdLastRead.getLastDmMotdSn();
+                        break;
+                    case "DMV":
+                        topSN = motdLastRead.getLastDmvMotdSn();
+                        break;
+                    case "SPR":
+                        topSN = motdLastRead.getLastSprMotdSn();
+                        break;
+                    case "SFE":
+                        topSN = motdLastRead.getLastSfeMotdSn();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentDBDate()));
+
+        // and ((readEveryLogin = T) OR (motdSN > topSN))
+        cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
+
+        if (!isNullorEmpty(moduleParam)) {
+            cr.add(Restrictions.eq(moduleParam, "T"));
+            cr.addOrder(Order.asc("motdSn"));
+
+            motdList = cr.list();
+            if (!isNull(motdList) && !motdList.isEmpty()) {
+                response.setMotdList(motdList);
+                response.setLastMotdSn(topSN);
+            }
+        }
+
+        return response;
+    }
+    
+    public boolean saveOrUpdateMotdLastRead(GMotdLastRead motdLastRead) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try{
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.saveOrUpdate(motdLastRead);
+            
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
+    }
+    
+    public List<AcModuleAccess> getAcModuleAccessList(String secGroup, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcModuleAccessList(session, secGroup, busUnit);
+    }
+    
+    public List<AcModuleAccess> getAcModuleAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcModuleAccess> criteria = builder.createQuery(AcModuleAccess.class);
+        Root<AcModuleAccess> root = criteria.from(AcModuleAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("moduleType")),
+            builder.asc(root.get("menuId")),
+            builder.asc(root.get("acGtsn"))
+        );
+        
+        List<AcModuleAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public List<AcGtAccess> getAcGtAccessList(Session session, String secGroup, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcGtAccess> criteria = builder.createQuery(AcGtAccess.class);
+        Root<AcGtAccess> root = criteria.from(AcGtAccess.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("securityGroup"), secGroup));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+            builder.asc(root.get("gtype")),
+            builder.asc(root.get("stockRoom"))
+        );
+        
+        List<AcGtAccess> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
 }

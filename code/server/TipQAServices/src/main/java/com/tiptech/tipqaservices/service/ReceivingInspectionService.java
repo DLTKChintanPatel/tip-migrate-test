@@ -1,4 +1,4 @@
-// LINT_TAG 627D9BF5A611FC14662E2749C56E1C17377F79CBBE83C5CB1F9AB8D5BDE7A902
+// LINT_TAG FDE1818E17C25E067E9F5B6B11C9E89FC2B29E62A4CF0448910655E40B8625AB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -834,6 +834,19 @@ public class ReceivingInspectionService {
                         joins.add(join);
                     }
                     break;
+                case "SHAND_DATE_CODE":
+                case "SHAND_HEAT_CODE":
+                case "SHAND_LOT_CODE":
+                case "SHAND_TRACE_CODE":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ")) {
+                        String join = "LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = RI_RECORD.RECEIVER_NUM AND RI_TRANSACT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_DATE_CODE ")) {
+                        String join = "LEFT JOIN RI_DATE_CODE ON RI_DATE_CODE.RISN = RI_RECORD.RISN AND RI_DATE_CODE.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
                 default:
                     break;
             }
@@ -844,6 +857,7 @@ public class ReceivingInspectionService {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
+        List<String> columns;
         for(String crit : criteria) {
             critIdx++;
             if(!crit.contains("SHAND_")) {
@@ -866,6 +880,42 @@ public class ReceivingInspectionService {
                 case "SHAND_CRITERIA_TYPE":
                     sql.append("(");
                     critType(sql, curr);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_DATE_CODE":
+                    sql.append("(");
+                    columns = new ArrayList<>();
+                    columns.add("RI_DATE_CODE.DATE_CODE");
+                    columns.add("RI_TRANSACT.DATE_CODE");
+                    queryService.textSpecial(columns, sql, curr, qOptions.getLists(), "QBRIdateCode");
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_HEAT_CODE":
+                    sql.append("(");
+                    columns = new ArrayList<>();
+                    columns.add("RI_DATE_CODE.HEAT_CODE");
+                    columns.add("RI_TRANSACT.HEAT_CODE");
+                    queryService.textSpecial(columns, sql, curr, qOptions.getLists(), "QBRIheatCode");
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_LOT_CODE":
+                    sql.append("(");
+                    columns = new ArrayList<>();
+                    columns.add("RI_DATE_CODE.LOT_CODE");
+                    columns.add("RI_TRANSACT.LOT_CODE");
+                    queryService.textSpecial(columns, sql, curr, qOptions.getLists(), "QBRIlotCode");
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_TRACE_CODE":
+                    sql.append("(");
+                    columns = new ArrayList<>();
+                    columns.add("RI_DATE_CODE.TRACE_CODE");
+                    columns.add("RI_TRANSACT.TRACE_CODE");
+                    queryService.textSpecial(columns, sql, curr, qOptions.getLists(), "QBRItraceCode");
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;
@@ -905,15 +955,15 @@ public class ReceivingInspectionService {
         // handle checkbox options
         StringBuilder insp = new StringBuilder(128);
         StringBuilder inspSrc = new StringBuilder(128);
-        if(req.getWaitingInspection() || req.getStartedInspection() || req.getCompletedInspection()) {
+        if(Boolean.TRUE.equals(req.getWaitingInspection()) || Boolean.TRUE.equals(req.getStartedInspection()) || Boolean.TRUE.equals(req.getCompletedInspection())) {
             List<String> inspList = new ArrayList<>();
-            if(req.getWaitingInspection()) {
+            if(Boolean.TRUE.equals(req.getWaitingInspection())) {
                 inspList.add("'W'");
             }
-            if(req.getStartedInspection()) {
+            if(Boolean.TRUE.equals(req.getStartedInspection())) {
                 inspList.add("'S'");
             }
-            if(req.getCompletedInspection()) {
+            if(Boolean.TRUE.equals(req.getCompletedInspection())) {
                 inspList.add("'C'");
             }
 
@@ -935,15 +985,15 @@ public class ReceivingInspectionService {
             }
             insp.append(")");
         }
-        if(req.getWaitingSourceInspection() || req.getStartedSourceInspection() || req.getCompletedSourceInspection()) {
+        if(Boolean.TRUE.equals(req.getWaitingSourceInspection()) || Boolean.TRUE.equals(req.getStartedSourceInspection()) || Boolean.TRUE.equals(req.getCompletedSourceInspection()) ) {
             List<String> inspList = new ArrayList<>();
-            if(req.getWaitingSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getWaitingSourceInspection())) {
                 inspList.add("'W'");
             }
-            if(req.getStartedSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getStartedSourceInspection())) {
                 inspList.add("'S'");
             }
-            if(req.getCompletedSourceInspection()) {
+            if(Boolean.TRUE.equals(req.getCompletedSourceInspection())) {
                 inspList.add("'C'");
             }
 
@@ -2217,7 +2267,10 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, critCode, warningsAccepted);
         }
         
-        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(riRecord.getLotQty()) > 0) {
+        BigDecimal lotQty = !isNull(riRecord.getLotQty()) ? riRecord.getLotQty() : BigDecimal.ZERO;
+        Long numberRowsPerPiece = !isNull(critList.get(0).getNumberRowsPerPiece()) ? critList.get(0).getNumberRowsPerPiece() : 1;
+        
+        if(!isNull(riRecord.getLotQty()) && new BigDecimal(passCnt + failCnt).compareTo(lotQty.multiply(new BigDecimal(numberRowsPerPiece))) > 0) {
             validationType = ValidationType.Validation;
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
@@ -3677,6 +3730,14 @@ public class ReceivingInspectionService {
     }
     
     @Transactional
+    public BaseDTO saveRiTransactListFromNC(RITransactListRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        saveRiTransactListFromNc(session, req.getTransactList());
+        return response;
+    }
+    
+    @Transactional
     public RITransactListResponseDTO saveRiTransactList(RITransactListRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return saveRiTransactList(session, req);
@@ -4190,7 +4251,7 @@ public class ReceivingInspectionService {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
             for(RiResult riResult : resList) {
-                if(BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
+                if(!isNull(riResult.getFailQty()) && BigDecimal.ZERO.compareTo(riResult.getFailQty()) < 0
                         && (riResult.getChildNcsn() == null || riResult.getChildNcsn() == 0)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
@@ -4269,6 +4330,17 @@ public class ReceivingInspectionService {
                 t.setBusinessUnit(riRecord.getBusinessUnit());
                 riTransactDAO.saveRiTransact(session, t);
             }
+        }
+    }
+    
+    private void saveRiTransactListFromNc(Session session, List<RiTransact> tlist) {
+        for(RiTransact t : tlist) {
+            if(t.getRiTransactPk() > 0) {
+                t.setRevision(t.getRevision() + 1);
+                t.setDateTransact(utilDAO.getDBCurrentDate());
+                t.setWhoResp(userInfo.getLoginId());
+                riTransactDAO.saveRiTransact(session, t);
+            } 
         }
     }
 
