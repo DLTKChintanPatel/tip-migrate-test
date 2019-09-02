@@ -1,4 +1,4 @@
-// LINT_TAG F95F895B0F91F8B1569E860CFC30C4229F3BC4952C56782B1846D87D403972CD
+// LINT_TAG 89E21FF49845A3375CFE79F1723A2772AE57457EB37F708E591BD5A254B27FED
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -89,16 +89,8 @@ class agentLogController extends businessUnitRiRoutings {
             "scheduleType":     agent.agentOptions.tRiRoutingsOptions.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
-            "status":           this.domain.agentData.agentStatus,
+            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
-
-        if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
-            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
-            params.status = AGENT_STATUS_OPTIONS.ACTIVE;
-        } else {
-            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
-            params.status = AGENT_STATUS_OPTIONS.STOPPED;
-        }
 
         this.dataService.changeAgentStatus(params)
             .then(result => result.data)
@@ -106,6 +98,7 @@ class agentLogController extends businessUnitRiRoutings {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    this.domain.agentData.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
                     this.getResults();
                 }
             });
@@ -137,7 +130,7 @@ class agentLogController extends businessUnitRiRoutings {
             "serviceType":   this.domain.agentData.mrpType,
             "processType":   this.domain.agentData.interfaceType,
             "agentType":     this.domain.agentData.agentType,
-            "agentStatusPk": this.queryData.agentStatusPk,
+            "agentStatusPk": this.domain.agentData.agentStatusPk,
             "lastLogId":     lastLogId
         };
 
@@ -149,8 +142,6 @@ class agentLogController extends businessUnitRiRoutings {
                 } else {
                     this.agentLogList = data.agentLogList.concat(this.agentLogList);
                     this.domain.agentData = data.agentInfoList[0];
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.riRoutingsOptionsData', {}));
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }
