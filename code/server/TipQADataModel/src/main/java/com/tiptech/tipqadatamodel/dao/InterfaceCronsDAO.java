@@ -1,4 +1,4 @@
-// LINT_TAG 800C040AC24E375FF15EAB3AA1CD4139B3B6BC793FEDE5710C3371C918AEA5A
+// LINT_TAG FA84CC68E43E522545FE258502444FCC7E637A8968C95FB8E980ECBA81C5680
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -295,6 +295,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             }
         } else if("1916T".equals(planType)) {
             sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
+        } else if("Z14T".equals(planType)) {
+            sql += " RI_RECORD.USED_IN_Z14_SAMP  = 'F' ";
         }
         return sql;
     }
@@ -333,6 +335,30 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 + "	) > 0\n"
                 + ") = 0 "
                 + " AND RI_RECORD.R_STATUS = 'A' "
+                + " AND RI_RECORD.INSP_STATUS = 'C' "
+                + " AND RI_RECORD.REINSPECT = 'F' ";
+        
+        List<String> conditionString = new ArrayList<>();
+        List<Object> conditionValue = new ArrayList<>();
+        
+        sql += " AND " + getConditionsForGoodReceiptsByPlanType(riSetup, conditionString, conditionValue, today, planType);
+        
+        sql += " AND " + getConditionsToFetchRiRecordForRiMaster(riSetup, riMaster, conditionString, conditionValue);
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        for( int i=0; i<conditionString.size(); i++) {
+            query.setParameter(conditionString.get(i), conditionValue.get(i));
+        }
+        query.addEntity(RiRecord.class);
+        return query.list();
+    }
+    
+    public List<RiRecord> getReceiptsForRIMaster(RiMaster riMaster, RiSetup riSetup, Date today, String planType) {
+        String sql = "SELECT * FROM RI_RECORD\n"
+                + " WHERE\n"
+                + " RI_RECORD.R_STATUS = 'A' "
                 + " AND RI_RECORD.INSP_STATUS = 'C' "
                 + " AND RI_RECORD.REINSPECT = 'F' ";
         
@@ -625,6 +651,148 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         } catch(Exception ex) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceCronsDAO.processRIAutoSamplingForMILSTD1916 Exception: " + ex.getMessage(), logs);
+        }
+    }
+    
+    public void processRIAutoSamplingForZ14(AgentInfoDTO agentInfo,
+            long logId,
+            List<AgentLogDTO> logs,
+            String agentName,
+            RiSetup riSetup,
+            RiMaster riMaster,
+            RiSampLevel sampleRecord) throws SQLException {
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    String.format("Process RI Auto Sampling: Sample Method = %s, Current Level = %s",
+                            sampleRecord.getPlanCode(), sampleRecord.getCurrLevel()),
+                    logs);
+            Date today = dateUtils.getCurrentDBDate();
+            List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today, "1916");
+            if("Z14N".equals(sampleRecord.getCurrLevel())) {
+//                List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916N");
+//
+//                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                        String.format("Number of consecutive good receipts: %d",
+//                                goodReceipts.size()),
+//                        logs);
+//                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                        String.format("Number of nonconformance: %d",
+//                                ncList.size()),
+//                        logs);
+//
+//                if(goodReceipts.size() <=5 && ncList.size() >= 2) {
+//                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                            String.format("Initiating Normal to Tighten event: New Level = 1916T"),
+//                            logs);
+//                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+//                    sampleRecord.setCurrLevel("1916T");
+//                    sampleRecord.setUseAsSamp("T");
+//                    sampleRecord.setChangeReason("NONCONFORMANCE");
+//                    sampleRecord.setChangeDirection("T");
+//                    sampleRecord.setChangeDate(today);
+//                    sampleRecord.setChangeId("system");
+//                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+//                            ? 1
+//                            : sampleRecord.getCurrLvlRev() + 1);
+//                    riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+//                } else if(goodReceipts.size() >= 10) {
+//                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                            String.format("Initiating Normal to Reduced event: New Level = 1916R"),
+//                            logs);
+//                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+//                    sampleRecord.setCurrLevel("1916R");
+//                    sampleRecord.setUseAsSamp("T");
+//                    sampleRecord.setChangeReason("GOOD RECEIPTS");
+//                    sampleRecord.setChangeDirection("R");
+//                    sampleRecord.setChangeDate(today);
+//                    sampleRecord.setChangeId("system");
+//                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+//                            ? 1
+//                            : sampleRecord.getCurrLvlRev() + 1);
+//                    riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+//                    for(RiRecord record: goodReceipts) {
+//                        record.setUsedIn1916Samp("T");
+//                    }
+//                    riMasterDAO.saveOrUpdateObjects(goodReceipts);
+//                }
+            } else if("Z14R".equals(sampleRecord.getCurrLevel())) {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of nonconformance: %d",
+                                ncList.size()),
+                        logs);
+
+                if(!ncList.isEmpty()) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Reduced to Normal event: New Level = Z14N"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("Z14N");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("NONCONFORMANCE");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                            ? 1
+                            : sampleRecord.getCurrLvlRev() + 1);
+                    riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+                }
+            } else if("Z14T".equals(sampleRecord.getCurrLevel())) {
+                List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "Z14T");
+                List<RiRecord> consecutiveReceipts = getReceiptsForRIMaster(riMaster, riSetup, today, "Z14T");
+
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive good receipts: %d",
+                                goodReceipts.size()),
+                        logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive receipts: %d",
+                                consecutiveReceipts.size()),
+                        logs);
+
+                if(riSetup.getZ14NumStopSamp() > 0 && consecutiveReceipts.size() >= riSetup.getZ14NumStopSamp()) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Discontinue Sampling event: New Level = Z14T"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setDiscontinue("T");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("Remained on Tightened");
+                    sampleRecord.setChangeDirection("T");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                            ? 1
+                            : sampleRecord.getCurrLvlRev() + 1);
+                    riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+                    for(RiRecord record: goodReceipts) {
+                        record.setUsedInZ14Samp("T");
+                    }
+                    riMasterDAO.saveOrUpdateObjects(goodReceipts);
+                } else if (goodReceipts.size() >= 5) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Initiating Tighten to Normal event: New Level = Z14N"),
+                            logs);
+                    sampleRecord.setPrevLevel(sampleRecord.getCurrLevel());
+                    sampleRecord.setCurrLevel("Z14N");
+                    sampleRecord.setUseAsSamp("T");
+                    sampleRecord.setChangeReason("GOOD RECEIPTS");
+                    sampleRecord.setChangeDirection("R");
+                    sampleRecord.setChangeDate(today);
+                    sampleRecord.setChangeId("system");
+                    sampleRecord.setCurrLvlRev(sampleRecord.getCurrLvlRev() == null 
+                            ? 1
+                            : sampleRecord.getCurrLvlRev() + 1);
+                    riMasterDAO.saveOrUpdateRiSampLevel(sampleRecord);
+                    for(RiRecord record: goodReceipts) {
+                        record.setUsedInZ14Samp("T");
+                    }
+                    riMasterDAO.saveOrUpdateObjects(goodReceipts);
+                }
+            }
+        } catch(Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processRIAutoSamplingForZ14 Exception: " + ex.getMessage(), logs);
         }
     }
     
