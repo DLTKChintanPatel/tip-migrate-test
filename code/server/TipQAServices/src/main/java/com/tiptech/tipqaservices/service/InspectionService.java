@@ -1,4 +1,4 @@
-// LINT_TAG 60BDCDAA365FB534903158CA3C333803436FEE061CBD94969928E031CF4203EB
+// LINT_TAG 295DAB1A16B4D2CCEA1352E5A4C9CEE25ABF2A07F5540A865CB5E4B3F2DFE887
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -904,18 +904,20 @@ public class InspectionService {
         
         if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
             IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
-            for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {
-                IpSampLevel sl = inspectionDAO.getIpSampLevel(ipMaster.getIpMasterPk(), inspectionCriteriaDTO.getPlanCode(), inspectionCriteriaDTO.getBusinessUnit());
-                boolean discontinueSampling = sl != null 
-                        && "T".equals(sl.getDiscontinue()) 
-                        && ("Z14".equals(inspectionCriteriaDTO.getPlanCode())
-                        || "1916".equals(inspectionCriteriaDTO.getPlanCode())
-                        );
-                if(discontinueSampling) {
-                    inspectionCriteriaDTO.setInspectionLevel("%");
-                    inspectionCriteriaDTO.setPercentQty(100L);
-                    BigDecimal sampleSize = ipRec.getLotQty();
-                    inspectionCriteriaDTO.setSampleSize(sampleSize .longValue());
+            if(ipMaster != null) {
+                for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {
+                    IpSampLevel sl = inspectionDAO.getIpSampLevel(ipMaster.getIpMasterPk(), inspectionCriteriaDTO.getPlanCode(), inspectionCriteriaDTO.getBusinessUnit());
+                    boolean discontinueSampling = sl != null 
+                            && "T".equals(sl.getDiscontinue()) 
+                            && ("Z14".equals(inspectionCriteriaDTO.getPlanCode())
+                            || "1916".equals(inspectionCriteriaDTO.getPlanCode())
+                            );
+                    if(discontinueSampling) {
+                        inspectionCriteriaDTO.setInspectionLevel("%");
+                        inspectionCriteriaDTO.setPercentQty(100L);
+                        BigDecimal sampleSize = ipRec.getLotQty();
+                        inspectionCriteriaDTO.setSampleSize(sampleSize .longValue());
+                    }
                 }
             }
             response = saveIpRecord( req, false );

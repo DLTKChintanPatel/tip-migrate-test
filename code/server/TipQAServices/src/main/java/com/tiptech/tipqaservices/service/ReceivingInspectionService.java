@@ -1,4 +1,4 @@
-// LINT_TAG 4F07BA0EC378970BA7120CB794B2DF9DA99C6781A272A45D405ABCD19DEEEB40
+// LINT_TAG DE8FD643E9CD473580B9AC9CB26CB479EF1504E9D04CA22854E40ACC76BB289F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1725,7 +1725,11 @@ public class ReceivingInspectionService {
         if(discontinueSampling) {
             currentLevel = "%";
         }
-
+        
+        if(discontinueSampling) {
+            dto.setInspectionLevel("%");
+        }
+        
         String inspectLevel = this.getInspectionLevel(session, planCode, currentLevel, businessUnit, dto);
         
         if(discontinueSampling) {
