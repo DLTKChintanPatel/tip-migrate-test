@@ -1,4 +1,4 @@
-// LINT_TAG 3EE0D7C39E091BA58F00B44781C20F6B82EF2C9E50F5045495EA89CBE1B23272
+// LINT_TAG F26A65FCDA9714B86DFDF234876671CB111E3FF57F50A80B37B14C85D523CB53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,10 +149,12 @@ public class ItemMasterService {
     public SaveItemMasterRequestDTO createOrUpdateItemMaster(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
         GItemMaster request = req.getgItemMaster();
+        GItemMasterExt itemMasterExtReq = req.getgItemMasterExt();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getBusinessUnit())){
             GItemMaster itemMasterRecord = null;
+            GItemMasterExt itemMasterExtRecord = null;
             long GItemMasterPkTemp = 0;
             if(req.isIsUpdating()){
                 itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(),businessUnitList);
@@ -164,6 +166,8 @@ public class ItemMasterService {
                     GItemMasterPkTemp = itemMasterRecord.getGItemMasterPk();
 //                    request.setRevision(itemMasterRecord.getR);
                 }
+                
+                itemMasterExtRecord = itemDAO.getItemMasterExt(request.getPartNumber(),businessUnitList);
             }else if(req.isIsCreating()){
                 itemMasterRecord = new GItemMaster();
             }
@@ -194,6 +198,8 @@ public class ItemMasterService {
                     }
                     String[] excludedProperties = {"dateModified","itemMakeBoolean","itemBuyBoolean","inspRequiredBoolean","riPlanningRequiredBoolean","itemTypeFullName","isUpdating","isCreating"};
                     boolean canSave = (PropertyHelper.isModified(itemMasterRecord, request, false, excludedProperties));
+                    excludedProperties = new String[0];
+                    canSave = canSave || itemMasterExtRecord == null || (PropertyHelper.isModified(itemMasterExtRecord , itemMasterExtReq, false, excludedProperties));
                     if(canSave){
                         if(hasValidSnBasedOnSNpattern(request, response)){
                             BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
