@@ -1,4 +1,4 @@
-// LINT_TAG 73BA7E206F8B74796A9F008F87C8B257317CC64D960080B80B137E173570095C
+// LINT_TAG EA6AC2857F48FB46856CC042A0759E4DD203B1076D126DC61F1F52795C0ABFA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaList(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(), 
-                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList));
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     

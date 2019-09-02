@@ -1,4 +1,4 @@
-// LINT_TAG C4DB8BA0D04908CB58D86DAFD5834D87620EC705CBF633EE488FE842A7568050
+// LINT_TAG 1C84491B1F4AA740C1E0860AEF026DCE1A6320A768D50E53C8F2F5E43218FEEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class RiCommonCritQueryRequestDTO {
     private String accountabilityType;
     private String businessUnit;
     private boolean includeChildBu;
+    private String machineDataDeviceId;
 
     public String getCritCode() {
         return critCode;
@@ -110,6 +111,14 @@ public class RiCommonCritQueryRequestDTO {
 
     public void setIncludeChildBu(boolean includeChildBu) {
         this.includeChildBu = includeChildBu;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 
 

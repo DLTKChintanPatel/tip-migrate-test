@@ -1,4 +1,4 @@
-// LINT_TAG 627D9BF5A611FC14662E2749C56E1C17377F79CBBE83C5CB1F9AB8D5BDE7A902
+// LINT_TAG 3457763EA7643F28EB6CA802CBD6275D596C5FE51B65D3BCFB2A37E5D59A3974
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -213,7 +213,6 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -1645,7 +1644,7 @@ public class ReceivingInspectionService {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
-        List<RiCommCrit> clist = riCommCritDAO.getRiCommonCriteriaList(null, null, null, null, null, null, null, null, buList);
+        List<RiCommCrit> clist = riCommCritDAO.getRiCommonCriteriaList(null, null, null, null, null, null, null, null, buList, null);
 
         response.setRiCommCritList(clist);
 

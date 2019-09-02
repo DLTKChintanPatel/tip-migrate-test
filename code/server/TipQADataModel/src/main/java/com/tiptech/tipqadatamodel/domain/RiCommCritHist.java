@@ -1,4 +1,4 @@
-// LINT_TAG FC4080485620FD9CBE6838964492157B59BD7D2FD15A4D19DB6A7F4B11E27EBC
+// LINT_TAG 42C8708DCB2B8EA137F386B07F22EEC21A0F4281B45AC237C206AA74AFECA885
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,7 +70,10 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private String allowAttributeSpecs;
      private String defectLocation;
      private Long minimumDecimalPrecision;
-
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
+     
     public RiCommCritHist() {
     }
 
@@ -489,6 +492,30 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
     
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 
     @Override
