@@ -1,4 +1,4 @@
-// LINT_TAG C0C8E6136B77FA71DDAFA5792AFC0306E58196C228E67347F1F5ED86FF946A32
+// LINT_TAG 6F613A0F6F3FE9BD73C6F90A0D1A1FEDE630648B562C2CEA5439A04CBFA3A89F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,15 +9,14 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class GTMasterGridViewController extends GTMasterController {
-    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterGridViewService = gtMasterGridViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
@@ -138,6 +137,7 @@ class GTMasterGridViewController extends GTMasterController {
         if (params && this.userData && this.userData.gtData) {
             params.stockRoom = this.userData.gtData.stockRoom;
             params.toolType = this.userData.gtData.gtype;
+            params.rStatus = self.domain.activeRecords ? 'A' : 'I';
             this.queryGtMaster(params).then(data => {
                 $log.info("loadGTMasterData results: ", data);
                 if (data.message) {

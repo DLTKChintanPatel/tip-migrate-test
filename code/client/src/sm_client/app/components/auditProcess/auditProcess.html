@@ -39,12 +39,15 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
             <button class="btn btn-primary btn-md" ng-attr-title="{{vm.vari[0].REACTIVATE}}" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+            <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-disabled="!vm.canPrintOrPreviewReport()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
         </div>
     </div>
     <div class="row pull-right">
         <div class="div-display-inline" ng-if="vm.canClickDone()">
             <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewInitializeButton()">
+            <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.clickPreviewCrit()">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
         </div>
         <div class="div-display-inline" ng-show="vm.viewInitializeButton()">
             <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.clickInitiate()">{{vm.vari[0].INITIATE}}</button>

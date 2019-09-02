@@ -1,4 +1,4 @@
-// LINT_TAG 6A8FA1751B75DB0CF8C6152DF15697FC59EA4F6238D9E59176BFDC16AEF380D1
+// LINT_TAG D19FADD43F11BCBD3CE2E74BD3265F9C8ABD7B5E3E9B65BE3AB5C73E0BA6A1C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/ipinspectresult") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult") {
             this.savePreviousState();
         }
 
@@ -102,6 +102,7 @@ class NonconformanceController extends ComponentController {
     setHeaderInfo(rowData, thisScope) {
         if (rowData) {
             thisScope.revision = rowData.revision;
+            thisScope.ncRev = rowData.ncRev;
             thisScope.ncStatus = rowData.ncStatus;
             thisScope.ncType = rowData.ncType;
             thisScope.ncTypeRev = rowData.ncTypeRev;
@@ -729,7 +730,7 @@ class NonconformanceController extends ComponentController {
                             this.domain.setNcData(data1.data);
                             let ncData = this.domain.getNcData();
                             this.updateWithNcRecord(ncData.ncRecord);
-                            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+                            this.$state.go(this.$state.current.name, { "reverse": true }, { "reload": this.$state.current.name });
                             this.domain.setProcessEnabled();
                         }
                     });
@@ -924,7 +925,6 @@ class NonconformanceController extends ComponentController {
             this.domain.setSelectedListRow(null);
             this.domain.clear();
             angular.element('#NcTypeSelect').modal('hide');
-
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
@@ -988,6 +988,10 @@ class NonconformanceController extends ComponentController {
 
     isReassignEnabled() {
         return this.domain.getReassignEnabled();
+    }
+
+    isPurchasingDetailEnabled() {
+        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwadmin() && this.domain.getPwadmin().allowViewPurchDetailsBtn == 'T';
     }
 
     reassignNcPrompt() {
@@ -1665,12 +1669,13 @@ class NonconformanceController extends ComponentController {
     }
 
     onDoneClick() {
+        let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
-            let params = {};
+            let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
         } else if (this.domain.stateToReturn) {
-            let params = {};
+            let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
@@ -3317,6 +3322,119 @@ class NonconformanceController extends ComponentController {
             return false;
         }
         return false;
+    }
+
+    // Getting Purchasing Detail data
+
+    getPurchasingDetailInfo() {
+        let ncRecord = this.domain.getNcData().ncRecord;
+        if (ncRecord && ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
+            let params = {
+                "businessUnit":   ncRecord.businessUnit,
+                "receiverNumber": ncRecord.ncRecNum,
+                "poNumber":       ncRecord.ncPo,
+                "poLine":         ncRecord.ncLn
+            };
+            this.dataService.getPurchasingDetailForByReceiver(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    this.purchasingDetailsData = data.data.receipts || [];
+                    angular.element("#purchasingDetailModal").modal("show");
+                    this.loadPurchasingDetailGrid();
+                }
+            });
+        }
+    }
+
+    loadPurchasingDetailGrid() {
+        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER;
+        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
+        this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
+    }
+
+    getPuchasingDetailGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getReceiptsGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig.height = 300;
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.vari[0]);
+        return gridConfig;
+    }
+
+    getReceiptsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVER_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateReceived',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionType',
+                "caption":   lang.TRANSACTION_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poDistributionId',
+                "caption":   lang.PO_DISTRIBUTION_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectId',
+                "caption":   lang.PROJECT_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskId',
+                "caption":   lang.TASK_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang.LOT_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOrdered',
+                "caption":   lang.QUANTITY_ORDERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDelivered',
+                "caption":   lang.QUANTITY_DELIVERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyCancelled',
+                "caption":   lang.QUANTITY_CANCELED,
+            }
+        ];
+        return columns;
     }
 }
 

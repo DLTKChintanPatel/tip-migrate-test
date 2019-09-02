@@ -1,4 +1,4 @@
-// LINT_TAG 297F922737EE0FA13562245CFCDA1343C2CDDBB762A6D996FD0460CF5D7B4AE9
+// LINT_TAG 67CDA75C869C90A603AC219A6A3185A17BBFBE7E9CA568479F3F422DB290339
 'use strict';
 
 class Enums {
@@ -572,6 +572,8 @@ class Enums {
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
         this.EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer";
         this.EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification";
+        this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
+        this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -1131,6 +1133,12 @@ class Enums {
 
         // Select BOM part revision container
         this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
+
+        // Puchasing details for NC
+        this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME = "purchasingDetailGenericName";
+        this.PURCHASING_DETAILS_FOR_NC_CONTAINER = "purchasingDetailGridContainer";
+        this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2 = "purchasingDetailGenericName2";
+        this.PURCHASING_DETAILS_FOR_NC_CONTAINER_2 = "purchasingDetailGridContainer2";
     }
 }
 

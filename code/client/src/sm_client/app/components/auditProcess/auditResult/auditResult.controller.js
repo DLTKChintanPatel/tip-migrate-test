@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA160C4192A4AFE4BCB777A1E54F3FE89B5305C776138EF8E023E801DD7AA
+// LINT_TAG 3D337F65E11064789C6D1FD998642B8390F2CFB30535EE84A1732D2CC73E45A6
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -289,6 +289,25 @@ class AuditResultController extends AuditProcessController {
                         "displayExpr": 'statusCode'
                     };
                 }
+                if (col.dataField === 'amResult.caNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.amResult.caNumber) {
+                            container.append(`${options.data.amResult.caNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
+                            //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCategoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.validationRules = [
+                        {
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CATEGORY_CODE
+                        },
+                    ];
+                }
             });
         };
         let superOnContentReady = this.gridConfig.onContentReady;
@@ -302,7 +321,10 @@ class AuditResultController extends AuditProcessController {
                 this.gridInstance.selectRowsByIndexes(0);
                 // self1.changeRow(e.component.getSelectedRowsData( 0 )[0], e.component);
             } else {
-                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                var selectedRowKeys = e.component.getSelectedRowKeys();
+                if (selectedRowKeys.length < 1) {
+                    e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                }
             }
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -446,7 +468,8 @@ class AuditResultController extends AuditProcessController {
             let rowData = e.data;
             if (gridDoubleClick(e)) {
                 let params = {
-                    "casn": rowData.casn
+                    "casn":                   rowData.casn,
+                    "amIdentificationParams": this.params
                 };
                 this.$state.go('app.correctiveaction.caidentification', params);
             }
@@ -455,11 +478,25 @@ class AuditResultController extends AuditProcessController {
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList;
     }
 
+    goToCA(index) {
+        if (this.auditCriteriaGridData[index] && this.auditCriteriaGridData[index].amResult.caNumber && this.auditToCaListGridData.length > 0) {
+            for (var i = 0; i < this.auditToCaListGridData.length;i++) {
+                if (this.auditCriteriaGridData[index].amResult.caNumber == this.auditToCaListGridData[i].canumber) {
+                    let params = {
+                        "casn":                   this.auditToCaListGridData[i].casn,
+                        "amIdentificationParams": this.params
+                    };
+                    this.$state.go('app.correctiveaction.caidentification', params);
+                }
+            }
+        }
+    }
+
     changeRow(rowData, gridInstance) {
         this.selRowKey = rowData;
         this.selRowData = rowData;
         this.updateCriteriaSection(rowData);
-        gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
+        //gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
     }
 
     defaultUiFields() {
@@ -1009,7 +1046,7 @@ class AuditResultController extends AuditProcessController {
                     this.checkForCaRequired();
                     if (this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0 && this.gridInstance) {
                         this.changeRow( this.auditCriteriaGridData[0], this.gridInstance);
-                        this.gridInstance.selectRowsByIndexes(0);
+                        this.gridInstance.clearSelection(0);
                     }
                 });
         }
@@ -1791,11 +1828,14 @@ class AuditResultController extends AuditProcessController {
         let displayGenerateCa = false;
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
-                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                if (this.auditCriteriaGridData[i].amResult.caRequired == "T" || this.auditCriteriaGridData[i].amResult.caRequired == true) {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "T";
                     if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
                         isCaRequired = true;
                         break;
                     }
+                } else {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "F";
                 }
             }
             if (this.isRecordViewOnly == false && isCaRequired == true) {
@@ -1807,7 +1847,21 @@ class AuditResultController extends AuditProcessController {
             }
         }
         this.setCaRequired(displayGenerateCa);
+        this.convertToTorFValues();
         return displayGenerateCa;
+    }
+
+    convertToTorFValues() {
+        // Somehow it will setting caRequired to "true" or "false". Have to convert back to T and F
+        if (this.auditCriteriaGridData) {
+            for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+                if (this.auditCriteriaGridData[i].amResult.caRequired == "T" || this.auditCriteriaGridData[i].amResult.caRequired == true) {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "T";
+                } else {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "F";
+                }
+            }
+        }
     }
 
     generateCA() {
@@ -2268,11 +2322,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkUnapproved() {
-        let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
-            return false;
+        if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
+            let amType = this.auditCriteriaAndDetails.amType;
+            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+                return false;
+            }
+            return true;
         }
-        return true;
     }
 
     markUnapproved() {

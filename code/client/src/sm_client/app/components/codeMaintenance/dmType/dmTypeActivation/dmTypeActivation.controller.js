@@ -1,4 +1,4 @@
-// LINT_TAG 28388B48A364E4BEFAD857363EA9E1B42C0378961FDD976FCA0E61920BE03583
+// LINT_TAG 4A7C0755EAC25CD737A143492EC5BBF793E8ACBE15B67E405E6B544E85C0E44A
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
@@ -7,7 +7,7 @@ import { openNotificationTemplateFindForm } from "../../../common/notificationTe
 
 class DmTypeActivationController extends DmTypeController {
     constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('dmTypeActivation', dataService, dmtypedomain, dmTypeActivationService, $state, $stateParams, $q, $scope, $timeout);
+        super('dmTypeActivation', dataService, dmtypedomain, dmTypeActivationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.scope = $scope;
         this.dmTypeActivationService = dmTypeActivationService;
@@ -35,19 +35,19 @@ class DmTypeActivationController extends DmTypeController {
             self.manageScreenAccess();
         });
 
-        $scope.$on('tip:logout', () => {
-            $log.info("dmTypeIntegration tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
+        // $scope.$on('tip:logout', () => {
+        //     $log.info("dmTypeIntegration tip:logout");
+        //     self.removeOrAddListeners(false);
+        //     var doLogout = self.cleanup("tip:logout");
+        //     if (angular.isUndefined(doLogout)) {
+        //         doLogout = true;
+        //     }
+        //     if (doLogout) {
+        //         self.logout(true);
+        //     } else {
+        //         self.springlogout();
+        //     }
+        // });
 
         this.loadData();
     }
@@ -109,6 +109,33 @@ class DmTypeActivationController extends DmTypeController {
             this.screenIsViewOnly = true;
             this.gridCanEdit = !this.screenIsViewOnly;
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState()) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#typeActivationWarningMess' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

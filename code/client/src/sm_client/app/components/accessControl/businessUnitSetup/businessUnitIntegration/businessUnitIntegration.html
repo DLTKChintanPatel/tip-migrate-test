@@ -35,6 +35,14 @@
                         {{vm.vari[0].PO_DETAIL}}
                     </a>
                 </li>
+                <li id="RiRoutings" role="presentation" ui-sref-active="active" style="max-width:20em">
+                    <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].RI_ROUTINGS}}"
+                       class="inner_tab wrap-lablel"
+                       ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration.businessunitriroutings.agentlog"
+                       aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].RI_ROUTINGS}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>

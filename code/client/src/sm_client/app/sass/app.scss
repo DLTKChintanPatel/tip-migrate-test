@@ -4101,6 +4101,14 @@ input:checked + .slider:before {
     cursor: pointer;
 }
 
+/**External Link icon*/
+.cell-external-link {
+  margin: -0.5em -0.5em -0.5em -0.5em;
+  padding: 0.8em 1.0em 0.5em 0.5em;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .show-pointer {
     pointer-events: auto;
     cursor: pointer;
@@ -4339,7 +4347,10 @@ input[type=checkbox], input[type=radio] {
   background-color: #364150;
   color: #BFC1C5;}
  
-  
+  #accordion > li > a, .white-bg{
+    background-color: white;
+    color: black
+}
 
 
 /* custom code started */

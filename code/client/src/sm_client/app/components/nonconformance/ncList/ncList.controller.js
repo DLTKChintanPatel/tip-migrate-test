@@ -1,10 +1,11 @@
-// LINT_TAG F96CC9FF334C8F7D1398B24707A6949E826B489EDCF1F6798F9D9969A12C07C7
+// LINT_TAG 2BDDF3BB85B210529609FEFC571E0BC2BC620D33760C5D827321718DEC499D8E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
+import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
@@ -111,8 +112,7 @@ class NcListController extends NonconformanceController {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store": this.ncListGridData,
-
+                "store":    this.ncListGridData,
                 "paginate": false,
                 "pageSize": 8
             });
@@ -335,15 +335,14 @@ class NcListController extends NonconformanceController {
             $log.info('ncList onContentReady', e);
             superOnContentReady(e, true);
 
-            var dataGrid = getGridInstance(self.ncListGridContainer);
-            if (self.domain.getNcList().length > 0 && self.firstLoad) {
+            if (self.domain.getNcList() && self.domain.getNcList().length > 0 && self.firstLoad) {
                 self.firstLoad = false;
-                self.filter = dataGrid.getCombinedFilter();
+                self.filter = e.component.getCombinedFilter();
                 $log.info('filter', self.filter);
-                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                dataGrid.pageIndex(0);
+                self.sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                e.component.pageIndex(0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
+                var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     self.ncRowData = e.component.getSelectedRowsData(0)[0];
@@ -387,12 +386,11 @@ class NcListController extends NonconformanceController {
                 if (self.repaintGrid) { // grid isn't always loading showing all data
                     $log.info("repaint grid");
                     self.repaintGrid = false;
-                    dataGrid.repaint();
+                    e.component.repaint();
                 }
-            }
-            if (self.domain.getNcList().length > 0) {
-                let newFilter = dataGrid.getCombinedFilter();
-                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            } else if (self.domain.getNcList() && self.domain.getNcList().length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
@@ -647,6 +645,13 @@ class NcListController extends NonconformanceController {
         return false;
     }
 
+    massCommentsReassignEnable() {
+        if (this.domain.pwAdmin.allowMassComments == 'T') {
+            return true;
+        }
+        return false;
+    }
+
     /**
      * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
      * once a security group setup is added for this purpose.
@@ -835,6 +840,63 @@ class NcListController extends NonconformanceController {
             }
         }
     }
+
+    openMassCommentReass() {
+        this.findFormLoaded.massReassComm = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+            selectRows = this.arrayUnique(selectRows);
+            if (selectRows.length > 0) {
+                let selectedRowData = [];
+                this.paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
+                for (let i = 0;i < selectRows.length;i++) {
+                    let rec = {
+                        "ncNumber":     selectRows[i].ncNumber,
+                        "ncsn":         selectRows[i].ncsn,
+                        "ncStatus":     selectRows[i].ncStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "ncWhoResp":    selectRows[i].ncWhoResp
+                    };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].ncsn,
+                        "moduleCode":   "NC",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
+                }
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(this.paramsForRecLock);
+                openMassReassCommForNcCa(this, "NC", selectedRowData);
+            }
+        }, 0);
+    }
+
+    arrayUnique (arr) {
+        return arr.filter(function(item, index) {
+            return arr.indexOf(item) >= index;
+        });
+    }
+
+    cancelMassReassComm() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.dataService.massLockRecords(this.paramsForRecLock);
+    }
+
+    // massReassCommSuccessNc(updatedRecords) {
+    //     // let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+    //     // for (let i = 0; i < selectRows.length;i++) {
+    //     //     let recordList = updatedRecords.filter(row => row.ncsn == selectRows[i].ncsn);
+    //     //     selectRows[i].ncWhoResp = recordList[0].ncWhoResp;
+    //     // }
+    //     this.warningMessage = this.vari[0].MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
+    //     angular.element("#warningMessNcList").modal("show");
+    // }
 }
 
 export default NcListController;

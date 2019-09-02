@@ -1,4 +1,4 @@
-// LINT_TAG D7A409176DE1D954DF1545A59DE34F70923A4664AA992ABBE48C8AAFD8D8FBDB
+// LINT_TAG 53E0AA9E951AB3295CE64C635F78220F38FAEFC54F4E4BF5C02EBA23E78E4148
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,8 +11,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
-import { openDmTemplateFindForm } from '../common/dmTemplateFindForm/dmTemplateFindForm.controller';
-import dmtemplatefindform from '../common/dmTemplateFindForm/dmTemplateFindForm';
+import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
+import dmtemplatefindform from '../common/dmDocumentFindForm/dmDocumentFindForm';
 
 let attachmentBarModule = angular.module( 'attachmentBar', [ 'ui.router', 'ui.bootstrap', dmtemplatefindform.name ] );
 
@@ -20,6 +20,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     var API_BASE_URL = restService.getUrl();
     let rootScope = $rootScope;
     var thisScope = $scope;
+    let timeout = $timeout;
     thisScope.attachments = [];
     var generateUid = function (separator) {
         var delim = separator || "-";
@@ -31,6 +32,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.imageCaptureId = "imageCapture" + generateUid('');
     thisScope.imageCanvasId = "imageCanvas" + generateUid('');
     thisScope.hasAttachments = false;
+    thisScope.holdDmDocumentOpen = false;
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
@@ -81,11 +83,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     var getDefaultModalSettings = function () {
         return {
-            "modalHeader":     "Warning:",
+            "modalHeader":     thisScope.vari[0].WARNING + ":",
             "modalMessage":    "",
             "canShowCancel":   false,
-            "modalOkText":     "Ok",
-            "modalCancelText": "Cancel"
+            "modalOkText":     thisScope.vari[0].OK,
+            "modalCancelText": thisScope.vari[0].CANCEL
         };
     };
 
@@ -200,7 +202,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
                 } else {
                     var modalSettings = getDefaultModalSettings();
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = response.data.message;
 
                     showModal( modalSettings );
@@ -231,7 +233,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
                 } else {
                     var modalSettings = getDefaultModalSettings();
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = response.data.message;
 
                     showModal( modalSettings );
@@ -280,7 +282,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
             inputElem.setAttribute( "ng-model", "file" );
-            inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+            inputElem.setAttribute( "ng-change", "uploadFileChecks(false)" );
             //inputElem = document.getElementById('fileSelect');
 
             inputElem.addEventListener( 'change', function ( evt ) {
@@ -288,7 +290,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 //                $scope.$apply(function() {
                 fileRef = selectedFiles[0];
                 fileName = fileRef.name;
-                thisScope.uploadFileChecks();
+                thisScope.uploadFileChecks(false);
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
             }, false );
@@ -311,10 +313,43 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         });
     };
 
-    var doLinkDmTemplate = function () {
-        thisScope.canDoUpload = false;
+    var doLinkFile = function () {
         thisScope.closeMaintenanceMenu();
-        openDmTemplateFindForm( thisScope );
+        let modalSettings = getDefaultModalSettings();
+        modalSettings.modalHeader = thisScope.vari[0].ENTER_A_FILE_ADDRESS;
+        modalSettings.modalMessage = thisScope.vari[0].PATH;
+        modalSettings.canShowCancel = true;
+        modalSettings.modalOkText = thisScope.vari[0].OK;
+        modalSettings.modalCancelText = thisScope.vari[0].CANCEL;
+        let modalInstance = showInputModal(modalSettings);
+        modalInstance.result.then(function (path) {
+            thisScope.linkFileChecks(path);
+        }, function () {
+        });
+    };
+
+    var doLinkDm = function () {
+        thisScope.holdDmDocumentOpen = true;
+        thisScope.closeMaintenanceMenu();
+        thisScope.canDoUpload = false;
+        thisScope.linkingDmTemplate = false;
+        openDmDocumentFindForm(thisScope, false);
+        $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
+            thisScope.holdDmDocumentOpen = false;
+        });
+    };
+
+    var doLinkDmTemplate = function () {
+        thisScope.holdDmDocumentOpen = true;
+        thisScope.closeMaintenanceMenu();
+        thisScope.canDoUpload = false;
+        thisScope.linkingDmTemplate = true;
+        openDmDocumentFindForm(thisScope, true);
+        $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
+            thisScope.holdDmDocumentOpen = false;
+        });
     };
 
     thisScope.okMaintenanceMenu = function () {
@@ -324,6 +359,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             doInsert();
         } else if ( thisScope.maintenanceType == "linkUrl") {
             doLinkUrl();
+        } else if ( thisScope.maintenanceType == "linkFile") {
+            doLinkFile();
+        } else if ( thisScope.maintenanceType == "linkDm" ) {
+            doLinkDm();
         } else if ( thisScope.maintenanceType == "linkDmTemplate" ) {
             doLinkDmTemplate();
         }
@@ -343,7 +382,33 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO = aFile;
     };
 
-    thisScope.uploadFileChecks = function () {
+    // thisScope.validateFileType = function(fileName) {
+    //     if (fileName && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0) {
+    //         let filenameSplit = fileName.split(".");
+    //         let fileExtention = filenameSplit[filenameSplit.length - 1];
+    //         if (thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1) {
+    //             modalSettings = getDefaultModalSettings();
+    //             modalSettings.size = 'md';
+
+    //             if (thisScope.settings.invalidFileMessage) {
+    //                 modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+    //                 modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
+    //             } else {
+    //                 modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+    //                 modalSettings.modalMessage = thisScope.vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
+    //             }
+    //             showModal(modalSettings);
+
+    //             fileRef = null;
+    //             fileData = null;
+    //             return false;
+    //         }
+    //     }
+
+    //     return true;
+    // }
+
+    thisScope.uploadFileChecks = function (isImageOrVideo = false) {
         var modalInstance = null;
         var modalSettings = {};
         //User presses cancel on the file dialog the fileRef can be null.
@@ -359,11 +424,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 modalSettings.size = 'md';
 
                 if (thisScope.settings.invalidFileMessage) {
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
                 } else {
-                    modalSettings.modalHeader = "Error:";
-                    modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+                    modalSettings.modalMessage = thisScope.vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
                 }
                 showModal(modalSettings);
 
@@ -375,11 +440,32 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
         if (thisScope.settings.maxAttachmentSize > 0 &&
             ((fileRef && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) ||
-             (fileData && fileData.size > thisScope.settings.maxAttachmentsSize * 1048576))) {
+             (fileData && fileData.size > thisScope.settings.maxAttachmentSize * 1048576))) {
             modalSettings = getDefaultModalSettings();
 
-            modalSettings.modalHeader = "Error:";
-            modalSettings.modalMessage = "File size cannot exceed " + thisScope.settings.maxAttachmentSize + " MB";
+            let message;
+            if (!isImageOrVideo) {
+                message = thisScope.vari[0].FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+            } else {
+                message = thisScope.vari[0].FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+            }
+
+            let size;
+            if (fileRef) {
+                size = fileRef.size;
+                if (fileData) {
+                    if (fileData.size > size) {
+                        size = fileData.size;
+                    }
+                }
+            } else {
+                size = fileData.size;
+            }
+            message = message.replace('%1%', `${Math.ceil(size / 1048576)}`);
+            message = message.replace('%2%', `${thisScope.settings.maxAttachmentSize}`);
+
+            modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+            modalSettings.modalMessage = message;
 
             showModal( modalSettings );
 
@@ -400,8 +486,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
             modalSettings = getDefaultModalSettings();
 
-            modalSettings.modalHeader = "Warning:";
-            modalSettings.modalMessage = "An existing attachment with that name already exists. Do you wish to update it?";
+            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+            modalSettings.modalMessage = thisScope.vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT;
             modalSettings.size = 'md';
             modalSettings.canShowCancel = true;
 
@@ -422,8 +508,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
         if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
             modalSettings = getDefaultModalSettings();
-            modalSettings.modalHeader = "Warning:";
-            modalSettings.modalMessage = 'Is this attachment considered "Proprietary" or "Export Restricted"?';
+            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED;
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = "Yes";
             modalSettings.modalCancelText = "No";
@@ -448,7 +534,55 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
+    thisScope.linkFileChecks = function (url) {
+        let params = {
+            "updateKind":       "Insert",
+            "moduleType":       thisScope.settings.moduleType,
+            "filename":         `file:///${url}`,
+            "attachmentGrp":    thisScope.settings.attachmentGrp,
+            "storeFile":        "F",
+            "storeDoc":         "F",
+            "businessUnit":     thisScope.settings.businessUnit,
+            "dmsnBusinessUnit": thisScope.settings.businessUnit,
+            "docViewed":        "F",
+            "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false,
+            "attachment":       ""
+        };
+        if (thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary) {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
+            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
+            modalSettings.canShowCancel = true;
+            modalSettings.modalOkText = thisScope.vari[0].YES;
+            modalSettings.modalCancelText = thisScope.vari[0].NO;
+            modalSettings.size = 'md';
+
+            let modalInstance = showModal(modalSettings);
+
+            modalInstance.result.then(function () {
+                params.proprietary = "T";
+                linkUrl(params);
+            }, function () {
+                params.proprietary = "F";
+                linkUrl(params);
+            });
+        } else {
+            params.proprietary = "F";
+            linkUrl(params);
+        }
+    };
+
     thisScope.linkUrlChecks = function (url) {
+        if (url.indexOf('file:///') === 0) {
+            let modalSettings = getDefaultModalSettings();
+            modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
+            modalSettings.modalMessage = thisScope.vari[0].ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS;
+            modalSettings.canShowCancel = false;
+            modalSettings.modalOkText = thisScope.vari[0].OK;
+            modalSettings.size = 'md';
+            showModal(modalSettings);
+            return;
+        }
         let params = {
             "updateKind":       "Insert",
             "moduleType":       thisScope.settings.moduleType,
@@ -535,6 +669,16 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             }, function(response) {});
     };
 
+    thisScope.copyToClipboard = function(aFile) {
+        let textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = aFile.filename;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+    };
+
     thisScope.downloadFile = function(aFile) {
         if (aFile.storeFile != 'T') {
             if (aFile.filename.indexOf('http://') === 0 || aFile.filename.indexOf('https://') === 0 || aFile.filename.indexOf('ftp://') === 0) {
@@ -598,7 +742,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 document.body.removeChild(form);
             };
             let doDownloadFile = function () {
-                if (aFile.storeDoc != 'T' || dmTemplateWarningIssued) {
+                if (aFile.storeDoc != 'T' || !aFile.isDmTemplate || dmTemplateWarningIssued) {
                     downloadFile();
                 } else {
                     let modalSettings = getDefaultModalSettings();
@@ -692,12 +836,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                         let attachmentExtra = angular.copy(attachment);
                                         attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
                                         attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
+                                        attachmentExtra.isDmTemplate = data.data.resultList[0].isFillInTemplate == 'T';
+                                        attachmentExtra.filenameShort = attachment.filename;
                                         return [ attachmentExtra ];
                                     } else {
                                         return [];
                                     }
                                 }));
                             } else {
+                                if (attachment.filename.indexOf('http://') === 0 || attachment.filename.indexOf('https://') === 0 || attachment.filename.indexOf('ftp://') || attachment.filename.indexOf('file:///')) {
+                                    let parts = attachment.filename.split('/');
+                                    attachment.filenameShort = parts[parts.length - 1];
+                                } else {
+                                    attachment.filenameShort = attachment.filename;
+                                }
                                 promises.push(Promise.resolve([ attachment ]));
                             }
                         }
@@ -715,8 +867,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    thisScope.selectDmTemplateFind = function ( row ) {
-        $log.info('selectDmTemplateFind', row);
+    thisScope.selectDmDocumentFind = function ( row ) {
+        $log.info('selectDmDocumentFind', row);
         if ( row ) {
             let params = {
                 "businessUnit":     thisScope.settings.businessUnit,
@@ -741,20 +893,20 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
                 modalInstance.result.then( function () {
                     params.proprietary = "T";
-                    thisScope.applyDmTemplate(params);
+                    thisScope.applyDm(params);
                 }, function () {
                     params.proprietary = "F";
-                    thisScope.applyDmTemplate(params);
+                    thisScope.applyDm(params);
                 });
             } else {
                 params.proprietary = "F";
-                thisScope.applyDmTemplate(params);
+                thisScope.applyDm(params);
             }
         }
     };
 
-    thisScope.applyDmTemplate = function( params ) {
-        $log.info('applyDmTemplate', params);
+    thisScope.applyDm = function( params ) {
+        $log.info('applyDm', params);
         dataService.applyDmTemplate( params ).then( response => {
             $log.info('applyDmTemplate response', params);
             if ( !response.data.message ) {
@@ -767,6 +919,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 attachmentUploadDTO.businessUnit = params.businessUnit;
                 attachmentUploadDTO.dmsnBusinessUnit = params.dmsnBusinessUnit;
                 attachmentUploadDTO.docViewed = "F";
+                attachmentUploadDTO.isDmTemplate = this.linkingDmTemplate;
                 attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
                 if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                     thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
@@ -937,14 +1090,14 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                             fileName = fileName + '.png';
                         }
                         fileData = blob;
-                        thisScope.uploadFileChecks();
+                        thisScope.uploadFileChecks(true);
                     });
                 } else {
                     let index = fileName.indexOf('.webm');
                     if (index == -1 || index != fileName.length - 5) {
                         fileName = fileName + '.webm';
                     }
-                    thisScope.uploadFileChecks();
+                    thisScope.uploadFileChecks(true);
                 }
             }, function () {
                 cleanup();

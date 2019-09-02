@@ -1,10 +1,10 @@
-// LINT_TAG 5443B188751476D434B840DD1E7DE33843D8F0DE595A1822FCFEBBAD91B573D5
+// LINT_TAG CF9272D4287E0DC9773CDA73264BFC1411DBB174A3088E18D0C6684BE94D7C11
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class GTMasterController extends CodeMaintenanceController {
-    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
         super('gtMaster', dataService, gtmasterdomain, $state, $stateParams, $q, $scope);
         this.domain = gtmasterdomain;
         this.Scope = $scope.vm;
@@ -27,6 +27,11 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
+
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
+
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
@@ -264,7 +269,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -296,7 +301,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -346,11 +351,11 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     navToListTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterlist');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToQueryTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterquery');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToFormViewTab( forceReload, params ) {
@@ -520,6 +525,7 @@ class GTMasterController extends CodeMaintenanceController {
                         if (message) {
                             if (message == "DUPLICATE_GTMASTER") {
                                 this.focusId = 'toolNum';
+                                this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
                                 angular.element('#warningMessGTMasterIdentification').modal('show');
                             } else {
                                 this.handleValidationErrors(message);

@@ -1,4 +1,4 @@
-// LINT_TAG E6E439C17A31B75F25172380950E082CF0053DD9EA80EA8655CB372BD202034A
+// LINT_TAG D1A5188DB06E72FFF0717A7C6E2601E9969716123692A42A016A07CEAE4ACCC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,7 +14,9 @@ class SpecificCalibrationController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
-
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -150,6 +152,7 @@ class SpecificCalibrationController extends ComponentController {
     deleteDataFromDb () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
+                "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };

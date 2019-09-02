@@ -173,7 +173,7 @@
                             <div class="col-sm-8">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION
                                     }}</label>
-                                <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="text" ng-change="vm.dataChanged()" readonly 
                                     ng-model="vm.critRecord.critRev" id="critRev" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="critRev" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
@@ -185,7 +185,7 @@
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.critRecord.critDate" id="critDate" ng-disabled="true" name="critDate" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.critDate" id="critDate" ng-disabled="true" name="critDate" autocomplete="off">
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
@@ -234,14 +234,14 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
                                 <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
-                                    ng-model="vm.critRecord.TControl" value="1" ng-click="vm.getValue()"> {{
+                                    ng-model="vm.critRecord.preloadQtyType" value="1" ng-click="vm.getValue()"> {{
                                 vm.vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
                                 <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
-                                    ng-model="vm.critRecord.TControl" value="M" ng-click="vm.getValue()"> {{
+                                    ng-model="vm.critRecord.preloadQtyType" value="M" ng-click="vm.getValue()"> {{
                                 vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>
                         </div>
@@ -250,13 +250,13 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
                                 <input type="radio" ng-change="vm.dataChanged()" ng-disabled=""
-                                    ng-model="vm.critRecord.TControl" value="S" ng-click="vm.getValue()"> {{
+                                    ng-model="vm.critRecord.preloadQtyType" value="S" ng-click="vm.getValue()"> {{
                                 vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.preloadQtyType"
-                                ng-model="vm.critRecord.SepcificValue" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
+                                ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

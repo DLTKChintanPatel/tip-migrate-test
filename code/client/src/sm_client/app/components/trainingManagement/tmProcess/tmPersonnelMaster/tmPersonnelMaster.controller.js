@@ -1,4 +1,4 @@
-// LINT_TAG E5C3E3EEEC7FE2FA405D203114923FB6DB95E3DD0FF0D90C48EE4A27A87B5DBC
+// LINT_TAG 1DD41534D27E212F7AD90A7FA4694472A2BB687446299F8D29531EADE910C09B
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -57,9 +57,10 @@ class TmPersonnelMasterController extends ComponentController {
     saveData(record) {
         if (record) {
             let recordToSave = angular.copy(record);
+
             let params = {
                 "isNew":          this.domain.newRecord,
-                "tmPersonnelDTO": record,
+                "tmPersonnelDTO": recordToSave,
                 "businessUnit":   this.userData.businessUnit
             };
             this.saveOrUpdatePersonnelMaster( params )

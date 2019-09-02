@@ -1,4 +1,4 @@
-// LINT_TAG CBF31E02D3A9C1D543781F34D1AA065FBC63E3AD8E1AF5935AE2E00B7D8F46A7
+// LINT_TAG 1C7DE101C09F7F81C3DA855DF25F158B5B0562F7CE958D8263F0088CCF71E7FB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -22,6 +22,10 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.siState = this.$state.previousState.name;
         }
+
+        this.screenPermNew = this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E';
+        this.screenPermSpr = this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E';
+        this.screenPermWpd = this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E';
 
         this.lookUp = {};
         this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
@@ -79,6 +83,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.loadData( this );
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
+        this.isQtyReadOnly = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncDiscrepancy tip:logout" );
@@ -825,7 +830,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
-        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))) {
+        if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
+                || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || (element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')));
@@ -945,7 +952,7 @@ class ncDiscrepancyController extends NonconformanceController {
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' ) {
+            if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd ) {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
                 this.domain.setProcessEnabled( false );
@@ -2342,6 +2349,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.investigationAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
+        this.isQtyReadOnly = true;
     }
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
@@ -2408,11 +2416,28 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.scope.letterHighest = '';
                     this.isPopup75ModalReadOnly =  true;
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    let usrStatEdit;
+                    switch (this.ncRecord.ncStatus) {
+                        case "NEW":
+                            usrStatEdit = this.screenPermNew ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        case "SPR":
+                            usrStatEdit = this.screenPermSpr ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        case "WPD":
+                            usrStatEdit = this.screenPermWpd ? true : false;
+                            this.canEditThisStatus = usrStatEdit;
+                            break;
+                        default:
+                            usrStatEdit = true;
+                            this.canEditThisStatus = false;
+                            break;
+                    }
+                    let userCanEdit = ( this.domain.userHasEditAccess && usrStatEdit && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
                     this.canEditWithoutReverse = false;
-                    this.canEditThisStatus = false;
                     if ( userCanEdit ) {
-                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
                         if ( !this.canEditThisStatus ) {
                             switch ( this.ncRecord.ncStatus ) {
                                 case "VD":
@@ -2426,11 +2451,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
-                    let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
+                    let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
-                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
+                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
                     || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) )
                     || (this.domain.isNCOnHold())
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
@@ -2526,12 +2551,60 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": false,
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            e.component.selectRowsByIndexes( 0 );
+            var dataGrid = getGridInstance(this.serialAssignGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
         };
+        // gridConfig.onCellClick = (e) => {
+        //     if (e.data && (this.isQtyReadOnly || this.ncRecord.ncSerials == 'T') ) {
+        //         e.component.columnOption("quantity", "allowEditing", false);
+        //     } else if ( e.data) {
+        //         e.component.columnOption("quantity", "allowEditing", true);
+        //     } else {
+        //         e.component.columnOption("quantity", "allowEditing", false);
+        //     }
+        //     e.component.columnOption("serialNumber", "allowEditing", false);
+        //     e.component.columnOption("lotCode", "allowEditing", false);
+        //     e.component.columnOption("heatCode", "allowEditing", false);
+        //     e.component.columnOption("dateCode", "allowEditing", false);
+
+        //     let recIndex = this.serialAssignGridData.indexOf(e.data);
+        //     e.component.selectRowsByIndexes(recIndex);
+        // };
+
+        // gridConfig.onRowUpdating = (e) => {
+        //     $log.info('onRowUpdating', e);
+        //     e.cancel = true;
+        //     if (!e.newData.quantity || e.newData.quantity < 1) {
+        //         this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //         e.component.cancelEditData();
+        //         this.qtyError = true;
+        //         return;
+        //     } else if (e.newData.quantity > this.ncRecord.ncQtyNc) {
+        //         this.messageDialogBoxService.show(this.vari[0].QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //         e.component.cancelEditData();
+        //         this.qtyError = true;
+        //         return;
+        //     } else {
+        //         this.qtyError = false;
+        //         e.cancel = false;
+        //     }
+        // };
+        // gridConfig.onEditingStart = (e) => {
+        //     $log.info('onEditingStart', e);
+        //     this.saveCancelQtyDisable = false;
+        //     // this.dataModified();
+        // };
         // gridConfig['paging'] = {
         //     pageSize: 5
         // }
@@ -2549,6 +2622,8 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     loadSerialAssignGridWithData () {
+        this.saveCancelQtyDisable = true;
+        this.qtyError = false;
         this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         this.serialAssignGridData = [];
     }
@@ -2661,6 +2736,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         this.serialAssignGridData = this.assignGridData;
+        this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
@@ -3478,6 +3554,66 @@ class ncDiscrepancyController extends NonconformanceController {
         ];
         return columns;
     }
+
+    // Save Serial Grid Qty Edit
+    // saveQtyEditClick() {
+    //     getGridInstance(this.serialAssignGridContainer).saveEditData().then(() =>{
+    //         if (this.validateQtyForSaving()) {
+    //             let dataToSave = angular.copy(this.serialAssignGridData);
+    //             dataToSave.forEach(function(elem) {
+    //                 elem.transactSn = elem.ncTransactSn;
+    //             });
+    //             let params = {
+    //                 "businessUnit":        this.ncRecord.businessUnit,
+    //                 "traceGridDataToSave": dataToSave,
+    //                 "screenName":          "NC_DESC",
+    //                 "ncLetter":            this.ncLineItem.ncLetter,
+    //                 "ncsn":                this.ncRecord.ncsn
+    //             };
+    //             this.dataService.updateNcTraceQty(params).then(data =>{
+    //                 if (data.data.message) {
+    //                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                     this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+    //                     this.saveCancelQtyDisable = true;
+    //                     this.qtyError = false;
+    //                     // super.ncDataWasSaved();
+    //                 } else {
+    //                     this.saveCancelQtyDisable = true;
+    //                     this.qtyError = false;
+    //                     // super.ncDataWasSaved();
+    //                     this.originalSerialAssignGridData = angular.copy(this.serialAssignGridData);
+    //                     this.updateQuantityBasedOnGrid();
+    //                     this.saveData(false, false);
+    //                 }
+    //             });
+    //         }
+    //     });
+    // }
+
+    // cancelQtyEditChanges() {
+    //     this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+    //     this.saveCancelQtyDisable = true;
+    //     this.qtyError = false;
+    //     // super.ncDataWasSaved();
+    // }
+
+    // validateQtyForSaving() {
+    //     for (let i = 0;i < this.serialAssignGridData.length;i++) {
+    //         if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
+    //             this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+    //             this.saveCancelQtyDisable = true;
+    //             // super.ncDataWasSaved();
+    //             return false;
+    //         } else if (this.qtyError) {
+    //             // this.serialAssignGridData = angular.copy(this.originalSerialAssignGridData);
+    //             this.saveCancelQtyDisable = true;
+    //             // super.ncDataWasSaved();
+    //             return false;
+    //         }
+    //     }
+    //     return true;
+    // }
 }
 
 export default ncDiscrepancyController;

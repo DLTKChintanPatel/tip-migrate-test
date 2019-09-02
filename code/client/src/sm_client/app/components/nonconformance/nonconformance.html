@@ -60,6 +60,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-disabled="!vm.allowPrintLabel()" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo()" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
@@ -145,6 +146,14 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
+                            {{vm.vari[0].REVISION_LETTER}}: <span class="blue-text">{{vm.ncRev}}</span>
+                        </div>
+                        <div class="col-sm-6">
+                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
                             {{vm.vari[0].NC_TYPE}}: <span class="blue-text">{{vm.ncType}}</span>
                         </div>
                         <div class="col-sm-6">
@@ -164,15 +173,14 @@
                             {{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                            {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
+                            {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
                         </div>
                         <div class="col-sm-6">
-                            {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
                         </div>
                     </div>
                 </div>
@@ -741,6 +749,41 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
                     ng-click="vm.workflowWarningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- purchasingDetailModal Modal -->
+<div class="modal" id="purchasingDetailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].RECEIPTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                            <tipgrid 
+                            gridcontainer="vm.purchasingDetailGridContainer" 
+                            gridconfig="vm.purchasingDetailGridConfig" 
+                            results="vm.purchasingDetailsData"
+                            gridcanedit= "false"
+                            stategenericname= "vm.purchasingDetailGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.purchasingDetailGridContainer]" 
+                            lang= "vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" >
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>

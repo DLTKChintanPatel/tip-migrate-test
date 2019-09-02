@@ -1,11 +1,11 @@
-// LINT_TAG 603406445A811AE5DE1AB747B0738AFC38F6D0C09152ADDB77BFC1B1CE218194
+// LINT_TAG 48480ECE1685281B501EB37B309CEBF2B921C21935E65393F7D25B24B7A34CDD
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
 
 class DmTypeIntegrationController extends DmTypeController {
-    constructor(dmTypeIntegrationModuleService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeIntegrationModule', dataService, dmtypedomain, dmTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeIntegrationModuleService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeIntegrationModule', dataService, dmtypedomain, dmTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -13,11 +13,11 @@ class DmTypeIntegrationController extends DmTypeController {
         this.dmTypeIntegrationModuleService = dmTypeIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.nmpOptions = ['O','A','R','P'];
+        this.nmpOptions = [ 'O', 'A', 'R', 'P' ];
         //this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -35,48 +35,48 @@ class DmTypeIntegrationController extends DmTypeController {
         } );
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
-    useSerialFromSnEdit(val){
+    useSerialFromSnEdit(val) {
         this.domain.setEditedNcType('useSerialFromSn', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
         }
     }
     allowConfigUpdateRrEdit(val) {
         this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
             this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl','F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo','F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo', 'F');
         }
     }
 
-    usingCaTraceEdit(val){
+    usingCaTraceEdit(val) {
         this.domain.setEditedNcType('usingCaTrace', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('pventClsWOpnCa', 'F');
-            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation','F');
+            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation', 'F');
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
     enablePartCostEvaluationEdit(val) {
         this.domain.setEditedNcType('enablePartCostEvaluation', val);
-        if(val == 'F') {
+        if (val == 'F') {
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
-    enablePartCostEvaluationFalseExtend(){        
+    enablePartCostEvaluationFalseExtend() {
         this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
         this.domain.setNcTypeAndEditedType('partCost', null);
         this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');

@@ -59,7 +59,9 @@
                                 gridcontainer="vm.caLinkedDocumentGridContainer"
                                 gridconfig="vm.caLinkedDocumentGridConfig"
                                 results="vm.caLinkedDocumentGridData"
-                                gridcanedit="!vm.isStatusViewOnly && vm.caRecord && (vm.caRecord.caStatus == 'NEW' || (vm.canEditWithoutReverse && vm.caType.editAssocDocsWoReverse))">
+                                gridcanedit="!vm.isStatusViewOnly && vm.caRecord && 
+                                            vm.caPwadmin && vm.caPwadmin.allowEditCaAssocDocs === 'T' &&
+                                            (vm.caRecord.caStatus == 'NEW' || (vm.canEditWithoutReverse && vm.caType.editAssocDocsWoReverse))">
                             </tipgrid>
                         </div>
                     </div>

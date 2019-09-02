@@ -1,4 +1,4 @@
-// LINT_TAG E1DD07195041AAB84AE48A6CF1F33DA003D7D9061468274C0CA24F052BE0A14F
+// LINT_TAG 5F6B04BA8D2BE1C7B205FFC0F33D9AAA876EF3EAA920F3AB7957E7B3143B2A16
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -10,8 +10,8 @@ import { openContractFindForm } from './../../../common/contractFindForm/contrac
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
-    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -19,7 +19,6 @@ class GTMasterPropertyRecordController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterPropertyRecordService = gtMasterPropertyRecordService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.warningMessOkClickAction = null;
@@ -406,10 +405,24 @@ class GTMasterPropertyRecordController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin =  this.userData.gtData.gtPwadmin || {};
+        let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
+        let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
         this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
         this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("owningContract", this.gtType.editContract, this.gtType.contractValidate, "F");
+        this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDoc", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningOrganization", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractPostDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningContract", (isContractFieldsReadonly == 'T' || this.gtType.editContract == 'F') ? 'T' : 'F', this.gtType.contractValidate, "F");
+        this.setElementState("invDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invPostDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDoc", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDocDate", isInventoryFieldsReadonly, "O", "F");
+        // this.setElementState("invLastAccounted", isContractFieldsReadonly, "O", "F");
         this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
+        this.setElementState("invLastAccounted", gtPwadmin.allowEditInvLastAccounted == 'T' ? 'F' : 'T', "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

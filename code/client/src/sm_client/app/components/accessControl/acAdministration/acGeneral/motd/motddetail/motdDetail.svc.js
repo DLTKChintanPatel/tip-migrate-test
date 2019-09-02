@@ -1,4 +1,4 @@
-// LINT_TAG 320120E0537524A2D8FEF14785D8535E4372958C050A12CA8B59AE20EFCFE534
+// LINT_TAG 545AD4F0419670B839555C2EA5F43506FE278F74F52C5E25CAFF1F57B306DB9F
 'use strict';
 
 class MotdDetailService {
@@ -8,6 +8,14 @@ class MotdDetailService {
 
     saveOrUpdateMotd(params) {
         return this.dataService.saveOrUpdateMotd(params).then(result => result.data);
+    }
+
+    getMotdLastRead(params) {
+        return this.dataService.getMotdLastRead(params).then(result => result.data);
+    }
+
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {

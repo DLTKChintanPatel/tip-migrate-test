@@ -1,4 +1,4 @@
-// LINT_TAG EF782AACFA5141FC238D7133FCB0D7AFCFD1DB1C25AB7F97661D5DF2B288A086
+// LINT_TAG 3BDE7812159117A4DADC9379E9DD9B4745065CA18D8215707B02E946F7C73BA3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -6,9 +6,9 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow,  gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SmProcessCapabilityController extends SupplierMasterController {
-    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smProcessCapability', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
@@ -20,7 +20,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.processCodesSelectGridGenericName = this.enums.PROCESS_CODES_SELECT_GRID_GENERIC_NAME;
         this.smProcessCapabilityGridData = [];
         this.capabilityCodes = [];
-        
+
         if (this.vari) {
             this.smProcessCapabilityGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -34,7 +34,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });  
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsProcessCapability7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -50,8 +50,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
         this.loadProcessCapabilities();
 
-        let self = this;                
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+        let self = this;
+        $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
@@ -65,13 +65,13 @@ class SmProcessCapabilityController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            self.loadProcessCapabilities();    
-        }); 
+            self.loadProcessCapabilities();
+        });
 
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             self.commentAttachSettings.attachmentGrp = 0;
             self.commentsText = '';
             //self variable is a workaround to access scope variable in events
@@ -87,11 +87,11 @@ class SmProcessCapabilityController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            self.loadProcessCapabilities();    
-        }); 
+            self.loadProcessCapabilities();
+        });
 
         $scope.$on('SR_RECORD_SAVE', function () {
             self.saveProcessCapability();
@@ -101,6 +101,19 @@ class SmProcessCapabilityController extends SupplierMasterController {
             self.cancelProcessCapability();
         });
 
+        $scope.$on('tip:logout', () => {
+            $log.info("tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     activate() {
@@ -110,15 +123,15 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         super.setupAttachBars(this.commentAttachSettings);
     }
@@ -129,62 +142,64 @@ class SmProcessCapabilityController extends SupplierMasterController {
         gridConfig['columns'] = this.smProcessCapabilityService.getListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] = {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
-        }
+        };
         let superCustomizeColumns = gridConfig['customizeColumns'];
-        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+        gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'status') {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.capabilityCodes
+                                "store": self.capabilityCodes
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'statusCode',
-                        displayExpr: 'statusCode'
-                    }
+                        "valueExpr":   'statusCode',
+                        "displayExpr": 'statusCode'
+                    };
                 }
             });
-        }
+        };
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == "status") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    self.selectCapabilityDescription(e.row.data , args.value);
-                }
+                    self.selectCapabilityDescription(e.row.data, args.value);
+                    self.dataModified();
+                    e.component.selectRows(e.row.data, false);
+                };
             }
-        }
+        };
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             let currentRow = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.key);
             if (this.selectedRowIndex !== currentRow) {
                 gridSelectRows(this.smProcessCapabilityGridContainer, e.key, false);
             }
-        }
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.gridInstance = getGridInstance(this.smProcessCapabilityGridContainer);
             var keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.selectedRowIndex = 0;
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e); 
+            $log.info('onSelectionChanged', e);
 
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.selectedRowsData[0]);
@@ -198,50 +213,50 @@ class SmProcessCapabilityController extends SupplierMasterController {
                         self.selectedRowIndex = currentRow;
                     });
                 }
-                this.updateViews();                
+                this.updateViews();
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         gridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
             gridSaveEditData(this.smProcessCapabilityGridContainer);
             this.saveProcessCapability(true);
-        }
+        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
 
-    selectCapabilityDescription(rowData, newCapabilityCode){
-        for (var i = 0; i < this.capabilityCodes.length; i++) { 
+    selectCapabilityDescription(rowData, newCapabilityCode) {
+        for (var i = 0; i < this.capabilityCodes.length; i++) {
             var capabilityInfo = this.capabilityCodes[i];
             if (capabilityInfo.statusCode !== newCapabilityCode) {
                 continue;
             }
             rowData.statusDescription = capabilityInfo.statusDesc;
             rowData.status = capabilityInfo.statusCode;
-			break;
+            break;
         }
     }
 
     loadProcessCapabilities() {
         let params = {
-            supplierNumber: this.domain.currentSupplierNumber,
-            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            businessUnit: this.domain.supplierBusinessUnit,
-            loginId: this.userData.loginId
-        }
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "businessUnit":   this.domain.supplierBusinessUnit,
+            "loginId":        this.userData.loginId
+        };
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.smProcessCapabilityGridData = data.supplierProcessCapability;
                 }
@@ -250,10 +265,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     loadCapabilityList() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.domain.supplierBusinessUnit
-        }
-        
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.domain.supplierBusinessUnit
+        };
+
         this.smProcessCapabilityService.getCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -265,12 +280,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
         $log.info('saveTaskPlans');
         this.fillMemoText();
         let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            supplierNumber: this.suppliermasterSelectedRow.supplier,
-            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            processCapabilities: this.smProcessCapabilityGridData
-        }
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "processCapabilities": this.smProcessCapabilityGridData
+        };
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
             .then(data => {
                 $log.info('Received: ', data);
@@ -287,7 +302,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
                         this.domain.dataEdited = false;
                     }
                 } else {
-                    if(data.success){ // Refresh grid datasource only if some thing changed
+                    if (data.success) { // Refresh grid datasource only if some thing changed
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
                         this.domain.dataEdited = false;
                     }
@@ -295,16 +310,16 @@ class SmProcessCapabilityController extends SupplierMasterController {
             });
     }
 
-    cancelProcessCapability(){
-        this.$state.go(this.stateName, {}, {reload: this.stateName});
+    cancelProcessCapability() {
+        this.$state.go(this.stateName, {}, { "reload": this.stateName });
     }
-
 
     updateCommentsText() {
         let row = this.getSelectedRow();
         if (row != null) {
             row.commentsRevised = true;
             row.commentsText = this.commentsText;
+            this.dataModified();
         }
     }
 
@@ -317,19 +332,18 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     updateViews() {
         let row = this.getSelectedRow();
-        if(row){
+        if (row) {
             this.updateMemoText(row);
             this.commentAttachSettings.attachmentGrp = row.attachmentGrp;
         }
     }
 
-
     updateMemoText(rowData) {
         let commentTextReqDto = {
-            moduleType: "G",
-            rStatus: "A",
-            mtsn: rowData.processMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         rowData.processMtsn,
+            "businessUnit": this.userData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smProcessCapabilityService.getMemoText(commentTextReqDto)
@@ -341,6 +355,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }
     }
 
+    dataModified() {
+        this.domain.dataEdited = true;
+    }
+
     getSelectedRow() {
         let rows = gridGetSelectedRowsDataAll(this.smProcessCapabilityGridContainer);
         return rows[0];
@@ -350,6 +368,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let row = this.getSelectedRow();
         if (row != null) {
             row.attachmentGrp = attachmentGrp;
+            this.dataModified();
         }
     }
 
@@ -362,19 +381,19 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });
+                        this.$state.go('error', { "data": data.message });
                     } else {
                         this.processCodes = data.processCodesList;
                     }
                 });
             angular.element('#ProcessCodesSelect').modal('show');
         } else {
-            //Allow user to insert manually 
+            //Allow user to insert manually
             angular.element('#InsertProcessCode').modal('show');
         }
     }
 
-    clickDelete(){
+    clickDelete() {
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
         let rowKeys = this.gridInstance.getSelectedRowKeys();
 
@@ -384,7 +403,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
             let rIndex = gridGetRowIndexByKey(self.smProcessCapabilityGridContainer, row);
             gridDeleteRow(self.smProcessCapabilityGridContainer, rIndex);
         });
-
     }
 
     getProcessCodesSelectGridConfig() {
@@ -392,11 +410,11 @@ class SmProcessCapabilityController extends SupplierMasterController {
         gridConfig['columns'] = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['paging'] = {
-            pageSize: 5
-        }
+            "pageSize": 5
+        };
         gridConfig['selection'] = {
-            mode: "multiple"
-        }
+            "mode": "multiple"
+        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.processCodesSelectGridContainer, this.processCodesSelectGridGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.processCodesSelectGridContainer, this.processCodesSelectGridGenericName, this.gridConfigList, this.vari[0]);
 
@@ -405,10 +423,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     insertSingleProcessCode() {
         let processCapabilityObject = {
-            processCode: this.newProcessCode.toUpperCase(),
-            businessUnit: this.userData.businessUnit,
-            origBusinessUnit: this.userData.businessUnit
-        }
+            "processCode":      this.newProcessCode.toUpperCase(),
+            "businessUnit":     this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit
+        };
         let rowData = [];
         rowData.push(processCapabilityObject);
         this.insertProcessCodes(rowData, true);
@@ -440,35 +458,37 @@ class SmProcessCapabilityController extends SupplierMasterController {
         if (!selectedRows) {
             return;
         }
-        let existingProcessCodes = this.smProcessCapabilityGridData.map(function (process) { return process.processCode });
+        let existingProcessCodes = this.smProcessCapabilityGridData.map(function (process) {
+            return process.processCode;
+        });
         let hasDuplicate = false;
         for (var i = 0; i < selectedRows.length; i++) {
             let processCapabilityObject = {
-                srPCodesPk: 0,
-                processCode: selectedRows[i].processCode,
-                supplierNumber: this.suppliermasterSelectedRow.supplier,
-                siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                addDate: null,
-                status: null,
-                statusDescription: null,
-                loginId: this.userData.loginId,
-                RStatus: "A",
-                businessUnit: this.userData.businessUnit,
-                processMtsn: 0,
-                attachmentGrp: 0,
-                origBusinessUnit: selectedRows[i].businessUnit,
-                processDescription: selectedRows[i].processDesc,
-                commentsText: null,
-                commentsRevised: false,
-                isAttachmentRevised: false,
-                processSpec: selectedRows[i].processSpec,
-                processSRev: selectedRows[i].processSRev,
-                processCategory: selectedRows[i].processCategory,
-                processIntS: selectedRows[i].processIntS,
-                processIntSRev: selectedRows[i].processIntSRev
-            }
+                "srPCodesPk":          0,
+                "processCode":         selectedRows[i].processCode,
+                "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+                "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+                "addDate":             null,
+                "status":              null,
+                "statusDescription":   null,
+                "loginId":             this.userData.loginId,
+                "RStatus":             "A",
+                "businessUnit":        this.userData.businessUnit,
+                "processMtsn":         0,
+                "attachmentGrp":       0,
+                "origBusinessUnit":    selectedRows[i].businessUnit,
+                "processDescription":  selectedRows[i].processDesc,
+                "commentsText":        null,
+                "commentsRevised":     false,
+                "isAttachmentRevised": false,
+                "processSpec":         selectedRows[i].processSpec,
+                "processSRev":         selectedRows[i].processSRev,
+                "processCategory":     selectedRows[i].processCategory,
+                "processIntS":         selectedRows[i].processIntS,
+                "processIntSRev":      selectedRows[i].processIntSRev
+            };
             let isDuplicate = existingProcessCodes.some(function (item, idx) {
-                return existingProcessCodes.indexOf(processCapabilityObject.processCode) != -1
+                return existingProcessCodes.indexOf(processCapabilityObject.processCode) != -1;
             });
             if (!isDuplicate) {
                 this.smProcessCapabilityGridData.push(processCapabilityObject);
@@ -487,12 +507,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
         $log.info('saveTaskPlans');
         this.fillMemoText();
         let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            supplierNumber: this.suppliermasterSelectedRow.supplier,
-            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            processCapabilities: this.smProcessCapabilityGridData
-        }
+            "loginId":             this.userData.loginId,
+            "businessUnit":        this.userData.businessUnit,
+            "supplierNumber":      this.suppliermasterSelectedRow.supplier,
+            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "processCapabilities": this.smProcessCapabilityGridData
+        };
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
             .then(data => {
                 $log.info('Received: ', data);
@@ -510,11 +530,54 @@ class SmProcessCapabilityController extends SupplierMasterController {
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
                     }
                 } else {
-                    if(data.success){ // Refresh grid datasource only if some thing changed
+                    if (data.success) { // Refresh grid datasource only if some thing changed
                         this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
                     }
                 }
             });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        this.domain.dataEdited = false;
+                                        this.domain.isCreating = false;
+                                        this.cancelClick();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

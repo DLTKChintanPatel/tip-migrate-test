@@ -1,4 +1,4 @@
-// LINT_TAG E73AE665CAF2B577222E09FD5876ED77E84B833461F4CCD83DAAA901FEC7E959
+// LINT_TAG 3EDCDE7C6812B70B4B9A81A7959C87D0F32A6819E18BDF5F712704830E1F63F5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -69,6 +69,10 @@ class NcApprovalsController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process(true);
         } );
+
+        if ($stateParams.reverse) {
+            this.handleReverse();
+        }
     }
 
     loadData ( self ) {
@@ -281,8 +285,8 @@ class NcApprovalsController extends NonconformanceController {
 
     saveComments () {
         let coRecordParams = angular.copy( this.ncRecord );
-        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
-        coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
+        // coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
+        // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
         let descriptionMemoReqDto = {
             "ncsn":                this.ncRecord.ncsn,
             "approvalDescription": this.ncData.descriptionText,
@@ -360,6 +364,7 @@ class NcApprovalsController extends NonconformanceController {
                                     this.loginIdGridData = result.loginIdList;
                                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                        self.doProcessToNextStatus = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
@@ -373,6 +378,43 @@ class NcApprovalsController extends NonconformanceController {
                 }
             }
         } );
+    }
+
+    handleReverse () {
+        let self = this;
+        let nextStatusAssignee = self.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            self.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params = {
+                "businessUnit":  self.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            self.ncApprovalsService.getApprovalData(params)
+                .then(appData => {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
+                        }
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        self.displayErrorMessage(self.warningMessage);
+                    } else {
+                        self.loginIdGridData = appData.loginIdList;
+                        if (self.loginIdGridData && self.loginIdGridData.length > 0) {
+                            self.loginIdGridConfig = self.getLoginIdGridConfig();
+                            self.doProcessToNextStatus = false;
+                            angular.element('#loginIdModal').modal('show');
+                        } else {
+                            self.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo( this.ncRecord, this.parentScope );
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
+        }
     }
 
     getLoginIdGridConfig () {
@@ -420,7 +462,13 @@ class NcApprovalsController extends NonconformanceController {
     loginIdModalClickOk () {
         this.ncRecord.ncWhoResp = this.assignToTemp;
         angular.element( '#loginIdModal' ).modal( 'hide' );
-        this.processToNextStatus();
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo( this.ncRecord, this.parentScope );
+            this.domain.isNcUpdating = true;
+            super.saveNcData(this.ncRecord);
+        }
     }
 
     processToNextStatus () {

@@ -1,4 +1,4 @@
-// LINT_TAG 9FF1BD42923FA54F5CF22C7288F851F0F05923621A061BBCB6C5FAD952E90F1F
+// LINT_TAG 891C0F1083EFC5719FDC764DDB33797BDFAAA01D832F2A7BD472E83DC47140A9
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -374,6 +374,7 @@ class GtProcessListController extends GtProcessController {
 
                         //self.domain.toolCriteria = data.data.toolCriteria;
                         self.domain.setToolCriteria(data.data.toolCriteria);
+                        self.domain.setOperationStatusList(data.data.operationStatusList);
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if (navigateToPage) {
                             //self.navigateToIdentification();

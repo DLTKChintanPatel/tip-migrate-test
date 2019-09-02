@@ -1,4 +1,4 @@
-// LINT_TAG 4832B3BEB1ADF283A80871A5B6AA687A5EC84FEC9BD5A367CFCDAAD4C29E596A
+// LINT_TAG 294D87AA8328394E1187FA7D8CDB00F97571848EA17FD02B809E85C8C1E9FDA6
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -122,6 +122,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setSmRecord(self.smRowData);
                     super.setHeaderInfo(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
                     super.getSupplierSites();
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
@@ -129,16 +130,19 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
 
-            if ( self.domain.currentRecordIndex != null) {
+            if ( keys.length == 0 && self.domain.currentRecordIndex != null) {
                 self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
-                self.domain.setSmRecord(self.smRowData);
-                super.setHeaderInfo(self.smRowData);
-                self.domain.setCurrentSupplier(self.smRowData);
-                super.getSupplierSites();
-                self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                self.changeSelectedRow();
+                if (self.smRowData) {
+                    self.domain.setSmRecord(self.smRowData);
+                    super.setHeaderInfo(self.smRowData);
+                    self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
+                    super.getSupplierSites();
+                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.changeSelectedRow();
+                }
             } else {
                 self.firstLoad = false;
             }
@@ -158,6 +162,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setSmRecord(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setSupplierSelected(true);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
                     $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
@@ -680,39 +685,41 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     loadGVendor() {
-        let gVendorRequestDto = {
-            "vnumber":      this.domain.getCurrentSupplierNumber(),
-            "businessUnit": this.domain.getSupplierBusinessUnit()
-        };
-        this.dataService.getGVendor(gVendorRequestDto)
-            .then(data => {
-                this.smRecord.supplier = data.data.vnumber;
-                this.smRecord.supplierName = data.data.vname;
-                this.smRecord.mrp_Status = data.data.mrp_Status;
-                this.smRecord.parentSupplierID = data.data.parentVNumber;
-                this.smRecord.poYearToDate = data.data.poYrToDateAmt;
-                this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
-                this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
-                this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
-                this.smRecord.attachmentGrp = data.data.attachmentGrp;
-                this.smLineItem.vtype = data.data.vtype;
-                this.smRecord.supplierMtsn = data.data.supplierMtsn;
-                this.smRecord.appliesToFracas = data.data.appliesToFracas;
-                this.smRecord.fromHost = data.data.fromHost;
-                this.smRecord.vstatus = data.data.vstatus;
-                this.smRecord.rstatus = data.data.rstatus;
-                this.smRecord.supplierStatus = data.data.supplierStatus;
-                this.smRecord.businessUnit = data.data.businessUnit;
-                this.smRecord.dateLastLogin = data.data.dateLastLogin;
-                this.smRecord.lastReceipt = data.data.VLastRec;
+        if (this.domain.getCurrentSupplierNumber() && this.domain.getSupplierBusinessUnit()) {
+            let gVendorRequestDto = {
+                "vnumber":      this.domain.getCurrentSupplierNumber(),
+                "businessUnit": this.domain.getSupplierBusinessUnit()
+            };
+            this.dataService.getGVendor(gVendorRequestDto)
+                .then(data => {
+                    this.smRecord.supplier = data.data.vnumber;
+                    this.smRecord.supplierName = data.data.vname;
+                    this.smRecord.mrp_Status = data.data.mrp_Status;
+                    this.smRecord.parentSupplierID = data.data.parentVNumber;
+                    this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+                    this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+                    this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
+                    this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+                    this.smRecord.attachmentGrp = data.data.attachmentGrp;
+                    this.smLineItem.vtype = data.data.vtype;
+                    this.smRecord.supplierMtsn = data.data.supplierMtsn;
+                    this.smRecord.appliesToFracas = data.data.appliesToFracas;
+                    this.smRecord.fromHost = data.data.fromHost;
+                    this.smRecord.vstatus = data.data.vstatus;
+                    this.smRecord.rstatus = data.data.rstatus;
+                    this.smRecord.supplierStatus = data.data.supplierStatus;
+                    this.smRecord.businessUnit = data.data.businessUnit;
+                    this.smRecord.dateLastLogin = data.data.dateLastLogin;
+                    this.smRecord.lastReceipt = data.data.VLastRec;
 
-                // super.setHeaderInfo(this.smRecord);
-                if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
-                    this.domain.setSupplierReadOnly(false);
-                } else {
-                    this.domain.setSupplierReadOnly(true);
-                }
-            });
+                    // super.setHeaderInfo(this.smRecord);
+                    if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
+                        this.domain.setSupplierReadOnly(false);
+                    } else {
+                        this.domain.setSupplierReadOnly(true);
+                    }
+                });
+        }
     }
 
     applyMenuItemAccess() {

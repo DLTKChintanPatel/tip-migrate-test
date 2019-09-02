@@ -1,4 +1,4 @@
-// LINT_TAG CEA6BCE2A6AA0B60B57FAD9E374BC44A8C91B6F4CA084FD2B31C5EAE6097FC3C
+// LINT_TAG C19010E3E1548C3904F5C7336812B5B023A34A11A70AA7594A35063FBFCCF34E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -11,13 +11,12 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterToolStatusController extends GTMasterController {
-    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolStatusService = gtMasterToolStatusService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.warningMessOkClickAction = null;
         this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
@@ -442,7 +441,11 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
+        this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
+        this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
+        this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

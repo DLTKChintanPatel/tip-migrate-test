@@ -1,4 +1,4 @@
-// LINT_TAG 200EFE5E9105258A3C54C2785F483B3C63548A9CD9542A679ACB4EFF090AF723
+// LINT_TAG 196E6D54BB605E77BD3ED270A836B116C04C85FEC55D8587950F27EF8D0859C8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -34,6 +34,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location = $location;
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
+        if (this.stateParams && this.stateParams.amIdentificationParams) {
+            this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
+        }
 
         //if redirected from a ca-link
         let url = new URL(window.location.href);
@@ -2036,12 +2039,12 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
             this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
             this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
-            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F", this.caType.editDateRespDueWoReverse);
-            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F", this.caType.editDateExtendedWoReverse);
+            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
+            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
             this.setElementState("dateIdentified", "F", "F", "F");
-            let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
-            this.setElementState("partStdCost", "T", canViewCost, "F");
-            this.setElementState("workOrderCost", "T", canViewCost, "F");
+            let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
+            this.setElementState("partStdCost", "F", canViewCost, "F");
+            this.setElementState("workOrderCost", "F", canViewCost, "F");
 
             // Quantity related fields use the same Validate rule
             this.setElementState("caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty);
@@ -2198,6 +2201,10 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caSupplier = supplierRowData.supplierNumber;
             this.focusId = "caSupplier";
             this.doFocus();
+            if (supplierRowData && supplierRowData.siteCode) {
+                this.caRecord.siteCode = supplierRowData.siteCode;
+            }
+            this.dataModified();
         }
     }
 
@@ -2762,7 +2769,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             if (!options.data.modLinkNum) {
                                 container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
                             } else {
-                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-findform" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
+                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
                             }
                         };
                     }
@@ -2846,12 +2853,21 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified &&
+                    this.caRecord &&
+                    this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+                    (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
+                    !this.isStatusViewOnly;
         }
     }
 
     canDeleteCaLinkedDocument() {
-        if (!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if (!this.isFromCaUIConfig &&
+            !this.caLinkedDocumentModified &&
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+            this.caRecord &&
+            this.caRecord.caStatus == 'NEW' &&
+            !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
@@ -2867,7 +2883,12 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return this.caRecord && this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+            return (
+                this.caRecord && this.caRecord.caStatus == 'NEW' &&
+                this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+                this.caLinkedDocumentModified &&
+                !this.isStatusViewOnly &&
+                this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom);
         }
     }
 

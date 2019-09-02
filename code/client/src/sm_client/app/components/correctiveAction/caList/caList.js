@@ -9,21 +9,23 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caListComponent from './caList.component';
 import caListService from './caList.svc';
+import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
 
 let caList = angular.module('caList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    'massreasscommforncca'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.correctiveaction.calist', {
-                url: '/calist',
-                template: '<calist></calist>',
-                params: {data: null}
+                "url":      '/calist',
+                "template": '<calist></calist>',
+                "params":   { "data": null }
             });
     })
-.directive('calist', caListComponent)
-.factory('caListService', caListService.factory);
+    .directive('calist', caListComponent)
+    .factory('caListService', caListService.factory);
 
 export default caList;

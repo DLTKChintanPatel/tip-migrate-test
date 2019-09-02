@@ -1,4 +1,4 @@
-// LINT_TAG 5FB5DDD4D5A114251F94BA3196FFB7AABB04FAB193438B1FED9B5A74C6EDAF65
+// LINT_TAG 82F86378A503BCE6530383E771AE2DB26307F5E8D9E36C1925C9CE01E7792355
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -55,10 +55,10 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if(this.domain.doCreateNew) {
+            if (this.domain.doCreateNew) {
                 this.createNewCrit();
             } else {
-                this.loadDataOnScreen();    
+                this.loadDataOnScreen();
             }
         } );
 
@@ -90,8 +90,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true
+            "viewingDoc":          false
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -304,7 +303,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     openAmSpecificCriteriaHistory () {
         if ( this.critRecord && this.critRecord.critCode ) {
             let params = {
-                "critSn":     this.critRecord.critSn,
+                "critSn":       this.critRecord.critSn,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.amSpecificCriteriaDetailService.getAmSpecificCriteriaHistory( params ).then( data =>{
@@ -366,11 +365,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         return gridConfig;
     }
 
-    emptyDescriptionFields(){
+    emptyDescriptionFields() {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
-        this.inspectionLevelDesc ="";
+        this.inspectionLevelDesc = "";
     }
 
     cleanup ( eventType, event ) {

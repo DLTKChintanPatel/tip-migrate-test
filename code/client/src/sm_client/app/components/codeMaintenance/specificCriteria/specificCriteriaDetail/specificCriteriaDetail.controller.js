@@ -1,4 +1,4 @@
-// LINT_TAG 9BA6768D2CCBDBAFA4DC9055F4D224C76720D3C6BF036B552D038FF2CFDE5E15
+// LINT_TAG 63E3A657CE5817E11EF3D5B3EFF9E0AA14CC4BB7D0502CDC31E746959DE872B7
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -159,7 +159,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -172,6 +173,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -227,10 +229,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
         if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
             this.specificcriteriadomain.deleteDisable = true;
             if (this.specificcriteriadomain.accessType != "E") {
                 this.specificcriteriadomain.createNewDisable = true;
@@ -240,6 +238,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.specificcriteriadomain.createNewDisable = true;
             this.specificcriteriadomain.deleteDisable = true;
         }
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
     }
 
     convertStringToBoolean ( property ) {
@@ -366,7 +371,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
                 this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
@@ -585,10 +590,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push( "" );
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
@@ -632,6 +639,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
