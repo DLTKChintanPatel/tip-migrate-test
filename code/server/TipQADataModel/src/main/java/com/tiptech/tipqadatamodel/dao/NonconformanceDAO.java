@@ -1,4 +1,4 @@
-// LINT_TAG 648B282B1BB714F55733EE8FA6FC8BD7BD524A60E11C859033A7EA320CD72D81
+// LINT_TAG C2C52150C1D0D188D2DE9959429E2F5F0265F7CB200F7853A0470E0DE83813E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
+import java.util.HashMap;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -1090,8 +1091,41 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcSerialMaster> ncSerialMasterList = cr.list();
+        if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(ncSerialMasterList) && !ncSerialMasterList.isEmpty()){
+            List<NcSerialCreate>  ncSerialCreateList = getNcSerialCreateListByLetter(ncsn, aLetter, businessUnit);
+            HashMap<Long, NcSerialCreate> traceMap = new HashMap<>();
+            ncSerialCreateList.forEach((ncSerialCreate) ->{
+                traceMap.put(ncSerialCreate.getNcTransactSn(), ncSerialCreate);
+            });
+            ncSerialMasterList.forEach((ncSerialMaster) -> {
+                session.detach(ncSerialMaster);
+                NcSerialCreate ncSerialCreate = traceMap.get(ncSerialMaster.getNcTransactSn());
+                ncSerialMaster.setQuantity(ncSerialCreate.getQuantity());
+            });
+        }
         return ncSerialMasterList;
 
+    }
+    
+    public NcSerialCreate getNcSerialCreateByLetter(long ncsn, String ncLetter, String businessUnit, long ncTransactSn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("ncTransactSn", ncTransactSn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcSerialCreate ncSerialCreate = (NcSerialCreate)cr.uniqueResult();
+        return ncSerialCreate;
+    }
+    
+    public List<NcSerialCreate> getNcSerialCreateListByLetter(long ncsn, String ncLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcSerialCreate> ncSerialCreateList = cr.list();
+        return ncSerialCreateList;
     }
 
     
@@ -1119,13 +1153,33 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcSerialCreate> ncSerialCreateList = cr.list();
 
+        HashMap<Long, NcSerialCreate> ncCreateMap = new HashMap<>();
         for(NcSerialCreate ncSerialCreate : ncSerialCreateList) {
             Criteria cr1 = session.createCriteria(NcSerialMaster.class);
             cr1.add(Restrictions.eq("ncsn", ncSerialCreate.getNcsn()));
             cr1.add(Restrictions.eq("businessUnit", ncSerialCreate.getBusinessUnit()));
             cr1.add(Restrictions.eq("ncTransactSn", ncSerialCreate.getNcTransactSn()));
             NcSerialMaster ncSerialMaster = (NcSerialMaster)cr1.uniqueResult();
+            session.detach(ncSerialMaster);
+            ncCreateMap.put(ncSerialCreate.getNcTransactSn(), ncSerialCreate);
             response.add(ncSerialMaster);
+        }
+        if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
+            List<NcSerialDisp>  ncSerialDispList = getNcSerialDispListByLetterLine(ncsn, aLetter, lineNumber, businessUnit);
+            HashMap<Long, NcSerialDisp> traceMap = new HashMap<>();
+            ncSerialDispList.forEach((ncSerialDisp) ->{
+                traceMap.put(ncSerialDisp.getNcTransactSn(), ncSerialDisp);
+            });
+            response.forEach((ncSerialMaster) -> {
+//                session.detach(ncSerialMaster);
+                NcSerialDisp ncSerialDisp = traceMap.get(ncSerialMaster.getNcTransactSn());
+                ncSerialMaster.setQuantity(ncSerialDisp.getQuantity());
+            });
+        }
+        else if(!forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
+            response.forEach((ncSerialMaster) -> {
+               ncSerialMaster.setQuantity(ncCreateMap.get(ncSerialMaster.getNcTransactSn()).getQuantity());
+           });
         }
         return response;
 
@@ -1139,10 +1193,12 @@ public class NonconformanceDAO extends BaseDAO {
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCls.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        if(aLetter != null && forAssigned) {
+        if(forAssigned) {
             detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
-            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
         }
+        if(aLetter != null){
+            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        } 
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
         if(forAssigned) {
             cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
@@ -1155,13 +1211,33 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NcSerialDisp> ncSerialDispList = cr.list();
 
+        HashMap<Long, NcSerialDisp> ncDispMap = new HashMap<>();
         for(NcSerialDisp ncSerialDisp : ncSerialDispList) {
             Criteria cr1 = session.createCriteria(NcSerialMaster.class);
             cr1.add(Restrictions.eq("ncsn", ncSerialDisp.getNcsn()));
             cr1.add(Restrictions.eq("businessUnit", ncSerialDisp.getBusinessUnit()));
             cr1.add(Restrictions.eq("ncTransactSn", ncSerialDisp.getNcTransactSn()));
             NcSerialMaster ncSerialMaster = (NcSerialMaster)cr1.uniqueResult();
+            session.detach(ncSerialMaster);
+            ncDispMap.put(ncSerialDisp.getNcTransactSn(), ncSerialDisp);
             response.add(ncSerialMaster);
+        }
+        if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
+            List<NcSerialCls>  ncSerialClsList = getNcSerialClsListByLetterLine(ncsn, aLetter, lineNumber, businessUnit);
+            HashMap<Long, NcSerialCls> traceMap = new HashMap<>();
+            ncSerialClsList.forEach((ncSerialCls) ->{
+                traceMap.put(ncSerialCls.getNcTransactSn(), ncSerialCls);
+            });
+            response.forEach((ncSerialMaster) -> {
+//                session.detach(ncSerialMaster);
+                NcSerialCls ncSerialCls = traceMap.get(ncSerialMaster.getNcTransactSn());
+                ncSerialMaster.setQuantity(ncSerialCls.getQuantity());
+            });
+        }
+        else if(!forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
+            response.forEach((ncSerialMaster) -> {
+               ncSerialMaster.setQuantity(ncDispMap.get(ncSerialMaster.getNcTransactSn()).getQuantity());
+           });
         }
         return response;
 
@@ -1188,6 +1264,17 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         NcSerialDisp record = (NcSerialDisp)cr.uniqueResult();
+        return record;
+    }
+    
+    public List<NcSerialDisp> getNcSerialDispListByLetterLine(long ncsn, String aLetter, long lineNumber, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialDisp> record = cr.list();
         return record;
     }
 
@@ -1245,6 +1332,17 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("lineNumber", lineNumber));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         NcSerialCls record = (NcSerialCls)cr.uniqueResult();
+        return record;
+    }
+    
+    public List<NcSerialCls> getNcSerialClsListByLetterLine(long ncsn, String aLetter, long lineNumber, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialCls> record = cr.list();
         return record;
     }
 
@@ -4087,7 +4185,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
  
  public List<LinkedNcDTO> getLinkedNcRecords(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         List<LinkedNcDTO> response = new ArrayList<>();
         SQLQuery query = null;
         StringBuilder sql = new StringBuilder(2048);

@@ -1,4 +1,4 @@
-// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
+// LINT_TAG B635CF62348A6B593675AB116A96393DB53ADA1CBFE898432E809B6ACD142249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -300,8 +301,10 @@ public class GtMasterDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-
+        
+        logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
      
@@ -312,8 +315,9 @@ public class GtMasterDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", rStatus));
-
+        logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
@@ -326,11 +330,10 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction transaction = null;
         try {
-            transaction = session.beginTransaction();
             List<GtMaster> selectedGtMasters = request.getSelectedGtMasters();
             for (GtMaster gtMaster : selectedGtMasters) {
-                GtMaster gtMasterData = gtMaster = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
-                
+                transaction = session.beginTransaction();
+                GtMaster gtMasterData = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
                 if(request.isOwningContractClean()){
                     gtMasterData.setOwningContract("");
                 }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
@@ -366,15 +369,13 @@ public class GtMasterDAO extends BaseDAO {
                 gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
                 gtMasterData.setWhoModified(revisedBy);
                 gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
-                GtMasterHist gtMasterHist = new GtMasterHist();
-                PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
-                gtMasterHist.setGtMasterHistPk(0);
-
                 session.update(gtMasterData);
+                GtMasterHist gtMasterHist = new GtMasterHist();
+                PropertyHelper.copyProperties(gtMasterData, gtMasterHist);
+                gtMasterHist.setGtMasterHistPk(0);
                 session.save(gtMasterHist);
+                transaction.commit();
             }
-
-            transaction.commit();
             session.close();
             isSuccess = true;
         } catch (Exception e) {
@@ -398,9 +399,8 @@ public class GtMasterDAO extends BaseDAO {
         } else {
             session.update(gtMaster);
         }
-        String[] excluded = {"gtMasterPk"};
         GtMasterHist gtMasterHist = new GtMasterHist();
-        PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
+        PropertyHelper.copyProperties(gtMaster, gtMasterHist);
         session.save(gtMasterHist);
     }
     
@@ -1418,9 +1418,101 @@ public class GtMasterDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("gtsn", gtsn);
         query.setParameter("toolNum", toolNum);
-
+        logger.log(Level.INFO, "05. About to check GtProcCalibResultsResponseDTO uniqueness");
         Object[] queryResponse = (Object[]) query.uniqueResult();
         GtProcCalibResultsResponseDTO response = new GtProcCalibResultsResponseDTO(queryResponse);
+        logger.log(Level.INFO, "06. Finished checking GtProcCalibResultsResponseDTO uniqueness :\n"+response);
         return response;
     }
+     
+     public List<GtCalRecordFamilyDTO> getGtCalRecordFamilyList(String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT DISTINCT G2.TOOL_NUM, ");
+        sql.append( "                 G2.FREQUENCY, ");
+        sql.append( "                 G2.TOOL_NUM_REV, ");
+        sql.append( "                 G2.TOOL_FAMILY, ");
+        sql.append( "                 G3.GT_GOOD_CAL, ");
+        sql.append( "                 G3.GT_BAD_CAL, ");
+        sql.append( "                 G3.PRCNT_GOOD_FREQ, ");
+        sql.append( "                 G3.PRCNT_BAD_FREQ, ");
+        sql.append( "                 G3.MIN_FREQ, ");
+        sql.append( "                 G3.MAX_FREQ ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE  G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G2.R_STATUS = 'A'  ");
+        sql.append( " AND G2.USE_AS_FREQ_ADJ = 'T'  ");
+        sql.append( " AND G3.ACTIVATE_FREQ_ADJ = 'T'  ");
+        sql.append( " AND G3.R_STATUS = 'A' ");
+        sql.append( " AND G2.BUSINESS_UNIT = :agentOptionsBusinessUnit ");
+        sql.append( " ORDER BY G2.TOOL_FAMILY, G2.TOOL_NUM ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        List<GtCalRecordFamilyDTO> response = new ArrayList<>();
+        List<Object[]> queryResponse = query.list();
+        for(Object[] item : queryResponse) {
+            GtCalRecordFamilyDTO newRec = new GtCalRecordFamilyDTO(item);
+            response.add( newRec );
+        }
+        
+        return response;
+     }
+     
+     public long getPassQuantity(String toolNum, String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT COUNT(*) AS CNT  ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY  ");
+        sql.append( " AND G2.TOOL_NUM = :toolNum  ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND (G2.R_STATUS = 'A')  ");
+        sql.append( " AND (G2.USE_AS_FREQ_ADJ = 'T')  ");
+        sql.append( " AND (G3.ACTIVATE_FREQ_ADJ = 'T')  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G3.R_STATUS = 'A'  ");
+        sql.append( " AND (G1.CAL_PASS_FAIL = 'P')  ");
+        sql.append( " AND ((G1.CAL_ADJ_REQ = 'F') OR (G1.CAL_ADJ_REQ IS NULL)) ");
+        sql.append( " AND (G2.BUSINESS_UNIT = :agentOptionsBusinessUnit) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        Object queryResponse = query.getSingleResult();
+        long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+     }
+     
+     public long getFailQuantity(String toolNum, String agentOptionsBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT COUNT(*) AS CNT  ");
+        sql.append( " FROM GT_CAL_RECORD G1, GT_MASTER G2, GT_TOOL_FAMILY G3 ");
+        sql.append( " WHERE G1.TOOL_NUM = G2.TOOL_NUM  ");
+        sql.append( " AND G3.TOOL_FAMILY = G2.TOOL_FAMILY  ");
+        sql.append( " AND G2.TOOL_NUM = :toolNum  ");
+        sql.append( " AND G1.BUSINESS_UNIT = G2.BUSINESS_UNIT  ");
+        sql.append( " AND (G2.R_STATUS = 'A')  ");
+        sql.append( " AND (G2.USE_AS_FREQ_ADJ = 'T')  ");
+        sql.append( " AND (G3.ACTIVATE_FREQ_ADJ = 'T')  ");
+        sql.append( " AND ((G1.COMPLETE_DATE >= G2.FREQ_CHANGE_DATE) OR (G2.FREQ_CHANGE_DATE IS NULL))  ");
+        sql.append( " AND G3.R_STATUS = 'A'  ");
+        sql.append( " AND ((G1.CAL_PASS_FAIL = 'F') OR ((G1.CAL_PASS_FAIL = 'P') AND (G1.CAL_ADJ_REQ = 'T'))) ");
+        sql.append( " AND (G2.BUSINESS_UNIT = :agentOptionsBusinessUnit) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("agentOptionsBusinessUnit", agentOptionsBusinessUnit);
+        
+        Object queryResponse = query.getSingleResult();
+        long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+     }
 }

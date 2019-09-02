@@ -1,8 +1,9 @@
-// LINT_TAG 55709ED9C979FBF57917B57A27694DE62D3351B8A5B983550A9AF9663A2FAA04
+// LINT_TAG EA5983AEF24CF893115514B50495CCA19BF99DA59D5F1C36960930AEBEE0229E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -149,6 +150,9 @@ public class UserService {
 
     @Autowired
     private ShopFloorDAO shopFloorDao;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     private final AtomicLong loginSession = new AtomicLong(0);
 
@@ -517,6 +521,9 @@ public class UserService {
                 userLoginResponseDTO.setShowDashboard(userPref.showDashboard);
             }
         }
+        
+        //get message of the day list 
+        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentDBDate()));
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;

@@ -1,7 +1,9 @@
-// LINT_TAG CE450FA6792F2F351589D64EFE7E85B8904B4CC8283AFDDD95613248A9CB5F5F
+// LINT_TAG 6AB60843B203C20DE1E7A9D2CDB9030E7838B7320CD5FCFB36D354208DC8E949
 package com.tiptech.tipqadatamodel.domain;
 
-public class TcmPwadmin extends DomainBase {
+import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
+
+public class TcmPwadmin extends DomainBase implements Pwadmin {
 
     private String securityGroup;
     private String businessUnit;
@@ -12,8 +14,8 @@ public class TcmPwadmin extends DomainBase {
     private String allowPreReleaseCheckOut;
     private String allowInventoryItemSplit;
     private String allowTransAllocLabWork;
-//    private String allowEntryShelflifeExpdate;
-//    private String allowEntryRemRoomMins;
+    private String allowEntryShelflifeExpdate;
+    private String allowEntryRemRoomMins;
 
     public TcmPwadmin() {
     }
@@ -105,21 +107,23 @@ public class TcmPwadmin extends DomainBase {
         this.allowTransAllocLabWork = allowTransAllocLabWork;
     }
 
-//    public String getAllowEntryRemRoomMins() {
-//        return allowEntryRemRoomMins;
-//    }
-//
-//    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
-//        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
-//    }
+    public String getAllowEntryShelflifeExpdate() {
+        return allowEntryShelflifeExpdate;
+    }
 
-//    public String getAllowEntryShelflifeExpdate() {
-//        return allowEntryShelflifeExpdate;
-//    }
-//
-//    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
-//        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
-//    }
+    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
+        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
+    }
+
+    public String getAllowEntryRemRoomMins() {
+        return allowEntryRemRoomMins;
+    }
+
+    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
+        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+    }
+
+  
     
     
 
