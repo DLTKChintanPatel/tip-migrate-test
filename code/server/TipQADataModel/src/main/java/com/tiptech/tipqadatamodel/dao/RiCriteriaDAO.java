@@ -1,4 +1,4 @@
-// LINT_TAG B2AA7854CB0C3B73ECFA77EADA30D457EFCD05A466F931AB3740E584C2996B08
+// LINT_TAG 3DE76FAA10F6BE061CF1EC87AC36BD1277999E1A791F28FB4582D337D6F2BEBF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -112,7 +112,7 @@ public class RiCriteriaDAO extends BaseDAO{
     }
     
     public List<RiCriteria> getRiSpecificCriteriaList(String critCode, Date revisedDateFrom, Date revisedDateTo, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String poNumber, Long poLine, String customer, String rStatus,
-            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList){
+            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId){
         List<RiCriteria> responseList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -135,6 +135,14 @@ public class RiCriteriaDAO extends BaseDAO{
                     predicates.add(builder.like(root.<String>get("partNumber"), partNumber));
                 } else {
                     predicates.add(builder.equal(root.get("partNumber"), partNumber));
+                }
+            }
+            
+            if (!isNullorEmpty(machineDataDeviceId)) {
+                if (machineDataDeviceId.contains("%") || machineDataDeviceId.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("machineDataDeviceId"), machineDataDeviceId));
+                } else {
+                    predicates.add(builder.equal(root.get("machineDataDeviceId"), machineDataDeviceId));
                 }
             }
             

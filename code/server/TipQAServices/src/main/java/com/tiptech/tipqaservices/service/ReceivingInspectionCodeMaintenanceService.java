@@ -1,4 +1,4 @@
-// LINT_TAG EA6AC2857F48FB46856CC042A0759E4DD203B1076D126DC61F1F52795C0ABFA6
+// LINT_TAG C88211E2721BF5D42882B943A9D2E10F171B8583B04F19D15EB8DEE5AAD971CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +425,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList));
+            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     
@@ -638,7 +638,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
         List<String> businessUnitList =  new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        List<RiCriteria> historyList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), null, null, null, null, null, null, null, null, null, null, null, null, null, null, businessUnitList);
+        List<RiCriteria> historyList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), null, null, null, null, null, null, null, null, null, null, null, null, null, null, businessUnitList, null);
         historyList.sort(Comparator.comparingLong(RiCriteria::getCritRev));
         response.setRiSpecCritList(historyList);
 //        riCriteriaDAO.getRiSpecificCrit(request.getCritCode(),null, null, null, null, null, null, null, new Long(0), request.getBusinessUnit());

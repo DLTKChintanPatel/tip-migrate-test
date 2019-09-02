@@ -1,4 +1,4 @@
-// LINT_TAG 3457763EA7643F28EB6CA802CBD6275D596C5FE51B65D3BCFB2A37E5D59A3974
+// LINT_TAG C2EDF43E5962404581AE55C8BAAF72345325BC33062A096CC61E1E084A7CA4F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2603,7 +2603,7 @@ public class ReceivingInspectionService {
         boolean duplicateFound = false;
         if(request.getRiCritList() != null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(RiCriteria riCritRecord: request.getRiCritList()){
-                List<RiCriteria> critList = riCriteriaDAO.getRiSpecificCriteriaList(riCritRecord.getCritCode(), riCritRecord.getCritDate(), riCritRecord.getDateExpires(), riCritRecord.getPartNumber(), riCritRecord.getPartRevision(), riCritRecord.getSupplier(), riCritRecord.getSiteCode(), riCritRecord.getManufacturer(), riCritRecord.getPoNumber(), riCritRecord.getPoLine(), riCritRecord.getCustomerNumber(), "", "", "", "", buList);
+                List<RiCriteria> critList = riCriteriaDAO.getRiSpecificCriteriaList(riCritRecord.getCritCode(), riCritRecord.getCritDate(), riCritRecord.getDateExpires(), riCritRecord.getPartNumber(), riCritRecord.getPartRevision(), riCritRecord.getSupplier(), riCritRecord.getSiteCode(), riCritRecord.getManufacturer(), riCritRecord.getPoNumber(), riCritRecord.getPoLine(), riCritRecord.getCustomerNumber(), "", "", "", "", buList, riCritRecord.getMachineDataDeviceId());
                 if(!isNull(critList) &&  critList.size() > 0){
                     riCritRecord.setError("T");
                     duplicateFound = true;
@@ -5026,7 +5026,7 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiCriteria> critList = new ArrayList<>();
-        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits);
+        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits, null);
         response.setRiCriteriaRecords(critList);
         return response;
     }

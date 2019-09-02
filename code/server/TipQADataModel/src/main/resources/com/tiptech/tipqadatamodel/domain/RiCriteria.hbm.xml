@@ -368,5 +368,16 @@
         <comment>Minimum decimal precision supported</comment>
       </column>
     </property>
+    <property name="machineCapable" type="string">
+      <column length="1" name="MACHINE_CAPABLE"/>
+    </property>
+    <property name="machineDataRetrievalMethod" type="string">
+      <column length="1" name="MACHINE_DATA_RETRIEVAL_METHOD">
+        <comment>Retrieval Method: Radio button value where S means Static, P means Polling, A means Auto-accept</comment>
+      </column>
+    </property>
+    <property name="machineDataDeviceId" type="string">
+      <column length="40" name="MACHINE_DATA_DEVICE_ID"/>
+    </property>
   </class>
 </hibernate-mapping>
