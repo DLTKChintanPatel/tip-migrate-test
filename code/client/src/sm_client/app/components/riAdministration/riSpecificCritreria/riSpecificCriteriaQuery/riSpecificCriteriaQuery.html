@@ -40,6 +40,10 @@
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_LINE_NUMBER }}</label>
                 <input type="number" ng-model="vm.domain.queryObject.poLine" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
+            <div class=" equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEVICE_ID }}</label>
+                <input type="text" ng-model="vm.domain.queryObject.machineDataDeviceId" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">

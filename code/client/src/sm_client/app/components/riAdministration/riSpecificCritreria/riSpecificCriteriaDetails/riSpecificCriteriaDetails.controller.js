@@ -1,4 +1,4 @@
-// LINT_TAG F1DBAA943BB80A5A95625138C2432E744A4C86EE256CE05ECD6A23CF27293EB9
+// LINT_TAG 803007ADCB2EEB79FAFAA34A296338486EB0E02319EEA60ABED417C79628A85E
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -842,6 +842,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         this.critRecord.dateExpires = null;
+        this.critRecord.machineCapable = "F";
+        this.critRecord.machineDataRetrievalMethod = "S";
         this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
