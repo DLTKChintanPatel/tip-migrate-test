@@ -1,4 +1,4 @@
-// LINT_TAG 67CDA75C869C90A603AC219A6A3185A17BBFBE7E9CA568479F3F422DB290339
+// LINT_TAG 43D816FB7705F86850ABEDA17FC1E245BB0DE2FF9D217CA7658F9EBAB26005AE
 'use strict';
 
 class Enums {
@@ -1139,6 +1139,9 @@ class Enums {
         this.PURCHASING_DETAILS_FOR_NC_CONTAINER = "purchasingDetailGridContainer";
         this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2 = "purchasingDetailGenericName2";
         this.PURCHASING_DETAILS_FOR_NC_CONTAINER_2 = "purchasingDetailGridContainer2";
+
+        //Interface Configuration Maintenance container
+        this.GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer';
     }
 }
 
