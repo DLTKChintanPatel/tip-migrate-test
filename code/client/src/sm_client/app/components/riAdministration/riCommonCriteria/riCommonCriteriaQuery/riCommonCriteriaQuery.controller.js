@@ -1,4 +1,4 @@
-// LINT_TAG 511855C91E18987F73D851F2AF68CE45610AA60EEDF7C423BE5FB1E94F823514
+// LINT_TAG CDA7A2A4411F48097A7F699C2FD5633FC4B046930C5F2535159865DAFEC3F161
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -63,6 +63,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         this.domain.queryObject.revisedBy = "";
         this.domain.queryObject.skillLevel = "";
         this.domain.queryObject.accountabilityType = "";
+        this.domain.queryObject.machineDataDeviceId = null;
 
         // this.domain.deleteDisable = true;
         // this.domain.createNewDisable = true;
