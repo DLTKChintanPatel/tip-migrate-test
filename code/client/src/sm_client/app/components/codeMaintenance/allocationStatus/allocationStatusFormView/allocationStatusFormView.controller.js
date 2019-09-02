@@ -1,4 +1,4 @@
-// LINT_TAG 9251273C42C0FF4FE68A165980CD1166E35FB97F4747D36B62B0286DFF58EA3B
+// LINT_TAG 4802D70BD9C821F8115FFC3703551FAEED42AC170F9FC7885862F7FFAA0C7CA4
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -27,8 +27,9 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         this.allocationStatusGridData = [];
 
         this.newAllocationStatusRecord = {
-            "revisedBy":    this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
+            "revisedBy":       this.userData.loginId,
+            "businessUnit":    this.userData.businessUnit,
+            "transactionType": 'P'
         };
 
         if (this.domain.newRecord) {
