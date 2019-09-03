@@ -51,6 +51,8 @@ public class TCMInventoryStatusDTO {
     @NotBlank(message = "rStatus is required")
     private String active;
     private String dfltOpnCntnrTransVal;
+    
+    private String alwTransAllocLabWorkOnly;
 
     public TCMInventoryStatusDTO(TCMInventoryStatus e) {
         setId(e.getPk());
@@ -67,5 +69,6 @@ public class TCMInventoryStatusDTO {
         setInActive(e.getInActive());
         setActive(e.getActive());
         setDfltOpnCntnrTransVal(e.getDfltOpnCntnrTransVal());
+        setAlwTransAllocLabWorkOnly(e.getAlwTransAllocLabWorkOnly());
     }
 }

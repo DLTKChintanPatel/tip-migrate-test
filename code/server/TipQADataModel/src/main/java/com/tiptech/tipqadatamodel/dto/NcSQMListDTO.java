@@ -115,6 +115,7 @@ public class NcSQMListDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private String workCenterDesc;
+    private String businessUnit;
 
     public void setNcFailChain(String ncFailChain) {
         this.ncFailChain = ncFailChain;
@@ -681,5 +682,15 @@ public class NcSQMListDTO {
     public void setWorkCenterDesc(String workCenterDesc) {
         this.workCenterDesc = workCenterDesc;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
 
 }

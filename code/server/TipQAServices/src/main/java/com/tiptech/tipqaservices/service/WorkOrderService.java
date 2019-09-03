@@ -1,4 +1,4 @@
-// LINT_TAG 106BF25431FDBAB11FBD88CBAE1F8A27E61B24397D01524EA988A5EAEC83A1EA
+// LINT_TAG 8DBF0AEFE5358EC51513D712A9A82EFB2FB548E863C5E5D10BBCFE227BEE87EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
@@ -35,6 +36,9 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
+import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -183,6 +187,12 @@ public class WorkOrderService {
     
     @Autowired
     private GWorkOrderOperationStepsDAO woOperationStepsDAO;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private UserService userService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -1088,6 +1098,24 @@ public class WorkOrderService {
                 request.getStepOrderSub(), 
                 request.getBusinessUnit());
         
+    }
+    
+    public GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(GSerialAssignRecordsForWosRequest req) {
+        GSerialAssignRecordsForWosResponse response = new GSerialAssignRecordsForWosResponse();
+        List<String> woList = new ArrayList<>();
+        //get associated work orders
+        String parentBusinessUnit = userService.getParentBusinessUnit(req.getBusinessUnit());
+        List<NcAssocWorkOrder> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(req.getNcsn(), req.getBusinessUnit(), parentBusinessUnit);
+        for(NcAssocWorkOrder temp : multipleWo){
+            woList.add(temp.getWorkOrder());
+        }
+        //get Nonconform
+        Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(nonconform.getWorkOrder())) {
+            woList.add(nonconform.getWorkOrder());
+        }
+        response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
+        return response;
     }
     
     public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation(WorkOrderApprovalValidationRequestDTO request) {

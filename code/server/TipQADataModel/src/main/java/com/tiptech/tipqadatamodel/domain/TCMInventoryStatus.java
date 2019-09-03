@@ -24,5 +24,5 @@ public class TCMInventoryStatus extends DomainBase implements Serializable {
     private String inActive;
     private String active;
     private  String dfltOpnCntnrTransVal;
-
+    private String alwTransAllocLabWorkOnly;
 }

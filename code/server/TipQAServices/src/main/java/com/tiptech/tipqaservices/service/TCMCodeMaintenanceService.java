@@ -239,6 +239,12 @@ public class TCMCodeMaintenanceService {
         if (!dto.getInActive().isEmpty()) {
             e.setInActive(dto.getInActive());
         }
+        if (!isNullorEmpty(dto.getAlwTransAllocLabWorkOnly()) ) {
+            e.setAlwTransAllocLabWorkOnly(dto.getAlwTransAllocLabWorkOnly());
+        }
+        else{
+            e.setAlwTransAllocLabWorkOnly("F");
+        }
         
         if (!dto.getDfltOpnCntnrTransVal().isEmpty()) {
             e.setDfltOpnCntnrTransVal(dto.getDfltOpnCntnrTransVal());
@@ -369,6 +375,13 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getInActive().isEmpty()) {
             e.setInActive(dto.getInActive());
+        }
+        
+        if (!isNullorEmpty(dto.getAlwTransAllocLabWorkOnly()) ) {
+            e.setAlwTransAllocLabWorkOnly(dto.getAlwTransAllocLabWorkOnly());
+        }
+        else{
+            e.setAlwTransAllocLabWorkOnly("F");
         }
 
         e.setAuthor(userInfo.getLoginId());

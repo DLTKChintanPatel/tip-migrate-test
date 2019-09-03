@@ -1,8 +1,9 @@
-// LINT_TAG 638EA517C230829A2B82CAA170A9D53675C2646A5AC95624AD7C8CB4A36F2F21
+// LINT_TAG 29A1A104D2E93AEB5CA0D213B679A07F8EC13F909901E534ECD1510C64DE2266
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -149,6 +150,9 @@ public class UserService {
 
     @Autowired
     private ShopFloorDAO shopFloorDao;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     private final AtomicLong loginSession = new AtomicLong(0);
 
@@ -406,6 +410,7 @@ public class UserService {
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
+        userLoginResponseDTO.setShowPartCost(acIdsBum.getShowPartCost());
         if(defaultAcIdSupplierRel != null) {
             userLoginResponseDTO.setIsSupplier(true);
             userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
@@ -516,6 +521,9 @@ public class UserService {
                 userLoginResponseDTO.setShowDashboard(userPref.showDashboard);
             }
         }
+        
+        //get message of the day list 
+        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentDBDate()));
 
 //        exportLicenseService.checkAllRestricted();
         return userLoginResponseDTO;

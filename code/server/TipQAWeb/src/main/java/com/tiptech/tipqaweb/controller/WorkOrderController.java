@@ -1,4 +1,4 @@
-// LINT_TAG 5511A0204135DBB3E1675E38655CDF4BBF075F99AE79443AAE9A40E2CB9DCC6D
+// LINT_TAG 6DF7B1A9156DC5681C660B1275DFE7D44D1AC5A632CC0B058682B0497F7B05B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
@@ -479,6 +481,22 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new WorkOrderOperationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/wo/getGSerialAssignRecordsForWos", method = RequestMethod.PUT)
+    public GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(@RequestBody GSerialAssignRecordsForWosRequest request) {
+        GSerialAssignRecordsForWosResponse response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = workOrderService.getGSerialAssignRecordsForWos(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GSerialAssignRecordsForWosResponse();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

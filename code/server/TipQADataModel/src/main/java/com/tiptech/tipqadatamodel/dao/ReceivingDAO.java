@@ -1,4 +1,4 @@
-// LINT_TAG DD60618F91A9FD7BFD64826CBDAC10F453344ACE9FB636E1A7AC1121A197FB27
+// LINT_TAG 989A3A7841029343230E26C91272585E7CF1C3A83A9CE47915653B4CED068412
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -430,6 +430,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
+    @Transactional
     public void saveRiRecord(RiRecord riRecord) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveRiRecord(session, riRecord);
@@ -1381,7 +1382,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-
+        Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
@@ -1511,7 +1512,6 @@ public class ReceivingDAO extends BaseDAO {
             Long tQualLotsReq = item[79] != null ? ((BigDecimal)item[79]).longValue() : null;
             Long riRecordPk = item[91]!= null ? ((BigDecimal)item[91]).longValue() : null;
             boolean skipQualified = false;
-            Date d = dateUtils.getCurrentDBDate();
             LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
             if(useAsSkipLot != null) {
                 skipQualified = ((lotsSkipped == null && skipFrequency != null && skipFrequency.longValue() > 0)
@@ -2503,10 +2503,16 @@ public class ReceivingDAO extends BaseDAO {
         if(!isNull(request.getRiPrioritySn())) {
             sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn\n");
         }
+        if(request.isOnlyWithPartNumber()) {
+            sb.append("  AND RI_PRIORITY.PART_NUMBER IS NOT NULL\n");
+        }
+        if(request.isOnlyWithPoLineNumber()) {
+            sb.append(" AND ((RI_PRIORITY.PO_NUMBER IS NOT NULL) OR (RI_PRIORITY.LINE_NUMBER IS NOT NULL))\n");
+        }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n"
                 + "         RI_PRIORITY.PO_NUMBER,\n"
                 + "         RI_PRIORITY.LINE_NUMBER");
-
+        
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(request.getInspPriority())) {

@@ -186,6 +186,9 @@ public class TrainingManagementService {
         if(request.isIsDeleting()){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
             skillLevelRec.setRStatus("I");
+            skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
+            skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+            skillLevelRec.setWhoModified(userInfo.getLoginId());
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
         }
         else if(request.isIsUpdating() || request.isIsReactivating()){
@@ -237,9 +240,12 @@ public class TrainingManagementService {
     //            riMaster.setCritDate(dateUtils.getCurrentDBDate());
     //            riCriteria.setWhoModified(userInfo.getLoginId());
     
-            String[] excluded = {"gInspSkillLevelPk", "dateModified"};
+            String[] excluded = {"GInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
+                requestData.setRevision(skillLevelRec.getRevision() + 1);
+                requestData.setDateModified(dateUtils.getCurrentDBDate());
+                requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         
@@ -267,7 +273,7 @@ public class TrainingManagementService {
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, true);
             }
             else if(request.isIsUpdating()){
-                String[] excludedProperties = {"dateModified", "isCommentTextRevised", "isTrainingTextRevised","isAttachmentRevised","gInspSkillLevelPk","commentText","trainingText"};
+                String[] excludedProperties = {"dateModified", "isCommentTextRevised", "isTrainingTextRevised","isAttachmentRevised","GInspSkillLevelPk","commentText","trainingText"};
                 boolean canSave = (PropertyHelper.isModified(skillLevelRec, requestData, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(requestData.getIsCommentTextRevised()))  ||
                             ( !isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()) ||

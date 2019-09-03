@@ -1,3 +1,4 @@
+// LINT_TAG B79522CA1E36987730FE93A42DD6B3B860B1F5A7A18EAF7F524767D65DD60D96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAppClass;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
@@ -32,8 +34,32 @@ public class GApprovalClassDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAppClass.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
             cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        return (List<GAppClass>) cr.list();
+    }
+    
+    public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList, String rStatus, String appClass, String appDescription) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAppClass.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        if(!StringHelper.isNullorEmpty(appClass)){
+            if(appClass.contains("%") || appClass.contains("_")){
+                cr.add(Restrictions.like("appClass", appClass));
+            }else{
+                cr.add(Restrictions.eq("appClass", appClass));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(appDescription)){
+            if(appDescription.contains("%") || appDescription.contains("_")){
+                cr.add(Restrictions.like("appDescription", appDescription));
+            }else{
+                cr.add(Restrictions.eq("appDescription", appDescription));
+            }
         }
         return (List<GAppClass>) cr.list();
     }

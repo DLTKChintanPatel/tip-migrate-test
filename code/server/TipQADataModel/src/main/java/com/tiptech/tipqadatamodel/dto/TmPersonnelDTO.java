@@ -1,7 +1,11 @@
-// LINT_TAG B19E5FC812D479CCDBC2175EF4E52990C645F62E55DCC62CEB3FD3172F53CDD
+// LINT_TAG 5FAE713862EEE3DBF043738C88F4D920248C23191555D0D1F6D51B8F0CC5409A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -26,17 +30,33 @@ public class TmPersonnelDTO {
     private String email;
     private String personnelType;
     private String personnelClass;
+
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date dateHired;
+
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date dateAssigned;
+
     private String validDl;
     private String devPlanCreated;
     private String inspStampId;
     private String workCenter;
     private String assessedBy;
+
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date dateAssessed;
+
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date nextAssessmentDate;
     private long revision;
     private String whoModified;
+
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date dateModified;
     private String commentsText;
 

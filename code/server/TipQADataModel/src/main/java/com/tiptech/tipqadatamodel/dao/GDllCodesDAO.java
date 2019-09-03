@@ -1,3 +1,4 @@
+// LINT_TAG 2A0A6DCB146339113EF915D036E82754CCDCB484F9CED90B84118FD1A58538EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +7,19 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
+import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -38,5 +48,109 @@ public class GDllCodesDAO {
         cr.addOrder(Order.asc("codeId"));
         List<Object> GDllCodeList = cr.list();   
         return GDllCodeList;
+    }
+    
+    public List<GDllCodes> getFullGDllCodeList (String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GDllCodes> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+    
+    public List<GDllCodes> getChildGDllCodeList (long parentPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("parentPk"), parentPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GDllCodes> response = session.createQuery(criteria).getResultList();
+        return response;                
+    }
+    
+    public GDllCodes getParentGDllCodeRecord (long gDllCodesPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("GDllCodesPk"), gDllCodesPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GDllCodes response = session.createQuery(criteria).uniqueResult();
+        
+        return response;                
+    }
+    
+    public List<GDllCodes> checkForDuplicateGDllCodes (long gDllCodesPk, long parentPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GDllCodes> criteria = builder.createQuery(GDllCodes.class);
+        Root<GDllCodes> root = criteria.from(GDllCodes.class);
+        final List<Predicate> predicates = new ArrayList<>(1);
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("GDllCodesPk"), gDllCodesPk));
+        predicates.add(builder.equal(root.get("parentPk"), gDllCodesPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GDllCodes> response = session.createQuery(criteria).getResultList();
+        return response;                
+    }
+    
+    public List<GDllCodeTypesDTO> getGDllCodeTypes(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT GDFR.DLL_FORM_SN, GDCT.* \n"
+                + "FROM G_DLL_FORMCODE_REL GDFR, G_DLL_CODETYPES GDCT \n"
+                + "WHERE GDFR.CODETYPE_SN = GDCT.CODETYPE_SN \n"
+                + "AND GDFR.BUSINESS_UNIT = GDCT.BUSINESS_UNIT \n"
+                + "AND GDFR.BUSINESS_UNIT = :BU \n"
+                + "ORDER BY GDCT.CODE_NAME");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<GDllCodeTypesDTO> result = new ArrayList<>();
+        query.setParameter("BU", businessUnit);
+        List<Object[]> resultList = query.list();
+        for (Object[] item : resultList) {
+            GDllCodeTypesDTO record = new GDllCodeTypesDTO();
+            record.setDllFormSn(((BigDecimal)item[0]).longValue());
+            record.setCodeTypeSn(((BigDecimal)item[1]).longValue());
+            record.setCodeName((String) item[2]);
+            record.setCodeLength(((BigDecimal)item[3]).longValue());
+            record.setDescLength(((BigDecimal)item[4]).longValue());
+            record.setBusinessUnit((String) item[5]);
+            record.setgDllCodeTypesPk(((BigDecimal)item[6]).longValue());
+            result.add(record);
+        }
+        return result;   
+    }
+    
+    public Boolean saveGDllCodesData(GDllCodes gDllCodeRecord) throws Exception{
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gDllCodeRecord);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4703AF26B92F7B6A2B7B0A9257301BF82107DB2BEAB3BB4FD67AD1BA2294EE09
+// LINT_TAG 7EFEBD104DC58194D1521196DB5630B6F935933B8706C28F461CDB46E6E8852A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,6 +292,7 @@ public class GEscalationDocumentService {
         attachUpdateReq.setStoreDoc( "T" );
         attachUpdateReq.setModuleType( req.getModuleType() );
         attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
+        attachUpdateReq.setLoginId(userInfo.getLoginId());
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );

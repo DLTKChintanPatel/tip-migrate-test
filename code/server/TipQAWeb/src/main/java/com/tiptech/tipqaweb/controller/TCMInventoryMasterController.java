@@ -38,6 +38,8 @@ import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
@@ -408,6 +410,21 @@ public class TCMInventoryMasterController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/massUpdateInventoryList", method = RequestMethod.PUT)
+    public TCMInventoryMassUpdateResponseDTO massUpdateInventoryList(@RequestBody TCMInventoryMassUpdateRequestDTO req) {
+        TCMInventoryMassUpdateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.massUpdateInventory(req);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventoryMassUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

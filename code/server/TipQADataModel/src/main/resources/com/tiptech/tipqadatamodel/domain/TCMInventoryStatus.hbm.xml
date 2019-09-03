@@ -51,5 +51,8 @@
         <property name="dfltOpnCntnrTransVal" type="string">
             <column name="DFLT_OPN_CNTNR_TRNCTN" length="1" not-null="true"/>
         </property>
+        <property name="alwTransAllocLabWorkOnly" type="string">
+            <column name="ALW_TRANS_ALLOC_LAB_WORK_ONLY" length="1" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>

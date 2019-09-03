@@ -1,10 +1,12 @@
-// LINT_TAG 19D4182110996FEC78D4E6CD9C84DDFBB1BFE6F76F180F4D1F211E12592967D3
+// LINT_TAG C45241511D0906F1817DEC731CFBC05FB75F36ED51731136626AE8FB96037B70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -28,6 +30,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -342,6 +348,30 @@ public class SupplierMasterDAO {
            response.add(supplier);
         }
         
+        return response;
+    }
+    
+    public List<GVendorSites> getSiteDetailsList(String businessUnit, String vNumber, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSiteDetailsList(session, businessUnit, vNumber, rStatus);
+    }
+    
+    public List<GVendorSites> getSiteDetailsList(Session session, String businessUnit, String vNumber, String rStatus) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GVendorSites> criteria = builder.createQuery(GVendorSites.class);
+        Root<GVendorSites> root = criteria.from(GVendorSites.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("VNumber"), vNumber));
+        predicates.add(builder.equal(root.get("RStatus"), rStatus));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("siteCode")));
+
+        List<GVendorSites> response = session.createQuery(criteria).getResultList();
         return response;
     }
     

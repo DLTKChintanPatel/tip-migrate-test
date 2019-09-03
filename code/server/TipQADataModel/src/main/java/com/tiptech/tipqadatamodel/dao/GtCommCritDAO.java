@@ -1,4 +1,4 @@
-// LINT_TAG 9A771CDC172CC02F9B88E939FFC0CBF62DEBE2494CE821335A7AEF4B58DE15AD
+// LINT_TAG FA48B1C48E240AD7272BC729D7FBFDC65616231EC4A17DEBD2C785A75009E1B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -30,6 +31,9 @@ import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  *
@@ -39,6 +43,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GtCommCritDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger(GtCommCritDAO.class);	
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -337,7 +343,9 @@ public class GtCommCritDAO extends BaseDAO {
             return null;
 
         }*/
+        logger.log(Level.INFO, "29. About to check GtCommCritHist uniqueness");
         GtCommCritHist commCrit = (GtCommCritHist) cr.uniqueResult();
+        logger.log(Level.INFO, "30. Finished checking GtCommCritHist uniqueness :\n"+commCrit);
         return commCrit;
     }
     
@@ -348,7 +356,9 @@ public class GtCommCritDAO extends BaseDAO {
         cr.add(Restrictions.eq("critCode", critCode));
         cr.addOrder(Order.desc("critRev"));
         cr.setMaxResults(1);
+        logger.log(Level.INFO, "31. About to check GtCommCritHist uniqueness for BU list : "+Arrays.toString(businessUnitList.toArray()));
         GtCommCritHist commCrit = (GtCommCritHist) cr.uniqueResult();
+        logger.log(Level.INFO, "32. Finished checking GtCommCritHist uniqueness :\n"+commCrit);
         return commCrit;
     }
 
@@ -358,11 +368,13 @@ public class GtCommCritDAO extends BaseDAO {
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
+        logger.log(Level.INFO, "33. About to check GtCommCrit uniqueness for BU list : "+Arrays.toString(businessUnits.toArray()));
         GtCommCrit response = (GtCommCrit) cr.uniqueResult();
+        logger.log(Level.INFO, "34. Finished checking GtCommCrit uniqueness :\n"+response);
         return response;
     }
 
-    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord, List<GtCritRequiredTools> reqToolsList) throws Exception {
+    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord, List<GtCritRequiredTools> reqToolsList, long memoHistMtsn) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
@@ -383,6 +395,7 @@ public class GtCommCritDAO extends BaseDAO {
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
             copyProperties(gtCommCrit, gtCommCritHist, excluded);
+            gtCommCritHist.setInstMtsn(memoHistMtsn);
             session.save(gtCommCritHist);
             for(GtCritRequiredTools item: reqToolsList){
                 item.setCritCode(gtCommCrit.getCritCode());

@@ -1,4 +1,4 @@
-// LINT_TAG 97D057E18EF142EF559959D4F935CCAFB41DDB1CEF3B0A6600D8CE1C9E61438E
+// LINT_TAG B9D99E77FF97749B0B4DECAC2CCA47BB4F871E2A69C7BE6C68E65ADD65340303
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -299,11 +300,25 @@ public class GtMasterDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("RStatus", "A"));
-
+        
+        logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
         return gtMaster;
     }
      
+    public GtMaster getGtMaster(String businessUnit, String toolNum, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMaster.class);
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("RStatus", rStatus));
+        logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
+        GtMaster gtMaster = (GtMaster) cr.uniqueResult();
+        logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);
+        return gtMaster;
+    }
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
@@ -314,11 +329,10 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction transaction = null;
         try {
-            transaction = session.beginTransaction();
             List<GtMaster> selectedGtMasters = request.getSelectedGtMasters();
             for (GtMaster gtMaster : selectedGtMasters) {
-                GtMaster gtMasterData = gtMaster = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
-                
+                transaction = session.beginTransaction();
+                GtMaster gtMasterData = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
                 if(request.isOwningContractClean()){
                     gtMasterData.setOwningContract("");
                 }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
@@ -354,15 +368,13 @@ public class GtMasterDAO extends BaseDAO {
                 gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
                 gtMasterData.setWhoModified(revisedBy);
                 gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
-                GtMasterHist gtMasterHist = new GtMasterHist();
-                PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
-                gtMasterHist.setGtMasterHistPk(0);
-
                 session.update(gtMasterData);
+                GtMasterHist gtMasterHist = new GtMasterHist();
+                PropertyHelper.copyProperties(gtMasterData, gtMasterHist);
+                gtMasterHist.setGtMasterHistPk(0);
                 session.save(gtMasterHist);
+                transaction.commit();
             }
-
-            transaction.commit();
             session.close();
             isSuccess = true;
         } catch (Exception e) {
@@ -386,9 +398,8 @@ public class GtMasterDAO extends BaseDAO {
         } else {
             session.update(gtMaster);
         }
-        String[] excluded = {"gtMasterPk"};
         GtMasterHist gtMasterHist = new GtMasterHist();
-        PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
+        PropertyHelper.copyProperties(gtMaster, gtMasterHist);
         session.save(gtMasterHist);
     }
     
@@ -1409,9 +1420,10 @@ public class GtMasterDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("gtsn", gtsn);
         query.setParameter("toolNum", toolNum);
-
+        logger.log(Level.INFO, "05. About to check GtProcCalibResultsResponseDTO uniqueness");
         Object[] queryResponse = (Object[]) query.uniqueResult();
         GtProcCalibResultsResponseDTO response = new GtProcCalibResultsResponseDTO(queryResponse);
+        logger.log(Level.INFO, "06. Finished checking GtProcCalibResultsResponseDTO uniqueness :\n"+response);
         return response;
     }
 }

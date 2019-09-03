@@ -1,4 +1,4 @@
-// LINT_TAG 4374129FD98205E5C711722F8DE515DC2064A761F2246A424D3D6F97F10C6D6B
+// LINT_TAG 6DF55458D84285891CC87ACAFEE1DDF026F37A27A68252D77368100B85C07419
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,8 @@ public class QueryDAO {
             sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
             sb.append( "COALESCE(Q_TYPE_QUICKFIELD.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
             sb.append( "Q_TYPE_QUICKFIELD.MRU_NAME, \n" );
-            sb.append( "Q_TYPE_QUICKFIELD.MODAL_NAME \n" );
+            sb.append( "Q_TYPE_QUICKFIELD.MODAL_NAME, \n" );
+            sb.append( "Q_FIELD.FORCE_UPPER \n" );
             sb.append( "FROM Q_FIELD \n" );
             sb.append( "INNER JOIN Q_TYPE_QUICKFIELD ON Q_TYPE_QUICKFIELD.Q_FIELD_ID = Q_FIELD.ID \n" );
             sb.append( "WHERE Q_TYPE_QUICKFIELD.Q_TYPE = :qtype \n" );
@@ -147,6 +148,7 @@ public class QueryDAO {
                 dto.setqOpGroupName( (String) item[2] );
                 dto.setMruName( (String) item[3] );
                 dto.setModalName( (String) item[4] );
+                dto.setForceUpper( "T".equals((String) item[5]) );
                 
                 response.add( dto );
             }
@@ -193,7 +195,8 @@ public class QueryDAO {
             sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
             sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
             sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
-            sb.append( "Q_TYPE_FIELDS.MODAL_NAME \n" );
+            sb.append( "Q_TYPE_FIELDS.MODAL_NAME, \n" );
+            sb.append( "Q_FIELD.FORCE_UPPER \n" );
             sb.append( "FROM Q_FIELD \n" );
             sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
             sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
@@ -214,6 +217,7 @@ public class QueryDAO {
                 dto.setqOpGroupName( (String) item[3] );
                 dto.setMruName( (String) item[4] );
                 dto.setModalName( (String) item[5] );
+                dto.setForceUpper( "T".equals((String) item[6]) );
                 
                 response.add( dto );
             }

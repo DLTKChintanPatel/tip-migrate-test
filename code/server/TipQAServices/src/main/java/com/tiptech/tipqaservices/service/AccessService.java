@@ -380,6 +380,9 @@ public class AccessService {
             pwadmin.setConditionalFormattingAllowance(0);
             pwadmin.setSecurityGroup(request.getSecurityGroup());
             pwadmin.setBusinessUnit(request.getBusinessUnit());
+            pwadmin.setAllowTransAllocLabWork("F");
+            pwadmin.setAllowEntryRemRoomMins("F");
+            pwadmin.setAllowEntryShelflifeExpdate("F");
             pwadmin.setTcmPwadminPk(0);
         }
         response.setTcmPwadmin(pwadmin);

@@ -1,4 +1,4 @@
-// LINT_TAG DD2CBAE7FDCC642D744A9DCFCD641BC011119F65CF10669913DD9E21822C1B3B
+// LINT_TAG 96809AABBFD91C0631B95C9D69B60E05BAB95A4AC931682EB62EBC8ECB1CD3F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,7 @@ import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1370,7 +1371,7 @@ public class CorrectiveActionController {
     
     @RequestMapping(value = "/linkedDocument/getCaLinkedDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
-    CaLinkedDocumentListResponseDTO reverseCa(@RequestBody CaLinkedDocumentListRequestDTO req) {
+    CaLinkedDocumentListResponseDTO getCaLinkedDocumentList(@RequestBody CaLinkedDocumentListRequestDTO req) {
         CaLinkedDocumentListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -1442,6 +1443,32 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             response = new CaClsLetterResponseDTO();
             //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCa6MPopupData", method = RequestMethod.PUT)
+    public @ResponseBody Ca6MPopupDataDTO getCa6MPopupData(@RequestBody CaClsLetterRequestDTO req) {
+        Ca6MPopupDataDTO response = null;
+        try {
+            response = correctiveActionService.getCa6MPopupData(req);
+        } catch (Exception e) {
+            response = new Ca6MPopupDataDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/saveCa6MPopupData", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO saveCa6MPopupData(@RequestBody Ca6MPopupDataDTO req) {
+        BaseDTO response = null;
+        try {
+            response = correctiveActionService.saveCa6MPopupData(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
         return response;

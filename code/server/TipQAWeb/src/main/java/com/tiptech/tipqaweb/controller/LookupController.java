@@ -1,4 +1,4 @@
-// LINT_TAG C864B4876D372886009F55EC80E5175C777C2BE3D34E0E358B6A7168D72A06C4
+// LINT_TAG C25FAABC906FEA61F3280D814B1FEDC79401088B442AF221BE44089C3177564A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
@@ -60,8 +62,8 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
@@ -828,16 +830,16 @@ public class LookupController {
         return response;
     }
     
-    @RequestMapping(value = "/find/dmTemplates", method = RequestMethod.PUT)
-    public ListDMTemplatesResponseDTO findDMTemplates(@RequestBody ListDMTemplatesRequestDTO req) {
-        ListDMTemplatesResponseDTO response = null;
+    @RequestMapping(value = "/find/dmDocuments", method = RequestMethod.PUT)
+    public ListDMDocumentsResponseDTO findDMDocuments(@RequestBody ListDMDocumentsRequestDTO req) {
+        ListDMDocumentsResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = lookupService.findDMTemplates(req);
+                response = lookupService.findDMDocuments(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new ListDMTemplatesResponseDTO();
+            response = new ListDMDocumentsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1191,6 +1193,21 @@ public class LookupController {
             response = new GetGWorkOrderOperationStepsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/findSurveyApprovalList", method = RequestMethod.PUT)
+    public FindFormSurveyApprovalListResponseDTO findSurveyApprovalList(@RequestBody FindFormSurveyApprovalListRequestDTO request) {
+        FindFormSurveyApprovalListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.findSurveyApprovalList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormSurveyApprovalListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

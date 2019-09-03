@@ -1,4 +1,4 @@
-// LINT_TAG 8C68E85E53AC6BBEF3462E8594B1C7B526D68FF2A1FBB3935D9FD50F7E6AD1AA
+// LINT_TAG 932A4F7C732C3F0397EA10495E671BF489632A73994B9193489535C8A5946B5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import org.apache.logging.log4j.Level;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -35,8 +36,9 @@ public class GtCalRecordDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtCalRecord.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("gtsn", gtsn));
-
+        logger.log(Level.INFO, "07. About to check GtCalRecord uniqueness");
         GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        logger.log(Level.INFO, "08. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     
@@ -47,7 +49,9 @@ public class GtCalRecordDAO extends BaseDAO{
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Restrictions.eq("calType", "P"));
         cr.add(Restrictions.isNull("completeDate"));
+        logger.log(Level.INFO, "09. About to check GtCalRecord uniqueness");
         GtCalRecord gtMaster = (GtCalRecord) cr.uniqueResult();
+        logger.log(Level.INFO, "10. Finished checking GtCalRecord uniqueness :\n"+gtMaster);
         return gtMaster;
     }
     

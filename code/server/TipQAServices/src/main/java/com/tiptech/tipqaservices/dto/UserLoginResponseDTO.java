@@ -1,6 +1,7 @@
-// LINT_TAG A3C48F4173E0747FEEB73B919C908EA6F2EA78FBD482B9EEE16B7102A254462C
+// LINT_TAG 5B022476D41BC7C6640BBE060473A862786E9B8177FAEA5B461E6A06578BE160
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import java.util.List;
@@ -55,6 +56,8 @@ public class UserLoginResponseDTO extends BaseDTO {
     private LicenseResponseDTO licenseInfo;
     private List<GSetupModule> clientModuleList;
     private String supervisor;
+    private String showPartCost;
+    private List<GMotd> motdList;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -385,8 +388,24 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setSupervisor(String supervisor) {
         this.supervisor = supervisor;
     }
+
+    public String getShowPartCost() {
+        return showPartCost;
+    }
+
+    public void setShowPartCost(String showPartCost) {
+        this.showPartCost = showPartCost;
+    }
+
+    public List<GMotd> getMotdList() {
+        return motdList;
+    }
+
+    public void setMotdList(List<GMotd> motdList) {
+        this.motdList = motdList;
+    }
     
-  
+    
     @Override
     public String toString() {
         StringBuilder strBu = new StringBuilder(100)

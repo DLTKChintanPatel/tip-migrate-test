@@ -1,4 +1,4 @@
-// LINT_TAG 1C2A17BA99BCAA4F0BCF9CB9F27F3F5E743B223421B2DD643CE2D5E4B609ACAD
+// LINT_TAG 8C88DFDDC11D1CD143472FE209F291A250CBAE69B1A51B68D09B5ABA501B113C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
+import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -27,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingSubgroupDTO;
@@ -703,7 +706,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }
@@ -960,6 +963,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria ca = session.createCriteria(CalineD.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
+        ca.addOrder(Order.asc("caLetter"));
         List<CalineD> calineDList = (List<CalineD>) ca.list();
         return calineDList;
     }
@@ -2975,5 +2979,126 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return response;
+    }
+    
+    public Ca6MPopup getCa6MPopupData(long casn, String businessUnit, String caLetter){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(Ca6MPopup.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        Ca6MPopup response = (Ca6MPopup) ca.uniqueResult();
+        return response;
+    }
+    
+    public List<Ca6MPopupDTO> getCa6MPopupCodes(List<String> businessUnitList, Long ca6MPopupPk){
+        List<Ca6MPopupDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append("Select GDC.*, "
+                + "CASE when exists(select G_DLL_CODES_PK FROM CA_6M_POPUP_CODES_REL where CA_6M_POPUP_PK = :ca6MPopupPk and G_DLL_CODES_PK = GDC.G_DLL_CODES_PK) THEN 'T' ELSE 'F' END as SELECTED, "
+                + "'F' as UPDATED, 'F' as VISIBLE, "
+                + "CASE when exists(select G_DLL_CODES_PK FROM G_DLL_CODES where PARENT_PK = GDC.G_DLL_CODES_PK) THEN 'F' ELSE 'T' END as CANSELECT \n"
+                + "From G_DLL_CODES GDC "
+                + "Where BUSINESS_UNIT IN :businessUnitList \n"
+                + "And CODETYPE_SN In \n"
+                + "(Select CODETYPE_SN \n"
+                + "From G_DLL_FORMCODE_REL \n"
+                + "Where DLL_FORM_SN = 81 \n"
+                + "And BUSINESS_UNIT = GDC.BUSINESS_UNIT) ");
+                
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("ca6MPopupPk", ca6MPopupPk);
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            Ca6MPopupDTO dto = new Ca6MPopupDTO();
+            dto.setCodetypeSn(((BigDecimal) item[0]).longValueExact());
+            dto.setCodeId((String) item[1] );
+            dto.setCodeDesc((String) item[2] );
+            dto.setrStatus((String) item[3] );
+            dto.setIsDefault((String) item[4] );
+            dto.setBusinessUnit((String) item[5] );
+            dto.setLoginid((String) item[6] );
+            dto.setgDllCodesPk(((BigDecimal) item[7]).longValueExact());
+            dto.setParentPk(((BigDecimal) item[8]).longValueExact());
+            dto.setSelected(String.valueOf(item[9]));
+            dto.setUpdated(String.valueOf(item[10]));
+            dto.setVisible(String.valueOf(item[11]));
+            dto.setCanSelect(String.valueOf(item[12]));
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public Boolean saveCa6MPopupData(Ca6MPopup ca6MPopupRecord) throws Exception{
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(ca6MPopupRecord);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public Boolean saveCa6MPopupCodesRel(Ca6MPopupCodesRel popupCodeRel) throws Exception{
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(popupCodeRel);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public Boolean deleteCa6MPopupCodesRel(Ca6MPopupCodesRel popupCodeRel) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(popupCodeRel);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
 }

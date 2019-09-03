@@ -1,7 +1,9 @@
-// LINT_TAG 5D275C830794532E8BDCBFB2CBD118A59D044D8A8CBB8073D29B4171C6696E01
+// LINT_TAG 135BC0358A14D23D5FA80A58343238B5D2EF9D6B044099C7D6B110304083E508
 package com.tiptech.tipqadatamodel.domain;
 
-public class TcmPwadmin extends DomainBase {
+import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
+
+public class TcmPwadmin extends DomainBase implements Pwadmin {
 
     private String securityGroup;
     private String businessUnit;
@@ -11,7 +13,9 @@ public class TcmPwadmin extends DomainBase {
     private String allowInventoryRequalification;
     private String allowPreReleaseCheckOut;
     private String allowInventoryItemSplit;
-//    private String allowTransAllocLabWork;
+    private String allowTransAllocLabWork;
+    private String allowEntryShelflifeExpdate;
+    private String allowEntryRemRoomMins;
 
     public TcmPwadmin() {
     }
@@ -95,13 +99,31 @@ public class TcmPwadmin extends DomainBase {
         this.allowInventoryItemSplit = allowInventoryItemSplit;
     }
 
-//    public String getAllowTransAllocLabWork() {
-//        return allowTransAllocLabWork;
-//    }
-//
-//    public void setAllowTransAllocLabWork(String allowTransAllocLabWork) {
-//        this.allowTransAllocLabWork = allowTransAllocLabWork;
-//    }
+    public String getAllowTransAllocLabWork() {
+        return allowTransAllocLabWork;
+    }
+
+    public void setAllowTransAllocLabWork(String allowTransAllocLabWork) {
+        this.allowTransAllocLabWork = allowTransAllocLabWork;
+    }
+
+    public String getAllowEntryShelflifeExpdate() {
+        return allowEntryShelflifeExpdate;
+    }
+
+    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
+        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
+    }
+
+    public String getAllowEntryRemRoomMins() {
+        return allowEntryRemRoomMins;
+    }
+
+    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
+        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+    }
+
+  
     
     
 

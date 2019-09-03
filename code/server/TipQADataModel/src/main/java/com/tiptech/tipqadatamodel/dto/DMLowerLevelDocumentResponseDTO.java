@@ -1,3 +1,4 @@
+// LINT_TAG 9ACC906D3D95F4FA05F24767EE0C1220C0D8BDDCD4A01E158EF4ECE5C91E5360
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,7 +74,7 @@ public class DMLowerLevelDocumentResponseDTO {
         this.reasonModified = (String) queryResult[7];
         this.childUseGroup = ((BigDecimal)queryResult[8]).longValue();
         this.ownedByParent  = (String) queryResult[9];
-        this.dmrsn = ((BigDecimal)queryResult[10]).longValue();
+        this.dmrsn = (BigDecimal)queryResult[10] == null ? 0 : ((BigDecimal)queryResult[10]).longValue();
         this.dateReleased = (Date) queryResult[11];
         this.docSuperseded = (String) queryResult[12];
         this.revSupersedesPreRev = (String) queryResult[13];
@@ -83,7 +84,7 @@ public class DMLowerLevelDocumentResponseDTO {
         this.documentRevision = (String) queryResult[17];
         this.docRevIndex = (String) queryResult[18];
         this.documentIdentifier = (String) queryResult[19];
-        this.ncsn = ((BigDecimal)queryResult[20]).longValue();
+        this.ncsn = (BigDecimal)queryResult[20] == null ? 0 : ((BigDecimal)queryResult[20]).longValue();
         this.documentStoredAs = (String) queryResult[21];
         this.alwViewObsDoc = (String) queryResult[22];
         this.alwViewSupersededDoc = (String) queryResult[23];

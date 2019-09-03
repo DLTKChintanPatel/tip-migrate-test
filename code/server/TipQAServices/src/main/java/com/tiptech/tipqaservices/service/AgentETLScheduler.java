@@ -1,4 +1,4 @@
-// LINT_TAG A3C7B841A1876BFCAB5086DE52B90C9BF97E3026FF5B0FFADBBC6583EDB121C5
+// LINT_TAG 39B65A459E7987B8660670A42C2A46E78FE037AC20A798C33274E6268FE16AB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Service;
-
-//import java.util.Objects;
+import java.util.Objects;
 
 /**
  * @author mob
@@ -41,21 +40,21 @@ public class AgentETLScheduler implements Runnable {
 
     @Override
     public void run() {
-//        String debugStr = "Thread: " + Thread.currentThread().getName();
-//
-//        if (!Objects.isNull(this.agentInfo)) {
-//            debugStr = debugStr.concat(String.format(" - Host - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
-//        }
-//
-//        logger.debug(debugStr);
-//
-//        try {
-//            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)) {
-//                erpToTipQaService.processAgent(agentRequest, agentInfo);
-//            }
-//        } catch (Exception ex) {
-//            logger.error(AgentETLScheduler.class.getName() + ": " + ex);
-//        }
+        String debugStr = "Thread: " + Thread.currentThread().getName();
+
+        if (!Objects.isNull(this.agentInfo)) {
+            debugStr = debugStr.concat(String.format(" - Host - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
+        }
+
+        logger.debug(debugStr);
+
+        try {
+            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)) {
+                erpToTipQaService.processAgent(agentRequest, agentInfo);
+            }
+        } catch (Exception ex) {
+            logger.error(AgentETLScheduler.class.getName() + ": " + ex);
+        }
     }
 
 

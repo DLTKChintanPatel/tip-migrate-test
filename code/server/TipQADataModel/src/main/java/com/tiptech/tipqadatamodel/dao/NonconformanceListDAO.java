@@ -562,7 +562,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.OPERATION_CODE, \n");
             sql.append("NONCONFORM.STEP_ORDER, \n");
             sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
-            sql.append("G_WORK_CENTER.WC_DESC \n");
+            sql.append("G_WORK_CENTER.WC_DESC, \n");
+            sql.append("NONCONFORM.BUSINESS_UNIT \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -715,11 +716,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setStepOrder(item[68] != null ? ((BigDecimal) item[68]).longValue() : null);
                 ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
                 ncRecord.setWorkCenterDesc((String) item[70]);
+                ncRecord.setBusinessUnit((String) item[71]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 70;
+                    int i = 71;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
