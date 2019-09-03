@@ -1,4 +1,4 @@
-// LINT_TAG 95B8320442F6B69AC2196813C18BE6C9F14DCA9037606C74FED57659C224D1FA
+// LINT_TAG 16D0ED4DC5B86BB7B9A044D2E47774534EC95E1FDDACA02A8F4F1798C5816C3C
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -20,6 +20,7 @@ public class IMInventoryTransactionRecordDTO {
     private String businessUnit;
     private Long shelfLifeWarningDays;
     private Date shelfLifeWipExpirationDate;
+    private Long coolerLifeWarningMinutes;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -40,6 +41,8 @@ public class IMInventoryTransactionRecordDTO {
         this.shelfLifeWarningDays = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.shelfLifeWipExpirationDate = (Date) element[i++];
+        this.coolerLifeWarningMinutes = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
         if(forWorkOrder){
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
@@ -165,6 +168,13 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 
 }

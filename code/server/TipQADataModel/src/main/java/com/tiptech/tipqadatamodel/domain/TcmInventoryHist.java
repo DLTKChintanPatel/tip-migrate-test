@@ -1,4 +1,4 @@
-// LINT_TAG BC866FEE817373401E71EFBBEED4A4E2FDA3440208854682930C31EDDEA5B2ED
+// LINT_TAG 7B866F011E8F4FA2DE6ABF6C0B9EFC661F87EB6A73CE5F61DC7D5DCC4D0C72E3
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -48,6 +48,18 @@ public class TcmInventoryHist extends DomainBase {
     private String workOrder;
     private String containerOpened;
     private Date dateContainerOpened;
+    private String partNumber;
+    private String partBuyer;
+    private String partPlanner;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    private String mslLevel;
+    private String msdsNumber;
+    private Long shelfLifeDaysWip;
+    private Long shelfLifeWarningDays;
+    private Long roomLifeWarningMinutes;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -295,5 +307,101 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setDateContainerOpened(Date dateContainerOpened) {
         this.dateContainerOpened = dateContainerOpened;
+    }
+
+    public String getPartNumber() {
+        return this.partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartBuyer() {
+        return this.partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartPlanner() {
+        return this.partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getMslLevel() {
+        return this.mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public String getMsdsNumber() {
+        return this.msdsNumber;
+    }
+
+    public void setMsdsNumber(String msdsNumber) {
+        this.msdsNumber = msdsNumber;
+    }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getShelfLifeWarningDays() {
+        return shelfLifeWarningDays;
+    }
+
+    public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }

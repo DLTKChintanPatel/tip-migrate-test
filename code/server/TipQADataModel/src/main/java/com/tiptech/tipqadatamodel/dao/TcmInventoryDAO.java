@@ -1,4 +1,4 @@
-// LINT_TAG DC9E306B8BC33D55BFB3E1CED7042984844B7FE50C0156496E5EFFB3AEDE7C1F
+// LINT_TAG E452A98E22980AD0A70DC32E43379C8424AE6325431A99825A181B5F642CBD56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -82,7 +82,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.PO_NUMBER, \n");
         sql.append("	TCM_INVENTORY.DATE_OF_INVENTORY, \n");
         sql.append("	TCM_INVENTORY.RECEIVED_BY, \n");
-        sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
+        sql.append("	TCM_INVENTORY.REQUALIFICATION_LIMIT, \n");
         sql.append("	TCM_INVENTORY.REQUALIFICATION_PERFORMED, \n");
         sql.append("	TCM_INVENTORY.COMMENT_MTSN, \n");
         sql.append("	TCM_INVENTORY.REVISION, \n");
@@ -93,10 +93,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.PRE_RELEASE_NUMBER, \n");
         sql.append("	TCM_INVENTORY.R_STATUS, \n");
         sql.append("	TCM_INVENTORY.BUSINESS_UNIT, \n");
-        sql.append("	G_ITEM_MASTER.PART_NUMBER, \n");
-        sql.append("	G_ITEM_MASTER.PART_BUYER, \n");
+        sql.append("	TCM_INVENTORY.PART_NUMBER, \n");
+        sql.append("	TCM_INVENTORY.PART_BUYER, \n");
         sql.append("	COALESCE(G_ITEM_MASTER.PART_DESC,G_ITEM_MASTER.PART_DESC2) as PART_DESC, \n");
-        sql.append("	G_ITEM_MASTER.PART_PLANNER, \n");
+        sql.append("	TCM_INVENTORY.PART_PLANNER, \n");
         sql.append("    TCM_INVENTORY.INSPECTED_BY, \n");
         sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, \n");
         sql.append("    RI_PO_LINE_ITEM.SUPPLIER, \n");
@@ -107,13 +107,13 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.TCM_INVENTORY_PK, \n");
         sql.append("    G_VENDOR.V_NAME, \n");
         sql.append("    TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
-        sql.append("    G_ITEM_MASTER.MSDS_NUMBER, \n");
-        sql.append("    G_ITEM_MASTER.MSL_LEVEL, \n");
+        sql.append("    TCM_INVENTORY.MSDS_NUMBER, \n");
+        sql.append("    TCM_INVENTORY.MSL_LEVEL, \n");
         sql.append("    TCM_INVENTORY.DATE_RECEIVER_COMPLETED, \n");
         sql.append("    TCM_INVENTORY.REMAINING_ROOM_MINUTES, \n");
-        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
-        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
-        sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS, \n");
+        sql.append("    TCM_INVENTORY.ROOM_LIFE_MINUTES, \n");
+        sql.append("    TCM_INVENTORY.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.ATTACHMENT_GRP, \n");
         sql.append("    TCM_INVENTORY.WORK_ORDER, \n");
         sql.append("    TCM_INVENTORY.DATE_CONTAINER_OPENED, \n");
@@ -122,7 +122,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_WORK_ORDERS.CUSTOMER_ID, \n");
         sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE, \n");
         sql.append("    TCM_INV_STAT.STATUS, \n");
-        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
+        sql.append("    TCM_INVENTORY.SHELF_LIFE_DAYS_WIP, \n");
         sql.append("    TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE \n");
         
         for(SelectDTO s : selects) {
@@ -136,7 +136,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("FROM TCM_INVENTORY \n");
         sql.append("LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE \n");
         sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
@@ -415,7 +415,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
         sql.append("	G_ITEM_MASTER.MSL_LEVEL, \n");
-        sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP \n");
+        sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
+        sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n");
+        sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
         sql.append("LEFT JOIN G_VENDOR ON \n");
@@ -469,6 +471,12 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[11] != null) {
             result.setShelfLifeDaysWip(((BigDecimal) item[11]).longValue());
         }
+        if(item[12] != null) {
+            result.setCoolerLifeMinutes(((BigDecimal) item[12]).longValue());
+        };
+        if(item[13] != null) {
+            result.setCoolerLifeWarningMinutes(((BigDecimal) item[13]).longValue());
+        };
 
         return result;
     }
@@ -493,21 +501,11 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByWorkOrderExt(String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(2056);
-        sql.append("SELECT IM_MATERIAL_ALLOCATION.*, G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES");
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.*, TCM_INVENTORY.COOLER_LIFE_MINUTES, TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ) ");
-        sql.append("       LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER ");
-        sql.append("       AND RI_PO_LINE_ITEM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM ");
-        sql.append("       AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE ");
-        sql.append("       LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
-        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
-        sql.append("       LEFT JOIN G_ITEM_MASTER ");
-        sql.append("       ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
-        sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT =  TCM_INVENTORY.BUSINESS_UNIT");
-        sql.append("       LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
-        sql.append("       AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -757,20 +755,20 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-        sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
-        sql.append("        G_ITEM_MASTER.PART_BUYER, ");
-        sql.append("        G_ITEM_MASTER.MSDS_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_PLANNER, ");
+        sql.append("        TCM_INVENTORY.PART_BUYER, ");
+        sql.append("        TCM_INVENTORY.MSDS_NUMBER, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
-        sql.append("        G_ITEM_MASTER.MSL_LEVEL, ");
+        sql.append("        TCM_INVENTORY.MSL_LEVEL, ");
         sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
-        sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
-        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
+        sql.append("        TCM_INVENTORY.ROOM_LIFE_MINUTES, ");
+        sql.append("        TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("        TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("        TCM_TRANSACTION.STATUS_TYPE, ");
-        sql.append("        TCM_INVENTORY_1.SHELF_LIFE_WIP_EXPIRATION_DATE ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -784,27 +782,19 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM RI_PO_LINE_ITEM ");
         sql.append("        ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_TRANSACTION.PO_NUMBER ");
         sql.append("        AND RI_PO_LINE_ITEM.PO_LINE = TCM_TRANSACTION.PO_LINE ");
-        sql.append("        AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_1");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY_1.TRANSACTION_SN ");
-        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY_1.BUSINESS_UNIT ");
-        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_2 ");
-        sql.append("        ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY_2.INVENTORY_ITEM_NUMBER ");
-        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY_2.BUSINESS_UNIT ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY_2.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY_2.BUSINESS_UNIT \n");
+        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY_2.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
-        sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER =  TCM_INVENTORY.PART_NUMBER ");
+        sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT  IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN TCM_INVENTORY TCM_INVENTORY_3 ");
-        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY_3.TRANSACTION_SN ");
-        sql.append("        AND TCM_INVENTORY_3.BUSINESS_UNIT IN ( :businessUnitList ) ");
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -875,20 +865,20 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("        RI_PO_LINE_ITEM.SUPPLIER, ");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
-        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
         sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
         sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
-        sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
-        sql.append("        G_ITEM_MASTER.PART_BUYER, ");
-        sql.append("        G_ITEM_MASTER.MSL_LEVEL, ");
-        sql.append("        G_ITEM_MASTER.MSDS_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_PLANNER, ");
+        sql.append("        TCM_INVENTORY.PART_BUYER, ");
+        sql.append("        TCM_INVENTORY.MSL_LEVEL, ");
+        sql.append("        TCM_INVENTORY.MSDS_NUMBER, ");
         sql.append("        G_ITEM_MASTER.SHELF_LIFE, ");
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
-        sql.append("        G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, ");
-        sql.append("        G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, ");
+        sql.append("        TCM_INVENTORY.ROOM_LIFE_MINUTES, ");
+        sql.append("        TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         
         for(SelectDTO s : qOptions.getSelects()) {
@@ -911,10 +901,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_VENDOR G_VENDOR ");
         sql.append("        ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER ");
         sql.append("        AND G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("        LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
+        sql.append("        ON G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -923,9 +911,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        ON IM_MATERIAL_ALLOCATION.ELEMENT_ID = G_WORK_ORDER_OPERATION_STEPS.STEP_SN ");
         sql.append("        AND IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS");
-        sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
-        sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");

@@ -1,15 +1,13 @@
-// LINT_TAG CE5F8F1CBA589F9DD5975CC631EDF7331D9A39E78D9DD487342568B0FACFEC47
+// LINT_TAG A57821DC16638E9EB1256D1B14CABD9BABBB63C052360C03AA29423024F1FBE2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -99,9 +97,6 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
-    @Autowired 
-    private ItemDAO itemDAO;
     
     @Autowired
     private ServletContext context;
@@ -207,13 +202,12 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
-                if(inventoryRecord !=null && inventoryRecord.getRemainingRoomMinutes()!= null && gItemMasterExtRecord != null && gItemMasterExtRecord.getRoomLifeWarningMinutes()!= null
-                        && inventoryRecord.getRemainingRoomMinutes().compareTo(gItemMasterExtRecord.getRoomLifeWarningMinutes()) < 0) {
+                if(inventoryRecord !=null && inventoryRecord.getRemainingRoomMinutes()!= null && inventoryRecord.getRoomLifeWarningMinutes()!= null
+                        && inventoryRecord.getRemainingRoomMinutes().compareTo(inventoryRecord.getRoomLifeWarningMinutes()) < 0) {
                     response.setTakeConfirmation(true);
                     response.setRemainingRoomMinutes(inventoryRecord.getRemainingRoomMinutes());
-                    response.setRoomLifeWarningMinutes(gItemMasterExtRecord.getRoomLifeWarningMinutes());
+                    response.setRoomLifeWarningMinutes(inventoryRecord.getRoomLifeWarningMinutes());
                     response.setMessage("THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES_WARN");
                 }
                 Calendar currentDate = Calendar.getInstance();
@@ -274,19 +268,14 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setContainerOpened("T");
                     inventoryRecord.setDateContainerOpened(dateUtils.getCurrentDBDate());
                     String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum());
-                    List<String> partNumBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-                    if(inventoryRecordPartNumber != null){
-                       GItemMasterExt itemMaster = itemDAO.getItemMasterExt(inventoryRecordPartNumber, partNumBuList);
-                       if(itemMaster != null && itemMaster.getShelfLifeDaysWip() != null){
-                           Date newShelfLifeExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), itemMaster.getShelfLifeDaysWip().intValue());
+                    if(inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null){
+                       Date newShelfLifeExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
 
-                           if(newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
-                               inventoryRecord.setShelfLifeExpirationDate(newShelfLifeExpirationDate);
-                           }
+                       if(newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
+                           inventoryRecord.setShelfLifeExpirationDate(newShelfLifeExpirationDate);
                        }
-                       
                     }
-                    
+
                 }
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
@@ -435,14 +424,13 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
-                GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
                 for(ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations){
-                    if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && gItemMasterExtRecord != null && gItemMasterExtRecord.getCoolerLifeWarningMinutes()!= null
-                            && allocRecord.getRemainingCoolerMinutes().compareTo(gItemMasterExtRecord.getCoolerLifeWarningMinutes()) < 0) {
+                    if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes()!= null
+                            && allocRecord.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
                         response.setTakeConfirmation(true);
                         response.setRemainingCoolerMinutes(allocRecord.getRemainingCoolerMinutes());
-                        response.setCoolerLifeWarningMinutes(gItemMasterExtRecord.getCoolerLifeWarningMinutes());
+                        response.setCoolerLifeWarningMinutes(record.getCoolerLifeWarningMinutes());
                         response.setMessage("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN");
                     }
                 }
@@ -502,17 +490,10 @@ public class TemperatureControlledMaterialService {
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
                 inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
                 inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
-                
-                if("T".equals(inventoryRecord.getContainerOpened())) {
-                    String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum());
-                    List<String> partNumBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-                    if(inventoryRecordPartNumber != null){
-                       GItemMasterExt itemMaster = itemDAO.getItemMasterExt(inventoryRecordPartNumber, partNumBuList);
-                       if(itemMaster != null && itemMaster.getShelfLifeDaysWip() != null){
-                            Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentDBDate(), itemMaster.getShelfLifeDaysWip().intValue());
-                            inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
-                       }
-                    }
+
+                if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null) {
+                    Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentDBDate(), inventoryRecord.getShelfLifeDaysWip().intValue());
+                    inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                 }
 
                 TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);

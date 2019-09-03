@@ -1,4 +1,4 @@
-// LINT_TAG 163CAFC6CF016C872F82D1BCE1FACF86EFFC7A381741F4A3EFFD292E152FA437
+// LINT_TAG E44A7F064E6A6A7ABE2B5CB24B99DBE05B8816C81CA2C936033F9F7C39B90395
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -66,7 +66,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
-        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
@@ -74,19 +74,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("        TCM_INVENTORY.BUSINESS_UNIT, ");
-        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
-        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("        TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES ");
         sql.append(" FROM   TCM_INVENTORY ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("               ON ( G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
-        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
-        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END)  ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -133,7 +131,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
 
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.INVENTORY_STATUS,  ");
-        sql.append("                 G_ITEM_MASTER.PART_NUMBER,  ");
+        sql.append("                 TCM_INVENTORY.PART_NUMBER,  ");
         sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
         sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
         sql.append("                 TCM_INVENTORY.CONTAINER,  ");
@@ -141,8 +139,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                 TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
         sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
         sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
-        sql.append("                 G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,  ");
+        sql.append("                 TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS,  ");
         sql.append("                 TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("                 TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES, ");
         sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
         sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
         sql.append("                 TCM_WO_RELATION.P_NAME  ");
@@ -158,11 +157,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE  ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM  ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("               ON ( G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
-        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER  ");
-        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END)  ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER  ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT  ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
@@ -229,7 +225,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
-        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
@@ -237,7 +233,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("        TCM_INVENTORY.BUSINESS_UNIT, ");
-        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WARNING_DAYS, ");
         sql.append("        TCM_INVENTORY.REVISED_BY, ");
         sql.append("        TCM_INVENTORY.DATE_REVISED, ");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
@@ -247,11 +243,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
         sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("               ON (G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER ");
-        sql.append("                    AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
         sql.append("        LEFT JOIN G_ITEM_MASTER ");
-        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
+        sql.append("               ON ( G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -299,7 +292,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT  ");
         sql.append(" 	TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
-        sql.append(" 	G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append(" 	TCM_INVENTORY.PART_NUMBER, ");
         sql.append(" 	G_ITEM_MASTER.PART_DESC, ");
         sql.append(" 	G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES, ");
         sql.append(" 	RI_PO_LINE_ITEM.SUPPLIER, ");
@@ -327,9 +320,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
         sql.append(" 	AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS_TCM");
-        sql.append("        ON G_WORK_ORDERS_TCM.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS_TCM.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
-        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( G_ITEM_MASTER.PART_NUMBER = (CASE WHEN TCM_INVENTORY.WORK_ORDER IS NOT NULL THEN G_WORK_ORDERS_TCM.PART_NUMBER ELSE RI_PO_LINE_ITEM.PART_NUMBER END) ");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( G_ITEM_MASTER.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" 	AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" LEFT JOIN G_ITEM_MASTER_EXT ON ( ");

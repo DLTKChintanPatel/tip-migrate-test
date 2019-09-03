@@ -1,4 +1,4 @@
-// LINT_TAG C583AA0EC1AF1D6B58FE88C59CB7B2C4B9A5102A1CE14E25B970C3D8428584E
+// LINT_TAG 9EDEBA60366B408A6C749B8E1D35094F8193134E708373209C6385E60757C237
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,18 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
+    private String partNumber;
+    private String partBuyer;
+    private String partPlanner;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    private String mslLevel;
+    private String msdsNumber;
+    private Long shelfLifeDaysWip;
+    private Long shelfLifeWarningDays;
+    private Long roomLifeWarningMinutes;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
 
     public TcmInventory() {
     }
@@ -353,5 +365,101 @@ public class TcmInventory extends DomainBase {
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
+    public String getPartNumber() {
+        return this.partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartBuyer() {
+        return this.partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartPlanner() {
+        return this.partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getMslLevel() {
+        return this.mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public String getMsdsNumber() {
+        return this.msdsNumber;
+    }
+
+    public void setMsdsNumber(String msdsNumber) {
+        this.msdsNumber = msdsNumber;
+    }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getShelfLifeWarningDays() {
+        return shelfLifeWarningDays;
+    }
+
+    public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }
