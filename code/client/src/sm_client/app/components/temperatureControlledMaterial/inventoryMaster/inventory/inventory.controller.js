@@ -1,4 +1,4 @@
-// LINT_TAG AE25B5359D066577017D8FBE56133696D9C5EB009F89D877BD0CE20FC07F0D2
+// LINT_TAG B4B10BDA28A8EE17B142D4A0008905ECFAD5922AF1F22D47AEFAD6C8BD61F192
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -177,6 +177,9 @@ class inventoryController extends InventoryMasterController {
                 } else {
                     self.record.remainingRoomMinutes = "";
                 }
+                this.record.roomLifeWarningMinutes = data.data.roomLifeWarningMinutes;
+                this.record.coolerLifeMinutes = data.data.coolerLifeMinutes;
+                this.record.coolerLifeWarningMinutes = data.data.coolerLifeWarningMinutes;
             });
 
         self.formatForUi(self.record);
@@ -321,10 +324,6 @@ class inventoryController extends InventoryMasterController {
             record.shelfLifeExpirationDate = new Date(record.shelfLifeExpirationDate);
         }
 
-        if (typeof record.shelfLifeWipExpirationDate === 'string') {
-            record.shelfLifeWipExpirationDate = new Date(record.shelfLifeWipExpirationDate);
-        }
-
         if (typeof record.dateReceiverCompleted === 'string') {
             record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
@@ -464,6 +463,9 @@ class inventoryController extends InventoryMasterController {
             this.record.remainingRoomMinutes = "";
             this.record.shelfLifeWipExpirationDate = "";
             this.record.shelfLifeDaysWip = "";
+            this.record.roomLifeWarningMinutes = "";
+            this.record.coolerLifeMinutes = "";
+            this.record.coolerLifeWarningMinutes = "";
         }
     }
 
@@ -573,6 +575,9 @@ class inventoryController extends InventoryMasterController {
         } else {
             this.record.shelfLifeExpirationDate = "";
         }
+        this.record.roomLifeWarningMinutes = recExt ? recExt.roomLifeWarningMinutes : null;
+        this.record.coolerLifeMinutes = recExt ? recExt.coolerLifeMinutes : null;
+        this.record.coolerLifeWarningMinutes = recExt ? recExt.coolerLifeWarningMinutes : null;
     }
 }
 
