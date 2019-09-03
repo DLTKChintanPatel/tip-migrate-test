@@ -1,4 +1,4 @@
-// LINT_TAG 3CD3FE5A17DD78B3442CEB0C2EE3D417C95FF3F867C73116B14F687342DE6397
+// LINT_TAG 8C8BA8DE7401F02CC322F25E2A2C688A18C300BD191DD4EC26E3C506B1D38D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,6 +357,10 @@ public class ComplaintHandlingService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+    
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -3232,8 +3236,24 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp());
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
+        
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
         response.setChRecord(chRecordResp);
+        
+        ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(chRecordResp.getBusinessUnit());
+
+        if(chTypeExtObj == null) {           
+            chTypeExtObj = new ChTypeExt();
+        } 
+       
+        if(chTypeExtObj.getUseEmailForCh() == null || chTypeExtObj.getUseEmailForCh().isEmpty()) {           
+            chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+        }
+        if("T".equals(chTypeExtObj.getUseEmailForCh())) {
+            notificationTemplateService.writeEmailRecordForCh(chRecordResp, chTypeExtObj.getNotiTempltReassigned(), false);
+        }
+        
         return response;
     }
     

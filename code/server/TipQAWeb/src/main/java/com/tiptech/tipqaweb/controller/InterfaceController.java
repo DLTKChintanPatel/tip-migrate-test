@@ -1,4 +1,4 @@
-// LINT_TAG C49F978622687A735403198C0AD5DA95B99D1FFB42CE81D009A303C86BEB8B8
+// LINT_TAG D6493EE615D57B5A2AAE10AE858865E28041F944E446F2B8E6E80EE594C885C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,9 +29,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
+import com.tiptech.tipqaservices.dto.SaveAgentGridMaintenanceDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
@@ -544,6 +549,52 @@ public class InterfaceController {
         return response;
     }
     
+ @RequestMapping(value = "/interface/getAgentMaintenanceGridColumns", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentMaintenanceGridColumnsresponseDTO getAgentMaintenanceGridColumns(@RequestBody GetAgentMaintenanceGridColumnsRequestDTO request) {
+        GetAgentMaintenanceGridColumnsresponseDTO response = new GetAgentMaintenanceGridColumnsresponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = interfaceService.getAgentMaintenanceGridColumns(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/interface/getAgentMaintenanceGridData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(@RequestBody GetAgentMaintenanceGridDataRequestDTO request) {
+        GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = interfaceService.getAgentMaintenanceGridData(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/saveOrUpdateAgentGridMaintenanceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveOrUpdateAgentGridMaintenanceData(@RequestBody SaveAgentGridMaintenanceDataRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate() && !interfaceService.saveOrUpdateAgentGridMaintenanceData(request)) {
+                response.setMessage("DATA SAVED FAILED");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/interface/getAgentLogUpdate", method = RequestMethod.PUT)
     public @ResponseBody AgentLogUpdateResponseDTO getAgentLogUpdate(@RequestBody AgentLogUpdateRequestDTO request) {
         AgentLogUpdateResponseDTO response = null;

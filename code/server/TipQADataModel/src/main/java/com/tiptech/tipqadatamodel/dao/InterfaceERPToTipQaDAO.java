@@ -1,4 +1,4 @@
-// LINT_TAG 492217102E346402E931FF1668731B3A540517CB756654E29AB23DE96D701F86
+// LINT_TAG 16A6C60DE3A263E8B0461F3BDBEF1E1449A7185F7D3C7B61480C05437B67302
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -95,7 +95,7 @@ public class InterfaceERPToTipQaDAO {
 
         StringJoiner b = new StringJoiner(" ");
 
-        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN :orgCodes");
+        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
         q = s.createSQLQuery(b.toString());
         q.setParameterList("orgCodes", orgCodes);
 
@@ -118,7 +118,7 @@ public class InterfaceERPToTipQaDAO {
 
         StringJoiner b = new StringJoiner(" ");
 
-        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in :orgCodes");
+        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
         q = s.createSQLQuery(b.toString());
         q.setParameterList("orgCodes", orgCodes);
 

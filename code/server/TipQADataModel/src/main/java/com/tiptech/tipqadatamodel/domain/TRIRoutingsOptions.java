@@ -1,4 +1,4 @@
-// LINT_TAG FFF0B7DAF1AC428857A33C03E5BC41181394728137AA3D4FB34D38C06173D1E
+// LINT_TAG 593CD6DD1B048CBE60A6C72FC442604B3B631C325534C26E51D7BB0A75E6A857
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -28,6 +28,9 @@ public class TRIRoutingsOptions {
     
     @JsonProperty("NoOfDaysToPurgeLog")
     public Long noOfDaysToPurgeLog;
+    
+    @JsonProperty("NoOfDaysToPurgeSuccRec")
+    public Long noOfDaysToPurgeSuccRec;
     
     @JsonProperty("InterfaceDbType")
     public String interfaceDbType;

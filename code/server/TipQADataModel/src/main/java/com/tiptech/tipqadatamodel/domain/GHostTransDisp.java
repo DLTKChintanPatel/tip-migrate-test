@@ -1,8 +1,9 @@
-// LINT_TAG 6281AB31CA0FD6C5C4242BBC268D953AD489C49B97575B7E5B02F6FAB90BE28E
+// LINT_TAG 40D31AF27D7CCF27BFF21F09940AB6FF40FD6B047B174DAEB59FFD8986ADE414
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -185,34 +186,42 @@ public class GHostTransDisp  extends DomainBase {
         this.ncsn = ncsn;
     }
 
+    @JsonIgnore
     public Long getgHostTransPk() {
         return gHostTransPk;
     }
 
+    @JsonIgnore
     public void setgHostTransPk(Long gHostTransPk) {
         this.gHostTransPk = gHostTransPk;
     }
-
+    
+    @JsonIgnore
     public Date getdateModified() {
         return dateModified;
     }
 
+    @JsonIgnore
     public void setdateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
     
+    @JsonIgnore
     public String getheatCode() {
         return heatCode;
     }
 
+    @JsonIgnore
     public void setheatCode(String heatCode) {
         this.heatCode = heatCode;
     }
     
+    @JsonIgnore
     public Long getinspId() {
         return inspId;
     }
 
+    @JsonIgnore
     public void setinspId(Long inspId) {
         this.inspId = inspId;
     }
