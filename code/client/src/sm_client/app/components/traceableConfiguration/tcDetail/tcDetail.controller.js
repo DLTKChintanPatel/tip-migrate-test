@@ -1,4 +1,4 @@
-// LINT_TAG E563C852842EC929C6D5AC1ECD57021F8B14AA96BCBC71D7AF74855EA30B4821
+// LINT_TAG 2E96C1641F570BC50CD54108FF8DBD1A3915399EC5B1A68CE6092100B2E189DE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1683,15 +1683,25 @@ class TcDetailController extends TraceableConfigurationController {
 
     updateRows () {
         if ( !this.massDataEntry ) {
+            let lowerLevelList = angular.copy(this.tcModifiedLowerLevelList);
+            for (let row of lowerLevelList) {
+                row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? this.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? this.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? this.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                row.dateConfirmed = typeof row.dateConfirmed != 'string' ? this.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                row.dateModified = typeof row.dateModified != 'string' ? this.dateToFrmtDate(row.dateModified) : row.dateModified;
+                row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? this.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+            }
             let params = {
                 "loginId":                this.userData.loginId,
                 "businessUnit":           this.userData.businessUnit,
                 "ulsn":                   this.snUpperLevel.ulsn,
                 "ulRev":                  this.snUpperLevel.ulRev,
-                "lowerConfigurationList": this.tcModifiedLowerLevelList
+                "lowerConfigurationList": lowerLevelList
             };
             this.tcDetailService.updateTcLowerLevel( params ).then( data => {
                 if ( data.success === 'T' ) {
+                    this.snUpperLevel.ulRev = data.ulRev;
                     this.getTcLowerLevelList();
                 }
             } );
