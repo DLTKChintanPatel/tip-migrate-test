@@ -1,4 +1,4 @@
-// LINT_TAG 26C8AB84409AA0099497E715DAAB31242C49967913015173DD8D47E04EF040C6
+// LINT_TAG DCF702F5C053D727B922A3F967751A0835922749BA7EBB014738F3C07385B348
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -76,6 +76,7 @@ class MotdDetailController extends MotdController {
             "motd": {
                 ...this.record,
                 "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
+                "expireDate":      this.record.expireDateValue,
                 "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
                 "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
                 "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
@@ -92,7 +93,7 @@ class MotdDetailController extends MotdController {
                 "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
                 "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
             }
         };
         delete params.motd.expireDateValue;

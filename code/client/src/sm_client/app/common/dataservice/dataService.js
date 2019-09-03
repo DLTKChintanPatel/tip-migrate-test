@@ -1,4 +1,4 @@
-// LINT_TAG 3A96D6E78CD3D8D86C695F878A2BD1DB285B6F7192F202C45098BC75528919E1
+// LINT_TAG C0CC77930FAC417F8CD567D505AF130805271C62CE47B58114B8E469C6A217A6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7687,6 +7687,10 @@ class DataService {
         return this.doPut("interface/getAgentDetail", params);
     }
 
+    getLoginIdDetailList(params) {
+        return this.doPut("find/getLoginIdDetailList", params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
@@ -7721,6 +7725,10 @@ class DataService {
 
     runOnceAgentBackgroundProcessHostToStg(params) {
         return this.doPut("interface/processAgent", params, true);
+    }
+
+    runOnceAgentBackgroundProcessSendEmail(params) {
+        return this.doPut("interface/processAgent", params);
     }
 
     runOnceAgentBackgroundProcess(params) {

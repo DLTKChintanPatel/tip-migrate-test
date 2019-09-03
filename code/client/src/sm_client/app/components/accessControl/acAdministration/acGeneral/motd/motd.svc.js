@@ -1,4 +1,4 @@
-// LINT_TAG 332A1E009BD4AEDEF88895A07A91C05324C5F04FF1AB85F3EA5270BD20AE9C2D
+// LINT_TAG C792D3B827F39FE3BF817E40736FC9E15331A953F559A4346CA56180687505E5
 'use strict';
 
 class MotdService {
@@ -9,7 +9,7 @@ class MotdService {
     deleteMotd(params) {
         return this.dataService.deleteMotd(params).then(result => result.data);
     }
-    
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new MotdService(dataService);

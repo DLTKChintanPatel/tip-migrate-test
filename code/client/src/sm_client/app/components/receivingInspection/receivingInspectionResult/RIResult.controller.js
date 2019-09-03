@@ -1,4 +1,4 @@
-// LINT_TAG F36309DFCE023DC6E5805DBBCA8F981D204A9166F4BFF123721E1B14574E7344
+// LINT_TAG B715D1BA7FB49805460B992E5BB23C9E8C3EF4FD5984275446AC6C0FC3736309
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1160,7 +1160,7 @@ class RIResultController extends ReceivingInspectionController {
                     isLotControlled = true;
                     break;
                 }
-            }    
+            }
         }
         return isLotControlled;
     }

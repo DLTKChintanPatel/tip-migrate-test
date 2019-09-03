@@ -1,4 +1,4 @@
-// LINT_TAG 9548D206864AA67FB813F0E87C4DC078F73CAAE7968DA5AA152E605A9A0F1AC6
+// LINT_TAG A4C863FBBCD3F5E3E270C7E0DDFE8328CFB4E7330763AD77030B036806A76199
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -96,7 +96,7 @@ class MotdListController extends MotdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -114,9 +114,9 @@ class MotdListController extends MotdController {
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.motdListGridContainer );
 
-             let filter = dataGrid.getCombinedFilter();
-             $log.info( 'filter', filter );
-             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             if (this.domain.originalGridData.length > 0) {
                 var lastSelectedRow = self.domain.selectedRow;
@@ -136,10 +136,10 @@ class MotdListController extends MotdController {
                     this.loadMotdMemo();
                 }
 
-                 this.domain.mapSource.filter( filter ? filter : null );
-                 this.domain.mapSource.sort( sortOptions ? sortOptions : null );
+                this.domain.mapSource.filter( filter ? filter : null );
+                this.domain.mapSource.sort( sortOptions ? sortOptions : null );
 
-                 this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
+                this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
 
                 if ( filter || sortOptions ) {
                     this.domain.mapSource.load()

@@ -1,4 +1,4 @@
-// LINT_TAG 6CA7EA2304369304572CDFFFD8CD07E892D55BD56389391BD92A830F095076F2
+// LINT_TAG E86E84F6A5895FCC79E4EF2BF9A71AEF7EFBD8B3620A423F59912A79D9F1E54B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1145,16 +1145,16 @@ class ChIdentificationController extends ComplaintHandlingController {
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.quantityView = this.quantityView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.customerIdentificationView = this.customerIdentificationView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.reportedByView = this.reportedByView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;

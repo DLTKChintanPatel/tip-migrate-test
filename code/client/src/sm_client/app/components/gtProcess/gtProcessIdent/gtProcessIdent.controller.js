@@ -1,4 +1,4 @@
-// LINT_TAG 5FAC5FE7D6DC6B11D0B0DFE3822215E19E413069E2D831301ECF88CA27B43B41
+// LINT_TAG 27E2D47CE004A4243751154D1D6717665D6CD43427E5FD26DEFAEFACE8AA398D
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -45,7 +45,7 @@ class GtProcessIdentController extends GtProcessController {
         } );
 
         this.sro = true;
-        
+
         self.domain.gtProcessIdent = {};
         if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
