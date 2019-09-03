@@ -1,4 +1,4 @@
-// LINT_TAG 93AA057F29CA3B7A50595157FBF9933AF8B214FCB214418CA36FEAE7D9E0B7D
+// LINT_TAG 7BD9A1C1C6CE89E36CE797507BCBA87BDF580477B0965A835618230E5C1E0A1A
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -80,6 +80,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.dateRevisedTo = null;
         this.domain.queryObject.dateApproved = null;
         this.domain.queryObject.dateCompleted = null;
+        this.domain.queryObject.machineDataDeviceId = null;
 
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -88,35 +89,36 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
 
     performQuery() {
         let params = {
-            "rStatus":          this.domain.queryObject.active ? 'A' : 'I',
-            "critCode":         this.domain.queryObject.critCode,
-            "supplier":         this.domain.queryObject.supplierNumber,
-            "siteCode":         this.domain.queryObject.siteCode,
-            "manufacturer":     this.domain.queryObject.manufacturer,
-            "poNumber":         this.domain.queryObject.poNumber,
-            "poLine":           this.domain.queryObject.poLine,
-            "accountability":   this.domain.queryObject.accountability,
-            "operationCode":    this.domain.queryObject.operationCode,
-            "stepOrderSub":     this.domain.queryObject.stepOrderSub,
-            "partNumber":       this.domain.queryObject.partNumber,
-            "defectLocation":   this.domain.queryObject.defectLocation,
-            "customer":         this.domain.queryObject.customer,
-            "revisedBy":        this.domain.queryObject.revisedBy,
-            "skillLevel":       this.domain.queryObject.skillLevel,
-            "stepOrder":        this.domain.queryObject.stepOrder,
-            "processCode":      this.domain.queryObject.processCode,
-            "partRevision":     this.domain.queryObject.partRevision,
-            "refrenceLocation": this.domain.queryObject.refrenceLocation,
-            "revisionRequired": (this.domain.queryObject.revisionRequired == true || this.domain.queryObject.revisionRequired == false) ? ((this.domain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
-            "criteriaStatus":   this.domain.queryObject.criteriaStatus,
-            "approvedBy":       this.domain.queryObject.approvedBy,
-            "completedBy":      this.domain.queryObject.completedBy,
-            "businessUnit":     this.userData.businessUnit,
-            "critStatus":       this.domain.queryObject.critStatus,
-            "dateRevisedFrom":  this.domain.queryObject.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedFrom) : this.domain.queryObject.dateRevisedFrom,
-            "dateRevisedTo":    this.domain.queryObject.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
-            "dateApproved":     this.domain.queryObject.dateApproved ? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
-            "dateCompleted":    this.domain.queryObject.dateCompleted ? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted
+            "rStatus":             this.domain.queryObject.active ? 'A' : 'I',
+            "critCode":            this.domain.queryObject.critCode,
+            "supplier":            this.domain.queryObject.supplierNumber,
+            "siteCode":            this.domain.queryObject.siteCode,
+            "manufacturer":        this.domain.queryObject.manufacturer,
+            "poNumber":            this.domain.queryObject.poNumber,
+            "poLine":              this.domain.queryObject.poLine,
+            "accountability":      this.domain.queryObject.accountability,
+            "operationCode":       this.domain.queryObject.operationCode,
+            "stepOrderSub":        this.domain.queryObject.stepOrderSub,
+            "partNumber":          this.domain.queryObject.partNumber,
+            "defectLocation":      this.domain.queryObject.defectLocation,
+            "customer":            this.domain.queryObject.customer,
+            "revisedBy":           this.domain.queryObject.revisedBy,
+            "skillLevel":          this.domain.queryObject.skillLevel,
+            "stepOrder":           this.domain.queryObject.stepOrder,
+            "processCode":         this.domain.queryObject.processCode,
+            "partRevision":        this.domain.queryObject.partRevision,
+            "refrenceLocation":    this.domain.queryObject.refrenceLocation,
+            "revisionRequired":    (this.domain.queryObject.revisionRequired == true || this.domain.queryObject.revisionRequired == false) ? ((this.domain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
+            "criteriaStatus":      this.domain.queryObject.criteriaStatus,
+            "approvedBy":          this.domain.queryObject.approvedBy,
+            "completedBy":         this.domain.queryObject.completedBy,
+            "businessUnit":        this.userData.businessUnit,
+            "critStatus":          this.domain.queryObject.critStatus,
+            "dateRevisedFrom":     this.domain.queryObject.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedFrom) : this.domain.queryObject.dateRevisedFrom,
+            "dateRevisedTo":       this.domain.queryObject.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
+            "dateApproved":        this.domain.queryObject.dateApproved ? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
+            "dateCompleted":       this.domain.queryObject.dateCompleted ? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
+            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
         };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params).then(data =>{
             if (data.message) {

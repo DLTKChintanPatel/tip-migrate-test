@@ -11,6 +11,14 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
+                        <div class="margin-btn-rows has-feedback">
+                            <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
+                            <span>
+                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionValidation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
+                                    <option ng-repeat="select in vm.tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option>
+                                </select> 
+                            </span>                    
+                        </div>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows">

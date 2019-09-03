@@ -113,6 +113,10 @@
                 <div class="equal-margin">
                     <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.approved" ></div><label> {{vm.vari[0].APPROVED}}</label>
                 </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEVICE_ID}}">{{vm.vari[0].DEVICE_ID}}</label>
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.deviceId" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
+                </div>
             </div>
             <div class="col-sm-4">
                 <div class="equal-margin">

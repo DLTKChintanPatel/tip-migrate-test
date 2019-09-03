@@ -1,4 +1,4 @@
-// LINT_TAG 211C3C8554A01E3BCC5E681A0507124934A476CBC540DA1F568F029986494504
+// LINT_TAG DA28511C7FD26EFB5800940097993EF1C3F7DF4611BC91E7983D99EEA8FE8335
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -734,6 +734,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.sourceInsp = "F";
         this.domain.selectedListRow.dateExpires = null;
         this.domain.selectedListRow.instText = "";
+        this.domain.selectedListRow.machineCapable = "F";
+        this.domain.selectedListRow.machineDataRetrievalMethod = "S";
         this.instructionMemoText = "";
         this.dateExpires = null;
         this.domain.selectedListRow.critDate = null;
