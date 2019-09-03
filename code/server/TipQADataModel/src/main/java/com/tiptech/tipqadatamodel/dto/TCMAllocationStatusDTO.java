@@ -1,4 +1,4 @@
-// LINT_TAG D346587D84370910B0C98AC236EB3CD3EAB6D748A18705FDF0C2BA77C8C13BE0
+// LINT_TAG 41E02368FF184E7A54AAF8D91FA28F222853500C45F825064E46C50312D5232B
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -48,6 +48,9 @@ public class TCMAllocationStatusDTO {
     @JsonProperty(value = "rStatus")
     @NotBlank(message = "rStatus is required")
     private String active;
+    
+    private String hostTransactionTypeId;
+    private String transactionType;
 
     public TCMAllocationStatusDTO(TCMAllocationStatus e) {
         this.setId(e.getPk());
@@ -59,5 +62,7 @@ public class TCMAllocationStatusDTO {
         this.setAuthor(e.getAuthor());
         this.setAuthoredAt(e.getAuthoredAt());
         this.setActive(e.getActive());
+        this.setHostTransactionTypeId(e.getHostTransactionTypeId());
+        this.setTransactionType(e.getTransactionType());
     }
 }

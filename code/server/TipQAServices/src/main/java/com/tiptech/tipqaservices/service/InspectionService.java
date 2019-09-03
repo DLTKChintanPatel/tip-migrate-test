@@ -1,4 +1,4 @@
-// LINT_TAG 4775DD1DFD5364F1608051BD55B52D645AF3B060C7D19B5B93EE1DAAFCC64DF2
+// LINT_TAG BFC4BFB2CCE112750CEA61BBA07657E7481F0678BC8AB1E87A97067D5E9CC30C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4145,7 +4145,8 @@ public class InspectionService {
                             null,
                             null,
                             null,
-                            false);
+                            false,
+                            null);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
                 ipCommonCriteria = ipCommonCriteriaList.get(0);
                 ipCommCritPk = ipCommonCriteria.getIpCommCritPk();
@@ -4177,7 +4178,8 @@ public class InspectionService {
                             null,
                             null,
                             null,
-                            false);
+                            false,
+                            null);
             if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
                 ipCommonCriteria = new IpCommCrit();
             } else {

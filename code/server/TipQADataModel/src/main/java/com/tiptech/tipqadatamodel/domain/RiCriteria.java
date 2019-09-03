@@ -1,4 +1,4 @@
-// LINT_TAG 9293A688C87A29805B989E2D24179CBB5739A50D622B2DACA7C4F5C2BCD1E844
+// LINT_TAG EF17C795076B1C7C702633DB1B712898E3868EECB9FF00BEA2ACC968FF5FD0E3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -106,6 +106,9 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
      private String isInstTextRevised;
      private String instText;
      private String error;
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
      
     public RiCriteria() {
     }
@@ -746,6 +749,30 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
     
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
     
     

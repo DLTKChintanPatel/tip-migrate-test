@@ -1,4 +1,4 @@
-// LINT_TAG 936FB34112447F8B1A4E3A7D0DE6D4C62EE8DC4A0969C2C8750144DB65926B90
+// LINT_TAG D790631AD70DDFD6E33BD1CA3BCC3AE2CFE9030B4A95525CB4C5C981E6AB9AB9
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -19,6 +19,7 @@ public class GItemMasterExt extends DomainBase {
     private String traceByInventoryItemNumber;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
+    private String tcmOverConsumptionValidation;
 
     public GItemMasterExt() {
         
@@ -150,5 +151,13 @@ public class GItemMasterExt extends DomainBase {
 
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+    
+    public String getTcmOverConsumptionValidation() {
+        return tcmOverConsumptionValidation;
+    }
+
+    public void setTcmOverConsumptionValidation(String tcmOverConsumptionValidation) {
+        this.tcmOverConsumptionValidation = tcmOverConsumptionValidation;
     }
 }

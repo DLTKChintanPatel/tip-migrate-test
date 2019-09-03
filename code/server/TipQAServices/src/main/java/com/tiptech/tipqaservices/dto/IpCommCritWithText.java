@@ -1,4 +1,4 @@
-// LINT_TAG FE12BE1E819EC727527A927CF7A648E9A9C1675A2AB251C294BE0A46D36CC873
+// LINT_TAG 99D7CEFEE64055EB0C88DC52BE21637344F41CC327C48F7FB8AD4230A034CFEF
 package com.tiptech.tipqaservices.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -84,6 +84,9 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private String reviewText;
     private String isCompletedByModified;
     private String isApprovedByModified;
+    private String machineCapable;
+    private String machineDataRetrievalMethod;
+    private String machineDataDeviceId;
     
     public IpCommCritWithText() {
         super();
@@ -672,6 +675,30 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
         String[] doNotCopy = {"instText", "isInstTextRevised", "reviewText", "isCompletedByModified", "isApprovedByModified"};
         PropertyHelper.copyProperties(this, copy, doNotCopy);
         return copy;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 }
 
