@@ -1,3 +1,4 @@
+// LINT_TAG 19A493919BB0D6CCA2FC40925626C985ACE8C2DA78ED110AE546184739C44D92
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;

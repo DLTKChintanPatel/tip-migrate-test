@@ -1,4 +1,4 @@
-// LINT_TAG 1EC3E1536544E9E76D5AA5B44EF194D16E1133358EF81724FCF14674627FDEF9
+// LINT_TAG 624A1E4F87755ADECC3A91787AB7276BAA30FC76F51D3CB57C333238A771F3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,13 @@ public class AgentLog {
                 default: break;
             }
 
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.REPORTS.getValue())) {
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
+                case RIWARNING:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().tRIWarningOptions.errorLoggingName);
+                    break;
+                default: break;
+            }
         } else {
             logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
         }
