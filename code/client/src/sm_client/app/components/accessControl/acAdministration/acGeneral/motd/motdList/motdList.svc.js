@@ -1,4 +1,4 @@
-// LINT_TAG 8681FDB9E009E33191A2A162CDF94196E120F1A02C3037BEB45A6443AD32D041
+// LINT_TAG BA85339A0E813C0C2EC3B901C37957171961B00EDCCB20E1B540134B44AE52B0
 'use strict';
 import $log from 'hlog';
 
@@ -7,10 +7,6 @@ class motdListService {
         $log.info("motdListService");
         this.dataService = dataService;
     }
-
-    // getMotdList(params) {
-    //     return this.dataService.getMotdList(params).then(result => result.data);
-    // }
 
     getMotdListColumns(lang) {
         return [
@@ -21,7 +17,7 @@ class motdListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'ExpireDate',
+                "dataField": 'expireDateValue',
                 "caption":   lang.MOTD_DATE_EXPIRE
             },
             {
@@ -36,10 +32,89 @@ class motdListService {
             },
             {
                 "alignment": "center",
+                "dataField": 'appliesToAm',
+                "caption":   lang.APPLIES_TO_AM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToCa',
+                "caption":   lang.APPLIES_TO_CA
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToCh',
+                "caption":   lang.APPLIES_TO_CH
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToGt',
+                "caption":   lang.APPLIES_TO_GT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToIp',
+                "caption":   lang.APPLIES_TO_IP
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToNc',
+                "caption":   lang.APPLIES_TO_NC
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToRi',
+                "caption":   lang.APPLIES_TO_RI
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToSn',
+                "caption":   lang.APPLIES_TO_SN
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToSpc',
+                "caption":   lang.APPLIES_TO_SPC
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToSr',
+                "caption":   lang.APPLIES_TO_SR
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToTm',
+                "caption":   lang.APPLIES_TO_TM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToDm',
+                "caption":   lang.APPLIES_TO_DM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToDmv',
+                "caption":   lang.APPLIES_TO_DMV
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToSfe',
+                "caption":   lang.APPLIES_TO_SFE
+            },
+            // {
+            //     "alignment": "center",
+            //     "dataField": 'appliesToSpr',
+            //     "caption":   lang.APPLIES_TO_SPR
+            // },
+            {
+                "alignment": "center",
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             }
         ];
+    }
+
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
     static factory(dataService) {

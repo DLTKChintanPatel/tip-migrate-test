@@ -1,4 +1,4 @@
-// LINT_TAG 803007ADCB2EEB79FAFAA34A296338486EB0E02319EEA60ABED417C79628A85E
+// LINT_TAG 353CC98751430E0A3EAAC3748ED5184480D10EB63EDBAD2DE47B6E828C24AF62
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -176,7 +176,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -388,7 +389,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.critRecord && this.critRecord.planCode) {
                     this.getInspectionLevelListByPlanCode();
@@ -683,11 +684,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push({ "value": '', "label": '' });
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
@@ -696,7 +699,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 }
             } else {
                 resultElementArrayList.length = 0;
-                resultElementArrayList.push( "" );
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }

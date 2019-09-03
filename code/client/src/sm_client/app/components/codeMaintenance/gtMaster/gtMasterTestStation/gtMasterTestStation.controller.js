@@ -1,4 +1,4 @@
-// LINT_TAG 7C51147F49EE544CF23B6ACBE094F8F295564F1C7F98222450F1C57D198F755E
+// LINT_TAG 35BDE2A1E965B2C9D2022756C9BDCFDEE821C8825BFEB802DC06FD2B14322A63
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterTestStationController extends GTMasterController {
-    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class GTMasterTestStationController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterTestStationService = gtMasterTestStationService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.oldRecord = {};
         this.gridDataCopyBeforeInserting = [];

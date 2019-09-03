@@ -1,4 +1,4 @@
-// LINT_TAG BF5970641843F6905F2CF95A33A708CF64774C70A20E23850063B0EA150A9073
+// LINT_TAG B7399044D140FE862B4ABE47E3B20A9E760D153DFC2AE3982AC5EE6C836CD2A9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterStandardToolNumberRelationController extends GTMasterController {
-    constructor(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterStandardToolNumberRelationService = gtMasterStandardToolNumberRelationService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
         this.gridStandardListContainer = this.enums.GT_MASTER_STANDARD_GRID_CONTAINER;

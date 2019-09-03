@@ -1,3 +1,4 @@
+// LINT_TAG 3BB09BEA528B1A26863BB95D4312FCE1AA73D100ACA7F994DEA3AF8D7CF10213
 'use strict';
 import $log from 'hlog';
 
@@ -23,5 +24,5 @@ class smGeneralService {
     }
 }
 
-smGeneralService.factory.$inject = ['dataService'];
+smGeneralService.factory.$inject = [ 'dataService' ];
 export default smGeneralService;

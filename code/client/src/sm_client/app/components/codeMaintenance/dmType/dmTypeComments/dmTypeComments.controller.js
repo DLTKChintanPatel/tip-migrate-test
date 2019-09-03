@@ -1,11 +1,11 @@
-// LINT_TAG 2F92165CB7DA7D3BD887CE181442979BC495C91C30DBE9C9BF92257F5CBE0B86
+// LINT_TAG 412FE613854F27DB7056DD87FF1D1C62BA9F3E9B0049E72D337C9B4DFC288525
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 
 class dmTypeCommentsController extends dmTypeController {
-    constructor(dmTypeCommentsService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeComments', dataService, dmtypedomain, dmTypeCommentsService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeCommentsService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeComments', dataService, dmtypedomain, dmTypeCommentsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -15,9 +15,9 @@ class dmTypeCommentsController extends dmTypeController {
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
         this.initAttachmentBars();
-        this.loadCommentData(this.domain.dmType)
+        this.loadCommentData(this.domain.dmType);
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -44,7 +44,6 @@ class dmTypeCommentsController extends dmTypeController {
         } );
     }
 
-    
     // manageScreenAccess(){
     //     this.screenIsViewOnly= false;
     //     if(this.isDMTypeModuleViewOnly()){
@@ -52,17 +51,17 @@ class dmTypeCommentsController extends dmTypeController {
     //     }
     // }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
     initAttachmentBars () {
-        this.commentAttachmentSetting ={
+        this.commentAttachmentSetting = {
             "isViewOnly":          this.screenIsViewOnly,
             "moduleType":          "DM",
             "canInsertAttachment": false,
@@ -72,15 +71,15 @@ class dmTypeCommentsController extends dmTypeController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.commentAttachmentSetting );
     }
 
     loadCommentData (dmType) {
-        $('#commentsText').attr('contenteditable',!this.screenIsViewOnly);
+        $('#commentsText').attr('contenteditable', !this.screenIsViewOnly);
         this.commentAttachmentSetting.attachmentGrp = dmType.attachmentGrp;
-        if(dmType && dmType.commentsMtsn > 0){
+        if (dmType && dmType.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "DM",
                 "rStatus":      "A",
@@ -95,22 +94,21 @@ class dmTypeCommentsController extends dmTypeController {
             } else {
                 $("#commentsText").html("");
             }
-        }
-        else{
+        } else {
             $("#commentsText").html("");
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp){
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.dmType.attachmentGrp = attachmentGrp;
         this.domain.dmType.isAttachmentModified = "T";
         this.dataModified();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.dmType.commentsStringMtsn = this.commentsForType;
-        this.domain.dmType.isCommentRevised = "T"
-        this.dataModified()
+        this.domain.dmType.isCommentRevised = "T";
+        this.dataModified();
     }
 
     cleanup ( eventType, event ) {
@@ -139,7 +137,6 @@ class dmTypeCommentsController extends dmTypeController {
         }
         return doLogout;
     }
-
 }
 
 export default dmTypeCommentsController;

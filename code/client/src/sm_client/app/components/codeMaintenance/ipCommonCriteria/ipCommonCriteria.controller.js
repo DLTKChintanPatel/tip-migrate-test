@@ -1,4 +1,4 @@
-// LINT_TAG 9071EDB3E4F0B8270DA23B056A013528062DCE2342F34B83A89F62FAA2F7EF7D
+// LINT_TAG 4D43CDFB92901B682089DB09D24A8B75DB69E54757F4510B9B8CFA46D7BB594C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -255,9 +255,40 @@ class IpCommonCriteriaController extends ComponentController {
                 //     return;
                 // }
             }
+            if (this.checkIfNoApplies()) {
+                this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoMethodSpecified()) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                if (this.domain.modifiedCritRecord.planCode == 'F') {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                }
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
             this.domain.userAcceptedWarnings = [];
             return this.saveDataToDb();
         }
+    }
+
+    checkIfNoApplies () {
+        return (this.domain.modifiedCritRecord.firstarticle != 'T' && this.domain.modifiedCritRecord.lotByLot != 'T' && this.domain.modifiedCritRecord.rework != 'T' && this.domain.modifiedCritRecord.engineering != 'T');
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.modifiedCritRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.modifiedCritRecord.planCode == 'F' || this.domain.modifiedCritRecord.planCode == '%') && (!this.domain.modifiedCritRecord.percentQty || this.domain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.domain.modifiedCritRecord.percentQty) != this.domain.modifiedCritRecord.percentQty);
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {

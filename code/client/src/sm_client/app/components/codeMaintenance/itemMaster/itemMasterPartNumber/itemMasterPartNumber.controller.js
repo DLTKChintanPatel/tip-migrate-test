@@ -1,4 +1,4 @@
-// LINT_TAG 7432822AEE5E37E8D7277F771B1921125A52C2ED1E39C8C1E2FDC3E2E60B53EA
+// LINT_TAG D8B24CF605EFFA798C11C08D4F685048EB1B52507F264DA7AB13CFB667110F63
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -77,6 +77,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? angular.copy(this.itemmasterdomain.modifiedItemMasterRecord) : angular.copy(this.itemmasterdomain.selectedListRow);
+        if (this.itemmasterdomain.recordCreationInProcess) {
+            this.createNewRecord();
+        }
         if (this.itemMasterRecord) {
             this.critDate = this.dateToFrmtDateDetailed(this.itemMasterRecord.critDate);
             this.dateModified = this.itemMasterRecord.dateModified ? this.frmtDateToDate(this.itemMasterRecord.dateModified) : null;
@@ -86,9 +89,6 @@ class ItemMasterPartNumber extends ItemMasterController {
         setTimeout(function () {
             self.dataLoading = false;
         }, 300);
-        if (this.itemmasterdomain.recordCreationInProcess) {
-            this.createNewRecord();
-        }
     }
 
     manageScreenAccess() {

@@ -1,4 +1,4 @@
-// LINT_TAG 1ADE13B9708285C479505A420661828AD43F62F6745F89E1A5A8F026E966042A
+// LINT_TAG 136A9550BA31489988CC626270695592E0D9A4B38268458F1A83F375642C9B78
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,9 +23,9 @@ class GtProcessController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
-        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
-            this.domain.userData = angular.copy(this.userData);
-        }
+        // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+        //     this.domain.userData = angular.copy(this.userData);
+        // }
 
         this.activate();
     }
@@ -169,6 +169,7 @@ class GtProcessController extends ComponentController {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;
                     self.domain.setToolCriteria(data.data.toolCriteria);
+                    self.domain.setOperationStatusList(data.data.operationStatusList);
                     self.domain.gtToolUsageData = data.data.gtToolUsage == null ? [] : data.data.gtToolUsage;
                     self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                     this.domain.gtSelectRow.inspStatus = "S";
@@ -515,6 +516,7 @@ class GtProcessController extends ComponentController {
                     self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                     //self.domain.toolCriteria = data.data.toolCriteria;
                     self.domain.setToolCriteria(data.data.toolCriteria);
+                    self.domain.setOperationStatusList(data.data.operationStatusList);
                     // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                     self.scope.$broadcast('GT_PROCESS_CHANGED');
                 }

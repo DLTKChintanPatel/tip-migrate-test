@@ -1,4 +1,4 @@
-// LINT_TAG FF7068C8A7C34D99CB069695A1FB89CB27A223B86BAF708B28E4492821065301
+// LINT_TAG B1E9C583F2B65E7DD207F22854415BB189580E7D6F7FB224E415F25F527D5C91
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
@@ -22,9 +22,10 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
     query() {
         $log.info( 'query' );
         let params = {
-            "partNumber":   this.domain.query.partNumber,
-            "inspPriority": this.domain.query.inspPriority,
-            "businessUnit": this.userData.businessUnit
+            "partNumber":         this.domain.query.partNumber,
+            "inspPriority":       this.domain.query.inspPriority,
+            "businessUnit":       this.userData.businessUnit,
+            "onlyWithPartNumber": true
         };
         this.updateMRUs();
         this.riPriorityByPartNumberQueryService.getRiPriorityList( params )

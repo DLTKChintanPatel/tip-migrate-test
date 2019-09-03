@@ -1,4 +1,4 @@
-// LINT_TAG 8C442758920956EBAC8DD9C59D6BF81E52F76243FBA357A401A9F8B682EAA12C
+// LINT_TAG C591136EC78C17ED2025B42C3CB4C5DDD4F6CDF42E5DCABFC0BD9F6DA3480C4B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -318,6 +318,20 @@ class RiSpecificCriteriaController extends ComponentController {
             if (this.checkIfInspectionTypesSelected()) {
                 this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
                 angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoMethodSpecified()) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                if (this.domain.modifiedCritRecord.planCode == 'F') {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                }
+                angular.element("#specCriteriaParentWarningModal").modal("show");
                 return;
             }
             this.domain.userAcceptedWarnings = [];
@@ -658,6 +672,14 @@ class RiSpecificCriteriaController extends ComponentController {
             result = true;
         }
         return result;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.modifiedCritRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.modifiedCritRecord.planCode == 'F' || this.domain.modifiedCritRecord.planCode == '%') && (!this.domain.modifiedCritRecord.percentQty || this.domain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.domain.modifiedCritRecord.percentQty) != this.domain.modifiedCritRecord.percentQty);
     }
 
     isEmptyOrNull(fieldValue) {
@@ -1324,7 +1346,7 @@ class RiSpecificCriteriaController extends ComponentController {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "xmlString":    xmlData         
+                "xmlString":    xmlData
             };
             this.dataService.uploadRiCriteria(params).then( data => {
                 if ( data.data.message ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4019774E82B60FCF423246EA8B0B20CAFB2267E18B0101D1859AB4B1597BC587
+// LINT_TAG 71C44F1B77FA5D2D28E83745878CBDE1137EDC3572B9FCA1D1794F56508C4FFD
 
 'use strict';
 import $log from 'hlog';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
@@ -223,7 +224,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         };
         this.standardTextAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CA",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -871,6 +872,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                                     angular.element( '#warningMessCaDis' ).modal( 'show' );
                                     resolve(true);
                                 } else {
+                                    if (data.caLineCls) {
+                                        this.domain.caData.caClosure = data.caLineCls;
+                                    }
                                     if (!this.caLineItem.riskInitiated) {
                                         this.caDiscrepancyData.calineD = data.caLineDList;
                                         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
@@ -1785,13 +1789,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                         } else {
                             for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaDiscrepancy == 'T') {
-                                    this.standardTextGridData.push({
-                                        "messagenum":             standardText.shortDesc,
-                                        "standMessMtsn":          standardText.standardTextMtsn,
-                                        "attachmentGrp":          standardText.attachmentGrp,
-                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                        "businessUnit":           standardText.businessUnit
-                                    });
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                            e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+                                    }
                                 }
                             }
                         }
@@ -1829,7 +1838,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
@@ -2052,22 +2061,24 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
-                    this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
-                    let params1 = {
-                        "moduleType":   "CA",
-                        "rStatus":      "A",
-                        "mtsn":         data.calineCls.closureMtsn,
-                        "businessUnit": data.calineCls.businessUnit
-                    };
-                    if ( params1.mtsn != null && params1.mtsn != 0 ) {
-                        this.caDiscrepancyService.getMemoText(params1).then(data1 => {
-                            if ( data1.message ) {
-                                this.$state.go( 'error', { "data": data1.message } );
-                            } else {
-                                this.closureCommentsModel = data1.text;
-                            }
-                        });
+                    if (data && data.calineCls) {
+                        this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                        this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
+                        let params1 = {
+                            "moduleType":   "CA",
+                            "rStatus":      "A",
+                            "mtsn":         data.calineCls.closureMtsn,
+                            "businessUnit": data.calineCls.businessUnit
+                        };
+                        if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                            this.caDiscrepancyService.getMemoText(params1).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.closureCommentsModel = data1.text;
+                                }
+                            });
+                        }
                     }
                 }
             } );
@@ -2087,6 +2098,18 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     saveClosureAttachment(attach) {
         this.closureAttachmentSettings.attachmentGrp = attach;
+    }
+
+    showDispPopUp() {
+        if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
+            if (this.caData.caTypes.typeDisPopup == 81) {
+                this.ca6mPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#ca6mPopUpForm').modal('show');
+                    openCa6mPopUp(this, false);
+                }, 0);
+            }
+        }
     }
 }
 

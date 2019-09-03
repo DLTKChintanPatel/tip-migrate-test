@@ -1,4 +1,4 @@
-// LINT_TAG A5C9E3F1F5EDF5ECBD5A5B8ACCA24924C9AABFBBE5EFA113806DACD3732DE213
+// LINT_TAG 5BF7A9E1873CA8FF242FEC53BCAA05B36951A20DF34BF01E0E5BFABE8290D841
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -137,11 +137,39 @@ class RiCommonCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#riCommCriteriaParentWarningModal").modal("show");
+        } else if (this.checkIfNoApplies()) {
+            this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
+        } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.domain.selectedListRow.planCode == 'F') {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+            }
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
         }
         return isValid;
     }
 
-    cancelEdit () {
+    checkIfNoApplies () {
+        return (this.domain.selectedListRow.firstarticle != 'T' && this.domain.selectedListRow.lotByLot != 'T' && this.domain.selectedListRow.rework != 'T' && this.domain.selectedListRow.engineering != 'T' && this.domain.selectedListRow.sourceInsp != 'T' && this.domain.selectedListRow.appliesToCertify != 'T');
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.domain.selectedListRow.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.selectedListRow.planCode == 'F' || this.domain.selectedListRow.planCode == '%') && (!this.domain.selectedListRow.percentQty || this.domain.selectedListRow.percentQty < 1 || Math.ceil(this.domain.selectedListRow.percentQty) != this.domain.selectedListRow.percentQty);
+    }
+
+    cancelEdit() {
         this.domain.modifiedCritRecord = null;
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;

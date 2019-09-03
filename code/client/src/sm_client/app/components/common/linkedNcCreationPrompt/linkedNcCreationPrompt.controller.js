@@ -1,4 +1,4 @@
-// LINT_TAG 37A2B2B0593DCCB81566203E4677C8F897710CE6517E9327D3341499742D72E7
+// LINT_TAG 347E31594515A823855378F7DE3539B5173F1BD0AF748866FAB9EE2CCD0B132F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,7 +33,10 @@ class LinkedNcCreationPromptController {
         this.allowLetterSelect = params.allowLetterSelect;
         this.defaultLine = params.defaultLine;
         this.isSerialized = params.isSerialized;
+        this.lotControlled = params.lotControlled;
         this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
+        this.selectedFailedCriteria = params.selectedFailedCriteria;
+        this.transactionList = params.transactionList;
     }
 
     isNullOrEmpty(field) {
@@ -152,9 +155,9 @@ class LinkedNcCreationPromptController {
 
     createNcWithNcType(ncType) {
         //Return if no parentRecordSelected
-        let params = {
+        let ncRecordParams = {
             "loginId":                 this.userData.loginId,
-            "isLotControlled":         false,
+            "isLotControlled":         this.lotControlled,
             "isNcCreating":            true,
             "isNcUpdating":            false,
             "userAcceptedAllWarnings": true,
@@ -210,23 +213,37 @@ class LinkedNcCreationPromptController {
                 "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
                 "workSupervisor":       this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
             },
-            "serialMaster": this.isSerialized ? this.generateSerialList() : []
+            "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
         };
-        this.dataService.saveNcIdentification(params).then(data => {
-            $log.info("saveNcIdentification result: ", data);
-            data = data.data;
-            if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
-                this.handleCreatedNcRecord(data.nonconformance);
-            } else {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (this.warningMessage) {
-                    angular.element('#warningMessLinedNcCreate').modal('show');
-                } else {
-                    this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
-                    angular.element('#warningMessLinedNcCreate').modal('show');
-                }
-            }
-        });
+
+        let ncDataInfo = {
+            "ncRecordParams":              ncRecordParams,
+            "parentLines":                 this.parentLines,
+            "selectedLetters":             this.selectedLetters,
+            "letterFieldName":             this.letterFieldName,
+            "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
+            "selectedFailedCriteria":      this.selectedFailedCriteria,
+            "parentRecord":                this.parentRecord,
+            "transactionList":             this.transactionList
+        };
+        this.$timeout(() => {
+            this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+        }, 0);
+        // this.dataService.saveNcIdentification(params).then(data => {
+        //     $log.info("saveNcIdentification result: ", data);
+        //     data = data.data;
+        //     if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
+        //         this.handleCreatedNcRecord(data.nonconformance);
+        //     } else {
+        //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        //         if (this.warningMessage) {
+        //             angular.element('#warningMessLinedNcCreate').modal('show');
+        //         } else {
+        //             this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
+        //             angular.element('#warningMessLinedNcCreate').modal('show');
+        //         }
+        //     }
+        // });
     }
 
     generateSerialList() {
@@ -236,8 +253,12 @@ class LinkedNcCreationPromptController {
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord = {
                         "businessUnit": this.userData.businessUnit,
-                        "quantity":     1,
-                        "serialNumber": this.selectedLetters[j].sn
+                        "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                        "serialNumber": this.serialList[j].sn,
+                        "dateCode":     this.serialList[j].dateCode,
+                        "heatCode":     this.serialList[j].heatCode,
+                        "lotCode":      this.serialList[j].lotCode,
+                        "traceCode":    this.serialList[j].traceCode,
                     };
                     serialMaster.push(serialMasterRecord);
                 }
@@ -246,8 +267,12 @@ class LinkedNcCreationPromptController {
             for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord = {
                     "businessUnit": this.userData.businessUnit,
-                    "quantity":     1,
-                    "serialNumber": this.serialList[j].sn
+                    "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                    "serialNumber": this.serialList[j].sn,
+                    "dateCode":     this.serialList[j].dateCode,
+                    "heatCode":     this.serialList[j].heatCode,
+                    "lotCode":      this.serialList[j].lotCode,
+                    "traceCode":    this.serialList[j].traceCode,
                 };
                 serialMaster.push(serialMasterRecord);
             }

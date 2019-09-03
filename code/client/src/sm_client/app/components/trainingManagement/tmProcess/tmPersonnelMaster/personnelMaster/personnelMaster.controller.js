@@ -1,4 +1,4 @@
-// LINT_TAG 6D45EAEB7F5E1CAE0FFDFAC46E83AF33EE923D385372B5DB6F860EA336051C24
+// LINT_TAG FF01CF7EC93ADA3841E522DFC540964F613BA4268BA29F83AEE9F48C1E32C8A9
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -46,7 +46,12 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            self.saveData(self.record);
+            if ( self.record.personnelId && self.record.personnelId.length > 0) {
+                self.saveData(self.record);
+            } else {
+                self.warningMessage = self.vari[0]['PLEASE_ENTER_A_VALID_PERSONNEL_ID'];
+                angular.element('#warningMessTmClass').modal('show');
+            }
         } );
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
@@ -63,6 +68,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
+            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);

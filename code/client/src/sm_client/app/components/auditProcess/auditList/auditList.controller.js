@@ -1,4 +1,4 @@
-// LINT_TAG BCFE5945B5A96047766985F39738C763F48E132B0CCB79975999EA81B4A2A9FD
+// LINT_TAG 496D1614DF21B69D75FE4563664D1B5180855171DDF28EDB10BBA827C5A26C1C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -32,14 +32,18 @@ class AuditListController extends AuditProcessController {
         this.$scope = $scope;
         this.$compile = $compile;
 
-        if (this.vari) {
-            this.activate(self);
-        } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
-                self.vari = self.dataService.returnLanguage();
+        let loadAmPWAdmin = self.setPwadmin(self);
+        Promise.all([ loadAmPWAdmin ]).then(() => {
+            if (self.vari) {
                 self.activate(self);
-            });
-        }
+            } else {
+                $scope.$on('LANGUAGE_READY', function (event, arg) {
+                    self.vari = self.dataService.returnLanguage();
+                    self.activate(self);
+                });
+            }
+        });
+
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 
         this.autoload = (this.domain.getAuditList().length > 0 || this.passedQuery) ? false : true;
@@ -66,7 +70,6 @@ class AuditListController extends AuditProcessController {
         } else {
             this.refreshData();
         }
-
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
             this.removeOrAddListeners(false);
@@ -188,6 +191,13 @@ class AuditListController extends AuditProcessController {
 
         this.gridConfig.columns = this.auditListService.getAuditListGridColumns(self.vari[0], this.$scope, this.$compile);
         // this.gridConfig['columnResizingMode'] = 'widget';
+        if (!self.domain.getAmPwadmin() || self.domain.getAmPwadmin().alwProcessGridExport == 'F') {
+            self.gridConfig.export = {
+                "enabled":                 false,
+                "allowExportSelectedData": false
+            };
+        }
+
         this.gridConfig.columnAutoWidth = true;
         this.gridConfig.wordWrapEnabled = true;
         this.gridConfig.paging = {
@@ -247,8 +257,8 @@ class AuditListController extends AuditProcessController {
             }
 
             let self_ = this;
-            if (filter || sortOptions) {
-                this.mapSource.load()
+            if (self_.mapSource && (filter || sortOptions)) {
+                self_.mapSource.load()
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
                         self_.domain.setCurrentGridResults(items);

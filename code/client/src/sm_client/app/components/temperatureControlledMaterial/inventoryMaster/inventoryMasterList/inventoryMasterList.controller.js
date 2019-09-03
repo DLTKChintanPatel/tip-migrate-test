@@ -6,7 +6,8 @@ import {
     getGridInstance,
     initGridStateStoring,
     getToolBarConfig,
-    gridDoubleClick
+    gridDoubleClick,
+    gridGetSelectedRowsDataAll
 } from './../../../grid/grid.controller';
 
 import { setupConditionFormat, openConditionFormat } from './../../../common/conditionFormat/conditionFormat.controller';
@@ -27,6 +28,9 @@ class InventoryMasterListController extends InventoryMasterController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
+        this.massAttachmentGrp = 0;
+        this.firstLoad = true;
+        this.doDeselection = false;
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -55,6 +59,24 @@ class InventoryMasterListController extends InventoryMasterController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+
+        this.loadAttachmentSettings();
+    }
+
+    loadAttachmentSettings() {
+        this.attachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TCM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.attachmentSettings );
     }
 
     barCodeHandleMethod() {
@@ -90,6 +112,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     this.warningMessage = data.data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.firstLoad = true;
                     self.domain.inventoryMasterListGridData = data.data.inventoryRecords;
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.domain.inventoryMasterListGridData ? self.domain.inventoryMasterListGridData : [],
@@ -123,6 +146,9 @@ class InventoryMasterListController extends InventoryMasterController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        },
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -132,7 +158,8 @@ class InventoryMasterListController extends InventoryMasterController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.inventoryMasterListGridContainer);
 
-            if (this.domain.inventoryMasterListGridData.length > 0) {
+            if (this.domain.inventoryMasterListGridData.length > 0 && this.firstLoad) {
+                this.firstLoad = false;
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource().sort();
 
@@ -165,7 +192,37 @@ class InventoryMasterListController extends InventoryMasterController {
                             self.changeSelectedRow();
                         });
                 }
+                var selectAll = e.element.find(".dx-header-row").find(".dx-select-checkbox");
+                selectAll.dxCheckBox("instance").option("onValueChanged", null);
+                selectAll.click(function(x) {
+                    x.preventDefault();
+                    x.stopPropagation();
+
+                    if (this.doDeselection)    {
+                        e.component.deselectAll();
+                        this.doDeselection = false;
+                    } else {
+                        var filtered = self.domain.inventoryMasterListGridData.filter(function(s) {
+                            return !s.inventoryStatus || self.domain.statusListForChangeStatus.indexOf(s.inventoryStatus) > -1;
+                        });
+
+                        e.component.selectRows(filtered);
+                        this.doDeselection = true;
+                    }
+                });
             }
+        };
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType === "data" && e.column.command === 'select' && e.data.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(e.data.inventoryStatus) == -1) {
+                var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
+                instance.option("disabled", true);
+                e.cellElement.off();
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            // let disabledKeys = e.currentSelectedRowKeys.filter(i => i.inventoryStatus && this.domain.statusListForChangeStatus.indexOf(i.inventoryStatus) == -1);
+            // if (disabledKeys.length > 0)
+            //     e.component.deselectRows(disabledKeys);return;
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.inventoryMasterListGridContainer, self.inventoryMasterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -199,6 +256,85 @@ class InventoryMasterListController extends InventoryMasterController {
         };
 
         return gridConfig;
+    }
+
+    resetMassUpdateData() {
+        this.selectedRowsDataForMassUpdate = [];
+        this.massAttachmentGrp = 0;
+        this.newInvnStatus = "";
+        this.massCommentsText = "";
+        this.attachmentSettings.attachmentGrp = 0;
+    }
+
+    massUpdateOpen() {
+        this.resetMassUpdateData();
+        this.selectedRowsDataForMassUpdate = angular.copy(gridGetSelectedRowsDataAll(this.inventoryMasterListGridContainer));
+        var self_ = this;
+        let invalidRecsSelected = this.selectedRowsDataForMassUpdate.filter(row => row.inventoryStatus && self_.domain.statusListForChangeStatus.indexOf(row.inventoryStatus) == -1 );
+        if (invalidRecsSelected.length == 0) {
+            if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 1) {
+                angular.element("#inventoryMassUpdateModal").modal("show");
+            } else {
+                this.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+    }
+
+    attachmentSaveEvent(massAttachmentGrp) {
+        this.massAttachmentGrp = massAttachmentGrp;
+    }
+
+    massUpdateClickOk() {
+        if (this.newInvnStatus) {
+            let params = {
+                "newInvnStatus":   this.newInvnStatus,
+                "massComments":    this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+                "inverntoryList":  this.selectedRowsDataForMassUpdate.map(row=> row.inventoryItemNumber),
+                "businessUnit":    this.userData.businessUnit,
+                "attachmentGroup": this.massAttachmentGrp
+            };
+            this.dataService.massUpdateInventoryList(params).then(data =>{
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.updateGridData(data.data.updatedInfo);
+                    angular.element("#inventoryMassUpdateModal").modal("hide");
+                    this.messageDialogBoxService.show(this.getVariMessage("MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_AN_INVENTORY_STATUS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    updateGridData(updatedInfo) {
+        if (this.domain.currentInventoryMasterListGridResults && updatedInfo) {
+            var self = this;
+            updatedInfo.forEach(function(element) {
+                let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == element.inventoryItemNumber);
+                if (index != -1) {
+                    self.domain.currentInventoryMasterListGridResults[index].inventoryStatus = element.inventoryStatus;
+                    self.domain.currentInventoryMasterListGridResults[index].commentMtsn = element.commentMtsn;
+                    self.domain.currentInventoryMasterListGridResults[index].attachmentGrp = element.attachmentGrp;
+                    self.domain.currentInventoryMasterListGridResults[index].dateRevised = element.dateRevised;
+                    self.domain.currentInventoryMasterListGridResults[index].revisedBy = element.revisedBy;
+                    self.domain.currentInventoryMasterListGridResults[index].revision = element.revision;
+                }
+
+                index = self.domain.inventoryMasterListGridData.findIndex(item => item.inventoryItemNumber == element.inventoryItemNumber);
+                if (index != -1) {
+                    self.domain.inventoryMasterListGridData[index].inventoryStatus = element.inventoryStatus;
+                    self.domain.inventoryMasterListGridData[index].commentMtsn = element.commentMtsn;
+                    self.domain.inventoryMasterListGridData[index].attachmentGrp = element.attachmentGrp;
+                    self.domain.inventoryMasterListGridData[index].dateRevised = element.dateRevised;
+                    self.domain.inventoryMasterListGridData[index].revisedBy = element.revisedBy;
+                    self.domain.inventoryMasterListGridData[index].revision = element.revision;
+                    if (self.domain.currentSelectedIM.inventoryItemNumber ==  self.domain.inventoryMasterListGridData[index].inventoryItemNumber) {
+                        self.domain.currentSelectedIM = self.domain.inventoryMasterListGridData[index];
+                    }
+                }
+            });
+        }
     }
 }
 

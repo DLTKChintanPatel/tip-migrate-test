@@ -1,4 +1,4 @@
-// LINT_TAG 9A582DCD60C38FAFDC21A64DC3022AB991EB0A67A6733CE856E4236FEBC4DFAD
+// LINT_TAG 9A6F8DF0D4794E40D6D47A174F390720526B8D2B6DF2DA472B738BD836AFC548
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -68,7 +68,7 @@ class GtProcessCaliResultsController extends GtResultController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
     }
 
@@ -97,13 +97,13 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    covertDateFieldsForDB() {
-        if (this.currentCalibRec) {
-            // this.currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentCalibRec.dateModified);
-            this.currentCalibRec.completeDate = this.dateToFrmtDate(this.currentCalibRec.completeDate);
-            this.currentCalibRec.calDueDate = this.dateToFrmtDate(this.currentCalibRec.calDueDate);
-            this.currentCalibRec.nextCalDate = this.dateToFrmtDate(this.currentCalibRec.nextCalDate);
-            this.currentCalibRec.startDate = this.dateToFrmtDate(this.currentCalibRec.startDate);
+    covertDateFieldsForDB(currentCalibRec) {
+        if (currentCalibRec) {
+            // currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(currentCalibRec.dateModified);
+            currentCalibRec.completeDate = this.dateToFrmtDate(currentCalibRec.completeDate);
+            currentCalibRec.calDueDate = this.dateToFrmtDate(currentCalibRec.calDueDate);
+            currentCalibRec.nextCalDate = this.dateToFrmtDate(currentCalibRec.nextCalDate);
+            currentCalibRec.startDate = this.dateToFrmtDate(currentCalibRec.startDate);
         }
     }
 
@@ -805,12 +805,13 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     saveOrCompleteCalibration(isComplete) {
-        this.covertDateFieldsForDB();
-        this.currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentCalibRec.remarkText);
+        let currentCalibRec = angular.copy(this.currentCalibRec);
+        this.covertDateFieldsForDB(currentCalibRec);
+        currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(currentCalibRec.remarkText);
         let params = {
             "isCompleting":             isComplete ? true : false,
             "isUpdating":               !isComplete,
-            "gtCalRecordDTO":           this.currentCalibRec,
+            "gtCalRecordDTO":           currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
             "gtType":                   this.domain.gtType,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,
@@ -1305,6 +1306,75 @@ class GtProcessCaliResultsController extends GtResultController {
                 break;
         }
         return doLogout;
+    }
+
+    printCert() {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.gtSelectRow.businessUnit) {
+            let params = {
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+            };
+            this.gtProcessCaliResultsService.getCalRecord(params)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#gtCalibResultsWarningModal').modal('show');
+                    } else {
+                        if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
+                            this.downloadCertReport();
+                        } else {
+                            this.warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;
+                            angular.element('#gtCalibResultsWarningModal').modal('show');
+                        }
+                    }
+                });
+        }
+    }
+
+    downloadCertReport () {
+        let form = this.constructCertDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    constructCertDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'gt/gtCertificationLetter';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadCertForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+
+    addFieldsToDownloadCertForm ( form ) {
+        let params = this.prepParamsForCertReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForCertReport () {
+        let params = {
+            "gtsn":         this.domain.gtSelectRow.gtsn,
+            "showImage":    true,
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+        };
+        return params;
     }
 }
 

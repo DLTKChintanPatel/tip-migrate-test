@@ -1,9 +1,10 @@
-// LINT_TAG 3E14A5B7B288B39B5B4CE32985903A07C91554756F46A72C6ECB25A79A11E0CA
+// LINT_TAG 9EE1612575FD762DB6976471720493C9918176D8E39E90B2B3E8CF41BC39F3EC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
@@ -84,7 +85,7 @@ class CaListController extends CorrectiveActionController {
         this.applyMenuItemAccess ();
 
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
-            this.caListGridData = this.domain.getCurrentGridResults();
+            this.caListGridData = this.domain.getGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
@@ -145,6 +146,9 @@ class CaListController extends CorrectiveActionController {
             'allowUpdating': false,
             'allowDeleting': false,
             'allowAdding':   false,
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.export = {
             "enabled":                 this.domain.getCaPwadmin().alwProcessGridExport == 'T',
@@ -224,7 +228,7 @@ class CaListController extends CorrectiveActionController {
                             if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
                                 self_.domain.currentCaRecordIndex = 0;
                                 self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-            }
+                            }
                             self_.changeSelectedRow();
                         });
                 }
@@ -244,9 +248,9 @@ class CaListController extends CorrectiveActionController {
                     let self_ = this;
                     if (newFilter || newSortOptions) {
                         self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.setCurrentGridResults(items);
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.setCurrentGridResults(items);
                             // if ( !self_.firstLoad ) {
                             //     self_.domain.currentCaRecordIndex = 0;
                             //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
@@ -254,9 +258,9 @@ class CaListController extends CorrectiveActionController {
                             // } else {
                             //     self_.firstLoad = false;
                             // }
-                        });
+                            });
+                    }
                 }
-            }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -368,6 +372,7 @@ class CaListController extends CorrectiveActionController {
                     } );
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults( this.caListGridData );
+                    this.domain.setGridResults( this.caListGridData );
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
@@ -458,6 +463,7 @@ class CaListController extends CorrectiveActionController {
     }
 
     changeSelectedRow (preserve) {
+        this.domain.clearPreviousStateData();
         let dataGrid = getGridInstance( this.caListGridContainer );
         if (dataGrid.pageSize() != 8) {
             dataGrid.pageSize(8);
@@ -524,6 +530,60 @@ class CaListController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    openMassCommentReass() {
+        this.findFormLoaded.massReassComm = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let selectRows = gridGetSelectedRowsDataAll(this.caListGridContainer);
+            selectRows = this.arrayUnique(selectRows);
+            if (selectRows.length > 0) {
+                let selectedRowData = [];
+                this.paramsForRecLock = {
+                    "recordLokingList": [],
+                    "operationType":    "LOCK"
+                };
+                let recListForLockingRecord = [];
+                for (let i = 0;i < selectRows.length;i++) {
+                    let rec = {
+                        "caNumber":     selectRows[i].canumber,
+                        "casn":         selectRows[i].casn,
+                        "caStatus":     selectRows[i].caStatus,
+                        "businessUnit": selectRows[i].businessUnit,
+                        "caWhoResp":    selectRows[i].caWhoResp
+                    };
+                    let rec2 = {
+                        "lockSN":       selectRows[i].casn,
+                        "moduleCode":   "CA",
+                        "businessUnit": selectRows[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    selectedRowData.push(rec);
+                    recListForLockingRecord.push(rec2);
+                }
+                this.paramsForRecLock.recordLokingList = recListForLockingRecord;
+                this.dataService.massLockRecords(this.paramsForRecLock);
+                openMassReassCommForNcCa(this, "CA", selectedRowData);
+            }
+        }, 0);
+    }
+
+    arrayUnique (arr) {
+        return arr.filter(function(item, index) {
+            return arr.indexOf(item) >= index;
+        });
+    }
+
+    cancelMassReassComm() {
+        this.paramsForRecLock.operationType = "UNLOCK";
+        this.dataService.massLockRecords(this.paramsForRecLock);
+    }
+
+    massCommentsReassignEnable() {
+        if (this.domain.caPwadmin.allowMassComments == 'T') {
+            return true;
+        }
+        return false;
     }
 }
 

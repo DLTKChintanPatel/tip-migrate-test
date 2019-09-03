@@ -40,88 +40,7 @@ class SupplierMasterController extends ComponentController {
             }
         });
 
-        //TODO remove retrieval of supplier sites and navigation for sites
-        this.getSupplierSites();
-        this.moveToFirstSiteCode = () => {
-            $log.info('clickFirst');
-            let index = this.getCurrentIndex();
-            if (index <= 0) {
-                return;
-            } else {
-                this.selectSiteCodeByIndex(0, $element);
-            }
-        };
-
-        this.moveToPrevSiteCode = () => {
-            $log.info('clickPrev');
-            let index = this.getCurrentIndex();
-            if (index <= 0) {
-                return;
-            } else {
-                this.selectSiteCodeByIndex(index - 1, $element);
-            }
-        };
-
-        this.moveToNextSiteCode = () => {
-            $log.info('clickNext');
-            let index = this.getCurrentIndex();
-            if (index >= this.siteCodes.length - 1) {
-                return;
-            } else {
-                this.selectSiteCodeByIndex(index + 1, $element);
-            }
-        };
-
-        this.moveToLastSiteCode = () => {
-            $log.info('clickLast');
-            let index = this.getCurrentIndex();
-            if (index >= this.siteCodes.length - 1) {
-                return;
-            } else {
-                this.selectSiteCodeByIndex(this.siteCodes.length - 1, $element);
-            }
-        };
-
         this.getSuppliers();
-        this.moveToFirstSupplier = () => {
-            $log.info('clickFirstSupplier');
-            let index = this.getSupplierCurrentIndex();
-            if (index <= 0) {
-                return;
-            } else {
-                this.selectSupplierByIndex(0, $element);
-            }
-        };
-
-        this.moveToPrevSupplier = () => {
-            $log.info('clickPrevSupplier');
-            let index = this.getSupplierCurrentIndex();
-            if (index <= 0) {
-                return;
-            } else {
-                this.selectSupplierByIndex(index - 1, $element);
-            }
-        };
-
-        this.moveToNextSupplier = () => {
-            $log.info('clickNextSupplier');
-            let index = this.getSupplierCurrentIndex();
-            if (index >= this.domain.supplierList.length - 1) {
-                return;
-            } else {
-                this.selectSupplierByIndex(index + 1, $element);
-            }
-        };
-
-        this.moveToLastSupplier = () => {
-            $log.info('clickLastSupplier');
-            let index = this.getSupplierCurrentIndex();
-            if (index >= this.domain.supplierList.length - 1) {
-                return;
-            } else {
-                this.selectSupplierByIndex(this.domain.supplierList.length - 1, $element);
-            }
-        };
 
         this.getPwadmin();
     }
@@ -171,7 +90,7 @@ class SupplierMasterController extends ComponentController {
         return this.domain.supplierList.indexOf(this.currentSupplier);
     }
 
-    selectSupplierByIndex(index, element) {
+    selectSupplierByIndex(index) {
         this.domain.currentRecordIndex = index;
         let newSup = this.domain.supplierList[index];
         this.domain.setCurrentSupplier(newSup);
@@ -354,6 +273,54 @@ class SupplierMasterController extends ComponentController {
             this.scope.$broadcast('SR_RECORD_CANCEL');
         } else {
             this.$state.go("app.suppliermaster.supplierquery");
+        }
+    }
+
+    hasPrevSup() {
+        return this.domain.currentRecordIndex > 0 ? true : false;
+    }
+
+    hasNextSup() {
+        return ( (this.domain.currentRecordIndex < this.domain.supplierList.length - 1) ? true : false );
+    }
+
+    moveToFirstSupplier() {
+        $log.info('clickFirstSupplier');
+        let index = this.getSupplierCurrentIndex();
+        if (index <= 0) {
+            return;
+        } else {
+            this.selectSupplierByIndex(0);
+        }
+    }
+
+    moveToPrevSupplier() {
+        $log.info('clickPrevSupplier');
+        let index = this.getSupplierCurrentIndex();
+        if (index <= 0) {
+            return;
+        } else {
+            this.selectSupplierByIndex(index - 1);
+        }
+    }
+
+    moveToNextSupplier() {
+        $log.info('clickNextSupplier');
+        let index = this.getSupplierCurrentIndex();
+        if (index >= this.domain.supplierList.length - 1) {
+            return;
+        } else {
+            this.selectSupplierByIndex(index + 1);
+        }
+    }
+
+    moveToLastSupplier() {
+        $log.info('clickLastSupplier');
+        let index = this.getSupplierCurrentIndex();
+        if (index >= this.domain.supplierList.length - 1) {
+            return;
+        } else {
+            this.selectSupplierByIndex(this.domain.supplierList.length - 1);
         }
     }
 }

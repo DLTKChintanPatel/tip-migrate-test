@@ -331,7 +331,7 @@ class DataService {
         }
     }
 
-    doPut(api, queryData, hideLoadPanel, customHeader) {
+    doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
@@ -340,8 +340,7 @@ class DataService {
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
-        if (!customHeader) customHeader = {};
-        return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
+        return HTTP.get(this).put(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
         }, response => {
@@ -1697,14 +1696,6 @@ class DataService {
         return this.doPut('find/manufacturer', params);
     }
 
-    saveUpdateManufacturingPlan(params) {
-        return this.doPut('gd/saveUpdateManufacturingPlan', params);
-    }
-
-    getGPlanningTypeList(params) {
-        return this.doPut('gd/getGPlanningTypeList', params);
-    }
-
     // setAmData(result){
     //     this.AmData = result;
     // }
@@ -1930,14 +1921,6 @@ class DataService {
 
     saveOrUpdatePartCriticality(params) {
         return this.doPut('cm/updateSavePartCriticality', params);
-    }
-
-    saveOrUpdatePlanningType(params) {
-        return this.doPut('gd/saveOrUpdateGPlanningType', params);
-    }
-
-    listPlanningTypes(params) {
-        return this.doPut('gd/getGPlanningTypeList', params);
     }
 
     //Corrective Action
@@ -3495,10 +3478,6 @@ class DataService {
         return this.doPut("query/getQuerySetup", params);
     }
 
-    getSpecificInstructiosForPlan(params) {
-        return this.doPut("gd/getSpecificInstructiosForPlan", params);
-    }
-
     getChartsData(params) {
         return this.doPut("dashboard/getCharts", params);
     }
@@ -4249,9 +4228,6 @@ class DataService {
         return this.doPut('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
     }
 
-    getManufacturingPlanRouteCode(params) {
-        return this.doPut('gd/getRouteCodeByManufacturingPlan', params);
-    }
     updateRouteCodeTemplateList(params) {
         return this.doPut('sf/updateRouteCodeTemplateList', params);
     }
@@ -4975,34 +4951,6 @@ class DataService {
 
     getProgramCodeList(params) {
         return this.doPut('cm/getProgramCodeList', params);
-    }
-
-    getGdProgramToLoginList(params) {
-        return this.doPut('gd/getGdProgramToLoginList', params);
-    }
-
-    saveUpdateGdProgramToLogin(params) {
-        return this.doPut('gd/saveUpdateGdProgramToLogin', params);
-    }
-
-    deleteGdProgramToLogin(params) {
-        return this.doPut('gd/deleteGdProgramToLogin', params);
-    }
-
-    getContractProjectList(params) {
-        return this.doPut('gd/getContractProjectList', params);
-    }
-
-    getGdProjectToLoginList(params) {
-        return this.doPut('gd/getGdProjectToLoginList', params);
-    }
-
-    saveUpdateGdProjectToLogin(params) {
-        return this.doPut('gd/saveUpdateGdProjectToLogin', params);
-    }
-
-    deleteGdProjectToLogin(params) {
-        return this.doPut('gd/deleteGdProjectToLogin', params);
     }
 
     getProgramToLoginRelList(params) {
@@ -7564,7 +7512,6 @@ class DataService {
 
     validateInventoryNumber(params) {
         //return a promise with data
-
         return this.doPut('tcm/validateInventoryNumber', params);
     }
 
@@ -7703,118 +7650,6 @@ class DataService {
         return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
     }
 
-    // MD save/update
-    saveOrUpdatemasterDataModule(params) {
-        return this.doPut("savemasterdatamoduledata", params);
-    }
-
-    getManufacturingPlanQueryList(params) {
-        return this.doPut("gd/getManufacturingPlanQueryList", params);
-    }
-
-    cancelManufacturingPlanRevision(params) {
-        return this.doPut("gd/cancelManufacturingPlanRevision", params);
-    }
-
-    applyPriorReleasedManufacturingPlan(params) {
-        return this.doPut("gd/applyPriorReleasedManufacturingPlan", params);
-    }
-
-    getOperationCodeDetailsListForMfg(params) {
-        return this.doPut("gd/getOperationCodeDetailsList", params);
-    }
-
-    addRouteToPlanForMfg(params) {
-        return this.doPut("gd/addRouteToPlan", params);
-    }
-
-    removeRoutingFromPlanForMfg(params) {
-        return this.doPut("gd/removeRoutingFromPlan", params);
-    }
-
-    applyRoutingOperationStepsForMfg(params) {
-        return this.doPut("gd/applyRoutingOperationSteps", params);
-    }
-
-    copyPlanRouteStepsForMfg(params) {
-        return this.doPut("gd/copyPlanRouteSteps", params);
-    }
-
-    updateManufacturingPlanForMfg(params) {
-        return this.doPut("gd/updateManufacturingPlan", params);
-    }
-
-    getSummaryChangesForPlan(params) {
-        return this.doPut("gd/getSummaryChangesForPlan", params);
-    }
-
-    getPlanningApprovalTypeList(params) {
-        return this.doPut("cm/getPlanningApprovalTypeList", params);
-    }
-
-    deleteOrReactivateGPlanningApprovalType(params) {
-        return this.doPut("cm/deleteOrReactivateGPlanningApprovalType", params);
-    }
-
-    saveUpdateGPlanningApprovalType(params) {
-        return this.doPut("cm/saveUpdateGPlanningApprovalType", params);
-    }
-
-    deleteGPlanApprovalGroup(params) {
-        return this.doPut("cm/deleteGPlanApprovalGroup", params);
-    }
-
-    saveUpdateGPlanApprovalGroup(params) {
-        return this.doPut("cm/saveUpdateGPlanApprovalGroup", params);
-    }
-
-    getGPlanApprovalGroupList(params) {
-        return this.doPut("cm/getGPlanApprovalGroupList", params);
-    }
-
-    getGAApprovals(params) {
-        return this.doPut('gd/getGPlanApprovalList', params);
-    }
-
-    addOperationCodeToPlan(params) {
-        return this.doPut("gd/addOperationCodeToPlan", params);
-    }
-
-    createUpdatePlanApprovals(params) {
-        return this.doPut("gd/createUpdatePlanApprovals", params);
-    }
-
-    readyForPlanApproval(params) {
-        return this.doPut("gd/readyForApproval", params);
-    }
-
-    sortPlanApprovals(params) {
-        return this.doPut("gd/sortPlanApprovals", params);
-    }
-
-    saveUpdateApprovalComments(params) {
-        return this.doPut("gd/saveUpdateApprovalComments", params);
-    }
-
-    getMfgPlanByNumberAndRevision(params) {
-        return this.doPut("gd/getMfgPlanByNumberAndRevision", params);
-    }
-    getWoApprovalValidationResult(params) {
-        return this.doPut("wo/workOrderApprovalValidate", params);
-    }
-
-    getOperationCodeByPlanAndOperation(params) {
-        return this.doPut("gd/getOperationCodeByPlanAndOperation", params);
-    }
-
-    getSpecificInstructionBySn(params) {
-        return this.doPut("gd/getSpecificInstructionBySn", params);
-    }
-
-    getManufacturingPlanForDashboard(params) {
-        return this.doPut("gd/getManufacturingPlanForDashBoard", params);
-    }
-
     getAgentInfo(params) {
         return this.doPut("interface/getAgentInfo", params);
     }
@@ -7879,86 +7714,6 @@ class DataService {
         return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
-    getIpCriteriaReqToolList(params) {
-        return this.doPut("ip/getIpCriteriaReqToolList", params);
-    }
-
-    printMaterialLabel(params) {
-        return this.doPut("label/printMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
-    }
-
-    getGtCriteriaReqToolList(params) {
-        return this.doPut("gt/getGtCriteriaReqToolList", params);
-    }
-
-    printTcmBondingMaterialInfo(params) {
-        return this.doPut("label/printBondingMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
-    }
-
-    getRiCriteriaReqToolList(params) {
-        return this.doPut("ri/getRiCriteriaReqToolList", params);
-    }
-
-    getRiCritRequiredToolsValidationData(params) {
-        return this.doPut("ri/getRiCritRequiredToolsValidationData", params);
-    }
-
-    getOpCriteriaReqToolList(params) {
-        return this.doPut('op/getOpCriteriaReqToolList', params);
-    }
-
-    saveRiSubTierAssociation(params) {
-        return this.doPut('ri/saveRiSubTierAssociation', params);
-    }
-
-    getPartStatusRecord(params) {
-        return this.doPut('/sm/getPartStatusRecord', params);
-    }
-
-    getTraceabilityValidationResult(params) {
-        return this.doPut('sfe/getTraceabilityValidationResult', params);
-    }
-
-    getMaterialExpirViewOverrideList(params) {
-        return this.doPut('tcm/getMaterialExpirSupOverrideList', params);
-    }
-
-    getCustomDataCalcRunTimeData(params) {
-        return this.doPut('ip/getCustomDataCalcRunTimeData', params);
-    }
-
-    saveIpNumCustomDataCalcHist(params) {
-        return this.doPut('ip/saveIpNumCustomDataCalcHist', params);
-    }
-
-    getCustomElementsByPkList(params) {
-        return this.doPut('dataCapture/getCustomElementsByPkList', params);
-    }
-
-    getRiCustomDataCalcRunTimeData(params) {
-        return this.doPut('ri/getRiCustomDataCalcRunTimeData', params);
-    }
-
-    saveRiNumCustomDataCalcHist(params) {
-        return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
-    }
-
-    getTimeLapseOperationData(params){
-        return this.doPut('sf/getTimeLapseOperationData', params)
-    }
-
-    getTimeLapseWarningData(params) {
-        return this.doPut('sf/getTimeLapseWarningData', params);
-    }
-
-    getCustomDataCalcRunTimeDataForSn(params) {
-        return this.doPut('sn/dataCapture/getCustDataCalcRunTimeForSn', params);
-    }
-
-    saveCustomDataCalcRunTimeDataForSn(params) {
-        return this.doPut('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
-    }
-
     getLoggedInUsersList(params) {
         return this.doPut('/getLoggedInUsersList', params);
     }
@@ -7981,6 +7736,58 @@ class DataService {
 
     getMotdQueryResult(params) {
         return this.doPut('/getMotdQueryResult', params);
+    }
+
+    saveOrUpdateMotd(params) {
+        return this.doPut("saveOrUpdateMotd", params);
+    }
+
+    deleteMotd(params) {
+        return this.doPut("deleteMotd", params);
+    }
+
+    getMotdLastRead(params) {
+        return this.doPut('/getMotdLastRead', params);
+    }
+
+    massUpdateInventoryList(params) {
+        return this.doPut('tcm/massUpdateInventoryList', params);
+    }
+
+    getCa6MPopupData(params) {
+        return this.doPut("ca/getCa6MPopupData", params);
+    }
+
+    saveCa6MPopupData(params) {
+        return this.doPut("ca/saveCa6MPopupData", params);
+    }
+
+    performSplitTraceability(params) {
+        return this.doPut("nc/performSplitTraceability", params);
+    }
+
+    updateNcTraceQty(params) {
+        return this.doPut("nc/updateNcTraceQty", params);
+    }
+
+    getPurchasingDetailForByReceiver(params) {
+        return this.doPut('/getPurchasingDetailForByReceiver', params);
+    }
+
+    perfromNcMassReassCommUpdate(params) {
+        return this.doPut("cm/performMassReassCommForNcCa", params);
+    }
+
+    massLockRecords(params) {
+        return this.doPut("/performMassRecordLock", params, true);
+    }
+
+    getPopupCodeSetupData(params) {
+        return this.doPut("cm/getPopupCodeSetupData", params);
+    }
+
+    savePopupCodeSetupData(params) {
+        return this.doPut("cm/savePopupCodeSetupData", params);
     }
     
     saveOperationTimeLapseData(params) {

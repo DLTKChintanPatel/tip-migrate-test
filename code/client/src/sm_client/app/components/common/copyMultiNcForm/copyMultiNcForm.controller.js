@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 
 import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
@@ -21,6 +21,7 @@ import { openManufacturerFindForm } from '../manufacturerFindForm/manufacturerFi
 import { openSupplierFindForm } from '../supplierFindForm/supplierFindForm.controller';
 import { openProgramFindForm } from '../programFindForm/programFindForm.controller';
 import { openProcessCodeFindForm } from '../processCodeFindForm/processCodeFindForm.controller';
+import Enums from '../enums';
 
 var parentScope = {};
 var cmnf;
@@ -34,7 +35,7 @@ class CopyMultiNcFormController {
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.enums =  new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
         this.ncCounter = 1;
@@ -361,6 +362,10 @@ class CopyMultiNcFormController {
             return true;
         }
         return false;
+    }
+
+    isPurchasingDetailEnabled() {
+        return this.domain && this.domain.pwAdmin && this.domain.pwAdmin.allowViewPurchDetailsBtn == 'T';
     }
 
     createNc() {
@@ -1601,6 +1606,118 @@ class CopyMultiNcFormController {
                 }
             });
         }
+    }
+
+    // Purchasing Detail Button
+    getPurchasingDetailInfo() {
+        let ncRecord = this.newNc;
+        if (ncRecord && this.userData.businessUnit &&  ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
+            let params = {
+                "businessUnit":   this.userData.businessUnit,
+                "receiverNumber": ncRecord.ncRecNum,
+                "poNumber":       ncRecord.ncPo,
+                "poLine":         ncRecord.ncLn
+            };
+            this.dataService.getPurchasingDetailForByReceiver(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                    angular.element('#copyMultiNcWarningMess').modal('show');
+                } else {
+                    this.purchasingDetailsData = data.data.receipts || [];
+                    angular.element("#purchasingDetailModal2").modal("show");
+                    this.loadPurchasingDetailGrid();
+                }
+            });
+        }
+    }
+
+    loadPurchasingDetailGrid() {
+        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
+        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
+        this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
+    }
+
+    getPuchasingDetailGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getReceiptsGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig.height = 300;
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.gridConfigList, this.vari[0]);
+        return gridConfig;
+    }
+
+    getReceiptsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVER_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateReceived',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionType',
+                "caption":   lang.TRANSACTION_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poDistributionId',
+                "caption":   lang.PO_DISTRIBUTION_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectId',
+                "caption":   lang.PROJECT_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskId',
+                "caption":   lang.TASK_ID,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang.LOT_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyOrdered',
+                "caption":   lang.QUANTITY_ORDERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyDelivered',
+                "caption":   lang.QUANTITY_DELIVERED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyCancelled',
+                "caption":   lang.QUANTITY_CANCELED,
+            }
+        ];
+        return columns;
     }
 }
 

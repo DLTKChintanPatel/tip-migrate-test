@@ -1,4 +1,4 @@
-// LINT_TAG DE9B8FEB3A8BF393BC7ACB054995D8DAA1BA210573C05773BFA6B4A2B95F7C82
+// LINT_TAG C458EF8AC40F76635A715033267A3322C75FEBDBB8B8868B684995A1D0C86812
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,7 +52,6 @@ class IpDefaultCriteriaController extends ComponentController {
                 self.springlogout();
             }
         });
-
     }
 
     activate() {
@@ -75,18 +74,17 @@ class IpDefaultCriteriaController extends ComponentController {
 
     getDefaultCriteria() {
         let params = {
-            critSn: 1,
-            parentBu: this.userData.masterBusinessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "critSn":       1,
+            "parentBu":     this.userData.masterBusinessUnit,
+            "businessUnit": this.userData.businessUnit
+        };
         this.defaultCriteriaService.getIpDefaultCriteria(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#ipCommCriteriaParentWarningModal").modal("show");
                 this.isScreenReadOnly = true;
                 this.menuAccess();
-            }
-            else {
+            } else {
                 //this.critRecord = data.criteria;
                 this.domain.critRecord = angular.copy(this.critRecord);
                 this.loadDescriptionListsData().then(() => {
@@ -95,55 +93,59 @@ class IpDefaultCriteriaController extends ComponentController {
                     this.loadDataOnScreen();
                 });
             }
-        })
+        });
     }
 
     menuAccess() {
         $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
-        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
+        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
     }
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly": false,
-            "moduleType": "IP",
+            "isViewOnly":          false,
+            "moduleType":          "IP",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-            "useDmTemplate": true
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly": false,
-            "moduleType": "IP",
-            "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "isViewOnly":             false,
+            "moduleType":             "IP",
+            "canInsertAttachment":    false,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp":          0,
+            "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"]
-        }
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
+            "insertFileOnly":         true
+        };
 
         this.instructionAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "IP",
+            "isViewOnly":          false,
+            "moduleType":          "IP",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"]
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -170,7 +172,7 @@ class IpDefaultCriteriaController extends ComponentController {
             // this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable
+            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
             this.classCodeChanged();
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
@@ -207,9 +209,9 @@ class IpDefaultCriteriaController extends ComponentController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType": "IP",
-            "rStatus": "A",
-            "mtsn": this.critRecord.instMtsn,
+            "moduleType":   "IP",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.instMtsn,
             "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit
         };
 
@@ -220,17 +222,15 @@ class IpDefaultCriteriaController extends ComponentController {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
                         //$("#instructionsMemo").html(this.instructionMemoText);
-                        this.critRecord.instText = this.instructionMemoText
-                    }
-                    else {
+                        this.critRecord.instText = this.instructionMemoText;
+                    } else {
                         //$("#instructionsMemo").html("");
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
-        }
-        else {
+        } else {
             //$("#instructionsMemo").html("");
             this.critRecord.instText = "";
             deferred.resolve();
@@ -275,17 +275,16 @@ class IpDefaultCriteriaController extends ComponentController {
         this.critRecord.critDate = this.dateToFrmtDate(this.critRecord.critDate);
         this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate(this.critRecord.dateExpires) : null;
         let params = {
-            "critRecord": this.critRecord,
+            "critRecord":   this.critRecord,
             "businessUnit": this.userData.businessUnit,
-            "parentBu": this.userData.masterBusinessUnit
+            "parentBu":     this.userData.masterBusinessUnit
         };
         this.dataService.updateIpDefaultCriteriaRecord(params).then(data => {
             $log.info("saveDataToDb result: ", data);
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#ipCommCriteriaParentWarningModal").modal("show");
-            }
-            else {
+            } else {
                 this.activate();
             }
         });
@@ -331,19 +330,21 @@ class IpDefaultCriteriaController extends ComponentController {
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
                 this.generateElementArrayFromObjects(this.skillLevelList, this.skillLevelElementArrayList, "skillLevel");
                 this.generateElementArrayFromObjects(this.defectLocationList, this.defectLocationElementArrayList, "defectLocation");
-                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode");
+                this.generateElementArrayFromObjects(this.methodList, this.methodElementArrayList, "planCode", false);
                 deferred.resolve();
             }
         });
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects(objectArrayToBeConverted, resultElementArrayList, fieldName) {
-        if (objectArrayToBeConverted) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
+        if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
-            resultElementArrayList.push("");
-            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
-                resultElementArrayList.push(objectArrayToBeConverted[i][fieldName]);
+            if (includeBlank) {
+                resultElementArrayList.push( "" );
+            }
+            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
         }
     }
@@ -376,7 +377,7 @@ class IpDefaultCriteriaController extends ComponentController {
         if (this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit) {
             let params = {
                 "businessUnit": this.critRecord.businessUnit,
-                "planCode": this.critRecord.planCode
+                "planCode":     this.critRecord.planCode
             };
             this.defaultCriteriaService.getAqlSampleList(params).then(data => {
                 if (data.message) {
@@ -385,8 +386,8 @@ class IpDefaultCriteriaController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    for(let item of data.aqlSampleList) {
-                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
@@ -443,7 +444,7 @@ class IpDefaultCriteriaController extends ComponentController {
         let pcode = this.critRecord.planCode;
         let tarr;
         switch (pcode) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification");
                 tarr = this.levelList.filter(item => item.planCode == "1916");
@@ -467,6 +468,7 @@ class IpDefaultCriteriaController extends ComponentController {
 
                 this.populateDescriptionField("inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList);
                 break;
+            }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
@@ -583,10 +585,10 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     emptyDescriptionFields() {
-        this.methodDesc = ""
-        this.classificationCodeDesc = ""
-        this.skillLevelDesc = ""
-        this.inspectionLevelDesc = ""
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
     }
 
     instTextEdited() {
@@ -600,14 +602,32 @@ class IpDefaultCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
-
-        }
-        else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
+        } else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+        } else if (this.checkIfNoMethodSpecified()) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
+        } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.critRecord.planCode == 'F') {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+            }
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         }
-        return isValid
+        return isValid;
+    }
+
+    checkIfNoMethodSpecified () {
+        return !this.critRecord.planCode ? true : false;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.critRecord.planCode == 'F' || this.critRecord.planCode == '%') && (!this.critRecord.percentQty || this.critRecord.percentQty < 1 || Math.ceil(this.critRecord.percentQty) != this.critRecord.percentQty);
     }
 
     visibleAttachmentSaveEvent(attachmentGrp) {
@@ -625,6 +645,7 @@ class IpDefaultCriteriaController extends ComponentController {
     instAttachmentSaveEvent(attachmentGrp) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     //Find Form

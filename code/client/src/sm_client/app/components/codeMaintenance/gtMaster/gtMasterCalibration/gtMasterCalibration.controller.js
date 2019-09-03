@@ -1,4 +1,4 @@
-// LINT_TAG FCDF3EE47CE9CF2334D34CF025810E1A3973DCFBD9DA9D3C391C74B0646B0E9C
+// LINT_TAG FAE55F0155987FBE87EBEA6B60597610C10E0CA24214FAD10B0E7162E31697D7
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,8 +7,8 @@ import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/ass
 import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gtmasterservice);
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class GTMasterCalibrationController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterCalibrationService = gtMasterCalibrationService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.warningMessOkClickAction = null;
 
@@ -340,8 +339,10 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
         this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
+        this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

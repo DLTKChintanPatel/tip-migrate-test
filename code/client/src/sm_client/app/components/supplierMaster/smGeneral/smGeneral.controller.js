@@ -1,4 +1,4 @@
-// LINT_TAG D85657A324C87EDB1FFB91E00E416176CF076260F21C81C9634567A4F810C02
+// LINT_TAG F0C1684BE60B863EE1DA261435E09B345580F1C332F714E929A07DA6017FC33A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -16,6 +16,9 @@ class SmGeneralController extends SupplierMasterController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smGeneralService = smGeneralService;
+
+        this.messageDialogBoxService = messageDialogBoxService;
+
         this.smFilterOperationsLineItem = {};
         this.stateName = $state.current.name;
         $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
@@ -30,7 +33,7 @@ class SmGeneralController extends SupplierMasterController {
             this.userCanEdit = false;
         }
 
-        if (this.domain.supplierSelected) {
+        if (this.domain.supplierSelected && !this.domain.isCreating) {
             this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
             this.loadGVendor();
         }
@@ -38,21 +41,19 @@ class SmGeneralController extends SupplierMasterController {
         this.activate();
         this.populateCodes();
         this.initUISortingOptions();
-        this.loadUILayout();
-        this.loadSMGeneralData();
-        this.subtierTypeTransform();
+        if (this.domain.isCreating) {
+            this.clickAdd();
+        } else {
+            this.loadSMGeneralData();
+            this.subtierTypeTransform();
+        }
+
         //this.onSupplierTypeChange(null,null);
         //this.onSrCategoryChange(null,null);
         //this.initAttachmentBars();
 
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
-
-        if (this.domain.isCreating) {
-            this.clickAdd();
-        }
-
-        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
@@ -275,7 +276,7 @@ class SmGeneralController extends SupplierMasterController {
             },
             {
                 "id":                "supplierName",
-                "elementType":       "input",
+                "elementType":       "mixedcaseinput",
                 "displayLabelID":    "SM_SUPPLIER_NAME",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -513,6 +514,11 @@ class SmGeneralController extends SupplierMasterController {
                     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
                     "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode
                 };
+
+                if (this.orignalSmRecord && this.orignalSmRecord.data) {
+                    smRecordParms.vpercentGoal = this.orignalSmRecord.data.vpercentGoal;
+                    smRecordParms.vnumberGoal = this.orignalSmRecord.data.vnumberGoal;
+                }
 
                 if (this.domain.isCreating) {
                     smRecordParms.vstatus = 'U';
@@ -1033,7 +1039,13 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     cancelClick() {
-        this.assignDataTosmRecord(this.orignalSmRecord);
+        if (this.orignalSmRecord) {
+            this.assignDataTosmRecord(this.orignalSmRecord);
+        } else if (this.domain.currentSupplierNumber) {
+            this.loadGVendor();
+        } else {
+            this.$state.go('app.suppliermaster.supplierquery');
+        }
         this.smRecord.isCommentsRevised = "F";
     }
 

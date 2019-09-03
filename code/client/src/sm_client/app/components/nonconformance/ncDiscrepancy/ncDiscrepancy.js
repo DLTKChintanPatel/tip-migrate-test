@@ -1,4 +1,4 @@
-// LINT_TAG DB3803CCF12676D8BB1A25976610410C16C51BF6626B35A8C839CB59DAD42E37
+// LINT_TAG 67FFF0A3D4DAFEC61A130FB9B075009C94954961E588AB6D936876D31170412D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,8 +21,9 @@ let ncDiscrepancy = angular.module('ncDiscrepancy', [
                 "url":      '/ncdiscrepancy',
                 "template": '<ncdiscrepancy></ncdiscrepancy>',
                 "params":   {
-                    "ncData": null,
-                    "autoDisplayPopup75" : false
+                    "ncData":             null,
+                    "autoDisplayPopup75": false,
+                    "reverse":            false
                 },
             });
     })

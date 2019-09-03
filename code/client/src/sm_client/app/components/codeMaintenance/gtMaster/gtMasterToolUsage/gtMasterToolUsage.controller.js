@@ -1,4 +1,4 @@
-// LINT_TAG CCA1532F5C00650040A057E00920F9581B656C60C53011BE11B12B723A0A4592
+// LINT_TAG D291331E06E6C7D081B5023A7FE6EC50C10D41FB18A55876B5DBA62867FC600D
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,14 +7,13 @@ import { initGridStateStoring, getToolBarConfig } from './../../../grid/grid.con
 
 class GTMasterToolUsageController extends GTMasterController {
     constructor(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolUsageService = gtMasterToolUsageService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
         this.gridToolUsageListContainer = this.enums.GT_TOOL_USAGE_LIST_GRID_CONTAINER;
@@ -31,29 +30,27 @@ class GTMasterToolUsageController extends GTMasterController {
         $scope.$on('RECORD_CHANGED', function () {
             self.getMasterToolUsageData();
         });
-
-    }
-    
-    getgtMasterToolUsage(req){
-        return this.dataService.getgtMasterToolUsage(req).then(result=>result.data)
     }
 
-    getMasterToolUsageData(){
-        let params={
-            toolNum:this.domain.currentSelectedRecord.toolNum,
-            businessUnit: this.userData.businessUnit
+    getgtMasterToolUsage(req) {
+        return this.dataService.getgtMasterToolUsage(req).then(result=>result.data);
+    }
+
+    getMasterToolUsageData() {
+        let params = {
+            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit
         };
         this.getgtMasterToolUsage(params)
-        .then(data=>{
-            if(data.message){
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessGTMasterQuery').modal('show');
-            }
-            else{
-                this.domain.GTMasterToolUserData = data.gtMasterUsageList;
-                this.routingListGridData = this.domain.GTMasterToolUserData;
-            }
-        })
+            .then(data=>{
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+                } else {
+                    this.domain.GTMasterToolUserData = data.gtMasterUsageList;
+                    this.routingListGridData = this.domain.GTMasterToolUserData;
+                }
+            });
     }
 
     getToolUsageListGridConfigs() {

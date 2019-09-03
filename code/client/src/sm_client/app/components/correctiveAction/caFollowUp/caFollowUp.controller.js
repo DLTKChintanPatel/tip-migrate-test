@@ -1,10 +1,11 @@
-// LINT_TAG 7CAC4E20C50685D6D0F7D07CF4CB7359D2BFA5A30D69912AF82840B172313D60
+// LINT_TAG C2360001DD60E0A9C5591A08338D71F15211604838CBBF33882AC2B0BEE7913F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
@@ -658,7 +659,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.setElementState( "caDateEff", "F", "O", "F", this.caType.editDateEffOnFlwTab );
             this.setElementState( "caEffectQty", "F", "O", "F", this.caType.editQtyEffOnFlwTab );
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
-            this.setElementState( "caFlwActionDue", "F", "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
+            this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
         }
     }
@@ -1392,6 +1393,18 @@ class CaFollowUpController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaFlw' ).modal( 'show' );
+    }
+
+    showFlwPopUp() {
+        if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
+            if (this.caData.caTypes.typeFlwPopup == 81) {
+                this.ca6mPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#ca6mPopUpForm').modal('show');
+                    openCa6mPopUp(this, false);
+                }, 0);
+            }
+        }
     }
 }
 

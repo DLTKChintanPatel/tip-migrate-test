@@ -1,4 +1,4 @@
-// LINT_TAG 3E5E8AB82DF52FA3A78015E0F5BE1C25B0D47D963C1D5BD1D988235F73401476
+// LINT_TAG EC83744C34AB591760361F109A65FCF1FA819C7964F4F52E3F4280B83047F617
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -89,7 +89,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "attachmentGrpList":   null
+            "attachmentGrpList":   null,
+            "insertFileOnly":      true
         };
 
         this.setupAttachBars(self.commentsAttachSettings);

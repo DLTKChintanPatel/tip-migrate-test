@@ -1,4 +1,4 @@
-// LINT_TAG 9A1F725E5697803BB0BDA1D343328FA9EA4B245F30DEC40E80619010B4704527
+// LINT_TAG 2ABE08DA9254CC2D3EFD4864FCB277178626966B5A9F1FF608064CC1B7F60240
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -357,7 +357,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "insertFileOnly":         true
         };
         this.specificInstructionAttachmentSettings = {
             "isViewOnly":          false,

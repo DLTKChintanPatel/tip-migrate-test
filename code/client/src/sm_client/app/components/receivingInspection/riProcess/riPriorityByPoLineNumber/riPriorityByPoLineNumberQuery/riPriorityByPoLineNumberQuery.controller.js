@@ -1,4 +1,4 @@
-// LINT_TAG BE9D30B95EE8029DC691DCE01AA1B007085AA8B31EDF63AF4CD47A35CAD87D31
+// LINT_TAG 985027C4E72F6BE9E24E1C70EF4876C1B947DFD91324B5F599140AE572A92E1B
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -23,10 +23,11 @@ class RiPriorityByPoLineNumberQueryController extends RiPriorityByPoLineNumberCo
         $log.info( 'query' );
         this.updateMRUs();
         let params = {
-            "poNumber":     this.domain.query.poNumber,
-            "lineNumber":   this.domain.query.lineNumber,
-            "inspPriority": this.domain.query.inspPriority,
-            "businessUnit": this.userData.businessUnit
+            "poNumber":             this.domain.query.poNumber,
+            "lineNumber":           this.domain.query.lineNumber,
+            "inspPriority":         this.domain.query.inspPriority,
+            "businessUnit":         this.userData.businessUnit,
+            "onlyWithPoLineNumber": true
         };
         this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
             .then( data => {

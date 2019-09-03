@@ -1,4 +1,4 @@
-// LINT_TAG 7D1A7C49E8C1A13F758441148AD4EA1E3FF7AED4E46F387F5A078251969F0177
+// LINT_TAG 79C8E42741821AF521E7AFE163EAF9CF24ACCB17B23420862D5178CC26769667
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -63,7 +63,7 @@ class CommodityFindFormController {
         //     "mode": "multiple"
         // };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":     'vm.results',
             "selection.mode": 'vm.mode'
         };
         gridConfig.height = 320;
@@ -110,6 +110,7 @@ class CommodityFindFormController {
     clickCommodityOkFunction () {
         let dataGrid = getGridInstance( this.commodityListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        $log.info("clickCommodityOkFundion parentScope: ", parentScope);
         parentScope.commodityFindFormGridClickOK( selectedRows );
     }
 
@@ -130,6 +131,7 @@ export function openCommodityFindForm ( pageScope, multiple = true ) {
     angular.element( '#findCmdtyQuery' ).trigger( 'click' );
     findForm.mode = multiple ? 'multiple' : 'single';
     parentScope = pageScope;
+    $log.info('openCommodityFindForm parentScope: ', parentScope);
     getGridInstance('commodityListGridContainer').refresh();
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

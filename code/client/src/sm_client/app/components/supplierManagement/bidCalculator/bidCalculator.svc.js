@@ -1,4 +1,4 @@
-// LINT_TAG 3A9BA9B31DCC9F75F923EB1D1D33843E525E6C623B3542B2EA2BB6D5851C8A24
+// LINT_TAG D8EAB747DF65041330A86C04B637D0BD78CBAF972840FB3924BEA571118D500D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,6 +28,9 @@ class BidCalculatorService {
                             value.siteCode = val.siteCode;
                         }
                     });
+                    if (value.siteCode == null) {
+                        value.siteCode = "";
+                    }
                 });
                 return data;
             });
@@ -58,34 +61,39 @@ class BidCalculatorService {
                 "alignment":    'center',
                 "dataField":    'supplierName',
                 "caption":      lang.SUPPLIER_NAME,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'certified',
                 "caption":      lang.CERTIFIED,
-                "allowEditing": true,
+                "allowEditing": false,
                 "lookup":       {
                     "dataSource": [ 'T', 'F' ],
                 },
+                "cssClass": 'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'ratingType',
                 "caption":      lang.RATING_TYPE,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'rating',
                 "caption":      lang.RATING,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'costFactor',
                 "caption":      lang.COST_FACTOR,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment": 'center',
@@ -98,19 +106,22 @@ class BidCalculatorService {
                 "alignment":    'center',
                 "dataField":    'relativeCost',
                 "caption":      lang.RELATIVE_COST,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'adjustedCost',
                 "caption":      lang.ADJUSTED_COST,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             },
             {
                 "alignment":    'center',
                 "dataField":    'partNumber',
                 "caption":      lang.PART_NUMBER,
-                "allowEditing": false
+                "allowEditing": false,
+                "cssClass":     'readonly',
             }
         ];
         return columns;

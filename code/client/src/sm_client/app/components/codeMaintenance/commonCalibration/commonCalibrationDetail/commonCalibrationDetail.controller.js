@@ -1,4 +1,4 @@
-// LINT_TAG 6B86D89E7EAF7F729F3012D3567953E016104C44D1999579A324644FEE90ADFD
+// LINT_TAG 2663ACEE9D12590351EFCDF9B70BC9615DBC27576432B73722F860553513C126
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -332,7 +332,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -472,7 +473,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else {
             this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
-            this.critRecord.measurementReq = "F";
+            this.critRecord.measurementReq = "T";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
             // if (!this.dataLoading) {
@@ -621,8 +622,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         let pcode = this.critRecord.planCode;
         let tarr;
         switch (pcode) {
-            case "1916":
-            {
+            case "1916": {
                 let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification");
                 tarr = this.levelList.filter(item => item.planCode == "1916");

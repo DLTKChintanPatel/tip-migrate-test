@@ -1,4 +1,4 @@
-// LINT_TAG 4CBF0F374B4C12303DDA22E638E47F347B265CC17B391A2CA9CE4A9B46F72CF5
+// LINT_TAG 1DD41534D27E212F7AD90A7FA4694472A2BB687446299F8D29531EADE910C09B
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -55,35 +55,39 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     saveData(record) {
-        let params = {
-            "isNew":          this.domain.newRecord,
-            "tmPersonnelDTO": record,
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.saveOrUpdatePersonnelMaster( params )
-            .then( data => {
-                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
-                if ( data.message ) {
-                    this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#warningMessTmPersonnelMaster").modal("show");
-                } else {
-                    //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
-                    if (this.domain.loginIdModified && !this.domain.newRecord) {
-                        let oldRecord = this.domain.currentSelectedRecord;
-                        this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
-                    }
-                    this.domain.currentSelectedRecord = data.tmPersonnelDTO;
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.tmPersonnelDTO );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+        if (record) {
+            let recordToSave = angular.copy(record);
+
+            let params = {
+                "isNew":          this.domain.newRecord,
+                "tmPersonnelDTO": recordToSave,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.saveOrUpdatePersonnelMaster( params )
+                .then( data => {
+                    $log.info( 'saveOrUpdatePersonnelMaster: ', data );
+                    if ( data.message ) {
+                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element("#warningMessTmPersonnelMaster").modal("show");
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
+                    //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
+                        if (this.domain.loginIdModified && !this.domain.newRecord) {
+                            let oldRecord = this.domain.currentSelectedRecord;
+                            this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
+                        }
+                        this.domain.currentSelectedRecord = data.tmPersonnelDTO;
+                        if ( this.domain.newRecord == true ) {
+                            this.domain.originalGridData.push( data.tmPersonnelDTO );
+                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        } else {
+                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
+                        this.domain.loginIdModified = false;
                     }
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                    this.domain.loginIdModified = false;
-                }
-            } );
+                } );
+        }
     }
 
     cancelData() {
@@ -258,9 +262,14 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     isScreenReadOnly() {
-        let isReadOnly = false; //|| !this.domain.currentSelectedRecord
-        if (this.domain.accessType != 'E'  || this.domain.currentSelectedRecord.rstatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
-            isReadOnly = true;
+        let isReadOnly = true;
+        if (this.domain &&
+            this.domain.accessType == 'E' &&
+            ((this.domain.currentSelectedRecord &&
+            this.domain.currentSelectedRecord.rstatus == 'A' &&
+            this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) ||
+            (this.domain.newRecord))) {
+            isReadOnly = false;
         }
         return isReadOnly;
     }

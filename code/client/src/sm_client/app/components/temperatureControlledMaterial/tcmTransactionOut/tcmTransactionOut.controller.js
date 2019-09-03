@@ -401,6 +401,9 @@ class TcmTransactionOutController extends ComponentController {
                 if (data.message && !data.takeConfirmation) {
                     this.showWarningMessage(data.message, data.errorValue).then(res => {
                         this.setFocusToMainField();
+                        if (data.message == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
+                            this.currentRecord.inventoryItemNumber = "";
+                        }
                     });
                 } else if (data.message && data.takeConfirmation) {
                     if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {

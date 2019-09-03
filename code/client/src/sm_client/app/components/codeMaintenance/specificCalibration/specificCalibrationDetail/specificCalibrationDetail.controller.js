@@ -1,4 +1,4 @@
-// LINT_TAG EF3FC4514E3FCEA3D754A618D4BB03A6E99D9E6E7328E2AEEEBEDC235EC713E
+// LINT_TAG 60F2DA6161F3DCC2EA16E1375A82E90FBDC82308B9E22E981E2D43EFC4A6C78A
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -26,7 +26,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.getValue = function() {
-            if (this.critRecord.TControl == "S")
+            if (this.critRecord.preloadQtyType == "S")
                 this.preloadQtyType = false;
             else
                 this.preloadQtyType = true;
@@ -342,7 +342,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -447,7 +448,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         } else {
             this.measurementReqDisable = false;
             this.measurementShowDisable = true;
-            this.critRecord.measurementReq = "F";
+            this.critRecord.measurementReq = "T";
             this.critRecord.allowAttributeSpecs = "F";
             this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {

@@ -1,4 +1,4 @@
-// LINT_TAG A26410D5501142C8BB4304B19B5C55AB2D26E034CCFD6279C7A5455F5CE9CF70
+// LINT_TAG C547648979870CB8E86DDF1AB2ACD93295D7FC9F99425B136EBEDBC3889A56D9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -282,9 +282,16 @@ class IpInspectListController extends IpInspectController {
             params = {};
         }
         this.domain.lastQuery = params;
-        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
-        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
-        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+        // 871 is the inspection status field
+        if (params.conditions && params.conditions.includes(':871,')) {
+            this.domain.queryCheckBoxData.waitingInspection = false;
+            this.domain.queryCheckBoxData.startedInspection = false;
+            this.domain.queryCheckBoxData.completedInspection = false;
+        } else {
+            params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+            params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+            params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+        }
         var self = this;
         if (params.queryType && params.conditions) {
             this.ipListService.queryIpList(params).then(data => {

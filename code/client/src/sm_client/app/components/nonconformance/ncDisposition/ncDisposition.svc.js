@@ -27,6 +27,10 @@ class ncDispositionService {
         return this.dataService.getAllocatedBasedOnLetterForDisp(request).then(result => result.data);
     }
 
+    performSplitTraceability(request) {
+        return this.dataService.performSplitTraceability(request).then(result => result.data);
+    }
+
     saveNcSerialDispPerLetterPerTracebility(request) {
         return this.dataService.saveNcSerialDispPerLetterPerTracebility(request).then(result => result.data);
     }
@@ -76,27 +80,32 @@ class ncDispositionService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang.QUANTITY
+                "caption":   lang.QUANTITY,
+                "dataType":  "number"
             },
             {
-                "alignment": 'center',
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',

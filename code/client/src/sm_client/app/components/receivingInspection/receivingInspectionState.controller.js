@@ -1,4 +1,4 @@
-// LINT_TAG 3525B609DDD76694C37B0D1B5DA7D48815E149571513392A359FD20B5540BBA9
+// LINT_TAG 9A928766259BA93DE0B7E225C4804EEC8FC571EF9C28E347E2D08F6B593F18CA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -683,9 +683,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.keyDataModified = true;
         };
         gridConfig.onEditorPreparing = (e) => {
-            this.currentSelectedKeyData = e.row.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.row) {
+                this.currentSelectedKeyData = e.row.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         return gridConfig;
     }
@@ -1055,7 +1057,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 }
             });
         } else if (this.getInspStatus() == 'S') {
-            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
+            let hasModifiedRiRecord = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord ? true : false;
+            let record = hasModifiedRiRecord ? this.domain.modifiedRiIdentRec.riRecord : this.domain.currentSelectedRI;
+            if (record.qtyOpen != record.lotQty) {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {

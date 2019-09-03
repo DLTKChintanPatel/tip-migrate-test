@@ -18,6 +18,9 @@ class TemperatureControlledInventoryModuleController {
             'allowInventoryRequalification',
             'allowPreReleaseCheckOut',
             'allowInventoryItemSplit',
+            'allowTransAllocLabWork',
+            'allowEntryShelflifeExpdate',
+            'allowEntryRemRoomMins'
         ];
         currentScope = this;
         this.enums = new Enums();

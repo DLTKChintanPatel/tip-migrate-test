@@ -1,4 +1,4 @@
-// LINT_TAG 5D1B0A7D796AA2BC7EE30837A817EF53FBEE86233DEEC88691C42016F2A771E1
+// LINT_TAG F5320FAA700C2EF6C99E4B73261B4D8D191D7B6A1434ABEF430993456674743C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -316,11 +316,14 @@ class CaClosureController extends CorrectiveActionController {
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
         this.caData = this.domain.getCaData();
-        this.caLineItem = this.getCALine( this.caData.caClosure, 'A' );
+        this.caLineItem = this.getCALine( this.caData.caClosure, this.getLowestCALine( this.caData.caClosure ).caLetter );
         if ( !this.objectIsEmpty( this.caLineItem ) ) {
             this.scope.currentNumber = 0;
             this.scope.letterHighest = this.getHighestCALine( this.caData.caClosure ).caLetter;
             this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
+        } else if (this.caData.caClosure) {
+            this.scope.currentNumber = 0;
+            this.scope.letterHighest = this.getHighestCALine( this.caData.caClosure ).caLetter;
         }
         this.loadUILayout();
     }
@@ -379,26 +382,30 @@ class CaClosureController extends CorrectiveActionController {
 
     clickPrevious () {
         $log.info( 'clickPrevious' );
-        if ( this.scope.currentNumber <= 0 ) {
+        let nextLine = this.getPrevCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        if ( this.scope.currentNumber <= 0 || (!nextLine || !nextLine.caLetter)) {
             return;
         }
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber--;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = nextLine;
             self.updateViews();
         } );
     }
 
     clickNext () {
         $log.info( 'clickNext' );
-        if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter( this.scope.letterHighest ) ) {
+        let nextLine = this.getNextCaLine(this.caData.caClosure, this.caLineItem.caLetter);
+        if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || (!nextLine || !nextLine.caLetter) ) {
             return;
         }
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber++;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = nextLine;
             self.updateViews();
         } );
     }
@@ -411,7 +418,8 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber = 0;
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.getLetterFromNumber( self.scope.currentNumber ) );
+            self.caLineItem = self.getLowestCALine( self.caData.caClosure );
             self.updateViews();
         } );
     }
@@ -424,7 +432,8 @@ class CaClosureController extends CorrectiveActionController {
         let self = this;
         this.saveData().then( () => {
             self.scope.currentNumber = self.getNumberFromLetter( self.scope.letterHighest );
-            self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
+            //self.caLineItem = self.getCALine( self.caData.caClosure, self.scope.letterHighest );
+            self.caLineItem = self.getHighestCALine( self.caData.caClosure );
             self.updateViews();
         } );
     }

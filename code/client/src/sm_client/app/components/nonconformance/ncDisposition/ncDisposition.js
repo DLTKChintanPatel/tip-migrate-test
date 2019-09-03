@@ -1,4 +1,4 @@
-// LINT_TAG 80411967D89D53FF995AC6D2AE4DD6965707150F57A2CBFE3806F2CC6C438D2E
+// LINT_TAG DBB062ACC4439AC8A4F850258A65B31EA07294E2069B8662A5223553D9A34C88
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let ncDisposition = angular.module('ncdisposition', [
         $stateProvider
             .state('app.nonconformance.ncdisposition', {
                 "url":      '/ncdisposition',
-                "template": '<ncdisposition></ncdisposition>'
+                "template": '<ncdisposition></ncdisposition>',
+                "params":   {
+                    "reverse": false
+                },
             });
     })
     .directive('ncdisposition', ncDispositionComponent)

@@ -61,6 +61,20 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         $scope.$on('SAVE_INVENTORY_STATUS_CHANGES', (event) => {
             self.saveData();
         });
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "inventoryStatusFormView tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     getCheckBoxValue(value) {
@@ -100,6 +114,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.preventCheckOut = false;
             this.defaultForNew = false;
             this.dfltOpnCntnrTransVal = true;
+            this.alwTransAllocLabWorkOnly = false;
         } else {
             this.inActive = this.getCheckBoxValue(this.record.inActive);
             this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
@@ -107,6 +122,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.preventCheckOut = this.getCheckBoxValue(this.record.preventCheckOut);
             this.defaultForNew = this.getCheckBoxValue(this.record.defaultForNew);
             this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
+            this.alwTransAllocLabWorkOnly = this.getCheckBoxValue(this.record.alwTransAllocLabWorkOnly);
         }
     }
 
@@ -121,19 +137,20 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         //Update model
         this.timeout(() => {
             this.record = {
-                "title":                '',
-                "status":               'INV',
-                "desc":                 '',
-                "businessUnit":         this.userData.businessUnit,
-                "revisedBy":            this.userData.loginId,
-                "revisedAt":            '',
-                "defaultForNew":        'F',
-                "preventCheckOut":      'F',
-                "preventCheckIn":       'F',
-                "preReleaseState":      'F',
+                "title":                    '',
+                "status":                   'INV',
+                "desc":                     '',
+                "businessUnit":             this.userData.businessUnit,
+                "revisedBy":                this.userData.loginId,
+                "revisedAt":                '',
+                "defaultForNew":            'F',
+                "preventCheckOut":          'F',
+                "preventCheckIn":           'F',
+                "preReleaseState":          'F',
                 "dfltOpnCntnrTransVal": 'T',
-                "inActive":             'F',
-                "rStatus":              "A"
+                "inActive":                 'F',
+                "rStatus":                  "A",
+                "alwTransAllocLabWorkOnly": "F"
             };
 
             this.disabledState = {
@@ -199,6 +216,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.record.preventCheckOut = this.preventCheckOut ? 'T' : 'F';
         this.record.defaultForNew = this.defaultForNew ? 'T' : 'F';
         this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
+        this.record.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }

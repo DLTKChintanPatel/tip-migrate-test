@@ -1,4 +1,4 @@
-// LINT_TAG E40933BF9C4EEDBD779DD615140B0F33A5EB0BD65AEAFE1444E7634FD37EBF6
+// LINT_TAG E541F9AA8D944A78BDEAE503159FC6DB83DEF4C2CA9EB35227B1CEB6A66FFB59
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -8,8 +8,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmTypeApprovalGroupController extends dmTypeController {
-    constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('dmTypeApprovalGroup', dataService, dmtypedomain, dmTypeApprovalGroupService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('dmTypeApprovalGroup', dataService, dmtypedomain, dmTypeApprovalGroupService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

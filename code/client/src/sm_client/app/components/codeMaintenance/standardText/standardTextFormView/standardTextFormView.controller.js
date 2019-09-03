@@ -1,4 +1,4 @@
-// LINT_TAG 9B8015F73DBB8E08EE19A01C28F9E992808AAD571CAAA60D6D1CDC4DDA48C649
+// LINT_TAG BE52B582DA11741BA631179755A38A09F93075AA8B3D0D03210411E695AC44D0
 'use strict';
 import $log from 'hlog';
 import StandardTextController from '../standardText.controller';
@@ -45,8 +45,7 @@ class StandardTextFormViewController extends StandardTextController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       this.record.attachmentGrp,
-            "viewingDoc":          false,
-            "useDmTemplate":       true
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.standardTextAttachmentSettings);
     }

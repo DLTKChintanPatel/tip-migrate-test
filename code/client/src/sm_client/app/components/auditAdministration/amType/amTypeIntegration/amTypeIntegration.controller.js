@@ -1,12 +1,12 @@
-// LINT_TAG 650EC2AC9628BC68D54CA3FFB4E3CBDDE296EED73016946A4630A91D07DB4ACB
+// LINT_TAG 416A58FE6DA5ACF94852B44D4A01D84D9BEDDFB3121C32DBAFDFD28C6702D2FC
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
 
 class AmTypeIntegrationController extends AmTypeController {
-	constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
+    constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
         super("amTypeIntegration", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
-		let self = this;
+        let self = this;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -30,21 +30,21 @@ class AmTypeIntegrationController extends AmTypeController {
             }
         } );
     }
-    
+
     getSupplierStatusList() {
-        const params = { 
-            businessUnit: this.userData.businessUnit, 
-            loginId: this.userData.loginId, 
-            statusCodeType: "SUPPLIER" 
+        const params = {
+            "businessUnit":   this.userData.businessUnit,
+            "loginId":        this.userData.loginId,
+            "statusCodeType": "SUPPLIER"
         };
 
         this.amTypeService.getSupplierStatusList(params).then(data => {
             if (!data.message && data.supplierStatusCodes && data.supplierStatusCodes.length) {
-                this.statusCodeList = data.supplierStatusCodes.map(item => item.statusCode);
+                //this.statusCodeList = data.supplierStatusCodes.map(item => item.supplierStatus);
+                this.statusCodeList = data.supplierStatusCodes;
             }
-        })
+        });
     }
 }
-
 
 export default AmTypeIntegrationController;

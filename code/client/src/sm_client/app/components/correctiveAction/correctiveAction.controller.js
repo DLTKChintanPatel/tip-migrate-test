@@ -1,4 +1,4 @@
-// LINT_TAG 17BB4C9333273A21907BB999A729DCA4BA243A34C80DFF1C0C8755ABFF5C227A
+// LINT_TAG FDA6E7F3F2DD6633EEA4E072CD887AEBA477F4A95C9F822726D8EEFDEE0BE649
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -51,6 +51,20 @@ class CorrectiveActionController extends ComponentController {
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 
@@ -125,6 +139,7 @@ class CorrectiveActionController extends ComponentController {
     setHeaderInfo ( rowData, thisScope ) {
         if ( rowData ) {
             thisScope.revision = rowData.revision;
+            thisScope.caRev = rowData.caRev;
             thisScope.caStatus = rowData.caStatus;
             thisScope.whoModified = rowData.whoModified;
             thisScope.dateModified = rowData.dateModified;
@@ -160,7 +175,8 @@ class CorrectiveActionController extends ComponentController {
             this.Scope.name.indexOf( 'calist' ) == -1 &&
             this.domain.getCaRecord() &&
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
-            this.domain.getCaRecord().caStatus != 'CLS' );
+            this.domain.getCaRecord().caStatus != 'CLS' &&
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
     }
 
     getPwadmin () {
@@ -266,6 +282,49 @@ class CorrectiveActionController extends ComponentController {
                 }
             }
             return lines[largestCALineIndex];
+        }
+        return {};
+    }
+
+    getLowestCALine ( lines ) {
+        if ( lines && lines.length > 0 ) {
+            let lowestCALineIndex = 0;
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( lines[lowestCALineIndex].caLetter ) ) {
+                    lowestCALineIndex = i;
+                }
+            }
+            return lines[lowestCALineIndex];
+        }
+        return {};
+    }
+
+    getNextCaLine( lines, currentLetter ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = 99999;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) < newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
+        }
+        return {};
+    }
+
+    getPrevCaLine( lines, currentLetter ) {
+        if ( lines && lines.length > 0 ) {
+            let newCALineIndex = -1;
+            let newLine = {};
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) > newCALineIndex ) {
+                    newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
+                    newLine = lines[i];
+                }
+            }
+            return newLine;
         }
         return {};
     }
@@ -384,6 +443,7 @@ class CorrectiveActionController extends ComponentController {
             .then( data => {
                 if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
+                    this.domain.clearPreviousStateData();
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
@@ -712,6 +772,7 @@ class CorrectiveActionController extends ComponentController {
                         self.domain.setIsCaCreating( true );
                         self.domain.setIsCaUpdating( false );
                         self.domain.setCaType( caType );
+                        self.domain.clearPreviousStateData();
                         self.navigateToIdentificationCreate();
                     }
                 } );
@@ -840,6 +901,7 @@ class CorrectiveActionController extends ComponentController {
                     self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
                     self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element( '#warningMessCa' ).modal( 'show' );
+                    this.scope.$broadcast( 'CA_REASSIGNED' );
                 }
             } );
         } else {
@@ -2088,6 +2150,33 @@ class CorrectiveActionController extends ComponentController {
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
         this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
+    }
+
+    returnToModule() {
+        if (this.domain.amIdentificationParams && this.domain.amIdentificationParams.amsn) {
+            let params = {
+                "amIdentificationParams": this.domain.amIdentificationParams
+            };
+            this.$state.go('app.auditprocess.auditresult', params);
+        }
+        this.domain.clearPreviousStateData();
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) ) ) {
+                    this.domain.clearPreviousStateData();
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

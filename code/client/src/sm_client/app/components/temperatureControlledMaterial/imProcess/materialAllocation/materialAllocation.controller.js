@@ -332,9 +332,12 @@ class MaterialAllocationController extends ComponentController {
                             this.focusId('invItemNumberMaterialAllocation');
                         });
                     } else {
-                        let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
+                        let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
                         this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
                             this.focusId('invItemNumberMaterialAllocation');
+                            if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
+                                this.submitData.invItemNumber = "";
+                            }
                         });
                     }
                 } else {

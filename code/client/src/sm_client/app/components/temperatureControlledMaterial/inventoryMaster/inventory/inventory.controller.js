@@ -99,7 +99,11 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T' && !this.domain.isScreenReadOnly;
+        return this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
+    }
+
+    allowEditRemainingRoomMins() {
+        return this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
     }
 
     getMemoText() {
@@ -119,12 +123,14 @@ class inventoryController extends InventoryMasterController {
                     } else {
                         this.timeout(()=>{
                             this.memoText = data.data.memoHtml;
+                            $("#inventoryTabMemo").html(data.data.memoHtml);
                         });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
         } else {
             this.memoText = '';
+            $("#inventoryTabMemo").html('');
         }
     }
 
@@ -241,7 +247,7 @@ class inventoryController extends InventoryMasterController {
             },
             "businessUnit":   this.userData.businessUnit,
             "commentUpdated": this.prevMemoText == this.memoText ? false : true,
-            "commentText":    this.memoText,
+            "commentText":    this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":          this.domain.newRecord
         };
 
