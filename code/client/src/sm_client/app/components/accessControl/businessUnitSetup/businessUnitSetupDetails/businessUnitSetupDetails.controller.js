@@ -1,4 +1,4 @@
-// LINT_TAG CF95C81273C03EB30EA7FA4F4AF3E222B4C12AE3A2C3F87AE99B370EFD875E7
+// LINT_TAG 9BA8F47506DA5135A81470756B45409882763B3375719D9AB0069B7911EE3ACB
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -18,11 +18,11 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 var inputElem = null;
 
 class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
-        this.allowedFileTypes = ["png", "jpg", "BMP", "JPEG", "GIF"];
+        this.allowedFileTypes = [ "png", "jpg", "BMP", "JPEG", "GIF" ];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
@@ -43,9 +43,6 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             self.homeScreenCommentsAttachSettings.attachmentGrp = 0;
             self.loadData();
         } );
-
-
-        
     }
 
     initAttachmentBars () {
@@ -81,14 +78,13 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.homeScreenCommentsAttachSettings.canShowProprietary = this.domain.currentBuRecord.proprietaryAttachments == "T";
     }
 
-    loadData(){
+    loadData() {
         this.screenIsViewOnly = false;
-        if(this.domain.currentBuRecord){
-            this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments
+        if (this.domain.currentBuRecord) {
+            this.homeScreenCommentsAttachSettings.attachmentGrp = this.domain.currentBuRecord.attachGrpComments;
             this.setScreenAcess();
             this.setBuImage();
-        }
-        else{
+        } else {
             this.screenIsViewOnly = true;
         }
         this.getCommentText();
@@ -96,18 +92,17 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         // this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
-    setScreenAcess(){
-        if(this.domain.accessType != "E" || this.domain.showBuHistory){
+    setScreenAcess() {
+        if (this.domain.accessType != "E" || this.domain.showBuHistory) {
             this.screenIsViewOnly = true;
-        }
-        else{
+        } else {
             this.screenIsViewOnly = false;
         }
     }
 
-    getCommentText(){
-        $('#homeScreenComments').attr('contenteditable',!this.screenIsViewOnly);
-        if(this.domain.currentBuRecord && this.domain.currentBuRecord){
+    getCommentText() {
+        $('#homeScreenComments').attr('contenteditable', !this.screenIsViewOnly);
+        if (this.domain.currentBuRecord && this.domain.currentBuRecord) {
             let memoRequestDto = {
                 "moduleType":   "AC",
                 "rStatus":      "A",
@@ -122,45 +117,42 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             } else {
                 $("#homeScreenComments").html("");
             }
-        }
-        else{
+        } else {
             $("#homeScreenComments").html("");
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp){
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentBuRecord.attachGrpComments = attachmentGrp;
-        this.dataModified()
+        this.dataModified();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.currentBuRecord.commentText = this.commentsText;
         this.domain.currentBuRecord.isCommentRevised = "T";
-        this.dataModified()
+        this.dataModified();
     }
 
     // headerAttchmentSaveEvent(attachmentGrp){
     //     this.dataModified()
     // }
 
-    setBuImage(){
-        if(this.domain.currentBuRecord.reportHeaderImage && this.domain.currentBuRecord.reportHeaderImage != null){
+    setBuImage() {
+        if (this.domain.currentBuRecord.reportHeaderImage && this.domain.currentBuRecord.reportHeaderImage != null) {
             this.buHeaderImage = this.domain.currentBuRecord.reportHeaderImage;
-        }else{
-             this.buHeaderImage = TRANSPARENT_IMAGE;
+        } else {
+            this.buHeaderImage = TRANSPARENT_IMAGE;
         }
-        
     }
 
-    removeImage(){
+    removeImage() {
         this.buHeaderImage = TRANSPARENT_IMAGE;
         this.domain.currentBuRecord.reportHeaderImage = null;
         this.domain.currentBuRecord.reportImageFilename = null;
         this.dataModified();
     }
 
-    getImage(){
-
+    getImage() {
         if ( inputElem == null ) {
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
@@ -177,39 +169,34 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             }, false );
         }
         inputElem.click();
-
-
     }
 
-    convertFile(file){        
+    convertFile(file) {
         var reader = new FileReader();
         var self = this;
         reader.onload = (function(evt) {
-           var binary = '';
-           var bytes = new Uint8Array(evt.target.result);
-           var len = bytes.byteLength;     
-           for (var i = 0; i < len; i++) {
+            var binary = '';
+            var bytes = new Uint8Array(evt.target.result);
+            var len = bytes.byteLength;
+            for (var i = 0; i < len; i++) {
                 binary += String.fromCharCode( bytes[ i ] );
             }
-                
+
             self.buHeaderImage = window.btoa( binary );
             self.domain.currentBuRecord.reportHeaderImage = window.btoa( binary );
             self.dataModified();
-
         });
-        
+
         let filenameSplit = file.name.split(".");
-        let fileExtention = filenameSplit[filenameSplit.length -1];
-        if(this.allowedFileTypes.indexOf(fileExtention) == -1){
-            this.$scope.$emit("SET_WARNING_MESS",this.vari[0].INVALID_FILE_TYPE);
+        let fileExtention = filenameSplit[filenameSplit.length - 1];
+        if (this.allowedFileTypes.indexOf(fileExtention) == -1) {
+            this.$scope.$emit("SET_WARNING_MESS", this.vari[0].INVALID_FILE_TYPE);
             angular.element('#warningMess').modal('show');
-        }else{
+        } else {
             this.domain.currentBuRecord.reportImageFilename = file.name;
-            reader.readAsArrayBuffer(file);  
-        } 
+            reader.readAsArrayBuffer(file);
+        }
     }
-
-
 }
 
 export default BusinessUnitSetupDetailsController;

@@ -1,4 +1,4 @@
-// LINT_TAG 647CD0AB768D30624B5E66E860AA3934F15392DA0F9B367E325C167E432736FC
+// LINT_TAG 2BC2E2406B104860583BD2D90142EA064FAA818F43C131B219F8C5344FD549E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -7,8 +7,8 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
 class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout) {
-        super('emailIntegrationEventViewer', dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('emailIntegrationEventViewer', dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.emailIntegrationEventViewerService = emailIntegrationEventViewerService;
 
