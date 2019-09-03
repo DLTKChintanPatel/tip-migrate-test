@@ -25,7 +25,7 @@ public class PurchasingDetailReceipt {
     private String transactionType;
     private String hostMrpType;
     @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date hostLastImportDate;
     private String hostOrganization;
     private long poDistributionId;
