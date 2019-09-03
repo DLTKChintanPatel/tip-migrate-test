@@ -1,4 +1,4 @@
-// LINT_TAG 2420E9634C05E3DEBAEC84CE368E0FCAAB5A9FA2FE8C98E61083F1F1092D0D6E
+// LINT_TAG 51759D54D4C66FBD830751446ECD92CF2AF85BCB4389CCD7C3E733F3EBD3FD4
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -396,6 +396,8 @@ public final class EnumTypes {
         DEBUG (5);
 
         private final int value;
+        
+        private static final Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> ENUM_MAP;
 
         private BACKGROUND_AGENT_LOG_LEVEL(int value) {
             this.value = value;
@@ -403,6 +405,18 @@ public final class EnumTypes {
 
         public int getValue() {
             return value;
+        }
+        
+        static {
+            Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> map = new ConcurrentHashMap<Integer, BACKGROUND_AGENT_LOG_LEVEL>();
+            for (BACKGROUND_AGENT_LOG_LEVEL instance : BACKGROUND_AGENT_LOG_LEVEL.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_LEVEL getType(int value) {
+            return ENUM_MAP.get(value);
         }
     };
     

@@ -1,4 +1,4 @@
-// LINT_TAG 624A1E4F87755ADECC3A91787AB7276BAA30FC76F51D3CB57C333238A771F3EF
+// LINT_TAG 2C1BE84863E4FE9B3B46B253242E4EEEE44C2D39A3B9AA1E4A4F0554F3CF073D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,15 +7,22 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
+import com.tiptech.tipqadatamodel.domain.GAgentLogHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_OPTION;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
+import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +44,9 @@ public class AgentLog {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private ServletContext context;
 
     public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
         AgentLogListResponseDTO response = new AgentLogListResponseDTO();
@@ -55,6 +65,7 @@ public class AgentLog {
             public long callable() {
                 try {
                     response = agentLogDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
+                    writeAgentLog(agentLogDTO);
                 }
                 catch (Exception e) {
                     logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
@@ -77,6 +88,7 @@ public class AgentLog {
             public long callable() {
                 try {
                     response = agentLogDAO.pushAgentLog(agentLogDTOs, insertOnlyDetail);
+                    writeAgentLog(agentLogDTOs);
                 }
                 catch (Exception e) {
                     logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
@@ -159,6 +171,10 @@ public class AgentLog {
         //Push the detail log only if header exists
         if (logId > 0L) {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace); 
+            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
+            agentLogDTO.setServiceType(agentInfo.getMrpType());
+            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
+            agentLogDTO.setAgentType(agentInfo.getAgentType());
             if (!Objects.isNull(agentLogDTO)) {
                 agentLogDTO.setLogId(logId);
                 response = pushAgentLog(agentLogDTO, true);
@@ -185,5 +201,129 @@ public class AgentLog {
      public List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {        
         List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLogUpdates(businessUnit, serviceType, processType, agentType, lastLogId);
         return agentLogs;
+    }
+     
+    public void writeAgentLog(AgentLogDTO agentLogDTO) {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        Date logDate = agentLogDTO.getLogDate();
+        if(logDate == null){
+            try {
+                logDate = dateUtils.getCurrentDBDate();
+            } catch (SQLException ex) {
+                logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
+                ex.printStackTrace();
+            }
+        }
+
+        String log = formatter.format(logDate) + " " + 
+                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " + 
+                     agentLogDTO.getLogTrace() + "\r\n";
+        
+        if(Objects.isNull(agentLogDTO.getBusinessUnit())|| 
+           Objects.isNull(agentLogDTO.getServiceType()) ||
+           Objects.isNull(agentLogDTO.getProcessType()) ||
+           Objects.isNull(agentLogDTO.getAgentType())){
+            GAgentLogHeader header = agentLogDAO.getAgentLogHeader(agentLogDTO.getLogId());
+            agentLogDTO.setBusinessUnit(header.getBusinessUnit());            
+            agentLogDTO.setServiceType(header.getServiceType());
+            agentLogDTO.setProcessType(header.getProcessType());
+            agentLogDTO.setAgentType(header.getAgentType());
+        }
+        
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(logDate);
+        
+        String contextPath = context.getRealPath("");
+        String filePath =  contextPath + "WEB-INF" + File.separator + 
+                           "log" + File.separator +
+                           calendar.get(calendar.YEAR) + File.separator + 
+                           agentLogDTO.getBusinessUnit() + File.separator + 
+                           agentLogDTO.getServiceType() + File.separator + 
+                           agentLogDTO.getProcessType() + File.separator + 
+                           agentLogDTO.getAgentType();
+        
+        File dir = new File(filePath);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        
+        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
+        try {
+            FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
+            writer.append(log);
+            writer.flush();
+            writer.close();
+        }
+        catch (IOException ex) {
+            logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
+            ex.printStackTrace();
+        }
+    }
+    
+    public void writeAgentLog(List<AgentLogDTO> agentLogDTOs) {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        
+        if(agentLogDTOs.isEmpty()){
+            return;
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        for(AgentLogDTO agentLogDTO: agentLogDTOs) {
+            sb.append(formatter.format(agentLogDTO.getLogDate()) + " " + 
+                      EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " + 
+                      agentLogDTO.getLogTrace() + "\r\n");
+        } 
+        
+        AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
+        Date logDate = agentLogDTO.getLogDate();
+        if(logDate == null){
+            try {
+                logDate = dateUtils.getCurrentDBDate();
+            } catch (SQLException ex) {
+                logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
+                ex.printStackTrace();
+            }
+        }
+        
+        if(Objects.isNull(agentLogDTO.getBusinessUnit())|| 
+           Objects.isNull(agentLogDTO.getServiceType()) ||
+           Objects.isNull(agentLogDTO.getProcessType()) ||
+           Objects.isNull(agentLogDTO.getAgentType())){
+            GAgentLogHeader header = agentLogDAO.getAgentLogHeader(agentLogDTO.getLogId());
+            agentLogDTO.setBusinessUnit(header.getBusinessUnit());            
+            agentLogDTO.setServiceType(header.getServiceType());
+            agentLogDTO.setProcessType(header.getProcessType());
+            agentLogDTO.setAgentType(header.getAgentType());
+        }
+        
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(logDate);
+        
+        String contextPath = context.getRealPath("");
+        String filePath =  contextPath + File.separator + 
+                           "WEB-INF" + File.separator + 
+                           "log" + File.separator +
+                           calendar.get(calendar.YEAR)  + File.separator + 
+                           agentLogDTO.getBusinessUnit() + File.separator + 
+                           agentLogDTO.getServiceType() + File.separator + 
+                           agentLogDTO.getProcessType() + File.separator + 
+                           agentLogDTO.getAgentType();
+        
+        File dir = new File(filePath);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        
+        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
+        try {
+            FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
+            writer.append(sb.toString());
+            writer.flush();
+            writer.close();
+        }
+        catch (IOException ex) {
+            logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
+            ex.printStackTrace();
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E307B4404687FF42B232A932C44E0E3E610678131D0ECEDBF645EFAA087CC450
+// LINT_TAG 465F333DFD4A67190864244D2C439DA43DFD821B2E9954C005FB11753660875E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,17 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -34,7 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AgentLogDAO {
     
-    final static Logger logger = LogManager.getLogger(AgentLogDAO.class);
+    final static Logger logger = LogManager.getLogger(AgentLogDAO.class); 
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -194,5 +197,47 @@ public class AgentLogDAO {
         }    
 
         return response;
+    }
+    
+    public void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
+        // select the logIds to delete
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" select H.LOG_ID ");
+        sql.append(" from G_AGENT_LOG_HEADER H ");
+        sql.append(" where H.LOG_ID IN (SELECT D.LOG_ID FROM G_AGENT_LOG_DETAIL D WHERE D.LOG_DATE <= :deleteFrom) ");
+        sql.append("  and BUSINESS_UNIT = :businessUnit ");
+        sql.append("  and SERVICE_TYPE = :serviceType ");
+        sql.append("  and PROCESS_TYPE = :processType ");
+        sql.append("  and AGENT_TYPE = :agentType ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("deleteFrom", deleteFromDate);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+
+        List<Long> logIdToDelete = query.list();
+
+        if (!logIdToDelete.isEmpty()) {
+            // delete header
+            SQLQuery headerDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_HEADER WHERE LOG_ID IN (:logIds)");
+            headerDeleteQuery.setParameter("logIds", logIdToDelete);
+            headerDeleteQuery.executeUpdate();
+
+            // delete detail
+            SQLQuery detailDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_DETAIL WHERE LOG_ID IN (:logIds)");
+            detailDeleteQuery.setParameter("logIds", logIdToDelete);
+            detailDeleteQuery.executeUpdate();
+        }
+    }
+    
+    public GAgentLogHeader getAgentLogHeader(long logId){
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(GAgentLogHeader.class);
+        cr.add(Restrictions.eq("logId", logId));
+        GAgentLogHeader record = (GAgentLogHeader) cr.uniqueResult();
+        return record;
     }
 }
