@@ -1,6 +1,6 @@
 
-// LINT_TAG A66A0B30EF588FED3474E3795CED2D9FEEB218BB4611A669F96CE425A388627F
-// LINT_TAG 75DCE615B1222C46E169F34DBCA678DBCDADFA7E9B583AA6849787C32F971839
+// LINT_TAG 6A4C6F820A4C2C71122BBA8F2FF9D198A5A2615A0501F310C4E3C04E36856209
+// LINT_TAG 8B6E7E5F494B996DC2122E38012D1847C624263F583F668EA5F97BEBC5A1A603
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -611,7 +611,6 @@ public class NotificationTemplateService {
     }
      
       public String populateFieldsForDM(String text, DmDocument dmRecord, boolean forSubject, TEmailOptions emailOptions) {
-//         TODO: Record link Need to add when Shakil vhaia says
        if(text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
                 String recordLink = " <baseUrl>?state=app.documentmanagement.dmprocess.dmlist&dmsn=<dmsn>&businessUnit=<businessUnit> ";
