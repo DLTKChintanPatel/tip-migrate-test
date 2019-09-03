@@ -1,4 +1,4 @@
-// LINT_TAG 43B6336A28B8FCF93A7FF7EB1012EED1530E72DCBF61423D159B57A8898D88A5
+// LINT_TAG A149162CDD79F0202B9D3675B3DC061C26394FDB29A6F86BC60EDC8121B5FE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,7 @@ public class GetItemMasterQueryResponseObject {
      private String traceByInventoryItemNumber;
      private Long coolerLifeMinutes;
      private Long coolerLifeWarningMinutes;
+     private String tcmOverConsumptionValidation;
      
 
     public String getModelLoginId() {
@@ -252,7 +253,8 @@ public class GetItemMasterQueryResponseObject {
         this.planningApprovalType = (String) queryResult[99];
         this.traceByInventoryItemNumber = (String) queryResult[100];
         this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
-        this.coolerLifeWarningMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
+        this.tcmOverConsumptionValidation = (String) queryResult[102];
+        this.coolerLifeWarningMinutes = (queryResult[103] != null) ? ((BigDecimal)queryResult[103]).longValue() : null;
         
     }
 
@@ -1116,6 +1118,12 @@ public class GetItemMasterQueryResponseObject {
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
-     
 
+    public String getTcmOverConsumptionValidation() {
+        return tcmOverConsumptionValidation;
+    }
+
+    public void setTcmOverConsumptionValidation(String tcmOverConsumptionValidation) {
+        this.tcmOverConsumptionValidation = tcmOverConsumptionValidation;
+    }
 }

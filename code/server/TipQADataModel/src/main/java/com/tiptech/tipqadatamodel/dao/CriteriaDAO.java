@@ -1,4 +1,4 @@
-// LINT_TAG C252797DA2FDCCFE3DAA56979BE65C1A4D016CFDE7DA37E860749F553A87007F
+// LINT_TAG 7B3AA0EFF39CFFAF8EE3FC81ED0BF60551ACCAD46638EA8F58A98571EA1C0799
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1101,7 +1101,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     } 
     
-    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, String prvntIfPriorCritIncmp, String approved, String completed, boolean requireRevision){
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, String prvntIfPriorCritIncmp, String approved, String completed, boolean requireRevision, String machineDataDeviceId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -1202,6 +1202,13 @@ public class CriteriaDAO extends BaseDAO{
             } else if("F".equals(completed)) {
                 cr.add(Restrictions.isNull("dateCompleted")); 
             }
+        }
+        if(!isNullorEmpty(machineDataDeviceId)) {
+            if(machineDataDeviceId.contains("%") || machineDataDeviceId.contains("_")){
+               cr.add(Restrictions.like("machineDataDeviceId", machineDataDeviceId));
+           }else{
+               cr.add(Restrictions.eq("machineDataDeviceId", machineDataDeviceId));
+           }
         }
         List<IpCommCrit> response = cr.list();
         for(IpCommCrit entry : response) {

@@ -1,4 +1,4 @@
-// LINT_TAG ECB80E3DBBC6309FDFC8124091C7D52029AAF0FAB2E3144E2C68C641FD14B047
+// LINT_TAG FD364F172C1AD3A9C5A5C671F87F403079C1E3C2C7A8656051549E7673D1B21A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -942,7 +942,7 @@ public class LookupService {
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision(), req.getMachineDataDeviceId());
         response.setCommonCriteriaList(commCritList);
         return response;
     }

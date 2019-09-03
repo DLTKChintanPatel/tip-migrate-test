@@ -1,4 +1,4 @@
-// LINT_TAG 9EC733B104BBB5929CA770990425F22F960A874A668E8E7AB41AA3361C0F563C
+// LINT_TAG 6A104930FF11EBAB51180B76A2880055BAC562D5366F9FEF7323072707ACAD95
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -114,6 +114,9 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String isApprovedByModified;
      private String isCompletedByModified;
      private List<IpCritRequiredTools> requiredToolsList;
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
     
      // Non DB field
      private String error;
@@ -970,5 +973,29 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
     @Override
     public void setMinimumDecimalPrecision(Long minDecimalPrecision) {
         this.minimumDecimalPrecision = minDecimalPrecision;
+    }
+    
+    public String getMachineCapable() {
+        return machineCapable == null || "".equals(machineCapable) ? "F" : machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod == null || "".equals(machineDataRetrievalMethod) ? "S" : machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 }

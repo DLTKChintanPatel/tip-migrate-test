@@ -1,4 +1,4 @@
-// LINT_TAG 627D9BF5A611FC14662E2749C56E1C17377F79CBBE83C5CB1F9AB8D5BDE7A902
+// LINT_TAG C2EDF43E5962404581AE55C8BAAF72345325BC33062A096CC61E1E084A7CA4F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -213,7 +213,6 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -1645,7 +1644,7 @@ public class ReceivingInspectionService {
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
-        List<RiCommCrit> clist = riCommCritDAO.getRiCommonCriteriaList(null, null, null, null, null, null, null, null, buList);
+        List<RiCommCrit> clist = riCommCritDAO.getRiCommonCriteriaList(null, null, null, null, null, null, null, null, buList, null);
 
         response.setRiCommCritList(clist);
 
@@ -2604,7 +2603,7 @@ public class ReceivingInspectionService {
         boolean duplicateFound = false;
         if(request.getRiCritList() != null && !(request.getRiCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(RiCriteria riCritRecord: request.getRiCritList()){
-                List<RiCriteria> critList = riCriteriaDAO.getRiSpecificCriteriaList(riCritRecord.getCritCode(), riCritRecord.getCritDate(), riCritRecord.getDateExpires(), riCritRecord.getPartNumber(), riCritRecord.getPartRevision(), riCritRecord.getSupplier(), riCritRecord.getSiteCode(), riCritRecord.getManufacturer(), riCritRecord.getPoNumber(), riCritRecord.getPoLine(), riCritRecord.getCustomerNumber(), "", "", "", "", buList);
+                List<RiCriteria> critList = riCriteriaDAO.getRiSpecificCriteriaList(riCritRecord.getCritCode(), riCritRecord.getCritDate(), riCritRecord.getDateExpires(), riCritRecord.getPartNumber(), riCritRecord.getPartRevision(), riCritRecord.getSupplier(), riCritRecord.getSiteCode(), riCritRecord.getManufacturer(), riCritRecord.getPoNumber(), riCritRecord.getPoLine(), riCritRecord.getCustomerNumber(), "", "", "", "", buList, riCritRecord.getMachineDataDeviceId());
                 if(!isNull(critList) &&  critList.size() > 0){
                     riCritRecord.setError("T");
                     duplicateFound = true;
@@ -5027,7 +5026,7 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiCriteria> critList = new ArrayList<>();
-        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits);
+        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits, null);
         response.setRiCriteriaRecords(critList);
         return response;
     }

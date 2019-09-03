@@ -1,4 +1,4 @@
-// LINT_TAG 73BA7E206F8B74796A9F008F87C8B257317CC64D960080B80B137E173570095C
+// LINT_TAG C88211E2721BF5D42882B943A9D2E10F171B8583B04F19D15EB8DEE5AAD971CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         response.setRiCommCritList(riCommCritDAO.getRiCommonCriteriaList(request.getCritCode(), request.getCritDesc(), request.getClassification(), request.getRevisedDateFrom(), request.getRevisedDateTo(), 
-                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList));
+                request.getRevisedBy(), request.getSkillLevel(), request.getAccountabilityType(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     
@@ -425,7 +425,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        }
         response.setRiSpecCritList(riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), request.getDateRevisedFrom(), request.getDateRevisedTo(), request.getPartNumber(), request.getPartRevision(), request.getSupplier(), request.getSiteCode(), request.getManufacturer(), request.getPoNumber(), request.getPoLine(), request.getCustomer(), request.getrStatus(),
-            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList));
+            request.getRevisedBy(), request.getSkillLevel(), request.getAccountability(), businessUnitList, request.getMachineDataDeviceId()));
         return response;
     }
     
@@ -638,7 +638,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiSpecCritListResponseDTO response = new RiSpecCritListResponseDTO();
         List<String> businessUnitList =  new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        List<RiCriteria> historyList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), null, null, null, null, null, null, null, null, null, null, null, null, null, null, businessUnitList);
+        List<RiCriteria> historyList = riCriteriaDAO.getRiSpecificCriteriaList(request.getCritCode(), null, null, null, null, null, null, null, null, null, null, null, null, null, null, businessUnitList, null);
         historyList.sort(Comparator.comparingLong(RiCriteria::getCritRev));
         response.setRiSpecCritList(historyList);
 //        riCriteriaDAO.getRiSpecificCrit(request.getCritCode(),null, null, null, null, null, null, null, new Long(0), request.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 48DA08D7834E832B4EAAF66F79DB2EFC4358D09E3FA2866093BDED6A5C8AD607
+// LINT_TAG 9B35EC53B6F31230B93BC1E039E95A6FD79253AF7A436F97463CA1E9EADA1D7B
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -20,4 +20,6 @@ public class TCMAllocationStatus extends DomainBase implements Serializable {
     private String preventMaterialUsage;
     private String defaultForNewAllocation;
     private String active;
+    private String hostTransactionTypeId;
+    private String transactionType;
 }

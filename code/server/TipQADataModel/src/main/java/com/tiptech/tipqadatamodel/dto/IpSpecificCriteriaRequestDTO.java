@@ -1,4 +1,4 @@
-// LINT_TAG 501D3F42008E5860F0EF000937A41AE7FDDCF9475FB6589F5DF0264DCE9A5E3C
+// LINT_TAG D98A18E51EAB80B37C70F4BED1D6303D257134532BCD44A1A6AB50F9360390AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String prvntIfPriorCritIncmp;
     private String approved;
     private String completed;
+    private String machineDataDeviceId;
 
     public String getCritCode() {
         return critCode;
@@ -251,6 +252,14 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setCompleted(String completed) {
         this.completed = completed;
+    }
+    
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 86A4FA1FF53C3C3E0644E3C0D8407D99663C5AB3B5CC64E96AEA20D193A3A7C8
+// LINT_TAG 8A1A69CDBD753AADEFAC962687AB461715F67DF1C50B1C56A7E5162087C693F2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -155,6 +155,10 @@ public class TCMCodeMaintenanceService {
         if (!dto.getActive().isEmpty()) {
             e.setActive(dto.getActive());
         }
+        
+        e.setHostTransactionTypeId(dto.getHostTransactionTypeId());
+	
+	e.setTransactionType(dto.getTransactionType());
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {
             e.setDefaultForNewAllocation(dto.getDefaultForNewAlloc());
@@ -273,6 +277,12 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getActive().isEmpty()) {
             e.setActive(dto.getActive());
+        }
+        
+        e.setHostTransactionTypeId(dto.getHostTransactionTypeId());
+        
+        if (!dto.getTransactionType().isEmpty()) {
+            e.setTransactionType(dto.getTransactionType());
         }
 
         if (!dto.getDefaultForNewAlloc().isEmpty()) {

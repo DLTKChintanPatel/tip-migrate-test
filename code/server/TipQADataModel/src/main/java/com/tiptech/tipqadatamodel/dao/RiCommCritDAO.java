@@ -1,4 +1,4 @@
-// LINT_TAG BB78877C16A3BD6BBFC922B51FEF6D116925B257E3C7FF39895F10F991C161AC
+// LINT_TAG FEF3B564650D13AAFCAA470FD7B477BCFC44C7C1AE0985692E0CDFD99C67A389
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ public class RiCommCritDAO {
     private SessionFactory sessionFactory;
     
     public List<RiCommCrit> getRiCommonCriteriaList(String critCode, String critDesc, String classification, Date revisedDateFrom, Date revisedDateTo, 
-            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList){
+            String revisedBy, String skillLevel, String accountability, List<String> businessUnitList, String machineDataDeviceId){
         List<RiCommCrit> responseList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -71,6 +71,14 @@ public class RiCommCritDAO {
                     predicates.add(builder.like(root.<String>get("critDesc"), critDesc));
                 } else {
                     predicates.add(builder.equal(root.get("critDesc"), critDesc));
+                }
+            }
+            
+            if (!isNullorEmpty(machineDataDeviceId)) {
+                if (machineDataDeviceId.contains("%") || machineDataDeviceId.contains("_")) {
+                    predicates.add(builder.like(root.<String>get("machineDataDeviceId"), machineDataDeviceId));
+                } else {
+                    predicates.add(builder.equal(root.get("machineDataDeviceId"), machineDataDeviceId));
                 }
             }
             

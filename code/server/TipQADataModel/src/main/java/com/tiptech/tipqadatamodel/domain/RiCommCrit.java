@@ -1,4 +1,4 @@
-// LINT_TAG 1B7F3E0E9E1BA62B19F7B492659AA3EE22FF5659C960B06E3D6DD2005A698EB0
+// LINT_TAG 5488A6E34D7C5915400726C5A82C010E06CA58653934099D9C7D3C4251A5F23B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -74,6 +74,9 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
      private String isApprovedByModified;
      private String isInstTextRevised;
      private String instText;
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
 
     public RiCommCrit() {
     }
@@ -519,6 +522,30 @@ public class RiCommCrit  extends DomainBase implements RiCommCritIntfc{
 
     public void setInstText(String instText) {
         this.instText = instText;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
     
     
