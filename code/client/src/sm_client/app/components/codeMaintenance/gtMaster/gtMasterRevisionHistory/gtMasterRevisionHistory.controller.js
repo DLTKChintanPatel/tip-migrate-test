@@ -1,4 +1,4 @@
-// LINT_TAG A13942555107CA0FA69361E9B37554954A26AA2FA5E6420C19E445B904C4EE6C
+// LINT_TAG C4CF3052D4F172CC22AD702217441E85B45785BEABA84D584D70692718CE31A9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -6,15 +6,14 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterGridViewController extends GTMasterController {
-    constructor(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterRevisionHistoryService = gtMasterRevisionHistoryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
 
         this.gridListContainer = this.enums.GT_MASTER_REVISION_LIST_GRID_CONTAINER;

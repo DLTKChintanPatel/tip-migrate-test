@@ -1,4 +1,4 @@
-// LINT_TAG C5BDE1B53C1FF8D2F9E5537D3282A2818DD0AE452BC77E7D0F0B980E20F8686C
+// LINT_TAG AF78E8B4131BDF18A6A78DD70746526871149146BB0F66A81403137CF6E65ED7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -830,9 +830,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
-        if (readOnlyValue == 'T' || (this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
+        if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
-                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))) {
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || (element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')));

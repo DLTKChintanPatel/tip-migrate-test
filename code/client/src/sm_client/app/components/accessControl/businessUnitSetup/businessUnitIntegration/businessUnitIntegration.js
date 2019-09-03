@@ -1,4 +1,4 @@
-// LINT_TAG A0B946FAE5A70E42DAD2147059CEF06636FC0C2002C04ABFBFE8C113238E7C92
+// LINT_TAG D11ADA934EF42F691C79FC87E4AC5DED5FB17A00CD68A2CA38A8596ADDD609B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,12 +15,16 @@ import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 import businessUnitModuleIntegration from './businessUnitModuleIntegration/businessUnitModuleIntegration';
 import businessUnitEmailIntegration from './businessUnitEmailIntegration/businessUnitEmailIntegration';
+import businessUnitPoDetail from './businessUnitPoDetail/businessUnitPoDetail';
+import businessUnitRiRoutings from './businessUnitRiRoutings/businessUnitRiRoutings';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
     'ui.router',
     'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform',
     businessUnitModuleIntegration.name,
-    businessUnitEmailIntegration.name
+    businessUnitEmailIntegration.name,
+    businessUnitPoDetail.name,
+    businessUnitRiRoutings.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

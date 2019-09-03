@@ -1,4 +1,4 @@
-// LINT_TAG BB0CA7C4C44B8578F8E848FDE492A93618F7598FC632FABEA2ACAECF56DFEDEF
+// LINT_TAG C18B34C71F9C47890107140ACB41C691030C162F0104F0C1330D6343F85D5863
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let ncCauseCorrectiveAction = angular.module('ncCauseCorrectiveAction', [
         $stateProvider
             .state('app.nonconformance.nccausecorrectiveaction', {
                 "url":      '/nccausecorrectiveaction',
-                "template": '<nccausecorrectiveaction></nccausecorrectiveaction>'
+                "template": '<nccausecorrectiveaction></nccausecorrectiveaction>',
+                "params":   {
+                    "reverse": false
+                },
             });
     })
     .directive('nccausecorrectiveaction', ncCauseCorrectiveActionComponent)

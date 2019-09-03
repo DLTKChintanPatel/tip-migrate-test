@@ -1,4 +1,4 @@
-// LINT_TAG 3E0C9492F3CC5BD0A39AC0AF8FDC5B72DDE09E1C8E489923737DAAA004F862F0
+// LINT_TAG CD71D4094A524DA262A2390C12EF81A3BBE0F82B9BEE8F5486EF6423D3B0ECF2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1020,7 +1020,11 @@ class RIResultController extends ReceivingInspectionController {
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             angular.element('#adjustQtysModal').modal('show');
         } else if (mrbSerials.length > 0) {
-            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, mrbSerials.length);
+            let ncQty = 0;
+            for (let row in mrbSerials) {
+                ncQty += mrbSerials[row].qtySn;
+            }
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, ncQty);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
@@ -1126,10 +1130,39 @@ class RIResultController extends ReceivingInspectionController {
                 let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
             }) : null,
             "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                mrbSerials && mrbSerials.length > 0,
-            "selectLinesNotSerialNumbers": true
+            "isSerialized":                this.isSerialControlled(mrbSerials),
+            "lotControlled":               this.isLotControlled(mrbSerials),
+            "selectLinesNotSerialNumbers": true,
+            "selectedFailedCriteria":      this.selectedFailedCriteria,
+            "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
         openLinkedNcCreationPrompt(this, params);
+    }
+
+    isSerialControlled(mrbSerials) {
+        let isSerialControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].sn) {
+                    isSerialControlled = true;
+                    break;
+                }
+            }
+        }
+        return isSerialControlled;
+    }
+
+    isLotControlled(mrbSerials) {
+        let isLotControlled = false;
+        if (mrbSerials && mrbSerials.length > 0) {
+            for (let index in mrbSerials) {
+                if (mrbSerials[index].lotCode || mrbSerials[index].dateCode || mrbSerials[index].heatCode) {
+                    isLotControlled = true;
+                    break;
+                }
+            }
+        }
+        return isLotControlled;
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
@@ -1167,6 +1200,28 @@ class RIResultController extends ReceivingInspectionController {
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
         this.valueChanged();
+    }
+
+    initializeRiIdentificationFields() {
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        return this.dataService.getRIIdent(params).then(data => {
+            $log.info("getRIIdent results: ", data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningMessRiIdent').modal('show');
+            } else {
+                this.formatDate(data.data.riRecord);
+                this.domain.riIdentRec = data.data;
+                this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+            }
+        });
+    }
+
+    formatDate(riRecord) {
+        riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+        riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 532C03BFF76C78BEDD9A5B077579D50158789A2B17B7A781FE1BE9BC4A3CB1
+// LINT_TAG E7176A77C58991C096F6F00DDF283C90FE5DA46F35A4605DF59E14CD407AA719
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,7 +6,7 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
 class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('emailIntegrationSmtpConfig', dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.emailIntegrationSmtpConfigService = emailIntegrationSmtpConfigService;
@@ -16,6 +16,7 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         this.agentServerList = [];
         this.agentInfoListEmail = {};
         this.TEmailOptions = {};
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
@@ -23,6 +24,10 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
 
     valueChanged() {
         this.recordEdited = true;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     saveScheduleData() {
@@ -106,6 +111,22 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         this.adminLoginId = rows[0].loginId;
         this.TEmailOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
+    }
+
+    testConnection() {
+        let params = {
+            "smtpServer":   this.TEmailOptions.SMTPServer,
+            "smtpPort":     this.TEmailOptions.SMTPPort,
+            "smtpUsername": this.TEmailOptions.SMTPUserName,
+            "smtpPassword": this.TEmailOptions.SMTPPwd,
+            "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
+            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
+        };
+        this.dataService.testSMTPConnection(params)
+            .then(result => result.data)
+            .then(data => {
+                this.showWarningMessage(data.message);
+            });
     }
 }
 

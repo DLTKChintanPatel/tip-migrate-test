@@ -1,4 +1,4 @@
-// LINT_TAG 81B541E58B69D0E07A53ED414E5DCEACAEBE09EC4DA5D0E922F627012CFF9687
+// LINT_TAG 1351950DAC1126CABC7BEFA93E4460564E01D3A6B07F07F0C3D5D7C05F62F56D
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,8 +9,8 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 
 class GTMasterPreventiveMaintenanceController extends GTMasterController {
-    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -18,7 +18,6 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterPreventiveMaintenanceService = gtMasterPreventiveMaintenanceService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.oldRecord = {};
         this.preventiveMaintenanceDataEdited = false;

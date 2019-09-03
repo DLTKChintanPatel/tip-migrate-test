@@ -1,4 +1,4 @@
-// LINT_TAG 2BC46F9CED6F468A402DA2282BD495AC2362CED4BDAFDFBA5E02B008593C727C
+// LINT_TAG 165E5F60D952C773A9E8B316D0D9392C3C13479093AFB3E78002F4DF3EB7DDE9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -11,13 +11,12 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterToolStatusController extends GTMasterController {
-    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolStatusService = gtMasterToolStatusService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.warningMessOkClickAction = null;
         this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];

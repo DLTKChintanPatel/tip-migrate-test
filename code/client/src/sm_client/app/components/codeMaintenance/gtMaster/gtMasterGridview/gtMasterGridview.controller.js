@@ -1,4 +1,4 @@
-// LINT_TAG C0C8E6136B77FA71DDAFA5792AFC0306E58196C228E67347F1F5ED86FF946A32
+// LINT_TAG A846007587ECE98AC98E933260CF058C50648DDA87EE588A623F86725E7D069A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,15 +9,14 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class GTMasterGridViewController extends GTMasterController {
-    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
+    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtMasterGridViewService = gtMasterGridViewService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.getGtType();
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;

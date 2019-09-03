@@ -1,4 +1,4 @@
-// LINT_TAG C77F7E31696A2710EEDF55E840E3F9B42780FE8DB0CAA8AEB95305DA17786EEC
+// LINT_TAG 951F65E63BCC899D5308B06CF5A33517E6F51DFEA84163456A8DD5A7A1625590
 
 'use strict';
 import $log from 'hlog';
@@ -176,7 +176,7 @@ class Ca6mPopUpController {
         this.codeTypeOptions = [];
         this.lookupKeys = [];
         this.addCauseSelectedRows = null;
-        let parentRecords = this.ca6mPopupCodes.filter(parentRecord => parentRecord.parentPk == 0);
+        let parentRecords = this.ca6mPopupCodes.filter(parentRecord => parentRecord.parentPk == 0 && parentRecord.rStatus == "A");
         parentRecords.forEach(item => {
             this.codeTypeOptions.push(item);
         });

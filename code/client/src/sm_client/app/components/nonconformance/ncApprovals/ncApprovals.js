@@ -1,4 +1,4 @@
-// LINT_TAG 29FC1E88D8DF6D3381F53BD8384E19187F984C841A0190B8FDBA57033652BED7
+// LINT_TAG D7D3A5405B95A2CC7B455D9D42FF80FFC5265CB6912469C231E4EB4C22C0CA4A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,7 +21,8 @@ let ncApprovals = angular.module( 'ncApprovals', [
                 "url":      '/ncapprovals',
                 "template": '<ncapprovals></ncapprovals>',
                 "params":   {
-                    "canAutoProcess": null
+                    "canAutoProcess": null,
+                    "reverse":        false
                 },
             } );
     } )

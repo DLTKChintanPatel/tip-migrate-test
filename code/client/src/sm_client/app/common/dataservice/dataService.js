@@ -1,4 +1,4 @@
-// LINT_TAG 8FCD6128C942F57EEBF8C9BF2DBA4F62B4BFF02D275A1B87E3C5C5C1450E3FB8
+// LINT_TAG 6CE52B1C5A759970D37F47B18BEA5251DFC20D949269829D4EC0BF5F47CE6846
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1916,7 +1916,7 @@ class DataService {
     }
 
     listPartCriticalities(params) {
-        return this.doPut('cm/listPartCriticalities', params);
+        return this.doPut('licm/stPartCriticalities', params);
     }
 
     saveOrUpdatePartCriticality(params) {
@@ -2871,6 +2871,11 @@ class DataService {
     getAssociatedWorkOrders(params) {
         return this.doPut('nc/getAssociatedWorkOrders', params);
     }
+
+    getGSerialAssignRecordsForWos(params) {
+        return this.doPut('wo/getGSerialAssignRecordsForWos', params);
+    }
+
     updateAssociatedWorkOrders(params) {
         return this.doPut('nc/updateAssociatedWorkOrders', params);
     }
@@ -5292,6 +5297,10 @@ class DataService {
         return this.doPut("ac/getApprGrpRelationOverview", params);
     }
 
+    copyMenuItemAccess(params) {
+        return this.doPut("ac/copyMenuItemAccess", params);
+    }
+
     //Record Lock
     saveOrUpdateRecordLock(params) {
         return this.doPut("saveOrUpdateRecordLock", params);
@@ -6623,6 +6632,10 @@ class DataService {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
 
+    saveRiTransactListFromNC(params) {
+        return this.doPut('ri/saveRiTransactListFromNC', params);
+    }
+
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
     }
@@ -7036,7 +7049,7 @@ class DataService {
     }
 
     getAgentLog(params) {
-        return this.doPut('interface/getAgentLog', params);
+        return this.doPut('interface/getAgentLog', params, true);
     }
 
     getMassDocReassignmentQueryList(params) {
@@ -7711,7 +7724,7 @@ class DataService {
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
-        return this.doPut("interface/processAgent", params);
+        return this.doPut("interface/processAgent", params, true);
     }
 
     runOnceAgentBackgroundProcessSendEmail(params) {
@@ -7794,12 +7807,48 @@ class DataService {
         return this.doPut("nc/updateNcTraceQty", params);
     }
 
+    getPurchasingDetailForByReceiver(params) {
+        return this.doPut('/getPurchasingDetailForByReceiver', params);
+    }
+
     perfromNcMassReassCommUpdate(params) {
         return this.doPut("cm/performMassReassCommForNcCa", params);
     }
 
     massLockRecords(params) {
         return this.doPut("/performMassRecordLock", params, true);
+    }
+
+    getPopupCodeSetupData(params) {
+        return this.doPut("cm/getPopupCodeSetupData", params);
+    }
+
+    savePopupCodeSetupData(params) {
+        return this.doPut("cm/savePopupCodeSetupData", params);
+    }
+
+    resendErroredEmail(params) {
+        return this.doPut("interface/resendErroredEmail", params);
+    }
+
+    testSMTPConnection(params) {
+        return this.doPut("interface/testSMTPConnection", params);
+    }
+
+    getAgentMaintenanceGridColumns(params) {
+        return this.doPut('interface/getAgentMaintenanceGridColumns', params);
+    }
+
+    getAgentMaintenanceGridData(params) {
+        return this.doPut('interface/getAgentMaintenanceGridData', params);
+    }
+
+    saveAgentMaintenanceGridData(params) {
+        return this.doPut('interface/saveOrUpdateAgentGridMaintenanceData', params);
+    }
+
+    getAgentLogUpdates(params) {
+        return this.doPut("interface/getAgentLogUpdate", params);
     }
 
     static factory($q, $http, restService) {

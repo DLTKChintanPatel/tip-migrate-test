@@ -1,4 +1,4 @@
-// LINT_TAG D11AEB8CAF7559FD33DD3330474F0D967A9DE6709C2A90D9FD71E7B7F7B85609
+// LINT_TAG E11C261AD8C33931BCC26DBE735670EDCB736DF8219ACBE3EDF80C10A273CA1F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2117,6 +2117,7 @@ class IpInspectInspectController extends IpInspectController {
                 "xmlString":      xmlData,
                 "inspectionData": saveInspectionRowRequestDTO
             };
+            let self = this;
             this.dataService.uploadIpCriteriaResults(params).then( data => {
                 if ( data.data.message ) {
                     let warningMessage = self.getVariMessage(data.data.message);

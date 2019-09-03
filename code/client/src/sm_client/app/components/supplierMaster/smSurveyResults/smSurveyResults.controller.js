@@ -1,4 +1,4 @@
-// LINT_TAG 688E642FCFA89D1B16F1A798B8CA89C124598EAE9125E8F83113189B060CD9AA
+// LINT_TAG 99A56964AC7028E843F934D5724F762EFAF7F75A6F6957AA7BF2849181AFC825
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -209,16 +209,18 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "ngChangeEventName":       "dataModified",
             },
             {
-                "id":                "amsn",
-                "elementType":       "number",
-                "displayLabelID":    "SEQUENCE_NUMBER",
+                "id":                "appClass",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "SURVEY_APPROVAL_CLASS",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
+                "maxlength":         10,
                 "dataSourceName":    "smRecord",
-                "bindValue":         "amsn",
+                "bindValue":         "appClass",
                 "ngChangeEventName": "dataModified",
+                "ngClickEventName":  "openSurveyApprovalFind"
             },
             {
                 "id":                "surveyNext",
@@ -315,18 +317,16 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         this.auditResultsView = [
             {
-                "id":                "appClass",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "SURVEY_APPROVAL_CLASS",
+                "id":                "amsn",
+                "elementType":       "number",
+                "displayLabelID":    "SEQUENCE_NUMBER",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "maxlength":         10,
                 "dataSourceName":    "smRecord",
-                "bindValue":         "appClass",
+                "bindValue":         "amsn",
                 "ngChangeEventName": "dataModified",
-                "ngClickEventName":  "openSurveyApprovalFind"
             },
             {
                 "id":                "pcntMaxWeighted",
@@ -343,7 +343,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             {
                 "id":                "pcntPassed",
                 "elementType":       "number",
-                "displayLabelID":    "PERCENT_QUALITY_PASSED",
+                "displayLabelID":    "PERCENT_QUANTITY_PASSED",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,

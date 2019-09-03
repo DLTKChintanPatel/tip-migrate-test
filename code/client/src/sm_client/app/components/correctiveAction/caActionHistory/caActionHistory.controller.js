@@ -1,4 +1,4 @@
-// LINT_TAG E951B1081F280AC9EFD11D9083FBAD9809086E9ADBB6F38AFF609733B77B237C
+// LINT_TAG B13F7363ACA998D4132E3F2FF6AAF2FE43DCE4147B2F2EC966AC01111AF81AA1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -42,7 +42,7 @@ class CaActionHistoryController extends CorrectiveActionController {
 
         this.loadData();
 
-        $scope.$on( 'NC_RECORD_CHANGED', function () {
+        $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
@@ -156,7 +156,7 @@ class CaActionHistoryController extends CorrectiveActionController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -169,7 +169,7 @@ class CaActionHistoryController extends CorrectiveActionController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -186,7 +186,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
                     super.unlockCa( this.domain.selectedListRow.casn );
                     this.domain.setCaReturnState(null);
-}
+                }
                 doLogout = false;
                 break;
             case "unloadHandler":

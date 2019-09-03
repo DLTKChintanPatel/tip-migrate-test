@@ -1,4 +1,4 @@
-// LINT_TAG 23C1A369B7CB906E982274E94A6CC1139EA26424ED9A64B4EB0B90AC56232CD2
+// LINT_TAG 5AF695D010549F1400383B65B0A5954A71281D853956F04D96102126251D4ED8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -109,6 +109,10 @@ class ncClosureController extends NonconformanceController {
         });
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
+        }
+
+        if ($stateParams.reverse) {
+            this.handleReverse();
         }
     }
 
@@ -551,7 +555,13 @@ class ncClosureController extends NonconformanceController {
     loginIdModalClickOk () {
         this.ncRecord.ncWhoResp = this.assignToTemp;
         angular.element( '#loginIdModal' ).modal( 'hide' );
-        this.processToNextStatus();
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo( this.ncRecord, this.parentScope );
+            this.domain.isNcUpdating = true;
+            super.saveNcData(this.ncRecord);
+        }
     }
 
     loginIdModalClickCancel () {
@@ -1327,6 +1337,43 @@ class ncClosureController extends NonconformanceController {
                     this.ncLineItem.attachmentGrp = this.clsAttachSettings.attachmentGrp = result.data;
                     this.ncLineItem.isAttachmentRevised = 'T';
                 } );
+        }
+    }
+
+    handleReverse () {
+        let self = this;
+        let nextStatusAssignee = self.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            self.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params = {
+                "businessUnit":  self.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            self.ncClosureService.getApprovalData(params)
+                .then(appData => {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
+                        }
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        self.displayErrorMessage(self.warningMessage);
+                    } else {
+                        self.loginIdGridData = appData.loginIdList;
+                        if (self.loginIdGridData && self.loginIdGridData.length > 0) {
+                            self.loginIdGridConfig = self.getLoginIdGridConfig();
+                            self.doProcessToNextStatus = false;
+                            angular.element('#loginIdModal').modal('show');
+                        } else {
+                            self.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo( this.ncRecord, this.parentScope );
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
         }
     }
 

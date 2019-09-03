@@ -35,6 +35,16 @@
                 </span>
             </div>
         </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2">
+                <label
+                    ng-attr-title="{{vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}">{{vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}</label>
+            </div>
+            <div class="col-md-5">
+                <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
+                    ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" name="none" autocomplete="off">
+            </div>
+        </div>
         <br>
         <div class="row margin-btn-rows">
             <div class="col-md-1 col-sm-1"></div>
@@ -94,7 +104,8 @@
         <div class="row margin-btn-rows">
             <div class="col-md-5 col-sm-5"></div>
             <div class="col-md-2 col-sm-2">
-                <button style="float:right" type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                <button style="float:right" type="button" class="btn btn-default" ng-disabled="vm.screenIsViewOnly"
+                    ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}" ng-click="vm.testConnection()">
                     {{vm.vari[0].TEST_CONNECTION}}
                 </button>
             </div>

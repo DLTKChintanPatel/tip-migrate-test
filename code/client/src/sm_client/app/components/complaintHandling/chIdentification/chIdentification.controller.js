@@ -1,4 +1,4 @@
-// LINT_TAG F47483066DF43E5B892D4E70A7E03C1130B0FF4441FB02ABCB63B873A2672B6C
+// LINT_TAG 7B6C5555E029B212DC04E9132B9612ECFFD6DB738484F1174EFFF1365937BDC
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -17,7 +17,18 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-        this.chsn = $stateParams.chsn;
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("chsn")) {
+            let chsn = url.searchParams.get("chsn");
+            if (chsn) {
+                this.chsn = chsn;
+            }
+        } else {
+            this.chsn = $stateParams.chsn;
+        }
+
         this.userData = this.dataService.getUser().getUserData();
         this.chPwAdmin = this.domain.getPwadmin();
         this.chIdentificationService = chIdentificationService;
@@ -1134,16 +1145,16 @@ class ChIdentificationController extends ComplaintHandlingController {
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.quantityView = this.quantityView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.customerIdentificationView = this.customerIdentificationView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.reportedByView = this.reportedByView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;

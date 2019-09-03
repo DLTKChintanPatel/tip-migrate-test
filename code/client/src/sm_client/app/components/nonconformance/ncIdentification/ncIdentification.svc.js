@@ -1,4 +1,4 @@
-// LINT_TAG 5ABD05E5E83D771A7E4DAFB8B9CC96B895AE7FB98D1E70EBAC716D2A56211E08
+// LINT_TAG 2CD4ACEED8ED4A64763B02D67072C615FE2F0FEA6BFBD0EDD18908FF3DCBCF4E
 'use strict';
 
 class ncIdentificationService {
@@ -44,6 +44,10 @@ class ncIdentificationService {
 
     getWoSerialNumbers ( params ) {
         return this.dataService.getWoSerialNumbers( params ).then( result => result.data );
+    }
+
+    getGSerialAssignRecordsForWos ( params ) {
+        return this.dataService.getGSerialAssignRecordsForWos( params ).then( result => result.data );
     }
 
     getNcTypeList ( modLinkFrom, typeSrClass ) {
@@ -101,25 +105,25 @@ class ncIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_INSPECTED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DUE_DATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_COMPLETED,
             },
             {

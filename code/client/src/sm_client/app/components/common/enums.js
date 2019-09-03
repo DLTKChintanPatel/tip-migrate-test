@@ -1,4 +1,4 @@
-// LINT_TAG 8FCA8F0A9307AC92ABB37B8DDDA25EA1FA9C9DF94EAAFE8315E90F75B71D0B87
+// LINT_TAG B162EACEB0D56805318FD553CF1128494B709986EB05EE42E8D466213DB0030E
 'use strict';
 
 class Enums {
@@ -1137,6 +1137,15 @@ class Enums {
 
         // Select BOM part revision container
         this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
+
+        // Puchasing details for NC
+        this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME = "purchasingDetailGenericName";
+        this.PURCHASING_DETAILS_FOR_NC_CONTAINER = "purchasingDetailGridContainer";
+        this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2 = "purchasingDetailGenericName2";
+        this.PURCHASING_DETAILS_FOR_NC_CONTAINER_2 = "purchasingDetailGridContainer2";
+
+        //Interface Configuration Maintenance container
+        this.GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer';
     }
 }
 

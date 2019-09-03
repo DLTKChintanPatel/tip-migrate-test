@@ -1,4 +1,4 @@
-// LINT_TAG 58BFFD172C6255450A4A7B0CAE09ED64855059454DFADE2853F79013960BBE3E
+// LINT_TAG 5A7B1E6B012ADB9BF614425B71EF8F2D2DDA42DE71DE6D3A3185082D8088666B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -845,6 +845,7 @@ class NcListController extends NonconformanceController {
         this.findFormLoaded.massReassComm = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let selectRows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+            selectRows = this.arrayUnique(selectRows);
             if (selectRows.length > 0) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
@@ -874,6 +875,12 @@ class NcListController extends NonconformanceController {
                 openMassReassCommForNcCa(this, "NC", selectedRowData);
             }
         }, 0);
+    }
+
+    arrayUnique (arr) {
+        return arr.filter(function(item, index) {
+            return arr.indexOf(item) >= index;
+        });
     }
 
     cancelMassReassComm() {

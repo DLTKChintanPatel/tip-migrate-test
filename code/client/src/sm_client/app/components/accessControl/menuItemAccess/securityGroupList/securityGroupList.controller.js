@@ -1,4 +1,4 @@
-// LINT_TAG 21CD0C628BB3D5C1FB70B040F185E00BD4FCE37B2488E12AD55B7E3460E7403A
+// LINT_TAG B1A9D74DF9695D70798ECB7CCD3AC6CE08F2120A6E3C3D7DE18257278FFCFD74
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -163,6 +163,55 @@ class SecurityGroupListController extends MenuItemAccessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.securityGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSecurityGroupRecord, false);
+    }
+
+    openCopyWizard() {
+        angular.element('#copyWizard').modal('show');
+    }
+
+    copyWizardCheck() {
+        if (this.copySource == this.copyTarget) {
+            this.messageDialogBoxService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.copyTarget = null;
+        }
+    }
+
+    confirmCopyWizard() {
+        if (this.copySource && this.copyTarget && this.copySource != this.copyTarget) {
+            this.messageDialogBoxService.show("COPY_WIZARD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.runCopyWizard();
+                }
+                angular.element('#copyWizard').modal('hide');
+            });
+        } else {
+            // should never get here
+            this.messageDialogBoxService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    runCopyWizard() {
+        $log.info("runCopyWizard: ", this.copySource, this.copyTarget);
+        let params = {
+            "sourceGroup":   this.copySource.securityGroup,
+            "targetGroup":   this.copyTarget.securityGroup,
+            "sourceBusUnit": this.copySource.businessUnit,
+            "targetBusUnit": this.copyTarget.businessUnit
+        };
+        let self = this;
+        this.securityGroupListService.copyMenuItemAccess(params).then(data => {
+            $log.info("copyMenuItemAccess data: ", data);
+            if (data.message && data.messageType == "ERROR") {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.message && data.messageType == "INFO") {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                if (!data.success) {
+                    self.messageDialogBoxService.show("COPY_WIZARD_FAILURE", self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
     }
 }
 

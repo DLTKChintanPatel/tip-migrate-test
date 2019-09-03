@@ -1,4 +1,4 @@
-// LINT_TAG 5A5D7C5EFB971AD7AD503E72C7A79E193329AC1DFF0C49E9AE6F085BCE2FF909
+// LINT_TAG 685327DB7A6D4ECB066CFD9295D74FD6DE10511BA9F48DD716F5E15C2CB0A797
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -22,7 +22,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform',
+    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
     tipSplitter.name,
     Common.name,
     Components.name

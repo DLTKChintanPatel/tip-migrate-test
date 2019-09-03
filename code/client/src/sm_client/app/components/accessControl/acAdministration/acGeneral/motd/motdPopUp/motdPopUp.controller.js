@@ -1,9 +1,10 @@
-// LINT_TAG 40A602E811BC7CFE1110816068C77F2145E1FAA7B60DC82CE9D7E0DA7AED7113
+// LINT_TAG 5C9E4889E7AE36CBC0F02342B94EAB8A4911B25932642D619AABA19184844805
 'use strict';
 import $log from 'hlog';
 
 //var parentScope = {};
 var motdChildScope = {};
+var motdList = [];
 
 class MotdPopUpController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
@@ -11,6 +12,7 @@ class MotdPopUpController {
         this.dataService = dataService;
         let self = this;
         this.scope = $scope;
+        this.motdList = [];
         this.$compile = $compile;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -22,31 +24,40 @@ class MotdPopUpController {
     initialize() {
         this.currMotd = {};
         this.motdList = [];
-        this.currentRecordIndex = -1;
+        this.currentRecordIndex = 0;
         this.currMotdText = "";
-        this.getPopupData();
+        this.vari = this.dataService.returnLanguage();
+        //this.getPopupData();
+        this.fillData();
     }
 
-    getPopupData() {
-        let params = {
-            "moduleCode": "AC"
-        };
+    // getPopupData() {
+    //     let params = {
+    //         "moduleCode": "AC"
+    //     };
 
-        this.dataService.getMotdLastRead(params).then(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#popMotdModal').modal('hide');
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.currentRecordIndex = 0;
-                if (data.data && data.data.motdList && (data.data.motdList.length > 0)) {
-                    this.motdList = data.data.motdList;
-                    this.currMotd = this.motdList[this.currentRecordIndex];
-                    this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
-                    //this.loadMotdMemo(data.data);
-                }
-            }
-        });
+    //     this.dataService.getMotdLastRead(params).then(data => {
+    //         if (data.message) {
+    //             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //             angular.element('#popMotdModal').modal('hide');
+    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             this.currentRecordIndex = 0;
+    //             if (data.data && data.data.motdList && (data.data.motdList.length > 0)) {
+    //                 this.motdList = data.data.motdList;
+    //                 this.currMotd = this.motdList[this.currentRecordIndex];
+    //                 this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
+    //                 //this.loadMotdMemo(data.data);
+    //             }
+    //         }
+    //     });
+    // }
+
+    fillData() {
+        this.motdList = motdList;
+        this.currMotd = this.motdList[this.currentRecordIndex];
+        this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
+        this.initializeAttachmentBar();
     }
 
     loadMotdMemo(motdData, index) {
@@ -65,6 +76,29 @@ class MotdPopUpController {
         }
     }
 
+    initializeAttachmentBar() {
+        this.motdAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.currMotd.attachmentGrp,
+            "viewingDoc":          false
+        };
+
+        let userData = this.userData;
+        this.motdAttachmentSettings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
+        this.motdAttachmentSettings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
+        this.motdAttachmentSettings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+        this.motdAttachmentSettings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
+        if (!this.motdAttachmentSettings.businessUnit) {
+            this.motdAttachmentSettings.businessUnit = userData.businessUnit;
+        }
+    }
+
     //navigation
     previous() {
         if (this.motdList && this.motdList.length > 1 && this.currentRecordIndex > 0) {
@@ -80,6 +114,14 @@ class MotdPopUpController {
         }
     }
 
+    nextDisabled() {
+        return (this.motdList.length - 1 == this.currentRecordIndex);
+    }
+
+    prevDisabled() {
+        return this.currentRecordIndex == 0;
+    }
+
     changeRecord() {
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
@@ -87,10 +129,12 @@ class MotdPopUpController {
     }
 }
 
-export function popTheMotdPopUp(pageScope) {
+export function popTheMotdPopUp(pageScope, list) {
     //parentScope = pageScope;
-
-    motdChildScope.initialize();
+    motdList = list;
+    if (list.length > 0) {
+        motdChildScope.initialize();
+    }
 }
 
 export default MotdPopUpController;

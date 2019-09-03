@@ -1,4 +1,4 @@
-// LINT_TAG D358F73CB9EDC3EA2FF11CA280EF95DD038A5FA5D6E5FA35CC8A50F67FCAB2EE
+// LINT_TAG 64FFDC25292FCE58949B0220293A9700A7349960950E221592099E0CEF1E8F6D
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,8 +7,8 @@ import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/ass
 import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gtmasterservice);
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +16,6 @@ class GTMasterCalibrationController extends GTMasterController {
         this.fromState = $stateParams.fromState;
         this.gtMasterCalibrationService = gtMasterCalibrationService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gtMasterService = gtmasterservice;
         this.domain = gtmasterdomain;
         this.warningMessOkClickAction = null;
 

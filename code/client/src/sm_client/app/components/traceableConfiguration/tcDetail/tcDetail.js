@@ -1,4 +1,4 @@
-// LINT_TAG AC65881056ABCD4F3A46C449A1DB1B54B345C2DDDF114DD313E6453AA6A0EEFB
+// LINT_TAG 4B66EE3EF83ED16D5F7FA386C044F11A39B7EE958AC546F1AB7CFDC7F2DC4565
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,20 +18,20 @@ import workOrderFindForm  from '../../common/workOrderFindForm/workOrderFindForm
 
 let tcDetail = angular.module( 'tcDetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform',
-    'operationfindform','serialassignfindform','partnumberfindform','receiverfindform','workorderfindform'
+    'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.traceableconfiguration.tcdetail', {
-                "url":  '/tcdetail',
+                "url":    '/tcdetail',
                 "params": {
-                    "serialNum": null,
-                    "partNumber":   null,
-                    "snSetup":      null,
-                    "snPwadmin":    null,
-                    "ulsn": null
+                    "serialNum":  null,
+                    "partNumber": null,
+                    "snSetup":    null,
+                    "snPwadmin":  null,
+                    "ulsn":       null,
                 },
                 "template": '<tcdetail></tcdetail>'
             } );

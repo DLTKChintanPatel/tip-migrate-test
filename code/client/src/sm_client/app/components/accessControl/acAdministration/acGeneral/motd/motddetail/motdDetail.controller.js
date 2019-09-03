@@ -1,4 +1,4 @@
-// LINT_TAG 4D8AA669EE4BDA382E9ADDBC24425778070F36F0347C77D84938CBD58F5C7223
+// LINT_TAG BA17732202104ED7E217D217B493D976F6B0B9C45DB11FCD069B3FC0127ACFB
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -35,7 +35,10 @@ class MotdDetailController extends MotdController {
 
     changeRecordTo(record) {
         this.timeout(() => {
+            record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
+            this.loadMotdMemo(this.record.motdMtsn);
+            this.initializeAttachmentBar();
         }, 0);
     }
 
@@ -44,7 +47,27 @@ class MotdDetailController extends MotdController {
     }
 
     motdTextUpdated() {
-        this.domain.selectedRow.motdTextUpdated = true;
+        this.record.commentsUpdated = true;
+        this.valueChanged();
+    }
+
+    initializeAttachmentBar() {
+        this.motdAttachmentSettings = {
+            "isViewOnly":          this.readOnly,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.record.attachmentGrp,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.motdAttachmentSettings);
+    }
+
+    saveMotdAttachment(attachmentGrp) {
+        this.record.attachmentGrp = attachmentGrp;
         this.valueChanged();
     }
 
@@ -73,14 +96,16 @@ class MotdDetailController extends MotdController {
                 "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F'
             }
         };
-
+        delete params.motd.expireDateValue;
+        params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
                 let motd = data.motd;
-                motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
+                //motd.expireDateValue = this.dateToFrmtDate(motd.expireDate);
+                motd.expireDate = this.frmtDateToDate(motd.expireDate);
                 motd.readEveryLogin = motd.readEveryLogin == 'T' ? true : false;
                 motd.appliesToAc = motd.appliesToAc == 'T' ? true : false;
                 motd.appliesToCa = motd.appliesToCa == 'T' ? true : false;
@@ -98,6 +123,7 @@ class MotdDetailController extends MotdController {
                 motd.appliesToSpr = motd.appliesToSpr == 'T' ? true : false;
                 motd.appliesToSfe = motd.appliesToSfe == 'T' ? true : false;
                 motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
+                motd.appliesToDmv = motd.appliesToDmv == 'T' ? true : false;
 
                 let index = this.domain.originalGridData.findIndex(row => row.GMotdPk == motd.GMotdPk);
                 if (index != -1) {
@@ -153,8 +179,28 @@ class MotdDetailController extends MotdController {
 
     popMotd() {
         this.motdPopUpLoaded = true;
-        angular.element('#popMotdModal').modal('show');
-        popTheMotdPopUp(this, false);
+        let popupList = [];
+        popupList.push(this.record);
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#popMotdModal').modal('show');
+            popTheMotdPopUp(this, popupList);
+        }, 0);
+    }
+
+    loadMotdMemo(motdData) {
+        if (motdData) {
+            let motdTextParams = {
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         motdData,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.dataService.getMemoText( motdTextParams )
+                .then( data => {
+                    this.record.motdCommentText = data.data.text;
+                } );
+        }
     }
 }
 

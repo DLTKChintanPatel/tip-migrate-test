@@ -1,4 +1,4 @@
-// LINT_TAG 53470ADEACE7901864CF8A5CAC0F752313B1FD308AB150C613CA4F2D26D6176C
+// LINT_TAG FCC328A3228301DEE7F213F9B3F98C6C3BD2AD18DAFF8F14E7F3895C562F4D63
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -74,8 +74,6 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionManagerIsIncomplete = true;
         this.useDispositionManager = false;
 
-        this.updateProcessEnabled();
-
         this.taskCodeMessage = this.vari[0].SELECTION_SETS_FLAGS_ON_GRID;
 
         this.defectCode = {};
@@ -97,6 +95,8 @@ class ncDispositionController extends NonconformanceController {
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
+
+        this.updateProcessEnabled();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncDisposition tip:logout" );
@@ -160,6 +160,10 @@ class ncDispositionController extends NonconformanceController {
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+
+        if ($stateParams.reverse) {
+            this.handleReverse();
+        }
     }
 
     updateProcessEnabled () {
@@ -201,6 +205,8 @@ class ncDispositionController extends NonconformanceController {
                         }
                     }
                 });
+            } else {
+                this.dispositionManagerIsIncomplete = false;
             }
             // END FROM DISPOSITION MANAGER;
         }
@@ -1399,13 +1405,11 @@ class ncDispositionController extends NonconformanceController {
                     this.ncDispositionService.saveNcDisposition(params).then(data => {
                         $log.info('Received: ', data);
                         let message = data.message;
-                        if (message) {
+                        if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                             if (message.indexOf("exception") >= 0) {
                                 this.warningMessage = message;
                                 //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                                 this.displayErrorMessage(this.warningMessage);
-                            } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                                this.processChildNc();
                             } else {
                                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                                 this.displayErrorMessage(this.warningMessage);
@@ -1426,11 +1430,15 @@ class ncDispositionController extends NonconformanceController {
                                 }
                                 this.textLoadedSet.clear();
                                 this.investTextLoadedSet.clear();
-                                this.checkModifyNclineD();
-                                this.updateViews();
-                                setTimeout(function () {
-                                    self.dataLoading = false;
-                                }, 250);
+                                if (message == "FORCE_TO_CREATE_CHILD_NC") {
+                                    this.processChildNc();
+                                } else {
+                                    this.checkModifyNclineD();
+                                    this.updateViews();
+                                    setTimeout(function () {
+                                        self.dataLoading = false;
+                                    }, 250);
+                                }
                                 resolve([]);
                             });
                         }
@@ -1689,6 +1697,7 @@ class ncDispositionController extends NonconformanceController {
                                     self.loginIdGridData = appData.loginIdList;
                                     if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
                                         self.loginIdGridConfig = self.getLoginIdGridConfig();
+                                        self.doValidateDispositionCodes = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = appData.approvalGroup;
@@ -1705,13 +1714,56 @@ class ncDispositionController extends NonconformanceController {
         } );
     }
 
+    handleReverse () {
+        let self = this;
+        let nextStatusAssignee = self.ncRecord.ncWhoResp;
+        if (nextStatusAssignee === nextStatusAssignee.toLowerCase()) {
+            self.ncRecord.ncWhoResp = nextStatusAssignee;
+        } else {
+            let params = {
+                "businessUnit":  self.userData.businessUnit,
+                "approvalGroup": nextStatusAssignee
+            };
+            self.ncDispositionService.getApprovalData(params)
+                .then(appData => {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
+                        }
+                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                        self.displayErrorMessage(self.warningMessage);
+                    } else {
+                        self.loginIdGridData = appData.loginIdList;
+                        if (self.loginIdGridData && self.loginIdGridData.length > 0) {
+                            self.loginIdGridConfig = self.getLoginIdGridConfig();
+                            self.doValidateDispositionCodes = false;
+                            angular.element('#loginIdModal').modal('show');
+                        } else {
+                            self.ncRecord.ncWhoResp = appData.approvalGroup;
+                            super.setHeaderInfo( this.ncRecord, this.parentScope );
+                            this.domain.isNcUpdating = true;
+                            super.saveNcData(this.ncRecord);
+                        }
+                    }
+                });
+        }
+    }
+
     loginIdModalClickOk () {
         let dataGrid = getGridInstance( this.loginIdContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         if (selectedRows) {
             this.ncRecord.ncWhoResp = selectedRows[0].loginid;
             angular.element( '#loginIdModal' ).modal( 'hide' );
-            this.validateDispositionCodes();
+            if (this.doValidateDispositionCodes) {
+                this.validateDispositionCodes();
+            } else {
+                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                this.domain.isNcUpdating = true;
+                super.saveNcData(this.ncRecord);
+            }
         }
     }
 
@@ -3272,10 +3324,21 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveExistingNCData(data, cleanup) {
+        let dataToSave = angular.copy(data);
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.ncDateCreat) {
+            dataToSave.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(dataToSave.ncRecord.ncDateCreat);
+        }
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dateModified) {
+            dataToSave.ncRecord.dateModified = this.dateToFrmtDateDetailed(dataToSave.ncRecord.dateModified);
+        }
+        if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dueDate) {
+            dataToSave.ncRecord.dueDate = this.dateToFrmtDate(dataToSave.ncRecord.dueDate);
+        }
         $log.info('saveExistingNCData: beginning', data);
         if (!cleanup) {
-            return this.ncDispositionService.saveExistingNonConformance(data, cleanup).then(data1 => {
+            return this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup).then(data1 => {
                 $log.info('saveExistingNCData: end', data1);
+                super.ncDataWasSaved();
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,
                     "loginId":        this.userData.loginId,
@@ -3306,7 +3369,7 @@ class ncDispositionController extends NonconformanceController {
                 //this.ncData = data1;
             });
         } else {
-            return this.ncDispositionService.saveExistingNonConformance(data, cleanup);
+            return this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup);
         }
     }
 

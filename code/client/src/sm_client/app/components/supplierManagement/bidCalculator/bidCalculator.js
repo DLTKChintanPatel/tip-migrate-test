@@ -1,4 +1,4 @@
-// LINT_TAG 5C77A1DA55A6E90BD9D2AB8C793CDA1822AA4FABC1C9DB3FD977EF7B0025E619
+// LINT_TAG 3E1F9E6295B4EA2ACB46DFCAE9BE7BEFB8FCDBA995F3B62961138306CE5FED5E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,10 +14,11 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 import partNumberFindFormModule from '../../common/partNumberFindForm/partNumberFindForm';
+import supplierFindFormModule from '../../common/supplierFindForm/supplierFindForm';
 
 let bidCalculator = angular.module('bidcalculator', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
-    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', partNumberFindFormModule.name
+    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', partNumberFindFormModule.name, supplierFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 8CF2F9FE7136A0BC84F23A7DD01BB17670277F38F9F1D3870892E0EA83813087
+// LINT_TAG 2B0A6E7C0F27EE7BFE68C2A9AEC67182CDF5C8FBD394DD5121FF8C181CEF44CC
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -24,9 +24,13 @@ let ncIdentification = angular.module('ncIdentification', [
                 "url":      '/ncidentification',
                 "template": '<ncidentification></ncidentification>',
                 "params":   {
-                    "ncType":        null,   //Used on create of new NC
-                    "ncsn":          null,
-                    "stateToReturn": null
+                    "ncType":               null,   //Used on create of new NC
+                    "ncsn":                 null,
+                    "stateToReturn":        null,
+                    "reverse":              false,
+                    "isCreateFromOtherMod": false,
+                    "ncDataInfo":           null,
+                    "fromModule":           null
                 },
             });
     })

@@ -1,4 +1,4 @@
-// LINT_TAG 971EC6131980DEFE8CC58ED0138B5AC246E9E58362B688E46409F58D49B8314B
+// LINT_TAG 3656918F022C03B929912013D9163380D1DDFBFD8362EC4F28D9B60861BE199D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -22,6 +22,7 @@ class TraceableResultController extends RIResultController {
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
+        this.$stateParams = $stateParams;
         this.traceableResultService = traceableResultService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
@@ -51,7 +52,13 @@ class TraceableResultController extends RIResultController {
             self.loadGridData(self);
         });
 
-        this.loadGridData(this);
+        if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
+            this.initializeRiIdentificationFields().then(() =>{
+                this.loadGridData(this);
+            });
+        } else {
+            this.loadGridData(this);
+        }
     }
 
     cancelChanges() {
