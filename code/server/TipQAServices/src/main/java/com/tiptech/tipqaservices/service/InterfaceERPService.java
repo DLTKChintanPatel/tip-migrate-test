@@ -1,4 +1,4 @@
-// LINT_TAG C3D493DB128DC3D156601999F6AA972AE6D8B4E497ABCE6EDB2ABBAADCC1A17F
+// LINT_TAG A1BAFE48B434CAECB4393FA77BAD17EBE453A781035E0142B32AD4F4C1DBD132
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
 
         if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            return true;
+        }
+        
+        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
             return true;
         }
 
@@ -332,6 +336,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
                     break;
+                case RIWARNING:
+                    response = processAgentRiWarning(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -410,6 +417,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

@@ -8312,3 +8312,7 @@ ERRORS = Errors
 RI_WARNING = RI Warning
 RECIPIENT = Recipient
 THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE = This Login ID is not associated with a valid email address. Do you wish to continue?
+THIS_LOGIN_ID_IS_NOT_CONFIGURED_TO_RECEIVE_EMAILS_FROM_RI_DO_YOU_WISH_TO_CONTINUE = This Login ID is not configured to receive emails from RI. Do you wish to continue?
+ACTIVE_AGENT = Active Agent
+DEACTIVATE_AGENT = Deactivate Agent
+DPM_RESULTS = DPM Results
