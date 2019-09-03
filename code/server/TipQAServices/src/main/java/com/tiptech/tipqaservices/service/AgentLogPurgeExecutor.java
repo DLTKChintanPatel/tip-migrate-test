@@ -1,4 +1,4 @@
-// LINT_TAG 432ABEF045CB18DE620E436A14CF92408849F132A1FA6DF8730C3DD659552B91
+// LINT_TAG F1D54D2E3497ED6942B7219FB6B8E2235700C850EE0C331140CD2451304DAC36
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -30,7 +30,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Autowired
     private AgentLogDAO agentLogDAO;
     
-    private final long DAY_IN_MS = 1000 * 60 * 60 * 24L;
+    private final long DAY_IN_MS = 86400000L; // 1000 * 60 * 60 * 24
 
     @Autowired
     public AgentLogPurgeExecutor(
@@ -40,7 +40,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     }
 
     @Override
-    @Scheduled(fixedDelay = 60000)
+    @Scheduled(fixedDelay = DAY_IN_MS)
     public void run() {
         String serverName;
         List<AgentInfoDTO> agents = null;
