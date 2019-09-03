@@ -1,8 +1,6 @@
-// LINT_TAG BDA18DD01D7CBC86B3B70C55CD2BD582525E3FD3362AF6C6E54944ACC8707BAA
+// LINT_TAG 1EBC8C33125AC643105022E0C5CD4BB5EAC2F49A8030AA19CFD2C7CA3AF614CD
 package com.tiptech.tipqadatamodel.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.sql.Clob;
 import java.util.Date;
 
 public class GNotificationTemplate extends DomainBase {
@@ -15,8 +13,9 @@ public class GNotificationTemplate extends DomainBase {
     private String fromEmail;
     private String revisedBy;
     private Date dateRevised;
-    @JsonIgnore
-    private Clob content;
+    private String content;
+    
+    //non-db fields
     private String contentText;
 
     public long getgNotificationTemplatePk() {
@@ -83,11 +82,11 @@ public class GNotificationTemplate extends DomainBase {
         this.dateRevised = dateRevised;
     }
 
-    public Clob getContent() {
+    public String getContent() {
         return content;
     }
 
-    public void setContent(Clob content) {
+    public void setContent(String content) {
         this.content = content;
     }
 
