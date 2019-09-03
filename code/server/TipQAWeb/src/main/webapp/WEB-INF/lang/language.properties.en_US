@@ -8291,3 +8291,5 @@ GAGE_TOOL_NOT_COPIED = Business Units do not match, Gage and Tool access not cop
 COPY_WIZARD_FAILURE = Copy Wizard failed to complete successfully.
 ENTER_A_CODE=Please enter a code before continuing.
 PURCH_DETAIL = Purch Detail
+
+HOST_LAST_IMP_DATE = Host Last Import Date
