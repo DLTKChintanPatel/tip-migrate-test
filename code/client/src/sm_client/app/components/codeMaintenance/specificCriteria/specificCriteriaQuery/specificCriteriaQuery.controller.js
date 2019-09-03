@@ -1,4 +1,4 @@
-// LINT_TAG 3E76CA80D1DB91437633B198F3B23B49AB010B010AEA1F4DF45DEA019C4C690
+// LINT_TAG 678BF7F4BF946450B6E43DC4B2C0DBB1F61C5887A7681E7101DF75D6B5CE5E8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -115,7 +115,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
             "completed":             this.specificcriteriadomain.queryObject.completed == true ? "T" : (this.specificcriteriadomain.queryObject.completed == false ? 'F' : this.specificcriteriadomain.queryObject.completed),
             "dateRevised":           this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
             "dateApproved":          this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
-            "dateCompleted":         this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted
+            "dateCompleted":         this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted,
+            "machineDataDeviceId":   this.specificcriteriadomain.queryObject.deviceId
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
             if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 556768A180174E9D374230ADBDFBE8524CDA9CA4E6F2D58F5534E8AC27C90275
+// LINT_TAG 12DDB71C5543C3C3BDA19C228C808C0584F6F97B03C80EEEFB1C5C8E5E9EFD4E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -90,7 +90,8 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "approved":              this.ipcommoncriteriadomain.query.approved == true ? "T" : (this.ipcommoncriteriadomain.query.approved == false ? 'F' : this.ipcommoncriteriadomain.query.approved),
             "completed":             this.ipcommoncriteriadomain.query.completed == true ? "T" : (this.ipcommoncriteriadomain.query.completed == false ? 'F' : this.ipcommoncriteriadomain.query.completed),
             "dateApproved":          this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
-            "dateCompleted":         this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted
+            "dateCompleted":         this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted,
+            "machineDataDeviceId":   this.ipcommoncriteriadomain.query.deviceId
         };
         this.ipCommonCriteriaService.queryIpCommonCriteria( params ).then( data => {
             if ( data.message ) {

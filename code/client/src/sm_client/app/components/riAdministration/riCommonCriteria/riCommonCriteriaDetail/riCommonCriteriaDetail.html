@@ -185,6 +185,32 @@
                             </div>                 
                         </div>
                     </div>
+                    <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
+                    <div class="tipitem margin-betn-divs">
+                        <label><input type="checkbox" ng-disabled="vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                        <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                        <div class="tipitem margin-betn-divs">
+                            <div class="col-sm-4" >
+                                <label class="fixed-length">
+                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="S" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].STATIC }}
+                                </label>                
+                            </div>
+                            <div class="col-sm-4" >
+                                <label class="fixed-length">
+                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="P" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].POLLING }}
+                                </label>                
+                            </div>
+                            <div class="col-sm-4" >
+                                <label class="fixed-length">
+                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="A" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].AUTO_ACCEPT }}
+                                </label>                
+                            </div>
+                        </div>
+                        <div>
+                            <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control"/>
+                        </div>
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.addDataSegment()">

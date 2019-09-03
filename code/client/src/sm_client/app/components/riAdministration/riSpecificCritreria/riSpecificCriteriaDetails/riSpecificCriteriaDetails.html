@@ -204,9 +204,37 @@
                         </div>                 
                     </div>
                 </div>
+                
+                <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                    <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                    <div class="tipitem margin-betn-divs">
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"> {{ vm.vari[0].STATIC }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"> {{ vm.vari[0].POLLING }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-4" >
+                            <label class="fixed-length">
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"> {{ vm.vari[0].AUTO_ACCEPT }}
+                            </label>                
+                        </div>
+                    </div>
+                    <div>
+                        <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                        <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"/>
+                    </div>
+                </div>
+
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.addDataSegment()">
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
                             {{vm.vari[0].CUSTOM}}
                         </button>
                     </div>
@@ -792,6 +820,44 @@
                         <button type="button" class="btn btn-primary btn-md" ng-click="vm.createSpcCriteria()" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Data Calculation Modal-->
+<div class="modal2 fade" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class = "row">
+                    <div class = "col-md-6">
+                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                    </div>
+                    <div class = "col-md-2"></div>
+                    <div class = "col-mid-4">
+                        <button class="btn" title="New" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete"  ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled=" !vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                        <div class='col-xs-12'>
+                            <tipgrid
+                                gridcontainer="vm.customDataCalcGridContainer"
+                                gridconfig="vm.customDataCalcGridConfig"
+                                results="vm.customDataCalcGridData"
+                                lang= "vm.vari[0]"
+                                pagescope= "vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+            </div>
+            <div class="modal-footer">
             </div>
         </div>
     </div>

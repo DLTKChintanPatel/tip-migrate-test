@@ -1,4 +1,4 @@
-// LINT_TAG 2D4B5BFFF57BA157B6B62BD9F2BAC4CD8608F6A8FE31579CD15CCD84B3C18C66
+// LINT_TAG 1614310053F7B3A986E62ABA82CB7D7B7C71B81A3D3595C02B6309705C673B67
 'use strict';
 import $log from 'hlog';
 
@@ -38,6 +38,7 @@ class RiSpecificCriteriaDomain {
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.segmentRecord = {};
     }
 
     getSelectedListRow() {
