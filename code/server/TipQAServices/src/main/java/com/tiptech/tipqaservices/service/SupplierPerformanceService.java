@@ -1,4 +1,4 @@
-// LINT_TAG 7660E0807E88A6C2CAC9234321C4BD893DF2E80D62783DAFA3472DBEC369A5C1
+// LINT_TAG ECAD1FEBAF2EFAEDEFE98CAEF0064C61041D98D467D5021B5CDD2EBBE10C6E4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,10 +58,12 @@ import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -162,8 +164,10 @@ public class SupplierPerformanceService {
 
     @Autowired
     SupplierCommodityDAO supplierCommodityDAO;
-
-        
+    
+    @Autowired
+    private AgentLog agentLog;
+            
     private List<SpSupplierSearch> getSupplierCollection(SupplierPerformanceRequestDTO request,
             List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) {
         
@@ -255,13 +259,16 @@ public class SupplierPerformanceService {
         
         List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
+        List<AgentLogDTO> logs = new ArrayList<>();
         if (!isNull(suppliers)) {
             Boolean firstResultPopulated = false; 
             
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
                 logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
-
+                if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
+                    agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"), logs);
+                }
                 /* Filter to fetch the desired srSetup */
                 SrSetup srSetup = srSetupList.stream().filter(setup ->
                                         setup.getSrCategory().equals(gVendor.getSrCategory())
@@ -273,6 +280,10 @@ public class SupplierPerformanceService {
                 if (isNull(srSetup)) {
                     logger.debug(String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
                             gVendor.getSrCategory(), spSupplierSearch.getSupplier()));
+                    if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
+                        agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
+                            gVendor.getSrCategory(), spSupplierSearch.getSupplier()), logs);
+                    }
                     continue;
                 }
 
@@ -402,6 +413,9 @@ public class SupplierPerformanceService {
                     spResponse.setBlendRates(blendRates);
                     firstResultPopulated = true;
                 }
+            }
+            if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())) {
+                agentLog.pushAgentLog(logs, true);
             }
         }    
 

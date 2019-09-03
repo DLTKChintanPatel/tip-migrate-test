@@ -1,4 +1,4 @@
-// LINT_TAG 24C93C6978DD05A1D5436BEA62FB3D97B327BD13BB560D1DB4252374603D41ED
+// LINT_TAG AEF80FE60D4884DA9D19927889DEBCF945DFDACB20D61EF8303310C926022D70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -32,6 +35,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private AgentLog agentLog;
+    
+    @Autowired
+    SupplierPerformanceService supplierPerformanceService;
 
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -50,6 +56,84 @@ public class InterfaceCronsService extends InterfaceERPService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Ri Routings");
+        }
+
+        return response;
+    }
+    
+    @Override
+    Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "Sr Monthly Result";
+        SupplierPerformanceRequestDTO req = new SupplierPerformanceRequestDTO();
+        AgentOptions agentOptions = agentInfo.getAgentOptions();
+        TSRMonthlyResultOptions tSrMonthlyResultOptions = agentOptions.gettSrMonthlyResultOptions();
+        String calcTypeSet = tSrMonthlyResultOptions.calcTypeSet;
+        if (calcTypeSet.contains("ctVendor")) {
+            req.setRatingBySupplier(true);
+        }
+        else {
+            req.setRatingBySupplier(false);
+        }
+        if (calcTypeSet.contains("ctPartNumber")) {
+            req.setRatingByPartNumber(true);
+        }
+        else {
+            req.setRatingByPartNumber(false);
+        }
+        if (calcTypeSet.contains("ctCommRef")) {
+            req.setRatingByCommodityCode(true);
+        }
+        else {
+            req.setRatingByCommodityCode(false);
+        }
+        req.setSupplier(tSrMonthlyResultOptions.supplierNum);
+        req.setPartNumber(tSrMonthlyResultOptions.partNum);
+        req.setCommodityCode(tSrMonthlyResultOptions.commCode);
+        req.setPrintGroup(tSrMonthlyResultOptions.printGrp);
+        req.setProcessType(EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON);
+        if ("trbPrevious".equals(tSrMonthlyResultOptions.monthBtns)) {
+            req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS);
+        }
+        else if ("trbSpecific".equals(tSrMonthlyResultOptions.monthBtns)) {
+            req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.SPECIFIC);
+            req.setRatingMonth(tSrMonthlyResultOptions.MM);
+            req.setRatingYear(tSrMonthlyResultOptions.YYYY);
+        }
+        else if ("trbRange".equals(tSrMonthlyResultOptions.monthBtns)) {
+            req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.RANGE);
+            req.setRatingMonth(tSrMonthlyResultOptions.dateGreater.substring(5, 7));
+            req.setRatingYear(tSrMonthlyResultOptions.dateGreater.substring(0, 4));
+            req.setRatingEndMonth(tSrMonthlyResultOptions.dateLess.substring(5, 7));
+            req.setRatingEndYear(tSrMonthlyResultOptions.dateLess.substring(0, 4));
+        }
+        req.setSiteCode(tSrMonthlyResultOptions.siteCode);
+        req.setSrCategorySupplier(tSrMonthlyResultOptions.srCategory);
+        req.setSrCategoryPartNumber(tSrMonthlyResultOptions.srCategory_Partnbr);
+        req.setSrCategoryCommodity(tSrMonthlyResultOptions.srCategory_CommRef);
+        if ("Debugging".equals(tSrMonthlyResultOptions.errorLoggingName)){
+            req.setDebugMode(true);
+        }
+        else {
+            req.setDebugMode(false);
+        }
+        req.setBusinessUnit(agentInfo.getBusinessUnit());
+        req.setAgentType(agentInfo.getAgentType());
+        req.setLogId(logId);
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+            if (req != null && req.validate()) {
+                supplierPerformanceService.calculateSupplierRating(req);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated.", logs);
+                response = true;
+            }
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SR Monthly Result");
         }
 
         return response;

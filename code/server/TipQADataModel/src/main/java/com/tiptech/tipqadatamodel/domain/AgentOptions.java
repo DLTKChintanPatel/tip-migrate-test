@@ -1,4 +1,4 @@
-// LINT_TAG F822DD356DF6CCCF6FB9F50C815DA84C38534A19D29E9785D80E237792C666AE
+// LINT_TAG C2166591CAA2B0513EB59665BCD0646FBD1F7C2BCA03EA8F067518C9DF1072BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,9 @@ public class AgentOptions {
 
     @JsonProperty("TRIRoutingsOptions.Data")
     public TRIRoutingsOptions riRoutingsOptions;
+    
+    @JsonProperty("TSRMnthRsltOptions.Data")
+    public TSRMonthlyResultOptions srMonthlyResultOptions;
 
     public AgentOptions() {
         
@@ -46,6 +49,10 @@ public class AgentOptions {
 
     public TRIRoutingsOptions gettRiRoutingsOptions() {
         return riRoutingsOptions;
+    }
+    
+    public TSRMonthlyResultOptions gettSrMonthlyResultOptions() {
+        return srMonthlyResultOptions;
     }
 
     @Override
