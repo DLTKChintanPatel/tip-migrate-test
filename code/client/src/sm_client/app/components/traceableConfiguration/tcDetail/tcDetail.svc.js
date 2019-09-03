@@ -1,4 +1,4 @@
-// LINT_TAG C8158AB9D02B6FD5EC639EA7127D0C1E94221CAD84586FA7692435D88F30641F
+// LINT_TAG 56041F4C5BC6E6C64484746B4B940D3F3CC09AF2F7CDC4AE28F1A7D654A5EFD1
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -95,6 +95,10 @@ class tcDetailService {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let columns = [
+            {
+                "type":    "buttons",
+                "buttons": [ "edit" ]
+            },
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
@@ -2266,7 +2270,14 @@ class tcDetailService {
                     let rows = [];
                     thisScope.mapSource._store._array.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
-                            rows.push( element );
+                            let row = angular.copy(element);
+                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                            row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                            rows.push(row);
                         }
                     }, this );
                     //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
