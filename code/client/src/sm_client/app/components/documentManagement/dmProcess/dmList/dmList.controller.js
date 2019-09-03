@@ -1,4 +1,5 @@
 // LINT_TAG AAC23B826DF1750A6C0E718112255D20956FCAED75634A87FD1221ED430A4003
+// LINT_TAG 29D6335EC1E110C1D994435D3A134391125835DF5BA4C0A0F653D0522CE167E7
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -60,6 +61,28 @@ class dmListController extends dmProcessController {
                 self.springlogout();
             }
         });
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("dmsn")) {
+            let dmNumber = url.searchParams.get("dmsn");
+            if (dmNumber) {
+
+                let conditions = {
+                    "relation": "AND",
+                    "conditions": [
+                        { "columnValue": 402, "operationValue": "51", "criteriaValue": [dmNumber] }
+                    ]
+                };
+
+                let params = {
+                    "queryType": "DM",
+                    "conditions": JSON.stringify(conditions)
+                };
+
+                this.loadDmListGrid(params);
+            }
+        }
     }
 
     listGetGridConfig(self) {
