@@ -1657,17 +1657,17 @@ class CopyMultiNcFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE,
+                "dataField": 'poLine',
+                "caption":   lang.PO_LINE,
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateReceived',
+                "dataField": 'dateRec',
                 "dataType":  'date',
                 "caption":   lang.DATE_RECEIVED,
             },
@@ -1715,6 +1715,21 @@ class CopyMultiNcFormController {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
                 "caption":   lang.QUANTITY_CANCELED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption":   lang.HOST_MRP_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption":   lang.HOST_LAST_IMP_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION,
             }
         ];
         return columns;
