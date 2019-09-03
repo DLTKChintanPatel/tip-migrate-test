@@ -5,6 +5,7 @@ import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
+import { openPersonnelTypeFindForm } from '../../../../common/personnelTypeFindForm/personnelTypeFindForm.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -117,6 +118,19 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     workCenterFindFormGridClickOK(workCenterRec) {
         if (workCenterRec) {
             this.record.workCenter = workCenterRec.workCenter;
+            this.domain.recordIsEdited();
+        }
+    }
+
+    openPersonnelTypeFindFormModal() {
+        angular.element('#personnelTypeQueryModal').modal('show');
+        openPersonnelTypeFindForm(this);
+    }
+
+    personnelTypeFindFormGridClickOK(selectedRows) {
+        angular.element('#personnelTypeQueryModal').modal('hide');
+        if (selectedRows && selectedRows[0]) {
+            this.record.personnelType = selectedRows[0].personnelType;
             this.domain.recordIsEdited();
         }
     }

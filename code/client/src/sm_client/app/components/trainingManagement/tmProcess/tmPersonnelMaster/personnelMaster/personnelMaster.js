@@ -7,10 +7,11 @@ import personnelMasterComponent from './personnelMaster.component';
 import personnelMasterService from './personnelMaster.svc';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
+import personnelTypeFindForm from '../../../../common/personnelTypeFindForm/personnelTypeFindForm';
 
 let personnelMaster = angular.module('personnelMaster', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    loginIdFindForm.name, 'workcenterfind'
+    loginIdFindForm.name, 'workcenterfind', personnelTypeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

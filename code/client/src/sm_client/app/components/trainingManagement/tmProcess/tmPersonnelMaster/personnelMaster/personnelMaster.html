@@ -36,7 +36,7 @@
                 <div class="col-md-2 col-sm-6 has-feedback">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top: 20px" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -88,9 +88,10 @@
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
-                    <div class="equal-margin">
+                    <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_TYPE}}">{{vm.vari[0].PERSONNEL_TYPE}}</label>
                         <input type="text" class="form-control" maxlength="20"  ng-model="vm.record.personnelType" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                        <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelTypeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -115,7 +116,7 @@
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                         <input type="text" class="form-control" maxlength="30" ng-model="vm.record.workCenter" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
-                        <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -203,3 +204,4 @@
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
+<tippersonneltypefindform lang="vm.vari[0]" pagescope="vm"></tippersonneltypefindform>
