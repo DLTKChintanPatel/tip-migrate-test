@@ -1,4 +1,4 @@
-// LINT_TAG BA89AA902882C76E2C102D533EA31FC4EC10AFA0D1D4F98D82A2CAA40B58425
+// LINT_TAG 1CEA84AAFDF0E41168906F426B512CE569C29B17545261ADD5B9FA3F28FD79FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -389,6 +389,22 @@ public class SupplierManagementController {
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
-}
+        }
+    }
+    
+    @RequestMapping(value = "/getPurchasingDetailForByReceiver", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetailForByReceiver(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }

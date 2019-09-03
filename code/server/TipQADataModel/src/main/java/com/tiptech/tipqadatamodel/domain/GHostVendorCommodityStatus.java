@@ -1,4 +1,4 @@
-// LINT_TAG FE0D845F9958EF5161B8AD2E1532F6D688969A894E3D67F3DFB1C58E1A7DFDF0
+// LINT_TAG 99A246C0DBC19B2DF7C977F73DB17325B229151032FF80F8DB1857AB47AA994
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,8 @@ public class GHostVendorCommodityStatus  extends DomainBase {
      private String transtat;
      private String transType;
      private String hostOrganizationVendor;
+     private Integer errorCode;
+     private String errorMsg;
 
     public GHostVendorCommodityStatus() {
     }
@@ -146,6 +148,22 @@ public class GHostVendorCommodityStatus  extends DomainBase {
     
     public void setHostOrganizationVendor(String hostOrganizationVendor) {
         this.hostOrganizationVendor = hostOrganizationVendor;
+    }
+
+    public Integer getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(Integer errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public String getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG B23988F3927471D1527DF3EBD4EA28E833B4F948340A3FD78EBE19B3DF907CA0
+// LINT_TAG 390D17B20166910E5A9BCBDC2AB4445C91D7912C3B88B521E6AF93A45F041EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,11 +330,10 @@ public class GtMasterDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction transaction = null;
         try {
-            transaction = session.beginTransaction();
             List<GtMaster> selectedGtMasters = request.getSelectedGtMasters();
             for (GtMaster gtMaster : selectedGtMasters) {
-                GtMaster gtMasterData = gtMaster = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
-                
+                transaction = session.beginTransaction();
+                GtMaster gtMasterData = gtMasterDAO.getGtMaster(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
                 if(request.isOwningContractClean()){
                     gtMasterData.setOwningContract("");
                 }else if(!StringHelper.isNullorEmpty(request.getOwningContract())) {
@@ -370,15 +369,13 @@ public class GtMasterDAO extends BaseDAO {
                 gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
                 gtMasterData.setWhoModified(revisedBy);
                 gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
-                GtMasterHist gtMasterHist = new GtMasterHist();
-                PropertyHelper.copyProperties(gtMasterData, gtMasterHist, PropertyHelper.getNullPropertyNames(gtMasterData));
-                gtMasterHist.setGtMasterHistPk(0);
-
                 session.update(gtMasterData);
+                GtMasterHist gtMasterHist = new GtMasterHist();
+                PropertyHelper.copyProperties(gtMasterData, gtMasterHist);
+                gtMasterHist.setGtMasterHistPk(0);
                 session.save(gtMasterHist);
+                transaction.commit();
             }
-
-            transaction.commit();
             session.close();
             isSuccess = true;
         } catch (Exception e) {
@@ -402,9 +399,8 @@ public class GtMasterDAO extends BaseDAO {
         } else {
             session.update(gtMaster);
         }
-        String[] excluded = {"gtMasterPk"};
         GtMasterHist gtMasterHist = new GtMasterHist();
-        PropertyHelper.copyProperties(gtMaster, gtMasterHist, excluded);
+        PropertyHelper.copyProperties(gtMaster, gtMasterHist);
         session.save(gtMasterHist);
     }
     

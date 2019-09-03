@@ -1,4 +1,4 @@
-// LINT_TAG C91283FDC28E9C2725B7A0BC8928FF7E2CDFBAB410BE67C6D8157C1A54E6D9C6
+// LINT_TAG 6E3D032B6C05DCB601C378A9974BCE2AC19239437713A9A383042DD5AB8467E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,27 +62,9 @@ public final class HostConnectionUtils {
         } else { 
             try {
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
-                    Properties prop = new Properties();
-                    String dialect = null;
-                    String driverClass = null;
 
-                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-                        dialect = "org.hibernate.dialect.OracleDialect";
-                        driverClass = "oracle.jdbc.driver.OracleDriver";
-                    } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-                        dialect = "org.hibernate.dialect.SQLServerDialect";
-                        driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-                    }
-                    prop.setProperty("dialect", dialect);
-                    prop.setProperty("hibernate.connection.driver_class", driverClass);
-                    prop.setProperty("hibernate.connection.url", interfaceProfile.getDbConnUrl());
-                    prop.setProperty("hibernate.connection.username", interfaceProfile.getSchemaName());
-                    prop.setProperty("hibernate.connection.password", interfaceProfile.getSchemaPassword());
-
-                    SessionFactory sessionFactoryHost = new Configuration()
-                        .addPackage("com.tiptech.tipqadatamodel")
-                        .addProperties(prop)
-                        .buildSessionFactory();
+                    SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
+                            interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
                     
                     sessionFactories.putIfAbsent(sessionFactoryKey, sessionFactoryHost);
                     interfaceProfilesForERP.putIfAbsent(sessionFactoryKey, interfaceProfile);
@@ -105,6 +87,32 @@ public final class HostConnectionUtils {
         }
         
         return response;
+    }
+
+    public static SessionFactory getSessionFactoryForConfiguration(String dbType, String connectionUrl, String userName, String password) {
+        Properties prop = new Properties();
+        String dialect = null;
+        String driverClass = null;
+
+        if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+            dialect = "org.hibernate.dialect.OracleDialect";
+            driverClass = "oracle.jdbc.driver.OracleDriver";
+        } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+            dialect = "org.hibernate.dialect.SQLServerDialect";
+            driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+        }
+        prop.setProperty("dialect", dialect);
+        prop.setProperty("hibernate.connection.driver_class", driverClass);
+        prop.setProperty("hibernate.connection.url", connectionUrl);
+        prop.setProperty("hibernate.connection.username", userName);
+        prop.setProperty("hibernate.connection.password", password);
+
+        SessionFactory sessionFactoryHost = new Configuration()
+                .addPackage("com.tiptech.tipqadatamodel")
+                .addProperties(prop)
+                .buildSessionFactory();
+
+        return sessionFactoryHost;
     }
 
     public static void destroyConnectionFactories() throws HibernateException {

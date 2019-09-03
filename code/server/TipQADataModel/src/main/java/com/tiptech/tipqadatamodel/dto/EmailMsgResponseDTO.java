@@ -1,18 +1,18 @@
-// LINT_TAG EBC8F3124A45A7A0D03B6FE712DB0583CC61806459919FF91B45C6A557043618
+// LINT_TAG C44AE7361495B142A8530627169898385B7995F93F1C75811121E4E9DDCE1C22
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import java.util.List;
 
 public class EmailMsgResponseDTO extends BaseDTO {
-    private List<GEmailMsg> gEmailMsg;
+    private List<GEmailMsgWeb> gEmailMsg;
 
-    public List<GEmailMsg> getgEmailMsg() {
+    public List<GEmailMsgWeb> getgEmailMsg() {
         return gEmailMsg;
     }
 
-    public void setgEmailMsg(List<GEmailMsg> gEmailMsg) {
+    public void setgEmailMsg(List<GEmailMsgWeb> gEmailMsg) {
         this.gEmailMsg = gEmailMsg;
     }
 }

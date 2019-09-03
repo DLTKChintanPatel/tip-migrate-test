@@ -1,4 +1,4 @@
-// LINT_TAG 90177777548A00F71ABEF63A617E2F7B8063E678950DB5B0FAFB27A1C25A9765
+// LINT_TAG 1F4A9A1A56356D43EC163FD22745255FFB09065709D2035E98730FFA241B27C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,4 +165,34 @@ public class AgentLogDAO {
         session.save(logHeader);
     }
 
+    public List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {
+        List<AgentLogDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
+		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+		sql.append("where H.LOG_ID = D.LOG_ID");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and PROCESS_TYPE = :processType ");
+		sql.append("  and AGENT_TYPE = :agentType ");		
+                sql.append("  and D.AGENT_LOG_DETAIL_ID > :lastLogId ");
+		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+        query.setParameter("lastLogId", lastLogId);
+
+        List<Object[]> agentLogs = query.list();
+        for (Object[] queryResult : agentLogs) {
+            AgentLogDTO dto = new AgentLogDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
 }

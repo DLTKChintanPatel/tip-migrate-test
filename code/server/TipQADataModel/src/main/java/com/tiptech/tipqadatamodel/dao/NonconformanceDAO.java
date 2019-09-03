@@ -1,4 +1,4 @@
-// LINT_TAG DB4EFD9AF042CE3FCC024CA0E299A975EDEF1B4BD8C4851C9DA21A30EAE75BAE
+// LINT_TAG FBB0A318BAE36083DBD8901C2926FFF752D0197D777C670ACA56CB46D223DFBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,7 +79,6 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -4186,7 +4185,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
  
  public List<LinkedNcDTO> getLinkedNcRecords(String businessUnit, String moduleLinkFrom, Long moduleLinkSN) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         List<LinkedNcDTO> response = new ArrayList<>();
         SQLQuery query = null;
         StringBuilder sql = new StringBuilder(2048);

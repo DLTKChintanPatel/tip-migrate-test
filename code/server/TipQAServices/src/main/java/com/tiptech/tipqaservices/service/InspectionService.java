@@ -1,4 +1,4 @@
-// LINT_TAG 9468B85F10E35C39FB676380C46E39F45BDCF144AC0F1B058AFDCAD492D1BD6
+// LINT_TAG D605B9336459219592F5C895A0B1AF72910B64AE30E250F35D368E9FBB94E4AF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -903,6 +903,23 @@ public class InspectionService {
         req.setSpecificCriteriaDTOList( criteriaDTOList );
         
         if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
+            IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
+            if(ipMaster != null) {
+                for (InspectionCriteriaDTO inspectionCriteriaDTO: criteriaDTOList) {
+                    IpSampLevel sl = inspectionDAO.getIpSampLevel(ipMaster.getIpMasterPk(), inspectionCriteriaDTO.getPlanCode(), inspectionCriteriaDTO.getBusinessUnit());
+                    boolean discontinueSampling = sl != null 
+                            && "T".equals(sl.getDiscontinue()) 
+                            && ("Z14".equals(inspectionCriteriaDTO.getPlanCode())
+                            || "1916".equals(inspectionCriteriaDTO.getPlanCode())
+                            );
+                    if(discontinueSampling) {
+                        inspectionCriteriaDTO.setInspectionLevel("%");
+                        inspectionCriteriaDTO.setPercentQty(100L);
+                        BigDecimal sampleSize = ipRec.getLotQty();
+                        inspectionCriteriaDTO.setSampleSize(sampleSize .longValue());
+                    }
+                }
+            }
             response = saveIpRecord( req, false );
         }
         else{

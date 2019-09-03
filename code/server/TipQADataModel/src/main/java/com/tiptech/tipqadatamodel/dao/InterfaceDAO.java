@@ -1,4 +1,4 @@
-// LINT_TAG BF8274B1508EC85E136366D516FE91EAB1B87C61C973597BEC70EFCC6D9336F8
+// LINT_TAG 8ED50AC629EB7AB947E87C79044DA82466077D22D8588CF58C003B8F4B8F4688
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,12 +357,19 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select V.*, P.MRP_VERSION ");
-        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
-		sql.append("where AGENT_SERVER = :agentServer ");
-        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
-        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
-        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
+            sql.append("select V.*");
+            sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" WHERE AGENT_SERVER = :agentServer ");
+        }  else {
+            sql.append("select V.*, P.MRP_VERSION ");
+            sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+            sql.append("where AGENT_SERVER = :agentServer ");
+            sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+            sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+            sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+        }
+
 
         if (mrpType != null) {
             sql.append("  and V.SERVICE_TYPE = :mrpType ");
@@ -699,6 +706,45 @@ public class InterfaceDAO {
             response = response || columnName.endsWith("_GRP");
             response = response || columnName.endsWith("_MTSN");
         }
+        return response;
+    }
+    
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(domain);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>();
+        if(hostMrpType != null) {
+            predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
+        }
+        if(statuses != null && statuses.size() > 0){
+            if(boundType.equalsIgnoreCase("in")) {
+                predicates.add(builder.in(root.get("rStatus")).value(statuses));
+            } else if(boundType.equalsIgnoreCase("out")) {
+                predicates.add(builder.in(root.get("transtat")).value(statuses));
+            }
+        } else {
+            List<String> excludedStatuses = new ArrayList(){
+                {
+                    add("E");
+                    add("C");
+                }  
+            };
+            if(boundType.equalsIgnoreCase("in")) {
+                excludedStatuses.add("A");
+                predicates.add(root.get("rStatus").in(excludedStatuses).not());
+            } else if(boundType.equalsIgnoreCase("out")) {
+                excludedStatuses.add("R");
+                predicates.add(root.get("transtat").in(excludedStatuses).not());
+            }
+        }
+        if(moduleCode != null) {
+            predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+        }
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<T> response = session.createQuery(criteria).list();
         return response;
     }
 

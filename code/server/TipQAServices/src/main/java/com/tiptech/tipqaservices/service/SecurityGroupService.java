@@ -1,4 +1,4 @@
-// LINT_TAG 7B9FAC69322871983D4108CFB10B5F40ABC7EAE3CEBA1F5F83691D8F0519D97A
+// LINT_TAG 772B76883C019AC32DC5D0629DDB34B12B01F0243DB71F719335E17B9617B628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
-import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
@@ -148,6 +147,9 @@ public class SecurityGroupService {
     
     @Autowired
     private NonconformanceGeneralDAO nonconformanceGeneralDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public SecurityGroupQueryResponseDTO getSecurityGroupQueryResult(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
@@ -388,7 +390,7 @@ public class SecurityGroupService {
                 GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), businessUnits);
                 GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", businessUnits);
                 if (!isNull(gtType) && !isNull(stockRoom)) {
-                    request.getSecGrpToGtTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToGtTypeRelList().get(i).setWhoModified(userInfo.getLoginId());
                     gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));
                 } else {
                     if(isNull(gtType)) {

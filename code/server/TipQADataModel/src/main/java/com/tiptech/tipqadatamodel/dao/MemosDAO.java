@@ -1,4 +1,4 @@
-// LINT_TAG 1A2480D5CBB585D965631583C2500C9C1DD060EA9858EC59F06248224A0F2844
+// LINT_TAG D383CEE1C321AA6CD8D40316101858E7494FB84CD015E3C42304967FB3B6DFC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -89,6 +89,15 @@ public class MemosDAO extends BaseDAO {
 
     private long getMemoSN(String moduleType, String businessUnit) {
         String tableName = moduleType + "_MEMO_TEXT";
+
+        ZNextId zNext = getNext(tableName, businessUnit, "MTSN");
+
+        long nextId = zNext.getNextId();
+        return nextId;
+    }
+    
+    private long getMemoHistSN(String moduleType, String businessUnit) {
+        String tableName = moduleType + "_MEMO_HIST";
 
         ZNextId zNext = getNext(tableName, businessUnit, "MTSN");
 
@@ -208,7 +217,7 @@ public class MemosDAO extends BaseDAO {
         query.setParameter("Txt", text);
         query.executeUpdate();
     }
-
+    
     @Transactional
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
@@ -241,6 +250,52 @@ public class MemosDAO extends BaseDAO {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, businessUnit);
             insertMemo(session, moduleType, businessUnit, text, memoSN);
+        }
+
+        //Based on the specs we don't do anything if the text is empty
+        return memoSN;
+    }
+    
+    @Transactional
+    private void insertMemoHist(String moduleType, String businessUnit, String text, long mtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        insertMemoHist(session, moduleType, businessUnit, text, mtsn);
+    }
+    
+    private void insertMemoHist(Session session, String moduleType, String businessUnit, String text, long mtsn) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("INSERT INTO ").append(moduleType).append("_MEMO_HIST (mtsn, memo_text, Business_Unit) \n");
+        sb.append("VALUES (:MTSN, :Txt, :BUSINESS_UNIT) \n");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MTSN", mtsn);
+        query.setParameter("Txt", text);
+        query.executeUpdate();
+    }
+    
+    @Transactional
+    public long updateMemoHist(String moduleType, String text, String businessUnit) {
+        long memoSN = 0;
+
+        if(text != null && !text.isEmpty()) {
+            //Get a new memo sequence number
+            memoSN = getMemoHistSN(moduleType, businessUnit);
+            //Next insert the memo
+            insertMemoHist(moduleType, businessUnit, text, memoSN);
+        }
+
+        //Based on the specs we don't do anything if the text is empty
+        return memoSN;
+    }
+
+    public long updateMemoHist(Session session, String moduleType, String text, String businessUnit) throws Exception {
+        long memoSN = 0;
+        
+        if(StringUtils.isNotEmpty(text)) {
+            //Get a new memo sequence number
+            memoSN = getMemoHistSN(moduleType, businessUnit);
+            insertMemoHist(session, moduleType, businessUnit, text, memoSN);
         }
 
         //Based on the specs we don't do anything if the text is empty

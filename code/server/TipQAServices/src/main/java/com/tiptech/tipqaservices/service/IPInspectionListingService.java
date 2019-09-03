@@ -1,4 +1,4 @@
-// LINT_TAG FC7693A8793F344F9176F9E18D6E459E93396EFD3D93E11B6905864382DCBED1
+// LINT_TAG 8789D22194608F21608C77217B9FC528AD9B2C89BF282A5546BECBA875DEA2F0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -267,15 +267,18 @@ public class IPInspectionListingService {
         qOptions.getCriteria().add(cond);
         
         StringBuilder insp = new StringBuilder(128);
-        if(req.getWaitingInspection() || req.getStartedInspection() || req.getCompletedInspection()) {
+        boolean waiting = Boolean.TRUE.equals(req.getWaitingInspection());
+        boolean started = Boolean.TRUE.equals(req.getStartedInspection());
+        boolean completed = Boolean.TRUE.equals(req.getCompletedInspection());
+        if ( waiting || started || completed ) {
             List<String> inspList = new ArrayList<>();
-            if(req.getWaitingInspection()) {
+            if(waiting) {
                 inspList.add("'W'");
             }
-            if(req.getStartedInspection()) {
+            if(started) {
                 inspList.add("'S'");
             }
-            if(req.getCompletedInspection()) {
+            if(completed) {
                 inspList.add("'C'");
             }
 
