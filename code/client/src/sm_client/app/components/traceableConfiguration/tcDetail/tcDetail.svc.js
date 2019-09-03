@@ -1,4 +1,4 @@
-// LINT_TAG 56041F4C5BC6E6C64484746B4B940D3F3CC09AF2F7CDC4AE28F1A7D654A5EFD1
+// LINT_TAG B860ACA957AA86916CDF62420338F1287880E096EE0DCEC6EB4CF7C36233EC42
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -96,8 +96,9 @@ class tcDetailService {
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let columns = [
             {
-                "type":    "buttons",
-                "buttons": [ "edit" ]
+                "type":         "buttons",
+                "buttons":      [ "edit" ],
+                "visibleIndex": 0,
             },
             {
                 "alignment":    'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 2E96C1641F570BC50CD54108FF8DBD1A3915399EC5B1A68CE6092100B2E189DE
+// LINT_TAG 15C51DAA5AB1EEBE69A869961F3CF1F07C3363A58D457922DA3FE45429CEBEE2
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -827,6 +827,78 @@ class TcDetailController extends TraceableConfigurationController {
                             }
                         }).appendTo(container);
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                    };
+                } else if (col.dataField == 'llSerialNumber') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
+                        // container.append('</span>');
+                        if (options.data.traceBySerialNumber != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'lotCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.lotCode ? options.data.lotCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByLotCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'heatCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.heatCode ? options.data.heatCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByHeatCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'dateCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.dateCode ? options.data.dateCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByDateCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'traceCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.traceCode ? options.data.traceCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByTraceCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'workOrder') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.workOrder ? options.data.workOrder : '');
+                        // container.append('</span>');
+                        if (options.data.traceByWorkOrder != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'receiverNumber') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.receiverNumber ? options.data.receiverNumber : '');
+                        // container.append('</span>');
+                        if (options.data.traceByReceiverNumber != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'storedUid') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.storedUid ? options.data.storedUid : '');
+                        // container.append('</span>');
+                        if (options.data.traceByUid != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
                     };
                 }
             } );
