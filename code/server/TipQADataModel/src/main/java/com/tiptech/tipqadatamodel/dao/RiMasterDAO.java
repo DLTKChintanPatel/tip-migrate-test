@@ -872,6 +872,7 @@ public class RiMasterDAO extends BaseDAO {
         return list;
     }
     
+    @Transactional
     public void saveOrUpdateRiSampLevel(RiSampLevel sampleRecord) {
         Session session = sessionFactory.getCurrentSession();
         try {

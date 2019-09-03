@@ -135,44 +135,87 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
     
     public Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
+        try {
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+    //        if ("F".equals(businessUnit.getActivateOutboundPoRouting())) {
+    //            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Create Outbound Purchase Detail Routing Records not enabled in AC\\Admin\\Product Setup\\Business Unit", logs);
+    //            return false;
+    //        }
+            try {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Started RI Auto Sampling"),
+                        logs);
+                List<RiMaster> riMasterList = riMasterDAO.getRiMasterListByBu(null, agentInfo.getBusinessUnit());
+                RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit.getBusinessUnit());
 
-//        if ("F".equals(businessUnit.getActivateOutboundPoRouting())) {
-//            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Create Outbound Purchase Detail Routing Records not enabled in AC\\Admin\\Product Setup\\Business Unit", logs);
-//            return false;
-//        }
-        List<RiMaster> riMasterList = riMasterDAO.getRiMasterListByBu(null, agentInfo.getBusinessUnit());
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit.getBusinessUnit());
-        
-        List<GAutoLevel> autoLevelListForAUTO = autoLevelDAO.getAutoLevelsList("AUTO",
-                businessUnit.getBusinessUnit());
-        for(RiMaster riMaster: riMasterList) {
-            List<RiSampLevel> riSampLevelList = riMasterDAO.getRiSampleLevelListForRiMaster(
-                    riMaster.getRiMasterPk(), riMaster.getBusinessUnit());
-            
-            for(RiSampLevel riSampLevel: riSampLevelList) {
-                if("AUTO".equals(riSampLevel.getPlanCode())) {
-                    processRIAutoSamplingForAUTO(agentInfo, logId, logs, agentName, riSetup, riMaster, autoLevelListForAUTO, riSampLevel);
-                } else if ("1916".equals(riSampLevel.getPlanCode())) {
-                    processRIAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, riSetup, riMaster, riSampLevel);
+                List<GAutoLevel> autoLevelListForAUTO = autoLevelDAO.getAutoLevelsList("AUTO",
+                        businessUnit.getBusinessUnit());
+                for(RiMaster riMaster: riMasterList) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("RI Master: Part Number = %s, Supplier = %s, Site Code = %s, Manufacturer = %s, Part Family = %s",
+                                    riMaster.getPartNumber(),
+                                    riMaster.getSupplier(),
+                                    riMaster.getSiteCode(),
+                                    riMaster.getManufacturer(),
+                                    riMaster.getPartFamily()
+                                    ),
+                            logs);
+                    List<RiSampLevel> riSampLevelList = riMasterDAO.getRiSampleLevelListForRiMaster(
+                            riMaster.getRiMasterPk(), riMaster.getBusinessUnit());
+
+                    for(RiSampLevel riSampLevel: riSampLevelList) {
+                        if("AUTO".equals(riSampLevel.getPlanCode())) {
+                            processRIAutoSamplingForAUTO(agentInfo, logId, logs, agentName, riSetup, riMaster, autoLevelListForAUTO, riSampLevel);
+                        } else if ("1916".equals(riSampLevel.getPlanCode())) {
+                            processRIAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, riSetup, riMaster, riSampLevel);
+                        }
+                    }
                 }
+            } catch(Exception e) {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceCronsDAO.processAgentAutoSamp Exception on RI: " + e.getMessage(), logs);
+            } finally {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Completed RI Auto Sampling"),
+                        logs);
             }
-        }
-        
-        List<IpMaster> ipMasterList = inspectionDAO.getIpMasterRecordByBu(agentInfo.getBusinessUnit());
-        IpSetup ipSetup = inspectionDAO.getIpSetup(agentInfo.getBusinessUnit());
-        for(IpMaster ipMaster: ipMasterList) {
-            List<IpSampLevel> ipSampLevelList = inspectionDAO.getIpSampLevelList(
-                    ipMaster.getIpMasterPk(), ipMaster.getBusinessUnit());
             
-            for(IpSampLevel ipSampLevel: ipSampLevelList) {
-                if("AUTO".equals(ipSampLevel.getPlanCode())) {
-                    processIPAutoSamplingForAUTO(agentInfo, logId, logs, agentName, ipSetup, ipMaster, autoLevelListForAUTO, ipSampLevel);
-                } else if ("1916".equals(ipSampLevel.getPlanCode())) {
-                    processIPAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, ipSetup, ipMaster, ipSampLevel);
+            try {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Started IP Auto Sampling"),
+                        logs);
+
+                List<IpMaster> ipMasterList = inspectionDAO.getIpMasterRecordByBu(agentInfo.getBusinessUnit());
+                List<GAutoLevel> autoLevelListForAUTO = autoLevelDAO.getAutoLevelsList("AUTO",
+                        businessUnit.getBusinessUnit());
+                IpSetup ipSetup = inspectionDAO.getIpSetup(agentInfo.getBusinessUnit());
+                for(IpMaster ipMaster: ipMasterList) {
+                    List<IpSampLevel> ipSampLevelList = inspectionDAO.getIpSampLevelList(
+                            ipMaster.getIpMasterPk(), ipMaster.getBusinessUnit());
+
+                    for(IpSampLevel ipSampLevel: ipSampLevelList) {
+                        if("AUTO".equals(ipSampLevel.getPlanCode())) {
+                            processIPAutoSamplingForAUTO(agentInfo, logId, logs, agentName, ipSetup, ipMaster, autoLevelListForAUTO, ipSampLevel);
+                        } else if ("1916".equals(ipSampLevel.getPlanCode())) {
+                            processIPAutoSamplingForMILSTD1916(agentInfo, logId, logs, agentName, ipSetup, ipMaster, ipSampLevel);
+                        }
+                    }
                 }
+            } catch (Exception e) {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceCronsDAO.processAgentAutoSamp Exception For IP: " + e.getMessage(), logs);
+            } finally {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Completed IP Auto Sampling"),
+                        logs);
             }
+        } catch(Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processAgentAutoSamp Exception: " + ex.getMessage(), logs);
+            return false;
+        } finally {
+            agentLog.pushAgentLog(logs, true);
         }
         return true;
     }
@@ -184,7 +227,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         boolean queryByPartFamily = "F".equals(riSetup.getAutoSampKeyRel());
         String sql = "";
         
-        sql = " RI_RECORD.BUSEINSS_UNIT = :businessUnit ";
+        sql = " RI_RECORD.BUSINESS_UNIT = :businessUnit ";
         conditionString.add("businessUnit");
         conditionValue.add(riMaster.getBusinessUnit());
         
@@ -228,7 +271,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         boolean queryByPartFamily = "F".equals(riSetup.getAutoSampKeyRel());
         String sql = "";
         
-        sql = " NONCONFORM.BUSEINSS_UNIT = :businessUnit ";
+        sql = " NONCONFORM.BUSINESS_UNIT = :businessUnit ";
         conditionString.add("businessUnit");
         conditionValue.add(riMaster.getBusinessUnit());
         
@@ -297,6 +340,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
         } else if("Z14T".equals(planType)) {
             sql += " RI_RECORD.USED_IN_Z14_SAMP  = 'F' ";
+        } else if("1916".equals(planType)) {
+            sql += " RI_RECORD.USED_IN_1916_SAMP  = 'F' ";
         }
         return sql;
     }
@@ -523,17 +568,23 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             List<Nonconform> ncList = getNonconformsRelatedToRiSampleAuto(riMaster, riSetup, sampleRecord, today, "1916");
             if("1916N".equals(sampleRecord.getCurrLevel())) {
                 List<RiRecord> goodReceipts = getGoodReceiptsForMethodAuto(riMaster, riSetup, today, "1916N");
+                List<RiRecord> consecutiveReceipts = getReceiptsForRIMaster(riMaster, riSetup, today, "1916");
 
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         String.format("Number of consecutive good receipts: %d",
                                 goodReceipts.size()),
+                        logs);
+
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("Number of consecutive receipts: %d",
+                                consecutiveReceipts.size()),
                         logs);
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         String.format("Number of nonconformance: %d",
                                 ncList.size()),
                         logs);
 
-                if(goodReceipts.size() <=5 && ncList.size() >= 2) {
+                if(consecutiveReceipts.size() <=5 && ncList.size() >= 2) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             String.format("Initiating Normal to Tighten event: New Level = 1916T"),
                             logs);
@@ -800,7 +851,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         
         String sql = "";
         
-        sql = " IP_RECORD.BUSEINSS_UNIT = :businessUnit ";
+        sql = " IP_RECORD.BUSINESS_UNIT = :businessUnit ";
         conditionString.add("businessUnit");
         conditionValue.add(ipMaster.getBusinessUnit());
         
@@ -822,7 +873,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     public String getConditionsToFetchNCForIpMaster(IpSetup ipSetup, IpMaster ipMaster, List<String> conditionString, List<Object> conditionValue) {
         String sql = "";
         
-        sql = " NONCONFORM.BUSEINSS_UNIT = :businessUnit ";
+        sql = " NONCONFORM.BUSINESS_UNIT = :businessUnit ";
         conditionString.add("businessUnit");
         conditionValue.add(ipMaster.getBusinessUnit());
         
