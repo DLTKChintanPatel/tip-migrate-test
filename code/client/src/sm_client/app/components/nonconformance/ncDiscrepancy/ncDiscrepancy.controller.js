@@ -1,4 +1,4 @@
-// LINT_TAG 1C7DE101C09F7F81C3DA855DF25F158B5B0562F7CE958D8263F0088CCF71E7FB
+// LINT_TAG CC9224544CE802965B3BB26C4FC7B9D2B98FB0599BCD1C09847D93DCB00F5939
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,9 +23,9 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.$state.previousState.name;
         }
 
-        this.screenPermNew = this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E';
-        this.screenPermSpr = this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E';
-        this.screenPermWpd = this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E';
+        this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
+        this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
+        this.screenPermWpd = (this.userData.menuAccessMap.NCtsCreatePrePredis349 && this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'E');
 
         this.lookUp = {};
         this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
