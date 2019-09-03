@@ -1611,6 +1611,7 @@ class CopyMultiNcFormController {
     // Purchasing Detail Button
     getPurchasingDetailInfo() {
         let ncRecord = this.newNc;
+        this.purchasingDetailsData = [];
         if (ncRecord && this.userData.businessUnit &&  ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
             let params = {
                 "businessUnit":   this.userData.businessUnit,

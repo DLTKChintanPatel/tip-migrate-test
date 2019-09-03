@@ -3327,6 +3327,7 @@ class NonconformanceController extends ComponentController {
     // Getting Purchasing Detail data
 
     getPurchasingDetailInfo() {
+        this.purchasingDetailsData = [];
         let ncRecord = this.domain.getNcData().ncRecord;
         if (ncRecord && ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
             let params = {
