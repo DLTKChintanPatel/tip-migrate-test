@@ -1,4 +1,4 @@
-// LINT_TAG 7DDF9E5C089440AD31EC5E81C29AFE3F0F6C58148FB72DDC8061610AF27064D
+// LINT_TAG 9B3D5EDA25334F00CE0A10AF6EC7D13A3252B94C16FDBE7A81CBB69A2E8E87C6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -74,6 +74,7 @@ import './accessControl/accessControl';
 import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
+import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -261,6 +262,7 @@ export default angular.module('app.components', [
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
+    'app.riwarning',
     riPriorityByPartNumber.name,
     riPriorityByPoLineNumber.name,
     riPriorityByProject.name,

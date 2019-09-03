@@ -1,4 +1,4 @@
-// LINT_TAG 57600E79614CD43360873F8834839193B1B7FCEAAC8CB6EBB8FE8F232A874187
+// LINT_TAG F147FD47ED0E7276071D776020351799EB6C4A178BA11C723FBAF52232F8BAAF
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -39,8 +39,10 @@ class RiWarningScheduleController extends RiWarningController {
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
+        this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
         this.enableDisableBtn = this.getVariMessage("ACTIVE_AGENT");
-        this.isAgentActive = false;
+        this.isRunOnceHidden = false;
+        this.isActiveDeactivateHidden = false;
 
         this.getAgentDetailRiWarningSchedule();
     }
@@ -145,7 +147,8 @@ class RiWarningScheduleController extends RiWarningController {
         this.dataService.getAgentDetail(params).then(data => {
             if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
                 this.queryData = angular.copy(data.data.agentInfoList[0]);
-                this.isAgentActive = this.queryData.agentStatus != 'Stopped';
+                this.isRunOnceHidden = this.queryData.agentStatus != 'Stopped';
+                this.isActiveDeactivateHidden = this.queryData.agentStatus != 'Stopped';
                 this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
                 this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.OriginalTRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
@@ -216,7 +219,7 @@ class RiWarningScheduleController extends RiWarningController {
     changeAgentStatus() {
         let params = {
             "agentStatusPk":    this.queryData.agentStatusPk,
-            "status":           this.queryData.agentStatus == "Stopped" ? "Running" : "Stopped",
+            "status":           this.queryData.agentStatus == "Stopped" ? "Active" : "Stopped",
             "scheduleInterval": this.tRIWarningOptions.ScheduleInterval,
             "scheduleType":     this.tRIWarningOptions.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
