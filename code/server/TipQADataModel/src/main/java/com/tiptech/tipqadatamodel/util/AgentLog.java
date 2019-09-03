@@ -1,4 +1,4 @@
-// LINT_TAG B3935D74BF5A847086BE13647BA34F23A1F35FDF79E8C369D58607D15C000FCC
+// LINT_TAG 2C1BE84863E4FE9B3B46B253242E4EEEE44C2D39A3B9AA1E4A4F0554F3CF073D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -163,6 +164,10 @@ public class AgentLog {
         //Push the detail log only if header exists
         if (logId > 0L) {
             AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace); 
+            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
+            agentLogDTO.setServiceType(agentInfo.getMrpType());
+            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
+            agentLogDTO.setAgentType(agentInfo.getAgentType());
             if (!Objects.isNull(agentLogDTO)) {
                 agentLogDTO.setLogId(logId);
                 response = pushAgentLog(agentLogDTO, true);
@@ -218,10 +223,13 @@ public class AgentLog {
             agentLogDTO.setAgentType(header.getAgentType());
         }
         
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(logDate);
+        
         String contextPath = context.getRealPath("");
         String filePath =  contextPath + "WEB-INF" + File.separator + 
                            "log" + File.separator +
-                           (1900 + logDate.getYear()) + File.separator + 
+                           calendar.get(calendar.YEAR) + File.separator + 
                            agentLogDTO.getBusinessUnit() + File.separator + 
                            agentLogDTO.getServiceType() + File.separator + 
                            agentLogDTO.getProcessType() + File.separator + 
@@ -232,7 +240,7 @@ public class AgentLog {
             dir.mkdirs();
         }
         
-        String fileName =  String.format("%02d.txt", logDate.getMonth());
+        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
         try {
             FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
             writer.append(log);
@@ -248,11 +256,15 @@ public class AgentLog {
     public void writeAgentLog(List<AgentLogDTO> agentLogDTOs) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         
+        if(agentLogDTOs.isEmpty()){
+            return;
+        }
+        
         StringBuilder sb = new StringBuilder();
         for(AgentLogDTO agentLogDTO: agentLogDTOs) {
             sb.append(formatter.format(agentLogDTO.getLogDate()) + " " + 
                       EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " + 
-                      agentLogDTO.getLogTrace() + "\n");
+                      agentLogDTO.getLogTrace() + "\r\n");
         } 
         
         AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
@@ -277,11 +289,14 @@ public class AgentLog {
             agentLogDTO.setAgentType(header.getAgentType());
         }
         
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(logDate);
+        
         String contextPath = context.getRealPath("");
         String filePath =  contextPath + File.separator + 
                            "WEB-INF" + File.separator + 
                            "log" + File.separator +
-                           (1900 + logDate.getYear())  + File.separator + 
+                           calendar.get(calendar.YEAR)  + File.separator + 
                            agentLogDTO.getBusinessUnit() + File.separator + 
                            agentLogDTO.getServiceType() + File.separator + 
                            agentLogDTO.getProcessType() + File.separator + 
@@ -292,7 +307,7 @@ public class AgentLog {
             dir.mkdirs();
         }
         
-        String fileName =  String.format("%02d.txt", logDate.getMonth());
+        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
         try {
             FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
             writer.append(sb.toString());

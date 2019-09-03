@@ -1,4 +1,4 @@
-// LINT_TAG 80FB2DBF769D6957FA9FDEEEE70CDAB53B834EAAD093F405E0328989A93B6FE4
+// LINT_TAG 465F333DFD4A67190864244D2C439DA43DFD821B2E9954C005FB11753660875E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,8 +133,6 @@ public class AgentLogDAO {
                 session.close();
                 throw e;
             }
-            
-            
         }
         return response;
     }
