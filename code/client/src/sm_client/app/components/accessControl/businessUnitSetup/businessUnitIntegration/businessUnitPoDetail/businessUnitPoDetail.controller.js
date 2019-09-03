@@ -1,4 +1,4 @@
-// LINT_TAG F3786833FA2820E3F669A983E3DED808AA6F424E9B82DE67FB91B0574A1EBA8
+// LINT_TAG B0F4F58FD65BDE0920F47B6F2D3F0E614D2587CBC5F2EDE070CADED3F6889618
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -51,7 +51,7 @@ class businessUnitPoDetailController extends ComponentController {
     }
 
     initializeComponent() {
-        if (this.businessSetupDomain && !this.objectIsEmpty(this.businessSetupDomain.currentBuRecord)) {
+        if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
             this.activate();
@@ -68,7 +68,7 @@ class businessUnitPoDetailController extends ComponentController {
 
     getResults() {
         let params = {
-            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };
@@ -113,11 +113,14 @@ class businessUnitPoDetailController extends ComponentController {
             "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
             "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus,
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
             params.status = AGENT_STATUS_OPTIONS.ACTIVE;
         } else {
+            this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
         this.dataService.changeAgentStatus(params)
