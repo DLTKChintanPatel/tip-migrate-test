@@ -2774,7 +2774,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrPCodeStatus467'),
                                         "name":       lang.CAPABILITY_CODE,
-                                        "url":        "app.codemaintenance.capabilitycode",
+                                        "url":        "app.codemaintenance.capabilitycode.capabilitycodequery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrPCodeStatus467 ? this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType : "N"
                                     },
                                     {

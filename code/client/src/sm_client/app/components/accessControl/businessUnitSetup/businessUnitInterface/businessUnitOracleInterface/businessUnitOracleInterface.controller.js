@@ -1,11 +1,11 @@
-// LINT_TAG 92B0B3E939C20F85DF5DB1B06B154CB0892F005A3FC924A8DF4143BFC07E3966
+// LINT_TAG 76A417D89A7F67B2CB51C6FA12789F92FBBF7AD6E9F29123610DC177EBB3BFCE
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 
 class businessUnitOracleInterfaceController extends BusinessUnitSetupController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitOracleInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitOracleInterface', dataService, businessUnitSetupDomain, businessUnitOracleInterfaceService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitOracleInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitOracleInterface', dataService, businessUnitSetupDomain, businessUnitOracleInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;

@@ -1,12 +1,12 @@
-// LINT_TAG B181CB190F7F2E59CC86328D3A2B7285F5EF9B003C813DB8BEF6CF9B7971AE5C
+// LINT_TAG 699AA0421260C2A53F470449497C08E0046C140C7D9879F1C53D08C488711212
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
 class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout) {
-        super('emailIntegrationEscalation', dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('emailIntegrationEscalation', dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.emailIntegrationEscalationService = emailIntegrationEscalationService;
         this.vari = this.dataService.returnLanguage();

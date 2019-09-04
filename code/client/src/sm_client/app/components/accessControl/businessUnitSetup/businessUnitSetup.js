@@ -1,4 +1,4 @@
-// LINT_TAG A670AC4CA4E806856F6130BCDC2965D0296CD34FEBD689F1163D48319632FFC
+// LINT_TAG B6249869733DBC2667A0538B4B3BAFCF63708111CD02523D3427411B15BC38B7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/MessageDialogBox';
 // import Grid from '../../grid/grid';
 
 let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
@@ -35,7 +36,8 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
     businessUnitAutomationInterface.name,
     businessUnitOracleInterface.name,
     businessUnitDeltekInterface.name,
-    businessUnitOutboundInterface.name
+    businessUnitOutboundInterface.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

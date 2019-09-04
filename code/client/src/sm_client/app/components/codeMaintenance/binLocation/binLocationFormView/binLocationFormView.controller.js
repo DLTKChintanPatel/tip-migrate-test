@@ -1,11 +1,11 @@
-// LINT_TAG 72AE1C6F9374CC4C10A78EF304C7FAC6BE29202CB5582F844DF6B13908313553
+// LINT_TAG 698A68302E76A9865CD6A37655830A578A4FC4441F28C844A6EB864C6D81361E
 'use strict';
 import $log from 'hlog';
-import BinLocationController from '../binLocation.controller'
+import BinLocationController from '../binLocation.controller';
 
 class BinLocationFormViewController extends BinLocationController {
     constructor(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
-        super(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope)
+        super(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,11 +16,11 @@ class BinLocationFormViewController extends BinLocationController {
         this.domain = binlocationdomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
         }
 
@@ -30,10 +30,10 @@ class BinLocationFormViewController extends BinLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.binLocationCode && self.record.binLocationCode != ""){
+            if (self.record.binLocationCode && self.record.binLocationCode != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_BIN_LOCATION);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_BIN_LOCATION);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -43,23 +43,23 @@ class BinLocationFormViewController extends BinLocationController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default BinLocationFormViewController;

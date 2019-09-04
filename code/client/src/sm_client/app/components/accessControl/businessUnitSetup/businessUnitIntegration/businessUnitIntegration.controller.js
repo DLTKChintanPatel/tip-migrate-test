@@ -1,4 +1,4 @@
-// LINT_TAG 5AAB0E342C0D687341528A6DC5B15C0E3738F1CDFF0680A7F1C07389F320B5FF
+// LINT_TAG 862DAD90A38A0F76B54F19A2540CB7E1EB2646D5D5EED32758977A97E67326B8
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -7,8 +7,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class BusinessUnitIntegrationController extends BusinessUnitSetupController {
-    constructor(name, dataService, businessUnitSetupDomain, businessUnitIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, businessUnitSetupDomain, businessUnitIntegrationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, dataService, businessUnitSetupDomain, businessUnitIntegrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, businessUnitSetupDomain, businessUnitIntegrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
     }
 }
