@@ -1,4 +1,4 @@
-// LINT_TAG A57821DC16638E9EB1256D1B14CABD9BABBB63C052360C03AA29423024F1FBE2
+// LINT_TAG 65CBBD29785A09FA8426BA1183EABB8E01E5C4431AB02457A5BA721C79DCDE6C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -439,7 +439,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
-                List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
                 for(ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations){
                     if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes()!= null
                             && allocRecord.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
@@ -474,7 +474,7 @@ public class TemperatureControlledMaterialService {
             if(!StringHelper.isNullorEmpty(req.getTransactionType()) && !StringHelper.isNullorEmpty(req.getStorageType())
                     && req.getTransactionType().equals(transactionTypeToUpdateMaterialAllocation)
                     && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
-                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByWorkOrderExt(record.getWorkOrder(), req.getBusinessUnit());
+                List<ImMaterialAllocationTransactionInDTO> materialAllocationRecordData = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
                 List<ImMaterialAllocation> materialAllocationRecords = new ArrayList<>();
 
                 for(ImMaterialAllocationTransactionInDTO materialData : materialAllocationRecordData) {

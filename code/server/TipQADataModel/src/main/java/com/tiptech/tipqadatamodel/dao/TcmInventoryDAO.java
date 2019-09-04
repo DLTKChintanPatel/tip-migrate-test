@@ -1,4 +1,4 @@
-// LINT_TAG E452A98E22980AD0A70DC32E43379C8424AE6325431A99825A181B5F642CBD56
+// LINT_TAG 7FBD41E49BECA3BF8A525AD687B615B0266047817CA34BDB57A2B1DF6465789A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -499,19 +499,19 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByWorkOrderExt(String workOrder, String businessUnit) {
+    public List<ImMaterialAllocationTransactionInDTO> getMaterialAllocationByInventoryNumberExt(String inventoryItemNumber, String businessUnit) {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.*, TCM_INVENTORY.COOLER_LIFE_MINUTES, TCM_INVENTORY.COOLER_LIFE_WARNING_MINUTES");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT ) ");
-        sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append("       WHERE IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = :inventoryItemNumber AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        query.setParameter("workOrder", workOrder);
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> resultList = query.list();
         List<ImMaterialAllocationTransactionInDTO> response = new ArrayList<>();
