@@ -1,4 +1,4 @@
-// LINT_TAG 22FC278D37EE0B6EAFA1BC48057FB368D2010D210EA29857AA1CF5B6C81F1A0A
+// LINT_TAG 8C7358F813AE4A223C18E74B5394832FD404EB655FF84F6E5F4A4E8E72AD65E0
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1647,7 +1647,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "moduleName":         "RIS",
             "loginId":            this.userData.loginId,
             "elementType":        "customDataCalculation",
-            "label":              this.critRecord.critCode,
+            "label":              this.critRecord.critCode + " - " + this.critRecord.critSn,
             "isVisible":          true,
             "canDelete":          true,
             "mruCapable":         'F',
