@@ -355,7 +355,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu"
-                        ng-if="vm.userData.licenseInfo.sfe && vm.isTCMEnabled">
+                        ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
                         <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">
