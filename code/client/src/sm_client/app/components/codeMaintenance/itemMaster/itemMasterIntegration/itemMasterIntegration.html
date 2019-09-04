@@ -14,7 +14,7 @@
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
                             <span>
-                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionValidation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
+                                <select class="form-control" ng-model="vm.itemMasterRecord.tcmOverConsumptionVld" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
                                     <option ng-repeat="select in vm.tcmOverConsumptionValidationArray" value="{{select}}">{{select}}</option>
                                 </select> 
                             </span>                    

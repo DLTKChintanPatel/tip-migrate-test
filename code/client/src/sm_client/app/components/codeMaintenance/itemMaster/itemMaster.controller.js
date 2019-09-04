@@ -231,7 +231,7 @@ class ItemMasterController extends ComponentController {
                     "traceByInventoryItemNumber":   this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
                     "coolerLifeMinutes":            this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
                     "coolerLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
-                    "tcmOverConsumptionValidation": this.domain.modifiedItemMasterRecord.tcmOverConsumptionValidation
+                    "tcmOverConsumptionVld": this.domain.modifiedItemMasterRecord.tcmOverConsumptionVld
                 }
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };
