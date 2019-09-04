@@ -84,8 +84,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
             var keys = e.component.getSelectedRowKeys();
             if (self.preventiveMaintenanceListGridData && self.preventiveMaintenanceListGridData.length > 0) {

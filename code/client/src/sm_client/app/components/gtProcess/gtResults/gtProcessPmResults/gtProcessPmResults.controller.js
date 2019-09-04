@@ -77,6 +77,20 @@ class GtProcessPmResultsController extends GtResultController {
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "gtProcessPmResults tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 
     initializeData() {
@@ -307,9 +321,9 @@ class GtProcessPmResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -1219,9 +1233,9 @@ class GtProcessPmResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         return gridConfig;
     }

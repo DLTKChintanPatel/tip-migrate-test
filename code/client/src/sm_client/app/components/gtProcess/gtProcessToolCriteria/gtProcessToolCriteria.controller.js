@@ -141,8 +141,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
             if (this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();

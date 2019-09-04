@@ -34,8 +34,10 @@ class GtMasterViewTransactionController extends GTMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.viewTransactionListGridData.length > 0) {
                 if (keys.length == 0 && self.currentSelectedRecord == null) {

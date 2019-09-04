@@ -289,7 +289,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
-        $(".recordNumInfoSelector").hide();
+        // $(".recordNumInfoSelector").hide();
     }
 
     getGridDefaultConfig () {
