@@ -1,4 +1,4 @@
-// LINT_TAG DDCF694F86D0B56383B2E3638093212B8245CAF09CB03BD7C5DB695E11464898
+// LINT_TAG 19FF37BF4199C4749BE510665B6067417B155DB1DB2BBD14330FE8F85D11436E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -104,6 +104,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.skipDupRowValidation = false;
         this.newData = {} ;
         this.warningMessageOk = null;
+        this.llSerialNumberChanged = false;
         this.llPartNumberChanged = false;
 
         $scope.$on( 'tip:logout', () => {
@@ -995,6 +996,13 @@ class TcDetailController extends TraceableConfigurationController {
                             this.tcDetailService.checkDupCount(rtn, rowdata, this);
                         });
                     }
+                }
+                if (this.llSerialNumberChanged) {
+                    this.tcDetailService.checkSnChars(rowdata, this).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llSerialNumberChanged = false;
                 }
                 if (this.llPartNumberChanged) {
                     this.tcDetailService.updateTraceByFields(rowdata).then(() => {
@@ -2253,7 +2261,7 @@ class TcDetailController extends TraceableConfigurationController {
                     for (let i = 0; i < data.length; i++) {
                         let lower = data[i];
                         if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                            let rowIndex = grid.getRowIndexByKey(lower);
+                            let rowIndex = grid.getRowIndexByKey(lower.id);
                             if (rowIndex != -1) {
                                 grid.editRow(rowIndex);
                                 grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
