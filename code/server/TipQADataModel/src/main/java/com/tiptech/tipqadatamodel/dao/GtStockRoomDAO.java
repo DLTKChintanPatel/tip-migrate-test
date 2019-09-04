@@ -9,10 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtStockRoomExt;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -32,6 +34,10 @@ public class GtStockRoomDAO extends BaseDAO {
     @Autowired
     
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    
+    private GtTypeDOA gtTypeDAO;
 
     public List<GtStockRoom> getStockRoom(List<String> businessUnits, GtStockRoomRequestDTO req) {
 
@@ -83,6 +89,16 @@ public class GtStockRoomDAO extends BaseDAO {
             cr.add(Restrictions.eq("businessUnit", busUnit));
             cr.add(Restrictions.in("gtype", gtypeList));
             List<AcGtAccess> response = cr.list();
+            List<String> buList = new ArrayList<>();
+            if(!isNull(response)){
+                buList.add(busUnit);
+                for(AcGtAccess acGtAccess : response){
+                    GtStockRoom stockRoom = getStockRoom(acGtAccess.getStockRoom(), "A", buList);
+                    GtType gtType = gtTypeDAO.getGtType(acGtAccess.getGtype(), buList);
+                    acGtAccess.setStockRoomDesc(stockRoom.getStockRoomDesc());
+                    acGtAccess.setGtTypeDesc(gtType.getGtypeDesc());
+                }
+            }
             return response;
         } else {
             return new ArrayList<>();

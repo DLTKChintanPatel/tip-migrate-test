@@ -8293,3 +8293,6 @@ ENTER_A_CODE=Please enter a code before continuing.
 PURCH_DETAIL = Purch Detail
 
 HOST_LAST_IMP_DATE = Host Last Import Date
+
+FIND_PERSONNEL_CLASS = Find Personnel Class
+FIND_PERSONNEL_TYPE = Find Personnel Type
