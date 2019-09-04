@@ -93,11 +93,11 @@ class GTMasterTestStationController extends GTMasterController {
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
                         this.gtMasterTestStationListGridData = this.domain.testStationData;
-                        if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
-                            this.useAsTestStation = true;
-                            // this.isUseAsTestStation = true;
-                            this.relationDataEdited = false;
-                        }
+                        // if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
+                        this.useAsTestStation = true;
+                        // this.isUseAsTestStation = true;
+                        this.relationDataEdited = false;
+                        // }
                     }
                 });
         }
@@ -133,8 +133,10 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     deleteTestStationData() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoTestStationWarningModal').modal('show');
+        if (this.currentTestStationSelectedRecord && this.currentTestStationSelectedRecord.businessUnit) {
+            this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            angular.element('#yesNoTestStationWarningModal').modal('show');
+        }
     }
 
     deleteTestStation() {
