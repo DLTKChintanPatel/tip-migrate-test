@@ -27,8 +27,10 @@
         <property name="revisedBy" type="string">
             <column name="REVISED_BY" length="20"/>
         </property>
-        <property name="content" type="clob">
-            <column name="CONTENT"/>
+        <property name="content" type="string">
+            <column name="CONTENT" length="2147483647">
+                <comment>underlying db field is a Clob in Oracle</comment>
+            </column>
         </property>
         <property name="dateRevised" type="timestamp">
             <column name="DATE_REVISED"/>
