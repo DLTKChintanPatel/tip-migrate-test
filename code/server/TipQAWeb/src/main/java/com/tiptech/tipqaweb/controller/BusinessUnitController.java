@@ -1,4 +1,4 @@
-// LINT_TAG 2E9FB4B05309A83A738C940C6218F7824EA157108C903832E4A2E021E83F6F39
+// LINT_TAG 771E112E2497B08783A2D2C1CEA8B3E4C2E63A4025B6DD29F2EDB00ABA73BDB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,10 +49,15 @@ public class BusinessUnitController {
     }
     
     @RequestMapping(value = "/saveOrUpdateBusinessUnit", method = RequestMethod.PUT)
-    public @ResponseBody SaveOrUpdateBusinessUnitRequestDTO getAllBusinessUnitList(@RequestBody SaveOrUpdateBusinessUnitRequestDTO request) {
+    public @ResponseBody SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(@RequestBody SaveOrUpdateBusinessUnitRequestDTO request) {
         SaveOrUpdateBusinessUnitRequestDTO response = null;
         try{
             response = businessUnitService.saveOrUpdateBusinessUnit(request);
+        } catch(NullPointerException n) {
+            logger.error(n.getMessage(), n);
+            response = new SaveOrUpdateBusinessUnitRequestDTO();
+            response.setMessage("NULL_POINTER_EXCEPTION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateBusinessUnitRequestDTO();
