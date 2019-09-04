@@ -1,4 +1,4 @@
-// LINT_TAG B0EC1AA8DDFAA5290CD9FBF5DC0FB04C8B3F86CBCA7C923072B3A37816FDE03
+// LINT_TAG 73B6621F875B2BB6DAE5329C4631D10EF778341DC843BC2C146D3F68E3FA1090
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,6 +89,8 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -238,6 +240,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private QIFService qifService;    
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -437,7 +442,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request) throws Exception {
+    public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
         Date now = dateUtils.getCurrentDBDate();
@@ -562,6 +567,22 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setIsInstTextRevised("F");
             
             request.setCritRecord(riCriteria);
+            
+            if(request.getCustomElement() != null) {
+                CustomElementCreateResponseDTO customElementSaveResponse = customDataCaptureService.createOrUpdateCustomElement(request.getCustomElement());
+                EnableCustomDataCaptureRequestDTO customDataCaptureRequestDTO = new EnableCustomDataCaptureRequestDTO();
+                customDataCaptureRequestDTO.setEnableDataCapture(false);
+                customDataCaptureRequestDTO.setModuleFk(riCriteria.getRiCriteriaPk());
+                customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
+                customDataCaptureRequestDTO.setModuleName("RIS");
+                customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
+                customDataCaptureRequestDTO.setScreenName("riSpecificCriteriaDetail");
+                customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
+            }
         }
         
         return request;   

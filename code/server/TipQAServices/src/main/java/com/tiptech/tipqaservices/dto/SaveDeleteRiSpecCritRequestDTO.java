@@ -1,4 +1,4 @@
-// LINT_TAG 62989609460C3B5818FF148979A86DA89F55DF470776F48C9BEEF50F949C43C9
+// LINT_TAG 638691F9581147D8B0F0B406B233D988CD0CCB38BB9FA6EAF95B62A3B71A33CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseDTO{
     private boolean isReactivating;
     private List<String> userAcceptedWarnings;
     private List<RiCritRequiredTools> requiredToolsList;
+    private CustomElementCreateRequestDTO customElement;
 
     public RiCriteria getCritRecord() {
         return critRecord;
@@ -87,5 +88,13 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseDTO{
 
     public void setRequiredToolsList(List<RiCritRequiredTools> requiredToolsList) {
         this.requiredToolsList = requiredToolsList;
+    }
+
+    public void setCustomElement(CustomElementCreateRequestDTO customElement) {
+        this.customElement = customElement;
+    }
+
+    public CustomElementCreateRequestDTO getCustomElement() {
+        return customElement;
     }
 }
