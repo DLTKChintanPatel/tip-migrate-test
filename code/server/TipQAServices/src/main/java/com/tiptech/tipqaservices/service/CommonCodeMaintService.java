@@ -1,4 +1,4 @@
-// LINT_TAG D43065F0AE3D1FD22111CB519B8F102A656B20AFD9A26A86135F9FAFEF21D72D
+// LINT_TAG 164E6E805D72F7D27F4364B71920BED8504ABA999B2E8236282CA524B34DA993
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -227,6 +228,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
@@ -326,6 +328,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
@@ -437,6 +440,7 @@ import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
@@ -894,6 +898,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GDllCodesDAO gDllCodesDAO;
+    
+    @Autowired
+    private SupplierProcessCapabilityDAO processCapabilityDAO;
     
     
     @Transactional
@@ -2216,21 +2223,17 @@ public class CommonCodeMaintService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STOCK_ROOM_CODE");
         } else {
+            GtStockRoomDTO dto = null;
             if(req.isIsNew()) {
                 gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
                         req.getBusinessUnit(), req.getStatus());
-                gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
+                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
             } else {
                 gtStockRoom.setStockRoomDesc(req.getStockRoomDesc());
-                gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
+                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
             }
-            GtStockRoomExt ext = new GtStockRoomExt(req.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), req.getBusinessUnit());
-            gtStockRoomDAO.saveOrUpdate(ext);
-            response.setStockRoom(gtStockRoom.getStockRoom());
-            response.setStockRoomDesc(gtStockRoom.getStockRoomDesc());
-            response.setEmpNumScanOnly(gtStockRoom.getEmpNumScanOnly());
-            response.setDateRevised(ext.getDateRevised());
-            response.setRevisedBy(ext.getRevisedBy());
+            PropertyHelper.copyProperties(dto, response);
+            response.setStatus(dto.getRStatus());
         }
         return response;
     }
@@ -5491,5 +5494,12 @@ public class CommonCodeMaintService {
         
         Boolean response = true;
         return response;        
+    }
+    
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(CapabilityCodesListRequestDTO req) {
+        CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
+        return response;
     }
 }

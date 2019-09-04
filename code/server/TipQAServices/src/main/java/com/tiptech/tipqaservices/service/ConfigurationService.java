@@ -1,4 +1,4 @@
-// LINT_TAG D6B544177FFFAE62002BA3538FC2A34AD2839F3763A33483060F2BEE938C68E5
+// LINT_TAG A5F0EE089CE86120F0E9C2F087B1EDE90FBE1A31EE9A5E720AD6AC4EA29B2522
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,7 +147,7 @@ public class ConfigurationService {
             if (isCapabilityCodeUsed)//if code is in use, send error that code is active                
             {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate capability code already active in the database.");
+                response.setMessage("CAPABILITY_CODE_DUPLICATE");
                 return response;
             } else if (wasBusinessCapabilityCreated) {//reaches if all are inactive, but code was created before by this business unit
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -165,6 +165,9 @@ public class ConfigurationService {
 
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
+        if(isSuccess){
+            response.setSrpCodeStatus(processCapabilityDAO.getCapabilityCode(capabilityCode.getStatusCode(), capabilityCode.getBusinessUnit()));
+        }
         return response;
     }
 
@@ -187,7 +190,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Capability code not found for current unit");
+        response.setMessage("CAPABILITY_CODE_NOT_FOUND");
         return response;
     }
 
@@ -204,7 +207,7 @@ public class ConfigurationService {
                 capabilityCode.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("CAPABILITY_CODE_BEING_USED");
                 return response;
             }
         } else {
@@ -216,6 +219,9 @@ public class ConfigurationService {
         capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
+        if(isSuccess && !request.isDoDeleteCode()){
+            response.setSrpCodeStatus(processCapabilityDAO.getCapabilityCode(capabilityCode.getStatusCode(), capabilityCode.getBusinessUnit()));
+        }
         return response;
     }
 
