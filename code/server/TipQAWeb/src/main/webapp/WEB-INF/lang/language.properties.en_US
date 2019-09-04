@@ -8309,3 +8309,4 @@ PURGE_SELECTED = Purge Selected
 PENDING = Pending
 SENT = Sent
 ERRORS = Errors
+REPROCESS_LINE_ITEM = Reprocess Line Item

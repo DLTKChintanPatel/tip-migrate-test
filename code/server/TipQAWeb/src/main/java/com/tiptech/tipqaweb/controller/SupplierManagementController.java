@@ -1,4 +1,4 @@
-// LINT_TAG 7087AF95AF73D2BF14752AFE000D635EB33D5B6707EE85C7B9632088D9F1D38C
+// LINT_TAG F7F536C025346FD43B3117CF9F1FDAC5D65959F6BA6FD57BBA23CA1641AB998C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,6 +403,22 @@ public class SupplierManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/reprocessPoLineItemRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
+        PurchasingDetailMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.reprocessPoLineItemRecords(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailMassUpdateResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
