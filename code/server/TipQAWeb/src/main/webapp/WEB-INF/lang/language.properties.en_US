@@ -8291,3 +8291,7 @@ GAGE_TOOL_NOT_COPIED = Business Units do not match, Gage and Tool access not cop
 COPY_WIZARD_FAILURE = Copy Wizard failed to complete successfully.
 ENTER_A_CODE=Please enter a code before continuing.
 PURCH_DETAIL = Purch Detail
+ENTER_CAPABILITY_CODE = Please enter a Capability Code
+CAPABILITY_CODE_BEING_USED = Capability code is being used. You can not delete it.
+CAPABILITY_CODE_NOT_FOUND = Capability code not found.
+CAPABILITY_CODE_DUPLICATE = Duplicate capability code already active in the database.
