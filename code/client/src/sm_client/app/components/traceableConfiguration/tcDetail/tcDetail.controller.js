@@ -1,4 +1,4 @@
-// LINT_TAG 15C51DAA5AB1EEBE69A869961F3CF1F07C3363A58D457922DA3FE45429CEBEE2
+// LINT_TAG DDCF694F86D0B56383B2E3638093212B8245CAF09CB03BD7C5DB695E11464898
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -837,6 +837,16 @@ class TcDetailController extends TraceableConfigurationController {
                             container.css('background-color', '#3693F8');
                         }
                     };
+                    col.editCellTemplate = (container, options) => {
+                        container.empty();
+                        $('<div style="z-index: 1000;"/>').dxTextBox({
+                            "inputAttr":      { 'style': 'text-transform: uppercase' },
+                            "value":          options.value,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value.toUpperCase());
+                            }
+                        }).appendTo(container);
+                    };
                 } else if (col.dataField == 'lotCode') {
                     col.cellTemplate = (container, options) => {
                         // container.append('<span style="color: white">');
@@ -935,16 +945,16 @@ class TcDetailController extends TraceableConfigurationController {
                 }
 
                 // if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
-                if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                    this.newData.data = angular.copy(e.newData);
-                    this.newData.rowId = angular.copy(e.oldData.id);
-                    // thisScope.e = e;
-                    this.tcDetailService.rowUpdating(e, this);
-                } else {
-                    if ( !e.oldData.isInserted ) {
-                        e.newData.isModified = true;
-                    }
-                }
+                // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                this.newData.data = angular.copy(e.newData);
+                this.newData.rowId = angular.copy(e.oldData.id);
+                // thisScope.e = e;
+                this.tcDetailService.rowUpdating(e, this);
+                // } else {
+                //     if ( !e.oldData.isInserted ) {
+                //         e.newData.isModified = true;
+                //     }
+                // }
                 // }
             }
             // if ( e.newData.llPartNumber ) {
@@ -1327,6 +1337,7 @@ class TcDetailController extends TraceableConfigurationController {
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
     changeState () {
+        this.reallyContinueWithoutSaving = true;
         this.continueWithoutSaving = true;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
@@ -1339,7 +1350,7 @@ class TcDetailController extends TraceableConfigurationController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                if ( !this.continueWithoutSaving ) {
+                if ( getGridInstance(this.tcLowerLevelGridContainer).hasEditData() && !this.continueWithoutSaving ) {
                     this.goingToStateWithoutSaving = super.getGoingToState();
                     event.preventDefault();
                     doLogout = false;
@@ -2933,7 +2944,9 @@ class TcDetailController extends TraceableConfigurationController {
             dataGrid.getSelectedRowsData()[0].isDeleted = true;
         }
         //angular.merge(this.rowDelta, theKey);
-        dataGrid.deleteRow(indices[0]);
+        dataGrid.saveEditData().then(() => {
+            dataGrid.deleteRow(indices[0]);
+        });
         // dataGrid.refresh();
         // dataGrid.saveEditData();
     }

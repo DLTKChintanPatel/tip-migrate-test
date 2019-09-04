@@ -1,4 +1,4 @@
-// LINT_TAG B860ACA957AA86916CDF62420338F1287880E096EE0DCEC6EB4CF7C36233EC42
+// LINT_TAG 9A6886757157DA90C09709C4324AC9A8E0CD0124D7280AC053CCA82EAA5032D2
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -97,7 +97,8 @@ class tcDetailService {
         let columns = [
             {
                 "type":         "buttons",
-                "buttons":      [ "edit" ],
+                "buttons":      [ ],
+                "visible":      false,
                 "visibleIndex": 0,
             },
             {
@@ -2014,8 +2015,10 @@ class tcDetailService {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
             }
 
-            e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
-            thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
+            if (e.newData.llPartNumber) {
+                e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+                thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
+            }
 
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
