@@ -1,5 +1,5 @@
 
-// LINT_TAG F8DE88C58271B99E3C57208AA867808D1C95EB85441D05AFAAB8E1BAB18B4588
+// LINT_TAG C7AFCBD70714DD904139F0C976DF0BD37E68FBAAC5CAF3BE1D62D7EA61EB31D7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -720,6 +720,51 @@ public class NotificationTemplateService {
                     today,
                     getNCEmailErrorTextHeader(ncRecord, templateDescription),
                     getNCEmailSuccessfulMessage(ncRecord, templateDescription),
+                    emailOptions);
+        }
+        return response;
+    }
+
+    public Boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, boolean sendToSupervisor) throws Exception {
+        Boolean response = false;
+        AcIds acIds = null;
+        if (sendToSupervisor) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getCaWhoResp(), caRecord.getBusinessUnit());
+            if(acIdsBums != null){
+                acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
+            }
+        } else {
+            acIds = businessUnitDAO.getAcIds(caRecord.getCaWhoResp());
+        }
+        response = writeEmailRecordForCa(caRecord, templateDescription, escalation, acIds);
+        return response;
+    }
+    
+    public Boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, AcIds acIds) throws Exception {
+        Boolean response = false;
+        if (caRecord != null && acIds != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default CA Escalation Template" : "Default CA Notification Template";
+            }
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(caRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(caRecord.getBusinessUnit());
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "CA", businessUnitList);
+            populateTemplateFieldsForCA(notificationTemplate, caRecord, emailOptions);
+
+            Date today = dateUtils.getCurrentDBDate();
+            List<String> toEmails = new ArrayList<>();
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+
+            response = sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
+                    getEmailSuccessfulMessage(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
                     emailOptions);
         }
         return response;

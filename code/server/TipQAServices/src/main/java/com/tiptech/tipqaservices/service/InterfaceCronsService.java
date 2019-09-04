@@ -1,4 +1,4 @@
-// LINT_TAG C93A3DE84D832641C9FCFBA148C24802A5F258B8B2596B98CFDE3DC2A6C54A3B
+// LINT_TAG 8F4974C0FC8A00145291930A60B040D74B1D6B8FAD635AD1E37C59DF26E8DBE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,17 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceCronsDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
@@ -20,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -69,6 +75,12 @@ public class InterfaceCronsService extends InterfaceERPService {
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
     
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
+    
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
 
@@ -102,7 +114,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             processAgentEscalationForNc(agentInfo);
             processAgentEscalationForNcTaskPlanning(agentInfo);
-    //        processAgentEscalationForCa(agentInfo);
+            processAgentEscalationForCa(agentInfo);
         
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
@@ -138,6 +150,54 @@ public class InterfaceCronsService extends InterfaceERPService {
                 break;
             case "WCL":
                 response = ncTypeHist.getEscOverdueWcl() != null ? ncTypeHist.getEscOverdueWcl() : 0;
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+    
+    private int getEscOverdueByCaStatus(CaTypeHist caTypeHist, String caStatus){
+        int response = 0;
+        switch (caStatus) {
+            case "NEW":
+                response = caTypeHist.getEscOverdueNew() != null ? caTypeHist.getEscOverdueNew() : 0;
+                break;
+            case "WCA":
+                response = caTypeHist.getEscOverdueWca() != null ? caTypeHist.getEscOverdueWca() : 0;
+                break;
+            case "WA":
+                response = caTypeHist.getEscOverdueWa() != null ? caTypeHist.getEscOverdueWa() : 0;
+                break;
+            case "WFL":
+                response = caTypeHist.getEscOverdueWfl() != null ? caTypeHist.getEscOverdueWfl() : 0;
+                break;
+            case "WCL":
+                response = caTypeHist.getEscOverdueWcl() != null ? caTypeHist.getEscOverdueWcl() : 0;
+                break;
+            default:
+                break;
+        }
+        return response;
+    }
+    
+    private int getEscNotifyByCaStatus(CaTypeHist caTypeHist, String caStatus){
+        int response = 0;
+        switch(caStatus){
+            case "NEW":
+                response = caTypeHist.getEscNotifyNew()  != null ? caTypeHist.getEscNotifyNew() : 0;
+                break;
+            case "WCA":
+                response = caTypeHist.getEscNotifyWca() != null ? caTypeHist.getEscNotifyWca() : 0;
+                break;
+            case "WA":
+                response = caTypeHist.getEscNotifyWa() != null ? caTypeHist.getEscNotifyWa() : 0;
+                break;
+            case "WFL":
+                response = caTypeHist.getEscNotifyWfl() != null ? caTypeHist.getEscNotifyWfl() : 0;
+                break;
+            case "WCL":
+                response = caTypeHist.getEscNotifyWcl() != null ? caTypeHist.getEscNotifyWcl() : 0;
                 break;
             default:
                 break;
@@ -262,46 +322,58 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
     }
     
-    /*private void processAgentEscalationForCa (AgentInfoDTO agentInfo, List<String> ncStatusList) throws Exception{
-        for(String ncStatus : ncStatusList){
-            List<ProcessAgentEscalationNcDTO> nonconformList = nonconformanceGeneralDAO.getNonconformanceList(ncStatus, agentInfo.getBusinessUnit());
+    private void processAgentEscalationForCa (AgentInfoDTO agentInfo) throws Exception{
+        List<String> caStatusList = new ArrayList<>();
+        caStatusList.add("NEW");
+        caStatusList.add("WCA");
+        caStatusList.add("WA");
+        caStatusList.add("WFL");
+        caStatusList.add("WCL");
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+        
+        for(String caStatus : caStatusList){
+            List<ProcessAgentEscalationCaDTO> correctiveList = correctiveActionDAO.getCorrectList(caStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
 
-            if(nonconformList != null && nonconformList.size() > 0){
-                  for(ProcessAgentEscalationNcDTO record : nonconformList){
-                    Nonconform nonconformRecord = nonconformanceGeneralDAO.getNonconformanceByPk(record.getNonconformPk());
-                    NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev(), record.getBusinessUnit());
-                    if(ncTypeHist.getNcTypeExtHist() == null) {
-                        ncTypeHist.setNcTypeExtHist(new NcTypeExtHist());
+            if(correctiveList != null && correctiveList.size() > 0){
+                  for(ProcessAgentEscalationCaDTO record : correctiveList){
+                    Correct correctRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
+                    CaTypeHist caTypeHist = caTypeDAO.getCaTypeHist(correctRecord.getCaType(), correctRecord.getTypeRev(), buList);
+                    if(caTypeHist == null){
+                       caTypeHist = new CaTypeHist(); 
                     }
-                    Date compareDateWarnUser = dateUtils.addDay(currentDate, ncTypeHist.getEscNotifyNew() != null ? ncTypeHist.getEscNotifyNew() : 0);
+                    if(caTypeHist.getCaTypeExt()== null) {
+                        caTypeHist.setCaTypeExt(new CaTypeExtHist());
+                    }
+                    Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByCaStatus(caTypeHist, caStatus));
                     if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
-                        Nonconform ncEscalationRecord = nonconformanceGeneralDAO.getNcEscalationRecord(record.getNcnumber(), record.getNcStatus(), record.getBusinessUnit());
-                        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByNcStatus(ncTypeHist, ncStatus));
-                        if(ncEscalationRecord != null){
-                            if (ncEscalationRecord.getNextEscDate() != null && ncEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
+                        Correct caEscalationRecord = correctiveActionDAO.getCaEsacalationRecord(record.getCanumber(), record.getCaStatus(), record.getBusinessUnit());
+                        Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByCaStatus(caTypeHist, caStatus));
+                        if(caEscalationRecord != null){
+                            if (caEscalationRecord.getNextEscDate() != null && caEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
+                                String templateDescription = caTypeHist.getCaTypeExt().getNotiTempltEscalation();
                                 try {
-                                    Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true);
+                                    Boolean sendSuccess = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, true, true);
                                     if(sendSuccess){
-                                        nonconformRecord.setNextEscDate(dateEscalationDue);
-                                        AcIds acIds = businessUnitDAO.getAcIds(businessUnitDAO.getAcIdsBum(nonconformRecord.getNcWhoResp(), nonconformRecord.getBusinessUnit()).getSupervisor());
-                                        nonconformRecord.setLastEscLoginid(acIds.getLoginid());
-                                        nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
-                                        nonconformanceDAO.updateNonconformance(nonconformRecord);
+                                        correctRecord.setNextEscDate(dateEscalationDue);
+                                        AcIds acIds = businessUnitDAO.getAcIds(businessUnitDAO.getAcIdsBum(correctRecord.getCaWhoResp(), correctRecord.getBusinessUnit()).getSupervisor());
+                                        correctRecord.setLastEscLoginid(acIds.getLoginid());
+                                        correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                        correctiveActionDAO.updateCaRecord(correctRecord);
                                     }
                                 } catch (Exception ex) {
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                 }
                             }
                         } else{
-                            String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltWarnUser();
+                            String templateDescription = caTypeHist.getCaTypeExt().getNotiTempltWarnUser();
                             try {
-                                Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, false); 
+                                Boolean sendSuccess = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, true, false); 
                                 if(sendSuccess){
-                                    nonconformRecord.setNextEscDate(dateEscalationDue);
-                                    nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
-                                    nonconformanceDAO.updateNonconformance(nonconformRecord);
+                                    correctRecord.setNextEscDate(dateEscalationDue);
+                                    correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                    correctiveActionDAO.updateCaRecord(correctRecord);
                                 }
                             } catch (Exception ex) {
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
@@ -311,5 +383,5 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
-    }*/
+    }
 }
