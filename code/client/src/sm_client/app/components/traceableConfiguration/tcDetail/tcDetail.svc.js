@@ -1,4 +1,4 @@
-// LINT_TAG E71E18B64E6C239AAAC83144AC6EC04D6117093662E6E4B840B2F842D310EE42
+// LINT_TAG B860ACA957AA86916CDF62420338F1287880E096EE0DCEC6EB4CF7C36233EC42
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -95,6 +95,11 @@ class tcDetailService {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let columns = [
+            {
+                "type":         "buttons",
+                "buttons":      [ "edit" ],
+                "visibleIndex": 0,
+            },
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
@@ -2266,7 +2271,14 @@ class tcDetailService {
                     let rows = [];
                     thisScope.mapSource._store._array.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
-                            rows.push( element );
+                            let row = angular.copy(element);
+                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                            row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                            rows.push(row);
                         }
                     }, this );
                     //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.

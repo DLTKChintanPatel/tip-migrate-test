@@ -1,4 +1,4 @@
-// LINT_TAG 66920148DFDDF89CA89C158B52A7B6B687640DCE38019CEB32D08034DC56D46D
+// LINT_TAG F29381E27CBF715682102BBC35D4B2A83D0ED8BD622EC17BCD9C9D628B428462
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class TmSkillLevelDetailController extends TmSkillLevelController {
     constructor(tmSkillLevelDetailService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmSkillLevelDetail', dataService, tmskillleveldomain,tmSkillLevelDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('tmSkillLevelDetail', dataService, tmskillleveldomain, tmSkillLevelDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -20,8 +20,6 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
         this.firstReceiptHistoryListGridContainer = this.enums.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER;
         this.firstReceiptHistoryListGenericName = this.enums.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME;
         this.firstReceiptHistoryList = [];
-
-
 
         $scope.$on( 'tip:logout', () => {
             $log.info("tmSkillLevelDetail tip:logout");
@@ -50,7 +48,7 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
     }
 
     initAttachmentBars () {
-        this.commentAttachmentSetting ={
+        this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillLevelViewOnly(),
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -60,42 +58,43 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.commentAttachmentSetting );
     }
 
     loadCommentData () {
-        $('#commentsText').attr('contenteditable',!this.isTmSkillLevelViewOnly());
-        this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-        if(this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0){
-            let memoRequestDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
-            };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.dataService.getMemo( memoRequestDto )
-                    .then( data => {
-                        $("#commentsText").html(data.data.memoHtml);
-                    } );
+        $('#commentsText').attr('contenteditable', !this.isTmSkillLevelViewOnly());
+        if (this.domain && this.domain.selectedListRow) {
+            this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
+                let memoRequestDto = {
+                    "moduleType":   "G",
+                    "rStatus":      "A",
+                    "mtsn":         this.domain.selectedListRow.skillLevelMtsn,
+                    "businessUnit": this.domain.selectedListRow.businessUnit
+                };
+                if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+                    this.dataService.getMemo( memoRequestDto )
+                        .then( data => {
+                            $("#commentsText").html(data.data.memoHtml);
+                        } );
+                } else {
+                    $("#commentsText").html("");
+                }
             } else {
                 $("#commentsText").html("");
             }
         }
-        else{
-            $("#commentsText").html("");
-        }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp){
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isAttachmentModified = "T";
         this.dataModified();
     }
 
-    commentsChanged(){
+    commentsChanged() {
         this.domain.selectedListRow.isCommentTextRevised = "T";
         this.domain.selectedListRow.commentText = this.commentsText;
         this.dataModified();
@@ -112,22 +111,20 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
         }
     }
 
-    loadData(){
-        if(this.domain.selectedListRow){
-            this.dateModified = this.domain.selectedListRow.dateModified? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : null;
+    loadData() {
+        if (this.domain.selectedListRow) {
+            this.dateModified = this.domain.selectedListRow.dateModified ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : null;
         }
         this.loadCommentData();
     }
 
-    openAuditTrail(){
+    openAuditTrail() {
         this.scope.$emit("OPEN_AUDIT_TRAIL");
     }
 
     cleanup ( eventType, event ) {
         // return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-
-    
 }
 
 export default TmSkillLevelDetailController;

@@ -1,11 +1,11 @@
-// LINT_TAG 92B0B3E939C20F85DF5DB1B06B154CB0892F005A3FC924A8DF4143BFC07E3966
+// LINT_TAG 6EB997D4D3FCC6151E233C0126329FCA2B59E6C9C7AFDF4DD81D279978BC8FAB
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 
 class businessUnitDeltekInterfaceController extends BusinessUnitSetupController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitDeltekInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitDeltekInterface', dataService, businessUnitSetupDomain, businessUnitDeltekInterfaceService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitDeltekInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitDeltekInterface', dataService, businessUnitSetupDomain, businessUnitDeltekInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;

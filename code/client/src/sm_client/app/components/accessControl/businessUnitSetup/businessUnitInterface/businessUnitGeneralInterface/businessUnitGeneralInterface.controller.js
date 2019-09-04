@@ -1,26 +1,11 @@
-// LINT_TAG A76B493B64857E5D4F7DD5439381A30A67E616B5C93D86E938A24469B9A9C7ED
-"use strict";
-import BusinessUnitSetupController from "../../businessUnitSetup.controller";
-import { openSecurityGroupFindForm } from "../../../../common/securityGroupFindForm/securityGroupFindForm.controller";
+// LINT_TAG A767D64F2E7A859F54F464A0DDB44D8520B557282B64250FE9951E77B8BF2D9A
+'use strict';
+import BusinessUnitSetupController from '../../businessUnitSetup.controller';
+import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
-    constructor(dataService,
-        businessUnitSetupDomain,
-        businessUnitGeneralInterfaceService,
-        $state,
-        $stateParams,
-        $q,
-        $scope,
-        $timeout) {
-        super("businessUnitGeneralInterface",
-            dataService,
-            businessUnitSetupDomain,
-            businessUnitGeneralInterfaceService,
-            $state,
-            $stateParams,
-            $q,
-            $scope,
-            $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
