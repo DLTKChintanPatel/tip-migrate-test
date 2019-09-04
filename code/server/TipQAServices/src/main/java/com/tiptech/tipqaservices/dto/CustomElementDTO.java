@@ -1,4 +1,4 @@
-// LINT_TAG D3044159E16BA3DF8446D8821CC04BA32C69828114D4EBA6F66299891FBF60D8
+// LINT_TAG 54B6F688142167D748CEBA96BFC507AAB6796E80F5C1C8E692F2875C3010C6B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,9 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToSN;
     private String dataCaptureLevel;
     private String carryForwardData;
+    private String machineCapable;
+    private String machineDataRetrievalMethod;
+    private String machineDataDeviceId;
     
     public long getElementId() {
         return elementId;
@@ -243,6 +246,30 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setCarryForwardData(String carryForwardData) {
         this.carryForwardData = carryForwardData;
+    }
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
     }
 
     @Override

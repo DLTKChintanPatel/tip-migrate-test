@@ -1,4 +1,4 @@
-// LINT_TAG F1049855AE310CD833DEF50EC39145DDD01572AA331A1E17724FAFC3A72FF69E
+// LINT_TAG AE0CD9DA3DED7F5F432C5E66BEB312AD875765556BAA7166D3D2D037D2DE566B
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -50,6 +50,9 @@ public class GUiElements  extends DomainBase {
      private String appliesToGT;
      private String dataCaptureLevel;
      private String carryForwardData;
+     private String machineCapable;
+     private String machineDataRetrievalMethod;
+     private String machineDataDeviceId;
      
     public GUiElements() {
         super();
@@ -257,6 +260,30 @@ public class GUiElements  extends DomainBase {
         this.carryForwardData = carryForwardData;
     }
 
+    public String getMachineCapable() {
+        return machineCapable == null ? "F" : machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod == null ? "S" : machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
+    }
+
     @Override
     public String toString() {
         String attr;
@@ -265,7 +292,7 @@ public class GUiElements  extends DomainBase {
          } catch (SQLException ex) {
              attr = "Exception Occured:" + ex.getMessage();
          }
-        return "GUiElements{" + "GUiElementsPk=" + GUiElementsPk + ", elementId=" + elementId + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attr + ", revision=" + revision + ", RStatus=" + RStatus + ", mruCapable=" + mruCapable + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNC=" + appliesToNC + ", appliesToCH=" + appliesToCH + ", appliesToRI=" + appliesToRI + ", appliesToIP=" + appliesToIP + ", appliesToCA=" + appliesToCA + ", appliesToAM=" + appliesToAM + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", dataCaptureLevel=" + dataCaptureLevel + '}';
+        return "GUiElements{" + "GUiElementsPk=" + GUiElementsPk + ", elementId=" + elementId + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attr + ", revision=" + revision + ", RStatus=" + RStatus + ", mruCapable=" + mruCapable + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNC=" + appliesToNC + ", appliesToCH=" + appliesToCH + ", appliesToRI=" + appliesToRI + ", appliesToIP=" + appliesToIP + ", appliesToCA=" + appliesToCA + ", appliesToAM=" + appliesToAM + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", dataCaptureLevel=" + dataCaptureLevel + ", machineCapable=" + machineCapable + ", machineDataRetrievalMethod=" + machineDataRetrievalMethod +", machineDataDeviceId=" + machineDataDeviceId + '}';
     }
     
     
