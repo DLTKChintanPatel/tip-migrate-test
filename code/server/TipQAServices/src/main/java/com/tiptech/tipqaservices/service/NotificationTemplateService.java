@@ -1,5 +1,5 @@
 
-// LINT_TAG 26A158D9E0A289C17D91508E02EF7D88F44CD53FD9F4901914CF5C5596217F6D
+// LINT_TAG F8DE88C58271B99E3C57208AA867808D1C95EB85441D05AFAAB8E1BAB18B4588
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -615,6 +616,77 @@ public class NotificationTemplateService {
         }
         return text;
     }
+       
+     public void writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation) throws Exception {
+        if (dmRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification Template";
+            }
+            
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(dmRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(dmRecord.getBusinessUnit());
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "DM", businessUnitList);
+            populateTemplateFieldsForDM(notificationTemplate, dmRecord, emailOptions);
+
+            AcIds acIds = businessUnitDAO.getAcIds(dmRecord.getWhoResp());
+            Date today = dateUtils.getCurrentDBDate();
+            List<String> toEmails = new ArrayList<>();
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+
+            sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                    getEmailSuccessfulMessage(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                    emailOptions);
+        }
+    }
+     
+     public void populateTemplateFieldsForDM(GNotificationTemplate template, DmDocument dmRecord, TEmailOptions emailOptions) {
+        template.setContentText(populateFieldsForDM(template.getContentText(), dmRecord, false, emailOptions));
+        template.setSubject(populateFieldsForDM(template.getSubject(), dmRecord, true, emailOptions));
+        // to handle default notifications
+        if("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+     
+      public String populateFieldsForDM(String text, DmDocument dmRecord, boolean forSubject, TEmailOptions emailOptions) {
+       if(text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
+                String recordLink = " <baseUrl>?state=app.documentmanagement.dmprocess.dmlist&dmsn=<dmsn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<dmsn>", String.valueOf(dmRecord.getDmsn()));
+                recordLink = recordLink.replace("<businessUnit>",dmRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
+            }
+        }
+        text = text.replace(generateKeyForFields("DM Number"), String.valueOf(dmRecord.getDmsn()));
+        text = text.replace(generateKeyForFields("DM Type"), dmRecord.getDmTypeCode());
+        text = text.replace(generateKeyForFields("DM Status"), dmRecord.getDmStatus());
+        text = text.replace(generateKeyForFields("DM Title"), sanitizeString(dmRecord.getDocTitle()));
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DMSN"), String.valueOf(dmRecord.getDmsn()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+            text = text.replace(generateKeyForFields("DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(dmRecord.getWhoResp()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_MODIFIED"), getDateString(dmRecord.getDateModified()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.BUSINESS_UNIT"), dmRecord.getBusinessUnit());
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
+            text = text.replace(generateKeyForFields("DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(dmRecord.getOwner()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+        }
+        return text;
+    }
 
     public Boolean writeEmailRecordForNcTaskPlanning(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor, String ncTaskPlanAssignTo) throws Exception {
         Boolean response = false;
@@ -652,6 +724,4 @@ public class NotificationTemplateService {
         }
         return response;
     }
-
-       
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 16A6C60DE3A263E8B0461F3BDBEF1E1449A7185F7D3C7B61480C05437B67302
+// LINT_TAG A3B2A073CFE4F1DFAE1034B61835E2664617F546D8BA8D7EEE2F757331C6F84C
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
