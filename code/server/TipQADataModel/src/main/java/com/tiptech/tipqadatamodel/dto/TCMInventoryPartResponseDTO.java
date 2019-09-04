@@ -1,4 +1,4 @@
-// LINT_TAG F80663F71E39D2840A635425167419F4C39F059A78345301AB52EE4C443F177D
+// LINT_TAG 2C36394DD8067A117954BF6950E519B9B0D42074BD44598753239767B2DC01DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     @JsonProperty
     private String mslLevel;
     private long shelfLifeDaysWip;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
 
     public TCMInventoryPartResponseDTO() {
     }
@@ -133,5 +135,21 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
 
     public void setShelfLifeDaysWip(long shelfLifeDaysWip) {
         this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }

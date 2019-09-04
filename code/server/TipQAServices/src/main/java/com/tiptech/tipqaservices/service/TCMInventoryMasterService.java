@@ -1,4 +1,4 @@
-// LINT_TAG 91599AF1EBBAF822F834376111450A936C152B04B9CACED775AE705A6F7EB71E
+// LINT_TAG 292A98A429819D3C1B99D824FEBD9F5F83F8CCB0650589A7342FBD58FD52FF9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -576,12 +576,12 @@ public class TCMInventoryMasterService {
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT)");
 
-        sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
+        sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
                 .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE)");
 
-        sql.add("INNER JOIN TCM_INV_STAT ON (")
+        sql.add("LEFT JOIN TCM_INV_STAT ON (")
                 .add("TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS")
                 .add("AND")
                 .add("TCM_INV_STAT.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
@@ -757,10 +757,13 @@ public class TCMInventoryMasterService {
         label.setPartNumber(materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        Date date = materialLabelInfo.getExpiresAt();
-        date.setTime(86340000);
-        String expirationDate = df.format(date);
-        label.setExpirationDate(expirationDate);
+        if (materialLabelInfo.getExpiresAt() != null){
+            Date date = materialLabelInfo.getExpiresAt();
+            date.setTime(86340000);
+            String expirationDate = df.format(date);
+            label.setExpirationDate(expirationDate);
+        }
+
         df = new SimpleDateFormat("MM/dd/yyyy");
         String dateOfInventory = df.format(materialLabelInfo.getInAt());
         label.setDateOfInventory(dateOfInventory);

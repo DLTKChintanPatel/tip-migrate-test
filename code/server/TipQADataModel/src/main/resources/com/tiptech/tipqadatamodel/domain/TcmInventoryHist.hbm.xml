@@ -100,6 +100,46 @@
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50"/>
         </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="partBuyer" type="string">
+            <column length="12" name="PART_BUYER">
+                <comment>Buyer: The Buyer of the part (brought over from the host system if interfaced).</comment>
+            </column>
+        </property>
+        <property name="partPlanner" type="string">
+            <column length="12" name="PART_PLANNER">
+                <comment>Planner: The ID of the person assigned to generate/oversee the planning for a part.</comment>
+            </column>
+        </property>
+        <property name="roomLifeMinutes" type="java.lang.Long">
+            <column name="ROOM_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="requalificationLimit" type="java.lang.Long">
+            <column name="REQUALIFICATION_LIMIT" precision="10" scale="0"/>
+        </property>
+        <property name="mslLevel" type="string">
+            <column length="2" name="MSL_LEVEL" not-null="true"/>
+        </property>
+        <property name="msdsNumber" type="string">
+            <column length="10" name="MSDS_NUMBER"/>
+        </property>
+        <property name="shelfLifeDaysWip" type="java.lang.Long">
+            <column name="SHELF_LIFE_DAYS_WIP" precision="10" scale="0"/>
+        </property>
+        <property name="shelfLifeWarningDays" type="java.lang.Long">
+            <column name="SHELF_LIFE_WARNING_DAYS" precision="10" scale="0"/>
+        </property>
+        <property name="roomLifeWarningMinutes" type="java.lang.Long">
+            <column name="ROOM_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="coolerLifeMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="coolerLifeWarningMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>
 
