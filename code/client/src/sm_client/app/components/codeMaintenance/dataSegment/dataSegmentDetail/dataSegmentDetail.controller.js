@@ -1,4 +1,4 @@
-// LINT_TAG 857B00B08FB93614883F543541A37D19E71D9ED98F270C4919A963223818B9A2
+// LINT_TAG DAA0DBA73CBBAE3843106F548141D7575C826DE5FA3D85AE34155CEF6DBB1953
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1269,10 +1269,10 @@ class DataSegmentDetailController extends DataSegmentController {
         var highestIdentifier = 0;
         if (gridData && gridData.length > 0) {
             gridData.sort((a, b)=>{
-                if (a.identifier < b.identifer) {
+                if (Number(a.identifier.substring(2)) < Number(b.identifier.substring(2))) {
                     return -1;
                 }
-                if (a.identifier > b.identifier) {
+                if (Number(a.identifier.substring(2)) > Number(b.identifier.substring(2))) {
                     return 1;
                 }
                 return 0;

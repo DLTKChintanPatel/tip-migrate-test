@@ -1,4 +1,4 @@
-// LINT_TAG C591136EC78C17ED2025B42C3CB4C5DDD4F6CDF42E5DCABFC0BD9F6DA3480C4B
+// LINT_TAG 9E08D9F300496AE93A7EB7C6F527B91CC7EB003B5582E8AF5E0F19AB81E6FE06
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -470,7 +470,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
+            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
 
         return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
