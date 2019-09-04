@@ -4284,6 +4284,8 @@ class AppController extends ComponentController {
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
+            this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
+            this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom);
             this.updatePwAdminForGt();
