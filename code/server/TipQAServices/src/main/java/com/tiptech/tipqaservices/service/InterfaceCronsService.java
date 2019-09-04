@@ -1,4 +1,4 @@
-// LINT_TAG AEF80FE60D4884DA9D19927889DEBCF945DFDACB20D61EF8303310C926022D70
+// LINT_TAG 7C7B9774AC85619694C3D039BAC51F3F972812D4FFD7FB96486D98357839CEBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 
@@ -96,6 +97,11 @@ public class InterfaceCronsService extends InterfaceERPService {
         req.setProcessType(EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON);
         if ("trbPrevious".equals(tSrMonthlyResultOptions.monthBtns)) {
             req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS);
+            Calendar c = Calendar.getInstance();
+            int month = c.get(Calendar.MONTH) == 0 ? 12 : c.get(Calendar.MONTH); //month is zero indexed
+            int year = c.get(Calendar.MONTH) == 0 ? c.get(Calendar.YEAR) - 1 :  c.get(Calendar.YEAR);
+            req.setRatingMonth(Integer.toString(month));
+            req.setRatingYear(Integer.toString(year));
         }
         else if ("trbSpecific".equals(tSrMonthlyResultOptions.monthBtns)) {
             req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.SPECIFIC);
@@ -134,6 +140,28 @@ public class InterfaceCronsService extends InterfaceERPService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SR Monthly Result");
+        }
+
+        return response;
+    }
+    
+    @Override
+    Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "DPM";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentDpmResult(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Ri Routings");
         }
 
         return response;

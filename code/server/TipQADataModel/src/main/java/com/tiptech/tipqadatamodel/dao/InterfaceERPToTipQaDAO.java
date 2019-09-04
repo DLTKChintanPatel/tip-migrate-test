@@ -1,4 +1,4 @@
-// LINT_TAG 179D2B19A81971CF10524528B19A87170413FC7D1014109A97F238066374A9B3
+// LINT_TAG 85955673A17754CEBF1BAABE719B2A69FCAAB363030726674B6D136388598DCD
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -17,7 +17,7 @@ import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
 
-public class InterfaceERPToTipQaDAO {
+public class InterfaceERPToTipQaDAO extends BaseDAO{
 
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);

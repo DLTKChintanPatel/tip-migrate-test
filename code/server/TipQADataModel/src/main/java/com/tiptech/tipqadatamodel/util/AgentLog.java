@@ -1,4 +1,4 @@
-// LINT_TAG B227F1C2D51782A86826F9D1A831FC21074050844D9E23E3B28246F355C0552F
+// LINT_TAG EFC071F3C3C32424253E6744C4C31FF4481905DDD2653B111588A9A5E854B828
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,9 @@ public class AgentLog {
                     break;
                 case SR_MONTHLY_RESULT:
                     logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().gettSrMonthlyResultOptions().errorLoggingName);
+                    break;
+                case DPM_RESULTS:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().getDpmResultOptions().errorLoggingName);
                     break;
                 default: break;
             }
