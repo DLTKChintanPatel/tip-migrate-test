@@ -1,4 +1,4 @@
-// LINT_TAG 1C076936F99F5BB51E16EFD7FD2C2AB23A8205C3556340597E6CF73AB11E4902
+// LINT_TAG F969D1C492BAC85BD9B649F14E03BCE58F69D1D2505589E01D2C21868284B182
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -115,7 +115,9 @@ class agentLogController extends businessUnitRiRoutings {
                 .then(result => result.data)
                 .then(data => {
                     this.showWarningMessage(data.message);
-                    this.refreshLogs();
+                    if (data.messageType == 'INFO') {
+                        this.domain.agentData.agentStatus = 'RunOnce';
+                    }
                 });
         }
     }
