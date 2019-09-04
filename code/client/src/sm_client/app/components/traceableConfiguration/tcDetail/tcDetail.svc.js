@@ -1,4 +1,4 @@
-// LINT_TAG 9A6886757157DA90C09709C4324AC9A8E0CD0124D7280AC053CCA82EAA5032D2
+// LINT_TAG B5AF3E21D8832228D4B1FA9E602EEEA2A7633EF2749BBF6B278FB1127B1A2EE6
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1762,6 +1762,44 @@ class tcDetailService {
         }
     }
 
+    checkSnChars (row, thisScope) {
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T';
+        let promise;
+        if (row.llPartNumber) {
+            let params = {
+                "partNumber":   row.llPartNumber,
+                "businessUnit": row.businessUnit ? row.businessUnit : this.dataService.getUser().getUserData().businessUnit
+            };
+            promise = this.dataService.getItemMaster(params, true).then(data => {
+                if (!data.data.message && data.data.itemMaster) {
+                    activateSnSpecialChars = activateSnSpecialChars && data.data.itemMaster.allowSnSpecialChars != 'T';
+                }
+            });
+        } else {
+            promise = thisScope.$q.resolve([]);
+        }
+        return promise.then(() => {
+            if (activateSnSpecialChars) {
+                let regExp = thisScope.regexFromCommaList(businessUnitObj.specialCharacters);
+                if (regExp.test(row.llSerialNumber)) {
+                    thisScope.warningMessageOk = () => {
+                        thisScope.warningMessageOk = null;
+                        let grid = getGridInstance(thisScope.tcLowerLevelGridContainer);
+                        let rowIndex = grid.getRowIndexByKey(row.id);
+                        if (rowIndex != -1) {
+                            grid.editRow(rowIndex);
+                            grid.focus(grid.getCellElement(rowIndex, 'llSerialNumber'));
+                        }
+                    };
+                    let warntext = thisScope.vari[0].INVALID_SPECIAL_CHARS_IN_SN;
+                    thisScope.warningMessage = warntext.replace( "%1%", businessUnitObj.specialCharacters );
+                    angular.element('#warningMessageTcDetail').modal('show');
+                }
+            }
+        });
+    }
+
     updateTraceByFields (row) {
         if (row.llPartNumber) {
             let params = {
@@ -2013,6 +2051,11 @@ class tcDetailService {
             }
             if ( e.newData.traceByShelfLife === undefined ) {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
+            }
+
+            if (e.newData.llSerialNumber) {
+                e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+                thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
             }
 
             if (e.newData.llPartNumber) {
