@@ -1,11 +1,12 @@
-// LINT_TAG A36869E4DC6AC323FE35CF1783F3FF4EEB8C6B3B9A7BC2757DBD6E3F79B2FC7D
+// LINT_TAG BFA7AE444736A771B8BA55E7D42762055FB3933684F32B5459E1E1B1ECFBDC05
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import lodash from 'lodash';
 class agentLogController extends configurationInterface {
-    constructor(agentLogService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(agentLogService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $interval) {
         super('agentLog', dataService, configurationInterfacedomain, agentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
@@ -26,6 +27,32 @@ class agentLogController extends configurationInterface {
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
+    }
+    refreshLogs() {
+        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
+            return o.agentLogDetailId;
+        }));
+
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "serviceType":   this.queryData.mrpType,
+            "processType":   this.queryData.interfaceType,
+            "agentType":     this.queryData.agentType,
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "lastLogId":     lastLogId
+        };
+
+        this.dataService.getAgentLogUpdates(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
+                }
+            });
     }
 
     getGridConfigs(self) {
@@ -107,20 +134,18 @@ class agentLogController extends configurationInterface {
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
-                "mrpType":      this.queryData.mrpType,
-                "agentType":    this.queryData.agentType,
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
                 "interfaceType": this.queryData.interfaceType,
-                "businessUnit": this.queryData.businessUnit
+                "businessUnit":  this.queryData.businessUnit
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    if (data.messageType == 'ERROR' && data.message) {
-                        // this.showWarningMessage(data2.message);
-                    } else {
-                        //todo: update log
+                    this.showWarningMessage(data.message);
+                    if (data.messageType == 'INFO') {
+                        this.domain.agentData.agentStatus = 'RunOnce';
                     }
-                    this.getAgentLog();
                 });
         }
     }

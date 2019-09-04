@@ -1,4 +1,4 @@
-// LINT_TAG F47483066DF43E5B892D4E70A7E03C1130B0FF4441FB02ABCB63B873A2672B6C
+// LINT_TAG 6CA7EA2304369304572CDFFFD8CD07E892D55BD56389391BD92A830F095076F2
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -17,7 +17,18 @@ class ChIdentificationController extends ComplaintHandlingController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-        this.chsn = $stateParams.chsn;
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("chsn")) {
+            let chsn = url.searchParams.get("chsn");
+            if (chsn) {
+                this.chsn = chsn;
+            }
+        } else {
+            this.chsn = $stateParams.chsn;
+        }
+
         this.userData = this.dataService.getUser().getUserData();
         this.chPwAdmin = this.domain.getPwadmin();
         this.chIdentificationService = chIdentificationService;

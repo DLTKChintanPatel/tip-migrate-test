@@ -1,4 +1,4 @@
-// LINT_TAG F746FE57AF7D4324F72BFB576043DB3441A786A01177FB431FF3287D4C90244
+// LINT_TAG D8B24CF605EFFA798C11C08D4F685048EB1B52507F264DA7AB13CFB667110F63
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -9,8 +9,8 @@ import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCo
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
-import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller'
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
+import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -25,11 +25,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
 
         var self = this;
-
-
 
         $scope.$on('tip:logout', () => {
             $log.info("itemMasterPartNumber tip:logout");
@@ -58,7 +56,6 @@ class ItemMasterPartNumber extends ItemMasterController {
             setTimeout(function () {
                 $("#partNumber").focus();
             }, 300);
-
         });
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function (event, arg) {
@@ -66,33 +63,32 @@ class ItemMasterPartNumber extends ItemMasterController {
             self.loadDataOnScreen();
         });
 
-        this.mslLevelArray = ['', '1', '2', '3', '3a', '4', '5', '5a', '6'];
+        this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
 
-        this.itemmasterdomain.createNewDisable = false
-        this.itemmasterdomain.deleteDisable = false
+        this.itemmasterdomain.createNewDisable = false;
+        this.itemmasterdomain.deleteDisable = false;
 
-        this.isDataModified = false
+        this.isDataModified = false;
         this.loadDataOnScreen();
         this.getSnSetUp();
-
     }
 
     loadDataOnScreen() {
         let self = this;
         this.dataLoading = true;
         this.itemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? angular.copy(this.itemmasterdomain.modifiedItemMasterRecord) : angular.copy(this.itemmasterdomain.selectedListRow);
+        if (this.itemmasterdomain.recordCreationInProcess) {
+            this.createNewRecord();
+        }
         if (this.itemMasterRecord) {
             this.critDate = this.dateToFrmtDateDetailed(this.itemMasterRecord.critDate);
             this.dateModified = this.itemMasterRecord.dateModified ? this.frmtDateToDate(this.itemMasterRecord.dateModified) : null;
-            this.updateHeaderInfo(this.itemMasterRecord)
+            this.updateHeaderInfo(this.itemMasterRecord);
         }
         this.manageScreenAccess();
         setTimeout(function () {
             self.dataLoading = false;
         }, 300);
-        if (this.itemmasterdomain.recordCreationInProcess) {
-            this.createNewRecord();
-        }
     }
 
     manageScreenAccess() {
@@ -100,15 +96,14 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if (this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
             if (this.itemmasterdomain.accessType != "E") {
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
             }
-        }
-        else if (this.itemmasterdomain.modifiedItemMasterRecord) {
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
+        } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+            this.itemmasterdomain.createNewDisable = true;
+            this.itemmasterdomain.deleteDisable = true;
         }
         this.handleBUSynchronizationParam();
     }
@@ -128,8 +123,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                 && this.userData.businessUnitObj.buIsMasterBu == "T" && this.itemmasterdomain.buObject.allowMassUpdateItemMaster == "T"
                 && this.itemmasterdomain.accessType == "E") {
                 this.syncFieldEnabled = true;
-            }
-            else if (this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.itemmasterdomain.accessType == "E") {
+            } else if (this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.itemmasterdomain.accessType == "E") {
                 this.syncFieldEnabled = true;
             }
         }
@@ -141,8 +135,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                 // this.assignBooleanFieldToStringProperty();
                 // this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
-            }
-            else {
+            } else {
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? this.itemmasterdomain.modifiedItemMasterRecord : null;
             }
         }
@@ -153,7 +146,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.isDataModified = true;
             this.itemmasterdomain.saveDataDisable = false;
             this.itemmasterdomain.createNewDisable = true;
-            this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
@@ -242,7 +235,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.released = "F";
         this.itemMasterRecord.dateModified = null;
         this.itemMasterRecord.whoModified = this.userData.loginId;
-        this.itemMasterRecord.businessUnit = this.userData.businessUnit
+        this.itemMasterRecord.businessUnit = this.userData.businessUnit;
         this.itemMasterRecord.gitemMasterPk = 0;
         this.itemMasterRecord.cureType = 'N/A';
         this.itemMasterRecord.requalificationLimit = 0;
@@ -255,10 +248,9 @@ class ItemMasterPartNumber extends ItemMasterController {
         if (this.itemmasterdomain.snSetupObj) {
             let snSetupObj = this.itemmasterdomain.snSetupObj;
             if (snSetupObj.snUniqueOrSnPn == "P") {
-                this.itemMasterRecord.serialNumberUniqueness = "P"
-            }
-            else if (snSetupObj.snUniqueOrSnPn == "S") {
-                this.itemMasterRecord.serialNumberUniqueness = "S"
+                this.itemMasterRecord.serialNumberUniqueness = "P";
+            } else if (snSetupObj.snUniqueOrSnPn == "S") {
+                this.itemMasterRecord.serialNumberUniqueness = "S";
             }
         }
     }
@@ -365,10 +357,10 @@ class ItemMasterPartNumber extends ItemMasterController {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": this.itemMasterRecord.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.itemMasterRecord.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
 
@@ -388,23 +380,22 @@ class ItemMasterPartNumber extends ItemMasterController {
     validatePnWhenCreation() {
         if (this.itemMasterRecord.partNumber && this.itemMasterRecord.gitemMasterPk == 0) {
             let params = {
-                businessUnit: this.itemMasterRecord.businessUnit,
-                partNumber: this.itemMasterRecord.partNumber
-            }
+                "businessUnit": this.itemMasterRecord.businessUnit,
+                "partNumber":   this.itemMasterRecord.partNumber
+            };
             this.itemMasterPartNumberService.validatePartNum(params).then(data => {
                 if (data.isValidPartNumber) {
-                    this.warningMessage = this.vari[0].DUPLICATE_PART_NUMBER_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_PART_NUMBER_EXIST;
                     angular.element('#warningMess').modal('show');
                     this.clickOk = function () {
                         setTimeout(function () {
                             $("#partNumber").focus();
                         }, 300);
-                    }
+                    };
                 }
-            })
+            });
         }
     }
-
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
@@ -439,12 +430,12 @@ class ItemMasterPartNumber extends ItemMasterController {
         switch (this.okExecute) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
-
 }
 
 export default ItemMasterPartNumber;

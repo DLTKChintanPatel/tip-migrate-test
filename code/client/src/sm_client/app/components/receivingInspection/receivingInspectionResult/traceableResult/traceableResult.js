@@ -9,7 +9,7 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 
 let RITraceableResult = angular.module('RITraceableResult', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
@@ -18,11 +18,14 @@ let RITraceableResult = angular.module('RITraceableResult', [
 
         $stateProvider
             .state('app.receivinginspection.traceableresult', {
-                url: '/traceableresult',
-                template: '<traceableresult></traceableresult>'
+                "url":      '/traceableresult',
+                "template": '<traceableresult></traceableresult>',
+                "params":   {
+                    "ncsn": null,
+                },
             });
     })
-.directive('traceableresult', traceableResultComponent)
-.factory('traceableResultService', traceableResultService.factory);
+    .directive('traceableresult', traceableResultComponent)
+    .factory('traceableResultService', traceableResultService.factory);
 
 export default RITraceableResult;

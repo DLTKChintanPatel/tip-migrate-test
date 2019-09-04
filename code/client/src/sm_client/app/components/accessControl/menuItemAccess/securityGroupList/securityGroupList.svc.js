@@ -1,4 +1,4 @@
-// LINT_TAG 9E93E04E90B16B045D05A2B0E850688EC1C0B9942037ED1B08E9009773FC72CB
+// LINT_TAG 65E4A77E5223308C349B7DC349F16EAF395044E3B534B5E7664C5BA9ABEA3057
 'use strict';
 
 class SecurityGroupListService {
@@ -6,7 +6,7 @@ class SecurityGroupListService {
         this.dataService = dataService;
     }
 
-        // All the service functions for MenuItemAccess will go here.
+    // All the service functions for MenuItemAccess will go here.
     getAllowedModules(params) {
         return this.dataService
             .getAllowedModules(params)
@@ -15,22 +15,26 @@ class SecurityGroupListService {
 
     getListGridColumns(lang) {
         let self = this;
-        let columns = [{
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
-            },
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'securityGroup',
+            "caption":   lang.SECURITY_GROUP
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityDesc',
+            "caption":   lang.DESCRIPTION
+        },
         ];
         return columns;
     }
 
-    getSecurityGroupList(params){
+    getSecurityGroupList(params) {
         return this.dataService.getSecurityGroupList(params).then(result => result.data);
+    }
+
+    copyMenuItemAccess(params) {
+        return this.dataService.copyMenuItemAccess(params).then(result => result.data);
     }
 
     static factory(dataService) {
@@ -38,5 +42,5 @@ class SecurityGroupListService {
     }
 }
 
-SecurityGroupListService.factory.$inject = ['dataService'];
+SecurityGroupListService.factory.$inject = [ 'dataService' ];
 export default SecurityGroupListService;

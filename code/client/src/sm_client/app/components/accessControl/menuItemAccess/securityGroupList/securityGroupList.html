@@ -1,15 +1,55 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <tipgrid 
-        gridcontainer="vm.securityGroupListGridContainer"
-        gridconfig="vm.securityGroupListGridConfig"
-        results="vm.securityGroupGridData"
-        gridcanedit="vm.securityGroupListGridCanEdit"
-        stategenericname="vm.securityGroupListGenericName"
-        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.securityGroupListGridContainer]"
-        lang="vm.vari[0]"
-        securitygroups="vm.securityGroups" 
-        savestate="vm.saveGridConfigOkClick" 
-        deletestate="vm.onGridConfigDeleteClick"
-        pagescope="vm">
-    </tipgrid>
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <span>&nbsp;</span>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <button class="btn btn-primary" title=" {{vm.vari[0].COPY_WIZARD}}" ng-click="vm.openCopyWizard()">
+                {{vm.vari[0].COPY_WIZARD}}
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <tipgrid 
+            gridcontainer="vm.securityGroupListGridContainer"
+            gridconfig="vm.securityGroupListGridConfig"
+            results="vm.securityGroupGridData"
+            gridcanedit="vm.securityGroupListGridCanEdit"
+            stategenericname="vm.securityGroupListGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.securityGroupListGridContainer]"
+            lang="vm.vari[0]"
+            securitygroups="vm.securityGroups" 
+            savestate="vm.saveGridConfigOkClick" 
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+        </tipgrid>
+    </div>
+</div>
+
+<!-- copy popup-->
+<div class="modal" id="copyWizard" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].COPY_WIZARD}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-12">
+                    <label>{{vm.vari[0].COPY_FROM}}</label>
+                    <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"></select>
+                </div>
+                <div class="col-sm-12">
+                    <label>{{vm.vari[0].COPY_TO}}</label>
+                    <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData" ng-change="vm.copyWizardCheck()"></select>
+                </div>
+                <div class="col-sm-12">
+                    <label>{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-disabled="!vm.copySource || !vm.copyTarget" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.confirmCopyWizard()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>
