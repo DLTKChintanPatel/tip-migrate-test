@@ -1,4 +1,4 @@
-// LINT_TAG 6C33D3E5D6AB3DE3A908163B4179D0EE0A48F357D4C56AD9F78E6B4372C73348
+// LINT_TAG 308C3DA409FAF7A12A34051F4F71A4DC8467142E01E0C1FDBA3FB06C90BD7EB1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1076,7 +1076,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
         sb.append("SFE_PRIORITY.PRIORITY, \n ");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n ");
+        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n ");
+        sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1433,6 +1434,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
+            record.setPartCriticalityCode((String) element[55]);
             response.add(record);
 
         }

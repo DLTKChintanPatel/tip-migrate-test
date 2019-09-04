@@ -1,4 +1,4 @@
-// LINT_TAG 8DBF0AEFE5358EC51513D712A9A82EFB2FB548E863C5E5D10BBCFE227BEE87EF
+// LINT_TAG B9D6BC6893B3B4E535EF5A4886A1FA10EFFA6CDCFC8C81FF3CA0B429CEA0D1DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -737,8 +738,10 @@ public class WorkOrderService {
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());
             JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
-
-            Map parameters = new HashMap();
+            List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workORder.getWorkOrder(), workORder.getBusinessUnit());
+            List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            
+            HashMap parameters = new HashMap();
             parameters.put("reportHeader", "WORK ORDER TRAVELER");
             parameters.put("workOrder", workORder.getWorkOrder());
             parameters.put("partNumber", workORder.getPartNumber());
@@ -751,10 +754,30 @@ public class WorkOrderService {
             parameters.put("partRevision", workORder.getPartRevision());
             parameters.put("project", workORder.getProject());
             parameters.put("partDesc", workORder.getPartDesc());
-
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
-            if(jasperPrint != null) {
-                reportList.add(jasperPrint);
+            parameters.put("partCriticalityCode", workORder.getPartCriticalityCode());
+            
+            if(request.isPrintOneReportForEachSerial()) {
+                for(String serialNum : serialNums) {
+                    List<String> singleSerialList = Arrays.asList(serialNum);
+                    parameters.put("serialNums", singleSerialList);
+                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+                    if(jasperPrint != null) {
+                        reportList.add(jasperPrint);
+                    }
+//                    HashMap clonedMap = (HashMap) parameters.clone();
+//                    List<String> singleSerialList = Arrays.asList(serialNum);
+//                    clonedMap.put("serialNums", singleSerialList);
+//                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+//                    if(jasperPrint != null) {
+//                        reportList.add(jasperPrint);
+//                    }
+                }
+            } else {
+                parameters.put("serialNums", serialNums);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+                if(jasperPrint != null) {
+                    reportList.add(jasperPrint);
+                }
             }
         }
         if(reportList.isEmpty()) {
