@@ -1,4 +1,4 @@
-// LINT_TAG A36869E4DC6AC323FE35CF1783F3FF4EEB8C6B3B9A7BC2757DBD6E3F79B2FC7D
+// LINT_TAG 2D59B0260AEC54E8210D91B73BE9DFA164A9065CA9FAF4D6ED59CE7C5F53B427
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -80,7 +80,7 @@ class agentLogController extends businessUnitPoDetail {
     }
 
     triggerRunOnce() {
-        return; // TODO: will remove this line after server side implementation completed
+        //return; // TODO: will remove this line after server side implementation completed
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params = {
                 "mrpType":      this.domain.agentData.mrpType,

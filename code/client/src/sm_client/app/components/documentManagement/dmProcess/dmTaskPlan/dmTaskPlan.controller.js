@@ -1,4 +1,4 @@
-// LINT_TAG C9830C85CAAB4F0AED22827EEDEB15D1247FBF84584E85CD33A7BED68939E64A
+// LINT_TAG D2C6CAE5F743151FFEEA5607D5DE749EC045D83EB95169A38FECD6FA0E6E6967
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -81,22 +81,24 @@ class DmTaskPlanController extends dmProcessController {
     activate () {
         super.activate();
         this.dmData = this.domain.dmData;
-        this.dmPwadmin = this.domain.getPwadmin()
+        this.dmPwadmin = this.domain.getPwadmin();
         this.dmType = this.domain.dmType;
         this.domain.dmData.dmRecord = this.dmData.dmRecord;
         this.dmTaskPlanService.getDmTaskCodeList({}).then(data => {
             this.dmTaskCodeList = data.dmTaskCodeList;
         });
-        if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'WR' || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.dmPwadmin.allowTaskPlanSequence == "F") {
-            this.addDeleteDisable = true;
+        if (this.domain.dmData.dmRecord) {
+            if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'WR' || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.dmPwadmin.allowTaskPlanSequence == "F") {
+                this.addDeleteDisable = true;
+            }
+            if (this.dmPwadmin.allowTaskPlanSequence == "F") {
+                this.reSeqDisable = true;
+            }
+            this.dmTaskPlanGridConfig = this.getTaskPlanGridConfig(this);
+            this.initAttachmentBars();
+            this.loadTaskPlanGrid();
+            this.applyEditCapabilities();
         }
-        if (this.dmPwadmin.allowTaskPlanSequence == "F") {
-            this.reSeqDisable = true;
-        }
-        this.dmTaskPlanGridConfig = this.getTaskPlanGridConfig(this);
-        this.initAttachmentBars();
-        this.loadTaskPlanGrid();
-        this.applyEditCapabilities();
     }
 
     initAttachmentBars () {
@@ -186,43 +188,43 @@ class DmTaskPlanController extends dmProcessController {
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
-            superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
                 return;
             }
             var self1 = this;
-            $.each( columns, function ( index, col ) {
-                if ( self1.dmType.consolidateTaskPlan == 'T' ) {
-                    if ( col.dataField === 'ncLetter' ) {
+            $.each(columns, function (index, col) {
+                if (self1.dmType.consolidateTaskPlan == 'T') {
+                    if (col.dataField === 'ncLetter') {
                         col.lookup = {
                             "dataSource": function (options) {
                                 var dataSourceConfiguration = {
-                                    store: self1.letterList
+                                    "store": self1.letterList
                                 };
                                 return dataSourceConfiguration;
                             },
                             "valueExpr":   'letter',
                             "displayExpr": 'letter'
                         };
-		                }
+                    }
                 }
                 if (col.dataField === 'assignTo') {
-                        col.cellTemplate = (container, options) => {
-                            if (options.data.assignTo) {
-                                container.append(`${options.data.assignTo} `);
-                            } else {
-                                container.append(`${""} `);
-                            }
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.dmscope));
-                        };
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.assignTo) {
+                            container.append(`${options.data.assignTo} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.dmscope));
+                    };
                 }
-            } );
-		    };
+            });
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( this.dmTaskPlanGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -232,7 +234,7 @@ class DmTaskPlanController extends dmProcessController {
             // e.component.selectRowsByIndexes(0);
             this.updateViews();
             //if ( this.dmPwadmin.allowTaskPlanSequence == "T" ) {
-                this.initDragging( e.element, this );
+            this.initDragging( e.element, this );
             //}
         };
         gridConfig.onRowClick = ( e ) => {
@@ -464,7 +466,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     loadTaskPlanGrid () {
-        if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return;
         }
         let params = {
@@ -523,7 +525,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     saveAndNavBack ( continueWithoutResultComment ) {
-        if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             this.$state.go( this.fromState );
         }
         let dataGrid = getGridInstance( this.dmTaskPlanGridContainer );
@@ -532,8 +534,8 @@ class DmTaskPlanController extends dmProcessController {
                 if ( this.validFail == false ) {
                     if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
                         let request = {
-                            "dmsn": rowData.dmsn,
-                            "rowBu": rowData.businessUnit,
+                            "dmsn":         rowData.dmsn,
+                            "rowBu":        rowData.businessUnit,
                             "businessUnit": self.userData.businessUnit,
                         };
                         this.dataService.getDmRecord(request)
@@ -600,11 +602,11 @@ class DmTaskPlanController extends dmProcessController {
     saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack ) {
         this.validFail = false;
         this.doNavBack = doNavBack ? true : false;
-        
-        if(!this.domain.dmData || !this.domain.dmData.dmRecord) {
+
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
             return this.validFail;
         }
-        for ( let i = 0;i < this.dmTaskPlanGridData.length;i++ ) {            
+        for ( let i = 0;i < this.dmTaskPlanGridData.length;i++ ) {
             // if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.dmTaskPlanGridData[i].taskResultMtsn ) && this.isNulllOrEmpty( this.dmTaskPlanGridData[i].resultsText ) ) && this.dmType.mustEnterTaskResults != "N" ) {
             //     if ( ( this.dmTaskPlanGridData[i].inspectComplete == true || this.dmTaskPlanGridData[i].inspectComplete == 'T' ) || ( this.dmTaskPlanGridData[i].taskComplete == true || this.dmTaskPlanGridData[i].taskComplete == 'T' ) ) {
             //         if ( this.dmType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {
@@ -769,11 +771,11 @@ class DmTaskPlanController extends dmProcessController {
         } );
     }
 
-    dateToString () {
-        /**Convert date object to string before saving */
+    /*dateToString () {
+        /**Convert date object to string before saving /
         for ( var i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
         }
-    }
+    }*/
 
     updateTaskPlanText () {
         $log.info( 'updateTaskPlanText ' );
@@ -929,43 +931,42 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     insertTask ( selectedRows, lastSequence ) {
-        
         if ( !selectedRows ) {
             return;
         }
 
         for ( var i = 0; i < selectedRows.length; i++ ) {
             let taskObject = {
-                "index":                 0,
-                "assignTo":              null,
-                "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
+                "index":                   0,
+                "assignTo":                null,
+                "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
                 //"attachGrpResult":       0,
-                "businessUnit":          this.userData.businessUnit,
-                "dateActionDue":         null,
-                "dateExtended":          null,
-                "dateModified":          null,
-                "escsn":                 null,
-                "extendedBy":            null,
-                "isTaskResultTextRevised":   "F",
-                "isTaskPlanTextRevised": selectedRows[i].dmTaskCodeText? "T" : "F",
-                "lastEscLoginid":        null,
-                "sn":                    this.domain.dmData.dmRecord.dmsn,
-                "moduleType":            "DM",
-                "nextEscDate":           null,
-                "parentTpsn":            0,
-                "predecessorId":         0,
-                "taskResultMtsn":        0,
-                "revision":              1,
-                "taskCode":              selectedRows[i].taskCode,
-                "taskDesc":              selectedRows[i].taskDesc,
-                "taskId":                1,
-                "taskPlanMtsn":          0,
-                "taskSequence":          ++lastSequence,
-                "tpsn":                  0,
-                "whoModified":           this.userData.loginId,
-                "resultsText":           '',
-                "taskPlanText":          selectedRows[i].dmTaskCodeText ? selectedRows[i].dmTaskCodeText : null,
-                "taskPlanType":          selectedRows[i].taskPlanType ? selectedRows[i].taskPlanType : null,
+                "businessUnit":            this.userData.businessUnit,
+                "dateActionDue":           null,
+                "dateExtended":            null,
+                "dateModified":            null,
+                "escsn":                   null,
+                "extendedBy":              null,
+                "isTaskResultTextRevised": "F",
+                "isTaskPlanTextRevised":   selectedRows[i].dmTaskCodeText ? "T" : "F",
+                "lastEscLoginid":          null,
+                "sn":                      this.domain.dmData.dmRecord.dmsn,
+                "moduleType":              "DM",
+                "nextEscDate":             null,
+                "parentTpsn":              0,
+                "predecessorId":           0,
+                "taskResultMtsn":          0,
+                "revision":                1,
+                "taskCode":                selectedRows[i].taskCode,
+                "taskDesc":                selectedRows[i].taskDesc,
+                "taskId":                  1,
+                "taskPlanMtsn":            0,
+                "taskSequence":            ++lastSequence,
+                "tpsn":                    0,
+                "whoModified":             this.userData.loginId,
+                "resultsText":             '',
+                "taskPlanText":            selectedRows[i].dmTaskCodeText ? selectedRows[i].dmTaskCodeText : null,
+                "taskPlanType":            selectedRows[i].taskPlanType ? selectedRows[i].taskPlanType : null,
                 //"isEditable":            true
             };
             this.dmTaskPlanGridData.push( taskObject );
@@ -977,7 +978,7 @@ class DmTaskPlanController extends dmProcessController {
         var promiseList = [];
         let self = this;
         selectedRows.forEach( function ( rowData ) {
-            if(rowData.attachGrpTaskPlan) {
+            if (rowData.attachGrpTaskPlan) {
                 var copyAttachmentsDTO = {
                     "copyFromAttachmentDTO": {},
                     "copyToAttachmentDTO":   {}
@@ -998,7 +999,7 @@ class DmTaskPlanController extends dmProcessController {
             }
         } );
         selectedRows.forEach( function ( rowData ) {
-            if(rowData.taskPlanMtsn) {
+            if (rowData.taskPlanMtsn) {
                 let dmTaskCodeTextReqDto = {
                     "moduleType":   "G",
                     "rStatus":      "A",
@@ -1036,7 +1037,7 @@ class DmTaskPlanController extends dmProcessController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance( this.dmTaskCodesGridContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1086,7 +1087,7 @@ class DmTaskPlanController extends dmProcessController {
     findLastSequenceNumber () {
         let sequences = [];
         let lastSequenceNumber = 0;
-        if( this.dmTaskPlanGridData) {
+        if ( this.dmTaskPlanGridData) {
             for ( var i = 0; i < this.dmTaskPlanGridData.length; i++ ) {
                 sequences.push( parseInt( this.dmTaskPlanGridData[i].taskSequence ) );
             }
@@ -1134,7 +1135,7 @@ class DmTaskPlanController extends dmProcessController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance( this.taskPlanTemplateLowerGridContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1184,15 +1185,15 @@ class DmTaskPlanController extends dmProcessController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -1200,7 +1201,7 @@ class DmTaskPlanController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -1223,7 +1224,6 @@ class DmTaskPlanController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -1231,8 +1231,8 @@ class DmTaskPlanController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
@@ -1252,24 +1252,23 @@ class DmTaskPlanController extends dmProcessController {
 
     loginIdFindFormGridClickOK (rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if(this.gridKey && rows && rows.length > 0){
+        if (this.gridKey && rows && rows.length > 0) {
             this.gridKey.assignTo = rows[0].loginId;
         }
     }
 
-    disableTextArea(){
+    disableTextArea() {
         let isDisabled = false;
         this.dispoTaskInsAttachSettings.isViewOnly = false;
         this.taskResultsAttachSettings.isViewOnly = false;
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
-        if(datagrid){
+        if (datagrid) {
             let keys = datagrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 isDisabled = true;
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.taskResultsAttachSettings.isViewOnly = true;
-            }
-            else if(keys.length > 1){
+            } else if (keys.length > 1) {
                 isDisabled = true;
                 this.dispoTaskInsAttachSettings.isViewOnly = true;
                 this.taskResultsAttachSettings.isViewOnly = true;

@@ -1,4 +1,4 @@
-// LINT_TAG B2554FA8043E666141023F26358EE12D556F790380CB1CB8C0DAD5EE27D5DD0B
+// LINT_TAG D4A7044D60658009F6B4043D1001DC41A1232D21D99D2A74FE9002C89B71AD60
 'use strict';
 import template from './businessUnitRiRoutings.html!text';
 import controller from './businessUnitRiRoutingsState.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 9611CD8FF0C9683440B388F4F0BD1D00B9DF8FF43479B927C952D82221159442
+// LINT_TAG DF8ACE19DD36863A0FB2E0200CBD4497D29F174AF368069E466591343423C359
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -208,6 +208,8 @@ class BusinessUnitSetupDomain {
         this.saveDataDisable = false;
         this.createNewDisable = true;
         this.deleteDisable = true;
+        this.newGtType = record.gtType;
+        this.newGtTypeBusUnit = record.gtTypeBusUnit;
     }
 
     isDataModified () {

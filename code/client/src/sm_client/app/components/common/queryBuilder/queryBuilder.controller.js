@@ -1,4 +1,4 @@
-// LINT_TAG D73BA414D957646DADBF0EA005AE3F4B05DB9E06A77ACB658ABC325F78D18F36
+// LINT_TAG 3BF1F853106DCDB9F9C56B4C5DE2E8B8730F69FEC06D386B8BE3F52F79FCB659
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -329,7 +329,7 @@ class QueryBuilderController extends ComponentController {
                 this.colsrc["column-1"] = firstQuick;
 
                 for ( let item2 of this.setup.operations ) {
-                    let newo = { 
+                    let newo = {
                         "id":         item2.id,
                         "name":       this.getVariMessage(item2.displayKey),
                         "opGroup":    item2.qOpGroupName,

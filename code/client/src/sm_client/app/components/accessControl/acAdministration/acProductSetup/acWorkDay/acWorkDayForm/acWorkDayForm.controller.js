@@ -1,4 +1,4 @@
-// LINT_TAG E3E399DB439B6140AD79C09CD5289DBBB4FF5F8891626112DE377A75DD103731
+// LINT_TAG 365D977438B33FCD42D800FECE1435FB2DEE017205EFEF845310A24AD69460AA
 'use strict';
 import $log from 'hlog';
 import AcWorkDayController from '../acWorkDay.controller';
@@ -8,13 +8,13 @@ class AcWorkDayFormController extends AcWorkDayController {
         super( 'acWorkDayList', dataService, acworkdaydomain, acWorkDayFormService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
 
         this.service = acWorkDayFormService;
-        
+
         this.dateOptions = {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-        }
+            "weekday": 'long',
+            "year":    'numeric',
+            "month":   'long',
+            "day":     'numeric',
+        };
 
         $log.info("locale: ", this.locale);
 
@@ -34,11 +34,10 @@ class AcWorkDayFormController extends AcWorkDayController {
             }
         });
 
-
         $scope.$on('WORK_DAY_RECORD_CHANGE', () => {
             self.changeSelectedRow();
         });
-        
+
         $scope.$on('WORK_DAY_RECORD_SAVE', () => {
             self.saveRecord();
         });
@@ -55,7 +54,7 @@ class AcWorkDayFormController extends AcWorkDayController {
     }
 
     wdChangeEvent() {
-        if(this.curRec.workDay != this.domain.currentSelectedRecord.workDay) {
+        if (this.curRec.workDay != this.domain.currentSelectedRecord.workDay) {
             this.domain.recordEdited = true;
         } else {
             this.domain.recordEdited = false;
@@ -63,11 +62,13 @@ class AcWorkDayFormController extends AcWorkDayController {
     }
 
     changeSelectedRow() {
-        this.curRec = angular.copy(this.domain.currentSelectedRecord);
-        let realDate = new Date(this.curRec.calendarDate);
-        this.curRec.calendarDate = realDate;
-        this.textDate = realDate.toLocaleString(this.locale, this.dateOptions);
-        this.domain.recordEdited = false;
+        if (this.domain.currentSelectedRecord) {
+            this.curRec = angular.copy(this.domain.currentSelectedRecord);
+            let realDate = new Date(this.curRec.calendarDate);
+            this.curRec.calendarDate = realDate;
+            this.textDate = realDate.toLocaleString(this.locale, this.dateOptions);
+            this.domain.recordEdited = false;
+        }
     }
 
     saveRecord() {
@@ -76,18 +77,16 @@ class AcWorkDayFormController extends AcWorkDayController {
             "workDay": this.curRec
         };
         this.service.saveWorkDay(params).then( data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.success) {
+                if (data.success) {
                     this.domain.recordEdited = false;
                 }
             }
         });
     }
-
-
 }
 
 export default AcWorkDayFormController;

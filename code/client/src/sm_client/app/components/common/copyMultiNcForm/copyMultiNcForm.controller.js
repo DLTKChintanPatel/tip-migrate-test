@@ -1,4 +1,4 @@
-// LINT_TAG D9F34D8C6BCD76BC2765B3B63761A97794F45D87B18E0827A0CF8FF1F5070B71
+// LINT_TAG C0DE17510D98F8D9B9D4EC3B0A7CB763BF47E084D66CEA3CB1DC4A5E7F32DCB1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1611,6 +1611,7 @@ class CopyMultiNcFormController {
     // Purchasing Detail Button
     getPurchasingDetailInfo() {
         let ncRecord = this.newNc;
+        this.purchasingDetailsData = [];
         if (ncRecord && this.userData.businessUnit &&  ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
             let params = {
                 "businessUnit":   this.userData.businessUnit,
@@ -1657,17 +1658,17 @@ class CopyMultiNcFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE,
+                "dataField": 'poLine',
+                "caption":   lang.PO_LINE,
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateReceived',
+                "dataField": 'dateRec',
                 "dataType":  'date',
                 "caption":   lang.DATE_RECEIVED,
             },
@@ -1715,6 +1716,21 @@ class CopyMultiNcFormController {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
                 "caption":   lang.QUANTITY_CANCELED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption":   lang.HOST_MRP_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption":   lang.HOST_LAST_IMP_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION,
             }
         ];
         return columns;

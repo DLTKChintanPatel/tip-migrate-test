@@ -1,31 +1,12 @@
-// LINT_TAG 50D0C331CD15CF461EA19B8EA1CAABC565DAF0D7FD823B0478239E419E8E3D31
-"use strict";
-import BusinessUnitSetupController from "../../businessUnitSetup.controller";
-import { openSecurityGroupFindForm } from "../../../../common/securityGroupFindForm/securityGroupFindForm.controller";
+// LINT_TAG A767D64F2E7A859F54F464A0DDB44D8520B557282B64250FE9951E77B8BF2D9A
+'use strict';
+import BusinessUnitSetupController from '../../businessUnitSetup.controller';
+import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
-    constructor(
-        dataService,
-        businessUnitSetupDomain,
-        businessUnitGeneralInterfaceService,
-        $state,
-        $stateParams,
-        $q,
-        $scope,
-        $timeout
-    ) {
-        super(
-            "businessUnitGeneralInterface",
-            dataService,
-            businessUnitSetupDomain,
-            businessUnitGeneralInterfaceService,
-            $state,
-            $stateParams,
-            $q,
-            $scope,
-            $timeout
-        );
-        this.interfaceDBType = ["Oracle", "MSSQL"];
+    constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
@@ -75,9 +56,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     getModuleSetupData() {
         let params = {
-            securityGroup: this.userData.securityGroups[0],
-            businessUnit: this.userData.businessUnit,
-            moduleType: "AC"
+            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    "AC"
         };
 
         let self = this;
@@ -91,7 +72,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getInterfaceProfile() {
         this.interfaceProfiles = [];
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getInterFaceProfile(params).then(data => {
             if (data.data.message) {
@@ -100,9 +81,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
                 if (this.interfaceProfiles) {
-                    this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(
-                        row => row.mrpType == "ORACLE"
-                    ).length;
+                    this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
                 }
             }
             this.getMrpTypes();
@@ -122,7 +101,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     geMrpVersions() {
         let params = {
-            mrpType: this.queryData.mrpType
+            "mrpType": this.queryData.mrpType
         };
         this.dataService.geMrpVersions(params).then(data => {
             if (data.data.message) {
@@ -149,9 +128,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 } else {
                     this.secGrpToSprTypeRelationGridData = [];
                 }
-                this.domain.currentSelectedRecordOriginal = angular.copy(
-                    this.domain.currentSelectedRecord
-                );
+                this.domain.currentSelectedRecordOriginal = angular.copy(this.domain.currentSelectedRecord);
             }
         });
     }
@@ -188,9 +165,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     removeQuery(query) {
         let params = {
-            businessUnit: query.businessUnit,
-            profileName: query.profileName,
-            deleteProfile: true
+            "businessUnit":  query.businessUnit,
+            "profileName":   query.profileName,
+            "deleteProfile": true
         };
         this.dataService.deleteInterFaceProfile(params).then(data => {
             if (data.data.message) {
@@ -217,9 +194,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         // };
 
         const params = {
-            dbConnUrl: this.queryData.dbConnUrl,
-            schemaName: this.queryData.schemaName,
-            schemaPassword: this.queryData.schemaPassword
+            "dbConnUrl":      this.queryData.dbConnUrl,
+            "schemaName":     this.queryData.schemaName,
+            "schemaPassword": this.queryData.schemaPassword
         };
 
         this.dataService.testDbConnection(params).then(data => {
@@ -248,17 +225,15 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     getSrCategoryList() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getSupplierList(params).then(data => {
             if (data.data.srCategoryList) {
                 this.srCategoryResults = [];
                 this.srCategoryResults = data.data.srCategoryList;
                 for (var i = 0; i < this.srCategoryResults.length; i++) {
-                    this.srCategoryList.push(
-                        this.srCategoryResults[i].srCategory
-                    );
+                    this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
             } else {
                 this.srCategoryList = [];
@@ -272,9 +247,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.ipTypeCodeResults = [];
                 this.ipTypeCodeResults = data.data.types;
                 for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
-                    this.ipTypeCodeList.push(
-                        this.ipTypeCodeResults[i].typeCode
-                    );
+                    this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
             } else {
                 this.ipTypeCodeList = [];
@@ -286,9 +259,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         let params = query;
         let buRecord = this.domain.currentBuRecord;
         this.$state.go("app.configurationinterface.agentlog", {
-            listData: params,
-            agentData: null,
-            currentBuRecord: buRecord
+            "listData":        params,
+            "agentData":       null,
+            "currentBuRecord": buRecord
         });
     }
 
@@ -300,18 +273,18 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     deltekWebServiceConfig() {
         this.deltekWebServiceConfigObject = {
-            WebServiceURL: "",
-            WSTokenUsername: "",
-            WSTokenPassword: "",
-            DeltekSystem: "",
-            DefaultPIDForAutoRI: "",
-            outboundAgents: [],
-            optionKey: "TQAToDeltekOptions.Data",
-            configEdited: false,
-            handleConfigurationChanged: () => {
+            "WebServiceURL":              "",
+            "WSTokenUsername":            "",
+            "WSTokenPassword":            "",
+            "DeltekSystem":               "",
+            "DefaultPIDForAutoRI":        "",
+            "outboundAgents":             [],
+            "optionKey":                  "TQAToDeltekOptions.Data",
+            "configEdited":               false,
+            "handleConfigurationChanged": () => {
                 this.deltekWebServiceConfigObject.configEdited = true;
             },
-            cancelChanges: () => {
+            "cancelChanges": () => {
                 this.deltekWebServiceConfigObject.configEdited = false;
                 this.generateDeltekWebServiceConfiguration();
             }
@@ -341,8 +314,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     getDeltekAgents() {
         let params = {
-            serviceType: "DELTEK",
-            businessUnit: this.userData.businessUnit
+            "serviceType":  "DELTEK",
+            "businessUnit": this.userData.businessUnit
         };
         return this.dataService
             .getAgentsInfo(params)
@@ -357,38 +330,34 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList
                         ? data.agentInfoList
                         : [];
-                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject.outboundAgents.filter(
-                        agent =>
-                            !!agent.interfaceOptions[
-                                this.deltekWebServiceConfigObject.optionKey
-                            ]
-                    );
+                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject.outboundAgents.filter(agent =>
+                        !!agent.interfaceOptions[
+                            this.deltekWebServiceConfigObject.optionKey
+                        ]);
                 }
             });
     }
 
     saveDeltekWebServiceConfiguration() {
-        let paramList = this.deltekWebServiceConfigObject.outboundAgents.map(
-            agent => {
-                let agentOptionsString = agent.interfaceOptionsString;
-                let agentOptionsJson = JSON.parse(agentOptionsString);
-                let agentOption = {};
-                agentOption =
+        let paramList = this.deltekWebServiceConfigObject.outboundAgents.map(agent => {
+            let agentOptionsString = agent.interfaceOptionsString;
+            let agentOptionsJson = JSON.parse(agentOptionsString);
+            let agentOption = {};
+            agentOption =
                     agentOptionsJson[
                         this.deltekWebServiceConfigObject.optionKey
                     ];
-                agentOption.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
-                agentOption.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
-                agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
-                agentOption.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
-                agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
+            agentOption.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
+            agentOption.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
+            agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            agentOption.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
+            agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
 
-                return {
-                    interfaceOptionsPk: agent.interfaceOptionsPk,
-                    interfaceOptionsString: JSON.stringify(agentOptionsJson)
-                };
-            }
-        );
+            return {
+                "interfaceOptionsPk":     agent.interfaceOptionsPk,
+                "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+            };
+        });
 
         let keySet = new Set();
         paramList = paramList.filter(agent => {
@@ -401,9 +370,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         });
 
         let params = {
-            agentList: paramList,
-            businessUnit: this.userData.businessUnit,
-            serviceType: "DELTEK"
+            "agentList":    paramList,
+            "businessUnit": this.userData.businessUnit,
+            "serviceType":  "DELTEK"
         };
         return this.dataService
             .updateHostOrganizationForAgents(params)
@@ -418,12 +387,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                     this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList
                         ? data.agentInfoList
                         : [];
-                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject.outboundAgents.filter(
-                        agent =>
-                            !!agent.interfaceOptions[
-                                this.deltekWebServiceConfigObject.optionKey
-                            ]
-                    );
+                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject.outboundAgents.filter(agent =>
+                        !!agent.interfaceOptions[
+                            this.deltekWebServiceConfigObject.optionKey
+                        ]);
                     this.deltekWebServiceConfigObject.cancelChanges();
                 }
             });

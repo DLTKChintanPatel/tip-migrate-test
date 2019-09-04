@@ -1,4 +1,4 @@
-// LINT_TAG 8EF05541E1EC8C6D36A33A158330463D6188F92CDDF1061D16FEE5E018A762AB
+// LINT_TAG 91B95A5F3DD1449D4A053DDC89C4F9E7C234443248C0FF674B204936613BDA06
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,7 +11,7 @@ import motdDetailService from './motdDetail.svc';
 import motdPopUp from '../motdPopUp/motdPopUp';
 
 let motdDetail = angular.module('motdDetail', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', motdPopUp.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', motdPopUp.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -22,7 +22,7 @@ let motdDetail = angular.module('motdDetail', [
                 "template": '<motddetail></motddetail>'
             });
     })
-.directive('motddetail', motdDetailComponent)
-.factory('motdDetailService', motdDetailService.factory);
+    .directive('motddetail', motdDetailComponent)
+    .factory('motdDetailService', motdDetailService.factory);
 
 export default motdDetail;
