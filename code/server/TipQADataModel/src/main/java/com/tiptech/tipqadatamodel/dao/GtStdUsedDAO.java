@@ -50,13 +50,13 @@ public class GtStdUsedDAO extends BaseDAO{
     
      }
      
-      public GtStdUsed getGtStdUsed(List<String> businessUnits, String toolNum) {
+      public GtStdUsed getGtStdUsed(String businessUnit, String toolNum, String stdToolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStdUsed.class);
        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
-
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("stdToolNum", stdToolNum));
     
         GtStdUsed gtStdUsed = (GtStdUsed) cr.uniqueResult();
         return gtStdUsed;

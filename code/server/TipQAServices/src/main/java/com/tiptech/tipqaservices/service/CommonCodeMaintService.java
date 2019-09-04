@@ -4359,7 +4359,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) {
+    public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         String toolNum = request.getToolNum();
         GtMaster gtMaster = null;
@@ -4403,11 +4403,14 @@ public class CommonCodeMaintService {
             } else if (req.isIsDeleted()) {
                 gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
             } else {
-                gtStdUsed.setToolNum(toolNum);
+                gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
+//                gtStdUsed.setToolNum(toolNum);
                 gtStdUsed.setStdToolNum(req.getStdToolNum());
                 gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
                 gtStdUsed.setAppliesToPm(req.getAppliesToPm());
                 gtStdUsed.setBusinessUnit(req.getBusinessUnit());
+                gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+                gtStdUsed.setWhoModified(whoModified);
                 gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
                 //  gtMasterDAO.saveOrUpdate(gtMaster, false);
             }

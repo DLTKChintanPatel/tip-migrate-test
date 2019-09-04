@@ -353,7 +353,7 @@ public class GageAndToolService {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<String> gtypeList = gtTypeDao.getGtypeList(buList);
-        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList);
+        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList, buList);
         response.setGtAccess(gtAccess);
         return response;
     }
