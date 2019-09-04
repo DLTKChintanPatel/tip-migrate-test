@@ -1,4 +1,4 @@
-// LINT_TAG 60FCF1B7857B06AF987CF324D36B6C818666BE58F9AFF53175A2EA2B52524AAE
+// LINT_TAG AC73A9609001B4E00FF5A5594AF511B6D54654DD4A9779A4E9DC55C27705ABB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,15 +9,19 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtStockRoomExt;
+import com.tiptech.tipqadatamodel.dto.GtStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,9 +33,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GtStockRoomDAO")
 @Transactional
 public class GtStockRoomDAO extends BaseDAO {
-    @Autowired
     
+    @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     public List<GtStockRoom> getStockRoom(List<String> businessUnits, GtStockRoomRequestDTO req) {
 
@@ -139,6 +146,42 @@ public class GtStockRoomDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public GtStockRoomDTO saveOrUpdateStockRoom(GtStockRoom stockRoom, String user) {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateStockRoom(session, stockRoom, user);
+    }
+    
+    public GtStockRoomDTO saveOrUpdateStockRoom(Session session, GtStockRoom stockRoom, String user) {
+        Date now = utilDAO.getDBCurrentDate(session);
+        GtStockRoomExt ext;
+        
+        session.saveOrUpdate(stockRoom);
+        
+        String sql = "SELECT * FROM GT_STOCK_ROOM_EXT WHERE BUSINESS_UNIT = :bu AND STOCK_ROOM = :sr";
+        NativeQuery query = session.createNativeQuery(sql);
+        query.addEntity(GtStockRoomExt.class);
+        query.setParameter("bu", stockRoom.getBusinessUnit());
+        query.setParameter("sr", stockRoom.getStockRoom());
+        ext = (GtStockRoomExt) query.uniqueResult();
+
+        if ( ext == null ) {
+            ext = new GtStockRoomExt();
+            ext.setBusinessUnit(stockRoom.getBusinessUnit());
+            ext.setStockRoom(stockRoom.getStockRoom());
+        } 
+        
+        ext.setRevisedBy(user);
+        ext.setDateRevised(now);
+        session.saveOrUpdate(ext);
+        
+        GtStockRoomDTO dto = new GtStockRoomDTO();
+        PropertyHelper.copyProperties(stockRoom, dto);
+        String[] exclude = { "businessUnit", "stockRoom" };
+        PropertyHelper.copyProperties(ext, dto, exclude);
+        
+        return dto;
     }
 
     public void deleteStockRoom(GtStockRoom stockRoom) {

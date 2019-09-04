@@ -1,7 +1,12 @@
--- Add constraint for extension table so it lines up with its primary table.
-
-
--- clean off any extraneous entries
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Paul
+       date: 08/29/2019
+   versions: WEB
+      issue: 
+       desc: Add constraint for extension table so it lines up with its primary table and clean off any extraneous entries.
+*/
 
 delete from gt_stock_room_ext
 where date_revised < (select max(date_revised) 
@@ -10,5 +15,6 @@ where date_revised < (select max(date_revised)
                       and sr.stock_room = gt_stock_room_ext.stock_room
                       group by sr.business_unit, sr.stock_room);
 
--- oracle
 ALTER TABLE GT_STOCK_ROOM_EXT ADD CONSTRAINT PK_GT_STOCK_ROOM_EXT PRIMARY KEY (BUSINESS_UNIT, STOCK_ROOM);
+
+Insert Into SQL_UPDATE values ('o190829a', '7.10.11', SYSDATE, SYSDATE);
