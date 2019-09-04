@@ -1,4 +1,4 @@
-// LINT_TAG B4A27CD27BA8131D57B5C489BFEB31C6F21708362CA2BB1AE5D5E2EBE8E1FD6C
+// LINT_TAG D68A5B68C9200C0B8DC2A7C8CFBFB114A5C39686A8C97E86340211E576CAFCE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1312,6 +1312,6 @@ public class PurchasingDetailDAO extends BaseDAO {
             throw e;
         }
         return riPoLineItem;
-    }
+    }       
        
 }

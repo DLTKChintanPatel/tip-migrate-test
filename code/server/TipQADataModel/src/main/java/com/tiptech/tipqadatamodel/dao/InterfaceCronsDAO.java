@@ -7,6 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -38,6 +41,12 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private PoLineItemDAO poLineItemDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
 
     @Autowired
     private AgentLog agentLog;
@@ -467,5 +476,63 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         query.setParameter("TRANS_ID", transId);
         query.setParameter("R_STATUS", "D");
         query.executeUpdate();
+    }
+    
+    public Boolean processAgentPODetail(AgentInfoDTO agentInfo,
+            long logId, List<AgentLogDTO> logs, String agentName)
+            throws Exception {
+
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(
+                agentInfo.getBusinessUnit());
+        List<String> businessUnitListWithMBU = new ArrayList<>();
+        businessUnitListWithMBU.add(businessUnit.getBusinessUnit());
+        if(businessUnit.getParentBu() != null){
+            businessUnitListWithMBU.add(businessUnit.getParentBu());
+        }
+        
+        List<RiPoLineItem> poLineItemList = poLineItemDAO
+                .getRiPoLineItemRecordsToProcess(
+                        agentInfo.getBusinessUnit(),
+                        "R");
+        for(RiPoLineItem poLineItem: poLineItemList) {
+            List<RiCriteria> criteriaList = poLineItemDAO
+                    .getRiCriteriaForPoLineItem(
+                            businessUnitListWithMBU, poLineItem);
+            GItemMaster itemMaster = null;
+            if (poLineItem.getPartNumber() != null 
+                    && !poLineItem.getPartNumber().isEmpty()) {
+                itemMaster = itemDAO.getItemMaster(
+                    poLineItem.getPartNumber(),
+                    businessUnitListWithMBU);
+            }
+            
+            boolean updatePoLine = false;
+            
+            if(!criteriaList.isEmpty()) {
+                updatePoLine = true;
+            }
+            
+            if(updatePoLine) {
+                poLineItem.setInspRequired("T");
+                poLineItem.setTranstat("C");
+                Boolean reprocessRouteCode = agentInfo
+                        .getAgentOptions().poDetailOptions.reprocessRouteCode;
+                if(reprocessRouteCode == null) {
+                    reprocessRouteCode = false;
+                }
+                
+                // TODO: need clarification on POD-MK0050.012
+//                reprocessRouteCode = reprocessRouteCode
+//                        && itemMaster != null
+//                        && itemMaster.getRouteCodeSn()!= null
+//                        && !itemMaster.getRouteCodeSn().isEmpty();
+//                
+//                if(reprocessRouteCode) {
+//                     poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
+//                }
+                poLineItemDAO.saveOrUpdateRiPoLineItem(poLineItem, "system");
+            }
+        }
+        return true;
     }
 }

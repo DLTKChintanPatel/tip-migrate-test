@@ -1,4 +1,4 @@
-// LINT_TAG 24C93C6978DD05A1D5436BEA62FB3D97B327BD13BB560D1DB4252374603D41ED
+// LINT_TAG 3F1CBB74292B2C75E662BD8FEA45DE99A3DA76AB289D9A50B951F48052C19385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,28 @@ public class InterfaceCronsService extends InterfaceERPService {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
 
             response = interfaceCronsDAO.processAgentRiRoutings(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Ri Routings");
+        }
+
+        return response;
+    }
+    
+    @Override
+    Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "PO Detail";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentPODetail(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
