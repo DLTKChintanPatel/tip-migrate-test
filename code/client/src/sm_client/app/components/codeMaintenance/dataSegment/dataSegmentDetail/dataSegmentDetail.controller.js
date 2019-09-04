@@ -1,4 +1,4 @@
-// LINT_TAG 1F5A56F2AB58A4333D0EBF9FF6A600BC8D604BEFE7D79C0F44540AA26A205E9
+// LINT_TAG 857B00B08FB93614883F543541A37D19E71D9ED98F270C4919A963223818B9A2
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -260,6 +260,8 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToCH = false;
         this.segmentRecord.appliesToRI = false;
         this.segmentRecord.appliesToIP = false;
+        this.segmentRecord.machineCapable = "F";
+        this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
@@ -342,6 +344,9 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.loginId = this.userData.loginId;
             newElement.elementType = this.selectedElementType.id;
             newElement.label = this.segmentRecord.label;
+            newElement.machineCapable = this.segmentRecord.machineCapable;
+            newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
+            newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
             newElement.isVisible = true;
             newElement.canDelete = true;
             newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -503,6 +508,9 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
         newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
+        newElement.machineCapable = this.segmentRecord.machineCapable;
+        newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
+        newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start

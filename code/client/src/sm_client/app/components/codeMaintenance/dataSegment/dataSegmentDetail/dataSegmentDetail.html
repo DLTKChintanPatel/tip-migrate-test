@@ -153,6 +153,29 @@
                     </div>
                 </div>
             </fieldset>
+        </div><br>
+        <div class="col-md-4 col-sm-4" ng-hide="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')">
+            <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
+            <div class="tipitem margin-betn-divs">
+                <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="col-sm-6" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T'" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataModified()"> {{ vm.vari[0].STATIC }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-6" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="vm.segmentRecord.machineCapable != 'T'" ng-model="vm.segmentRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataModified()"> {{ vm.vari[0].POLLING }}
+                        </label>                
+                    </div>
+                </div>
+                <div>
+                    <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                    <input type="text" ng-model="vm.segmentRecord.machineDataDeviceId" ng-disabled="vm.segmentRecord.machineCapable != 'T'" ng-change="vm.dataModified()" class="form-control"/>
+                </div>
+            </div>
         </div>
         <div class="col-md-10 col-sm-10">
             <div class="equal-margin">
