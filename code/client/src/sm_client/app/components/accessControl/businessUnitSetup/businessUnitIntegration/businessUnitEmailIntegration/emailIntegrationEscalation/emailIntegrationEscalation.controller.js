@@ -1,4 +1,4 @@
-// LINT_TAG B181CB190F7F2E59CC86328D3A2B7285F5EF9B003C813DB8BEF6CF9B7971AE5C
+// LINT_TAG 6F00974D01854D888A89D0974BAC9E123E4FF8AD92B7AEB9B3D21CA52A397F99
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -196,6 +196,27 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.TEscalationOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
     }
+
+    triggerRunOnce() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":      this.queryData.mrpType, //CRONS
+                "agentType":    this.queryData.agentType, //ESCALATION
+                "businessUnit": this.queryData.businessUnit
+            };
+            this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.messageType == 'ERROR' && data.message) {
+                        // this.showWarningMessage(data2.message);
+                    } else {
+                        //TODO: update log
+                    }
+                    this.getAgentLog();
+                });
+        }
+    }
 }
 
 export default EmailIntegrationEscalationController;
+
