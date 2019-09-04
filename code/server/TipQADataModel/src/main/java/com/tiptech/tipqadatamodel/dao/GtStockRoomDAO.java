@@ -88,7 +88,7 @@ public class GtStockRoomDAO extends BaseDAO {
 
     }
     
-    public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String busUnit, List<String> gtypeList) {
+    public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String busUnit, List<String> gtypeList, List<String> buList) {
         if (!gtypeList.isEmpty()) {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AcGtAccess.class);
@@ -96,14 +96,13 @@ public class GtStockRoomDAO extends BaseDAO {
             cr.add(Restrictions.eq("businessUnit", busUnit));
             cr.add(Restrictions.in("gtype", gtypeList));
             List<AcGtAccess> response = cr.list();
-            List<String> buList = new ArrayList<>();
             if(!isNull(response)){
                 buList.add(busUnit);
                 for(AcGtAccess acGtAccess : response){
                     GtStockRoom stockRoom = getStockRoom(acGtAccess.getStockRoom(), "A", buList);
                     GtType gtType = gtTypeDAO.getGtType(acGtAccess.getGtype(), buList);
-                    acGtAccess.setStockRoomDesc(stockRoom.getStockRoomDesc());
-                    acGtAccess.setGtTypeDesc(gtType.getGtypeDesc());
+                    acGtAccess.setStockRoomDesc(stockRoom != null ? stockRoom.getStockRoomDesc() : "");
+                    acGtAccess.setGtTypeDesc(gtType != null ? gtType.getGtypeDesc() : "");
                 }
             }
             return response;
