@@ -75,6 +75,12 @@ import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+
 import java.sql.Clob;
 
 import static java.util.Objects.isNull;
