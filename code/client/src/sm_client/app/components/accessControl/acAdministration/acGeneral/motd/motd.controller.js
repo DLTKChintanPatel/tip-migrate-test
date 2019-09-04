@@ -1,4 +1,4 @@
-// LINT_TAG 3DCDB6375959C3E3983C54DFFA1A368B2096293FBE92B9A23A6F2FAC4ACBED65
+// LINT_TAG BA5F74738A2A297E04CB03E8C0B46769C101600E6F5FCBD5C09F9A994B35BA1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -202,9 +202,9 @@ class MotdController extends ComponentController {
     }
 
     cancelChanges() {
-        //this.domain.selectedRow = angular.copy(this.domain.origRow);
+        this.domain.selectedRow = angular.copy(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
         this.clearDomainFlags();
-        //this.scope.$broadcast('CANCEL_MOTD_CHANGES');
+        this.scope.$broadcast('CANCEL_MOTD_CHANGES');
     }
 
     clearDomainFlags() {
