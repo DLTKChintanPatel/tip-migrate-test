@@ -1,4 +1,4 @@
-// LINT_TAG 96576988E33250694C3238E860E60C6559708C126CD4791CDDA04621AA9A074F
+// LINT_TAG 57B426845A99F1F73DFD260C335977357D9CA75F9885476B7AA94678BEA401F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2774,7 +2774,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrPCodeStatus467'),
                                         "name":       lang.CAPABILITY_CODE,
-                                        "url":        "app.codemaintenance.capabilitycode",
+                                        "url":        "app.codemaintenance.capabilitycode.capabilitycodequery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrPCodeStatus467 ? this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType : "N"
                                     },
                                     {
@@ -4354,7 +4354,7 @@ class AppController extends ComponentController {
         var moduleEnabled = this.userData.clientModuleList.filter(obj => {
             return (obj.name === moduleName && obj.enabled);
         });
-        return moduleEnabled;
+        return moduleEnabled.length > 0;
     }
 
     checkMotd(toState, fromState) {
