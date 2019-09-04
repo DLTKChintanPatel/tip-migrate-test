@@ -1,4 +1,4 @@
-// LINT_TAG 294A4096F447ACAF123734734B57B1EDF6DE3BD88B359945B7E718D86E824219
+// LINT_TAG EB877FEBC251F0B135C9ED75BEFE58E38A6DA5A7AA48357FA28E255F0B695602
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -15,8 +15,8 @@ import {
 import TreeListController from '../../../treeList/treeList.controller';
 
 class BusinessUnitListController extends BusinessUnitSetupController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitList', dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitList', dataService, businessUnitSetupDomain, businessUnitListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
         this.$state = $state;
@@ -24,17 +24,16 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         this.domain = businessUnitSetupDomain;
         this.businessUnitListService = businessUnitListService;
         this.buListTreeViewContainer = this.enums.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.businessUnitListTreeView = [];
         this.lastRowCLickedId = null;
         this.loadData();
-        
     }
 
-    loadData(){
-        if(!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ){
+    loadData() {
+        if (!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ) {
             this.domain.showBuHistory = false;
             this.businessUnitListService.getAllBusinessUnitList().then(data => {
                 if (data.message) {
@@ -42,62 +41,59 @@ class BusinessUnitListController extends BusinessUnitSetupController {
                     angular.element('#buSetupListWarningModal').modal('show');
                 } else {
                     if (data.businessUnitList) {
-                        this.domain.businessUnitList = data.businessUnitList
-                        this.businessUnitListTreeView =  data.businessUnitList
+                        this.domain.businessUnitList = data.businessUnitList;
+                        this.businessUnitListTreeView =  data.businessUnitList;
                     } else {
                         this.domain.businessUnitList = [];
                         this.businessUnitListTreeView = [];
                     }
                 }
             });
-        }
-        else{
-            this.businessUnitListTreeView =  this.domain.businessUnitList
+        } else {
+            this.businessUnitListTreeView =  this.domain.businessUnitList;
         }
         this.buListTreeOptions = this.getTreeListGridConfig();
     }
 
-    getTreeListGridConfig(){
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
-        gridConfig['height'] = 550
-        gridConfig['allowColumnReordering'] = true
+        gridConfig['height'] = 550;
+        gridConfig['allowColumnReordering'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        if(this.domain.showBuHistory){
+        if (this.domain.showBuHistory) {
             gridConfig['keyExpr'] = "businessUnitRev";
-        }
-        else{
+        } else {
             gridConfig['keyExpr'] = "businessUnit";
         }
-        
+
         gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;    
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
-            if(this.lastRowCLickedId == e.rowIndex){
+            if (this.lastRowCLickedId == e.rowIndex) {
                 this.$state.go("app.accesscontrol.businessunitsetup.businessunitactivation");
-            }else{
+            } else {
                 this.lastRowCLickedId = e.rowIndex;
             }
-
-        }
+        };
 
         return gridConfig;
     }
 
-    getRowIndex(bu){
-        for(let i=0;i<this.domain.businessUnitList.length;i++){
-            if(this.domain.businessUnitList[i].businessUnit == bu){
-                return i
+    getRowIndex(bu) {
+        for (let i = 0;i < this.domain.businessUnitList.length;i++) {
+            if (this.domain.businessUnitList[i].businessUnit == bu) {
+                return i;
             }
         }
         return 0;
