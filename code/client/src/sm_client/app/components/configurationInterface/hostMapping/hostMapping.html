@@ -48,6 +48,96 @@
                     </div>
                 </div>
             </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].DELTEK_WEBSERVICES_CONNECTION}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_URL}}">{{vm.vari[0].DELTEK_WEBSERVICE_URL}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" ng-model="vm.deltekWebServiceConfigObject.WebServiceURL"
+                                    ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" ng-model="vm.deltekWebServiceConfigObject.WSTokenUsername"
+                                    ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="password" ng-model="vm.deltekWebServiceConfigObject.WSTokenPassword"
+                                    ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
+                                    class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary" ng-click="vm.testDeltekWebService()"
+                                    ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}"
+                                    ng-disabled="!vm.deltekWebServiceConfigObject.configEdited">
+                                    {{vm.vari[0].TEST_CONNECTION}}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].DELTEK_SYSTEM_DB}}">{{vm.vari[0].DELTEK_SYSTEM_DB}}</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" ng-model="vm.deltekWebServiceConfigObject.DeltekSystem"
+                                    ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
+                                    class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}"><i>{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}</i></label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label style="float:right"
+                                    ng-attr-title="{{vm.vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}">{{vm.vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" ng-model="vm.deltekWebServiceConfigObject.DefaultPIDForAutoRI"
+                                    ng-change="vm.deltekWebServiceConfigObject.handleConfigurationChanged()"
+                                    class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal2 fade" id="deltechServiceWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                Test connection feature is not implemented yet.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Close">
+                    <div class="fixed-length" style="width: 50px;">Close</div>
+                </button>
+            </div>
         </div>
     </div>
 </div>
