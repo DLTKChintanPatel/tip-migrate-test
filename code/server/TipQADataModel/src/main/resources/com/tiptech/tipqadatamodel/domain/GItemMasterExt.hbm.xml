@@ -54,8 +54,8 @@
         <property name="coolerLifeWarningMinutes" type="java.lang.Long">
             <column name="COOLER_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
         </property>
-        <property name="tcmOverConsumptionValidation" type="string">
-            <column name="TCM_OVER_CONSUMPTION_VALIDATION" length="1"/>
+        <property name="tcmOverConsumptionVld" type="string">
+            <column name="TCM_OVER_CONSUMPTION_VLD" length="1"/>
         </property>
     </class>
 </hibernate-mapping>
