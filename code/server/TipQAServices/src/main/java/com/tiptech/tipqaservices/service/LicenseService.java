@@ -1,4 +1,4 @@
-// LINT_TAG 9F25927A223271BFD53705A37BDE37E8FE9C5B2779E47A0BB7D61BA18A187E4E
+// LINT_TAG DD2992173401D5C995EA0EAB8B5E46C91B1053D933897D5BAE7A4FEA7BFD855D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,6 +248,11 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+                case "TCM" :
+                    if(licenseInfo.hasTCMLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
                 case "SN" :
                     if(licenseInfo.hasSNLicense()){
                         isAccessAllowed = true;
@@ -286,6 +291,7 @@ public class LicenseService {
                         || licenseInfo.hasRILicense()
                         || licenseInfo.hasSNLicense()
                         || licenseInfo.hasSPCLicense()
+                        || licenseInfo.hasTCMLicense()
                         || licenseInfo.hasTMLicense())) {
                     isAccessAllowed = true;
                 }
@@ -408,6 +414,7 @@ public class LicenseService {
         licenseResponseDTO.setPs(licenseInfo.hasPSLicense());
         licenseResponseDTO.setRi(licenseInfo.hasRILicense());
         licenseResponseDTO.setSfe(licenseInfo.hasSFELicense());
+        licenseResponseDTO.setTcm(licenseInfo.hasTCMLicense());
         licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
         licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
         licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());
