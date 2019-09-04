@@ -1,4 +1,4 @@
-// LINT_TAG 101D11D0C036D89DDE0DAE19C842B61148315577926308C75FB41B25DBBAD3FA
+// LINT_TAG 57B426845A99F1F73DFD260C335977357D9CA75F9885476B7AA94678BEA401F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4284,6 +4284,8 @@ class AppController extends ComponentController {
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
+            this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
+            this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom);
             this.updatePwAdminForGt();
@@ -4352,7 +4354,7 @@ class AppController extends ComponentController {
         var moduleEnabled = this.userData.clientModuleList.filter(obj => {
             return (obj.name === moduleName && obj.enabled);
         });
-        return moduleEnabled;
+        return moduleEnabled.length > 0;
     }
 
     checkMotd(toState, fromState) {
