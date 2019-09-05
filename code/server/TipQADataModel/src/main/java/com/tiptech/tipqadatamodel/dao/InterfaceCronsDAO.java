@@ -1,4 +1,4 @@
-// LINT_TAG 3803EC2E23AC38EF88A20AC09F294D495F7A2F8FD225FAD0D0FF9F04D4F2DD13
+// LINT_TAG F786ADE1A082D59E34160E7A59026F87FF370DD8E9792809C35D6D5A4A2B1FDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -489,83 +489,171 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentPODetail(AgentInfoDTO agentInfo,
             long logId, List<AgentLogDTO> logs, String agentName)
             throws Exception {
-
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(
-                agentInfo.getBusinessUnit());
-        List<String> businessUnitListWithMBU = new ArrayList<>();
-        businessUnitListWithMBU.add(businessUnit.getBusinessUnit());
-        if(businessUnit.getParentBu() != null){
-            businessUnitListWithMBU.add(businessUnit.getParentBu());
-        }
-        
-        List<RiPoLineItem> poLineItemList = poLineItemDAO
-                .getRiPoLineItemRecordsToProcess(
-                        agentInfo.getBusinessUnit(),
-                        "R");
-        for(RiPoLineItem poLineItem: poLineItemList) {
-            List<RiCriteria> criteriaList = poLineItemDAO
-                    .getRiCriteriaForPoLineItem(
-                            businessUnitListWithMBU, poLineItem);
-            GItemMaster itemMaster = null;
-            if (poLineItem.getPartNumber() != null 
-                    && !poLineItem.getPartNumber().isEmpty()) {
-                itemMaster = itemDAO.getItemMaster(
-                    poLineItem.getPartNumber(),
-                    businessUnitListWithMBU);
+        try {
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(
+                    agentInfo.getBusinessUnit());
+            List<String> businessUnitListWithMBU = new ArrayList<>();
+            businessUnitListWithMBU.add(businessUnit.getBusinessUnit());
+            if (businessUnit.getParentBu() != null) {
+                businessUnitListWithMBU.add(businessUnit.getParentBu());
             }
-            
-            boolean updatePoLine = false;
-            
-            if(!criteriaList.isEmpty()) {
-                updatePoLine = true;
-            }
-            
-            if (!updatePoLine
-                    && itemMaster != null
-                    && itemMaster.getPartGroup() != null) {
 
-                List<GPartGroupToClauseRel> relationList = gPartGroupDAO
-                        .getGPartGroupToClauseRelList(
-                                itemMaster.getPartGroup(),
-                                itemMaster.getBusinessUnit());
-                if (!relationList.isEmpty()) {
-                    updatePoLine = true;
-                }
-            }
-            
-            if (!updatePoLine
-                    && itemMaster != null
-                    && itemMaster.getCommRefNum() != null) {
+            List<RiPoLineItem> poLineItemList = poLineItemDAO
+                    .getRiPoLineItemRecordsToProcess(
+                            agentInfo.getBusinessUnit(),
+                            "R");
+            for (RiPoLineItem poLineItem : poLineItemList) {
+                try {
 
-                List<GCommCodeToClauseRel> relationList = gCommCodeDAO
-                        .getGCommCodeToClauseRelList(
-                                itemMaster.getCommRefNum(),
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("PO Line Details: PO Number = %s,"
+                                    + " PO Line = %d,"
+                                    + " Host Organization = %s,"
+                                    + " Part Number = %s,"
+                                    + " Part revision = %s,"
+                                    + " Supplier = %s,"
+                                    + " Site Code = %s ",
+                                    poLineItem.getPoNumber(),
+                                    poLineItem.getPoLine(),
+                                    poLineItem.getHostOrganization(),
+                                    poLineItem.getPartNumber(),
+                                    poLineItem.getPartRevision(),
+                                    poLineItem.getSupplier(),
+                                    poLineItem.getSiteCode()
+                            ),
+                            logs);
+
+                    List<RiCriteria> criteriaList = poLineItemDAO
+                            .getRiCriteriaForPoLineItem(
+                                    businessUnitListWithMBU, poLineItem);
+
+                    GItemMaster itemMaster = null;
+                    if (poLineItem.getPartNumber() != null
+                            && !poLineItem.getPartNumber().isEmpty()) {
+                        itemMaster = itemDAO.getItemMaster(
+                                poLineItem.getPartNumber(),
                                 businessUnitListWithMBU);
-                if (!relationList.isEmpty()) {
-                    updatePoLine = true;
+                    }
+
+                    boolean updatePoLine = false;
+
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Number of matched criteria: %d",
+                                    criteriaList.size()
+                            ),
+                            logs);
+
+                    if (!criteriaList.isEmpty()) {
+                        updatePoLine = true;
+                    }
+
+                    if (!updatePoLine
+                            && itemMaster != null
+                            && itemMaster.getPartGroup() != null) {
+
+                        List<GPartGroupToClauseRel> relationList = gPartGroupDAO
+                                .getGPartGroupToClauseRelList(
+                                        itemMaster.getPartGroup(),
+                                        itemMaster.getBusinessUnit());
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Part Group for Part number(%s) is %s",
+                                        itemMaster.getPartNumber(),
+                                        itemMaster.getPartGroup()
+                                ),
+                                logs);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Number of matched Part group to clause code relation: %d",
+                                        relationList.size()
+                                ),
+                                logs);
+                        if (!relationList.isEmpty()) {
+                            updatePoLine = true;
+                        }
+                    }
+
+                    if (!updatePoLine
+                            && itemMaster != null
+                            && itemMaster.getCommRefNum() != null) {
+
+                        List<GCommCodeToClauseRel> relationList = gCommCodeDAO
+                                .getGCommCodeToClauseRelList(
+                                        itemMaster.getCommRefNum(),
+                                        businessUnitListWithMBU);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Commodity code for Part number(%s) is %s",
+                                        itemMaster.getPartNumber(),
+                                        itemMaster.getCommRefNum()
+                                ),
+                                logs);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Number of matched Commodity to clause code relation: %d",
+                                        relationList.size()
+                                ),
+                                logs);
+                        if (!relationList.isEmpty()) {
+                            updatePoLine = true;
+                        }
+                    }
+
+                    if (updatePoLine) {
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Updating Po Line Item"),
+                                logs);
+                        poLineItem.setInspRequired("T");
+                        poLineItem.setTranstat("C");
+                        Boolean reprocessRouteCode = agentInfo
+                                .getAgentOptions().poDetailOptions.reprocessRouteCode;
+                        if (reprocessRouteCode == null) {
+                            reprocessRouteCode = false;
+                        }
+
+                        reprocessRouteCode = reprocessRouteCode
+                                && itemMaster != null
+                                && itemMaster.getRouteCodeSn() != null
+                                && !itemMaster.getRouteCodeSn().isEmpty();
+
+                        if (reprocessRouteCode) {
+                            agentLog.addAgentLogDetails(logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    String.format("Updating Po Line Item's Route Code"),
+                                    logs);
+                            poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
+                        }
+                        poLineItemDAO.saveOrUpdateRiPoLineItem(poLineItem, "system");
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Po Line Item has been updated with revision = %d", poLineItem.getRevision()),
+                                logs);
+                    }
+                } catch (Exception ex) {
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceCronsDAO.processAgentPODetail Exception evaluating PO Line: "
+                            + ex.getMessage(),
+                            logs);
                 }
             }
-            
-            if(updatePoLine) {
-                poLineItem.setInspRequired("T");
-                poLineItem.setTranstat("C");
-                Boolean reprocessRouteCode = agentInfo
-                        .getAgentOptions().poDetailOptions.reprocessRouteCode;
-                if(reprocessRouteCode == null) {
-                    reprocessRouteCode = false;
-                }
-                
-                reprocessRouteCode = reprocessRouteCode
-                        && itemMaster != null
-                        && itemMaster.getRouteCodeSn()!= null
-                        && !itemMaster.getRouteCodeSn().isEmpty();
-                
-                if(reprocessRouteCode) {
-                     poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
-                }
-                poLineItemDAO.saveOrUpdateRiPoLineItem(poLineItem, "system");
-            }
+            return true;
+        } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processAgentPODetail Exception: "
+                    + ex.getMessage(),
+                    logs);
+            return false;
+        } finally {
+            agentLog.addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Completed PO Detail",
+                    logs);
+            agentLog.pushAgentLog(logs, true);
         }
-        return true;
     }
 }
