@@ -1,4 +1,4 @@
-// LINT_TAG E8708974FBC8E1CF0BE9D9E1A78848A02BA4F771CAACAC06DB6E319A3469496B
+// LINT_TAG CCABC5746E1AE49183AA814F913B9704C6119900904DE3F373EF4ADC609FA14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,7 +357,7 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        if (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
+        if (mrpType != null && EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
             sql.append("select V.*");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
@@ -432,7 +432,7 @@ public class InterfaceDAO {
     public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
 
-        if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+        if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
             sql.append("select V.*");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append("  where V.BUSINESS_UNIT = :businessUnit ");

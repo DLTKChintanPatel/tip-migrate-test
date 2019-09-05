@@ -1,4 +1,4 @@
-// LINT_TAG FFF79AAF990FF33375F178EBA7841568B91E8F01B0AC65FCD1869590C74E1BF4
+// LINT_TAG B2EA79776D6C45FB0E225D69EFEED246532551964776F43D4267047BA209E795
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -45,13 +45,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class BusinessUnitDAO extends BaseDAO {
 
     @Autowired
-    private SessionFactory sessionFactory;
+    DateUtils dateUtils;   
     
     @Autowired
     private SecurityDAO securityDAO;
 
     @Autowired
-    DateUtils dateUtils;    
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     @Transactional
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
@@ -142,6 +145,10 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public GBusinessUnit getMaxRevBusinessUnit(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
+        return getMaxRevBusinessUnit(session, businessUnit);
+    }
+        
+    public GBusinessUnit getMaxRevBusinessUnit(Session session, String businessUnit){
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
         Projection proj = Projections.max("businessUnitRev");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
@@ -398,58 +405,45 @@ public class BusinessUnitDAO extends BaseDAO {
     
     @Transactional
     public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        Boolean success = false;
-        try{
-           tx = session.beginTransaction();
-           tx.setTimeout(1000);
-           if(!isNullorEmpty(lData)){
-                //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
-               Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
-               businessUnitObj.setReportHeaderImage(blob);
-            }
-           long oldPk = Long.parseLong((String.valueOf(businessUnitObjOld.getGBusinessUnitPk())));
-           businessUnitObj.setGBusinessUnitPk(0);
-           session.save(businessUnitObj);
-           businessUnitObjOld.setGBusinessUnitPk(oldPk);
-           session.update(businessUnitObjOld);
-           
-           AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
-           AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-           if(acIdsBum.getAcIdsBumPk() == 0){
-               session.save(acIdsBum);
-           }
-           else{
-               session.update(acIdsBum);
-           }
-           BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
-           session.save(acIdsBumAudit);
-           
-           AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator());
-           if(isNull(acIdSecgrpRel)){
-               acIdSecgrpRel = new AcIdSecgrpRel();
-               acIdSecgrpRel.setAcIdSecgrpRelPk(0);
-               acIdSecgrpRel.setLoginid(businessUnitObj.getAdministrator());
-               acIdSecgrpRel.setSecurityGroup("SUPERUSER");
-               acIdSecgrpRel.setBusinessUnit(businessUnitObj.getBusinessUnit());
-               acIdSecgrpRel.setAllowMaintainPublicGrids("F");
-               session.save(acIdSecgrpRel);
-           }
-           
-           tx.commit();
-           session.close();
-           success = true;
-        }catch(Exception e){
-            if(tx != null){
-                tx.rollback();
-            }
-            success = false;
-            throw e;
-        } finally {
-            session.close();
+        Session session = sessionFactory.getCurrentSession();
+        return updateBusinessUnit(session, businessUnitObj, lData, businessUnitObjOld);
+    }
+    
+    public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
+        if(!isNullorEmpty(lData)){
+            //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
+           Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
+           businessUnitObj.setReportHeaderImage(blob);
         }
-        return success;
+        businessUnitObj.setGBusinessUnitPk(0);
+        session.save(businessUnitObj);
+        session.update(businessUnitObjOld);
+
+        AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(session, businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
+        if(acIdsBum.getAcIdsBumPk() == 0){
+            session.save(acIdsBum);
+        } else {
+            session.update(acIdsBum);
+        }
+        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+        BeanUtils.copyProperties(acIdsBum, acIdsBumAudit);
+        session.save(acIdsBumAudit);
+        
+        String busUnit = businessUnitObj.getBusinessUnit();
+        String user = businessUnitObj.getAdministrator();
+
+        AcIdSecgrpRel acIdSecgrpRel = securityDAO.getAcIdSecgrpRel(session, busUnit, user);
+        
+        if(isNull(acIdSecgrpRel)){
+            acIdSecgrpRel = new AcIdSecgrpRel();
+            acIdSecgrpRel.setAcIdSecgrpRelPk(0);
+            acIdSecgrpRel.setLoginid(user);
+            acIdSecgrpRel.setSecurityGroup("SUPERUSER");
+            acIdSecgrpRel.setBusinessUnit(busUnit);
+            acIdSecgrpRel.setAllowMaintainPublicGrids("F");
+            session.save(acIdSecgrpRel);
+        }
+        return true;
     }
     
     @Transactional
@@ -476,6 +470,11 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(String businessUnit, String loginid, String modifiedBy) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
+        return getAcIdsBumByBusinessUnitAndLoginId(session, businessUnit, loginid, modifiedBy);
+    }
+    
+    public AcIdsBum getAcIdsBumByBusinessUnitAndLoginId(Session session, String businessUnit, String loginid, String modifiedBy) throws SQLException {
+        
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginid));
@@ -490,43 +489,25 @@ public class BusinessUnitDAO extends BaseDAO {
             acIdsBum.setPwRevalidTime(0);
             acIdsBum.setLoginid(loginid);
             acIdsBum.setAcTrace("T");
-            acIdsBum.setAmTrace("T");
-            acIdsBum.setCaTrace("T");
             acIdsBum.setChTrace("T");
             acIdsBum.setDmTrace("T");
-            acIdsBum.setGtTrace("T");
-            acIdsBum.setIpTrace("T");
-            acIdsBum.setNcTrace("T");
             acIdsBum.setPsTrace("T");
-            acIdsBum.setRiTrace("T");
-            acIdsBum.setSfeTrace("T");
-            acIdsBum.setSnTrace("T");
-            acIdsBum.setSpcTrace("T");
-            acIdsBum.setSprTrace("T");
-            acIdsBum.setSrTrace("T");
             acIdsBum.setTmTrace("T");
             acIdsBum.setSnTrace("T");
-            acIdsBum.setShowPartCost("F");
-            acIdsBum.setProjectAccess("D");
-            acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
-            acIdsBum.setAllowBuAccess("T");
-            acIdsBum.setPrintPartCost("F");
             acIdsBum.setWebAdministrator("F");
         }
         else{
             acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-            acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
+        acIdsBum.setDateRevised(utilDAO.getDBCurrentDate(session));
         
         return acIdsBum;
     }
     
-    @Transactional
     private void setDefaultAcIdBum(AcIdsBum acIdsBum, String loginid, String businessUnit, String modifiedBy) throws SQLException{
         acIdsBum.setLoginid(loginid);
         acIdsBum.setRevisedBy(modifiedBy);
-        acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
         acIdsBum.setBusinessUnit(businessUnit);
         acIdsBum.setAmTrace("T");
         acIdsBum.setCaTrace("T");
@@ -535,7 +516,6 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setNcTrace("T");
         acIdsBum.setRiTrace("T");
         acIdsBum.setSfeTrace("T");
-        acIdsBum.setSnTrace("T");
         acIdsBum.setSpcTrace("T");
         acIdsBum.setSprTrace("T");
         acIdsBum.setSrTrace("T");

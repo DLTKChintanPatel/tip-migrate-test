@@ -1,4 +1,4 @@
-// LINT_TAG 9CEC62B268D04B4DB41BCCF7307B21DB7B1EF05E03C4EC7C7452BD212408CE14
+// LINT_TAG E1BF4F97CF8A0DCC4D4551E4F8B8797C294EB43C07895F5E517480478EBB3345
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -267,6 +267,7 @@ public final class EnumTypes {
         ORACLE ("ORACLE"),
         SAP ("SAP"),
         CRONS ("CRONS"),
+        REPORTS("REPORTS"),
         TIPQA ("TIPQA");
 
         private final String value;
@@ -306,6 +307,7 @@ public final class EnumTypes {
         QATOSAP ("QATOSAP"),
         HOSTTOQA ("HOSTTOQA"),
         QATOHOST ("QATOHOST"),
+        REPORTS ("REPORTS"),
         CRONS ("CRONS");
 
         private final String value;
@@ -349,6 +351,7 @@ public final class EnumTypes {
         RECEIVER ("Receiver"),
         REPAIR_ORDER ("RepairOrder"),
         RI_ROUTINGS ("RIROUTINGS"),
+        RIWARNING ("RIWARNING"),
         ROUTING ("Routing"),
         SN_ASSIGN ("SNAssign"),
         VENDOR ("Vendor"),
@@ -358,7 +361,9 @@ public final class EnumTypes {
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
         WORK_CENTER ("WorkCenter"),
-        PODETAIL ("PODETAIL");
+        PODETAIL ("PODETAIL"),
+        SR_MONTHLY_RESULT ("SRMNTHRSLT"),
+        DPM_RESULTS ("DPM");
 
         private final String value;
 
@@ -394,6 +399,8 @@ public final class EnumTypes {
         DEBUG (5);
 
         private final int value;
+        
+        private static final Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> ENUM_MAP;
 
         private BACKGROUND_AGENT_LOG_LEVEL(int value) {
             this.value = value;
@@ -401,6 +408,18 @@ public final class EnumTypes {
 
         public int getValue() {
             return value;
+        }
+        
+        static {
+            Map<Integer, BACKGROUND_AGENT_LOG_LEVEL> map = new ConcurrentHashMap<Integer, BACKGROUND_AGENT_LOG_LEVEL>();
+            for (BACKGROUND_AGENT_LOG_LEVEL instance : BACKGROUND_AGENT_LOG_LEVEL.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_LEVEL getType(int value) {
+            return ENUM_MAP.get(value);
         }
     };
     

@@ -1,4 +1,4 @@
-// LINT_TAG 619050C0302FA8FA587B9396BC2EE84E2B681F7821AD55749E0E95B9D304D025
+// LINT_TAG 9E0D5D87972E2D8BC5C999DBAEA78919CA94269E94C191CACE89E4C6D2103B3F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -950,8 +950,14 @@ public class GtTypeDOA extends BaseDAO {
         GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
         return typehist;
     }
+    
     public GtType getGtType(String gtype, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        return getGtType(session, gtype, businessUnits);
+    }
+     
+    public GtType getGtType(Session session, String gtype, List<String> businessUnits) {
+        
         Criteria cr = session.createCriteria(GtType.class);
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -977,7 +983,7 @@ public class GtTypeDOA extends BaseDAO {
    
     public void saveOrUpdateGtType(Session session, GtType gtType, boolean isNewRecord) throws Exception {
         if(session == null) {
-            session = sessionFactory.openSession();
+            session = sessionFactory.getCurrentSession();
         }
         if (isNewRecord) {
             session.save(gtType);
@@ -991,14 +997,14 @@ public class GtTypeDOA extends BaseDAO {
     
     public Boolean saveOrUpdateAcGtAccessOnly(Session session, AcGtAccess acGtAccess, String login) {
         ZNextId zNextId = null;
-        if(acGtAccess.getAcGtAccessPk() == 0) {
+        if(acGtAccess.getAcGtsn() == null || acGtAccess.getAcGtsn() == 0) {
             zNextId = getNext("AC_GT_ACCESS", acGtAccess.getBusinessUnit(), "AC_GTSN");
             acGtAccess.setAcGtsn(zNextId.getNextId());
         }
         acGtAccess.setWhoModified(login);
         Date now = utilDAO.getDBCurrentDate(session);
         acGtAccess.setDateModified(now);
-        session.save(acGtAccess);
+        session.saveOrUpdate(acGtAccess);
         return true;
     }
     
@@ -1010,16 +1016,101 @@ public class GtTypeDOA extends BaseDAO {
     public Boolean saveOrUpdateAcGtAccess(Session session, AcGtAccess acGtAccess){    
         GtPwadmin gtPwadmin = null;
         boolean isNew = acGtAccess.getAcGtAccessPk() == 0;
+        
         String who = acGtAccess.getWhoModified();
         if (who == null) {
             who = "system";
         }
         saveOrUpdateAcGtAccessOnly(session, acGtAccess, who);
+        
         if (isNew) {
             gtPwadmin = new GtPwadmin(0, acGtAccess.getAcGtsn(), "F", "T", "F", "F", acGtAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
             session.save(gtPwadmin);
         }
         return true;
+    }
+    
+    public GtType defaultGtType() {
+        GtType gtType = new GtType();
+        gtType.setGtype("DFLT");
+        gtType.setGtypeDesc("DFLT");
+        gtType.setUsingNcTrace("T");
+        gtType.setCalDueOnCkIn("F");
+        gtType.setCalDueBfCkOut("M");
+        gtType.setEditCalEmployee("F");
+        gtType.setTypeRev(1);
+        gtType.setAllowModDtTaken("F");
+        gtType.setLockCalStartdate("F");
+        gtType.setLockCalDueMaint("F");
+        gtType.setLockCalDueRslt("F");
+        gtType.setLockNextCalDate("F");
+        gtType.setCalStdValidate("O");
+        gtType.setReqResultText("N");
+        gtType.setStatusRequired("F");
+        gtType.setPnValidate("O");
+        gtType.setStatusValidate("O");
+        gtType.setProcedureValidate("O");
+        gtType.setReqPassFail("N");
+        gtType.setEditCompleteDate("F");
+        gtType.setTransOutCaldue("N");
+        gtType.setChkOutVCaldue("N");
+        gtType.setCalDueReq("N");
+        gtType.setCertificateReq("N");
+        gtType.setToolClassValidate("O");
+        gtType.setFedSupplyCodeValidate("O");
+        gtType.setFedSupplyClassValidate("O");
+        gtType.setAllowNullDateOfReturn("T");
+        gtType.setWarnIfToolKitEmployee("M");
+        gtType.setWarnIfToolKitSupplier("M");
+        gtType.setWarnIfToolKitTransfer("M");
+        gtType.setWarnDeletingCheckedOut("M");
+        gtType.setAttachmentGrp(0);
+        gtType.setManufacturerValidate("O");
+        gtType.setEmployeeValidateTrans("T");
+        gtType.setPromptPasswd("F");
+        gtType.setReqNcCalComplete("F");
+        gtType.setReqNcClsCalComplete("F");
+        gtType.setClearCalEscDue("F");
+        gtType.setClearTransEscDue("F");
+        gtType.setPmDueBfCkOut("N");
+        gtType.setChkOutVPmdue("N");
+        gtType.setTransOutPmdue("N");
+        gtType.setPmDueOnCkIn("T");
+        gtType.setToolMfgOnly("F");
+        gtType.setToolFamilyValidate("O");
+        gtType.setToolNumbersEntered("N");
+        gtType.setAlwPartialTstStationTrans("P");
+        gtType.setSendWarnDirectToEscid("F");
+        gtType.setLockInDateCompleted("T");
+        gtType.setLockCalDueInSup("F");
+        gtType.setCalDueOnRecalcStatus("F");
+        gtType.setGageValidate("O");
+        gtType.setAlwRecToolIfCalFail("T");
+        gtType.setChkOutIfCalFail("T");
+        gtType.setChkOutVIfCalFail("T");
+        gtType.setTransOutIfCalFail("T");
+        gtType.setHidePropertyRecordTab("F");
+        gtType.setAutoSequenceToolnumbers("F");
+        gtType.setForceAutoSequenceUse("F");
+        gtType.setSendProgramNotification("F");
+        gtType.setToolNumIndex(0);
+        gtType.setChkOutCustomerCalDue("N");
+        gtType.setChkOutCustIfCalFail("F");
+        gtType.setChkOutCustomerPmDue("N");
+        gtType.setWarnIfToolKitCustomer("M");
+        gtType.setCalcCalibFreqEndOfMonth("F");
+        gtType.setContractValidate("O");
+        gtType.setProjectValidate("O");
+        gtType.setEditProject("F");
+        gtType.setEditContract("F");
+        gtType.setUseProjectToProgram("F");
+        gtType.setCompletedByValidate("O");
+        gtType.setExcludeManufacturerSn("F");
+        gtType.setCcPrimaryLocationContact("F");
+        gtType.setCcSecondaryLocationContact("F");
+        gtType.setCcAlternateLocationContact("F");
+        
+        return gtType;
     }
     
 }

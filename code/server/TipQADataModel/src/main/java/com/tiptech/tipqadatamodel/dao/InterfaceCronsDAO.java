@@ -1,4 +1,4 @@
-// LINT_TAG CBEB724AD91F524960022BC6E7578F96DFE820C5C8766903D8946FA443C794EF
+// LINT_TAG 69DD9065E70A8B3AACF53A6AD1031F2A83051361BDA8CCA19E2E038DEAE04A58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,8 +12,11 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.GPnToOperationForCronDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistForCronDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
@@ -28,7 +31,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.*;
+import static java.util.Objects.isNull;
 
 
 @Repository(value = "InterfaceCronsDAO")
@@ -39,7 +44,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -650,5 +654,167 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     logs);
             return false;
         }
+    }
+
+    public Boolean processAgentDpmResult(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
+
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        List<GPnToOperationForCronDTO> gPnToOperationRecords = getGPnToOperationRecords(businessUnit.getBusinessUnit());
+        
+        for (GPnToOperationForCronDTO gPnToOperation : gPnToOperationRecords) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Part Number: " + gPnToOperation.getPartNumber() +", Operation Code: " + gPnToOperation.getOperationCode(), logs);
+            List<SnTransHistForCronDTO> snTransHistRecords = getSnTransHistRecords(businessUnit.getBusinessUnit(), gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode());
+            long currentSum = 0;
+            List<SnTransHistForCronDTO> toBeProcessedList = new ArrayList<>();
+            for (SnTransHistForCronDTO snTransHist : snTransHistRecords) {
+                try {
+                    currentSum += snTransHist.getDefectQty();
+                    toBeProcessedList.add(snTransHist);
+                    if (currentSum >= gPnToOperation.getGroupSize()) {
+                        long opportunityQty = gPnToOperation.getOpportunityCount()*currentSum;
+                        long dpm1 = (long)(currentSum*1000000) / gPnToOperation.getOpportunityCount();
+                        long dpm3 = (long)(currentSum*1000000)  / gPnToOperation.getOpportunityCount();
+                        String appliesTo = "S";
+                        if (!isNull(gPnToOperation.getIpRecordPk()) && gPnToOperation.getIpRecordPk() > 0) {
+                            appliesTo = "I";
+                        }
+                        long dpmSn = insertIntoDpmResult(gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode(), opportunityQty, currentSum, dpm1, dpm3, appliesTo, businessUnit.getBusinessUnit() );
+                        if (!isNull(gPnToOperation.getIpRecordPk())) {
+                            updateIpRecord(gPnToOperation.getIpRecordPk(), dpmSn);
+                        }
+                        for (SnTransHistForCronDTO toBeProcessedRecord : toBeProcessedList) {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Transaction History record with PK: " + toBeProcessedRecord.getSnTransHistPk(), logs);
+                            updateSnTransHistRecord(toBeProcessedRecord.getSnTransHistPk());
+                        }
+                        toBeProcessedList.clear();
+                        currentSum = 0;
+                    }
+                } catch (Exception e) {
+                    pushExceptionLog(logs, logId, agentName, e);
+                    toBeProcessedList.clear();
+                    currentSum = 0;
+                }
+            }
+        }
+        return true;
+    }
+     
+    private List<GPnToOperationForCronDTO> getGPnToOperationRecords(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT G_PN_TO_OPERATION.PART_NUMBER, ");
+        sql.append("       G_PN_TO_OPERATION.OPERATION_CODE, ");
+        sql.append("       G_PN_TO_OPERATION.GROUP_SIZE, ");
+        sql.append("       G_PN_TO_OPERATION.OPPORTUNITY_COUNT, ");
+        sql.append("       IP_RECORD.IP_RECORD_PK ");
+        sql.append("       FROM   G_PN_TO_OPERATION G_PN_TO_OPERATION");
+        sql.append("       LEFT JOIN IP_RECORD IP_RECORD ");
+        sql.append("       ON ( G_PN_TO_OPERATION.PART_NUMBER = IP_RECORD.PART_NUMBER ");
+        sql.append("       AND G_PN_TO_OPERATION.BUSINESS_UNIT =  IP_RECORD.BUSINESS_UNIT ");
+        sql.append("       AND G_PN_TO_OPERATION.OPERATION_CODE =  IP_RECORD.OPERATION_CODE ");
+        sql.append("       AND IP_RECORD.DATE_COMPLETED IS NOT NULL ");
+        sql.append("       AND IP_RECORD.R_STATUS = \'A\' ");
+        sql.append("       AND IP_RECORD.DPM_SN IS NULL )");
+        sql.append("       WHERE G_PN_TO_OPERATION.APPLY_TO_DPM = \'T\' AND G_PN_TO_OPERATION.BUSINESS_UNIT = :businessUnit");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        List<GPnToOperationForCronDTO> response = new ArrayList<>();
+        
+        for(Object[] element: queryResponse){
+            GPnToOperationForCronDTO newRecord = new GPnToOperationForCronDTO(element);
+            response.add(newRecord);
+        }
+        return response;
+     }
+     
+    private List<SnTransHistForCronDTO> getSnTransHistRecords(String businessUnit, String partNumber, String operationCode) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT SN_TRANS_HIST.PART_NUMBER, ");
+        sql.append("       SN_TRANS_HIST.OPERATION, ");
+        sql.append("       SN_TRANS_HIST.DEFECT_QTY, ");
+        sql.append("       SN_TRANS_HIST.LINE_QTY, ");
+        sql.append("       SN_TRANS_HIST.SN_TRANS_HIST_PK ");
+        sql.append("       FROM   SN_TRANS_HIST SN_TRANS_HIST");
+        sql.append("       LEFT JOIN G_DEFECT_CODES G_DEFECT_CODES ");
+        sql.append("       ON ( SN_TRANS_HIST.DEFECTNUM = G_DEFECT_CODES.DEFECT_CODE ");
+        sql.append("       AND SN_TRANS_HIST.BUSINESS_UNIT =  G_DEFECT_CODES.BUSINESS_UNIT )");
+        sql.append("       WHERE SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit");
+        sql.append("       AND SN_TRANS_HIST.PART_NUMBER = :partNumber ");
+        sql.append("       AND SN_TRANS_HIST.OPERATION = :operationCode ");
+        sql.append("       AND SN_TRANS_HIST.RETEST_INSP = \'F\' ");
+        sql.append("       AND (SN_TRANS_HIST.DPM_COUNTED != \'T\' OR SN_TRANS_HIST.DPM_COUNTED IS NULL)");
+        sql.append("       AND SN_TRANS_HIST.DEFECTNUM != \'0\' ");
+        sql.append("       AND SN_TRANS_HIST.DEFECTNUM IS NOT NULL ");
+        sql.append("       AND G_DEFECT_CODES.EXCLUDE_FROM_DPM = \'F\' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("operationCode", operationCode);
+        List<Object[]> queryResponse = query.list();
+        List<SnTransHistForCronDTO> response = new ArrayList<>();
+        
+        for(Object[] element: queryResponse){
+            SnTransHistForCronDTO newRecord = new SnTransHistForCronDTO(element);
+            response.add(newRecord);
+        }
+        return response;
+     }
+    
+    private long insertIntoDpmResult(String partNumber, String OperationCode, long opportunityQty, long defectQty, long dpm1, long dpm3, String appliesTo, String businessUnit) throws SQLException {
+        ZNextId zNextId = getNext("G_DPM_RESULTS", businessUnit, "DPM_SN");
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO G_DPM_RESULTS ( \n" +
+                "   DPM_SN, PART_NUMBER, OPERATION_CODE, CALC_DATE, OPPORTUNITY_QTY, DEFECT_QTY, DPM_1, DPM_3, APPLIES_TO, BUSINESS_UNIT  \n" +
+                "      ) values (  \n" +
+                "   :dpmSn, :partNumber, :operationCode, :calcDate, :opportunityQty, :defectQty, :dpm1, :dpm3, :appliesTo, :businessUnit  ) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        long dpmSn = zNextId.getNextId();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("dpmSn", dpmSn);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("operationCode", OperationCode);
+        query.setParameter("calcDate", dateUtils.getCurrentDBDate());
+        query.setParameter("opportunityQty", BigDecimal.valueOf(opportunityQty));
+        query.setParameter("defectQty", BigDecimal.valueOf(defectQty));
+        query.setParameter("dpm1", BigDecimal.valueOf(dpm1));
+        query.setParameter("dpm3", BigDecimal.valueOf(dpm3));
+        query.setParameter("appliesTo", appliesTo);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return dpmSn;
+    }
+    
+    private void updateIpRecord(long ipRecordsPk, long dpmSn) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" UPDATE IP_RECORD \n" +
+                "   SET DPM_SN = :dpmSn  \n" +
+                "   WHERE IP_RECORD_PK = :ipRecordPk");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("dpmSn", dpmSn);
+        query.setParameter("ipRecordPk", ipRecordsPk);
+        query.executeUpdate();
+    }
+    
+    private void updateSnTransHistRecord(long snTransHistPk) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" UPDATE SN_TRANS_HIST \n" +
+                "   SET DPM_COUNTED = \'T\'  \n" +
+                "   WHERE SN_TRANS_HIST_PK = :snTransHistPk");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("snTransHistPk", snTransHistPk);
+        query.executeUpdate();
     }
 }

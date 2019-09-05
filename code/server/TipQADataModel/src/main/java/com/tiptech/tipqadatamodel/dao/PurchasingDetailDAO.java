@@ -1,4 +1,4 @@
-// LINT_TAG D68A5B68C9200C0B8DC2A7C8CFBFB114A5C39686A8C97E86340211E576CAFCE6
+// LINT_TAG 80FA40FF355449204EA60F5FA715055EC965C35A21C94A7EB441784022B98AB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,7 +427,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("select RPD.RECEIVER_NUM, RPD.PROJECT, RPD.QUANTITY_ORDERED, RPD.QUANTITY_DELIVERED, ");
         sql.append("RPD.TRANSACTION_TYPE, RPD.HOST_MRP_TYPE, RPD.HOST_LAST_IMPORT_DATE, ");
         sql.append("RPD.HOST_ORGANIZATION, RPD.PO_DISTRIBUTION_ID, RPD.PROJECT_ID, ");
-        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC ");
+        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC , RI.PO_NUMBER, RI.LINE_NUMBER ");
         sql.append("from RI_RECORD RI, RI_PO_DISTRIBUTIONS RPD ");
         sql.append("where RI.PO_NUMBER = :poNumber and RI.LINE_NUMBER = :poLine ");
         sql.append("and RI.BUSINESS_UNIT = :businessUnit and RPD.R_STATUS = 'A' ");

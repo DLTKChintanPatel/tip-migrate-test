@@ -1,4 +1,4 @@
-// LINT_TAG ADB4887DC85ADB82CF6C465612E9E2AB02B982C791E261DFB309D3F2DBAEF106
+// LINT_TAG 8E5817DB1F94BFD6E575C89F0E66E5CAFE76DAD1CACCE38314C4984A90F2E637
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
 
         if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            return true;
+        }
+        
+        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
             return true;
         }
 
@@ -326,11 +330,20 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		        case OPERATION:
+		case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
+                    break;
+                case RIWARNING:
+                    response = processAgentRiWarning(agentInfo, logId);
+                    break;
+                case SR_MONTHLY_RESULT:
+                    response = processAgentSrMonthlyResult(agentInfo, logId);
+                    break;
+                case DPM_RESULTS:
+                    response = processAgentDpmResults(agentInfo, logId);
                     break;
                 case PODETAIL:
                     response = processAgentPODetail(agentInfo, logId);
@@ -416,6 +429,18 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
     
+    Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
     Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }

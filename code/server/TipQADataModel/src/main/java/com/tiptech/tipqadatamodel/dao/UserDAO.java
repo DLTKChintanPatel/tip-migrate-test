@@ -1,4 +1,4 @@
-// LINT_TAG 8E34D5684AC32C87AD4EE9EA7427AB0B1B96F6D458F1CBB5618B0DEA6AC9680A
+// LINT_TAG 1ED9AD0BE3FECBF9DFF049FB1B06B3DC18807AEFA4043FFD0B0B69A29345C301
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -412,6 +412,21 @@ public class UserDAO extends BaseDAO {
             login = response.get(0);
         }
         return login;
+    }
+    
+    public List<FindFormLoginIdDTO> getLoginIdDetailList(List<String> loginids) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginids));
+        List<AcIds> qures = queryList(AcIds.class, conditions);
+        List<FindFormLoginIdDTO> response = new ArrayList<>();
+        qures.forEach(item -> {
+            FindFormLoginIdDTO loginid = new FindFormLoginIdDTO();
+            loginid.setLoginId(item.getLoginid());
+            loginid.setFirstName(item.getFirstname());
+            loginid.setLastName(item.getLastname());
+            response.add(loginid);
+        });
+        return response;
     }
     
     public List<FindFormLoginIdDTO> getLoginIdList(FindFormLoginIdRequestDTO req, List<String> businessUnitList){
