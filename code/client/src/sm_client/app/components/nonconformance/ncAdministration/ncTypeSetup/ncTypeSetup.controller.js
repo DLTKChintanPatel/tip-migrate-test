@@ -67,6 +67,15 @@ class NcTypeSetupController extends ComponentController {
             ncTypeReq.typeCode = this.domain.ncType.typeCode;
             ncTypeReq.typeRev = this.domain.ncType.typeRev;
             ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+
+            ncTypeReq.notiTempltWarnUser = this.domain.ncType.notiTempltWarnUser;
+            ncTypeReq.notiTempltEscalation = this.domain.ncType.notiTempltEscalation;
+            ncTypeReq.notiTempltAssigned = this.domain.ncType.notiTempltAssigned;
+            ncTypeReq.notiTempltApproved = this.domain.ncType.notiTempltApproved;
+            ncTypeReq.notiTempltTaskCompleted = this.domain.ncType.notiTempltTaskCompleted;
+            ncTypeReq.notiTempltReassigned = this.domain.ncType.notiTempltReassigned;
+            ncTypeReq.useEmailForNc = this.domain.ncType.useEmailForNc;
+
             for (var prop in this.domain.ncType) {
                 if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
                     ncTypeReq[prop] = this.domain.ncType[prop];
