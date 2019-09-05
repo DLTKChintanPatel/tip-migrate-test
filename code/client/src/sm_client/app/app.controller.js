@@ -1,4 +1,4 @@
-// LINT_TAG 57B426845A99F1F73DFD260C335977357D9CA75F9885476B7AA94678BEA401F
+// LINT_TAG 74CB9087CA1D3024F7B10204A0CB95ED1264245C323C9D9289B189F9CA013D15
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2780,7 +2780,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true, //(!this.userData.restrictSupplier), //TODO: need to update
                                         "name":      lang.QUALITATIVE_INDICATOR,
-                                        "url":       "app.codemaintenance.qualitativeindicator",
+                                        "url":       "app.codemaintenance.qualitativeindicator.qualitativeindicatorquery",
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrVendorType467'),

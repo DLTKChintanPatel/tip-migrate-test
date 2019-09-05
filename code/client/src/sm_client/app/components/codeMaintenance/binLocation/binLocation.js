@@ -1,4 +1,4 @@
-// LINT_TAG F9FFA5F1E8A84EF696CA36AC7996C3CA099957EEBDFCBAEEA3F01413C9D332E4
+// LINT_TAG 2063B0EE3F45DC2DAAEDAA5AA5F495E6C52FE942DD8DE05680AEF3383C6DC63D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,15 +28,15 @@ let binLocation = angular.module('binlocation', [
 
         $stateProvider
             .state('app.codemaintenance.binlocation', {
-                abstract: false,
-                url: '/binlocation',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/binlocation',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<binlocation></binlocation>'
+                "template": '<binlocation></binlocation>'
             });
     })
-.directive('binlocation', binLocationComponent)
-.factory('binlocationdomain', binLocationDomain.factory)
-.factory('binlocationservice', binLocationService.factory)
+    .directive('binlocation', binLocationComponent)
+    .factory('binlocationdomain', binLocationDomain.factory)
+    .factory('binlocationservice', binLocationService.factory);
 export default binLocation;
