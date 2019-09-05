@@ -1,4 +1,4 @@
-// LINT_TAG CF3B567C738AB7B0EDBCF190A3158CE34F5AE7ADCD20AB0FC378974620E0D283
+// LINT_TAG 86D2B0A31EF1F21A201AA97B2B1BA1B819B835ED76FDEA52345DE9EC1CF9BF8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2458,5 +2458,51 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+    
+    public List<ProcessAgentEscalationChDTO> getChIdentificationRecordsOfMaximumActionDate(String chStatus, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT CI.CH_IDENTIFICATION_PK, \n");
+        sql.append(" CI.CHSN, \n");
+        sql.append(" CI.CH_STATUS, \n");
+        sql.append(" CI.CH_TYPE, \n");
+        sql.append(" CI.CHNUMBER, \n");
+        sql.append(" CI.CH_WHO_RESP, \n");
+        sql.append(" CI.WHO_MODIFIED, \n");
+        sql.append(" CI.DATE_MODIFIED, \n");
+        sql.append(" CI.NEXT_ESC_DATE,  \n");
+        sql.append(" CI.LAST_ESC_LOGINID,  \n");
+        sql.append(" CI.BUSINESS_UNIT, \n");
+        sql.append(" CI.REVISION, \n");
+        sql.append(" CIA.ACTION_DATE \n");
+        sql.append(" FROM CH_IDENTIFICATION CI \n");
+        sql.append("    LEFT JOIN CH_AGING CIA ON CI.CHSN = CIA.CHSN \n");
+        sql.append("        AND CI.BUSINESS_UNIT = CIA.BUSINESS_UNIT \n");
+        sql.append("        AND CIA.ACTION_DATE = ( SELECT MAX(B.ACTION_DATE) FROM CH_AGING B \n");
+        sql.append("                    WHERE CIA.CHSN = B.CHSN AND CIA.BUSINESS_UNIT = B.BUSINESS_UNIT ) \n");
+        sql.append(" WHERE CI.CH_STATUS = :chStatus AND CI.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("chStatus", chStatus);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> queryList = query.list();
+        List<ProcessAgentEscalationChDTO> response = new ArrayList<>();
+        queryList.forEach((element) -> {
+            ProcessAgentEscalationChDTO record = new ProcessAgentEscalationChDTO(element);
+            response.add(record);
+        });
+        return response;
+    }
+    
+    public ChIdentification getChEscalationRecord(String chNumber, String chStatus, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chnumber", chNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chStatus", chStatus));
+        ChIdentification response = querySingle(ChIdentification.class, conditions);
+        return response;
     }
 }
