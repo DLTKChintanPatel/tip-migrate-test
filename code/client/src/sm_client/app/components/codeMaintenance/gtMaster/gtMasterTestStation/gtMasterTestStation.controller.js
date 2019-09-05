@@ -345,7 +345,7 @@ class GTMasterTestStationController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("subToolNum", "allowEditing", false);
                 e.component.columnOption("locationCode", "allowEditing", false);
@@ -389,7 +389,7 @@ class GTMasterTestStationController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

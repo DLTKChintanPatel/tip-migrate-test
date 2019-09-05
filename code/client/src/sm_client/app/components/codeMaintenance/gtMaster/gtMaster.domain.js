@@ -15,12 +15,14 @@ class GTMasterDomain {
         this.originalGridData = [];
         this.currentSelectedRecord = [];
         this.activeRecords = true;
+        this.isGtMasterRecReadOnly = false;
     }
 
     createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
+        this.isGtMasterRecReadOnly = false;
     }
 
     recordIsEdited() {

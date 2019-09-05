@@ -354,7 +354,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

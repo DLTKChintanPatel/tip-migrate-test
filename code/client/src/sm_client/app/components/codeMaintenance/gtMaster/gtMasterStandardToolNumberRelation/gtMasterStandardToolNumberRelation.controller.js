@@ -159,7 +159,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
                 //e.component.columnOption("locationCode", "allowEditing", false);
@@ -178,7 +178,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.standardToolNumListGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && e.data != self.stnCurrentSelectedRecord) {
+            if ((self.relationDataEdited == true && e.data != self.stnCurrentSelectedRecord) || self.domain.isGtMasterRecReadOnly) {
                 e.cancel = true;
             } else {
                 self.stnCurrentSelectedRecord = e.data;
@@ -203,7 +203,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

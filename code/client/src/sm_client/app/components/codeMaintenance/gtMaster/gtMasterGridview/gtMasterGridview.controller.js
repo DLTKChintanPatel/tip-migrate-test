@@ -82,6 +82,7 @@ class GTMasterGridViewController extends GTMasterController {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
@@ -98,6 +99,7 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
+                self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 self.navToListTab();
             } else {
                 // let params={

@@ -11,9 +11,9 @@
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
              
-        <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.preventiveMaintenanceDataEdited == true" ng-hide="vm.domain.currentSelectedRecord.status == 'I'"
+        <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.preventiveMaintenanceDataEdited == true" ng-hide="vm.domain.currentSelectedRecord.status == 'I'"
             ng-click="vm.addPreventiveMaintenance()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.preventiveMaintenanceDataEdited == true"
+        <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.preventiveMaintenanceDataEdited == true"
             ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.domain.viewOnly || vm.preventiveMaintenanceDataEdited == false" 
             ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.savePreventiveMaintenance()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

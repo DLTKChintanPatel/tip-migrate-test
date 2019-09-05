@@ -812,14 +812,14 @@ class GtProcessPmResultsController extends GtResultController {
         }
     }
 
-    // handleFailedValidation(message, warningLangValue) {
-    //     let failedValueString = message.split("=")[1];
-    //     let errorMessage = "";
-    //     errorMessage = warningLangValue;
-    //     errorMessage = errorMessage.replace("%1%", failedValueString);
-    //     this.warningMessage = errorMessage;
-    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    // }
+    handleFailedValidation(message, warningLangValue) {
+        let failedValueString = message.split("=")[1];
+        let errorMessage = "";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        this.warningMessage = errorMessage;
+        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
