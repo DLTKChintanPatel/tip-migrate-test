@@ -15,6 +15,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -332,6 +336,30 @@ public class GPartGroupDAO {
             session.close();
             throw e;
         }
+    }
+    
+    @Transactional
+    public List<GPartGroupToClauseRel> getGPartGroupToClauseRelList(
+            String partGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GPartGroupToClauseRel> criteria
+                = builder.createQuery(GPartGroupToClauseRel.class);
+        Root<GPartGroupToClauseRel> root
+                = criteria.from(GPartGroupToClauseRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+        predicates.add(builder.or(
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("origBusinessUnit"), businessUnit)
+        ));
+
+        criteria.select(root)
+                .where(builder
+                        .and(predicates
+                                .toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
     }
 }
 

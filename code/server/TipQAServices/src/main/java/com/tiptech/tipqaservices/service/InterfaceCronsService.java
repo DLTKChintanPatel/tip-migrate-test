@@ -1,4 +1,4 @@
-// LINT_TAG B91F3F7BB0C08F3CCBABD071FCD07869536EC9731799EBC934EA27886FA58CD3
+// LINT_TAG 3123F4F451F746EDAEBD6259DDA8415A98750788E9255182A0EEC6D18B73E980
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,6 +162,28 @@ public class InterfaceCronsService extends InterfaceERPService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed DPM Results");
+        }
+
+        return response;
+    }
+
+    @Override
+    Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "PO Detail";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentPODetail(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PO Detail");
         }
 
         return response;

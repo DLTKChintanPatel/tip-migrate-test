@@ -1,4 +1,4 @@
-// LINT_TAG 305FE3AD26DD93D80E6AF0DB04249FC843E6A442722D0A8476A375205461375A
+// LINT_TAG E1BF4F97CF8A0DCC4D4551E4F8B8797C294EB43C07895F5E517480478EBB3345
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -361,6 +361,7 @@ public final class EnumTypes {
         DEPARTMENT ("Department"),
         OPERATION ("Operation"),
         WORK_CENTER ("WorkCenter"),
+        PODETAIL ("PODETAIL"),
         SR_MONTHLY_RESULT ("SRMNTHRSLT"),
         DPM_RESULTS ("DPM");
 
