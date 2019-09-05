@@ -1,4 +1,4 @@
-// LINT_TAG 8C7358F813AE4A223C18E74B5394832FD404EB655FF84F6E5F4A4E8E72AD65E0
+// LINT_TAG 83D3AD564C8B9FBB5CECA4368B164B309C94070DD6AC5BBDAC705B4CA7CF444F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1667,29 +1667,32 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     saveCustomDataChanges() {
         //Attributes for custom data calculation
-        let customAttributes = {};
-        if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
-            let index = 0;
-            for (; index < this.customDataCalcGridData.length ;) {
-                let row = this.customDataCalcGridData[index];
-                if (row.retrievalMethod == "Formula" && row.formula == "") {
-                    let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
-                    warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                } else {
-                    index++;
+        let customDataCalcDataGrid = getGridInstance(this.customDataCalcGridContainer);
+        customDataCalcDataGrid.saveEditData().then(() => {
+            let customAttributes = {};
+            if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
+                let index = 0;
+                for (; index < this.customDataCalcGridData.length ;) {
+                    let row = this.customDataCalcGridData[index];
+                    if (row.retrievalMethod == "Formula" && row.formula == "") {
+                        let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                        warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else {
+                        index++;
+                    }
                 }
+                customAttributes.customGrid = this.customDataCalcGridData;
             }
-            customAttributes.customGrid = this.customDataCalcGridData;
-        }
-
-        this.domain.segmentRecord.attributes = JSON.stringify(customAttributes);
-        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
-        this.editCustomDataRow = false;
-        this.domain.saveDataDisable = false;
-        this.domain.customDataEdited = true;
-        this.isDataModified = true;
+    
+            this.domain.segmentRecord.attributes = JSON.stringify(customAttributes);
+            this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+            this.editCustomDataRow = false;
+            this.domain.saveDataDisable = false;
+            this.domain.customDataEdited = true;
+            this.isDataModified = true;
+        });
     }
 
     customModalClickOk() {
