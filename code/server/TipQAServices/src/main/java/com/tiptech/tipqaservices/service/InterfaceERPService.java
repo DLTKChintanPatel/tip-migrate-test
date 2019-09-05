@@ -1,4 +1,4 @@
-// LINT_TAG 8E5817DB1F94BFD6E575C89F0E66E5CAFE76DAD1CACCE38314C4984A90F2E637
+// LINT_TAG 541FDFB2F72F1408A9FE7E0C66BB857DB81F4E2EBC5D31B0F7DE2E1C8DE33BF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -336,6 +336,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
                     break;
+                case ESCALATION:
+                    response = processAgentEscalation(agentInfo, logId);
+                    break;
                 case RIWARNING:
                     response = processAgentRiWarning(agentInfo, logId);
                     break;
@@ -429,7 +432,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
     
-    Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentEscalation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+   Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 

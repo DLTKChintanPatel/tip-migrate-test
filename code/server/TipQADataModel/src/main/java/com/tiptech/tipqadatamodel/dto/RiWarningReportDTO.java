@@ -1,4 +1,4 @@
-// LINT_TAG BA2D2752B4A00319C84F2C132026B016F3A3811F099946C3B08C045B11BFF28
+// LINT_TAG AAFF21BCE885BC849FFEEBCC159996C7AEBF4F7B0DE42ED94E1B5F2F4DFFEA67
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
