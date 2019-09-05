@@ -19,12 +19,7 @@ public class ConnectionSettings implements Serializable {
         this.databaseName = databaseName;
         this.databaseType = databaseType;
     }
-
-//    public ConnectionSettings(String connectionUrl, String userName, String password) {
-//        this.userName = userName;
-//        this.password = password;
-//        this.connectionUrl = connectionUrl;
-//    }
+    
 
     public String getConnectionUrl() {
         return connectionUrl;
@@ -48,5 +43,13 @@ public class ConnectionSettings implements Serializable {
 
     public void setDatabaseName(String databaseName) {
         this.databaseName = databaseName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

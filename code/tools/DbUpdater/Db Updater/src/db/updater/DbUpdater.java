@@ -5,6 +5,10 @@
  */
 package db.updater;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Objects;
+
 /**
  *
  * @author toha
@@ -24,7 +28,15 @@ public class DbUpdater {
 //            while(rs.next())
 //                System.out.println(rs.getString(1)+"  "+rs.getString(2)+"  "+rs.getString(3));
            // ConnectionSettings connection = DatabaseConnection.generateConnection();
-            new MainMenu();
+            String directory = Utils.getDirectory();
+            if(directory.isEmpty()) {
+                new ChooseDirectory();
+            } else {
+                Settings.directory = directory;
+                new MainMenu();
+            }
+
+//            new MainMenu();
            // new CreateNewDatabase();
             //new ConnectToDatabase();
         }catch(Exception ex) {

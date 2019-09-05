@@ -54,32 +54,33 @@ public class ConnectionGUI extends JFrame {
         return dbaPasswordField;
     }
 
-    public JButton getTestConnection() {
-        return testConnection;
-    }
+//    public JButton getTestConnection() {
+//        return testConnection;
+//    }
+//
+//    public JTextArea getTestConnectionStatus() {
+//        return testConnectionStatus;
+//    }
 
-    public JTextArea getTestConnectionStatus() {
-        return testConnectionStatus;
-    }
 
 
-
-    public JPanel createConnectionPanel(Boolean connectionNameFieldActive) {
+    public JPanel createConnectionPanel() {
         JPanel connectionPanel = new JPanel(null);
-        String[] labels = { "Connection Name", "Database Type", "Host Name", "Database Name", "DBA Username", "DBA Password" };
+        String[] labels = { "", "Database Type", "Connection Url", "Database Name", "DBA Username", "DBA Password" };
 
-        String[] databaseTypeList = {"Oracle","MsSql"};
+        String[] databaseTypeList = {"Oracle","MSSQL"};
         final int xAxis = 183;
         final int width = 200;
         final int height = 20;
 
-        if(connectionNameFieldActive) {
-            connectionName = new JTextField();
-            connectionName.setBounds(xAxis, 65, width, height);
-            connectionPanel.add(connectionName);
-        } else {
-            labels[0] = "";
-        }
+//        if(connectionNameFieldActive) {
+//            connectionName = new JTextField();
+//            connectionName.setBounds(xAxis, 65, width, height);
+//            connectionPanel.add(connectionName);
+//        } else {
+//            labels[0] = "";
+//        }
+
         databaseType = new JComboBox(databaseTypeList);
         databaseType.setBounds(183,95,200,20);
         connectionPanel.add(databaseType);
@@ -162,5 +163,4 @@ public class ConnectionGUI extends JFrame {
             yAxis += 30;
         }
     }
-
 }

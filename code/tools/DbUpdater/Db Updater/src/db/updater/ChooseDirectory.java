@@ -1,0 +1,84 @@
+package db.updater;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+
+public class ChooseDirectory extends JFrame {
+    private JTextField directory;
+    private EventListener eventListener;
+
+    public ChooseDirectory() {
+        eventListener = new EventListener(this);
+        setLayout(null);
+        setTitle("Chose Your Directory");
+        directory = new JTextField("Set Project Directory");
+        directory.setBounds(40,20,300,20);
+        directory.setEditable(false);
+        JButton chooseButton = new JButton("Choose");
+        chooseButton.addActionListener(eventListener);
+        chooseButton.setActionCommand("choose");
+        chooseButton.setBounds(80,50,100,30);
+
+        JButton saveButton = new JButton("Save");
+        saveButton.setBounds(200,50,100,30);
+        saveButton.setActionCommand("save");
+        saveButton.addActionListener(eventListener);
+        add(saveButton);
+
+        add(chooseButton);
+        add(directory);
+        setVisible(true);
+        setSize(400,120);
+        setResizable(false);
+    }
+
+    public JTextField getDirectory() {
+        return directory;
+    }
+
+    class EventListener implements ActionListener {
+        public  ChooseDirectory chooseDirectory;
+        public EventListener(ChooseDirectory chooseDirectory) {
+            this.chooseDirectory = chooseDirectory;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            switch (e.getActionCommand().toLowerCase()) {
+                case "choose":
+                    getDirectory();
+                    break;
+                case "save":
+                    saveSettings();
+                    break;
+                 default:
+                     break;
+
+            }
+        }
+
+        private void getDirectory() {
+            String directory = Utils.selectDirectory();
+            if(!directory.isEmpty())
+                chooseDirectory.getDirectory().setText(directory);
+        }
+
+        private void saveSettings() {
+            if(chooseDirectory.getDirectory().getText().equalsIgnoreCase("Set Project Directory")) {
+                JOptionPane.showMessageDialog(chooseDirectory,
+                        "Please Enter TipQA Directory",
+                        "Warning",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            Utils.saveDirectory(chooseDirectory.getDirectory().getText());
+            chooseDirectory.dispose();
+            new MainMenu();
+        }
+    }
+}

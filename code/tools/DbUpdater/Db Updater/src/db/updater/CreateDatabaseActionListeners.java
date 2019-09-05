@@ -1,8 +1,6 @@
 package db.updater;
 
-import javax.swing.JButton;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextArea;
+import javax.swing.*;
 import java.awt.TextArea;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -38,12 +36,40 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
     private void performNextButtonClick (ActionEvent e) {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
+        String databaseType = String.valueOf(createNewDatabaseGUI.getDatabaseType().getSelectedItem());
+        String databaseName = createNewDatabaseGUI.getDatabaseName().getText();
+        if(selectedTab == 0) {
+            if(databaseName.isEmpty()) {
+                showError("Enter Database Name");
+                return;
+            }
+            if("oracle".equalsIgnoreCase(databaseType)) {
+                createNewDatabaseGUI.getUsernameTextField().setText(databaseName);
+                createNewDatabaseGUI.getUsernameTextField().setEditable(false);
+                createNewDatabaseGUI.getNewUserCheckBox().setSelected(true);
+                createNewDatabaseGUI.getNewUserCheckBox().setEnabled(false);
+            }
+        }
+
+        if(selectedTab ==  1) {
+            boolean isNewUser = createNewDatabaseGUI.getNewUserCheckBox().isSelected();
+            String username = createNewDatabaseGUI.getUsernameTextField().getText();
+            String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
+            if(isNewUser) {
+                if(username.isEmpty() || password.isEmpty()) {
+                    showError("Enter Username and Password");
+                    return;
+                }
+            }
+        }
+
         if(selectedTab >= 2) return;
         JTabbedPane tab = createNewDatabaseGUI.getTabs();
         tab.setEnabledAt(selectedTab,false);
         tab.setEnabledAt(++selectedTab,true);
         tab.setSelectedIndex(selectedTab);
         JButton  button = (JButton) e.getSource();
+
         if(selectedTab > 0) {
             createNewDatabaseGUI.getBackButton().setEnabled(true);
         }
@@ -52,9 +78,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
             createNewDatabaseGUI.getFinishButton().setEnabled(true);
             JTextArea summary = createNewDatabaseGUI.getSummaryTextArea();
             summary.setText("A new " + createNewDatabaseGUI.getDatabaseName().getText() + "Will be created");
+            String user = createNewDatabaseGUI.getDbaUsername().getText();
             if(createNewDatabaseGUI.getNewUserCheckBox().isSelected()) {
-                summary.append(" for user " + createNewDatabaseGUI.getUsernameTextField().getText());
+                user = createNewDatabaseGUI.getUsernameTextField().getText();
             }
+            summary.append(" for user " + user);
         }
     }
 
@@ -87,56 +115,120 @@ public class CreateDatabaseActionListeners implements ActionListener {
         String username = createNewDatabaseGUI.getUsernameTextField().getText();
         String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
         boolean saveConnection = createNewDatabaseGUI.getSaveConnectionCheckBox().isSelected();
-        TextArea logs = createNewDatabaseGUI.getLogs();
+        //TextArea logs = createNewDatabaseGUI.getLogs();
         ConnectionSettings connectionSettings = new ConnectionSettings(hostName, dbaUsername, dbaPassword, null, databaseType);
-        String sql = "CREATE DATABASE " + databaseName;
-        logs.append("\nCreating new Database "+ databaseName+"\n");
 
-        StringBuilder userSQL = new StringBuilder(1024);
-        StringBuilder loginSQL = new StringBuilder(1024);
+//        if(databaseName.isEmpty()) {
+//            JOptionPane.showMessageDialog(createNewDatabaseGUI,
+//                    "Enter A Database name",
+//                    "Warning",
+//                    JOptionPane.WARNING_MESSAGE);
+//            return;
+//        }
+
+
+        Log.appendLog("\nCreating new Database "+ databaseName+"\n");
+
+        String userSql = null;
         if(isNewUser) {
-            loginSQL.append("CREATE LOGIN ");
-            loginSQL.append(username);
-            loginSQL.append(" WITH PASSWORD = '");
-            loginSQL.append(password);
-            loginSQL.append("'");
+            if(username.isEmpty() || password.isEmpty()) {
+                JOptionPane.showMessageDialog(createNewDatabaseGUI,
+                        "Please Enter Username and Password.",
+                        "Warning",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
-            userSQL.append("CREATE USER ");
-            userSQL.append(username);
-            userSQL.append(" FOR LOGIN ");
-            userSQL.append(username);
-            userSQL.append("\n\nEXEC sp_addrolemember N'db_datawriter', N'");
-            userSQL.append(username);
-            userSQL.append("'");
-            //System.out.println(userSQL.toString());
+            if("mssql".equalsIgnoreCase(databaseType)) userSql = userSqlForMsSql(username, password);
+            else if("oracle".equalsIgnoreCase(databaseType)) userSql = userSqlForOracle(username, password);
         }
 
         try {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
-            DatabaseConnection.runSql(connection,sql, logs);
-            connectionSettings.setDatabaseName(databaseName);
-            connection = DatabaseConnection.makeConnection(connectionSettings);
-            if(isNewUser) {
-                DatabaseConnection.runSql(connection,loginSQL.toString(), logs);
-                DatabaseConnection.runSql(connection,userSQL.toString(), logs);
+            if("mssql".equalsIgnoreCase(databaseType)){
+                String sql = "CREATE DATABASE " + databaseName;
+                DatabaseConnection.runSql(connection,sql);
+                connectionSettings.setDatabaseName(databaseName);
+                connection = DatabaseConnection.makeConnection(connectionSettings);
+
+                if(isNewUser) {
+                    DatabaseConnection.runSql(connection,userSql);
+                }
+            }
+            else {
+                DatabaseConnection.runSql(connection,"alter session set \"_ORACLE_SCRIPT\"=true");
+                DatabaseConnection.runSql(connection,userSql);
+                DatabaseConnection.runSql(connection,"grant create session, create table, create view TO  " + username);
+                DatabaseConnection.runSql(connection,"alter user "+ username+ " default tablespace users\n" +
+                        "quota unlimited on users");
+                connectionSettings.setUserName(username);
+                connectionSettings.setPassword(password);
+                connection = DatabaseConnection.makeConnection(connectionSettings);
             }
 
-            logs.append("DatabaseCreated\n");
+            Log.appendLog("\nDatabase Created");
+
             if("default".equalsIgnoreCase(schemaType)) {
-                DatabaseConnection.runSQLScrips("Default", logs);
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
             }
-            if("demo".equalsIgnoreCase(schemaType)) {
-                DatabaseConnection.runSQLScrips("Demo", logs);
+            else if("demo".equalsIgnoreCase(schemaType)) {
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Demo");
+            } else {
+                showError("Schema Type "+ schemaType + " Not Implemented");
+                return;
             }
             if(saveConnection) {
-                DatabaseConnection.saveConnection(connectionSettings);
+                try {
+                    DatabaseConnection.saveConnection(connectionSettings);
+                } catch (Exception e) {
+                    Log.appendLog("\nconnection Save Error : "+ e.getMessage());
+                }
             }
             connection.close();
         } catch (SQLException e) {
-            logs.append("\nError Running Sql : "+ e.getMessage());
+            Log.appendLog("\nError Running Sql : "+ e.getMessage());
         } catch (Exception e) {
-            logs.append("Connection Rejected");
+            if(e.getMessage().equals("Directory Not Found")) showError(e.getMessage());
+            else Log.appendLog("\nConnection Error");
         }
         createNewDatabaseGUI.dispose();
+    }
+
+    private String userSqlForMsSql(String username, String password) {
+        StringBuilder userSQL = new StringBuilder(1024);
+        userSQL.append("CREATE LOGIN ");
+        userSQL.append(username);
+        userSQL.append(" WITH PASSWORD = '");
+        userSQL.append(password);
+        userSQL.append("'");
+        userSQL.append("\n\n");
+        userSQL.append("CREATE USER ");
+        userSQL.append(username);
+        userSQL.append(" FOR LOGIN ");
+        userSQL.append(username);
+        userSQL.append("\n\nEXEC sp_addrolemember N'db_datawriter', N'");
+        userSQL.append(username);
+        userSQL.append("'");
+        return  userSQL.toString();
+    }
+
+    private String userSqlForOracle(String username, String password) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("CREATE USER ");
+        sql.append(username);
+        sql.append(" IDENTIFIED BY \"");
+        sql.append(password);
+        sql.append("\"");
+        System.out.println(sql.toString());
+        return  sql.toString();
+    }
+
+    private void showError(String warning) {
+        JOptionPane.showMessageDialog(createNewDatabaseGUI,
+                warning,
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
     }
 }

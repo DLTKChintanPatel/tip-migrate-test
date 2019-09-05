@@ -27,9 +27,9 @@ public class CreateNewDatabase extends ConnectionGUI {
    // private CreateDatabaseActionListeners createDatabaseActionListeners;
     private JTextArea summaryTextArea;
 
-    public CreateNewDatabase(TextArea logs) {
+    public CreateNewDatabase() {
         super("Create New Database");
-        this.logs = logs;
+       // this.logs = logs;
         this.createGui();
     }
 
@@ -53,9 +53,7 @@ public class CreateNewDatabase extends ConnectionGUI {
         return summaryTextArea;
     }
 
-    public TextArea getLogs() {
-        return logs;
-    }
+
 
     public JComboBox getSchemaType() {
         return schemaType;
@@ -80,7 +78,7 @@ public class CreateNewDatabase extends ConnectionGUI {
     private void createGui() {
         CreateDatabaseActionListeners createDatabaseActionListeners = new CreateDatabaseActionListeners(this);
 
-        JPanel connectionTab = createConnectionPanel(true);
+        JPanel connectionTab = createConnectionPanel();
         JPanel databaseOptionsTab = createDatabaseOptionsPanel();
         JPanel summaryTab = createSummaryPanel();
         tabs = new JTabbedPane();

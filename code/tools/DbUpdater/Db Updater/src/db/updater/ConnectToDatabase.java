@@ -10,31 +10,49 @@ public class ConnectToDatabase extends ConnectionGUI {
 
     public JButton saveButton;
     public JButton cancelButton;
+    private MainMenu mainMenu;
 
-    public ConnectToDatabase() {
+    public ConnectToDatabase(MainMenu mainMenu) {
         super("Connect To Database");
         createGUI();
+        this.mainMenu = mainMenu;
     }
 
     private void createGUI() {
-        JPanel connectionPanel = createConnectionPanel(false);
+        JPanel connectionPanel = createConnectionPanel();
         connectionPanel.setBounds(5,1,485,430);
 
         saveButton = new JButton("Save");
-        cancelButton = new JButton("Cancel Button");
+        cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
 
-        saveButton.setBounds(120,435,90,30);
+        cancelButton.setBounds(250,435,100,30);
+        saveButton.setBounds(120,435,100,30);
         saveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 //DatabaseConnection.saveConnection(getHostName().getText(), getDbaUsername().getText(), String.valueOf(getDbaPasswordField().getPassword()));
                 ConnectionSettings connectionSettings = new ConnectionSettings(getHostName().getText(),getDbaUsername().getText(),
                         String.valueOf(getDbaPasswordField().getPassword()),getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
-                DatabaseConnection.saveConnection(connectionSettings);
+                try {
+                    DatabaseConnection.saveConnection(connectionSettings);
+                    mainMenu.checkConnection();
+                    dispose();
+
+                }catch (Exception ex) {
+                    System.out.println(ex.getMessage());
+                    return;
+                }
             }
         });
 
         add(saveButton);
+        add(cancelButton);
 
         add(connectionPanel);
         setSize(Settings.WINDOW_WIDTH,Settings.WINDOW_HEIGHT);
@@ -42,4 +60,6 @@ public class ConnectToDatabase extends ConnectionGUI {
         setVisible(true);
         setResizable(false);
     }
+
+    //private class connectDatabaseActionListene
 }

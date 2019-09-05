@@ -17,4 +17,8 @@ TipQABase/TipQAWeb/nb-configuration.xml
 /DbUpdater/Db Updater/nbproject/private/
 /DbUpdater/Db Updater/build/
 /DbUpdater/Db Updater/.idea/
-/DbUpdater/Db Updater/resources/
+/DbUpdater/Db Updater/database_scripts/
+/DbUpdater/Db Updater/dist/
+/DbUpdater/Db Updater/hbm/
+/DbUpdater/Db Updater/META-INF/
+/DbUpdater/Db Updater/out/

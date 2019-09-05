@@ -2,11 +2,19 @@ package db.updater;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
+import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.TextArea;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.File;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Scanner;
 
 
 public class MainMenu extends JFrame {
@@ -19,15 +27,20 @@ public class MainMenu extends JFrame {
     private TextArea logs;
     private MainMenuActionListeners actionListeners;
 
+    private JTextField directory;
 
     public MainMenu() {
         actionListeners = new MainMenuActionListeners(this);
         this.createGui();
+        repaint();
+        checkConnection();
+        checkVersion();
+        Log.log = this.logs;
     }
 
-    public TextArea getLogs() {
-        return logs;
-    }
+//    public TextArea getLogs() {
+//        return logs;
+//    }
 
     private void createGui() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -49,24 +62,53 @@ public class MainMenu extends JFrame {
         JPanel leftPanel = new JPanel(null);
         leftPanel.setBounds(0,0,450,620);
 
-        connectToDatabaseButton = new JButton("TipQA Database Connection");
+        connectToDatabaseButton = new JButton("Checking Connection ... ");
         connectToDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
         connectToDatabaseButton.setBounds(5,10,180,40);
+        connectToDatabaseButton.setEnabled(false);
         connectToDatabaseButton.setActionCommand("connect");
         connectToDatabaseButton.addActionListener(actionListeners);
         leftPanel.add(connectToDatabaseButton);
 
-        updateDatabaseButton = new JButton("Update to Version 10.12.12");
+        updateDatabaseButton = new JButton("Update");
         updateDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
         updateDatabaseButton.setBounds(270,10,180,40);
         updateDatabaseButton.setActionCommand("update");
+        updateDatabaseButton.setEnabled(false);
+        updateDatabaseButton.addActionListener(actionListeners);
         leftPanel.add(updateDatabaseButton);
 
+        JLabel directoryLabel = new JLabel("TipQA Directory");
+        directoryLabel.setBounds(5,60,100,20);
+        leftPanel.add(directoryLabel);
+
+        directory = new JTextField(Settings.directory);
+        directory.setEditable(false);
+        directory.setBounds(100,60,350,25);
+        directory.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        directory.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                super.mouseClicked(e);
+                String folderPath = Utils.selectDirectory();
+                if(!folderPath.isEmpty()) {
+                    directory.setText(folderPath);
+                    Settings.directory = folderPath;
+                    Utils.saveDirectory(folderPath);
+                    checkVersion();
+                }
+            }
+        });
+
+        leftPanel.add(directory);
+
+
+
         logs = new TextArea();
-        logs.setBounds(5,60,445,560);
+        logs.setBounds(5,90,445,470);
         logs.setEditable(false);
-       // logs.setText("Some Logs that will appear here");
         leftPanel.add(logs);
+       // Log.log = this.logs;
 
         return leftPanel;
     }
@@ -77,40 +119,97 @@ public class MainMenu extends JFrame {
 
         compareDatabaseButton = new JButton("Compare Database");
         compareDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
-        compareDatabaseButton.setBounds(15,70,150,35);
+        compareDatabaseButton.setBounds(15,90,150,35);
+        compareDatabaseButton.setActionCommand("compare");
+        compareDatabaseButton.addActionListener(actionListeners);
         rightPanel.add(compareDatabaseButton);
 
         applyLicenceButton = new JButton("Apply License");
         applyLicenceButton.setFont(new Font("Arial",Font.PLAIN,10));
-        applyLicenceButton.setBounds(15,110,150,35);
+        applyLicenceButton.setBounds(15,130,150,35);
         applyLicenceButton.setActionCommand("license");
         applyLicenceButton.addActionListener(actionListeners);
         rightPanel.add(applyLicenceButton);
 
         createNewDatabaseButton = new JButton("Create New Database");
         createNewDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
-        createNewDatabaseButton.setBounds(15,150,150,35);
-        createNewDatabaseButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                new CreateNewDatabase(getLogs());
-            }
-        });
+        createNewDatabaseButton.setBounds(15,170,150,35);
+        createNewDatabaseButton.setActionCommand("create");
+        createNewDatabaseButton.addActionListener(actionListeners);
         rightPanel.add(createNewDatabaseButton);
 
         return rightPanel;
     }
 
-//    public class LicenseEvent implements ActionListener{
-//        MainMenu menu;
-//        public LicenseEvent(MainMenu parent) {
-//            this.menu = parent;
-//        }
-//
-//        @Override
-//        public void actionPerformed(ActionEvent e) {
-//
-//        }
-//    }
+    public void checkConnection() {
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        try {
+            Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+            updateDatabaseButton.setEnabled(true);
+            String databseName = connectionSettings.getDatabaseName();
+            if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+                databseName = connectionSettings.getUserName();
+            }
+            connectToDatabaseButton.setText("Connected to "+databseName);
+            connection.close();
+        } catch (Exception e) {
+            connectToDatabaseButton.setText("Connect to a Database" );
+            updateDatabaseButton.setEnabled(false);
+        }
+        connectToDatabaseButton.setEnabled(true);
+    }
+
+    private void checkVersion() {
+        String databaseVersion = getDatabaseVersion();
+        String tipqaVersion = getTipQaVersion();
+        if(tipqaVersion == null) {
+            return;
+        }
+       // System.out.println(databaseVersion+" "+tipqaVersion);
+        if(databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0) {
+            updateDatabaseButton.setText("Update To Version "+ tipqaVersion);
+        } else {
+            updateDatabaseButton.setEnabled(false);
+        }
+    }
+
+    private String getDatabaseVersion() {
+        String sql = "SELECT MAX(DB_UPDATE_REV) FROM G_SETUP";
+        try {
+            ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+            Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+            ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, sql);
+            sqlResult.next();
+            String maxVersion = sqlResult.getString(1);
+            connection.close();
+            return maxVersion;
+        } catch (SQLException e) {
+            System.out.println("SQL ERROR : "+ e.getMessage());
+            return null;
+        }catch (Exception e) {
+            System.out.println("Exception : "+ e.getMessage());
+            return null;
+        }
+    }
+
+    private String getTipQaVersion() {
+        String directory = Settings.directory;
+        File versionFile = new File(directory+"\\META-INF\\MANIFEST.MF");
+        try {
+            Scanner scanner = new Scanner(versionFile);
+            while (scanner.hasNextLine()) {
+                String input = scanner.nextLine();
+                String[] splittedLine = input.split(": ");
+                if(splittedLine.length != 2) continue;;
+                if("TipQA-DB-Compatible-Version".equalsIgnoreCase(splittedLine[0])) {
+                    return splittedLine[1];
+                }
+            }
+            return  null;
+        } catch (Exception e) {
+            System.out.println("MANIFEST.MF not found");
+            return  null;
+        }
+    }
 }
 
