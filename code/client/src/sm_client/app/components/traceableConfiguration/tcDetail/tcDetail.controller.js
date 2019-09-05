@@ -1,4 +1,4 @@
-// LINT_TAG 3155C67D93688BF9393FDA01D0A43FFFCB286E97D344066D75150CA5365125A0
+// LINT_TAG 1B29DAF9E09A6BE77A5AC8D3D1501F7CFCBDA90FC852F4BAAE7621D9CD04931F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -998,7 +998,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
                 if (this.llSerialNumberChanged) {
-                    this.tcDetailService.checkSnChars(rowdata, this).then(() => {
+                    this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
@@ -2166,6 +2166,9 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
             selectedRowData.validateSerialNumber = false;
         }
+        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
+            selectedRowData.validatePartNumber = false;
+        }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.validateReceiverNumber = false;
         }
@@ -2191,6 +2194,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
             selectedRowData.workOrder = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
+            selectedRowData.llSerialNumber = "";
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
             selectedRowData.llPartNumber = "";

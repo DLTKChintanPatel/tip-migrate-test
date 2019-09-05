@@ -1,4 +1,4 @@
-// LINT_TAG DA08BBE1ED8D831922FED5BF896FDD61AA92B9F8DE3D720E5BCC460E47B5FA36
+// LINT_TAG 42B8E3934D640D8F7E73E974F41E357CD6BF24CC1AB82C3AF680EB440A683B8E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1762,9 +1762,9 @@ class tcDetailService {
         }
     }
 
-    checkSnChars (row, thisScope) {
+    checkSnChars (row, oldLlSerialNumber, thisScope) {
         let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
-        let activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T';
+        let activateSnSpecialChars = false;
         let promise;
         if (row.llPartNumber) {
             let params = {
@@ -1773,7 +1773,7 @@ class tcDetailService {
             };
             promise = this.dataService.getItemMaster(params, true).then(data => {
                 if (!data.data.message && data.data.itemMaster) {
-                    activateSnSpecialChars = activateSnSpecialChars && data.data.itemMaster.allowSnSpecialChars != 'T';
+                    activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T' && data.data.itemMaster.allowSnSpecialChars != 'T';
                 }
             });
         } else {
@@ -1788,6 +1788,7 @@ class tcDetailService {
                         let grid = getGridInstance(thisScope.tcLowerLevelGridContainer);
                         let rowIndex = grid.getRowIndexByKey(row.id);
                         if (rowIndex != -1) {
+                            row.llSerialNumber = oldLlSerialNumber;
                             grid.editRow(rowIndex);
                             grid.focus(grid.getCellElement(rowIndex, 'llSerialNumber'));
                         }
@@ -1849,71 +1850,81 @@ class tcDetailService {
         if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                // e.oldData.validateSerialNumber = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            // e.oldData.validateSerialNumber = true;
+            thisScope.skipLowerLevelValidation = false;
         }
+
+        if ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.newData.isModified = true;
+            }
+            e.newData.validatePartNumber = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validatePartNumber = false;
+        }
+
         if ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateHeatCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateHeatCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateHeatCode = false;
         }
+
         if ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateLotCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateLotCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateLotCode = false;
         }
+
         if ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateTraceCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateTraceCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateTraceCode = false;
         }
+
         if ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateDateCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateDateCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateDateCode = false;
         }
+
         if ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateWorkOrder = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateWorkOrder = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateWorkOrder = false;
         }
+
         if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
             }
-        }
-
-        if ( !e.newData.lotCode ) {
-            e.newData.validateLotCode = false;
-        }
-        if ( !e.newData.heatCode ) {
-            e.newData.validateHeatCode = false;
-        }
-        if ( !e.newData.dateCode ) {
-            e.newData.validateDateCode = false;
-        }
-        if ( !e.newData.traceCode ) {
-            e.newData.validateTraceCode = false;
-        }
-        if ( !e.newData.workOrder ) {
-            e.newData.validateWorkOrder = false;
-        }
-        if ( !e.newData.receiverNumber ) {
+            e.newData.validateReceiverNumber = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
             e.newData.validateReceiverNumber = false;
         }
+
         // if(angular.isArray(e.oldData.lotCodeList)){
         //    if(e.oldData.lotCodeList.length > 1){
         //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
@@ -2056,6 +2067,7 @@ class tcDetailService {
             if (e.newData.llSerialNumber) {
                 e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
                 thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
+                thisScope.oldLlSerialNumber = e.oldData.llSerialNumber;
             }
 
             if (e.newData.llPartNumber) {

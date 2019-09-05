@@ -1,0 +1,54 @@
+// LINT_TAG C35B473BB22592018CCE0444D67C4A7CF923FD52848FDE4C2C7D00777A2D188F
+'use strict';
+import $log from 'hlog';
+import SupplierTypeController from '../supplierType.controller';
+
+class SupplierTypeQueryController extends SupplierTypeController {
+    constructor(supplierTypeQueryService, dataService, $state, suppliertypedomain, $stateParams, $q, $scope, $location, $timeout, suppliertypeservice) {
+        super(supplierTypeQueryService, dataService, $state, suppliertypedomain, $stateParams, $q, $scope);
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.supplierTypeQueryService = supplierTypeQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.supplierTypeService = suppliertypeservice;
+        this.domain = suppliertypedomain;
+
+        let self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            $log.info( 'recordChanged' );
+        } );
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "code":         this.domain.queryData.vendorType,
+            "codeDesc":     this.domain.queryData.vendorTypeDesc,
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getSupplierType( params )
+            .then( data => {
+                $log.info( 'getSupplierType: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData = data.data.srVendorTypeList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+}
+
+export default SupplierTypeQueryController;
