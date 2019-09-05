@@ -1,4 +1,4 @@
-// LINT_TAG 7ED661E6E77EBCEDC11C5313CCC35A072770EB674ABD3AE57AFBBA6B21B7517F
+// LINT_TAG DFE910355F184CB7A5464376DF72A7E2B3A846486919C6EED2267ECBDCCE2C99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -235,7 +235,7 @@ public class ConfigurationService {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
 
-        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A");
+        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
 
         return supplierTypeResponse;
@@ -275,7 +275,7 @@ public class ConfigurationService {
             }
             if (isSupplierTypeUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate Supplier Type already exists in the database.");
+                response.setMessage("DUPLICATE_SUPPLIER_TYPE");
                 return response;
             } else if (wasSupplierTypeCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -293,6 +293,7 @@ public class ConfigurationService {
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrVendorType(supplierTypeDAO.getSupplierType(srVendorType.getVendorType(), srVendorType.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -311,7 +312,7 @@ public class ConfigurationService {
                 srVendorTypeObj.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Supplier Type is being used. You can not delete it.");
+                response.setMessage("SUPPLIER_IS_BEING_USED");
                 return response;
             }
         } else {
@@ -325,6 +326,7 @@ public class ConfigurationService {
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorTypeObj);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrVendorType(supplierTypeDAO.getSupplierType(srVendorTypeObj.getVendorType(), srVendorTypeObj.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -349,7 +351,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Supplier Type not found for current unit");
+        response.setMessage("SUPPLIER_NOT_FOUND");
         return response;
     }
 
