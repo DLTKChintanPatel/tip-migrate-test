@@ -1,4 +1,4 @@
-// LINT_TAG BE7D7925E41EB64B78B5CA4BDCEA9235EF7EDD0F02F1D2B952B61F4B2A21BBF4
+// LINT_TAG E7D31B34005B11D19C230233F785291C47CC4E431C12B29E5A7001817663A1E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -269,6 +269,9 @@ public class SupplierPerformanceService {
                 if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
                     agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("Processing Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"), logs);
                 }
+                if(isNull(gVendor)) {
+                    continue;
+                }
                 /* Filter to fetch the desired srSetup */
                 SrSetup srSetup = srSetupList.stream().filter(setup ->
                                         setup.getSrCategory().equals(gVendor.getSrCategory())
@@ -323,8 +326,9 @@ public class SupplierPerformanceService {
                 
                 List<SrVendorRateQic> rollupQicRecords = buildAndReturnRolledUpSupplierLevelQICRecords(qualitativeRecords);
                 // use Rollup records to calculate Qualitive Rating for Vendor level record
-                supplierPerformanceQicService.calculateQicResult(rollupQicRecords, spSupplierRatingResult.getQualitativeRate());
-
+                if(rollupQicRecords.size() > 0) {
+                    supplierPerformanceQicService.calculateQicResult(rollupQicRecords, spSupplierRatingResult.getQualitativeRate());
+                }
                 carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
 
                 blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
@@ -424,7 +428,7 @@ public class SupplierPerformanceService {
     
     private List<SrVendorRateQic> buildAndReturnRolledUpSupplierLevelQICRecords(List<SrVendorRateQic> siteLevelQICRecords) {
         List<SrVendorRateQic> supplierLevelQICRecords = new ArrayList<>();
-        if(siteLevelQICRecords != null) {
+        if(siteLevelQICRecords != null && siteLevelQICRecords.size() > 0) {
             Map<String, SrVendorRateQic> rolledUpQICRecs = new HashMap<>();
                 
             for(SrVendorRateQic QICRecord: siteLevelQICRecords) {

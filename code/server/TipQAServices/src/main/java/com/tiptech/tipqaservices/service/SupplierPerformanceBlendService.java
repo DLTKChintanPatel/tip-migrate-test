@@ -1,4 +1,4 @@
-// LINT_TAG D3356E1B62709E2DD84CEA5E69E2D8F13F7520E13336D9CB0CB7B69DE1C8A0CE
+// LINT_TAG 27F99B28F167B826B1F3965D5E1212E4F0EDD84B0626527F1679750B101521BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,8 +359,8 @@ public class SupplierPerformanceBlendService {
         riQualLot.calculate();
         if ((riQualPc.getResult().compareTo(BigDecimal.ZERO) > 0) 
                 || (riQualLot.getResult().compareTo(BigDecimal.ZERO) > 0)) {
-            riQual.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
-            riQual.setWeightLots(srSetup.getRiDelivLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
+            riQual.setWeightPieces(srSetup.getRiWeightPieces() != null ? new BigDecimal(srSetup.getRiWeightPieces()) : BigDecimal.ZERO);
+            riQual.setWeightLots(srSetup.getRiWeightLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
             riQual.calculate(riQualPc.getResult(), riQualLot.getResult());
         }
     }
