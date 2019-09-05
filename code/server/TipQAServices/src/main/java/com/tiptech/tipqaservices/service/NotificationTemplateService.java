@@ -1,5 +1,5 @@
 
-// LINT_TAG 6BCAC0F48F03B7B3DF9F83EDD0D8247E62081B0135AC2A246A0CA926DB2DF336
+// LINT_TAG E7ADC544AAF3A2DC9D9C8617C3107D53688ED393DF81FDE42EA39EF182E874EF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -261,16 +261,18 @@ public class NotificationTemplateService {
             populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(ncRecord.getNcWhoResp());
-            Date today = dateUtils.getCurrentDBDate();
-            List<String> toEmails = new ArrayList<>();
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
-            
-            sendEmailAndInsertLogEmail(emailMsg,
-                    today,
-                    getNCEmailErrorTextHeader(ncRecord, templateDescription),
-                    getNCEmailSuccessfulMessage(ncRecord, templateDescription),
-                    emailOptions);
+            if (acIds != null) {
+                Date today = dateUtils.getCurrentDBDate();
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+
+                sendEmailAndInsertLogEmail(emailMsg,
+                        today,
+                        getNCEmailErrorTextHeader(ncRecord, templateDescription),
+                        getNCEmailSuccessfulMessage(ncRecord, templateDescription),
+                        emailOptions);
+            }
         }
     }
     
@@ -388,16 +390,18 @@ public class NotificationTemplateService {
             populateTemplateFieldsForCA(notificationTemplate, caRecord, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(caRecord.getCaWhoResp());
-            Date today = dateUtils.getCurrentDBDate();
-            List<String> toEmails = new ArrayList<>();
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+            if(acIds != null) {
+                Date today = dateUtils.getCurrentDBDate();
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
 
-            sendEmailAndInsertLogEmail(emailMsg,
-                    today,
-                    getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
-                    getEmailSuccessfulMessage(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
-                    emailOptions);
+                sendEmailAndInsertLogEmail(emailMsg,
+                        today,
+                        getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
+                        getEmailSuccessfulMessage(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
+                        emailOptions);
+            }
         }
     }
 
@@ -487,16 +491,18 @@ public class NotificationTemplateService {
             populateTemplateFieldsForCH(notificationTemplate, chRecord, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(chRecord.getChWhoResp());
-            Date today = dateUtils.getCurrentDBDate();
-            List<String> toEmails = new ArrayList<>();
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+            if(acIds != null) {
+                Date today = dateUtils.getCurrentDBDate();
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
 
-            sendEmailAndInsertLogEmail(emailMsg,
-                    today,
-                    getEmailErrorTextHeader(templateDescription, "Complaint Handling", chRecord.getChnumber(), chRecord.getChWhoResp()),
-                    getEmailSuccessfulMessage(templateDescription, "Complaint Handling", chRecord.getChnumber(), chRecord.getChWhoResp()),
-                    emailOptions);
+                sendEmailAndInsertLogEmail(emailMsg,
+                        today,
+                        getEmailErrorTextHeader(templateDescription, "Complaint Handling", chRecord.getChnumber(), chRecord.getChWhoResp()),
+                        getEmailSuccessfulMessage(templateDescription, "Complaint Handling", chRecord.getChnumber(), chRecord.getChWhoResp()),
+                        emailOptions);
+            }
         }
     }
     
@@ -587,16 +593,18 @@ public class NotificationTemplateService {
             populateTemplateFieldsForDM(notificationTemplate, dmRecord, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(dmRecord.getWhoResp());
-            Date today = dateUtils.getCurrentDBDate();
-            List<String> toEmails = new ArrayList<>();
-            toEmails.add(acIds.getEmail());
-            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+            if(acIds != null) {
+                Date today = dateUtils.getCurrentDBDate();
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
 
-            sendEmailAndInsertLogEmail(emailMsg,
-                    today,
-                    getEmailErrorTextHeader(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
-                    getEmailSuccessfulMessage(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
-                    emailOptions);
+                sendEmailAndInsertLogEmail(emailMsg,
+                        today,
+                        getEmailErrorTextHeader(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                        getEmailSuccessfulMessage(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                        emailOptions);
+            }
         }
     }
      
