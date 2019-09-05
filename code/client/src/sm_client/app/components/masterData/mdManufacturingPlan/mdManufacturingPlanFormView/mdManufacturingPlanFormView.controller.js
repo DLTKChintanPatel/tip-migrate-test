@@ -1,4 +1,4 @@
-// LINT_TAG 654617D057FE61726AB2498A1046467F84B71F63A818EAE7A34B898F00C61CF5
+// LINT_TAG F224B97092B1EA2FAF167304DCB16717F6D9C83697930B3C433341B5E2932B97
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -69,10 +69,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     loadSummeryChanges() {
-        if (this.domain.currentSelectedRecord.planNumber
-            && (!this.domain.summeryChanges || this.domain.summeryChanges.length == 0
-                || this.domain.summeryChanges[0].planNumber != this.domain.currentSelectedRecord.planNumber
-                || this.domain.summeryChanges[0].planRevision != this.domain.currentSelectedRecord.planRevision)) {
+        if (this.domain.currentSelectedRecord) {
             let params = {
                 "planNumber":   this.domain.currentSelectedRecord.planNumber,
                 "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -255,7 +252,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED
             },
             {
