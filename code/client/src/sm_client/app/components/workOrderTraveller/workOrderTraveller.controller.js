@@ -1,4 +1,4 @@
-// LINT_TAG F5E2EDB78B02A204CF626F5E0B7AC82EF92FEA407FF4EF8ABD9341DFDBDB7D54
+// LINT_TAG 669B3487DE6316A4DFC44E0CC27EAA0E1B3177A849238EFAAAECC5876D14ACA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,6 +18,7 @@ class workOrderTravellerController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.record.dateCreatedFrom = null;
         this.record.dateCreatedTo = null;
+        this.record.printOneReportForEachSerial = false;
         this.activate();
 
         $scope.$on('tip:logout', (event) => {
@@ -133,6 +134,7 @@ class workOrderTravellerController extends ComponentController {
         params.partRevision = this.record.partRevision ? this.record.partRevision : "";
         params.project = this.record.project ? this.record.project : "";
         params.jobdate = this.record.jobdate ? this.record.jobdate : "";
+        params.printOneReportForEachSerial = this.record.printOneReportForEachSerial ? this.record.printOneReportForEachSerial : false;
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
         params.woRoutingTemplate = this.record.woRoutingTemplate ? this.record.woRoutingTemplate : "";

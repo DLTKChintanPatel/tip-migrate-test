@@ -1,3 +1,4 @@
+// LINT_TAG 89C93C4B6974A96D4C984368A9682FD90D5495266860AE4E74783CD3F8F9E2A9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,25 +9,34 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import supplierTypeService from './supplierType.svc';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import supplierTypeQuery from './supplierTypeQuery/supplierTypeQuery';
+import supplierTypeList from './supplierTypeList/supplierTypeList';
+import supplierTypeFormView from './supplierTypeFormView/supplierTypeFormView';
+import supplierTypeDomain from './supplierType.domain';
+
 import 'angular-ui-sortable';
-import Grid from '../../grid/grid';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let supplierType = angular.module('suppliertype', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent','infodrilldownform'
+    'ui.router',
+    'ui.bootstrap',
+    supplierTypeQuery.name,
+    supplierTypeList.name,
+    supplierTypeFormView.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.codemaintenance.suppliertype', {
-                url: '/suppliertype',
-                template: '<suppliertype></suppliertype>'
+                "abstract": false,
+                "url":      '/suppliertype',
+                "params":   {
+                    "accessType": null,
+                },
+                "template": '<suppliertype></suppliertype>'
             });
     })
-.directive('suppliertype', supplierTypeComponent)
-.factory('supplierTypeService', supplierTypeService.factory);
-
+    .directive('suppliertype', supplierTypeComponent)
+    .factory('suppliertypedomain', supplierTypeDomain.factory)
+    .factory('suppliertypeservice', supplierTypeService.factory);
 export default supplierType;

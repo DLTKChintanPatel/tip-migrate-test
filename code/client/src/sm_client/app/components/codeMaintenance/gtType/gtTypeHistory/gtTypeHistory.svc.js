@@ -1,4 +1,4 @@
-// LINT_TAG 9C83801C2D853223FE9D97B6B77E748604F58E095DDE7C59A46FD17745598A66
+// LINT_TAG 6C1E98EA7F11BCA070B040ED269F269AA463A8B374A81AB9B684DD53F88A425
 'use strict';
 import $log from 'hlog';
 
@@ -7,11 +7,11 @@ class gtTypeHistoryService {
         this.dataService = dataService;
     }
 
-    gtTypeHistoryList(request){
+    gtTypeHistoryList(request) {
         return this.dataService.gtTypeHistoryList(request).then(result => result.data);
     }
 
-    getGTTypeHistoryListGridColumns( lang ){
+    getGTTypeHistoryListGridColumns( lang ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -30,12 +30,12 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revDate',
-                "caption":   lang.REVISION_BY
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeOrder',
+                "dataField": 'revDate',
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -53,7 +53,7 @@ class gtTypeHistoryService {
                 "dataField": 'typePurchPopup',
                 "caption":   lang.ACTIVATE_CALIBRATION /* modify datafield*/
             },
-           
+
             {
                 "alignment": 'center',
                 "dataField": 'locValidate',
@@ -124,13 +124,13 @@ class gtTypeHistoryService {
                 "dataField": 'editCalEmployee',
                 "caption":   lang.EDIT_CAL_EMPLOYEE
             },
-            
+
             {
                 "alignment": 'center',
                 "dataField": 'supValidate',
                 "caption":   lang.SUPPLIER_VALIDATION
             },
-           
+
             {
                 "alignment": 'center',
                 "dataField": 'poValidate',
@@ -201,7 +201,7 @@ class gtTypeHistoryService {
                 "dataField": 'lockBuyerFld',
                 "caption":   lang.PROJECT_VALIDATION
             },
-            
+
             {
                 "alignment": 'center',
                 "dataField": 'contractValidate',
@@ -212,7 +212,7 @@ class gtTypeHistoryService {
                 "dataField": 'lockPnFldGen',
                 "caption":   lang.ALLOW_EDIT_OF_PROJECT
             },
-           
+
             {
                 "alignment": 'center',
                 "dataField": 'alwVdFromPre',
@@ -247,5 +247,5 @@ class gtTypeHistoryService {
     }
 }
 
-gtTypeHistoryService.factory.$inject = ['dataService'];
+gtTypeHistoryService.factory.$inject = [ 'dataService' ];
 export default gtTypeHistoryService;
