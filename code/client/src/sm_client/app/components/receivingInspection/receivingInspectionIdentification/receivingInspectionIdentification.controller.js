@@ -1,4 +1,4 @@
-// LINT_TAG E101413B4FD3FEF8E9D51EF22AF8DD6E3FA8858E383CF590C97ED0A2D0015FF2
+// LINT_TAG 257183B01C84BC209346EE5AC27F8603C5428CE15BCD5EE12C444F5CB8FAE7A6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -74,15 +74,18 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', (event, arg) => {
             this.initializeUILayout();
         });
-        $scope.$on('RI_SETUP_LOADED', () => {
-            this.saveConfiguration();
-
-            //this.initializeUILayout();
+        $scope.$on('RI_SETUP_LOADED', (event, saved) => {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            if (saved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
         });
         $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
-            this.initializeUILayout();
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.initializeUILayout();
         });
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
@@ -273,37 +276,37 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     saveConfiguration() {
-        this.riParametersDomain.stateController.saveChanges(true).then(success => {
-            if (success) {
-                this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        // this.riParametersDomain.stateController.saveChanges(true).then(success => {
+        //     if (success) {
+        // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
 
-                this.updateRecordsToElementsRelation();
+        this.updateRecordsToElementsRelation();
 
-                let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-                let revisionView = this.getViewWithoutDataSources(this.revisionView);
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
 
-                let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     'RI',
-                    "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessRiIdent').modal('show');
-                    }
-                    this.initializeUILayout();
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     'RI',
+            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessRiIdent').modal('show');
             }
+            this.initializeUILayout();
         });
+        //     }
+        // });
     }
 
     initUISortingOptions() {

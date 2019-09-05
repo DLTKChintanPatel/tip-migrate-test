@@ -1,9 +1,9 @@
-// LINT_TAG 6A92DE4D0271E17D7A57D8E4DED10FF7E633FC9B0FBC7A87E13A58584FA2E176
+// LINT_TAG 62BB86531E5DC2BECB54A72EF78277D8CD4CB2A5F260FE517FBE7C045B680AF0
 'use strict';
 import RiParametersController from './riParameters.controller';
 class RiParametersStateController extends RiParametersController {
     constructor(dataService, riParametersDomain, riParametersService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('riParameters', riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope,$timeout);
+        super('riParameters', riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -11,7 +11,7 @@ class RiParametersStateController extends RiParametersController {
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
     }
 
@@ -70,20 +70,20 @@ class RiParametersStateController extends RiParametersController {
         this.segmentScope.$broadcast('RI_REVISION_HISTORY_RECORD_CHANGED');
     }
 
-    allowFirst(){
+    allowFirst() {
         return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
-    
-    allowPrev(){
+
+    allowPrev() {
         return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != 0 && this.domain.currentRevisionHistoryGridResults.length;
     }
-    
-    allowNext(){
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+
+    allowNext() {
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     allowLast() {
-        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length-1 && this.domain.currentRevisionHistoryGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRevisionHistoryIndex != this.domain.currentRevisionHistoryGridResults.length - 1 && this.domain.currentRevisionHistoryGridResults.length;
     }
 
     canCreate() {
@@ -109,7 +109,7 @@ class RiParametersStateController extends RiParametersController {
 
     saveChanges(suppressEvent = false) {
         let params = {
-            riSetup: this.domain.currentSelectedRevision,
+            "riSetup": this.domain.currentSelectedRevision,
         };
         if (this.domain.identificationUILayoutChanged) {
             params.screenName = this.domain.identificationScreenName;
@@ -137,8 +137,8 @@ class RiParametersStateController extends RiParametersController {
                 return this.getRiSetup().then(() => {
                     this.domain.loadRevisionHistoryGrid();
                     this.domain.loadRevisions = false;
-                    if(!suppressEvent) {
-                        this.segmentScope.$broadcast('RI_SETUP_LOADED');
+                    if (!suppressEvent) {
+                        this.segmentScope.$broadcast('RI_SETUP_LOADED', [ true ]);
                     }
                     return true;
                 });
@@ -149,7 +149,6 @@ class RiParametersStateController extends RiParametersController {
     warningClickOk() {
         // TODO:
     }
-
 }
 
 export default RiParametersStateController;
