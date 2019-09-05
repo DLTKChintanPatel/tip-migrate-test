@@ -2797,7 +2797,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmGApprClass467'),
                                         "name":       lang.SURVEY_APPROVAL_CLASS,
-                                        "url":        "app.codemaintenance.surveyapproval",
+                                        "url":        "app.codemaintenance.surveyapproval.surveyapprovalquery",
                                         "accessType": this.userData.menuAccessMap.SRfrmGApprClass467 ? this.userData.menuAccessMap.SRfrmGApprClass467.accessType : "N"
                                     }
 
