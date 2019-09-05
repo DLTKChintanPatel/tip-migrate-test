@@ -31,7 +31,7 @@ class gtTypeHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISION_BY
+                "caption":   lang.REVISED_BY
             },
             {
                 "alignment": 'center',
