@@ -1,5 +1,5 @@
 
-// LINT_TAG 38D6567A84FE73F00EDC5CC31960CAC73A5738897946011B7CE0CE4443679D3B
+// LINT_TAG B28F625A3D8450993EB594DCA96EC1C58B658DE549101AF8597EBC0D47E538CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -764,7 +764,7 @@ public class NotificationTemplateService {
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getCaWhoResp(), caRecord.getBusinessUnit());
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getCaWhoResp(), caRecord.getBusinessUnit()); 
             if(acIdsBums != null){
                 acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
             }
@@ -889,5 +889,52 @@ public class NotificationTemplateService {
             }
             
             return response;
-    }   
+    }
+
+    public Boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation, boolean sendToSupervisor) throws Exception {
+        Boolean response = false;
+        AcIds acIds = null;
+        if (sendToSupervisor) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(dmRecord.getWhoResp(), dmRecord.getBusinessUnit()); 
+            if(acIdsBums != null){
+                acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
+            }
+        } else {
+            acIds = businessUnitDAO.getAcIds(dmRecord.getWhoResp());
+        }
+        response = writeEmailRecordForDm(dmRecord, templateDescription, escalation, acIds);
+        return response;
+    }
+    
+    public Boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation, AcIds acIds) throws Exception {
+        Boolean response = false;
+        if (dmRecord != null && acIds != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification Template";
+            }
+            
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(dmRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(dmRecord.getBusinessUnit());
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "DM", businessUnitList);
+            populateTemplateFieldsForDM(notificationTemplate, dmRecord, emailOptions);
+
+            Date today = dateUtils.getCurrentDBDate();
+            List<String> toEmails = new ArrayList<>();
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+
+            response = sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                    getEmailSuccessfulMessage(templateDescription, "Document Management", String.valueOf(dmRecord.getDmsn()), dmRecord.getWhoResp()),
+                    emailOptions);
+        }
+        return response;
+    }
 }

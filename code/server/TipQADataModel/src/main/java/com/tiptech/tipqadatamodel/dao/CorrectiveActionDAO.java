@@ -1,4 +1,4 @@
-// LINT_TAG E4944C3A7DDD1865DAF931C87F8266A159006A8B1390A43040EC070E81A9C3DE
+// LINT_TAG D65B559BC209CAF99DF3C42043E8E037752DE4F9573AACA879CE9400138CCC7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3140,7 +3140,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
     
-    public Correct getCaEsacalationRecord(String canumber, String caStatus, String businessUnit){
+    public Correct getCaEscalationRecord(String canumber, String caStatus, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "canumber", canumber));
