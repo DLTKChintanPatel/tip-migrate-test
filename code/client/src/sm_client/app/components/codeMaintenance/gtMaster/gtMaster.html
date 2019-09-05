@@ -23,6 +23,11 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}} : &nbsp; {{vm.domain.currentSelectedRecord.toolNum}} </div>
+        </div>
+    </div>
 </div>
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
@@ -101,6 +106,11 @@
             </li>
         </ul>
         <ui-view></ui-view>
+        <div class="white-bk">
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.userData.gtData.gtype}} : &nbsp; {{vm.userData.gtData.gtTypeDesc}}</div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.userData.gtData.stockRoom}}: &nbsp; {{vm.userData.gtData.stockRoomDesc}}</div>
+        </div>
     </div>
 </div>
 <!-- CM Delete Warning -->

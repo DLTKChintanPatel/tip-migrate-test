@@ -1,4 +1,4 @@
-// LINT_TAG 811E1DA09EFD9E24AE5BBDBF2D2FD5CEA1BFECD53544221A7F303C0C3C99D4C9
+// LINT_TAG 65BB0D485CBD083B0ECC06B3F02A9E9D84EC48BFA5B0682D2ABB283730817971
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -289,7 +289,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
-        $(".recordNumInfoSelector").hide();
+        // $(".recordNumInfoSelector").hide();
     }
 
     getGridDefaultConfig () {

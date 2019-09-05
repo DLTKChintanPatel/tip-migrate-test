@@ -1,267 +1,393 @@
-// LINT_TAG F801E8C2EBDB9EF048BCAE8F1469C1D29A0F75567C5DDC33C4615DC0133A7112
+// LINT_TAG 94697FA808533E7660BCA0A7EC00E750E36057244304970BE4487F9788BF6EA9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class QualitativeIndicatorController extends CodeMaintenanceController {
-    constructor(qualitativeIndicatorService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
-        super('qualitativeIndicator', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
-        this.$compile = $compile;
-        this.$scope = $scope;
-        super.activate();
-        this.gridContainer = 'gridContainer';
+    constructor(qualitativeindicatorservice, dataService, $state, qualitativeindicatordomain, $stateParams, $q, $scope) {
+        super('qualitativeIndicator', dataService, qualitativeindicatordomain, $state, $stateParams, $q, $scope);
+        this.domain = qualitativeindicatordomain;
+        this.Scope = $scope.vm;
+        this.segmentScope = $scope;
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
-        this.qualitativeIndicatorService = qualitativeIndicatorService;
-        this.gridInstance = null;
-        this.gridConfig = this.getGridConfig(); //Load default config from Grid Component
+        this.qualitativeIndicatorService = qualitativeindicatorservice;
+        this.vari = this.dataService.returnLanguage();
 
-        this.insertRowData = null; //saves row for reactivate
-        //Todo: Add menu item access in AC
-        /*Based on menu item access set following flag*/
-        // if(!this.userData.menuAccessMap.SRfrmSrPCodeStatus){
-        //     this.gridCanEdit = false;
-        //     this.warningMessage = "You are not authorized to access QIC Codes";
-        //     this.$state.go('error', { data: this.warningMessage });
-        // } else if(this.userData.menuAccessMap.SRfrmSrPCodeStatus.accessType == "E"){
-        //     this.gridCanEdit = true;
-        // } else if(this.userData.menuAccessMap.SRfrmSrPCodeStatus.accessType == "V"){
-        //     this.gridCanEdit = false;
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
+
+        // does not currently have state params access type
+        // if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+        //     this.domain.viewOnly = false;
+        // } else {
+        //     this.domain.viewOnly = true;
         // }
-        this.gridCanEdit = true;
+        this.domain.viewOnly = false;
+
         let self = this;
-        if (!this.vari) {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
-                self.vari = self.dataService.returnLanguage();
-            });
-        }
-        this.loadQICCodeList();
-    }
-
-    getGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig.editing = {
-            mode: 'row'
-        }
-        gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
-        }
-        gridConfig.onSelectionChanged = (e) => {    
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        }
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if (e.parentType == 'dataRow' && e.dataField == 'qicDesc') {
-                e.editorOptions.maxLength = 50;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+        $scope.$on('tip:logout', (event) => {
+            $log.info("OperationCodeController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
             }
-            if (e.parentType == 'dataRow' && e.dataField == 'qicCode') {
-                e.editorOptions.maxLength = 10;
-                e.editorElement.addClass("uppercase"); 
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
             }
-        }
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart',e);
-            e.component.columnOption("qicCode", "allowEditing", false);
-            if(e.data.businessUnit != this.userData.businessUnit){
-                this.warningMessage = 'You are not authorized to edit this QIC code.';
-                angular.element('#warningMess').modal('show');
-                e.cancel = true; 
-            }
-        }
-        gridConfig.onRowUpdated = (e) => {
-            this.saveRow(e.key);
-            $log.info('onRowUpdated', e);
-        }
-        gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowUpdated', e);
-            if(e.data.businessUnit != this.userData.businessUnit){
-                e.cancel = true; 
-                this.warningMessage = 'You are not authorized to delete this QIC code.';
-                angular.element('#warningMess').modal('show');
-            }else{
-                let defer = $.Deferred();
-                this.deleteRow(e.data, defer);
-                e.cancel = defer.promise();
-            }
-        }
-        gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
-        }  
-        gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
-            e.data.businessUnit = this.userData.businessUnit;
-            e.component.columnOption("qicCode", "allowEditing", true);
-            e.component.columnOption("qicDesc", "allowEditing", true);
-        }
-        gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
-            if(e.newData.qicDesc == ""){
-                this.warningMessage = 'Description cannot be left blank.';
-                angular.element('#warningMess').modal('show'); 
-                e.cancel = true;    
-            }   
-        }
-        gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
-            if (e.data.qicCode || e.data.qicCode === "" && e.data.qicCode !== ""){
-                e.data.qicCode = angular.uppercase(e.data.qicCode);
-            }
-            if (e.data.qicDesc || e.data.qicDesc === "" && e.data.qicDesc !== ""){
-                e.data.qicDesc = angular.uppercase(e.data.qicDesc);
-            }
-            if(e.data.qicCode && e.data.qicDesc){
-                let defer = $.Deferred();
-                this.insertRowData = e;
-                this.insertRow(e.data, defer, e);
-                e.cancel = defer.promise();
-            }else{
-                if(!e.data.qicCode){
-                    this.warningMessage = 'QIC code cannot be left blank.';
-                }else{
-                    this.warningMessage = 'Description cannot be left blank.';
-                }
-                angular.element('#warningMess').modal('show'); 
-                e.cancel = true;
-            }
-        }
-        gridConfig.onRowInserted = (e) => {
-            $log.info('onRowInserted', e);
-            var dataGrid = getGridInstance(this.gridContainer);
-            var selectedRows = dataGrid.getSelectedRowsData();
-            let selectedRow = selectedRows[0];
-            let selectedRowIndex = this.qICCodesListGridData.indexOf(selectedRow);
-            if(selectedRowIndex != -1){
-                this.qICCodesListGridData.splice(selectedRowIndex + 1, 0, e.data); //Insert row into the grid after the selected row.  
-                this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
-            }
-        }
-
-        return gridConfig;   
-    }
-
-    loadQICCodeList(){
-        let params = {
-            businessUnit : this.userData.businessUnit,
-            allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
-        }
-        this.qualitativeIndicatorService.getQICCodesList(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });      
-                    // this.warningMessage = "";
-                    // angular.element('#warningMess').modal('show');              
-                }
-                this.qICCodesListGridData = data.srQICCodeList;
         });
     }
 
-    saveRow(row){
-        let params = {
-            code : row.qicCode,
-            description : row.qicDesc,
-            isDescriptionChanged : true, 
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
-        }
-        this.qualitativeIndicatorService.updateQICCode(params)
-            .then(data => {
+    triggerSave() {
+        this.segmentScope.$broadcast('SAVE_DATA');
+    }
+
+    saveData(record) {
+        if (!this.domain.newRecord) {
+            let params = {
+                "code":                 record.qicCode,
+                "description":          record.qicDesc,
+                "isDescriptionChanged": true,
+                "loginId":              this.userData.loginId,
+                "businessUnit":         record.businessUnit
+            };
+            this.dataService.updateQICCode(params)
+                .then(data => {
+                    data = data.data;
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        if (data.message == "QIC_NOT_FOUND_FOR_RELATION") {
+                            this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_NOT_FOUND_FOR_RELATION);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                            angular.element('#warningMess').modal('show');
+                        }
+                    } else {
+                        this.domain.currentSelectedRecord = data.srQICCodes;
+                        if ( this.domain.newRecord == true ) {
+                            this.domain.originalGridData.push( data.srQICCodes );
+                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        } else {
+                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.srQICCodes;
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('RECORD_CHANGED');
+                    }
+                });
+        } else {
+            let params = {
+                "code":         record.qicCode,
+                "description":  record.qicDesc,
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.createQICCode(params).then(data => {
+                data = data.data;
                 $log.info('Received: ', data);
-                if (data.message) {      
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show'); 
+                if (data.message) {
+                    if (data.message == "DUPLICATE_QIC_CODE") {
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_QIC_CODE);
+                        angular.element('#warningMess').modal('show');
+                    } else if (data.message == "INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED") {
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                        angular.element('#warningMess').modal('show');
+                    }
                 } else {
-                    this.loadQICCodeList();
+                    this.domain.currentSelectedRecord = data.srQICCodes;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.srQICCodes );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.srQICCodes;
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             });
+        }
     }
 
-    deleteRow(row, defer){
-        let params = {
-            code : row.qicCode,
-            description : row.qicDesc,
-            doDeleteCode : true, 
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            } else {
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        } else {
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        this.qualitativeIndicatorService.deleteQICCodes(params).then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    // angular.element('#warningMess').modal('show');
-                    defer.reject(this.warningMessage);  
-                }else{
-                    defer.resolve();
-                }
-        });
-    }
-   
-    insertRow(row, defer, e){
-        let params = {
-            code : row.qicCode,
-            description : row.qicDesc,
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
-        }
-        this.qualitativeIndicatorService.createQICCode(params).then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    if(data.message == "INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED"){
-                        $log.info('inactive code message');
-                        angular.element('#confirmMess').modal('show');
-                        defer.reject("Attempting to reactivate");
-                        e.cancel=true;
-                    }
-                    else{  
-                        this.warningMessage = data.message;
-                        defer.reject(this.warningMessage);  
-                    }
-                }else{
-                    defer.resolve();
-                    this.loadQICCodeList();
-                }
-        });
     }
 
-    reactivate(){
-        $log.info('reactivate QICCode');
-        let params ={
-            code : this.insertRowData.data.qicCode,
-            description : this.insertRowData.data.qicDesc,
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
-        }
-        this.qualitativeIndicatorService.reactivateQICCode(params).then(data =>{
-            this.insertRowData.data.qicDesc = data.srQICCodes.qicDesc;
-            this.insertRowData.data.revisedBy = data.srQICCodes.revisedBy;
-            this.insertRowData.data.dateRevised = data.srQICCodes.dateRevised;
+    createNewSegment() {
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.segmentScope.$broadcast('CREATE_DATA');
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#cmWarningDelete').modal('show');
+    }
+
+    deleteSegment() {
+        let params = {
+            "code":         this.domain.currentSelectedRecord.qicCode,
+            "description":  this.domain.currentSelectedRecord.qicDesc,
+            "doDeleteCode": true,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.deleteQICCodes(params).then(data => {
             $log.info('Received: ', data);
-            this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 0, this.insertRowData.data);
-            getGridInstance(this.gridContainer).refresh();
+            data = data.data;
+            if (data.message && data.message == "QIC_NOT_FOUND_FOR_RELATION") {
+                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_NOT_FOUND_FOR_RELATION);
+                angular.element('#warningMess').modal('show');
+            } else if (data.message && data.message == "QIC_IS_USED_BY_SR") {
+                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_IS_USED_BY_SR);
+                angular.element('#warningMess').modal('show');
+            } else if (data.message && data.message == "QIC_IS_USED_BY_SUPPLIER") {
+                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_IS_USED_BY_SUPPLIER);
+                angular.element('#warningMess').modal('show');
+            } else if (data.message) {
+                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                if (this.domain.originalGridData.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    } else {
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('DELETE_DATA');
+                } else {
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
+            }
         });
     }
-    refreshPage(){
-        $log.info('reactivate cancelled');
-        getGridInstance(this.gridContainer).refresh();
+
+    reactivateSegment() {
+        $log.info('reactivating Ccode');
+        let params = {
+            "code":         this.domain.currentSelectedRecord.qicCode,
+            "description":  this.domain.currentSelectedRecord.qicDesc,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.dataService.reactivateQICCode(params).then(data =>{
+            data = data.data;
+            if (data.message && data.message == "QIC_NOT_FOUND") {
+                this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].QIC_NOT_FOUND);
+                angular.element('#warningMess').modal('show');
+            } else if (data.message) {
+                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                if (this.domain.originalGridData.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    } else {
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('DELETE_DATA');
+                } else {
+                    this.domain.currentSelectedRecord = null;
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
+            }
+        });
     }
 
-    drilldownRevisedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
+    prevRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
         }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        this.segmentScope.$broadcast('RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
+
+    navToListTab() {
+        this.$state.go('app.codemaintenance.qualitativeindicator.qualitativeindicatorlist');
+    }
+
+    navToQueryTab() {
+        this.$state.go('app.codemaintenance.qualitativeindicator.qualitativeindicatorquery');
+    }
+
+    navToFormViewTab() {
+        this.$state.go('app.codemaintenance.qualitativeindicator.qualitativeindicatorformview');
     }
 }
 
 export default QualitativeIndicatorController;
+
+// loadQICCodeList(){
+//     let params = {
+//         businessUnit : this.userData.businessUnit,
+//         allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+//     }
+//     this.qualitativeIndicatorService.getQICCodesList(params)
+//         .then(data => {
+//             $log.info('Received: ', data);
+//             if (data.message) {
+//                 this.$state.go('error', { data: data.message });
+//                 // this.warningMessage = "";
+//                 // angular.element('#warningMess').modal('show');
+//             }
+//             this.qICCodesListGridData = data.srQICCodeList;
+//     });
+// }
+
+// saveRow(row){
+// let params = {
+//     code : row.qicCode,
+//     description : row.qicDesc,
+//     isDescriptionChanged : true,
+//     loginId : this.userData.loginId,
+//     businessUnit : this.userData.businessUnit
+// }
+// this.qualitativeIndicatorService.updateQICCode(params)
+//         .then(data => {
+//             $log.info('Received: ', data);
+//             if (data.message) {
+//                 this.warningMessage = data.message;
+//                 angular.element('#warningMess').modal('show');
+//             } else {
+//                 this.loadQICCodeList();
+//             }
+//         });
+// }
+
+// deleteRow(row, defer){
+// let params = {
+//     code : row.qicCode,
+//     description : row.qicDesc,
+//     doDeleteCode : true,
+//     loginId : this.userData.loginId,
+//     businessUnit : this.userData.businessUnit
+// }
+// this.qualitativeIndicatorService.deleteQICCodes(params).then(data => {
+//             $log.info('Received: ', data);
+//             if (data.message) {
+//                 this.warningMessage = data.message;
+//                 // angular.element('#warningMess').modal('show');
+//                 defer.reject(this.warningMessage);
+//             }else{
+//                 defer.resolve();
+//             }
+//     });
+// }
+
+// insertRow(row, defer, e){
+// let params = {
+//     code : row.qicCode,
+//     description : row.qicDesc,
+//     loginId : this.userData.loginId,
+//     businessUnit : this.userData.businessUnit
+// }
+// this.qualitativeIndicatorService.createQICCode(params).then(data => {
+//             $log.info('Received: ', data);
+//             if (data.message) {
+//                 if(data.message == "INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED"){
+//                     $log.info('inactive code message');
+//                     angular.element('#confirmMess').modal('show');
+//                     defer.reject("Attempting to reactivate");
+//                     e.cancel=true;
+//                 }
+//                 else{
+//                     this.warningMessage = data.message;
+//                     defer.reject(this.warningMessage);
+//                 }
+//             }else{
+//                 defer.resolve();
+//                 this.loadQICCodeList();
+//             }
+//     });
+// }
+
+// reactivate(){
+//     $log.info('reactivate QICCode');
+// let params ={
+//     code : this.insertRowData.data.qicCode,
+//     description : this.insertRowData.data.qicDesc,
+//     loginId : this.userData.loginId,
+//     businessUnit : this.userData.businessUnit
+// }
+// this.qualitativeIndicatorService.reactivateQICCode(params).then(data =>{
+//         this.insertRowData.data.qicDesc = data.srQICCodes.qicDesc;
+//         this.insertRowData.data.revisedBy = data.srQICCodes.revisedBy;
+//         this.insertRowData.data.dateRevised = data.srQICCodes.dateRevised;
+//         $log.info('Received: ', data);
+//         this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 0, this.insertRowData.data);
+//         getGridInstance(this.gridContainer).refresh();
+//     });
+// }
+
+// drilldownRevisedBy(index) {
+//     let datagrid = getGridInstance(this.gridContainer);
+//     let key = datagrid.getKeyByRowIndex(index);
+//     if (key) {
+//         datagrid.byKey(key).then(data => {
+//             this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+//         });
+//     }
+// }
+
