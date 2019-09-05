@@ -1,4 +1,4 @@
-// LINT_TAG 205EAB794DB24777FA98016150B0B54C0B46FDB9ED585C58C9A18B759721D5B1
+// LINT_TAG B11EFEBAB1018063E0709B15E9D1445D9D869327F1CC1D24E884589F91A5D4FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3462,8 +3462,7 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.LOGGED_IN_USERS,
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
-                                    /*TODO: Add menuAccessMap*/
-                                    "isVisible":  true,
+                                    "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
                                     "accessType": "V"
                                 },
                                 {

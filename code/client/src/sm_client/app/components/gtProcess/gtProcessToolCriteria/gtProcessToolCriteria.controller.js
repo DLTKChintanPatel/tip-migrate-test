@@ -1,4 +1,4 @@
-// LINT_TAG 223F7248791057544F900245AD9713A12C694A367B124D412922F615A32CF53C
+// LINT_TAG 5E14E450CB31892683F8A70F4D1D3B1AA56AE4E08ABC975069BCB90BE3060293
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -141,8 +141,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
             if (this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();

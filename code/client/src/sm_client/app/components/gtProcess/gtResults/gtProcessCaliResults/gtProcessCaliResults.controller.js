@@ -1,4 +1,4 @@
-// LINT_TAG 77E5573455BC676EBE8DE05A691782D3A9152240E401A2137726BAB50BE9B876
+// LINT_TAG BF021CED4AE601A3BD9C170A7AC2CAC174D7C197F6972CD82F66D4657496D05E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -68,6 +68,20 @@ class GtProcessCaliResultsController extends GtResultController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+        } );
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "gtProcessCaliResults tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 
@@ -287,9 +301,9 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
