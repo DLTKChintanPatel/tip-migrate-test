@@ -8301,6 +8301,7 @@ ENTER_CAPABILITY_CODE = Please enter a Capability Code
 CAPABILITY_CODE_BEING_USED = Capability code is being used. You can not delete it.
 CAPABILITY_CODE_NOT_FOUND = Capability code not found.
 CAPABILITY_CODE_DUPLICATE = Duplicate capability code already active in the database.
+INVALID_SPECIAL_CHARS_IN_SN = Special Characters (%1%) cannot be used in Serial Numbers.
 DUPLICATE_QIC_CODE = Duplicate QIC Code already exists in the database.
 QIC_NOT_FOUND = Qualitiative Indicator code not found for current unit
 QIC_NOT_FOUND_FOR_RELATION = QIC code not found for updateRelation.
