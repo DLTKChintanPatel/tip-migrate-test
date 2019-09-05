@@ -1,4 +1,5 @@
 // LINT_TAG 73092821A0C53E705BD533F159C1D1322E82A7604CA7F5DDD2F1AF655D15A35
+// LINT_TAG 203BFF54652E111E53B8E7F65CD8B64C0CEEC2A61A7E38E1134589CD7FB8CA45
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -29,6 +30,18 @@ class hostMappingController extends configurationInterface {
             this.getMappingKeyForOptions(this.domain.originalGridData[0]);
         }
         this.getOrganizationId();
+
+        this.deltekWebServiceConfigObject = {
+            WebServiceURL: "",
+            WSTokenUsername: "",
+            WSTokenPassword: "",
+            DeltekSystem: "",
+            DefaultPIDForAutoRI: "",
+            configEdited: false,
+            handleConfigurationChanged: () => {
+                this.deltekWebServiceConfigObject.configEdited = true;
+            }
+        };
     }
 
     getMappingKeyForOptions(agent) {
@@ -213,6 +226,11 @@ class hostMappingController extends configurationInterface {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
         this.$state.go('app.configurationinterface.agentlog');
+    }
+
+    testDeltekWebService() {
+        console.log("Deltech Webservice: ", this.deltekWebServiceConfigObject);
+        angular.element("#deltechServiceWarningModal").modal("show");
     }
 }
 
