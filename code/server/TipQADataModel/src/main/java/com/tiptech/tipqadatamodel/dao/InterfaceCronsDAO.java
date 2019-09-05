@@ -1,4 +1,4 @@
-// LINT_TAG 13EF2BB09A9A2AC57E1425C30A30A2CFBACB91FF15F424419E711615D4868EB5
+// LINT_TAG 58174621607C44F5E97706D280F7713AF52D605BC64A5DD6BB0FF5E7D891257D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -484,23 +484,30 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             long currentSum = 0;
             List<SnTransHistForCronDTO> toBeProcessedList = new ArrayList<>();
             for (SnTransHistForCronDTO snTransHist : snTransHistRecords) {
-                currentSum += snTransHist.getDefectQty();
-                toBeProcessedList.add(snTransHist);
-                if (currentSum >= gPnToOperation.getGroupSize()) {
-                    long opportunityQty = gPnToOperation.getOpportunityCount()*currentSum;
-                    long dpm1 = (long)(currentSum*1000000) / gPnToOperation.getOpportunityCount();
-                    long dpm3 = (long)(currentSum*1000000)  / gPnToOperation.getOpportunityCount();
-                    String appliesTo = "S";
-                    if (!isNull(gPnToOperation.getIpRecordPk()) && gPnToOperation.getIpRecordPk() > 0) {
-                        appliesTo = "I";
+                try {
+                    currentSum += snTransHist.getDefectQty();
+                    toBeProcessedList.add(snTransHist);
+                    if (currentSum >= gPnToOperation.getGroupSize()) {
+                        long opportunityQty = gPnToOperation.getOpportunityCount()*currentSum;
+                        long dpm1 = (long)(currentSum*1000000) / gPnToOperation.getOpportunityCount();
+                        long dpm3 = (long)(currentSum*1000000)  / gPnToOperation.getOpportunityCount();
+                        String appliesTo = "S";
+                        if (!isNull(gPnToOperation.getIpRecordPk()) && gPnToOperation.getIpRecordPk() > 0) {
+                            appliesTo = "I";
+                        }
+                        long dpmSn = insertIntoDpmResult(gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode(), opportunityQty, currentSum, dpm1, dpm3, appliesTo, businessUnit.getBusinessUnit() );
+                        if (!isNull(gPnToOperation.getIpRecordPk())) {
+                            updateIpRecord(gPnToOperation.getIpRecordPk(), dpmSn);
+                        }
+                        for (SnTransHistForCronDTO toBeProcessedRecord : toBeProcessedList) {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Transaction History record with PK: " + toBeProcessedRecord.getSnTransHistPk(), logs);
+                            updateSnTransHistRecord(toBeProcessedRecord.getSnTransHistPk());
+                        }
+                        toBeProcessedList.clear();
+                        currentSum = 0;
                     }
-                    long dpmSn = insertIntoDpmResult(gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode(), opportunityQty, currentSum, dpm1, dpm3, appliesTo, businessUnit.getBusinessUnit() );
-                    if (!isNull(gPnToOperation.getIpRecordPk())) {
-                        updateIpRecord(gPnToOperation.getIpRecordPk(), dpmSn);
-                    }
-                    for (SnTransHistForCronDTO toBeProcessedRecord : toBeProcessedList) {
-                        updateSnTransHistRecord(toBeProcessedRecord.getSnTransHistPk());
-                    }
+                } catch (Exception e) {
+                    pushExceptionLog(logs, logId, agentName, e);
                     toBeProcessedList.clear();
                     currentSum = 0;
                 }
