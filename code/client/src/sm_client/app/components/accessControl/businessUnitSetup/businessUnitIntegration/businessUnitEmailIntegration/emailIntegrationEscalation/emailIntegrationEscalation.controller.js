@@ -1,8 +1,13 @@
-// LINT_TAG 6F00974D01854D888A89D0974BAC9E123E4FF8AD92B7AEB9B3D21CA52A397F99
+// LINT_TAG 5FFDCA11F6EAEF34A7E924B5539F7FCEBA79D76D528BB8EB1BAF204252B8F681
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
+
+const AGENT_STATUS_OPTIONS = {
+    "ACTIVE":  'Active',
+    "STOPPED": 'Stopped'
+};
 
 class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationController {
     constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout) {
@@ -19,6 +24,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
+        this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
 
         this.getAgentDetailForEscalation();
         this.getAgentServerList();
@@ -200,9 +206,10 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
             let params = {
-                "mrpType":      this.queryData.mrpType, //CRONS
-                "agentType":    this.queryData.agentType, //ESCALATION
-                "businessUnit": this.queryData.businessUnit
+                "mrpType":       this.queryData.mrpType, //CRONS
+                "agentType":     this.queryData.agentType, //ESCALATION
+                "businessUnit":  this.queryData.businessUnit,
+                "interfaceType": this.queryData.interfaceType
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
@@ -212,9 +219,36 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
                     } else {
                         //TODO: update log
                     }
-                    this.getAgentLog();
                 });
         }
+    }
+
+    changeStatus() {
+        const agent = this.agentInfoListEscalation;
+
+        let params = {
+            "agentStatusPk":    agent.agentStatusPk,
+            "scheduleInterval": this.TEscalationOptions.ScheduleInterval,
+            "scheduleType":     this.TEscalationOptions.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
+        };
+
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.agentInfoListEscalation.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
+                    this.getAgentDetailForEscalation();
+                }
+            });
+    }
+
+    refreshDataFields() {
+        this.getAgentDetailForEscalation();
     }
 }
 
