@@ -1,4 +1,4 @@
-// LINT_TAG B11EFEBAB1018063E0709B15E9D1445D9D869327F1CC1D24E884589F91A5D4FF
+// LINT_TAG BF1CCC936AE251BF536CF51ED088E200C9CFBDD07B2FAC2C35B168A5794729FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2785,7 +2785,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrVendorType467'),
                                         "name":       lang.SUPPLIER_TYPE,
-                                        "url":        "app.codemaintenance.suppliertype",
+                                        "url":        "app.codemaintenance.suppliertype.suppliertypequery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrVendorType467 ? this.userData.menuAccessMap.SRfrmSrVendorType467.accessType : "N"
                                     },
                                     {
@@ -3443,7 +3443,7 @@ class AppController extends ComponentController {
                         "menuName": lang.GENERAL,
                         "ul":       [
                             {
-                                "li":   [ {
+                                "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
                                     "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
@@ -3486,13 +3486,13 @@ class AppController extends ComponentController {
                                 ]
                             }
                         ]
-                            },
-                            {
+                    },
+                    {
                         "menuName": lang.CODE_MAINTENANCE,
                         "ul":       [
                             {
 
-                                "li":   [
+                                "li": [
                                     {
                                         "isVisible":  this.userCanViewPage('ACfrmGApprGroups330'),
                                         "name":       lang.APPROVAL_GROUP,
