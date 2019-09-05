@@ -1,3 +1,4 @@
+// LINT_TAG CBE6942E5799191047D9DC89F5E87B7ECE8ED49CADA5C8BCB5709135167DFCDD
 package com.tiptech.tipqadatamodel.util;
 
 import java.io.IOException;
@@ -12,11 +13,11 @@ import org.springframework.stereotype.Component;
 
 @Component(value = "JsonDateSerializer")
 public class JsonDateSerializer extends JsonSerializer<Date>{
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");  //"yyyy/MM/dd"
+//    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");  //"yyyy/MM/dd"
     @Override
     public void serialize(Date date, JsonGenerator gen, SerializerProvider provider)
         throws IOException, JsonProcessingException {
-            String formattedDate = dateFormat.format(date);
+            String formattedDate = new SimpleDateFormat("MM/dd/yyyy").format(date);
             gen.writeString(formattedDate);
     }
 }

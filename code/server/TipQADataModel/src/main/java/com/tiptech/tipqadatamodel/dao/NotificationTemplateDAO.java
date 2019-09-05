@@ -1,8 +1,7 @@
-// LINT_TAG B3576AFAFFF62C1D94D7C5FE6D26302A76875CD67DA902EDB311FA2FD5997485
+// LINT_TAG F1B3F7980E82DF5969450529DC49FA93B63EF72310BBB81CD1E099F915C1A50
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
-import java.sql.SQLException;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -48,15 +47,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         query.addEntity(GNotificationTemplate.class);
         List<GNotificationTemplate> response = query.list();
         for(GNotificationTemplate element: response) {
-            if(element.getContent() == null) {
-                element.setContentText("");
-            } else {
-                try {
-                    element.setContentText(element.getContent().getSubString(1, (int)element.getContent().length()));
-                } catch (SQLException e) {
-                    // TODO: 
-                }
-            }
+            element.setContentText(element.getContent());
         }
         
         return response;
@@ -98,15 +89,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         query.addEntity(GNotificationTemplate.class);
         List<GNotificationTemplate> response = query.list();
         for(GNotificationTemplate element: response) {
-            if(element.getContent() == null) {
-                element.setContentText("");
-            } else {
-                try {
-                    element.setContentText(element.getContent().getSubString(1, (int)element.getContent().length()));
-                } catch (SQLException e) {
-                    // TODO: 
-                }
-            }
+            element.setContentText(element.getContent());
         }
         if(response == null || response.isEmpty()) {
             return null;
@@ -295,131 +278,79 @@ public class NotificationTemplateDAO extends BaseDAO {
     }
     
     public void insertDefaultNotificationTemplates(String businessUnit) {
-        insertNCDefaultNotificationTemplate(businessUnit);
-        insertNCDefaultEscalationTemplate(businessUnit);
-        insertDefaultNotificationTemplate(businessUnit, "DM", "Notification", "'Document Management Default Notification DM Document &lt;DM_DOCUMENT.DMSN&gt; at Status &lt;DM Status&gt; in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; was assigned to &lt;DM_DOCUMENT.WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) on &lt;DM_DOCUMENT.DATE_MODIFIED&gt;.'");
-        insertDefaultNotificationTemplate(businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
-        insertDefaultNotificationTemplate(businessUnit, "CA", "Notification", "'Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;.'");
-        insertDefaultNotificationTemplate(businessUnit, "CA", "Escalation", "'Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.'");
-        insertCHDefaultNotificationTemplate(businessUnit);
-        insertCHDefaultEscalationTemplate(businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        insertDefaultNotificationTemplates(session, businessUnit);
     }
     
-    public boolean insertNCDefaultNotificationTemplate(String businessUnit) {
-        boolean isSuccess = false;
-        try {
-            StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
-                    + " VALUES ('Default NC Notification Template',"
-                    + " :businessUnit ,"
-                    + " 'NC',"
-                    + " 'TIPQA Alert',"
-                    + " 'SMTP_USERNAME',"
-                    + " 'NC document &lt;NC Number&gt; Quantity Nonconforming &lt;NC_QTY_NC&gt; at Status &lt;NC Status&gt; in Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt; was assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) by &lt;NONCONFORM.WHO_MODIFIED&gt; ( &lt;WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL&gt; ) on &lt;NONCONFORM.DATE_MODIFIED&gt; &lt;WITH_COMMENTS&gt;' "
-                    + " )");
-            Session session = sessionFactory.getCurrentSession();
-            System.out.println("sql.toString()" + sql.toString());
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (Exception e){
-            throw e;
-        }
-        return isSuccess;
+    public void insertDefaultNotificationTemplates(Session session, String businessUnit) {
+        insertNCDefaultNotificationTemplate(session, businessUnit);
+        insertNCDefaultEscalationTemplate(session, businessUnit);
+        insertDefaultNotificationTemplate(session, businessUnit, "DM", "Notification", "'Document Management Default Notification DM Document &lt;DM_DOCUMENT.DMSN&gt; at Status &lt;DM Status&gt; in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; was assigned to &lt;DM_DOCUMENT.WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) on &lt;DM_DOCUMENT.DATE_MODIFIED&gt;.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "CA", "Notification", "'Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "CA", "Escalation", "'Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.'");
+        insertCHDefaultNotificationTemplate(session, businessUnit);
+        insertCHDefaultEscalationTemplate(session, businessUnit);
+    }
+    
+    private boolean insertNCDefaultNotificationTemplate(Session session, String businessUnit) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default NC Notification Template");
+        newTemplate.setModuleType("NC");
+        newTemplate.setSubject("TIPQA Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent("NC document &lt;NC Number&gt; Quantity Nonconforming &lt;NC_QTY_NC&gt; at Status &lt;NC Status&gt; in Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt; was assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) by &lt;NONCONFORM.WHO_MODIFIED&gt; ( &lt;WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL&gt; ) on &lt;NONCONFORM.DATE_MODIFIED&gt; &lt;WITH_COMMENTS&gt;");
+        session.save(newTemplate);
+        return true;
     }
 
-    public boolean insertNCDefaultEscalationTemplate(String businessUnit) {
-        boolean isSuccess = false;
-        try {
-            StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
-                    + " VALUES ('Default NC Escalation Template',"
-                    + " :businessUnit ,"
-                    + " 'NC',"
-                    + " 'TIPQA Alert',"
-                    + " 'SMTP_USERNAME',"
-                    + " 'Nonconformance &lt;NC Number&gt; Part Number &lt;Part Number&gt; Quantity &lt;NC_QTY_NC&gt; is assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated. Last Action &lt;NONCONFORM.DATE_MODIFIED&gt; Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt;. NC Summary: &lt;NONCONFORM.NC_SUMMARY&gt;' "
-                    + " )");
-            Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (Exception e){
-            throw e;
-        }
-        return isSuccess;
+    private boolean insertNCDefaultEscalationTemplate(Session session, String businessUnit) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default NC Escalation Template");
+        newTemplate.setModuleType("NC");
+        newTemplate.setSubject("TIPQA Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent("Nonconformance &lt;NC Number&gt; Part Number &lt;Part Number&gt; Quantity &lt;NC_QTY_NC&gt; is assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated. Last Action &lt;NONCONFORM.DATE_MODIFIED&gt; Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt;. NC Summary: &lt;NONCONFORM.NC_SUMMARY&gt;");
+        session.save(newTemplate);
+        return true;
     }
 
-    public boolean insertCHDefaultNotificationTemplate(String businessUnit) {
-        boolean isSuccess = false;
-        try {
-            StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
-                    + " VALUES ('Default CH Notification Template',"
-                    + " :businessUnit ,"
-                    + " 'CH',"
-                    + " 'TIPQA Alert',"
-                    + " 'SMTP_USERNAME',"
-                    + " 'Complaint Handling Default Notification CH Document &lt;Ch Number&gt; at Status &lt;Ch Status&gt; in Business Unit &lt;CH IDENTIFICATION BUSINESS UNIT&gt; was assigned to &lt;CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CH_IDENTIFICATION.DATE_MODIFIED&gt;.' "
-                    + " )");
-            Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (Exception e){
-            throw e;
-        }
-        return isSuccess;
+    private boolean insertCHDefaultNotificationTemplate(Session session, String businessUnit) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default CH Notification Template");
+        newTemplate.setModuleType("CH");
+        newTemplate.setSubject("TIPQA Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent("Complaint Handling Default Notification CH Document &lt;Ch Number&gt; at Status &lt;Ch Status&gt; in Business Unit &lt;CH IDENTIFICATION BUSINESS UNIT&gt; was assigned to &lt;CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CH_IDENTIFICATION.DATE_MODIFIED&gt;.");
+        session.save(newTemplate);
+        return true;
     }
 
-    public boolean insertCHDefaultEscalationTemplate(String businessUnit) {
-        boolean isSuccess = false;
-        try {
-            StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
-                    + " VALUES ('Default CH Escalation Template',"
-                    + " :businessUnit ,"
-                    + " 'CH',"
-                    + " 'TIPQA Alert',"
-                    + " 'SMTP_USERNAME',"
-                    + " 'CH Document &lt;CH_IDENTIFICATION.CANUMBER&gt; Customer &lt;CUSTOMER_NUMBER&gt; in Business Unit &lt;CH_IDENTIFICATION.BUSINESS_UNIT&gt; is assigned to &lt;CH_IDENTIFICATION.CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.' "
-                    + " )");
-            Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (Exception e){
-            throw e;
-        }
-        return isSuccess;
+    private boolean insertCHDefaultEscalationTemplate(Session session, String businessUnit) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default CH Escalation Template");
+        newTemplate.setModuleType("CH");
+        newTemplate.setSubject("TIPQA Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent("CH Document &lt;CH_IDENTIFICATION.CANUMBER&gt; Customer &lt;CUSTOMER_NUMBER&gt; in Business Unit &lt;CH_IDENTIFICATION.BUSINESS_UNIT&gt; is assigned to &lt;CH_IDENTIFICATION.CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escalated.");
+        session.save(newTemplate);
+        return true;
     }
 
-    public boolean insertDefaultNotificationTemplate(String businessUnit, String moduleType, String notificationType, String content) {
-        boolean isSuccess = false;
-        try {
-            StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
-                    + " VALUES ('Default " + moduleType + " " + notificationType + " Template',"
-                    + " :businessUnit ,"
-                    + " '" + moduleType + "',"
-                    + " 'TIPQA Alert',"
-                    + " 'SMTP_USERNAME',"
-                    + " " + content + " "
-                    + " )");
-
-            Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameter("businessUnit", businessUnit);
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (Exception e){
-            throw e;
-        }
-        return isSuccess;
+    private boolean insertDefaultNotificationTemplate(Session session, String businessUnit, String moduleType, String notificationType, String content) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default " + moduleType + " " + notificationType + " Template");
+        newTemplate.setModuleType(moduleType);
+        newTemplate.setSubject("TIPQA Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent(content);
+        session.save(newTemplate);
+        return true;
     }
 
 }

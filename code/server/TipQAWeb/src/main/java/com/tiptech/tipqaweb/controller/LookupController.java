@@ -1,4 +1,4 @@
-// LINT_TAG C25FAABC906FEA61F3280D814B1FEDC79401088B442AF221BE44089C3177564A
+// LINT_TAG 967C8704C4D0A5314538E65A4D02727AA02355E9FECCB942C9E6EEA6A62B2BF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListDMDocumentsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdDetailListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
@@ -471,6 +472,22 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getLoginIdList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getLoginIdDetailList", method = RequestMethod.PUT)
+    public FindFormLoginIdResponseDTO getLoginIdDetailList(@RequestBody LoginIdDetailListDTO req) {
+        FindFormLoginIdResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = lookupService.getLoginIdDetailList(req.getLoginids());
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

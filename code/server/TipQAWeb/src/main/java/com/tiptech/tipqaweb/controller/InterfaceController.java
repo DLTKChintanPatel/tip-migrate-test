@@ -1,4 +1,4 @@
-// LINT_TAG ADC650AB8B95966390BE159224AD47BBE9F3D6D75B8CD5324F95A3FCA4C8D25B
+// LINT_TAG AF3362563A942BF1F8C8E87B33C2DB9511B7A7273F3E9170172C3B32EBBE2EDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
 import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import com.tiptech.tipqaservices.service.InterfaceERPService;
 import com.tiptech.tipqaservices.service.ProcessAgentService;
+import com.tiptech.tipqaservices.service.InterfaceReportsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -87,6 +88,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceCronsService interfaceCronsService;
+    
+    @Autowired
+    private InterfaceReportsService interfaceReportsService;
 
     @Autowired
     private TipQaCommodityAgent tipQaCommodityAgent;
@@ -441,7 +445,9 @@ public class InterfaceController {
                             && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
                     processHandlerService = interfaceTipQaToOracleService;
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
-                    processHandlerService = interfaceCronsService;
+                    processHandlerService =  interfaceCronsService;
+                }  else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.REPORTS.getValue())) {
+                    processHandlerService = interfaceReportsService;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);

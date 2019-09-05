@@ -1,4 +1,4 @@
-// LINT_TAG EB259F3F236DDE38922D953C451D232169009B037743DAB48B6F8A39CB09A4AA
+// LINT_TAG 3DA7EB3F2F6F841C159855A68C2FFB839A53C5193BBD9BF1150D4CBA28E5D7ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,11 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -20,6 +24,8 @@ import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -30,7 +36,6 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
-import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -58,7 +63,6 @@ import javax.sql.DataSource;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -68,6 +72,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service(value = "BusinessUnitService")
 @Scope("singleton")
 public class BusinessUnitService {
+    
+    private static final String ADMIN_GROUP = "SUPERUSER";
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
@@ -85,10 +91,19 @@ public class BusinessUnitService {
     private DateUtils dateUtils;
     
     @Autowired
+    private GtTypeDOA gtTypeDao;
+    
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDAO;
+    
+    @Autowired
     private MemoService memoService;
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -322,27 +337,37 @@ public class BusinessUnitService {
         return response;
     }
     
+    @Transactional
     public SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request)throws Exception{
         SaveOrUpdateBusinessUnitRequestDTO response = new SaveOrUpdateBusinessUnitRequestDTO();
+        
         GBusinessUnit buFromDb = null;
         if(request.isIsDeleting()){
-            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            Session session = sessionFactory.getCurrentSession();
+            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit(), session);
             buFromDb.setRStatus("I");
-            buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
-            businessUnitDao.saveOrUpdateObject(buFromDb);
+            buFromDb.setRevisedBy(userInfo.getLoginId());
+            buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
+            buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
+            session.saveOrUpdate(buFromDb);
         }
         else if(request.isIsUpdating()){
-            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            Session session = sessionFactory.getCurrentSession();
+            GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit(), session);
+            
+            buFromDb = new GBusinessUnit();
+            BeanUtils.copyProperties(buFromDbOld, buFromDb);
+            
             BeanUtils.copyProperties(request.getBusinessUnitObj(), buFromDb,PropertyHelper.getNullPropertyNames(request.getBusinessUnitObj()));
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             buFromDb.setRevisedBy(userInfo.getLoginId());
-            buFromDb.setDateRevised(dateUtils.getCurrentDBDate());
+            buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
+            buFromDb.setGBusinessUnitPk(0);
             if("T".equals(request.getBusinessUnitObj().getIsCommentRevised())){
                 buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", request.getBusinessUnitObj().getBusinessUnit(), request.getBusinessUnitObj().getCommentText(), request.getBusinessUnitObj().getHomescreenCommentsMtsn()));
             }
-            GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
             buFromDbOld.setRStatus("I");
-            businessUnitDao.updateBusinessUnit(buFromDb,request.getStrReportHeaderImage(), buFromDbOld);
+            businessUnitDao.updateBusinessUnit(session, buFromDb,request.getStrReportHeaderImage(), buFromDbOld);
             
         }
         else if(request.isIsCreating()){
@@ -351,13 +376,11 @@ public class BusinessUnitService {
             if(!isNull(buFromDb)){
                 if(buFromDb.getRStatus().equals("A")){
                     response.setMessage("ACTIVE_DUPLICATE_BU_EXIST");
-                }
-                else{
+                } else{
                     response.setMessage("INACTIVE_DUPLICATE_BU_EXIST");
                 }
-            }
-            else{
-                this.createBusinessUnit(request.getBusinessUnitObj(), request.getStrReportHeaderImage());
+            } else{
+                this.createBusinessUnit(request);
             }
         }
         if(isNullorEmpty(response.getMessage()) && !request.isIsDeleting()){
@@ -368,9 +391,8 @@ public class BusinessUnitService {
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
             if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
-                buDTO.setParentId(String.valueOf(0));
-            }
-            else{
+                buDTO.setParentId("0");
+            } else{
                 buDTO.setParentId(buDTO.getParentBu());
             }
             response.setBusinessUnitResponseObj(buDTO);
@@ -384,54 +406,105 @@ public class BusinessUnitService {
         return response;
     }
     
-    private void createBusinessUnit(GBusinessUnit businessUnit,String lData) throws Exception{
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+    private void createBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request) throws Exception {
+        GBusinessUnit businessUnit = request.getBusinessUnitObj();
+        String lData = request.getStrReportHeaderImage();
         
-        try {
-            businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
-            businessUnit.setBusinessUnitRev(1);
-            businessUnit.setRevisedBy(userInfo.getLoginId());
-            if ("T".equals(businessUnit.getBuIsMasterBu())) {
-                businessUnit.setParentBu(businessUnit.getBusinessUnit());
-            }
-            businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
-            this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
-            this.handleSamplingDefaultData(businessUnit, session);
-//            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
-            this.handleIpModuleDefaultData(businessUnit, session);
-            this.handleNcModuleDefaultData(businessUnit, session);
-            this.handleRiModuleDefaultData(businessUnit, session);
-            this.handleSrModuleDefaultData(businessUnit, session);
-            this.handleAmModuleDefaultData(businessUnit, session);
-            this.handleCaModuleDefaultData(businessUnit, session);
-            this.handleSnModuleDefaultData(businessUnit, session);
-            if (("T".equals(businessUnit.getBuIsMasterBu())) || 
-                ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
-                this.handleSpcModuleDefaultData(businessUnit, session);                
-            }
-            this.handleAgentsDefaultData(businessUnit, session); // TODO
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
+        Session session = sessionFactory.getCurrentSession();
+        
+        businessUnit.setDateRevised(utilDAO.getDBCurrentDate(session));
+        businessUnit.setBusinessUnitRev(1);
+        businessUnit.setRevisedBy(userInfo.getLoginId());
+        if ("T".equals(businessUnit.getBuIsMasterBu())) {
+            businessUnit.setParentBu(businessUnit.getBusinessUnit());
         }
-        notificationTemplateDAO.insertDefaultNotificationTemplates(businessUnit.getBusinessUnit());
+        businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
+        this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
+        this.handleSamplingDefaultData(businessUnit, session);
+//            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
+        this.handleIpModuleDefaultData(businessUnit, session);
+        this.handleNcModuleDefaultData(businessUnit, session);
+        this.handleRiModuleDefaultData(businessUnit, session);
+        this.handleSrModuleDefaultData(businessUnit, session);
+        this.handleAmModuleDefaultData(businessUnit, session);
+        this.handleCaModuleDefaultData(businessUnit, session);
+        this.handleSnModuleDefaultData(businessUnit, session);
+        if (("T".equals(businessUnit.getBuIsMasterBu())) || 
+            ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
+            this.handleSpcModuleDefaultData(businessUnit, session);                
+        }
+        this.handleAgentsDefaultData(businessUnit, session); // TODO
+        
+        session.flush();
+        
+        if ("T".equals(businessUnit.getBuIsMasterBu()) || StringUtils.isEmpty(businessUnit.getParentBu())) {
+            // if master or standalone
+            String gtType = request.getGtType();
+            String gtTypeBusUnit = request.getGtTypeBusUnit();
+
+            this.handleGageAndToolSetup(session, businessUnit.getBusinessUnit(), gtType, gtTypeBusUnit);
+        }
+        
+        notificationTemplateDAO.insertDefaultNotificationTemplates(session, businessUnit.getBusinessUnit());
+    }
+    
+    private void handleGageAndToolSetup(Session session, String busUnit, String typeName, String typeBusUnit) throws Exception {
+        GtType gtType = null;
+        List<String> buList = new ArrayList<>();
+        if (StringUtils.isNotEmpty(typeName) && StringUtils.isNotEmpty(typeBusUnit)) {
+            buList.add(typeBusUnit);
+            gtType = gtTypeDao.getGtType(session, typeName, buList);
+        } else {
+            buList.add("PRD");
+            gtType = gtTypeDao.getGtType(session, "DFLT", buList);
+        }
+        GtType newGt;
+        if ( gtType == null ) {
+            newGt = gtTypeDao.defaultGtType();
+        } else {
+            String[] excluded = { "gtTypePk", "businessUnit", "typeRev" };
+            newGt = new GtType();
+            PropertyHelper.copyProperties(gtType, newGt, excluded);
+        }
+        newGt.setBusinessUnit(busUnit);
+        newGt.setTypeRev(1);
+        newGt.setWhoModified(userInfo.getLoginId());
+        newGt.setRevDate(utilDAO.getDBCurrentDate(session));
+        newGt.setGtype("DFLT");
+        gtTypeDao.saveOrUpdateGtType(session, newGt, true);
+        
+        String newStockRoom = newGt.getDefaultStockRoom();
+        if(StringUtils.isEmpty(newStockRoom)) {
+            newStockRoom = "00";
+        }
+        GtStockRoom newRoom = new GtStockRoom();
+        newRoom.setBusinessUnit(busUnit);
+        newRoom.setStockRoom(newStockRoom);
+        newRoom.setStockRoomDesc("DFLT");
+        newRoom.setRStatus("A");
+        newRoom.setEmpNumScanOnly("F");
+        gtStockRoomDAO.saveOrUpdateStockRoom(session, newRoom, userInfo.getLoginId());
+        
+        AcGtAccess newAccess = new AcGtAccess();
+        newAccess.setBusinessUnit(busUnit);
+        newAccess.setGtype(newGt.getGtype());
+        newAccess.setStockRoom(newStockRoom);
+        newAccess.setSecurityGroup(ADMIN_GROUP);
+        newAccess.setAcGtsn(1L);
+        
+        gtTypeDao.saveOrUpdateAcGtAccessOnly(session, newAccess, userInfo.getLoginId());
     }
     
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         
-        AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
+        AcSecurityGroup secGroup = new AcSecurityGroup(0, ADMIN_GROUP, "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
         AcSecurityGroupExt secExt = new AcSecurityGroupExt();
         secGroup.setAcSecurityGroupExt(secExt);
         secExt.setAcSecurityGroup(secGroup);
         
-        AcModuleAccess processMenuAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 318, businessUnit);
-        AcModuleAccess menuItemAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 321, businessUnit);
+        AcModuleAccess processMenuAccess = new AcModuleAccess(0, ADMIN_GROUP, "AC", "E", 0, 318, businessUnit);
+        AcModuleAccess menuItemAccess = new AcModuleAccess(0, ADMIN_GROUP, "AC", "E", 0, 321, businessUnit);
         CaPwadmin caPwadmin =  new CaPwadmin();
         AcPwadmin acPwadmin = new AcPwadmin();
         ChPwadmin chPwadmin =  new ChPwadmin();
@@ -445,8 +518,8 @@ public class BusinessUnitService {
         TmPwadmin tmPwadmin =  new TmPwadmin();
         AmPwadmin amPwadmin =  new AmPwadmin();
         DmPwadmin dmPwadmin =  new DmPwadmin();
-        TcmPwadmin tcmPwadmin = new TcmPwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, "SUPERUSER", businessUnit);
+        //TcmPwadmin tcmPwadmin = new TcmPwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
