@@ -8311,3 +8311,7 @@ ENTER_SUPPLER_TYPE = Please enter a Supplier Type
 DUPLICATE_SUPPLIER_TYPE = Duplicate Supplier Type already exists in the database.
 SUPPLIER_IS_BEING_USED = Supplier Type is being used. You can not delete it.
 SUPPLIER_NOT_FOUND = Supplier Type not found for current unit
+DUPLICATE_SURVEY_APPROVAL = Duplicate survey approval class already exists in the database.
+SURVEY_NOT_FOUND = Survey not found for current unit
+SURVEY_IS_IN_USE = Survey Approval Class code is being used. You can not delete it.
+ENTER_SURVEY_APPROVAL = Please enter a Survey Approval

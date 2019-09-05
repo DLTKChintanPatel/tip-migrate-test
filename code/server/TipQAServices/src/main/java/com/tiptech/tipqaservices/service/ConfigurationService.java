@@ -364,7 +364,7 @@ public class ConfigurationService {
         }else{
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, "A");
+        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
         return surveyApprovalResponse;
@@ -402,7 +402,7 @@ public class ConfigurationService {
             }
             if (isSurveyApprovalUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate survey approval class already exists in the database.");
+                response.setMessage("DUPLICATE_SURVEY_APPROVAL");
                 return response;
             } else if (wasSurveyApprovalCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -421,6 +421,7 @@ public class ConfigurationService {
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setgAppClass(gApprovalClassDAO.getSurveyApprovalClass(gAppClass.getAppClass(), gAppClass.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -444,7 +445,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Survey not found for current unit");
+        response.setMessage("SURVEY_NOT_FOUND");
         return response;
     }
 
@@ -459,7 +460,7 @@ public class ConfigurationService {
                 gAppClass.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Survey Approval Class code is being used. You can not delete it.");
+                response.setMessage("SURVEY_IS_IN_USE");
                 return response;
             }
         } else {
@@ -473,6 +474,7 @@ public class ConfigurationService {
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setgAppClass(gApprovalClassDAO.getSurveyApprovalClass(gAppClass.getAppClass(), gAppClass.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
