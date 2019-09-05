@@ -1,4 +1,4 @@
-// LINT_TAG E5FA03DF326E518CB0C3BCF37F7CFEF5A3EC8E9663E666510B4D630C3C58D88F
+// LINT_TAG A4E1EE6708CE9E041E529B811354504934E4E6DBB3D14AD7D8B85332EC2741E5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -856,16 +856,17 @@ class DmParentDocumentController extends dmEvaluationController {
         });
     }
 
+    checkOutCancel() {
+        this.domain.doNotWarnOnCheckout = false;
+        angular.element("#warningMessYesNoCheckout").modal("hide");
+    }
+
     checkOutPrepare(confirm) {
-        if (!confirm) {
-            let warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.checkOutPrepare(true);
-                    }
-                });
+        if (!confirm && !this.domain.doNotWarnOnCheckout) {
+            this.warningMessage = this.vari[0].DM_DOCUMENT_CHECK_OUT_WARNING;
+            angular.element("#warningMessYesNoCheckout").modal("show");
         } else {
+            angular.element("#warningMessYesNoCheckout").modal("hide");
             if (this.domain.dmData.dmType && this.domain.dmData.dmType.promptForCommentsStatus == 'T') {
                 this.activateCheckOut = true;
                 this.activateCheckIn = false;

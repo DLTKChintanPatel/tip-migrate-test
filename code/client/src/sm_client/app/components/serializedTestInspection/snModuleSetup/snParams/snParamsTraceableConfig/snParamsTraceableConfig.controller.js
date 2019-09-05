@@ -1,9 +1,8 @@
-// LINT_TAG E9679542C48B414F53E2382520D2607CB5714806B5D98A1A0D536512C3D7FEA8
+// LINT_TAG 8D55ACBF1129A31698DD11177AF3BCD65D8F35D731C7B9331A0422EE735FB513
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
-
 
 class SnParamsValidationController extends SnParamsController {
     constructor(snParamsTraceableConfigService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -16,7 +15,7 @@ class SnParamsValidationController extends SnParamsController {
         this.snParamsTraceableConfigService = snParamsTraceableConfigService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -34,23 +33,24 @@ class SnParamsValidationController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
+
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
-
     }
 
-    openOperationFindFormModal(){
-        openOperationFindForm(this, {}, false);
+    openOperationFindFormModal () {
+        let params = {
+            "appliesTo": [ "APPLIES_TO_SN" ]
+        };
+        openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
+    selectOperationFind (selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.defaultOpcodeConfig = selectedRows[0].operationCode;
         }
     }
@@ -62,7 +62,7 @@ class SnParamsValidationController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -82,8 +82,7 @@ class SnParamsValidationController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsValidationController;
