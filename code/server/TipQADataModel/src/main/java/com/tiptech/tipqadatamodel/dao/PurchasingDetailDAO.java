@@ -1,4 +1,4 @@
-// LINT_TAG 9052833D7C1E01C6E8C4EC3DDF659A1D1B8FC18F80036EAA69000F3AB1A05D93
+// LINT_TAG 8C420A495FE01274D51F841D33162B9158511FEC330B38DEAE09B455DB5B0578
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1279,5 +1279,39 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         return qryResponse;
     }
+    
+    @Transactional
+    public RiPoLineItem reprocessPoLineItem(PurchasingDetailUpdatePo request, String loginId) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        RiPoLineItem riPoLineItem = new RiPoLineItem();
+        RiPoLineItemAudit riPoLineAudit = new RiPoLineItemAudit();
+
+        try {
+            riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
+            riPoLineItem.setWhoModified(loginId);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            riPoLineItem.setDateModified(currentDate);
+            long poRevision = request.getRevision() + 1;
+            riPoLineItem.setRevision(poRevision);
+            riPoLineItem.setTranstat("R");
+
+            session.update(riPoLineItem);
+
+            BeanUtils.copyProperties(riPoLineItem, riPoLineAudit);
+
+            session.save(riPoLineAudit);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return riPoLineItem;
+    }       
        
 }

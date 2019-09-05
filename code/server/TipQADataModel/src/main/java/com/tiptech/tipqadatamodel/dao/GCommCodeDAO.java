@@ -1,4 +1,4 @@
-// LINT_TAG 6EC01C39DB23D9249EBAD05FD9E513EE4E0C594D600C37159400ED2B957E9AED
+// LINT_TAG 1B5EC7C1BD4C8A156D4B4A935D2019AFAAEB3782F903B0AB942D50991649DCE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -508,6 +512,29 @@ public class GCommCodeDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public List<GCommCodeToClauseRel> getGCommCodeToClauseRelList(
+            String commRefNum, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCommCodeToClauseRel> criteria
+                = builder.createQuery(GCommCodeToClauseRel.class);
+        Root<GCommCodeToClauseRel> root
+                = criteria.from(GCommCodeToClauseRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.or(
+                builder.in(root.get("businessUnit")).value(businessUnitList),
+                builder.in(root.get("origBusinessUnit")).value(businessUnitList)
+        ));
+
+        criteria.select(root)
+                .where(builder
+                        .and(predicates
+                                .toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
     }
 
 }

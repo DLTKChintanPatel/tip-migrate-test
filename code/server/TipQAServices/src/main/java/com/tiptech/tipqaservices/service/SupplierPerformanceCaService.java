@@ -1,4 +1,4 @@
-// LINT_TAG B64C8549BD20A657137882AED1D630E8F8DF2B74F7D4BCFE9DBEFA3E29F615FA
+// LINT_TAG 81E070D463F5B10DB00474AA621E5FDA0518894FCFE369DB76C6F14218AD12B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,15 +137,15 @@ public class SupplierPerformanceCaService {
         SpCaDemerit caDemerit = caRating.getDemerit();
 
         List<SupplierCaTransaction> resultListCaCreated = new ArrayList<>();
-        if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)) {
+        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED);
         }
         List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
-        if ((srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
+        if ((!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateResponse = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE);
         }
         List<SupplierCaTransaction> resultListLateAction = new ArrayList<>();
-        if((srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+        if((!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateAction = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION); 
         }
         List<SupplierCaTransaction> resultListLateActionInTask = new ArrayList<>();
@@ -179,9 +179,9 @@ public class SupplierPerformanceCaService {
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
         CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
-        if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
-                || (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
-                ) || (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
+                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
+                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             caTransactions = calculateCaRating(spSupplierSearch, srSetup, spSupplierRatingResult, 
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG AA44549919B4045EEA9D939467016FBB76DBA59BD2CA7AF7B4A93A4CBA1C7CA5
+// LINT_TAG FACCC6D433F43920D0B5142CE2F63694E4389250DFD7786A8FB125D941450DB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -337,6 +337,15 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case RIWARNING:
                     response = processAgentRiWarning(agentInfo, logId);
                     break;
+                case SR_MONTHLY_RESULT:
+                    response = processAgentSrMonthlyResult(agentInfo, logId);
+                    break;
+                case DPM_RESULTS:
+                    response = processAgentDpmResults(agentInfo, logId);
+                    break;
+                case PODETAIL:
+                    response = processAgentPODetail(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -420,6 +429,18 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
     
     Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }
