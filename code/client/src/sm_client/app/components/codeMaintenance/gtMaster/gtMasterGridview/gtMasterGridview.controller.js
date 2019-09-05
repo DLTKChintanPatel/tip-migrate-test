@@ -1,4 +1,4 @@
-// LINT_TAG 6F613A0F6F3FE9BD73C6F90A0D1A1FEDE630648B562C2CEA5439A04CBFA3A89F
+// LINT_TAG 290F5ED15F5C455F1B0D7D0BC8D429AFA5F6AE4E9CA1D2C7141B0DEA209802BF
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -72,8 +72,10 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {

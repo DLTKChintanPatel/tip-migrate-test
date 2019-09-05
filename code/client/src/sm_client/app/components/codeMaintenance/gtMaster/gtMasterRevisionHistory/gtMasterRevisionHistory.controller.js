@@ -1,4 +1,4 @@
-// LINT_TAG AAB52428339CCED7EC65CD2DB7FA7847874B3414075171A26E329615FAA769D8
+// LINT_TAG A21320DEE1BA08E4273DA37505BA607F636C0DFF894B1EF3B1EDFD1559AC9E9
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -64,6 +64,11 @@ class GTMasterGridViewController extends GTMasterController {
     getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);

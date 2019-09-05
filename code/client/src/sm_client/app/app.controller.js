@@ -1,4 +1,4 @@
-// LINT_TAG 74CB9087CA1D3024F7B10204A0CB95ED1264245C323C9D9289B189F9CA013D15
+// LINT_TAG B11EFEBAB1018063E0709B15E9D1445D9D869327F1CC1D24E884589F91A5D4FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3440,13 +3440,9 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
+                        "menuName": lang.GENERAL,
                         "ul":       [
                             {
-                                "name": lang.GENERAL,
                                 "li":   [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
@@ -3466,8 +3462,7 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.LOGGED_IN_USERS,
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
-                                    /*TODO: Add menuAccessMap*/
-                                    "isVisible":  true,
+                                    "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
                                     "accessType": "V"
                                 },
                                 {
@@ -3489,9 +3484,14 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
                                 }
                                 ]
+                            }
+                        ]
                             },
                             {
-                                "name": lang.CODE_MAINTENANCE,
+                        "menuName": lang.CODE_MAINTENANCE,
+                        "ul":       [
+                            {
+
                                 "li":   [
                                     {
                                         "isVisible":  this.userCanViewPage('ACfrmGApprGroups330'),
@@ -3561,7 +3561,8 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
                                     },
                                 ]
-                            } ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP,

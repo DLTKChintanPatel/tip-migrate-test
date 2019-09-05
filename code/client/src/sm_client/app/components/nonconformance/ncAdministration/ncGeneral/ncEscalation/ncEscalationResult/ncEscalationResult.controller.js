@@ -1,4 +1,4 @@
-// LINT_TAG E86461E0ABA6BD4E514A25538A735809C9BA4C9811C52E939A68FA500074F11C
+// LINT_TAG BE4CE0283D8B6CF3A49128E44CFBEB9C4C176619589EFD51A48C3ABA70D5DF4C
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -21,10 +21,10 @@ class ncEscalationResultController extends ncEscalationController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if(this.domain.selectedEscalation){
+        if (this.domain.selectedEscalation) {
             this.resultObject = this.domain.selectedEscalation;
             this.copySelectedEscalation = this.domain.selectedEscalation;
-            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate , true);
+            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate, true);
             this.lastEscLoginid = this.resultObject.lastEscLoginid;
         }
         var self = this;
@@ -48,14 +48,13 @@ class ncEscalationResultController extends ncEscalationController {
             self.domain.disabledNavigationBar = false;
         });
 
-
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.escalationDataEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#ncEscalationWarningModal').modal('show');
             }
-        }); 
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("ncEscalationResult tip:logout");
@@ -72,68 +71,65 @@ class ncEscalationResultController extends ncEscalationController {
         });
     }
 
-    escalationUpdated(){
+    escalationUpdated() {
         this.domain.escalationDataEdited = true;
         this.domain.disabledNavigationBar = true;
     }
 
     saveEscalationResultData() {
         let deffered = $.Deferred();
-        this.validateEscalationId(deffered)
+        this.validateEscalationId(deffered);
         deffered.then(() => {
             this.domain.selectedEscalation.whoModified = this.userData.loginId;
             this.domain.selectedEscalation.dateModified = this.getCurrentDate();
             this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
             this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
-                nonconform:  this.domain.selectedEscalation,
-                ncType: this.domain.queriedData.ncType ? this.domain.queriedData.ncType: null,
-                ncnumber: this.domain.queriedData.ncnumber ? this.domain.queriedData.ncnumber: null,
-                nextEscDate: this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.domain.queriedData.selectedStatus
-            }
+                "nonconform":       this.domain.selectedEscalation,
+                "ncType":           this.domain.queriedData.ncType ? this.domain.queriedData.ncType : null,
+                "ncnumber":         this.domain.queriedData.ncnumber ? this.domain.queriedData.ncnumber : null,
+                "nextEscDate":      this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
+                "businessUnit":     this.userData.businessUnit,
+                "selectedNcStatus": this.domain.queriedData.selectedStatus
+            };
             this.dataService.saveEscalationData(params)
                 .then(data => {
                     $log.info('saveNcescalationData: ', data);
                     if (data.data.message) {
-                        if( data.data.message= "INVALID_LOGINID"){
+                        if ( data.data.message == "INVALID_LOGINID") {
                             this.warningMessage = this.vari[0].INVALID_LOGINID;
                             angular.element('#ncEscalationWarningModal').modal('show');
-                        }else{
+                        } else {
                             this.warningMessage = data.data.message;
                             angular.element('#ncEscalationWarningModal').modal('show');
-                        } 
-                    }
-                    else {
+                        }
+                    } else {
                         this.domain.EscalationList = data.data.ncList;
                         this.domain.escalationDataEdited = false;
                         this.domain.disabledNavigationBar = false;
                     }
                 });
-        })
+        });
     }
 
-    
     //Find Form Start
     openLoginIdFindForm() {
-
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-            this.lastEscLoginid = data[0].loginId;
+        this.lastEscLoginid = data[0].loginId;
     }
     //Find Form End
 
     validateEscalationId(deffered) {
-        if(this.domain.escalationDataEdited && this.lastEscLoginid) {
+        if (this.domain.escalationDataEdited && this.lastEscLoginid) {
             let params = {
                 "loginId":      this.lastEscLoginid,
                 "businessUnit": this.userData.businessUnit
-            }
+            };
             this.ncEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
                 if ( data.message ) {
                     if ( data.message.includes( "INVALID" ) ) {
@@ -153,7 +149,6 @@ class ncEscalationResultController extends ncEscalationController {
     drilldownEscalationId () {
         this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
-
 }
 
 export default ncEscalationResultController;
