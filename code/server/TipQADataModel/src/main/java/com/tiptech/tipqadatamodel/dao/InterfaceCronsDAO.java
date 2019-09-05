@@ -1,4 +1,4 @@
-// LINT_TAG F786ADE1A082D59E34160E7A59026F87FF370DD8E9792809C35D6D5A4A2B1FDC
+// LINT_TAG CBEB724AD91F524960022BC6E7578F96DFE820C5C8766903D8946FA443C794EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -608,6 +608,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                                 logs);
                         poLineItem.setInspRequired("T");
                         poLineItem.setTranstat("C");
+                        poLineItem.setRStatus("A");
                         Boolean reprocessRouteCode = agentInfo
                                 .getAgentOptions().poDetailOptions.reprocessRouteCode;
                         if (reprocessRouteCode == null) {
@@ -648,12 +649,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     + ex.getMessage(),
                     logs);
             return false;
-        } finally {
-            agentLog.addAgentLogDetails(logId,
-                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Completed PO Detail",
-                    logs);
-            agentLog.pushAgentLog(logs, true);
         }
     }
 }
