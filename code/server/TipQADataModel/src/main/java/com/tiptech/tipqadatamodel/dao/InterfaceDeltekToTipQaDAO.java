@@ -1,4 +1,4 @@
-// LINT_TAG 25142EE989F108F9535039B6F27CED056B1788AECDB3165750805F8984C94462
+// LINT_TAG 845F78E9164C7543E1AFE5AD024396C97278AC1CBF63B0C59697C112BCA009A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,12 +74,6 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.GClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 
 import java.sql.Clob;
 
@@ -3226,7 +3220,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         final String viewName = "TIPQA_PERSONNEL_V";
-        final String tableName = "PERSONNEL ";
+        final String tableName = "PERSONNEL";
         List<AgentLogDTO> logs = new ArrayList<>();
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
         if(agentOptions.companyID.isEmpty()) {
@@ -3325,8 +3319,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgPersonnelBum.setAcAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
                     stgPersonnelBum.setTmAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
                     stgPersonnelBum.setTmSupervisor((String) queryResult[17]);
-                    stgPersonnelBum.setDeptNum((String) queryResult[18]);
-                    /*TODO WHO_MODIFIED, DATE_MODIFIED NOT PRESENT IN INT_PERSONNEL_BUM*/
+                    stgPersonnelBum.setDeptNum((String) queryResult[18]);                   
                     stgPersonnelBum.setInstructor("F");
                     stgPersonnelBum.setDeptNum((String) queryResult[18]);
                     stgPersonnelBum.setLoginid((String) queryResult[14]);

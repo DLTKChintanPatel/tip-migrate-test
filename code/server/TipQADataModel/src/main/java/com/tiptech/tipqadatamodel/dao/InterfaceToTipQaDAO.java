@@ -1,4 +1,4 @@
-// LINT_TAG C150E95AFE76CD33A83ACCCCE26C6849E431C9C3B676F2CDE40F74E72E6BBAD2
+// LINT_TAG 615F67C03C9BAC94F7431A04EFF359466FCE9A4AD2C66FFE66FF94D7D32DC835
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,13 +57,11 @@ import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -79,6 +77,7 @@ import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -391,6 +390,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private AcIdsBumAuditDAO acIdsBumAuditDAO;
+    
+    @Autowired
+    private StgPersonnelBumDAO stgPersonnelBumDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -4126,11 +4128,33 @@ public class InterfaceToTipQaDAO {
                         copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
                         acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true);
                     }
+                    
+                    StgPersonnelBum stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(tmPersonnel.getPersonnelId(), businessUnit, logId, logs);
+                    
+                    if (stgPersonnelBum == null) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Personnel record: " + stgPersonnel.getWorkCenter() + " No PersonnelBum Record found", logs);
+                        continue;
+                    }
+                    
+                    TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(tmPersonnel.getPisn(), businessUnit, logId, logs);
+                    Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
+                    
+                                                
+                    copyProperties(stgPersonnelBum, tmPersonnelBum);
+                    
+                    tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    tmPersonnelBum.setDateModified(new Date());
+                    tmPersonnelBum.setPisn(tmPersonnel.getPisn());
 
-                    /*Inserting into TmPersonnelBum*/
-                    TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(tmPersonnel.getPersonnelId(), businessUnit);
-                    Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0L);
-                    tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
+                    if (bumNewRecord == false) {
+                       tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
+                    } else {
+                        tmPersonnelBum.setRevision(1);
+                    }
+                    
+                                                                            
+                    Boolean savedTmPersonnelBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
 
                     /*Inserting into TmPersonnelBumAudit*/
                     TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
@@ -4160,8 +4184,11 @@ public class InterfaceToTipQaDAO {
                     }
 
                     /*Updating rstatus of stgPersonnel*/
-                    stgPersonnel.setrStatus(saveResult ? "C" : "E");
+                    stgPersonnel.setrStatus(saveResult ? "C" : "E");                    
                     stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
+                    
+                    stgPersonnelBum.setrStatus(savedTmPersonnelBum ? "C" : "E");                    
+                    stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                 }
             }
             response = true;
@@ -4185,7 +4212,8 @@ public class InterfaceToTipQaDAO {
         tmPersonnel.setPisn(maxPisn + 1);
         tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);
         try {
-            tmPersonnelDAO.saveOrUpdateObject(tmPersonnel);
+            Session session = sessionFactory.getCurrentSession();
+            session.saveOrUpdate(tmPersonnel);            
         } catch (Exception e) {
             saveResult = false;
             errorMessage = e.getMessage();

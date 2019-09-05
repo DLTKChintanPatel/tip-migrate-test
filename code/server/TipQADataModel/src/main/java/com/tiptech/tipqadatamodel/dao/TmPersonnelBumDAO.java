@@ -1,6 +1,7 @@
-// LINT_TAG 774EEA615F711408DA628351F62042C1F2E3D3EDD1EB3F3D2131E5A5B1E5B747
+// LINT_TAG 89CB52B8DEA16021A08B9648E0E27DDD2527CE821E4B5B0F955EF39748695474
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -30,8 +31,9 @@ public class TmPersonnelBumDAO {
     public Boolean saveOrUpdateTmPersonnelBum(TmPersonnelBum tmPersonnelBum, Boolean newRecord, long logId,
                                               AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws  Exception {
         Boolean response = false;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             if (newRecord) {
                 session.save(tmPersonnelBum);
             } else {
@@ -41,21 +43,49 @@ public class TmPersonnelBumDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBum record Dept num : " + tmPersonnelBum.getDeptNum() + " Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
         }
         return response;
     }
 
-    public TmPersonnelBum getTmPersonnelBumByPersonnelId(String personnelId, String businessUnit) {
+    public TmPersonnelBum getTmPersonnelBumByPersonnelId(Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) {
         TmPersonnelBum tmPersonnelBum = null;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             Criteria cr = session.createCriteria(TmPersonnelBum.class);
-            cr.add(Restrictions.eq("personnelId", personnelId));
+            cr.add(Restrictions.eq("pisn", Pisn));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             tmPersonnelBum = (TmPersonnelBum) cr.uniqueResult();
+            
+            if (tmPersonnelBum == null) {
+                tmPersonnelBum = new TmPersonnelBum();
+                tmPersonnelBum.setBusinessUnit(businessUnit);
+                tmPersonnelBum.setRevision(1);
+            }
+            
         } catch (Exception e) {
-            e.printStackTrace();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
         }
         return tmPersonnelBum;
+    }
+    
+    public StgPersonnelBum getStgPersonnelBumByPersonnelId(String personnelId, String businessUnit, long logId, List<AgentLogDTO> logs) {
+        StgPersonnelBum stgPersonnelBum = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(StgPersonnelBum.class);
+            cr.add(Restrictions.eq("personnelId", personnelId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("rStatus", "A"));
+            stgPersonnelBum = (StgPersonnelBum) cr.uniqueResult();
+                       
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
+        }
+        return stgPersonnelBum;
     }
 }

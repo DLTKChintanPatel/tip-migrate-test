@@ -1,4 +1,4 @@
-// LINT_TAG 699CA69E14C5CC2E5BF66E3F0CE4145738BCE201C76274A09085A02FAECE6CAB
+// LINT_TAG 2462794C4BD5F851E739A5F9DD4499BD9B05BBADFB4135915D772129A6947BF1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
@@ -27,9 +27,10 @@ public class TmPersonnelBumAuditDAO {
 
     public Boolean saveOrUpdateTmPersonnelBumAudit(TmPersonnelBumAudit tmPersonnelBumAudit, Boolean newRecord, long logId,
                                               AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws  Exception {
+        Session session = null;
         Boolean response = false;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             if (newRecord) {
                 session.save(tmPersonnelBumAudit);
             } else {
@@ -39,6 +40,8 @@ public class TmPersonnelBumAuditDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBumAudit record Dept num : " + tmPersonnelBumAudit.getDeptNum() + " Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 28336CCDD7DDED327B6AE535B7604FF92B21934D2A34159B35ABCB95ABEEF005
+// LINT_TAG 7D5383940E0E403C37B4354C8295C2BD85ACF3F68958E1D56616545D77952A11
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -93,30 +93,35 @@ public class StgPersonnelDAO {
     }
 
     public List<StgPersonnel> getStgPersonnelList(String businessUnit) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(StgPersonnel.class);
         cr.add(Restrictions.eq("dfltBusinessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
-        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();
-        session.close();
+        List<StgPersonnel> stgPersonnelList = (List<StgPersonnel>) cr.list();       
         return  stgPersonnelList;
     }
 
     public TmPersonnel getTmPersonnel(String loginid, String personnelId) {
-        Session session = sessionFactory.openSession();
-        Criteria cr = session.createCriteria(TmPersonnel.class);
+        Session session = null;
 
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("personnelId", personnelId));
+        try {
+            session = sessionFactory.openSession();
+            Criteria cr = session.createCriteria(TmPersonnel.class);
 
-        TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
-        if (Objects.isNull(tmPersonnel)) {
-            tmPersonnel = new TmPersonnel();
-            tmPersonnel.setRStatus("A");
+            cr.add(Restrictions.eq("loginid", loginid));
+            cr.add(Restrictions.eq("personnelId", personnelId));
+
+            TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
+            if (Objects.isNull(tmPersonnel)) {
+                tmPersonnel = new TmPersonnel();
+                tmPersonnel.setRStatus("A");
+            }
+            return tmPersonnel;
+        } finally {
+            session.close();
         }
-        return tmPersonnel;
     }
 }

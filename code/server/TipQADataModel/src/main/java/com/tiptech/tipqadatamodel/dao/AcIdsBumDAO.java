@@ -1,4 +1,4 @@
-// LINT_TAG 47E182E13210117F382465A7426DD11E0DDA64D770A0F2A6B716FE79F336EDCF
+// LINT_TAG 22231FAAB4B2407004496659978DB40AE28AA4B2F679B324BEDAC5EEDA8C736C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -20,22 +20,26 @@ public class AcIdsBumDAO {
 
     public AcIdsBum getAcIdsBumByLoginId(String loginId, String businessUnit) throws Exception {
         AcIdsBum acIdsBum = null;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             Criteria cr = session.createCriteria(AcIdsBum.class);
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             acIdsBum = (AcIdsBum) cr.uniqueResult();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            session.close();
         }
         return acIdsBum;
     }
 
     public Boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, Boolean newRecord) {
         Boolean response = false;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             if (newRecord) {
                 session.save(acIdsBum);
             } else {
@@ -44,6 +48,8 @@ public class AcIdsBumDAO {
             response = true;
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            session.close();
         }
         return response;
     }
