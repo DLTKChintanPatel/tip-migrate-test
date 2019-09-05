@@ -1,4 +1,4 @@
-// LINT_TAG 856577F1CF5F99DF64EE8926163EB45B24A31F12F00E1F46354BB4F9B9010CCE
+// LINT_TAG 3379D72138541AEEA9649BFD22001F042A2C5A356B6F62DA3A7F9EF9336C2C41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqaservices.util;
 
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
+import com.tiptech.tipqadatamodel.domain.TRIWarningOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -180,5 +186,124 @@ public class AgentUtil {
         nextStartTime = new Date(nextStartTimeStamp);
 
         return nextStartTime;
+    }
+    public static String getScheduleType (AgentInfoDTO agent){
+        String scheduleType = "";
+        String interfaceType = agent.getInterfaceType();
+        String agentType = agent.getAgentType();
+        switch (interfaceType){
+            case "CRONS" :
+                switch(agentType){
+                    case "RIROUTINGS":
+                        TRIRoutingsOptions riRoutingsOptions;
+                        riRoutingsOptions = agent.getAgentOptions().riRoutingsOptions;
+                        scheduleType = riRoutingsOptions.scheduleType;
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            case "REPORTS":
+                TRIWarningOptions riWarningOptions;
+                riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
+                scheduleType = riWarningOptions.scheduleType;
+                break;
+            default :
+                InterfaceAgentOptions agentOptions;
+                agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+                scheduleType = agentOptions.scheduleType;
+                break;
+        }
+        return scheduleType;
+    }
+    public static String getScheduleInterval (AgentInfoDTO agent){
+        String scheduleInterval = "";
+        String interfaceType = agent.getInterfaceType();
+        String agentType = agent.getAgentType();
+        switch (interfaceType){
+            case "CRONS" :
+                switch(agentType){
+                    case "RIROUTINGS":
+                        TRIRoutingsOptions riRoutingsOptions;
+                        riRoutingsOptions = agent.getAgentOptions().riRoutingsOptions;
+                        scheduleInterval = riRoutingsOptions.scheduleInterval;
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            case "REPORTS":
+                TRIWarningOptions riWarningOptions;
+                riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
+                scheduleInterval = riWarningOptions.scheduleInterval;
+                break;
+            default :
+                InterfaceAgentOptions agentOptions;
+                agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+                scheduleInterval = agentOptions.scheduleInterval;
+                break;
+        }
+        return scheduleInterval;
+    }
+    public static String getStartingLog(AgentInfoDTO agent){
+        
+        String message = "";
+        String agentType = agent.getAgentType();
+        if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
+            message =  "Started " + agentType + " Interface to Staging " ;
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
+            message =  "Started " + agentType + " Interface to Staging " ;       
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+            message =  "Started " + agentType + " TipQa to Interface " ;       
+        } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
+            message = "Started " + agentType + " ";
+        } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
+            message = "Started " + agentType + " ";
+        }
+        
+        return message;
+    }
+    public static String getCompletionLog (AgentInfoDTO agent) {
+        
+        String message = "";
+        String agentType = agent.getAgentType();
+        if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
+            message =  "Completed " + agentType + " Interface to Staging " ;
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
+            message =  "Completed " + agentType + " Interface to Staging " ;       
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+            message =  "Completed " + agentType + " TipQa to Interface " ;       
+        } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
+            message = "Completed " + agentType + " ";
+        } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
+            message = "Completed " + agentType + " ";
+        }
+        
+        return message ;
+    }
+    public static String getErrorLog (AgentInfoDTO agent) {
+        String message = "";
+        if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
+            message =  "Error " + agent.getMrpType() + " ToTipQaService.processAgent " +agent.getAgentType() + " " ;
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
+            message =  "Error " + agent.getMrpType() + " ToTipQaService.processAgent " +agent.getAgentType() + " " ;       
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+            message =  "Error " + agent.getMrpType() + " TipQa to Interface.processAgenet " +agent.getAgentType() + " " ;
+        } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
+            message = "Error " + agent.getAgentType() + " processAgent ";
+        } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
+            message = "Errot " + agent.getAgentType() + " processAgent " ;
+        }
+       
+        return message ;
+    }
+    public static String getAgentStatusMessage (GAgentStatus status, AgentInfoDTO agent) {
+        String message = "";
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+            message = "Failed to process Agent. " + agent.getAgentType() + " is Already Running" ;
+        } else if (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+            message = "Failed to process Agent. " + agent.getAgentType() + " is Stopped";
+        }
+        return message;
     }
 }

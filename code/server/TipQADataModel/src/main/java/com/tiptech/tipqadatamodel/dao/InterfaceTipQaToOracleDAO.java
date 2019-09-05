@@ -1,4 +1,4 @@
-// LINT_TAG A713F0EB11BEB5C621B8529F80357EE878C17D8AD6A25408A999A1FBD9756A07
+// LINT_TAG 717670451796A934761FDDE43A7DC72D9BAADCBE572015BDBE58C59DB212C73C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,7 +139,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         return true;
                     }
                     Transaction tx = session.beginTransaction();
-                                          
+                    tx.setTimeout(1000);                
                     for (GHostVendorCommodityStatus status : statuses) {                      
                         try{
                         Date now = dateUtils.getDateTime();                       
@@ -193,7 +193,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             catSql.append(" SELECT CATEGORY_ID FROM TIPQA_CATEGORIES_V WHERE 1=1 ");
                             catSql.append(" AND CATEGORY_SET_NAME = :commCode AND UPPER(CATEGORY) = UPPER(:commRefNum) ");
                             SQLQuery catQuery = session.createSQLQuery(catSql.toString());
-                            catQuery.setParameter("commCode", "Purchasing");//agentOptions.commCode);
+                            catQuery.setParameter("commCode",agentOptions.commCode);
                             catQuery.setParameter("commRefNum", status.getCommRefNum());
 
                             Object categoryIdO = catQuery.uniqueResult();
@@ -212,7 +212,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             } else if (!buObject.getHostOrganizationAslEnabled().equals("T")) {
                                 usingOrgId = -1L;
                             }
-                            // starting of  L.....
+                     
                             if (orgIdForAsl == null || "0".equals(orgIdForAsl)) {
                                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "No CATEGORY_ID information available to locate existing ASL records in Oracle ERP.", logs);
                                 continue;
@@ -380,6 +380,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         return true;
                     }
                     tx = session.beginTransaction();
+                    tx.setTimeout(1000);   
                     for (GHostVendorPartStatus status : partStatuses) {
                         
                         try{

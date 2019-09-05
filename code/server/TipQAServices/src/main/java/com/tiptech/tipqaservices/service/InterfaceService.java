@@ -1,4 +1,4 @@
-// LINT_TAG 72BE58FDD7B977D22B09B6EAF6E286DC879CE468DB3CF7997E78826544C1238A
+// LINT_TAG 2BD01A6312647AEA84F07A0B69D1B7684D41B2EBE2319460B89FB3FC65077558
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -266,7 +266,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
 
-        List<AgentInfoDTO> agents = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.getType(request.getMrpType()), InetAddress.getLocalHost().getHostName(), request.getAgentStatusPk());
+        List<AgentInfoDTO> agents = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.getType(request.getMrpType()),InetAddress.getLocalHost().getHostName(), request.getAgentStatusPk());
         boolean missingAgentInfo = Objects.isNull(agents) || agents.isEmpty();
         boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());

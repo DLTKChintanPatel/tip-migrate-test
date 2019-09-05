@@ -1,4 +1,4 @@
-// LINT_TAG 6CEE88C801CA1AF878BBEAB2DB0C63F4DC9E878E187986A8319134695BA8B670
+// LINT_TAG B7F5C8E8FDE2DAF4FF56206FA1C74553166998F80B19682297594D0E3A71538B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,7 +53,7 @@ public class GHostVendorPartStatusDAO{
         Boolean isSuccess = false;
         
         try { 
-            tx.setTimeout(1000);            
+                     
             session.update(status);           
             isSuccess = true;
             
