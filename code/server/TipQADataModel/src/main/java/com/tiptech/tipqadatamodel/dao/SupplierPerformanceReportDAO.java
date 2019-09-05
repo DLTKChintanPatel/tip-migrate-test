@@ -1,3 +1,4 @@
+// LINT_TAG 2FE8F64726E44A0ED3239AA683D650E36D3ADB6259A01E820ED7E91CDBB1742C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -110,6 +112,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
             sql.append("    AND VRS.LETTER_GROUP = :DEST_GROUP ");
         }
+        logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -128,10 +131,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
             query.setParameter("SR_CATEGORY", request.getSrCategory());
         }
-        if (!"supplier".equals(request.getReportOption())) {
-            if(!request.isUseAllSiteCodes()){
-                query.setParameter("SITE_CODE", request.getSiteCode());
-            }
+        if (!"supplier".equals(request.getReportOption()) && !request.isUseAllSiteCodes()){
+            query.setParameter("SITE_CODE", request.getSiteCode());
         }
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         
@@ -292,7 +293,7 @@ order by V.V_NUMBER;
         sql.append("order by V.V_NUMBER ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         
@@ -320,7 +321,7 @@ order by V.V_NUMBER;
             query.setParameter("START_YEAR_MIN_1", sYear-1);
         }
 
-        List<Object[]> qryResponseList = query.list();
+        //List<Object[]> qryResponseList = query.list();
         List<SupplierRating> response = new ArrayList();
         //for (Object[] qryResponse : qryResponseList) {
         //    response.add(new SupplierData(qryResponse)); 

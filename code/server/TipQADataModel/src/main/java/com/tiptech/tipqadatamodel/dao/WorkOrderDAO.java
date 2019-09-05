@@ -34,9 +34,12 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -1700,13 +1703,25 @@ public class WorkOrderDAO extends BaseDAO {
             WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
             returnList.add(record);
         }
-         List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
-         for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
-
-             detailReport.setTransactionSequencesList(getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
-             detailReport.setProcesInspectionList(getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
-             returnList1.add(detailReport);
-         }
+        List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
+        for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
+            List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber);
+            List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber);
+            detailReport.setTransactionSequencesList(transactionSequencesList);
+            detailReport.setProcesInspectionList(procesInspectionList);
+            
+            //Create a map by serial which is needed for printing seperate report for each serial number
+            if(!detailReport.getTransactionSequencesList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial = transactionSequencesList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerTransactionSequencesDTO::getSerialNumber));
+                detailReport.setTransactionSequencesListBySerial(transactionSequencesListBySerial);
+            }
+            if(!detailReport.getProcesInspectionList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
+                detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial); 
+            }
+            
+            returnList1.add(detailReport);
+        }
         
         return returnList1;
     }
