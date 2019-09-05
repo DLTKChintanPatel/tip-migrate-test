@@ -83,6 +83,8 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.File;
@@ -737,7 +739,6 @@ public class WorkOrderService {
 
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());
-            JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workORder.getWorkOrder(), workORder.getBusinessUnit());
             List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             
@@ -760,20 +761,28 @@ public class WorkOrderService {
                 for(String serialNum : serialNums) {
                     List<String> singleSerialList = Arrays.asList(serialNum);
                     parameters.put("serialNums", singleSerialList);
-                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
+                    for(int i = 0; i < workOrderTravelerDetailReportData.size(); i++) {
+                        WorkOrderTravelerDetailReportDTO workOrderDetailReportDTO = workOrderTravelerDetailReportData.get(i);
+                        if(workOrderDetailReportDTO.getProcesInspectionListBySerial() != null && workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum) != null) {
+                            workOrderDetailReportDTO.setProcesInspectionList(workOrderDetailReportDTO.getProcesInspectionListBySerial().get(serialNum));
+                        } else {
+                            workOrderDetailReportDTO.setProcesInspectionList(new ArrayList<>());
+                        }
+                        if(workOrderDetailReportDTO.getTransactionSequencesListBySerial() != null && workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum) != null) {
+                            workOrderDetailReportDTO.setTransactionSequencesList(workOrderDetailReportDTO.getTransactionSequencesListBySerial().get(serialNum));
+                        } else {
+                            workOrderDetailReportDTO.setTransactionSequencesList(new ArrayList<>());
+                        }
+                    }
+                    JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
+                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource.cloneDataSource());
                     if(jasperPrint != null) {
                         reportList.add(jasperPrint);
                     }
-//                    HashMap clonedMap = (HashMap) parameters.clone();
-//                    List<String> singleSerialList = Arrays.asList(serialNum);
-//                    clonedMap.put("serialNums", singleSerialList);
-//                    JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
-//                    if(jasperPrint != null) {
-//                        reportList.add(jasperPrint);
-//                    }
                 }
             } else {
                 parameters.put("serialNums", serialNums);
+                JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
                 if(jasperPrint != null) {
                     reportList.add(jasperPrint);

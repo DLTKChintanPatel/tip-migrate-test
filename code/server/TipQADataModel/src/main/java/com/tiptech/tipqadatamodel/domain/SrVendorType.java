@@ -1,7 +1,8 @@
-// LINT_TAG 37EB8022F7ED91BAAC9A98637DFE7FDDB2FA725B0BAD8C954337260920D616DA
+// LINT_TAG CFA05F3463CDF00C80FDB118387EE96AA8B0D6A0D0031CA6E9431267074CF870
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -21,6 +22,7 @@ public class SrVendorType  extends DomainBase {
     private String vendorType;
     private String vendorTypeDesc;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
     @JsonSerialize(using=JsonDateSerializer.class)

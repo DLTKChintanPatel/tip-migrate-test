@@ -39,7 +39,7 @@ public class GApprovalClassDAO extends BaseDAO{
         }
         return (List<GAppClass>) cr.list();
     }
-    
+        
     public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList, String rStatus, String appClass, String appDescription) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAppClass.class);
