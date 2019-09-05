@@ -1,4 +1,4 @@
-// LINT_TAG 65CBBD29785A09FA8426BA1183EABB8E01E5C4431AB02457A5BA721C79DCDE6C
+// LINT_TAG B3087C95629CD4EE2CFEB380D0CE8AFE04BF1D382B5698EC8B8F884B349E1F35
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -234,7 +234,7 @@ public class TemperatureControlledMaterialService {
                 }
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_WARN");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
             }
         }
