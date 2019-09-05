@@ -1,4 +1,4 @@
-// LINT_TAG A7FA186A7D2F1DB6358B58E90D91BE31DE72E55056BC968CCBCBB0E6F034B157
+// LINT_TAG 83030B836FA42D4E007A80172EA1B93376E7A1FDB9DFC3B1C6A4B949E58644BA
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
@@ -35,6 +35,8 @@ public class StgPersonnel extends StgMasterBase {
     private String receiveSprEmail;
     private String receiveRiEmail;
     private String receiveGtEmail;
+    private String partBuyer;
+    private String partPlanner;
 
     public StgPersonnel() {
     }
@@ -306,6 +308,22 @@ public class StgPersonnel extends StgMasterBase {
 
     public String getReceiveRiEmail() {
         return receiveRiEmail;
+    }
+
+    public String getPartBuyer() {
+        return partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
     }
 
     public String getReceiveGtEmail() { return receiveGtEmail; }

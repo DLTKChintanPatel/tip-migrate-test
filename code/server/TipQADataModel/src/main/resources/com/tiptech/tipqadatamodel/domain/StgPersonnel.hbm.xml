@@ -175,10 +175,16 @@
             <column name="HOST_LAST_IMPORT_DATE" length="23"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+            <column length="12" name="HOST_MRP_TYPE" not-null="true"/>
         </property>
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+        <property name="partBuyer" type="string">
+            <column length="12" name="PART_BUYER"/>
+        </property>
+        <property name="partPlanner" type="string">
+            <column length="12" name="PART_PLANNER"/>
         </property>
     </class>
 </hibernate-mapping>
