@@ -1,4 +1,4 @@
-// LINT_TAG 32F5D54CE7E2E342A16386F8E73682054E40C3A443EE95A6A43597D5F76F35CF
+// LINT_TAG 77FC750342BC11D17E5E4CAE509F7BE5690AD797443C57FC4D635E2A45E363FF
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -355,7 +355,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             //     e.component.selectRowsByIndexes( self.newRec );
             // }
             var index = self.opStepListGridData.indexOf( e.data );
-            if (self.opRecordedEdited == true && index != self.selectedStepIndex) {
+            if (self.opRecordedEdited == true && (index >= 0 && index != self.selectedStepIndex)) {
                 e.cancel = true;
             }
         };
