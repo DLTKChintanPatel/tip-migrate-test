@@ -1,4 +1,4 @@
-// LINT_TAG BB26D0B86859A1D4C5D12C15302868A6D62A7B369769E86D01D447E840993CFB
+// LINT_TAG A21CEED3AB76B115CD925DF368ECF654B537621CA2F4C47B999F7D8E12FE54C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,33 @@ public class CodeRequestDTO {
     private String loginId;
     private STATUS_CODE_TYPE statusCodeType;
     private String allowQueryLbuCodeMaint;
+    private String code;
+    private String codeDesc;
+    private String rStatus;
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getCodeDesc() {
+        return codeDesc;
+    }
+
+    public void setCodeDesc(String codeDesc) {
+        this.codeDesc = codeDesc;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;

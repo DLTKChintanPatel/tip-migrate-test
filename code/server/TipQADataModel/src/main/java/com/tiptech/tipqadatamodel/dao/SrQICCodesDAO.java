@@ -1,3 +1,4 @@
+// LINT_TAG CF949BD85D70252072A9A3D3E173D1FDA4D84FDD2FCB6AA4D5C45FAAE3E6CBBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
@@ -33,8 +35,26 @@ public class SrQICCodesDAO extends BaseDAO{
      public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
-        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
             cr.add(Restrictions.eq("rStatus", "A"));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<SrQICCodes>) cr.list();
+    }
+     
+    public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String rStatus, String code, String desc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQICCodes.class);
+        if(StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("rStatus", "I"));
+        } else {
+            cr.add(Restrictions.eq("rStatus", "A"));
+        }
+        if(!StringHelper.isNullorEmpty(code)){
+            cr.add(Restrictions.eq("qicCode", code));
+        }
+        if(!StringHelper.isNullorEmpty(desc)){
+            cr.add(Restrictions.eq("qicDesc", desc));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return (List<SrQICCodes>) cr.list();
