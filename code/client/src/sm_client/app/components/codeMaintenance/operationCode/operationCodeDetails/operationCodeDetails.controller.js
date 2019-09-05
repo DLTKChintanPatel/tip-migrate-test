@@ -1,4 +1,4 @@
-// LINT_TAG E26FD595F03D98BB1ACEC0A5E5AA39827E061189502F093C9529610D942CBD34
+// LINT_TAG 6875FAF71406B209ABB29EF73B85C778B7F097990139391901224094C74C08F0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -201,6 +201,10 @@ class OperationCodeDetailsController extends OperationCodeController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
+
+        this.operationRecord.planningApprovalType = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
         this.dateModified = "";
 
