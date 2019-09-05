@@ -1,4 +1,4 @@
-// LINT_TAG E2F42B4953AFB0ED2C6FD665BCE0F6619911E4A35BFD7B7115481F9F4F575B37
+// LINT_TAG 7F3A1102B0BB8D74E66B4935F429B3A16245BEB511664C4FAC3B783E994CB844
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -19,7 +18,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -109,10 +107,6 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     @Autowired
     private DMTypeDAO dmTypeDAO;
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -363,18 +357,18 @@ public class InterfaceCronsService extends InterfaceERPService {
                 
                 Date compareDateWarnUser = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscNotify() != null ? ncTypeHist.getTaskEscNotify() : 0);
                 Date compareDateEscalation = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
-                
+                EmailResponseDTO emailResponse = null;
                 if((record.getDateActionDue() != null && record.getDateActionDue().compareTo(compareDateWarnUser) == -1) && record.getNextEscDate() == null){
                     if((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
                         || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
                         || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F")))
                     {
                         String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltWarnUser();
-                        Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false, record.getAssignTo());
-                        if(sendSuccess){
+                        emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false, record.getAssignTo());
+                        if(emailResponse != null && emailResponse.isSentSuccess()){
                             Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
                             record.setNextEscDate(newNextEscalationDate);
-                            record.setLastEscLoginid(record.getAssignTo());
+                            record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                             record.setRevision(record.getRevision() + 1);
                             nonconformanceTaskDAO.saveNcTaskPlan(record);
                         }
@@ -385,11 +379,11 @@ public class InterfaceCronsService extends InterfaceERPService {
                     || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F"))))
                 {
                     String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
-                    Boolean sendSuccess = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
-                    if(sendSuccess){
+                    emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
+                    if(emailResponse != null && emailResponse.isSentSuccess()){
                         Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
                         record.setNextEscDate(newNextEscalationDate);
-                        record.setLastEscLoginid(record.getAssignTo());
+                        record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                         record.setRevision(record.getRevision() + 1);
                         nonconformanceTaskDAO.saveNcTaskPlan(record);
                     }
@@ -536,7 +530,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         for(String dmStatus : dmStatusList){
             List<ProcessAgentEscalationDmDTO> dmDocumentList = dmDocumentDAO.getDmDocList(dmStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
-
+            
             if(dmDocumentList != null && dmDocumentList.size() > 0){
                   for(ProcessAgentEscalationDmDTO record : dmDocumentList){
                     DmDocument dmDocumentRecord = dmDocumentDAO.getDmDocumentRecord(record.getDmsn(), record.getBusinessUnit());
@@ -547,6 +541,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if(dmTypeHist.getDmTypeExtHist() == null) {
                         dmTypeHist.setDmTypeExtHist(new DmTypeExtHist());
                     }
+                    EmailResponseDTO emailResponse = null;
                     Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyBydDmStatus(dmTypeHist, dmStatus));
                     if (record.getActionDate() != null && record.getActionDate().compareTo(compareDateWarnUser) == -1) {
                         DmDocument dmEscalationRecord = dmDocumentDAO.getDmDocument(dmDocumentRecord.getBusinessUnit(), dmDocumentRecord.getDmsn(), dmDocumentRecord.getDmDocumentPk(), dmDocumentRecord.getDmTypeCode(), null, null);
@@ -555,11 +550,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (dmEscalationRecord.getNextEscDate() != null && dmEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltEscalation();
                                 try {
-                                    Boolean sendSuccess = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, true, true);
-                                    if(sendSuccess){
+                                    emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, true, true);
+                                    if(emailResponse != null && emailResponse.isSentSuccess()){
                                         dmDocumentRecord.setNextEscDate(dateEscalationDue);
-                                        AcIds acIds = businessUnitDAO.getAcIds(businessUnitDAO.getAcIdsBum(dmDocumentRecord.getWhoResp(), dmDocumentRecord.getBusinessUnit()).getSupervisor());
-                                        dmDocumentRecord.setLastEscLoginid(acIds.getLoginid());
+                                        dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                                         dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
                                         dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
                                     }
@@ -570,8 +564,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                         } else{
                             String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltWarnUser();
                             try {
-                                Boolean sendSuccess = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, false, false);
-                                if(sendSuccess){
+                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, false, false);
+                                if(emailResponse != null && emailResponse.isSentSuccess()){
                                     dmDocumentRecord.setNextEscDate(dateEscalationDue);
                                     dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
                                     dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
