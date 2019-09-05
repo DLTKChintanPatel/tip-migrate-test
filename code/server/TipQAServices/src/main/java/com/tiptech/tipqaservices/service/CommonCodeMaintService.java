@@ -1,4 +1,4 @@
-// LINT_TAG 2CAA9314473DFA0C0C604FC1B67BA3D914A9D06CD1F7330242F55E3135A803B5
+// LINT_TAG FF9426C32098739DFA8029E59351A684852A35C671B9C4DC8130DAC61B1CB955
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,6 +326,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
+import com.tiptech.tipqadatamodel.dto.GtStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
@@ -2216,21 +2217,17 @@ public class CommonCodeMaintService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STOCK_ROOM_CODE");
         } else {
+            GtStockRoomDTO dto = null;
             if(req.isIsNew()) {
                 gtStockRoom = new GtStockRoom(0, req.getStockRoom(), req.getStockRoomDesc(), req.getEmpNumScanOnly(),
                         req.getBusinessUnit(), req.getStatus());
-                gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
+                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
             } else {
                 gtStockRoom.setStockRoomDesc(req.getStockRoomDesc());
-                gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
+                dto = gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, userInfo.getLoginId());
             }
-            GtStockRoomExt ext = new GtStockRoomExt(req.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), req.getBusinessUnit());
-            gtStockRoomDAO.saveOrUpdate(ext);
-            response.setStockRoom(gtStockRoom.getStockRoom());
-            response.setStockRoomDesc(gtStockRoom.getStockRoomDesc());
-            response.setEmpNumScanOnly(gtStockRoom.getEmpNumScanOnly());
-            response.setDateRevised(ext.getDateRevised());
-            response.setRevisedBy(ext.getRevisedBy());
+            PropertyHelper.copyProperties(dto, response);
+            response.setStatus(dto.getRStatus());
         }
         return response;
     }

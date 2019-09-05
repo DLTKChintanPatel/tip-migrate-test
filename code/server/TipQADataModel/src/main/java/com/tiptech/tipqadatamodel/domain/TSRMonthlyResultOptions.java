@@ -1,0 +1,82 @@
+// LINT_TAG EF86F7681555B85F9060AE52D2DCF92CA3CD4D1C9BCAD3953E8FEBA18D042D13
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public class TSRMonthlyResultOptions {
+
+    @JsonProperty("CalcTypeSet")
+    public String calcTypeSet;
+
+    @JsonProperty("SupplierNum")
+    public String supplierNum;
+
+    @JsonProperty("PartNum")
+    public String partNum;
+
+    @JsonProperty("CommCode")
+    public String commCode;
+
+    @JsonProperty("PrintGrp")
+    public String printGrp;
+
+    @JsonProperty("MM")
+    public String MM;
+
+    @JsonProperty("YYYY")
+    public String YYYY;
+    
+    @JsonProperty("RatingType")
+    public String ratingType;
+    
+    @JsonProperty("DateGreater")
+    public String dateGreater;
+    
+    @JsonProperty("DateLess")
+    public String dateLess;
+    
+    @JsonProperty("MonthBtns")
+    public String monthBtns;
+
+    @JsonProperty("WhatIf")
+    public Boolean whatIf;
+
+    @JsonProperty("SRCategory")
+    public String srCategory;
+    
+    @JsonProperty("SRCategory_Partnbr")
+    public String srCategory_Partnbr;
+    
+    @JsonProperty("SRCategory_CommRef")
+    public String srCategory_CommRef;
+    
+    @JsonProperty("SiteLevelRating")
+    public Boolean siteLevelRating;
+    
+    @JsonProperty("SiteCode")
+    public String siteCode;
+    
+    @JsonProperty("IncludeChildSuppliers")
+    public Boolean includeChildSuppliers;
+    
+    @JsonProperty("ScheduleInterval")
+    public String scheduleInterval;
+    
+    @JsonProperty("ScheduleType")
+    public String scheduleType;
+ 
+    @JsonProperty("LogFileSize")
+    public int logFileSize;
+    
+    @JsonProperty("AdminLoginId")
+    public String adminLoginId;
+    
+    @JsonProperty("ErrorLoggingName")
+    public String errorLoggingName;
+    
+    @JsonProperty("NoOfDaysToPurgeLog")
+    public Long noOfDaysToPurgeLog;
+    
+    @JsonProperty("NoOfDaysToPurgeSuccRec")
+    public Long noOfDaysToPurgeSuccRec;
+}

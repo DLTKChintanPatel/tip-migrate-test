@@ -1,4 +1,4 @@
-// LINT_TAG E6CE12D8376ABF06C5ED419036385E4AC87ECE191EC94EA6464CDA8A3AC06653
+// LINT_TAG 541FDFB2F72F1408A9FE7E0C66BB857DB81F4E2EBC5D31B0F7DE2E1C8DE33BF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,7 +330,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		        case OPERATION:
+		case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
@@ -341,6 +341,15 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case RIWARNING:
                     response = processAgentRiWarning(agentInfo, logId);
+                    break;
+                case SR_MONTHLY_RESULT:
+                    response = processAgentSrMonthlyResult(agentInfo, logId);
+                    break;
+                case DPM_RESULTS:
+                    response = processAgentDpmResults(agentInfo, logId);
+                    break;
+                case PODETAIL:
+                    response = processAgentPODetail(agentInfo, logId);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -430,5 +439,16 @@ public class InterfaceERPService extends BaseBackgroundService {
    Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
+
+    Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
     
+    Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
 }

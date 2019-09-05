@@ -1,4 +1,4 @@
-// LINT_TAG 836A2A34EB6A96EC4F0FC8C4E568856BFDD215765F58097B7FBDFE0CBC709A23
+// LINT_TAG 7471B86E0D25E65FDCCE2C1B5E40DFB00B4E9C7B34360883097BA01EC2AD52C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,21 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 /**
@@ -157,4 +164,65 @@ public class PoLineItemDAO extends BaseDAO{
         return response;
     }
     
+    public List<RiPoLineItem> getRiPoLineItemRecordsToProcess(String businessUnit, String transtat) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("transtat", transtat));
+        List<RiPoLineItem> poLineItemList = cr.list();
+        return poLineItemList;
+    }
+    
+    public List<RiCriteria> getRiCriteriaForPoLineItem(List<String> buList,
+            RiPoLineItem poLineItem){
+      
+        List<RiCriteria> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(1048);
+        sql.append("SELECT *\n"
+                + "    FROM RI_CRITERIA\n"
+                + "   WHERE     (   (PART_NUMBER = :PART_NUMBER )\n"
+                + "              OR ( (PART_NUMBER IS NULL) OR (PART_NUMBER = '')))\n"
+                + "         AND (   (PART_REVISION = :PART_REVISION )\n"
+                + "              OR ( (PART_REVISION IS NULL) OR (PART_REVISION = '')))\n"
+                + "         AND ( (SUPPLIER = :SUPPLIER ) OR ( (SUPPLIER IS NULL) OR (SUPPLIER = '')))\n"
+                + "         AND (   (SITE_CODE = :SITE_CODE )\n"
+                + "              OR ( (SITE_CODE IS NULL) OR (SITE_CODE = '')))\n"
+                + "         AND (   (PO_NUMBER = :PO_NUMBER )\n"
+                + "              OR ( (PO_NUMBER IS NULL) OR (PO_NUMBER = '')))\n"
+                + "         AND ( (PO_LINE = :PO_LINE ) OR (PO_LINE IS NULL))\n"
+                + "         AND (   (HOST_ORGANIZATION = :HOST_ORGANIZATION )\n"
+                + "              OR ( (HOST_ORGANIZATION IS NULL) OR (HOST_ORGANIZATION = '')))\n"
+                + "         AND ( (BUSINESS_UNIT IN :buList ))\n"
+                + "         AND R_STATUS = 'A'");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList( "buList", buList );
+        query.setParameter( "PART_NUMBER", poLineItem.getPartNumber() );
+        query.setParameter( "PART_REVISION", poLineItem.getPartRevision());
+        query.setParameter( "SUPPLIER", poLineItem.getSupplier());
+        query.setParameter( "SITE_CODE", poLineItem.getSiteCode());
+        query.setParameter( "PO_NUMBER", poLineItem.getPoNumber());
+        query.setParameter( "PO_LINE", poLineItem.getPoLine());
+        query.setParameter( "HOST_ORGANIZATION", poLineItem.getHostOrganization());
+        query.addEntity(RiCriteria.class);
+        response = query.list();
+        return response;
+    }
+    
+    public void saveOrUpdateRiPoLineItem(RiPoLineItem poLineItem, String loginId) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+            poLineItem.setDateModified(dateUtils.getCurrentDBDate());
+            poLineItem.setWhoModified(loginId);
+            poLineItem.setRevision(poLineItem.getRevision() + 1);
+            RiPoLineItemAudit hist = new RiPoLineItemAudit();
+            BeanUtils.copyProperties(poLineItem, hist);
+            session.update(poLineItem);
+            session.save(hist);
+        } catch (Exception ex) {
+            throw ex;
+        }
+    }
 }
