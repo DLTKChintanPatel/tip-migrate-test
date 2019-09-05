@@ -1,4 +1,4 @@
-// LINT_TAG 57B426845A99F1F73DFD260C335977357D9CA75F9885476B7AA94678BEA401F
+// LINT_TAG 205EAB794DB24777FA98016150B0B54C0B46FDB9ED585C58C9A18B759721D5B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3440,14 +3440,10 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
+                        "menuName": lang.GENERAL,
                         "ul":       [
                             {
-                                "name": lang.GENERAL,
-                                "li":   [ {
+                                "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
                                     "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
@@ -3489,10 +3485,15 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
                                 }
                                 ]
-                            },
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.CODE_MAINTENANCE,
+                        "ul":       [
                             {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+
+                                "li": [
                                     {
                                         "isVisible":  this.userCanViewPage('ACfrmGApprGroups330'),
                                         "name":       lang.APPROVAL_GROUP,
@@ -3561,7 +3562,8 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
                                     },
                                 ]
-                            } ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP,
