@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
@@ -324,6 +326,9 @@ public class GageAndToolService {
 
     @Autowired
     private GtCalStdUsedDAO gstCalStdUsedDAO;
+    
+    @Autowired
+    private GtStdUsedDAO gtStdUsedDAO;
     
     @Autowired
     private NonconformanceDAO ncDAO;
@@ -2852,6 +2857,9 @@ public class GageAndToolService {
                 response.setMessage("NO_CRITERIA_ON_FILE");
                 return response;
             }
+            else{
+                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());
+            }
         } else {
             if(!isNull(req.getToolCriteria())){
                 logger.info("saveUpdateGtProcess: generateGtCalRecord");
@@ -4257,5 +4265,23 @@ public class GageAndToolService {
         response.setGtCalRecord(calRec);
         return response;
     }
+     
+     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber) throws SQLException{
+         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+         List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
+         for(GtStdUsed gtStdUsed: gtStdUsedList){
+             GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+             gtCalStdUsed.setAutoLoad("T");
+             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
+             gtCalStdUsed.setWhoModified(userInfo.getLoginId());
+             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
+             gtCalStdUsed.setGtCalStdUsedPk(0);
+             gtCalStdUsed.setGtsn(gtsn);
+             gtCalStdUsed.setAppliesToInspection("F");
+             gtCalStdUsed.setDateUsed(null);
+             gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
+         }
+     }
     
 }

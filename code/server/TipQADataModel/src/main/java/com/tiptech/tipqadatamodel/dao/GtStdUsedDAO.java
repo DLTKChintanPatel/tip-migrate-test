@@ -32,15 +32,15 @@ public class GtStdUsedDAO extends BaseDAO{
      @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GtStdUsed> getGtStdUsed(List<String> businessUnits, GtStdUsedRequestDTO req) {
+     public List<GtStdUsed> getGtStdUsed(List<String> businessUnits, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStdUsed.class);
 
-        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
-            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+        if (!StringHelper.isNullorEmpty(toolNum)) {
+            if (toolNum.contains("%") || toolNum.contains("_")) {
+                cr.add(Restrictions.like("toolNum", toolNum));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                cr.add(Restrictions.eq("toolNum", toolNum));
             }
         }
         
