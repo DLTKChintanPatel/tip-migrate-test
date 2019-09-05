@@ -7,7 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -50,6 +52,12 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
 
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
@@ -512,6 +520,32 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 updatePoLine = true;
             }
             
+            if (!updatePoLine
+                    && itemMaster != null
+                    && itemMaster.getPartGroup() != null) {
+
+                List<GPartGroupToClauseRel> relationList = gPartGroupDAO
+                        .getGPartGroupToClauseRelList(
+                                itemMaster.getPartGroup(),
+                                itemMaster.getBusinessUnit());
+                if (!relationList.isEmpty()) {
+                    updatePoLine = true;
+                }
+            }
+            
+            if (!updatePoLine
+                    && itemMaster != null
+                    && itemMaster.getCommRefNum() != null) {
+
+                List<GCommCodeToClauseRel> relationList = gCommCodeDAO
+                        .getGCommCodeToClauseRelList(
+                                itemMaster.getCommRefNum(),
+                                businessUnitListWithMBU);
+                if (!relationList.isEmpty()) {
+                    updatePoLine = true;
+                }
+            }
+            
             if(updatePoLine) {
                 poLineItem.setInspRequired("T");
                 poLineItem.setTranstat("C");
@@ -521,15 +555,14 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     reprocessRouteCode = false;
                 }
                 
-                // TODO: need clarification on POD-MK0050.012
-//                reprocessRouteCode = reprocessRouteCode
-//                        && itemMaster != null
-//                        && itemMaster.getRouteCodeSn()!= null
-//                        && !itemMaster.getRouteCodeSn().isEmpty();
-//                
-//                if(reprocessRouteCode) {
-//                     poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
-//                }
+                reprocessRouteCode = reprocessRouteCode
+                        && itemMaster != null
+                        && itemMaster.getRouteCodeSn()!= null
+                        && !itemMaster.getRouteCodeSn().isEmpty();
+                
+                if(reprocessRouteCode) {
+                     poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
+                }
                 poLineItemDAO.saveOrUpdateRiPoLineItem(poLineItem, "system");
             }
         }

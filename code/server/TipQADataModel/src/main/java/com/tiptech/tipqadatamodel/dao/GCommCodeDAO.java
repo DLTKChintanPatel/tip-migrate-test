@@ -16,6 +16,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -508,6 +512,29 @@ public class GCommCodeDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public List<GCommCodeToClauseRel> getGCommCodeToClauseRelList(
+            String commRefNum, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCommCodeToClauseRel> criteria
+                = builder.createQuery(GCommCodeToClauseRel.class);
+        Root<GCommCodeToClauseRel> root
+                = criteria.from(GCommCodeToClauseRel.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.or(
+                builder.in(root.get("businessUnit")).value(businessUnitList),
+                builder.in(root.get("origBusinessUnit")).value(businessUnitList)
+        ));
+
+        criteria.select(root)
+                .where(builder
+                        .and(predicates
+                                .toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
     }
 
 }
