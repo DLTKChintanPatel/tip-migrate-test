@@ -77,7 +77,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             button.setEnabled(false);
             createNewDatabaseGUI.getFinishButton().setEnabled(true);
             JTextArea summary = createNewDatabaseGUI.getSummaryTextArea();
-            summary.setText("A new " + createNewDatabaseGUI.getDatabaseName().getText() + "Will be created");
+            summary.setText("A new " + createNewDatabaseGUI.getDatabaseName().getText() + " Will be created");
             String user = createNewDatabaseGUI.getDbaUsername().getText();
             if(createNewDatabaseGUI.getNewUserCheckBox().isSelected()) {
                 user = createNewDatabaseGUI.getUsernameTextField().getText();
@@ -150,7 +150,6 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 DatabaseConnection.runSql(connection,sql);
                 connectionSettings.setDatabaseName(databaseName);
                 connection = DatabaseConnection.makeConnection(connectionSettings);
-
                 if(isNewUser) {
                     DatabaseConnection.runSql(connection,userSql);
                 }
@@ -166,7 +165,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 connection = DatabaseConnection.makeConnection(connectionSettings);
             }
 
-            Log.appendLog("\nDatabase Created");
+            Log.appendLog("Database Created");
 
             if("default".equalsIgnoreCase(schemaType)) {
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
@@ -224,11 +223,10 @@ public class CreateDatabaseActionListeners implements ActionListener {
         return  sql.toString();
     }
 
-    private void showError(String warning) {
+    private void showError(String errorMessage) {
         JOptionPane.showMessageDialog(createNewDatabaseGUI,
-                warning,
+                errorMessage,
                 "Error",
                 JOptionPane.ERROR_MESSAGE);
-        return;
     }
 }

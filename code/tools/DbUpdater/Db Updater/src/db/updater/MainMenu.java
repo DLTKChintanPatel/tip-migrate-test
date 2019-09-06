@@ -159,13 +159,12 @@ public class MainMenu extends JFrame {
         connectToDatabaseButton.setEnabled(true);
     }
 
-    private void checkVersion() {
+    public void checkVersion() {
         String databaseVersion = getDatabaseVersion();
         String tipqaVersion = getTipQaVersion();
         if(tipqaVersion == null) {
             return;
         }
-       // System.out.println(databaseVersion+" "+tipqaVersion);
         if(databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0) {
             updateDatabaseButton.setText("Update To Version "+ tipqaVersion);
         } else {

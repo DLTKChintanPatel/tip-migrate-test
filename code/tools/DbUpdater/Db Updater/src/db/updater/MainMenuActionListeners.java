@@ -4,10 +4,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import org.w3c.dom.Node;
-
 import javax.swing.JOptionPane;
-import javax.xml.crypto.Data;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.FileDialog;
@@ -22,7 +19,12 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Objects;
+
 
 public class MainMenuActionListeners implements ActionListener {
     private MainMenu mainMenu;
@@ -38,22 +40,8 @@ public class MainMenuActionListeners implements ActionListener {
                 new CreateNewDatabase();
                 break;
             case "update":
-                ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-                try {
-                    //Connection connection = DatabaseConnection.makeConnection(connectionSettings);
-                    DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Default");
-
-                } catch (Exception ex) {
-                    if("Directory Not Found".equals(ex.getMessage())) {
-                        JOptionPane.showMessageDialog(mainMenu,
-                                ex.getMessage(),
-                                "Error",
-                                JOptionPane.ERROR_MESSAGE);
-                        Log.appendLog("Error Updating " + ex.getMessage());
-                        return;
-                    }
-                    Log.appendLog("Connection Rejected");
-                }
+                update();
+                mainMenu.checkVersion();
                 break;
             case "connect":
                 new ConnectToDatabase(mainMenu);
@@ -73,12 +61,13 @@ public class MainMenuActionListeners implements ActionListener {
     private void applyLicense() {
         FileDialog fd = new FileDialog(mainMenu);
         String currentDirectory = Settings.directory;
-        fd.setDirectory(currentDirectory+"\\database_scripts\\licenses");
+        fd.setDirectory(currentDirectory+"\\WEB-INF\\database_scripts\\licenses");
         fd.setVisible(true);
         if(!Objects.isNull(fd.getFile())) {
             String filePath = fd.getDirectory()+fd.getFile();
             try {
-                System.out.println(filePath);
+                //Log.appendLog("***************************\n*\n*       Applying License     \n*\n***************************");
+                Log.appendLog("Applying License");
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
                 Connection connection = DatabaseConnection.makeConnection(connectionSettings);
@@ -88,51 +77,37 @@ public class MainMenuActionListeners implements ActionListener {
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (SQLException ex) {
-                Log.appendLog("\nError Running SQL "+ ex.getMessage());
+                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
             } catch (Exception ex) {
-                Log.appendLog("\n\nConnection failed");
+                if("no connection".equals(ex.getMessage())) {
+                    showError("Not Connected to Database");
+                }
+                Log.appendLog("\n\nDatabase Connection Failed");
             }
-        } else {
-            System.out.println("Canceled the file choice");
         }
     }
 
     private void compareDatabase() {
         Log.appendLog("Reading Database Properties\n\n");
 
-        HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabseProperties ();
+        HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
         System.out.println("Source Database Read Done");
 
       //  HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
-        String folderPath =  Settings.directory+ "\\hbm";
+        String folderPath =  Settings.directory+ "\\WEB-INF\\hbm";
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
 
-        if(listOfFiles == null) return;
-        System.out.println(listOfFiles.length);
-//        for(File file : listOfFiles) {
-//            try {
-//                DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-//                DocumentBuilder builder = factory.newDocumentBuilder();
-//                Document doc = builder.parse(file);
-//                doc.getDocumentElement().normalize();
-//               // System.out.println(file.getName()+  "   Root element :" + doc.getDocumentElement().getNodeName());
-//                Element classNode = (Element) doc.getElementsByTagName("class").item(0);
-//                System.out.println(  classNode.getAttribute("table"));
-////                for(int i = 0 ; i< classNode.getLength(); i++) {
-////                    Node nNode = nList.item(temp);
-////                }
-//            } catch (Exception e) {
-//
-//            }
-//
-//        }
+        if(listOfFiles == null) {
+            return;
+        }
 
         List<File> list = new ArrayList<>(Arrays.asList(listOfFiles));
-       // System.out.println("Reading Target Database");
+        List<String> tableMismatch = new ArrayList<>();
 
+        Log.appendLog("Comparing Database");
 
-        list.parallelStream().forEach( file ->{
+        long totalScriptDone = list.parallelStream().peek( file ->{
             try {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
                 DocumentBuilder builder = factory.newDocumentBuilder();
@@ -141,16 +116,22 @@ public class MainMenuActionListeners implements ActionListener {
                 Element classNode = (Element) doc.getElementsByTagName("class").item(0);
                 String tableName = classNode.getAttribute("table");
 
+
                 NodeList propertyList =  classNode.getElementsByTagName("property");
                 List<DatabaseColumnProperties> columnsList =  new ArrayList<>();
 
                 NodeList idList = classNode.getElementsByTagName("id");
+                int columnCount = 1 ;
+
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
-                    columnsList.add( getPropertiesFromElement(id) );
+                    DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
+                    if(idProperty!=null) {
+                        columnsList.add(idProperty);
+                    }
                 }
 
-                for(int i = 0; i< propertyList.getLength();i++) {
+                for(int i = 0; i < propertyList.getLength();i++) {
                     Element columnElement = (Element) propertyList.item(i);
                     columnsList.add(getPropertiesFromElement(columnElement));
                 }
@@ -159,62 +140,98 @@ public class MainMenuActionListeners implements ActionListener {
 
                 HashMap<String, DatabaseColumnProperties> sourceColumnProperty =  sourceDatabase.get(tableName);
                 if(sourceColumnProperty == null) {
-                    misMatchList.add("Table" + tableName + " Only Exist in Target Database");
+                    tableMismatch.add(tableName);
+                    return;
                 } else {
+
                     for (DatabaseColumnProperties properties : columnsList) {
                         DatabaseColumnProperties sourceProperty = sourceColumnProperty.get(tableName + ":" + properties.getColumnName());
+                        boolean alReadyErrorFound = false;
                         if (sourceProperty == null) {
-                            misMatchList.add( "Column" + properties.getColumnName() + " Only Exist In Source Database");
+                            misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
+                            misMatchList.add( "\t\tOnly Exist In Source Database");
+                            columnCount++;
                         } else {
+
                             if (properties.getColumnSize() != sourceProperty.getColumnSize() && !sourceProperty.getColmunType().toLowerCase().contains("date") && sourceProperty.getColumnSize() != 2147483647 ) {
-                                misMatchList.add("COLUMN SIZE MISMATCH : "+ properties.getColumnName() + " \n\t\t Source Column Size: " + sourceProperty.getColumnSize() +"\n\t\t " +
-                                        "Target Column Size: " + properties.getColumnSize());
+                                misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
+                                alReadyErrorFound = true;
+
+                                misMatchList.add("\tLength Mismatch\n\t\t\tSource Column Length: " + sourceProperty.getColumnSize() + "\n\t\t\tTarget Column Length: "+ properties.getColumnSize());
+
                             }
                             if (properties.getNullable() != sourceProperty.getNullable()  && !properties.getColumnName().toLowerCase().contains("pk") )  {
-                                misMatchList.add("COLUMN NULL PROPERTY MISMATCH : "+ properties.getColumnName() + " \n\t\t Source Column Nullable : " + sourceProperty.getNullable() +"\n\t\t " +
-                                        "Target Column Size: " + properties.getNullable());
+                                if(!alReadyErrorFound) {
+                                    misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
+                                }
+                                alReadyErrorFound = true;
+                                misMatchList.add("\tNull Property Mismatch\n\t\t\tSource Column Is Nullable: " + sourceProperty.getNullable() + "\n\t\t\tTarget Is Nullable: "+ properties.getNullable());
+
                             }
+                            boolean dataTypeMismatch = false;
                             if (properties.getColmunType().toLowerCase().contains("long") ||
                                     properties.getColmunType().toLowerCase().contains("integer") ||
                                     properties.getColmunType().toLowerCase().contains("decimal") ||
                                     properties.getColmunType().toLowerCase().contains("short")
                             ){
                                 if (!sourceProperty.getColmunType().contains("numeric")) {
-                                    misMatchList.add("COLUMN DATA TYPE MISMATCH  " + properties.getColumnName());
+                                    dataTypeMismatch = true;
                                 }
                             } else if (properties.getColmunType().toLowerCase().contains("string")) {
                                 if (!sourceProperty.getColmunType().contains("varchar")) {
-                                    misMatchList.add("COLUMN DATA TYPE MISMATCH  " + properties.getColumnName());
+                                    dataTypeMismatch = true;
                                 }
                             } else if (properties.getColmunType().toLowerCase().contains("timestamp")) {
                                 if (!sourceProperty.getColmunType().contains("datetime")) {
-                                    misMatchList.add("COLUMN DATA TYPE MISMATCH  " + properties.getColumnName());
+                                    dataTypeMismatch = true;
                                 }
                             }
+                            if(dataTypeMismatch) {
+                                if(!alReadyErrorFound) {
+                                    misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
+                                }
+                                misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType()));
+                            }
+                            if(alReadyErrorFound) columnCount++;
                             sourceColumnProperty.remove(tableName + ":" + properties.getColumnName());
                         }
                     }
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
-                            misMatchList.add(key.split(":")[1] + " Only Exist In Target Database");
+                            misMatchList.add(columnCount + ") Column Name: " + key);
+                            misMatchList.add( "\t\tOnly Exist In Target Database");
+                            columnCount++;
                         }
                     }
                 }
 
                 sourceDatabase.remove(tableName);
-                if(!misMatchList.isEmpty()) {
-                    String mismatch = "Mismatch In  Table : " + tableName + "\n\t" + String.join("\n\t", misMatchList) + "\n";
-                    Log.appendLog(mismatch);
-                }
 
+                if(!misMatchList.isEmpty()) {
+                    String mismatch = "Comparing " + tableName + ": Found Mismatch \n\t" + String.join("\n\t", misMatchList) + "\n";
+                    Log.appendLog(mismatch);
+                } else {
+                    String log = "Comparing " + tableName + ": Passed";
+                    Log.appendLog(log+"\n");
+                }
             }
             catch (Exception ex) {
-                System.out.println(ex.getMessage());
+                Log.appendLog("Parsing Error " + file.getName());
+                System.out.println("Parsing Error " + file.getName());
             }
-        });
-    }
+        }).count();
 
-    private HashMap<String, HashMap<String, DatabaseColumnProperties> > getSourceDatabseProperties () {
+        if(!tableMismatch.isEmpty()) {
+            String mismatch = "Tables Found Only In Target database \n\t" + String.join("\n\t", tableMismatch) +"\n";
+            Log.appendLog(mismatch);
+        }
+        if(!sourceDatabase.isEmpty()) {
+            String mismatch = "Tables Found Only In Source database \n\t" + String.join("\n\t", sourceDatabase.keySet())+"\n";
+            Log.appendLog(mismatch);
+        }
+        System.out.println("Total Done" + totalScriptDone);
+    }
+    private HashMap<String, HashMap<String, DatabaseColumnProperties> > getSourceDatabaseProperties () {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
 
@@ -238,18 +255,6 @@ public class MainMenuActionListeners implements ActionListener {
                 }
                 databaseProperties.put(tableName, tableProperTies);
             }
-
-//            for (String tableName : databaseProperties.keySet()) {
-//                HashMap<String, DatabaseColumnProperties> hashMap = databaseProperties.get(tableName);
-//                System.out.println(tableName+"\n");
-//                System.out.println("Columns "+"\n");
-//                for(String columName : hashMap.keySet()) {
-//                    DatabaseColumnProperties properties = hashMap.get(columName);
-//                    System.out.println( properties.getColumnName()+" "+properties.getColmunType()+" "+ properties.getColumnSize()+" "+properties.getNullable()+"\n");
-//                }
-//                System.out.println("\n");
-//            }
-
         } catch (Exception e) {
             System.out.println(e.getMessage());
             databaseProperties = null;
@@ -266,8 +271,12 @@ public class MainMenuActionListeners implements ActionListener {
             Element c = (Element) columnElement.getElementsByTagName("column").item(0);
             String columnName = c.getAttribute("name");
             String columnSize = null;
-            if (dataType.toLowerCase().contains("integer") || dataType.toLowerCase().contains("decimal") || dataType.toLowerCase().contains("long")
-                ||  dataType.toLowerCase().contains("short")  ) {
+            if (dataType.toLowerCase().contains("integer") ||
+                dataType.toLowerCase().contains("decimal") ||
+                dataType.toLowerCase().contains("long") ||
+                dataType.toLowerCase().contains("short") ||
+                dataType.toLowerCase().contains("boolean") )
+            {
                 columnSize = c.getAttribute("precision");
             } else {
                 columnSize = c.getAttribute("length");
@@ -279,8 +288,53 @@ public class MainMenuActionListeners implements ActionListener {
             }
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             return  null;
         }
+    }
+
+    private void update() {
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        try {
+            DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update");
+        } catch (Exception ex) {
+            if("Directory Not Found".equals(ex.getMessage())) {
+                JOptionPane.showMessageDialog(mainMenu,
+                        ex.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                Log.appendLog("Error Updating " + ex.getMessage());
+                return;
+            }
+            Log.appendLog("Connection Rejected");
+        }
+    }
+
+    private void showError(String errorMessage) {
+        JOptionPane.showMessageDialog(mainMenu,
+                errorMessage,
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    private String convertType(String type) {
+        if(type.toLowerCase().contains("long") ||
+            type.toLowerCase().contains("short") ||
+            type.toLowerCase().contains("numeric") ||
+            type.toLowerCase().contains("decimal")
+        ) {
+            return "NUMERIC";
+        }
+
+        if(type.toLowerCase().contains("time")) {
+            return "DATE";
+        }
+
+        if(type.toLowerCase().contains("string") || type.toLowerCase().contains("bool")) {
+            return "NVARCHAR";
+        }
+        return "";
     }
 
 }

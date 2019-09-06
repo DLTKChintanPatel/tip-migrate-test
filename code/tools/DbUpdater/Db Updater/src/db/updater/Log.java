@@ -15,12 +15,11 @@ public class Log {
     public static TextArea log;
 
     public static void appendLog(String text) {
-        text+="\n";
+        text = "  "+ text+"\n";
         log.append(text);
         String currentDate = dateFormatter.format(new Date());
-        String filePath = Settings.directory + "\\database_scripts\\"+currentDate+" logs.txt";
+        String filePath = Settings.directory + "\\WEB-INF\\database_scripts\\"+currentDate+" logs.txt";
         File file = new File(filePath);
-
         try {
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, file.exists()));
             if(file.exists())
@@ -29,7 +28,7 @@ public class Log {
                 bufferedWriter.write(text);
             bufferedWriter.close();
         } catch (IOException e) {
-            System.out.println("file not found");
+
         }
     }
 }

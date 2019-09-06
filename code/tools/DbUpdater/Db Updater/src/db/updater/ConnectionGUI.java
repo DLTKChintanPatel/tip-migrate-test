@@ -120,7 +120,9 @@ public class ConnectionGUI extends JFrame {
             hostName.setText(connectionSettings.getConnectionUrl());
             dbaUsername.setText(connectionSettings.getUserName());
             dbaPasswordField.setText(connectionSettings.getPassword());
-            databaseName.setText(connectionSettings.getDatabaseName());
+            if(!isNewDatabase) {
+                databaseName.setText(connectionSettings.getDatabaseName());
+            }
             if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
                 databaseType.setSelectedIndex(0);
             } else {
@@ -133,8 +135,6 @@ public class ConnectionGUI extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 testConnectionStatus.setText("");
                 try {
-//                    Boolean status = DatabaseConnection.testConnection(String.valueOf(databaseType.getSelectedItem()), hostName.getText(), dbaUsername.getText(),
-//                            String.valueOf(dbaPasswordField.getPassword()));
 
                     ConnectionSettings connectionSettings = new ConnectionSettings(hostName.getText(),dbaUsername.getText(),
                             String.valueOf(dbaPasswordField.getPassword()),databaseName.getText(), String.valueOf(databaseType.getSelectedItem()));

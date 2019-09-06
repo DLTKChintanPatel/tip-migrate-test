@@ -15,31 +15,11 @@ import java.sql.Statement;
 import java.util.Objects;
 
 public class DatabaseConnection {
-   // private static Connection connection;
 
-//    public static Connection getConnection() {
-//        return connection;
-//    }
-
-//    public static Boolean testConnection(ConnectionSettings connectionSettings){
-//        try {
-//            Connection connection = DatabaseConnection.makeConnection(connectionSettings);
-//            connection.close();
-//            return  true;
-//        } catch(Exception ex) {
-//            return  false;
-//        }
-//    }
 
     public static void runSql(Connection connection, String sql) throws SQLException {
-        try {
-            Statement stmt = connection.createStatement();
-            stmt.execute(sql);
-        }catch (SQLException e) {
-            throw e;
-        } catch (Exception e) {
-            Log.appendLog("\nConnection Rejected");
-        }
+        Statement stmt = connection.createStatement();
+        stmt.execute(sql);
     }
 
     public static void saveConnection(ConnectionSettings connectionSettings) throws Exception {
@@ -104,7 +84,7 @@ public class DatabaseConnection {
         }
 
         String currentDirectory = Settings.directory;
-        String folderPath = currentDirectory+"\\database_scripts\\" + directoryName;
+        String folderPath = currentDirectory+"\\WEB-INF\\database_scripts\\" + directoryName;
         if("oracle".equalsIgnoreCase(databaseType)) {
             folderPath+="\\oracle";
         } else {
@@ -119,19 +99,23 @@ public class DatabaseConnection {
             return;
         }
 
-        Log.appendLog("Running SQL  Scripts from "+ folderPath);
+        Log.appendLog("Running SQL  Scripts from "+ folderPath+"\n");
 
         String sqlCommand = null;
-        Runtime rt;
+        Runtime rt = Runtime.getRuntime();
         Process proc;
-        if("mssql".equalsIgnoreCase(databaseType)) {
-             sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + folderPath + "\\update_prep.sql" + "\"  -b -r ";
-             rt = Runtime.getRuntime();
-             rt.exec(sqlCommand);
-        } else {
-           // ProcessBuilder processBuilder = new ProcessBuilder("sqlplus", "SYSTEM/Enosis123@localhost", f);
-            rt = Runtime.getRuntime();
-            rt.exec(sqlCommand);
+        String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
+        File updatePrepSqlFile = new File(updateSqlPrepFilePath);
+        if(updatePrepSqlFile.exists()) {
+            if ("mssql".equalsIgnoreCase(databaseType)) {
+                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + folderPath + "\\update_prep.sql" + "\"  -b -r ";
+                proc = rt.exec(sqlCommand);
+                proc.waitFor();
+            } else {
+                sqlCommand = "sqlplus "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + updateSqlPrepFilePath+"\"";
+                proc = rt.exec(sqlCommand);
+                proc.waitFor();
+            }
         }
 
         for(File file : listOfFiles) {
@@ -139,22 +123,16 @@ public class DatabaseConnection {
                 try {
                     if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
                         sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
+                        rt = Runtime.getRuntime();
                         proc = rt.exec(sqlCommand);
                     } else {
-                        sqlCommand ="@'" + file.getAbsolutePath()+"'";
-                       // sqlCommand = sqlCommand.replaceAll("\\s+","\\");
-
+                        sqlCommand = "sqlplus "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
                         proc = rt.exec(sqlCommand);
                     }
 
                     BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
                     BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
-                    //System.out.println("Here is the standard error of the sqlCommand (if any):\n");
                     String s = null;
-                    while ((s = stdError.readLine()) != null) {
-                        Log.appendLog("Error in " + file.getName() + "  : " + s);
-                        return;
-                    }
 
                     while ((s = stdInput.readLine()) != null) {
                         System.out.println(s);
@@ -164,13 +142,19 @@ public class DatabaseConnection {
                         } else if(s.toLowerCase().contains("error")) {
                             Log.appendLog(file.getName() + " : Error");
                             break;
-                        } else {
-
+                        } else if(s.toLowerCase().contains("execute")) {
+                            Log.appendLog(file.getName() + ": Executing");
                         }
+                    }
+
+                    if ((s = stdError.readLine()) != null) {
+                        Log.appendLog(file.getName() +" : Error");
+                        return;
                     }
 
                 } catch (Exception e) {
                     Log.appendLog("Error : "+ e.getMessage());
+                    e.printStackTrace();
                     return;
                 }
             }
@@ -181,5 +165,4 @@ public class DatabaseConnection {
         Statement stmt = connection.createStatement();
         return  stmt.executeQuery(sql);
     }
-
 }

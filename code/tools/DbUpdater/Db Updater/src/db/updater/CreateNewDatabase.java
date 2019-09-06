@@ -8,7 +8,6 @@ import javax.swing.JPasswordField;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import java.awt.TextArea;
 
 
 public class CreateNewDatabase extends ConnectionGUI {
@@ -23,13 +22,10 @@ public class CreateNewDatabase extends ConnectionGUI {
     private JCheckBox newUserCheckBox;
     private JTextField usernameTextField;
     private JPasswordField passwordField;
-    private TextArea logs;
-   // private CreateDatabaseActionListeners createDatabaseActionListeners;
     private JTextArea summaryTextArea;
 
     public CreateNewDatabase() {
         super("Create New Database");
-       // this.logs = logs;
         this.createGui();
     }
 
