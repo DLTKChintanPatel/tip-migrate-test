@@ -46,6 +46,8 @@ public class GApprovalClassDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
             cr.add(Restrictions.eq("RStatus", "A"));
+        } else if (StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
         }
         if(!StringHelper.isNullorEmpty(appClass)){
             if(appClass.contains("%") || appClass.contains("_")){
