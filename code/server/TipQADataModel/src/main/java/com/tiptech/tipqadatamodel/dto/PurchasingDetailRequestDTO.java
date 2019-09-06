@@ -1,3 +1,4 @@
+// LINT_TAG EF95915C36A3A7E273656E00009C704366CD9EA7BC9E14925836BBF53F6CDC03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class PurchasingDetailRequestDTO {
     private String masterBusinessUnit;
     private Long releaseNumber;
     private long shipmentNumber;
+    private String receiverNumber;
 
     public String getPoNumber() {
         return poNumber;
@@ -65,6 +67,16 @@ public class PurchasingDetailRequestDTO {
     public void setShipmentNumber(long shipmentNumber) {
         this.shipmentNumber = shipmentNumber;
     }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

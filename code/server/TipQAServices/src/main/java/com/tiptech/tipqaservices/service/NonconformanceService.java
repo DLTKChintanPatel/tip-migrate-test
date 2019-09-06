@@ -1,4 +1,4 @@
-// LINT_TAG C999762695BAF72BB99F802E9D1F5BE9E2AA05E5B996D7D1219DE70B638A4F38
+// LINT_TAG 77BF782786F1758C202BB6EEFB728F41082F8D69797B589C0CEBDC38C31EB049
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -2555,7 +2556,9 @@ public class NonconformanceService {
         BaseDTO response = new BaseDTO();
         String newNcStatus = req.getNewNcStatus();
         String businessUnit = req.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         Nonconform fetched = nonconformanceDAO.getNonconformance(req.getNcsn(), businessUnit);
+        NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
         if(fetched == null) {
             response.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -2566,8 +2569,52 @@ public class NonconformanceService {
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
         fetched.setNcStatus(newNcStatus);
         fetched.setNcRev(newNcRev);
-        fetched.setNcWhoResp(userInfo.getLoginId());
-        fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
+        String whoResp = null;
+        switch(req.getNewNcStatus()) {
+            case "SPR":
+                whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorSpr(),
+                            ncType.getAutoAssignBuyerSpr(), ncType.getAutoAssignPlannerSpr(),
+                            ncType.getDfltSupvr());
+                break;
+            case "WCA":
+                whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorWca(),
+                            ncType.getAutoAssignBuyerWca(), ncType.getAutoAssignPlannerWca(),
+                            ncType.getDfltApprGrpWca());
+                break;
+            case "WPD":
+                whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorWpd(),
+                            ncType.getAutoAssignBuyerWpd(), ncType.getAutoAssignPlannerWpd(),
+                            ncType.getDfltApprGrpWpd());
+                break;
+            case "WD":
+                whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorWd(),
+                            ncType.getAutoAssignBuyerWd(), ncType.getAutoAssignPlannerWd(),
+                            ncType.getDfltApprGrpWd());
+                break;
+            case "WA":
+                whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorWd(),
+                            ncType.getAutoAssignBuyerWd(), ncType.getAutoAssignPlannerWd(),
+                            "");
+            case "WCL":
+                if("T".equals(ncType.getAutoAssignTaskplanWcl())){
+                    whoResp = getNextTaskPlanAssignTo(fetched, businessUnitList);
+                }
+
+                if (isNullorEmpty(whoResp)) {
+                    whoResp = getConditionalAssignTo(fetched, ncType.getAutoAssignAuthorWcl(),
+                            ncType.getAutoAssignBuyerWcl(), ncType.getAutoAssignPlannerWcl(),
+                            ncType.getDfltApprGrpWcl());
+                }
+                break;
+            default:
+                whoResp = userInfo.getLoginId();
+                break;
+        }
+        if(isNullorEmpty(whoResp) || whoResp.trim().length() == 0) {
+            whoResp = userInfo.getLoginId();
+        }
+        fetched.setNcWhoResp(whoResp);
+        fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, whoResp));
         fetched.setReworkOperationCode(null);
         fetched.setReworkStepOrder(null);
         fetched.setReworkStepOrderSub(null);
@@ -2596,7 +2643,6 @@ public class NonconformanceService {
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
         createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE");
-        NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
 
@@ -3546,6 +3592,16 @@ public class NonconformanceService {
                     String canCompleteIP = doIpModLinkClose(nonconformRes);
                     response.setMessage(canCompleteIP);
             }
+            }
+            
+            if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus)) {
+                if(ncTypeHistObj.getNcTypeExtHist() == null) {
+                    ncTypeHistObj.setNcTypeExtHist(new NcTypeExtHist());
+                }
+                NcTypeExtHist ncTypeExt = ncTypeHistObj.getNcTypeExtHist();
+                if("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeExt.getNotiTempltApproved(), null, true);
+                }
             }
 
             response.setNcRecord(nonconformRes);

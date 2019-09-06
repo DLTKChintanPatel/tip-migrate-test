@@ -1,4 +1,4 @@
-// LINT_TAG 5E577131182CA13E32740BCEA65D06FF7B5CA4BD092289FD981B5F0E438426A6
+// LINT_TAG B0AA8E1711B56A3095B0E2459E3DEE21696649E1ADD47DB863A811A3A3137124
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -273,9 +273,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Date hostRecordDate = null;
 
                     List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-
+                    if(orgIds.isEmpty()){
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        return false;
+                    }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-
+                    
                     query.setParameterList("orgIds", orgIds);
 
                     if (!isNull(lastRan)) {
@@ -456,8 +459,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             String organizationID = agentOptions.organizationID;
-            String[] warehouseFilters = organizationID.split(";");
-
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
@@ -483,6 +484,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -1920,6 +1922,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
             opUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+            if(orgIds.isEmpty() || (!isHostASLEnabled && opUnits.isEmpty())){
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: 'Organization Code' is invalid", logs);
+                return false;
+            }
 
             businessUnit1 = businessUnitDAO.getMaxRevBusinessUnit(agentInfo.getBusinessUnit());
 
@@ -2575,6 +2581,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if (!agentOptions.organizationID.isEmpty()) {
                         List<String> operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                        if(operatingUnits.isEmpty()){
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Customer agent Error: 'Organization Code is invalid'");
+                            return false;
+                        }
                         query.setParameterList("operatingUnits", operatingUnits);
                     }
                     if (!isNull(lastRan)) {
@@ -2730,8 +2741,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    query.setParameter("agentCustSiteContactPhoneType", agentOptions.custSiteContactPhoneType);
-                    query.setParameter("agentCustSiteContactFaxType", agentOptions.custSiteContactFaxType);
+                    if (!agentOptions.custSiteContactPhoneType.isEmpty() || !agentOptions.custSiteContactFaxType.isEmpty()) {
+                        query.setParameter("agentCustSiteContactPhoneType", agentOptions.custSiteContactPhoneType);
+                        query.setParameter("agentCustSiteContactFaxType", agentOptions.custSiteContactFaxType);
+                    }
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -2890,6 +2903,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
+                    if(organizationIds.isEmpty() || operatingUnits.isEmpty()){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                           "PoLine agent Error: 'Organization Code' is invalid");
+                        return false;
+                    }
                     query.setParameterList("orgIds", organizationIds);
                     query.setParameterList("operatingUnits", operatingUnits);
 
@@ -2967,6 +2985,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    if(organizationIds.isEmpty()){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                           "PoLine agent Error: 'Organization Code' is invalid");
+                        return false;
+                    }
                     query.setParameterList("orgIds", organizationIds);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -3160,6 +3183,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
+                    if(organizationIds.isEmpty() || operatingUnits.isEmpty()){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                           "PoLine agent Error: 'Organization Code' is invalid");
+                        return false;
+                    }
+                    
                     query.setParameterList("orgIds", organizationIds);
                     query.setParameterList("operatingUnits", operatingUnits);
 
@@ -3300,7 +3329,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-
+                    if(organizationIds.isEmpty()){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                           "Routing agent Error: 'Organization Code is invalid'");
+                        return false;
+                    }
                     query.setParameterList("orgIds", organizationIds);
                     
                     if (!isNull(lastRan)) {
@@ -3566,10 +3599,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             
             if(!agentOptions.repairTypes.isEmpty()) {
                 if(!isNull(lastRan)){
-                    sql.append(" and upper(REQUEST_TYPE) = :repairTypes");
+                    sql.append(" and UPPER(REQUEST_TYPE) in (:repairTypes) ");
                 }
                 else{
-                    sql.append(" where upper(REQUEST_TYPE) in :repairTypes");
+                    sql.append(" where UPPER(REQUEST_TYPE) in (:repairTypes) ");
                 }
             }
              
@@ -3589,7 +3622,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if (!agentOptions.repairTypes.isEmpty()) {
-                        query.setParameterList("repairTypes", agentOptions.repairTypes.split((";")));  //"PURCHASING"
+                        String repairTypes = agentOptions.repairTypes.toUpperCase();  
+                        query.setParameterList("repairTypes", repairTypes.split((";")));  //"PURCHASING"
                     }
                     
                     if (!isNull(lastRan)) {
@@ -3716,6 +3750,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                if(orgIds.isEmpty()){
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                       "Shipment Location Subagent Error: 'Organization Code' is invalid");
+                    return false;
+                }
                 query.setParameterList("ORG_IDS", orgIds);
                 if (!isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
@@ -3804,6 +3843,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                if(orgIds.isEmpty()){
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                       "Receiver Subagent Error: 'Organization Code' is invalid");
+                    return false;
+                }
                 query.setParameterList("ORG_IDS", orgIds);
                 if (!isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);

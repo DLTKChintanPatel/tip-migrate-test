@@ -729,7 +729,7 @@ GROUP_BY_NC_LETTER=Group By NC Letter
 IM_=IM
 WORK_ORDER_TEMPLATE_REVISION=Work Order Template Revision
 DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST=A duplicate Defect to Factory Code Relation exist. Please re-enter.
-AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE=Auto Fill Nonconformance Description Based on Defect Code
+AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE=Auto Fill discrepancy description based on defect code
 DEVICE_COMPONENT_EXCEPTIONS=Device/Component Exceptions
 UNASSIGN=Unassign
 MATERIAL_DESCRIPTION=Material Description
@@ -4485,7 +4485,7 @@ ACTION_HISTORY=Action History
 DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST=A Duplicate NC Type to NC Process Report Type exist in the database.
 FREQUENCY_TYPE=Frequency Type
 EXCLUDE_CRITERIA_FROM_GT_REPORTS=Exclude Criteria From GT Reports
-AUTOFILL_NC_DESC_FOR_LINE_A=Auto Fill Nonconformance Description for Line A with NC Summary
+AUTOFILL_NC_DESC_FOR_LINE_A=Auto fill discrepancy description for Line A with NC summary
 ACTIVATE_OUTBOUND_IP_INSPECT=Create Outbound In-Process Inspection Records
 RATING_FACTOR=Rating Factor
 ENTER_VALID_DM_TYPE=Please enter valid DM Type before continuing.
@@ -4905,7 +4905,7 @@ SKIP_LOT_APPROVED=Use In Skiplot
 USED_FOR_QUALIFYING_EXCESSIVE_REWORK=Used For Qualifying Excessive Rework
 COUNTRY_CODE_REQUIRED=Country Code Required
 HOST_CONTACT_ID=Host Contact ID
-REQUIRED_NONCONFORMANCE_DESCRIPTION=Require Nonconformance Description
+REQUIRED_NONCONFORMANCE_DESCRIPTION=Require Discrepancy Description
 UPDATE_SESSION_VARIABLES=Update Session Variables
 SHIPMENTS=Shipments
 NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC=Apply Line A Task Plan to the entire Nonconformance
@@ -8156,7 +8156,6 @@ USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS = Use Payment Dispo
 DEFAULT_PAYMENT_DISPOSITION = Default Payment Disposition
 PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST = Payment Disposition for Destroyed in Test
 COSTPOINT_ORDER_PAYMENT_DISPOSITION = Costpoint Order / Payment Disposition
-
 ASSEMBLY_PART_INFORMATION = Assembly Part Information
 NONCONFORMANCE_NUMBER = Nonconformance Number
 ASSEMBLY_PART_NUMBER = Assembly Part Number
@@ -8207,7 +8206,6 @@ MOTD_DM_VIEWER=DM viewer
 APPLIES_TO_AC=Applies To AC
 MANUGISTICS = JDA
 THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT = The Inventory Status is set for lab work only and you do not have permission to transact
-
 PLEASE_SELECT_AN_INVENTORY_STATUS = Please select an Inventory Status
 MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY = Mass Update has been performed successfully
 TRANSACTIONS_IN_FROM_SUPPLIER=Transactions In From Supplier
@@ -8250,7 +8248,6 @@ SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
 CANNOT_DELETE_USE_FOR_REPORTS= You cannot delete a record that is marked "Use for Reports"
 SUB_TIER_SUPPLIER_NAME = Sub-Tier Supplier Name
 SUB_TIER_SUPPLIER_NUMBER = Sub-Tier Supplier Number
-
 SPLIT_QTY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Split Quantity cannot be Less than or equals to zero.
 SPLIT_QTY_MUST_BE_LESS_THAN_THE_QUANTITY_OF_ROW_BEING_SPLIT = Split Quantity Must be less then the quantity of row being split.
 PLEASE_SELECT_SINGLE_ROW_TO_PERFORM_SPLIT = Please select a single row to perform split.
@@ -8267,22 +8264,99 @@ PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING = Please enter a valid Samp
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Please enter a valid Quantity or % before continuing.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Please enter a valid Quantity or % before continuing.
 DUPLICATE_COMM_CRIT_CODE=A duplicate Active or Inactive record exists. Please re-enter
-
 QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Quantity cannot be less than or equal to zero
 QUANTITY_CANNOT_BE_GREATER_THAN_ORIGINAL_QUANTITY = Quantity cannot be greater than original quantity
-
 THE_SUM_OF_DISPOSITION_QTY_FOR_CURRENT_LETTER_MUST_BE_EQUAL_TO_CRATE_QTY_FOR_THIS_LETTER = The Sum of Disposition Quantities for current letter must be equal to create qty for this letter.
 QUANTITY_NC_FOR_DEFECT_LINE_CANNOT_EXCEED_THE_TOTAL_NONCONFORMING_FOR_THE_DOCUMENT = The Quantity Nonconforming for a defect line cannot exceed the Total Nonconforming for the Document.
 ENTER_SUPPLIER=Please enter Supplier
-
 NC_MASS_COMMENT_REASSIGN = Nonconformance Mass Comment Reassign
 CA_MASS_COMMENT_REASSIGN = Corrective Action Mass Comment Reassign
-
-NC_DESC = Nonconformance Descrepancy Description
-CA_DESC = Descrepancy Description
-
+NC_DESC = Nonconformance Discrepancy Description
+CA_DESC = Discrepancy Description
 ACTION_HISTORY_COMMENTS = Action History Comments
 MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS = Mass Update successfully performed. Please perform query to see updated records
-
 MASS_COMMENTS_REASSIGN = Mass Comments/Reassign
+PLEASE_ENTER_A_VALID_RECORD_COUNT_VALUE_BEFORE_CONTINUING = Please enter a valid Max Record Count Value before continuing.
+APPLIES_TO_DMV=Applies To DMV
+POPUP=Pop Up
+POPUP_SETUP=Pop Up Setup
+POPUP_NAME=Pop Up Name
+POPUP_CODE=Pop Up Code
+CA_6M_ADD_CODE_PROMPT=Insert as child code of %1%?
+DUPLICATE_POPUP_CODE=A duplicate popup code already exists in the database. Please re-enter.
+COPY_WIZARD_VALIDATION_ERROR = You must select a distinct 'Copy From' and 'Copy To'.
+COPY_WIZARD_DIALOG_TEXT = All Access permissions and Module settings will be copied. Any existing settings that don't exist in the 'Copy From' will be retained.
+COPY_WIZARD_CONFIRM = Are you sure you want to overwrite all the settings?
+GAGE_TOOL_NOT_COPIED = Business Units do not match, Gage and Tool access not copied.
+COPY_WIZARD_FAILURE = Copy Wizard failed to complete successfully.
+ENTER_A_CODE=Please enter a code before continuing.
 
+
+HOST_LAST_IMP_DATE = Host Last Import Date
+ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED = Please enter a Work Order if the Serial Number field is populated
+TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA = The Traveler Report cannot be generated with the data combination entered as a matching Work Order cannot be found
+PRINT_ONE_REPORT_FOR_EACH_SERIAL = Print One Traveler Report for each Serial Number
+DO_NOT_SHOW_THIS_MESSAGE_AGAIN = Don't show this message again
+FIND_PERSONNEL_CLASS = Find Personnel Class
+FIND_PERSONNEL_TYPE = Find Personnel Type
+PURCH_DETAIL = Purch Detail
+ENTER_CAPABILITY_CODE = Please enter a Capability Code
+CAPABILITY_CODE_BEING_USED = Capability code is being used. You can not delete it.
+CAPABILITY_CODE_NOT_FOUND = Capability code not found.
+CAPABILITY_CODE_DUPLICATE = Duplicate capability code already active in the database.
+INVALID_SPECIAL_CHARS_IN_SN = Special Characters (%1%) cannot be used in Serial Numbers.
+DUPLICATE_QIC_CODE = Duplicate QIC Code already exists in the database.
+QIC_NOT_FOUND = Qualitiative Indicator code not found for current unit
+QIC_NOT_FOUND_FOR_RELATION = QIC code not found for updateRelation.
+QIC_IS_USED_BY_SR = QIC code is being used by a SR Category. You can not delete it.
+QIC_IS_USED_BY_SUPPLIER = QIC code is being used by a supplier. You can not delete it.
+
+YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS = You are not allowed to edit items with a Recalculate status.
+
+
+ENTER_SUPPLER_TYPE = Please enter a Supplier Type
+DUPLICATE_SUPPLIER_TYPE = Duplicate Supplier Type already exists in the database.
+SUPPLIER_IS_BEING_USED = Supplier Type is being used. You can not delete it.
+SUPPLIER_NOT_FOUND = Supplier Type not found for current unit
+DUPLICATE_SURVEY_APPROVAL = Duplicate survey approval class already exists in the database.
+SURVEY_NOT_FOUND = Survey not found for current unit
+SURVEY_IS_IN_USE = Survey Approval Class code is being used. You can not delete it.
+ENTER_SURVEY_APPROVAL = Please enter a Survey Approval
+PURCH_DETAIL = Purch Detail
+
+HOST_LAST_IMP_DATE = Host Last Import Date
+PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION = Please enter a valid Username / Password Combination
+CONNECTION_FAILED = Connection Failed
+CONNECTION_SUCCESS = Connection Success
+OBTAIN_ROUTE_CODE_FROM_ITEM_MASTER_AND_UPDATE_PURCHASE_DETAIL_RECORD_WHEN_REPROCESSING_A_LINE_ITEM = Obtain Route Code from Item Master and Update Purchase Detail record when Reprocessing a Line Item
+PO_DETAIL = PO Detail
+ENABLE = Enable
+DISABLE = Disable
+RI_ROUTINGS = Ri Routings
+SERVER_URL_FOR_HTTP_LINK_IN_EMAIL = Server URL for HTTP link in Email (Server URL must start with HTTP:// or HTTPS://)
+INTERFACE_DATABASE = Interface Database
+INTERFACE_DATABASE_TYPE = Interface Database Type
+TABLE_NAME = Table Name
+PROCESS_STARTED_CLICK_REFRESH = The process has started. Please Click refresh button to see the updates.
+RESEND_SELECTED = Resend Selected
+PURGE_SELECTED = Purge Selected
+PENDING = Pending
+SENT = Sent
+ERRORS = Errors
+RI_WARNING = RI Warning
+RECIPIENT = Recipient
+THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE = This Login ID is not associated with a valid email address. Do you wish to continue?
+THIS_LOGIN_ID_IS_NOT_CONFIGURED_TO_RECEIVE_EMAILS_FROM_RI_DO_YOU_WISH_TO_CONTINUE = This Login ID is not configured to receive emails from RI. Do you wish to continue?
+ACTIVE_AGENT = Active Agent
+DEACTIVATE_AGENT = Deactivate Agent
+DPM_RESULTS = DPM Results
+
+DELTEK_WEBSERVICES_CONNECTION = Deltek WebServices Connection
+CALCULATE_SR = Calculate SR
+CALCULATE_RATING = Calculate Rating
+INCLUDE_SEPERATE_SITE_LEVEL_RATING=Include Seperate Site Level Rating
+CALCULATION_FOR=Calculation For
+PREVIOUS_MONTH = Previous Month
+SPECIFIC_MONTH = Specific Month
+MONTH_RANGE = Month Range
+REPROCESS_LINE_ITEM = Reprocess Line Item

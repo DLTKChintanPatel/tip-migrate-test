@@ -1,4 +1,4 @@
-// LINT_TAG B8C0524D5F555F017220B44AD808A3F9615747E09A0F7901B820F9C9B0113D09
+// LINT_TAG 4EDA4894DE834FC9E9FF8E515E99460832724FA5417E4D14B7C0C3E12F2F68A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1366,7 +1366,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-
+        Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
@@ -1495,7 +1495,6 @@ public class ReceivingDAO extends BaseDAO {
             Long tSkipFreq = item[78] != null ? ((BigDecimal)item[78]).longValue() : null;
             Long tQualLotsReq = item[79] != null ? ((BigDecimal)item[79]).longValue() : null;
             boolean skipQualified = false;
-            Date d = dateUtils.getCurrentDBDate();
             LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
             if(useAsSkipLot != null) {
                 skipQualified = ((lotsSkipped == null && skipFrequency != null && skipFrequency.longValue() > 0)

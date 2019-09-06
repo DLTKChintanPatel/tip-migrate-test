@@ -1,4 +1,4 @@
-// LINT_TAG A380AE4F84959081ACA0C94F86C33392F7E77E677C1C36E3162A8D5204279AA9
+// LINT_TAG AA05F34352BBDB23F97B903AA7871952D77646847A9F71A660E11A48A5DC5950
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -18,6 +18,7 @@ public class GDllCodes  extends DomainBase {
      private String isDefault;
      private String businessUnit;
      private String loginid;
+     private long parentPk;
 
     public GDllCodes() {
     }
@@ -31,7 +32,7 @@ public class GDllCodes  extends DomainBase {
         this.isDefault = isDefault;
         this.businessUnit = businessUnit;
     }
-    public GDllCodes(long GDllCodesPk, long codetypeSn, String codeId, String codeDesc, String RStatus, String isDefault, String businessUnit, String loginid) {
+    public GDllCodes(long GDllCodesPk, long codetypeSn, String codeId, String codeDesc, String RStatus, String isDefault, String businessUnit, String loginid, long parentPk) {
        this.GDllCodesPk = GDllCodesPk;
        this.codetypeSn = codetypeSn;
        this.codeId = codeId;
@@ -40,6 +41,7 @@ public class GDllCodes  extends DomainBase {
        this.isDefault = isDefault;
        this.businessUnit = businessUnit;
        this.loginid = loginid;
+       this.parentPk = parentPk;
     }
    
     public long getGDllCodesPk() {
@@ -99,8 +101,13 @@ public class GDllCodes  extends DomainBase {
         this.loginid = loginid;
     }
 
+    public long getParentPk() {
+        return parentPk;
+    }
 
-
+    public void setParentPk(long parentPk) {
+        this.parentPk = parentPk;
+    }
 
 }
 

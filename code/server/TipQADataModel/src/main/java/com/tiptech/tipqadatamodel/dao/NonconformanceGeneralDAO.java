@@ -1,4 +1,4 @@
-// LINT_TAG 89A48D8F5009C6FD6BF1E75525697C3BD404A25E96FF37ABD2F2722418647C76
+// LINT_TAG B99635D49633716E10A90E792A2F3900DAE1FFE618A48366F9B3133E916DB580
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -34,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +47,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -1222,6 +1225,61 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         cr.add(Restrictions.eq("disCode", type));
         GDispCodes res = (GDispCodes) cr.uniqueResult();
         return res;
+    }
+    
+    public List<ProcessAgentEscalationNcDTO> getNonconformanceList(String ncStatus, String businessUnit){
+        StringBuilder sql = new StringBuilder(3000);
+        
+        sql.append(" SELECT NONCONFORM.NONCONFORM_PK, \n");
+        sql.append(" NONCONFORM.NCSN, \n");
+        sql.append(" NONCONFORM.NC_STATUS, \n");
+        sql.append(" NONCONFORM.NC_TYPE, \n");
+        sql.append(" NONCONFORM.NCNUMBER, \n");
+        sql.append(" NONCONFORM.NC_WHO_RESP, \n");
+        sql.append(" NONCONFORM.NC_PROJECT, \n");
+        sql.append(" NONCONFORM.WHO_MODIFIED, \n");
+        sql.append(" NONCONFORM.DATE_MODIFIED, \n");
+        sql.append(" NONCONFORM.NEXT_ESC_DATE,  \n");
+        sql.append(" NONCONFORM.LAST_ESC_LOGINID,  \n");
+        sql.append(" NONCONFORM.BUSINESS_UNIT, \n");
+        sql.append(" NONCONFORM.REVISION, \n");
+        sql.append(" NCA.ACTION_DATE \n");
+        sql.append(" FROM NONCONFORM \n");
+        sql.append("    LEFT JOIN NC_AGING NCA ON NONCONFORM.NCSN = NCA.NCSN \n");
+        sql.append("        AND NONCONFORM.BUSINESS_UNIT = NCA.BUSINESS_UNIT \n");
+        sql.append("        AND NCA.ACTION_DATE = ( SELECT MAX(B.ACTION_DATE) FROM NC_AGING B \n");
+        sql.append("                    WHERE NCA.NCSN = B.NCSN AND NCA.BUSINESS_UNIT = B.BUSINESS_UNIT ) \n");
+        sql.append(" WHERE NONCONFORM.NC_STATUS = :ncStatus AND NONCONFORM.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("ncStatus", ncStatus);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> queryList = query.list();
+        List<ProcessAgentEscalationNcDTO> response = new ArrayList<>();
+        queryList.forEach((element) -> {
+            ProcessAgentEscalationNcDTO record = new ProcessAgentEscalationNcDTO(element);
+            response.add(record);
+        });
+        return response;
+    }
+    
+    public Nonconform getNcEscalationRecord(String ncnumber, String ncStatus, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncnumber", ncnumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncStatus", ncStatus));
+        Nonconform response = querySingle(Nonconform.class, conditions);
+        return response;
+    }
+    
+    public List<NcTaskPlan> getNcTaskPlanList(String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<NcTaskPlan> response = queryList(NcTaskPlan.class, conditions);
+        return response;
     }
 
 }

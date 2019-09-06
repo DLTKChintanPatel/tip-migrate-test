@@ -1,4 +1,4 @@
-// LINT_TAG 492217102E346402E931FF1668731B3A540517CB756654E29AB23DE96D701F86
+// LINT_TAG 14210FD5A91C20C91E8D912F3A4C348DD1DC1B898E547B1DEC4483586BBD5F17
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -17,7 +17,7 @@ import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
 
-public class InterfaceERPToTipQaDAO {
+public class InterfaceERPToTipQaDAO extends BaseDAO{
 
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
@@ -95,7 +95,7 @@ public class InterfaceERPToTipQaDAO {
 
         StringJoiner b = new StringJoiner(" ");
 
-        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN :orgCodes");
+        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
         q = s.createSQLQuery(b.toString());
         q.setParameterList("orgCodes", orgCodes);
 
@@ -118,7 +118,7 @@ public class InterfaceERPToTipQaDAO {
 
         StringJoiner b = new StringJoiner(" ");
 
-        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in :orgCodes");
+        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
         q = s.createSQLQuery(b.toString());
         q.setParameterList("orgCodes", orgCodes);
 

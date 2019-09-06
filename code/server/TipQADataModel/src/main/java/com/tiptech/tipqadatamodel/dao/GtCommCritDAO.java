@@ -1,4 +1,4 @@
-// LINT_TAG 250A7E23CABFA0D8629ADC96A0A1E89FE8F84626945E1763D71DE46D6FBB9290
+// LINT_TAG 8CF34B44933B7E7AD0B8F6782EE6E678823D040F19F8426935E7C6C6CDE5FC66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -373,7 +373,7 @@ public class GtCommCritDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
+    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord, long memoHistMtsn) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
@@ -394,6 +394,7 @@ public class GtCommCritDAO extends BaseDAO {
             String[] excluded = {"gtCommCritPk"};
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
             copyProperties(gtCommCrit, gtCommCritHist, excluded);
+            gtCommCritHist.setInstMtsn(memoHistMtsn);
             session.save(gtCommCritHist);
             tx.commit();
             session.close();

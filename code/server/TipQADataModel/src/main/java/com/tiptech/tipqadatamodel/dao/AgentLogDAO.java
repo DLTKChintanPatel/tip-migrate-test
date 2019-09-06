@@ -1,4 +1,4 @@
-// LINT_TAG 90177777548A00F71ABEF63A617E2F7B8063E678950DB5B0FAFB27A1C25A9765
+// LINT_TAG 5CEC5A83425941711F80E5A166326D8DB7E0E66A87BB4974899C379AB7ED4BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,17 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -34,7 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AgentLogDAO {
     
-    final static Logger logger = LogManager.getLogger(AgentLogDAO.class);
+    final static Logger logger = LogManager.getLogger(AgentLogDAO.class); 
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -165,4 +168,76 @@ public class AgentLogDAO {
         session.save(logHeader);
     }
 
+    public List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {
+        List<AgentLogDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
+		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+		sql.append("where H.LOG_ID = D.LOG_ID");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and PROCESS_TYPE = :processType ");
+		sql.append("  and AGENT_TYPE = :agentType ");		
+                sql.append("  and D.AGENT_LOG_DETAIL_ID > :lastLogId ");
+		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+        query.setParameter("lastLogId", lastLogId);
+
+        List<Object[]> agentLogs = query.list();
+        for (Object[] queryResult : agentLogs) {
+            AgentLogDTO dto = new AgentLogDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+    
+    public void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
+        // select the logIds to delete
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" select H.LOG_ID ");
+        sql.append(" from G_AGENT_LOG_HEADER H ");
+        sql.append(" where H.LOG_ID IN (SELECT D.LOG_ID FROM G_AGENT_LOG_DETAIL D WHERE D.LOG_DATE <= :deleteFrom) ");
+        sql.append("  and BUSINESS_UNIT = :businessUnit ");
+        sql.append("  and SERVICE_TYPE = :serviceType ");
+        sql.append("  and PROCESS_TYPE = :processType ");
+        sql.append("  and AGENT_TYPE = :agentType ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("deleteFrom", deleteFromDate);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+
+        List<Long> logIdToDelete = query.list();
+
+        if (!logIdToDelete.isEmpty()) {
+            // delete header
+            SQLQuery headerDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_HEADER WHERE LOG_ID IN (:logIds)");
+            headerDeleteQuery.setParameter("logIds", logIdToDelete);
+            headerDeleteQuery.executeUpdate();
+
+            // delete detail
+            SQLQuery detailDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_DETAIL WHERE LOG_ID IN (:logIds)");
+            detailDeleteQuery.setParameter("logIds", logIdToDelete);
+            detailDeleteQuery.executeUpdate();
+        }
+    }
+    
+    public GAgentLogHeader getAgentLogHeader(long logId){
+        Session session = sessionFactory.openSession();
+        Criteria cr = session.createCriteria(GAgentLogHeader.class);
+        cr.add(Restrictions.eq("logId", logId));
+        GAgentLogHeader record = (GAgentLogHeader) cr.uniqueResult();
+        return record;
+    }
 }

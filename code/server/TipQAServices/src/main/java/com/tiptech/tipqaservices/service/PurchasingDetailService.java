@@ -1,4 +1,4 @@
-// LINT_TAG 8E6B429B2DF69CDF2D5E6039176A81447CE28831B0B086E6299E3C012F9BFF0E
+// LINT_TAG 7F48A55E6AC30CC5E097E5F7EB5B6B7E4A7364512CFA98C04A4C99A635BE4AED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -42,6 +43,7 @@ import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -221,6 +223,27 @@ public class PurchasingDetailService {
         return(response);
     }
 
+    public PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
+        PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
+        List<PurchasingDetailUpdatePo> poLineRecords = request.getPurchasingDetailRecords();
+        List<PurchasingDetailListResponseDTO> poLineItemList = new ArrayList<>();
+        for (PurchasingDetailUpdatePo poLine: poLineRecords) {
+            PurchasingDetailListResponseDTO dto = new PurchasingDetailListResponseDTO();
+            RiPoLineItem poDb = purchasingDetailDao.reprocessPoLineItem(poLine, request.getLoginId());
+            dto.setPoNumber(poDb.getPoNumber());
+            dto.setPoLine(poDb.getPoLine());
+            dto.setReleaseNumber(poDb.getReleaseNum());
+            dto.setRevision(poDb.getRevision());
+            dto.setBusinessUnit(poDb.getBusinessUnit());
+            dto.setWhoModified(poDb.getWhoModified());
+            dto.setDateModified(poDb.getDateModified());
+            dto.setTransactionStatus(poDb.getTranstat());
+            poLineItemList.add(dto);
+        }
+        response.setPurchasingDetailList(poLineItemList);
+        return response;
+    }
+    
     public PurchasingDetailMassUpdateResponseDTO processPurchasingDetailMassUpdate(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
         PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
 
@@ -340,6 +363,15 @@ public class PurchasingDetailService {
 
         response.setInspectionPlans(inspectionPlans);
 
+        return response;
+    }
+    
+    public PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(PurchasingDetailRequestDTO request) throws Exception {
+        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+        List<PurchasingDetailReceipt> receipts = purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(),
+                    request.getPoLine(), request.getBusinessUnit());
+        List<PurchasingDetailReceipt> filteredReceipts = receipts.stream().filter(rec -> request.getReceiverNumber().equals(rec.getReceiverNumber())).collect(Collectors.toList());
+        response.setReceipts(filteredReceipts);
         return response;
     }
 }

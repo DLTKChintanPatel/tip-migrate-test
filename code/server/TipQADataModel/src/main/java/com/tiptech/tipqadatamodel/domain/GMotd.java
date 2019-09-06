@@ -1,8 +1,12 @@
-// LINT_TAG 7347BD4B53D6478E12B2958AEB96DB14253C44150A71CB55166865444B185835
+// LINT_TAG 5CE2773008F2E5C81C7BB7AB82C3937B3F11F972EBD01A3DFD41F526A7FBDC3C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ public class GMotd  extends DomainBase {
      private long motdSn;
      private String motdTitle;
      private Long motdMtsn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date expireDate;
      private String readEveryLogin;
      private String appliesToAc;
@@ -36,6 +42,9 @@ public class GMotd  extends DomainBase {
      private String dmvUnrestricted;
      private String appliesToSpr;
      private String appliesToSfe;
+     
+     private String motdCommentText;
+     private boolean commentsUpdated;
 
     public GMotd() {
     }
@@ -91,6 +100,22 @@ public class GMotd  extends DomainBase {
        this.dmvUnrestricted = dmvUnrestricted;
        this.appliesToSpr = appliesToSpr;
        this.appliesToSfe = appliesToSfe;
+    }
+
+    public boolean isCommentsUpdated() {
+        return commentsUpdated;
+    }
+
+    public void setCommentsUpdated(boolean commentsUpdated) {
+        this.commentsUpdated = commentsUpdated;
+    }
+
+    public String getMotdCommentText() {
+        return motdCommentText;
+    }
+
+    public void setMotdCommentText(String motdCommentText) {
+        this.motdCommentText = motdCommentText;
     }
    
     public long getGMotdPk() {

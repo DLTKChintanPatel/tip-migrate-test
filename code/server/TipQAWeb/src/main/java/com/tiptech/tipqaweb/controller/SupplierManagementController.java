@@ -1,4 +1,4 @@
-// LINT_TAG BA89AA902882C76E2C102D533EA31FC4EC10AFA0D1D4F98D82A2CAA40B58425
+// LINT_TAG 338E784517A54E02DBE19E80A6166C664046F5700C469A189041A528CD834DB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -389,6 +389,38 @@ public class SupplierManagementController {
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
-}
+        }
+    }
+    
+    @RequestMapping(value = "/getPurchasingDetailForByReceiver", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetailForByReceiver(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/reprocessPoLineItemRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
+        PurchasingDetailMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.reprocessPoLineItemRecords(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C3C95077BB9AC488DBDF509F049B227E973A9B26F6163EF5C573FA58050B58A4
+// LINT_TAG 88777822A289584F7E4900914EBF791C17ED5A3FD87E1FD28FB35AB9EA3B1F2E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,7 @@ public class GDllForms  extends DomainBase {
      private String businessUnit;
      private String appliesToEval;
      private String appliesToComp;
+     private String allowNestedCodes;
 
     public GDllForms() {
     }
@@ -59,7 +60,7 @@ public class GDllForms  extends DomainBase {
         this.appliesToEval = appliesToEval;
         this.appliesToComp = appliesToComp;
     }
-    public GDllForms(long GDllFormsPk, long dllFormSn, String dllType, String dllName, String module, String formType, long formId, String formDesc, String RStatus, String whoModified, Date dateModified, String appliesToIdn, String appliesToDis, String appliesToWca, String appliesToWpd, String appliesToWd, String appliesToWcl, String appliesToPur, String appliesToFlw, String businessUnit, String appliesToEval, String appliesToComp) {
+    public GDllForms(long GDllFormsPk, long dllFormSn, String dllType, String dllName, String module, String formType, long formId, String formDesc, String RStatus, String whoModified, Date dateModified, String appliesToIdn, String appliesToDis, String appliesToWca, String appliesToWpd, String appliesToWd, String appliesToWcl, String appliesToPur, String appliesToFlw, String businessUnit, String appliesToEval, String appliesToComp, String allowNestedCodes) {
        this.GDllFormsPk = GDllFormsPk;
        this.dllFormSn = dllFormSn;
        this.dllType = dllType;
@@ -82,6 +83,7 @@ public class GDllForms  extends DomainBase {
        this.businessUnit = businessUnit;
        this.appliesToEval = appliesToEval;
        this.appliesToComp = appliesToComp;
+       this.allowNestedCodes = allowNestedCodes;
     }
    
     public long getGDllFormsPk() {
@@ -239,8 +241,13 @@ public class GDllForms  extends DomainBase {
         this.appliesToComp = appliesToComp;
     }
 
+    public String getAllowNestedCodes() {
+        return allowNestedCodes;
+    }
 
-
+    public void setAllowNestedCodes(String allowNestedCodes) {
+        this.allowNestedCodes = allowNestedCodes;
+    }
 
 }
 

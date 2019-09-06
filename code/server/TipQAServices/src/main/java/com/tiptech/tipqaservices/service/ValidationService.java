@@ -1,4 +1,4 @@
-// LINT_TAG AD9A64D103CAC1F20016B9298B526EC53DD14BAA27A4A2BEBB45B4D40CA7A959
+// LINT_TAG 8F8A1AF711F6214FFAF4E637A1324C2941B79D5798BF3636A1EEAB9EFF2B489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1930,6 +1930,8 @@ public class ValidationService {
         String heatCode = requestDTO.getHeatCode();
         String receiverNumber = requestDTO.getReceiverNumber();
         String workOrder = requestDTO.getWorkOrder();
+        boolean isValidatePartNumber = requestDTO.isValidatePartNumber();
+        boolean isValidateSerialNumber = requestDTO.isValidateSerialNumber();
         boolean isValidateLotCode = requestDTO.isValidateLotCode();
         boolean isValidateDateCode = requestDTO.isValidateDateCode();
         boolean isValidateTraceCode = requestDTO.isValidateTraceCode();
@@ -1979,7 +1981,7 @@ public class ValidationService {
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
 
-            if(!(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
+            if(isValidatePartNumber && !(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
                 ResultAndMessage pnResultAndMessage = validatePart(partNumber, businessUnit, snSetUpPartNumberValidationType);
                 isPartNumberValid = pnResultAndMessage.isIsSuccessful();
                 if(!isPartNumberValid) {
@@ -1990,16 +1992,16 @@ public class ValidationService {
                     }
                 }
             }
-
-            if(!(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
-                if(snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
+            
+            if (isValidateSerialNumber && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+                if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {
-                    if(!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
+                    if (!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
                         isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
-                        if(!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
+                        if (!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
                             Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
-                            if(riRecords != null && riRecords.size() > 0) {
+                            if (riRecords != null && riRecords.size() > 0) {
                                 isSerialNumberValid = true;
                             } else {
                                 isSerialNumberValid = false;
@@ -2008,13 +2010,13 @@ public class ValidationService {
                     } else {
                         isSerialNumberValid = false;
                     }
-                    if(!isSerialNumberValid) {
-                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                    if (!isSerialNumberValid) {
+                        if (ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
                         } else {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
                         }
-                        if(!isNull(serialNumber) && !serialNumber.isEmpty()) {
+                        if (!isNull(serialNumber) && !serialNumber.isEmpty()) {
                             notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
                         }
                     }

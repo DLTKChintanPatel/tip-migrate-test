@@ -1,7 +1,9 @@
-// LINT_TAG CE450FA6792F2F351589D64EFE7E85B8904B4CC8283AFDDD95613248A9CB5F5F
+// LINT_TAG 80E8305D8D8EF728C95D71D225C74B41AB452616D9166098AF3F640C9C8C2829
 package com.tiptech.tipqadatamodel.domain;
 
-public class TcmPwadmin extends DomainBase {
+import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
+
+public class TcmPwadmin extends DomainBase implements Pwadmin {
 
     private String securityGroup;
     private String businessUnit;

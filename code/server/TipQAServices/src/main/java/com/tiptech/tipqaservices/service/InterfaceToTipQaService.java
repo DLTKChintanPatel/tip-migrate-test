@@ -1,4 +1,4 @@
-// LINT_TAG E1400C8A10FCC91DBB88D8189CA1D0853099377EABD6FD4DD8F3D8396F54CA05
+// LINT_TAG 275E9910F0879FB227289B95A053643FF956FAE26FE2F040C856F7749B513E3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
 
 
         if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {

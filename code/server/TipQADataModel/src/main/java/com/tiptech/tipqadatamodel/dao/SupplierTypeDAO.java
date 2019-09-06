@@ -1,3 +1,4 @@
+// LINT_TAG 625466167CD40F7C1E195EB1E875ABD03BDA84D0C8198C930AAC0053737C6D82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -33,9 +34,27 @@ public class SupplierTypeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(rStatus != null && rStatus.equals("A"))
+        if(rStatus != null && "A".equals(rStatus))
         {
             cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        return (List<SrVendorType>) cr.list();
+    }
+    
+    public List<SrVendorType> getSupplierTypes(List<String> businessUnitList, String rStatus, String code, String desc) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorType.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(rStatus) && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
+        } else {
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        if(!StringHelper.isNullorEmpty(code)){
+            cr.add(Restrictions.eq("vendorType", code));
+        }
+        if(!StringHelper.isNullorEmpty(desc)){
+            cr.add(Restrictions.eq("vendorTypeDesc", desc));
         }
         return (List<SrVendorType>) cr.list();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 44D3C712214DB1A32D89C741EEE88842C0F04F3BC17D5521CE6AD84D90A1630C
+// LINT_TAG DFB56566C65A112A78A834C6F02F82D8CC90DB288F5C2743F81F148264D1ADB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,8 @@ import com.tiptech.tipqadatamodel.dto.ActionCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
@@ -96,7 +98,6 @@ import com.tiptech.tipqadatamodel.dto.GtCustTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIndustrialSecClassRequestDTO;
-
 import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterCalibrationRequestDTO;
@@ -263,7 +264,6 @@ import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtFedSupplyCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
-
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
@@ -327,10 +327,13 @@ import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import java.util.ArrayList;
@@ -3566,6 +3569,48 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new MassReassCommNcCaReesponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getPopupCodeSetupData", method = RequestMethod.PUT)
+    public PopupSetupResponseDTO getPopupCodeSetupData(@RequestBody BaseRequestDTO request) {
+        PopupSetupResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getPopupCodeSetupData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PopupSetupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/savePopupCodeSetupData", method = RequestMethod.PUT)
+    public PopupSetupResponseDTO savePopupCodeSetupData(@RequestBody PopupSetupDataSaveRequestDTO request) {
+        PopupSetupResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.savePopupCodeSetupData(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new PopupSetupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCapabilityCodeList", method = RequestMethod.PUT)
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CapabilityCodesListRequestDTO request) {
+        CapabilityCodesListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCapabilityCodeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CapabilityCodesListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

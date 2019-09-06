@@ -1,4 +1,5 @@
-// LINT_TAG DF46AEF91940EC9E63A911119A3BB4C23BDB5A643BE8CB6C1161FA5FD77868DB
+// LINT_TAG 4B9F98D045FCEDF12F8ECE6332B6BD119398A48D99D87D9FE7A760E582DAFE4A
+// LINT_TAG F597F15D2B72CDEE6133B5EDBD023ACBE7CAC34D37987080D9813B880EEB9A0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,6 +260,9 @@ public class DMDocumentService {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -1732,6 +1736,23 @@ public class DMDocumentService {
               
         getNcRecordForDm(returnDmObject);
         response.setDmDocument(returnDmObject);
+        
+        DmDocument dmDocumentRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
+        response.setDmDocument(dmDocumentRecord);
+
+        DmTypeExt dmTypeExt = dmType.getDmTypeExt();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(dmDocumentRecord.getBusinessUnit());
+
+        if(dmTypeExt == null) {           
+            dmTypeExt = new DmTypeExt();
+        }       
+        if(dmTypeExt.getUseEmailForDm() == null || dmTypeExt.getUseEmailForDm().isEmpty()) {           
+            dmTypeExt.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
+        }
+        if("T".equals(dmTypeExt.getUseEmailForDm())) {
+            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), false);
+        }
+        
         return response;
     }
     

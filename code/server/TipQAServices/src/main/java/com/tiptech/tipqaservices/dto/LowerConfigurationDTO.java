@@ -1,4 +1,4 @@
-// LINT_TAG B102F349090BD51C94D6569D4B40F7225E03EE361B1A77E435F0BBEB562300CE
+// LINT_TAG 1741E53EB57945654ABC3A7DDC1E800602E5669F387D1A553EA7F8F7D5C6858C
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -103,6 +103,7 @@ public class LowerConfigurationDTO {
     private boolean validateTraceCode;
     private boolean validateHeatCode;
     private boolean validateSerialNumber;
+    private boolean validatePartNumber;
     private boolean validateReceiverNumber;
     private int id;
     private Long stepOrder;
@@ -755,6 +756,14 @@ public class LowerConfigurationDTO {
 
     public void setValidateReceiverNumber(boolean validateReceiverNumber) {
         this.validateReceiverNumber = validateReceiverNumber;
+    }
+
+    public boolean isValidatePartNumber() {
+        return validatePartNumber;
+    }
+
+    public void setValidatePartNumber(boolean validatePartNumber) {
+        this.validatePartNumber = validatePartNumber;
     }
     
     public String getQaConfirmed() {

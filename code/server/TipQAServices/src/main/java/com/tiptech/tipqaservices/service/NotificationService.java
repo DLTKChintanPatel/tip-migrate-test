@@ -1,4 +1,4 @@
-// LINT_TAG C563ED90992727CF76E951354BF4C1816A6F9442EA3BBA0AD2DEAF99B24D09FD
+// LINT_TAG F468F207CB2025C7E467198C1D7B90AF18318430D580565FFCE2E800B2085E7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,8 +30,10 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
+import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
 import javax.mail.Message;
+import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
 import javax.mail.SendFailedException;
 import javax.mail.Session;
@@ -288,11 +290,14 @@ public class NotificationService {
                 PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD"));
     }
     
-    private static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+        return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
+    }
+    public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
        Properties props = new Properties();
         // need to test first
-        props.put("mail.smtp.auth",true);
-        props.put("mail.smtp.starttls.enable",true);
+        props.put("mail.smtp.auth", userAuth);
+        props.put("mail.smtp.starttls.enable", useTls);
         props.put("mail.smtp.host", smtpHost); //SMTP Host
         props.put("mail.smtp.port", smtpPort); //SMTP Port
 
@@ -305,6 +310,25 @@ public class NotificationService {
         };
         Session session = Session.getInstance(props, auth);
         return session; 
+    }
+    
+    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
+        return testSmtpConnection(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
+    }
+    
+    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
+        Session session = createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, userAuth, useTls);
+        String statusMessage = "CONNECTION_SUCCESS";
+        try {
+            Transport transport = session.getTransport("smtp");
+            transport.connect(smtpHost, Integer.parseInt(smtpPort), smtpUserName, smtpPassword);
+            transport.close();
+        } catch (AuthenticationFailedException e) {
+            statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+        } catch (MessagingException ex) {
+            statusMessage = ex.toString();
+        }
+        return statusMessage;
     }
     
     /** 

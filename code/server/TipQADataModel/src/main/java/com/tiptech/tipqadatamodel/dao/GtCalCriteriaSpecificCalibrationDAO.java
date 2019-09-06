@@ -1,4 +1,4 @@
-// LINT_TAG FA2C2EC349A04074BFF2F0B9677358558302893CF04F0AA45323A97EDFB20515
+// LINT_TAG 200E47F250A9C8B95D3EC76C582ABED7D41CCFFA77CA6ABC118A55F6FAAF7B4A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -238,7 +238,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         return gtCalCriteria;
     }
 
-    public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord) {
+    public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord, long memoHistMtsn) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
@@ -260,6 +260,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             String[] excluded = {"gtCommCritPk"};
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
+            gtCommCritHist.setInstMtsn(memoHistMtsn);
             session.save(gtCommCritHist);
             transaction.commit();
             session.close();
