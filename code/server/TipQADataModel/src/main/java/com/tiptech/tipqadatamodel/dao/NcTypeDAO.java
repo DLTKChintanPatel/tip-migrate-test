@@ -1,4 +1,4 @@
-// LINT_TAG 2A59475B85BC557ECD5A7527B5B1CEB52352C4C60FFE75EF8C029A0A2001E1DC
+// LINT_TAG 2CBABCD933DA04D44C2CC35E9E0AF75E848C4C3946BE15E38E75103FB0D16D01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import java.util.Set;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -585,10 +584,7 @@ public class NcTypeDAO extends BaseDAO {
             typeRev = saveNcType.getTypeRev();
         }
         
-        Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(nctype);
-        excludeSet.add("ncTypePk");
-        String[] propertiesToIgnore = new String[excludeSet.size()];
-        propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
+        String[] propertiesToIgnore = new String[]{"ncTypePk"};
         BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
         if(ncExt == null) {
             ncExt = new NcTypeExt();
