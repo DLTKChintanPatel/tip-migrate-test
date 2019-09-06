@@ -1024,7 +1024,7 @@ public class TrainingManagementService {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
 
         TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
-        if(tmCourseTemplate != null){
+        if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }
