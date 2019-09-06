@@ -62,7 +62,7 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
         self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
         self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
-        self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.crCommRefNum;
+        self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
         self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
         self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
         self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
