@@ -1,4 +1,4 @@
-// LINT_TAG A4ED100AC24A8B92CB9674512288A18B8F571BC23ED35C7066B2E5440A174273
+// LINT_TAG ACB884F0B63571C46F2ABB1FF4EB58EB938171B8B923C1F1340A9C0D7E2E3335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -24,6 +25,8 @@ public class WorkOrderTravelerDetailReportDTO {
     private BigDecimal stepOrder;
     private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
     private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
+    private Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial;
+    private Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
         this.stepOrder = (BigDecimal) element[0];
@@ -105,6 +108,22 @@ public class WorkOrderTravelerDetailReportDTO {
 
     public void setTransactionSequencesList(List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList) {
         this.transactionSequencesList = transactionSequencesList;
+    }
+
+    public Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> getProcesInspectionListBySerial() {
+        return procesInspectionListBySerial;
+    }
+
+    public void setProcesInspectionListBySerial(Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial) {
+        this.procesInspectionListBySerial = procesInspectionListBySerial;
+    }
+
+    public Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> getTransactionSequencesListBySerial() {
+        return transactionSequencesListBySerial;
+    }
+
+    public void setTransactionSequencesListBySerial(Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial) {
+        this.transactionSequencesListBySerial = transactionSequencesListBySerial;
     }
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 434A817D1B7A2B39BE65C7E1040093003193F5B2D90AF92D541D76F997DDCC15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,8 +90,27 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
     public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
-        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
             cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrPCodeStatus> capabilityCodes = cr.list();
+        return capabilityCodes;
+    }
+    
+    public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList, String rStatus, String statusCode, String statusDesc){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        if(StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
+        } else {
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        if(StringUtils.isNotEmpty(statusCode)){
+            cr.add(Restrictions.eq("statusCode", statusCode));
+        }
+        if(StringUtils.isNotEmpty(statusDesc)){
+            cr.add(Restrictions.eq("statusDesc", statusDesc));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrPCodeStatus> capabilityCodes = cr.list();
@@ -201,7 +221,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         SrPCodeStatus capabilityCodes = (SrPCodeStatus) cr.uniqueResult();
         return capabilityCodes;
     }
-    
+        
     public Boolean createOrUpdateCapabilityCode(SrPCodeStatus srPCodeStatus){
         Transaction tx = null;
         Session session = sessionFactory.openSession();

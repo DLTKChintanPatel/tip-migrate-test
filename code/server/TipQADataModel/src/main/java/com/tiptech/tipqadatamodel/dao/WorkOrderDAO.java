@@ -1,4 +1,4 @@
-// LINT_TAG 6C33D3E5D6AB3DE3A908163B4179D0EE0A48F357D4C56AD9F78E6B4372C73348
+// LINT_TAG A46F1C299EBBE6F4187CB43A1126FE112BE1C25B8C6D971E1B59AE3B3DEE04CB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -35,8 +35,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -1076,7 +1078,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
         sb.append("SFE_PRIORITY.PRIORITY, \n ");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n ");
+        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n ");
+        sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1433,6 +1436,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
+            record.setPartCriticalityCode((String) element[55]);
             response.add(record);
 
         }
@@ -1698,13 +1702,25 @@ public class WorkOrderDAO extends BaseDAO {
             WorkOrderTravelerDetailReportDTO record = new WorkOrderTravelerDetailReportDTO(element);
             returnList.add(record);
         }
-         List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
-         for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
-
-             detailReport.setTransactionSequencesList(getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
-             detailReport.setProcesInspectionList(getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber));
-             returnList1.add(detailReport);
-         }
+        List<WorkOrderTravelerDetailReportDTO> returnList1 = new ArrayList<>();
+        for (WorkOrderTravelerDetailReportDTO detailReport : returnList) {
+            List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = getWOTInProcessInspectionDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber);
+            List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = getWOTTransactionSequencesDetailReport(workOrder, businessUnit, detailReport.getStepOrder(),serialNumber);
+            detailReport.setTransactionSequencesList(transactionSequencesList);
+            detailReport.setProcesInspectionList(procesInspectionList);
+            
+            //Create a map by serial which is needed for printing seperate report for each serial number
+            if(!detailReport.getTransactionSequencesList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial = transactionSequencesList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerTransactionSequencesDTO::getSerialNumber));
+                detailReport.setTransactionSequencesListBySerial(transactionSequencesListBySerial);
+            }
+            if(!detailReport.getProcesInspectionList().isEmpty()) {
+                Map<String, List<WorkOrderTravelerInProcessInspectionDTO>> procesInspectionListBySerial = procesInspectionList.stream().filter(x -> x.getSerialNumber() != null).collect(Collectors.groupingBy(WorkOrderTravelerInProcessInspectionDTO::getSerialNumber));
+                detailReport.setProcesInspectionListBySerial(procesInspectionListBySerial); 
+            }
+            
+            returnList1.add(detailReport);
+        }
         
         return returnList1;
     }

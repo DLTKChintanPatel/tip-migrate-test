@@ -149,6 +149,7 @@
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="1" y="247" width="140" height="15" isRemoveLineWhenBlank="true" uuid="8b88f6e0-db09-4f4f-a73d-9d77d816de77">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{complimentaryclose} != null && $P{complimentaryclose}.length() > 0]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{complimentaryclose}+","]]></textFieldExpression>
 			</textField>

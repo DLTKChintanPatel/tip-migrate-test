@@ -1,8 +1,12 @@
-// LINT_TAG 8DA06EFBBCFB2947D3AD9903D4DFA544241B6C0D44C88CE578907258D97972CD
+// LINT_TAG 9BECC9A4B6345A529613E5A94B988A9F50FAC3E3EFAF0DB6AC13C550481AEA96
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -34,6 +38,8 @@ public class GtTypeHist  extends DomainBase {
      private String alwChkoutLtZero;
      private String defaultStockRoom;
      private long typeRev;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String allowModDtTaken;

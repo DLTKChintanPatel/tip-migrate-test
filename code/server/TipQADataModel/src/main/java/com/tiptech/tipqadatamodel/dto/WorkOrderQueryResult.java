@@ -1,4 +1,4 @@
-// LINT_TAG 7F2E2A0C3DC8212FA42AF57D0CCA0950D84D2DD150468FDF03C4845049C8A076
+// LINT_TAG CBE05C6C886A730766F3AA96BD87B60D2A1CC978359671D00F44928E9529BA88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String proprietary;
     private String countryCode;
     private String partDesc;
+    private String partCriticalityCode;
     
     //SfePriority
     private String priority;
@@ -534,6 +535,13 @@ public class WorkOrderQueryResult extends BaseDTO{
     public void setPriority(String priority) {
         this.priority = priority;
     }
-    
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
     
 }

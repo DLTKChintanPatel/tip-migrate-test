@@ -1,4 +1,4 @@
-// LINT_TAG FF9426C32098739DFA8029E59351A684852A35C671B9C4DC8130DAC61B1CB955
+// LINT_TAG 768980E43865D8EAA91ECA7E7F41D6B53DCBD01BD2D74C1BD4F923154E22A26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -227,6 +228,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
@@ -438,6 +440,7 @@ import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
@@ -895,6 +898,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GDllCodesDAO gDllCodesDAO;
+    
+    @Autowired
+    private SupplierProcessCapabilityDAO processCapabilityDAO;
     
     
     @Transactional
@@ -4305,7 +4311,7 @@ public class CommonCodeMaintService {
     public GtStdUsedResponeListDTO getGtStdUsed(GtStdUsedRequestDTO req) {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req);
+        List<GtStdUsed> gtStdUsed = gtStdUsedDAO.getGtStdUsed(businessUnits, req.getToolNum());
         List<GtStdUsedResponeDTO> gtStdUsedList = new ArrayList<GtStdUsedResponeDTO>();
         GtMaster gtMaster = null;
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
@@ -4353,7 +4359,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) {
+    public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         String toolNum = request.getToolNum();
         GtMaster gtMaster = null;
@@ -4397,11 +4403,14 @@ public class CommonCodeMaintService {
             } else if (req.isIsDeleted()) {
                 gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
             } else {
-                gtStdUsed.setToolNum(toolNum);
+                gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
+//                gtStdUsed.setToolNum(toolNum);
                 gtStdUsed.setStdToolNum(req.getStdToolNum());
                 gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
                 gtStdUsed.setAppliesToPm(req.getAppliesToPm());
                 gtStdUsed.setBusinessUnit(req.getBusinessUnit());
+                gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+                gtStdUsed.setWhoModified(whoModified);
                 gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
                 //  gtMasterDAO.saveOrUpdate(gtMaster, false);
             }
@@ -5488,5 +5497,12 @@ public class CommonCodeMaintService {
         
         Boolean response = true;
         return response;        
+    }
+    
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(CapabilityCodesListRequestDTO req) {
+        CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
+        return response;
     }
 }
