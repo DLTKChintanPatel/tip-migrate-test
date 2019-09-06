@@ -1,4 +1,4 @@
-// LINT_TAG 42B8E3934D640D8F7E73E974F41E357CD6BF24CC1AB82C3AF680EB440A683B8E
+// LINT_TAG CA103F89BFE18324171FC8AC1E4E4C32757DC8F7E12F97BC7B3790B0A34042BB
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -95,12 +95,6 @@ class tcDetailService {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
         let columns = [
-            {
-                "type":         "buttons",
-                "buttons":      [ ],
-                "visible":      false,
-                "visibleIndex": 0,
-            },
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
@@ -769,7 +763,13 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
                 "caption":      lang.REVISION //MDA
-            }
+            },
+            {
+                "type":    "buttons",
+                "buttons": [ ],
+                "visible": false,
+                "name":    'buttons'
+            },
         ];
         return columns;
     }
