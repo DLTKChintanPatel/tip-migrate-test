@@ -1,4 +1,4 @@
-// LINT_TAG AC8B5211A13C6137FF7DCB6EC9CB6562754EE0B38CACC852C024BDC6F158468E
+// LINT_TAG 80C87F3A384CE34FF939ED68477577BD6EDE4D939471B6F9AD6CF91AEF7B6EB2
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -42,7 +42,6 @@ class ncEscalationListController extends ncEscalationController {
         this.activate();
     }
 
-
     activate() {
         if (this.domain.EscalationList) {
             this.EscalationListGridData = this.domain.EscalationList;
@@ -76,12 +75,11 @@ class ncEscalationListController extends ncEscalationController {
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
             } else {
-               // if (self.domain.EscalationList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                    self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
+                // if (self.domain.EscalationList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
+                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
+                self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -100,44 +98,43 @@ class ncEscalationListController extends ncEscalationController {
         };
         return gridConfig;
     }
-	
-	getListGridColumns ( lang, userData) {
+
+    getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'ncnumber',
-                "caption":      lang.NCNUMBER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NCNUMBER,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncStatus',
-                "caption":      lang.STATUS,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.STATUS,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "dataType":     'date',
-                "caption":      lang.DATE_NEXT_ESC_DUE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_ESC_DUE,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_ID,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption":   lang.LAST_ESC_ID,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncProject',
-                "caption":      lang.PROJECT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'ncProject',
+                "caption":   lang.PROJECT,
+                "cssClass":  'readonly'
             },
         ];
         return columns;
     }
-
 }
 
 export default ncEscalationListController;
