@@ -1,4 +1,4 @@
-// LINT_TAG BA41467D5D2A1DB74288D489E0032AABD5E8336B0CDDF62C97D727D1BD0C18FA
+// LINT_TAG 7C2B29FFC0B4EDC4FBC317D1CC247FB763CCB5F78E287D2CD0E36E34D9CFE07E
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -421,6 +421,7 @@ class SfeListController extends ShopFloorExecutionController {
                 };
                 e.toolbarOptions.items.unshift(mr);
             }
+            /*
             //Add conditional formatting icons
             if ( self.domain.getQueryType() == "SFE_WO") {
                 let settings = {
@@ -454,7 +455,7 @@ class SfeListController extends ShopFloorExecutionController {
                     }
                 }
             };
-            e.toolbarOptions.items.unshift(routeOperationCheckbox);
+            e.toolbarOptions.items.unshift(routeOperationCheckbox);*/
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
