@@ -1,3 +1,4 @@
+// LINT_TAG B95DE8CC19D7853031819CB01631B9C7C496B043F02BB1077DC125EC1D346FC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,6 +249,11 @@ public class TipQALicenseInfo {
     @JsonIgnore
     public boolean hasSFELicense() {
         return this.qaLicense.sfe;
+    }
+    
+    @JsonIgnore
+    public boolean hasTCMLicense() {
+        return this.qaLicense.tcm;
     }
     
     @JsonIgnore

@@ -1,4 +1,4 @@
-// LINT_TAG FFD5444B897913D21E6A60E3F7B086CDD75D4810D832AB328394EB2C82B6778
+// LINT_TAG CD4D26D27BC3C68E8E4AEBA8D736753AFCD05F1614074615FC2570763226BE29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
 
         if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
+            return true;
+        }
+        
+        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
             return true;
         }
 
@@ -329,11 +333,26 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		        case OPERATION:
+		case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
+                    break;
+                case ESCALATION:
+                    response = processAgentEscalation(agentInfo, logId);
+                    break;
+                case RIWARNING:
+                    response = processAgentRiWarning(agentInfo, logId);
+                    break;
+                case SR_MONTHLY_RESULT:
+                    response = processAgentSrMonthlyResult(agentInfo, logId);
+                    break;
+                case DPM_RESULTS:
+                    response = processAgentDpmResults(agentInfo, logId);
+                    break;
+                case PODETAIL:
+                    response = processAgentPODetail(agentInfo, logId);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -417,6 +436,26 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentEscalation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+   Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentSrMonthlyResult(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentDpmResults(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

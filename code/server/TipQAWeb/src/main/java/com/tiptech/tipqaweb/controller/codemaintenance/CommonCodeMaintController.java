@@ -1,4 +1,4 @@
-// LINT_TAG D10B0C42F7BEEE2815E79DE70CE013C7EF85E8D765AB5A849394CB15B5AD07C9
+// LINT_TAG D09AEC62AB75615C1B2E93EBEF423CC0A30AAF027E072F9FE77D373CCF5C3555
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.AssetLimitationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssetStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
@@ -332,6 +333,7 @@ import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import java.util.ArrayList;
@@ -3595,6 +3597,20 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new PopupSetupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCapabilityCodeList", method = RequestMethod.PUT)
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CapabilityCodesListRequestDTO request) {
+        CapabilityCodesListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getCapabilityCodeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CapabilityCodesListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

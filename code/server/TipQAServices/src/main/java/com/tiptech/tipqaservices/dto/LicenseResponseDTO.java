@@ -1,4 +1,4 @@
-// LINT_TAG 6A258272F500EB1D9DC143301B256A7727FF17955835BC2BD1AC34CAE0A10A82
+// LINT_TAG 5E02C4988E613A36977D475664F703A2CBDF5640D25FC315FE95FA0AAA8D5856
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private boolean ps;
     private boolean ri;
     private boolean sfe;
+    private boolean tcm;
     private boolean sn;
     private boolean spc;
     private boolean spr;
@@ -215,6 +216,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setSfe(boolean sfe) {
         this.sfe = sfe;
+    }
+    
+    public boolean isTcm() {
+        return tcm;
+    }
+
+    public void setTcm(boolean tcm) {
+        this.tcm = tcm;
     }
 
     public boolean isSn() {

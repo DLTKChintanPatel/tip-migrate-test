@@ -1,8 +1,7 @@
-// LINT_TAG 1CB9FA0297EF372A7051EEAB73745D2329E769A17226C76F9A1EEF1FE268E322
+// LINT_TAG 9D3656A35990B82B895F63E68C39556A1E9AEA58059326B890D1198F15C878A8
 package com.tiptech.tipqadatamodel.util;
 
 import java.io.IOException;
-import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -20,11 +19,11 @@ import org.springframework.stereotype.Component;
 
 @Component(value = "JsonDateDetailedDeserializer")
 public class JsonDateDetailedDeserializer extends JsonDeserializer<Date>{
-    private static final DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+//    private static final DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
     @Override
     public Date deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException, JsonProcessingException {
         try {
-            return dateFormat.parse(jsonParser.getText());
+            return new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
         } catch (ParseException e) {
             throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), e);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG ED6CA4090FDFF63235C17068B824113DA3C54E8CC99B24D2CB6D919729B057BB
+// LINT_TAG B8A4E9DD2AB7D241860639FE4E8E6BC1BB910C99DE2B5F8C6261906F5A2D2838
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1057,7 +1057,7 @@ public class InterfaceToTipQaDAO {
             for (String prop: properties) {
                 for (Method method: methods) {
                     methodName = method.getName();
-                    if (methodName.toLowerCase().contains(prop.toLowerCase()) && methodName.contains(methodType)) {
+                    if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) { 
                         result.put(prop, method);
                         break;
                     }
@@ -3673,10 +3673,14 @@ public class InterfaceToTipQaDAO {
                     new HashMap<>(), null);
 
             Boolean saveResult = true;
+            
+            Session session = sessionFactory.openSession();
             try {
-                receivingDAO.saveRiRecord(riRecord);
+                receivingDAO.saveRiRecord(session, riRecord);
             } catch (Exception e){
                 saveResult = false;
+            } finally {
+                session.close();
             }
             SrReceiver srReceiver = null;
             Boolean isNewSrReceiberRecord = false;

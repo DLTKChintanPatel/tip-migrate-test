@@ -1,4 +1,4 @@
-// LINT_TAG 4C5334FE6F2B9900137D2C1D2F6FEE94F50D509FE926C7F119C464917F77DE93
+// LINT_TAG 2EAD4160BFFC98CC3ACF3EA54C2E8DC1F616419CA0ADC8A9529704A927D30150
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,24 +7,33 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCodeToClauseRel;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.GPnToOperationForCronDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistForCronDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-//import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.*;
+import static java.util.Objects.isNull;
 
 
 @Repository(value = "InterfaceCronsDAO")
@@ -36,12 +45,23 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-
     @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
+    private PoLineItemDAO poLineItemDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
 
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
@@ -56,35 +76,45 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
         String tableName = agentInfo.getAgentOptions().riRoutingsOptions.tableName;
+        Session sessionForInterface = null;
 
         if ("F".equals(businessUnit.getActivateOutboundPoRouting())) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Create Outbound Purchase Detail Routing Records not enabled in AC\\Admin\\Product Setup\\Business Unit", logs);
             return false;
         }
-        
-        //sessionFactior  .. get factory
-        //Session sessionForInterface = SessionFactory.openSession();
-
-        evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs);
-        evaluateItemMasterForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluateClauseCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluatePartGroupsForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-        evaluateCommodityCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs);
-
-        
-        //close sessionForInterface in finally 
+        try{
+            sessionForInterface = getSessionForInterface(agentInfo);
+            
+            evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateItemMasterForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateClauseCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluatePartGroupsForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+            evaluateCommodityCodesForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
+        } finally {            
+            sessionForInterface.close();
+        }
         return true;
     }
     
-    private void evaluateCommodityCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private Session getSessionForInterface(AgentInfoDTO agentInfo)throws Exception{
+        Session sessionForInterface = null;
+        try{
+            String dbType = agentInfo.getAgentOptions().riRoutingsOptions.interfaceDbType;
+            String connUrl = agentInfo.getAgentOptions().riRoutingsOptions.dbConnUrl;
+            String userName = agentInfo.getAgentOptions().riRoutingsOptions.schemaName;
+            String password = agentInfo.getAgentOptions().riRoutingsOptions.decryptPassword(agentInfo.getAgentOptions().riRoutingsOptions.password);
+            SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration(dbType, connUrl, userName, password);
+            sessionForInterface = interfaceSessionFactory.openSession();
+        }catch(Exception e){
+            throw e;
+        }
+        return sessionForInterface;       
+    }
+    
+    private void evaluateCommodityCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int commodityCodesProcessCount = 0;
-
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> commodityCodesList = getCommodityCodesForRoutingCron(agentInfo, businessUnit, session);
 
@@ -102,7 +132,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     commodityCodesProcessCount++;
@@ -112,15 +142,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + commodityCodesProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -152,15 +177,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
     
     
-    private void evaluatePartGroupsForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluatePartGroupsForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int partGroupsProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> partGroupsList = getPartGroupsForRoutingCron(agentInfo, businessUnit, session);
 
@@ -178,7 +199,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     partGroupsProcessCount++;
@@ -188,15 +209,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + partGroupsProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -227,15 +243,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return partGroupsList;
     }
     
-    private void evaluateClauseCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluateClauseCodesForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int clauseCodesProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> clauseCodesList = getClauseCodesForRoutingCron(agentInfo, businessUnit, session);
 
@@ -253,7 +265,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     clauseCodesProcessCount++;
@@ -262,16 +274,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                 updateRiRoutingsTransTmp(transId, businessUnitName, session);
 
             }
-
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + clauseCodesProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -305,15 +311,11 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return clauseCodesList;
     }
     
-    private void evaluateItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluateItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int itemMasterProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> itemMasterList = getItemMasterForRoutingCron(agentInfo, businessUnit, session);
 
@@ -331,7 +333,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     itemMasterProcessCount++;
@@ -341,15 +343,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + itemMasterProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
     }
     private List<Object[]> getItemMasterForRoutingCron(AgentInfoDTO agentInfo, GBusinessUnit businessUnit, Session session) throws Exception {
@@ -372,21 +369,17 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
         query.setParameter("BU", businessUnit.getBusinessUnit());
         query.setParameter("MBU", businessUnit.getParentBu());
-        query.setParameter("RUN_DATE",agentInfo.getLastRunTime());
+        query.setParameter("RUN_DATE", agentInfo.getLastRunTime());
 
         List<Object[]> itemMasterList = query.list();
         return itemMasterList;
     }
 
-    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs) throws Exception {
-        Transaction tx = null;
-        Session session = null;
+    private void evaluatePoDetailsForRoutingCron(GBusinessUnit businessUnit, String tableName, long logId, List<AgentLogDTO> logs, Session sessionForInterface) throws Exception {
         int poDetailProcessCount = 0;
 
         try {
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            Session session = sessionFactory.getCurrentSession();
 
             List<Object[]> poDetailList = getPoDetailsForRoutingCron(businessUnit, session);
 
@@ -404,7 +397,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
 
                 Boolean response = addRowsInTable(tableName, businessUnitName, poNumber, poLine, poLineStatus, routeCodeSn,
-                        partNumber, partRevision, partGroup, insRequired, session, logId, logs);
+                        partNumber, partRevision, partGroup, insRequired, sessionForInterface, logId, logs);
 
                 if (response) {
                     poDetailProcessCount++;
@@ -414,15 +407,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
             }
 
-            tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
             throw e;
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing " + poDetailProcessCount +" Purchase Detail records", logs);
-            session.close();
         }
 
     }
@@ -454,14 +442,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean addRowsInTable(String tableName, String businessUnit, String poNumber, Long poLine, String poLineStatus, String routeCodeSn,
-                                   String partNumber, String partRevision, String partGroup, String insRequired, Session session,
+                                   String partNumber, String partRevision, String partGroup, String insRequired, Session sessionForInterface,
                                    long logId, List<AgentLogDTO> logs) throws Exception {
-
-        if (session == null) {
-            //SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration("dbType", "connectionUrl", "username", "password");
-            //todo use interfaceSessionFactory instead of sessionFactory
-            session = sessionFactory.openSession();
-        }
 
         try {
             StringBuilder sb = new StringBuilder(2000);
@@ -471,7 +453,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                     "   :BUSINESS_UNIT, :PO_NUMBER, :PO_LINE, :PO_LINE_STATUS, :ROUTE_CODE_SN, :PART_NUMBER, :PART_REVISION, :PART_GROUP, :INSP_REQUIRED  ) ");
 
 
-            SQLQuery query = session.createSQLQuery(sb.toString());
+            SQLQuery query = sessionForInterface.createSQLQuery(sb.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("PO_NUMBER", poNumber);
             query.setParameter("PO_LINE", poLine);
@@ -486,10 +468,6 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs);
             return false;
-        } finally {
-            if (session != null) {
-                session.close();
-            }
         }
         return true;
     }
@@ -509,6 +487,334 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("TRANS_ID", transId);
         query.setParameter("R_STATUS", "D");
+        query.executeUpdate();
+    }
+    
+    public Boolean processAgentPODetail(AgentInfoDTO agentInfo,
+            long logId, List<AgentLogDTO> logs, String agentName)
+            throws Exception {
+        try {
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(
+                    agentInfo.getBusinessUnit());
+            List<String> businessUnitListWithMBU = new ArrayList<>();
+            businessUnitListWithMBU.add(businessUnit.getBusinessUnit());
+            if (businessUnit.getParentBu() != null) {
+                businessUnitListWithMBU.add(businessUnit.getParentBu());
+            }
+
+            List<RiPoLineItem> poLineItemList = poLineItemDAO
+                    .getRiPoLineItemRecordsToProcess(
+                            agentInfo.getBusinessUnit(),
+                            "R");
+            for (RiPoLineItem poLineItem : poLineItemList) {
+                try {
+
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("PO Line Details: PO Number = %s,"
+                                    + " PO Line = %d,"
+                                    + " Host Organization = %s,"
+                                    + " Part Number = %s,"
+                                    + " Part revision = %s,"
+                                    + " Supplier = %s,"
+                                    + " Site Code = %s ",
+                                    poLineItem.getPoNumber(),
+                                    poLineItem.getPoLine(),
+                                    poLineItem.getHostOrganization(),
+                                    poLineItem.getPartNumber(),
+                                    poLineItem.getPartRevision(),
+                                    poLineItem.getSupplier(),
+                                    poLineItem.getSiteCode()
+                            ),
+                            logs);
+
+                    List<RiCriteria> criteriaList = poLineItemDAO
+                            .getRiCriteriaForPoLineItem(
+                                    businessUnitListWithMBU, poLineItem);
+
+                    GItemMaster itemMaster = null;
+                    if (poLineItem.getPartNumber() != null
+                            && !poLineItem.getPartNumber().isEmpty()) {
+                        itemMaster = itemDAO.getItemMaster(
+                                poLineItem.getPartNumber(),
+                                businessUnitListWithMBU);
+                    }
+
+                    boolean updatePoLine = false;
+
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("Number of matched criteria: %d",
+                                    criteriaList.size()
+                            ),
+                            logs);
+
+                    if (!criteriaList.isEmpty()) {
+                        updatePoLine = true;
+                    }
+
+                    if (!updatePoLine
+                            && itemMaster != null
+                            && itemMaster.getPartGroup() != null) {
+
+                        List<GPartGroupToClauseRel> relationList = gPartGroupDAO
+                                .getGPartGroupToClauseRelList(
+                                        itemMaster.getPartGroup(),
+                                        itemMaster.getBusinessUnit());
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Part Group for Part number(%s) is %s",
+                                        itemMaster.getPartNumber(),
+                                        itemMaster.getPartGroup()
+                                ),
+                                logs);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Number of matched Part group to clause code relation: %d",
+                                        relationList.size()
+                                ),
+                                logs);
+                        if (!relationList.isEmpty()) {
+                            updatePoLine = true;
+                        }
+                    }
+
+                    if (!updatePoLine
+                            && itemMaster != null
+                            && itemMaster.getCommRefNum() != null) {
+
+                        List<GCommCodeToClauseRel> relationList = gCommCodeDAO
+                                .getGCommCodeToClauseRelList(
+                                        itemMaster.getCommRefNum(),
+                                        businessUnitListWithMBU);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Commodity code for Part number(%s) is %s",
+                                        itemMaster.getPartNumber(),
+                                        itemMaster.getCommRefNum()
+                                ),
+                                logs);
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Number of matched Commodity to clause code relation: %d",
+                                        relationList.size()
+                                ),
+                                logs);
+                        if (!relationList.isEmpty()) {
+                            updatePoLine = true;
+                        }
+                    }
+
+                    if (updatePoLine) {
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Updating Po Line Item"),
+                                logs);
+                        poLineItem.setInspRequired("T");
+                        poLineItem.setTranstat("C");
+                        poLineItem.setRStatus("A");
+                        Boolean reprocessRouteCode = agentInfo
+                                .getAgentOptions().poDetailOptions.reprocessRouteCode;
+                        if (reprocessRouteCode == null) {
+                            reprocessRouteCode = false;
+                        }
+
+                        reprocessRouteCode = reprocessRouteCode
+                                && itemMaster != null
+                                && itemMaster.getRouteCodeSn() != null
+                                && !itemMaster.getRouteCodeSn().isEmpty();
+
+                        if (reprocessRouteCode) {
+                            agentLog.addAgentLogDetails(logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    String.format("Updating Po Line Item's Route Code"),
+                                    logs);
+                            poLineItem.setRouteCodeSn(itemMaster.getRouteCodeSn());
+                        }
+                        poLineItemDAO.saveOrUpdateRiPoLineItem(poLineItem, "system");
+                        agentLog.addAgentLogDetails(logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                String.format("Po Line Item has been updated with revision = %d", poLineItem.getRevision()),
+                                logs);
+                    }
+                } catch (Exception ex) {
+                    agentLog.addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceCronsDAO.processAgentPODetail Exception evaluating PO Line: "
+                            + ex.getMessage(),
+                            logs);
+                }
+            }
+            return true;
+        } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsDAO.processAgentPODetail Exception: "
+                    + ex.getMessage(),
+                    logs);
+            return false;
+        }
+    }
+
+    public Boolean processAgentDpmResult(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
+
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        List<GPnToOperationForCronDTO> gPnToOperationRecords = getGPnToOperationRecords(businessUnit.getBusinessUnit());
+        
+        for (GPnToOperationForCronDTO gPnToOperation : gPnToOperationRecords) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Part Number: " + gPnToOperation.getPartNumber() +", Operation Code: " + gPnToOperation.getOperationCode(), logs);
+            List<SnTransHistForCronDTO> snTransHistRecords = getSnTransHistRecords(businessUnit.getBusinessUnit(), gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode());
+            long currentSum = 0;
+            List<SnTransHistForCronDTO> toBeProcessedList = new ArrayList<>();
+            for (SnTransHistForCronDTO snTransHist : snTransHistRecords) {
+                try {
+                    currentSum += snTransHist.getDefectQty();
+                    toBeProcessedList.add(snTransHist);
+                    if (currentSum >= gPnToOperation.getGroupSize()) {
+                        long opportunityQty = gPnToOperation.getOpportunityCount()*currentSum;
+                        long dpm1 = (long)(currentSum*1000000) / gPnToOperation.getOpportunityCount();
+                        long dpm3 = (long)(currentSum*1000000)  / gPnToOperation.getOpportunityCount();
+                        String appliesTo = "S";
+                        if (!isNull(gPnToOperation.getIpRecordPk()) && gPnToOperation.getIpRecordPk() > 0) {
+                            appliesTo = "I";
+                        }
+                        long dpmSn = insertIntoDpmResult(gPnToOperation.getPartNumber(), gPnToOperation.getOperationCode(), opportunityQty, currentSum, dpm1, dpm3, appliesTo, businessUnit.getBusinessUnit() );
+                        if (!isNull(gPnToOperation.getIpRecordPk())) {
+                            updateIpRecord(gPnToOperation.getIpRecordPk(), dpmSn);
+                        }
+                        for (SnTransHistForCronDTO toBeProcessedRecord : toBeProcessedList) {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Processing Transaction History record with PK: " + toBeProcessedRecord.getSnTransHistPk(), logs);
+                            updateSnTransHistRecord(toBeProcessedRecord.getSnTransHistPk());
+                        }
+                        toBeProcessedList.clear();
+                        currentSum = 0;
+                    }
+                } catch (Exception e) {
+                    pushExceptionLog(logs, logId, agentName, e);
+                    toBeProcessedList.clear();
+                    currentSum = 0;
+                }
+            }
+        }
+        return true;
+    }
+     
+    private List<GPnToOperationForCronDTO> getGPnToOperationRecords(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT G_PN_TO_OPERATION.PART_NUMBER, ");
+        sql.append("       G_PN_TO_OPERATION.OPERATION_CODE, ");
+        sql.append("       G_PN_TO_OPERATION.GROUP_SIZE, ");
+        sql.append("       G_PN_TO_OPERATION.OPPORTUNITY_COUNT, ");
+        sql.append("       IP_RECORD.IP_RECORD_PK ");
+        sql.append("       FROM   G_PN_TO_OPERATION G_PN_TO_OPERATION");
+        sql.append("       LEFT JOIN IP_RECORD IP_RECORD ");
+        sql.append("       ON ( G_PN_TO_OPERATION.PART_NUMBER = IP_RECORD.PART_NUMBER ");
+        sql.append("       AND G_PN_TO_OPERATION.BUSINESS_UNIT =  IP_RECORD.BUSINESS_UNIT ");
+        sql.append("       AND G_PN_TO_OPERATION.OPERATION_CODE =  IP_RECORD.OPERATION_CODE ");
+        sql.append("       AND IP_RECORD.DATE_COMPLETED IS NOT NULL ");
+        sql.append("       AND IP_RECORD.R_STATUS = \'A\' ");
+        sql.append("       AND IP_RECORD.DPM_SN IS NULL )");
+        sql.append("       WHERE G_PN_TO_OPERATION.APPLY_TO_DPM = \'T\' AND G_PN_TO_OPERATION.BUSINESS_UNIT = :businessUnit");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        List<GPnToOperationForCronDTO> response = new ArrayList<>();
+        
+        for(Object[] element: queryResponse){
+            GPnToOperationForCronDTO newRecord = new GPnToOperationForCronDTO(element);
+            response.add(newRecord);
+        }
+        return response;
+     }
+     
+    private List<SnTransHistForCronDTO> getSnTransHistRecords(String businessUnit, String partNumber, String operationCode) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT SN_TRANS_HIST.PART_NUMBER, ");
+        sql.append("       SN_TRANS_HIST.OPERATION, ");
+        sql.append("       SN_TRANS_HIST.DEFECT_QTY, ");
+        sql.append("       SN_TRANS_HIST.LINE_QTY, ");
+        sql.append("       SN_TRANS_HIST.SN_TRANS_HIST_PK ");
+        sql.append("       FROM   SN_TRANS_HIST SN_TRANS_HIST");
+        sql.append("       LEFT JOIN G_DEFECT_CODES G_DEFECT_CODES ");
+        sql.append("       ON ( SN_TRANS_HIST.DEFECTNUM = G_DEFECT_CODES.DEFECT_CODE ");
+        sql.append("       AND SN_TRANS_HIST.BUSINESS_UNIT =  G_DEFECT_CODES.BUSINESS_UNIT )");
+        sql.append("       WHERE SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit");
+        sql.append("       AND SN_TRANS_HIST.PART_NUMBER = :partNumber ");
+        sql.append("       AND SN_TRANS_HIST.OPERATION = :operationCode ");
+        sql.append("       AND SN_TRANS_HIST.RETEST_INSP = \'F\' ");
+        sql.append("       AND (SN_TRANS_HIST.DPM_COUNTED != \'T\' OR SN_TRANS_HIST.DPM_COUNTED IS NULL)");
+        sql.append("       AND SN_TRANS_HIST.DEFECTNUM != \'0\' ");
+        sql.append("       AND SN_TRANS_HIST.DEFECTNUM IS NOT NULL ");
+        sql.append("       AND G_DEFECT_CODES.EXCLUDE_FROM_DPM = \'F\' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("operationCode", operationCode);
+        List<Object[]> queryResponse = query.list();
+        List<SnTransHistForCronDTO> response = new ArrayList<>();
+        
+        for(Object[] element: queryResponse){
+            SnTransHistForCronDTO newRecord = new SnTransHistForCronDTO(element);
+            response.add(newRecord);
+        }
+        return response;
+     }
+    
+    private long insertIntoDpmResult(String partNumber, String OperationCode, long opportunityQty, long defectQty, long dpm1, long dpm3, String appliesTo, String businessUnit) throws SQLException {
+        ZNextId zNextId = getNext("G_DPM_RESULTS", businessUnit, "DPM_SN");
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" INSERT INTO G_DPM_RESULTS ( \n" +
+                "   DPM_SN, PART_NUMBER, OPERATION_CODE, CALC_DATE, OPPORTUNITY_QTY, DEFECT_QTY, DPM_1, DPM_3, APPLIES_TO, BUSINESS_UNIT  \n" +
+                "      ) values (  \n" +
+                "   :dpmSn, :partNumber, :operationCode, :calcDate, :opportunityQty, :defectQty, :dpm1, :dpm3, :appliesTo, :businessUnit  ) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        long dpmSn = zNextId.getNextId();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("dpmSn", dpmSn);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("operationCode", OperationCode);
+        query.setParameter("calcDate", dateUtils.getCurrentDBDate());
+        query.setParameter("opportunityQty", BigDecimal.valueOf(opportunityQty));
+        query.setParameter("defectQty", BigDecimal.valueOf(defectQty));
+        query.setParameter("dpm1", BigDecimal.valueOf(dpm1));
+        query.setParameter("dpm3", BigDecimal.valueOf(dpm3));
+        query.setParameter("appliesTo", appliesTo);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return dpmSn;
+    }
+    
+    private void updateIpRecord(long ipRecordsPk, long dpmSn) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" UPDATE IP_RECORD \n" +
+                "   SET DPM_SN = :dpmSn  \n" +
+                "   WHERE IP_RECORD_PK = :ipRecordPk");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("dpmSn", dpmSn);
+        query.setParameter("ipRecordPk", ipRecordsPk);
+        query.executeUpdate();
+    }
+    
+    private void updateSnTransHistRecord(long snTransHistPk) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append(" UPDATE SN_TRANS_HIST \n" +
+                "   SET DPM_COUNTED = \'T\'  \n" +
+                "   WHERE SN_TRANS_HIST_PK = :snTransHistPk");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("snTransHistPk", snTransHistPk);
         query.executeUpdate();
     }
 }

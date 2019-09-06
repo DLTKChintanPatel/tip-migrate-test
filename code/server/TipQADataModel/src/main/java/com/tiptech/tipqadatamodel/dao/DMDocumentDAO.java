@@ -1,4 +1,4 @@
-// LINT_TAG 75ABE2213764B55984BE9EE82EB007AE2FB5D3EDBCC58B87613D65F19D1A72AD
+// LINT_TAG 30E194490747B0C8D3875A7013EA06AAF3E7A23EF5CEFE01B8BBE3BB926CEFCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -2160,4 +2161,65 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
     
+    public List<ProcessAgentEscalationDmDTO> getDmDocList(String dmStatus, String businessUnit){
+        StringBuilder sql = new StringBuilder(3000);
+        sql.append(" SELECT DM_DOCUMENT.DM_DOCUMENT_PK,  \n");
+        sql.append(" DM_DOCUMENT.DMSN,  \n");
+        sql.append(" DM_DOCUMENT.DM_STATUS,  \n");
+        sql.append(" DM_DOCUMENT.DM_TYPE_CODE, \n");
+        sql.append(" DM_DOCUMENT.WHO_RESP,  \n");
+        sql.append(" DM_DOCUMENT.WHO_MODIFIED,  \n");
+        sql.append(" DM_DOCUMENT.DATE_MODIFIED,  \n");
+        sql.append(" DM_DOCUMENT.NEXT_ESC_DATE,   \n");
+        sql.append(" DM_DOCUMENT.LAST_ESC_LOGINID,   \n");
+        sql.append(" DM_DOCUMENT.BUSINESS_UNIT,  \n");
+        sql.append(" DM_DOCUMENT.REVISION,  \n");
+        sql.append(" DMA.ACTION_DATE  \n");
+        sql.append(" FROM DM_DOCUMENT  \n");
+           sql.append(" LEFT JOIN DM_AGING DMA ON DM_DOCUMENT.DMSN = DMA.DMSN  \n");
+               sql.append(" AND DM_DOCUMENT.BUSINESS_UNIT = DMA.BUSINESS_UNIT  \n");
+               sql.append(" AND DMA.ACTION_DATE = ( SELECT MAX(B.ACTION_DATE) FROM DM_AGING B  \n");
+                           sql.append(" WHERE DMA.DMSN = B.DMSN AND DMA.BUSINESS_UNIT = B.BUSINESS_UNIT )  \n");
+        sql.append(" WHERE DM_DOCUMENT.DM_STATUS = :dmStatus AND DM_DOCUMENT.BUSINESS_UNIT = :businessUnit  \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("dmStatus", dmStatus);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> queryList = query.list();
+        List<ProcessAgentEscalationDmDTO> response = new ArrayList<>();
+        queryList.forEach((element) -> {
+            ProcessAgentEscalationDmDTO record = new ProcessAgentEscalationDmDTO(element);
+            response.add(record);
+        });
+        return response;
+    }
+    
+    public Boolean saveOrUpdateDmDocumentRecord(DmDocument dmDocument) throws Exception {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        try (Session session = sessionFactory.openSession()) {
+            if(dmDocument.getDmsn() == 0){
+                dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
+            }
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(dmDocument);
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties(docHist, dmDocument);
+            session.save(docHist);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return isSuccess;
+    }
 }

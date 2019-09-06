@@ -1,4 +1,4 @@
-// LINT_TAG D6B544177FFFAE62002BA3538FC2A34AD2839F3763A33483060F2BEE938C68E5
+// LINT_TAG 854550AAC4B3E01747A1AEE73E61C37B1E2616DA23E16FDB23A148CB28ABDA2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,7 +147,7 @@ public class ConfigurationService {
             if (isCapabilityCodeUsed)//if code is in use, send error that code is active                
             {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate capability code already active in the database.");
+                response.setMessage("CAPABILITY_CODE_DUPLICATE");
                 return response;
             } else if (wasBusinessCapabilityCreated) {//reaches if all are inactive, but code was created before by this business unit
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -165,6 +165,9 @@ public class ConfigurationService {
 
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
+        if(isSuccess){
+            response.setSrpCodeStatus(processCapabilityDAO.getCapabilityCode(capabilityCode.getStatusCode(), capabilityCode.getBusinessUnit()));
+        }
         return response;
     }
 
@@ -187,7 +190,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Capability code not found for current unit");
+        response.setMessage("CAPABILITY_CODE_NOT_FOUND");
         return response;
     }
 
@@ -204,7 +207,7 @@ public class ConfigurationService {
                 capabilityCode.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("CAPABILITY_CODE_BEING_USED");
                 return response;
             }
         } else {
@@ -216,6 +219,9 @@ public class ConfigurationService {
         capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
+        if(isSuccess && !request.isDoDeleteCode()){
+            response.setSrpCodeStatus(processCapabilityDAO.getCapabilityCode(capabilityCode.getStatusCode(), capabilityCode.getBusinessUnit()));
+        }
         return response;
     }
 
@@ -229,7 +235,7 @@ public class ConfigurationService {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
 
-        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A");
+        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
 
         return supplierTypeResponse;
@@ -269,7 +275,7 @@ public class ConfigurationService {
             }
             if (isSupplierTypeUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate Supplier Type already exists in the database.");
+                response.setMessage("DUPLICATE_SUPPLIER_TYPE");
                 return response;
             } else if (wasSupplierTypeCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -287,6 +293,7 @@ public class ConfigurationService {
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrVendorType(supplierTypeDAO.getSupplierType(srVendorType.getVendorType(), srVendorType.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -305,7 +312,7 @@ public class ConfigurationService {
                 srVendorTypeObj.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Supplier Type is being used. You can not delete it.");
+                response.setMessage("SUPPLIER_IS_BEING_USED");
                 return response;
             }
         } else {
@@ -319,6 +326,7 @@ public class ConfigurationService {
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorTypeObj);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrVendorType(supplierTypeDAO.getSupplierType(srVendorTypeObj.getVendorType(), srVendorTypeObj.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -343,7 +351,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Supplier Type not found for current unit");
+        response.setMessage("SUPPLIER_NOT_FOUND");
         return response;
     }
 
@@ -356,7 +364,7 @@ public class ConfigurationService {
         }else{
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, "A");
+        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
         return surveyApprovalResponse;
@@ -394,7 +402,7 @@ public class ConfigurationService {
             }
             if (isSurveyApprovalUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate survey approval class already exists in the database.");
+                response.setMessage("DUPLICATE_SURVEY_APPROVAL");
                 return response;
             } else if (wasSurveyApprovalCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -413,6 +421,7 @@ public class ConfigurationService {
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setgAppClass(gApprovalClassDAO.getSurveyApprovalClass(gAppClass.getAppClass(), gAppClass.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -436,7 +445,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Survey not found for current unit");
+        response.setMessage("SURVEY_NOT_FOUND");
         return response;
     }
 
@@ -451,7 +460,7 @@ public class ConfigurationService {
                 gAppClass.setRStatus("I");
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Survey Approval Class code is being used. You can not delete it.");
+                response.setMessage("SURVEY_IS_IN_USE");
                 return response;
             }
         } else {
@@ -465,6 +474,7 @@ public class ConfigurationService {
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setgAppClass(gApprovalClassDAO.getSurveyApprovalClass(gAppClass.getAppClass(), gAppClass.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -480,7 +490,7 @@ public class ConfigurationService {
         }else{
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, "A");
+        tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, request.getrStatus(), request.getCode(), request.getCodeDesc());
         srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
 
         return srQICCodeListResponse;
@@ -516,7 +526,7 @@ public class ConfigurationService {
             if (isQIndicatorUsed)//if code is in use, send error that code is active
             {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate QIC Code already exists in the database.");
+                response.setMessage("DUPLICATE_QIC_CODE");
                 return response;
             } else if (wasBusinessQIndicatorCreated)//reaches if all are inactive, but code was created before
             {
@@ -536,6 +546,7 @@ public class ConfigurationService {
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCodes);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrQICCodes(srQICCodesDAO.getSrQICCode(srQICCodes.getQicCode(), srQICCodes.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }
@@ -560,7 +571,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Qualitiative Indicator code not found for current unit");
+        response.setMessage("QIC_NOT_FOUND");
         return response;
     }
 
@@ -569,7 +580,7 @@ public class ConfigurationService {
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), request.getBusinessUnit());
         if ( srQICCode == null ) {
             response.setIsSuccess(false);
-            response.setMessage("QIC code not found for updateRelation.");
+            response.setMessage("QIC_NOT_FOUND_FOR_RELATION");
             return response;
         }
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
@@ -581,12 +592,12 @@ public class ConfigurationService {
                     srQICCode.setrStatus("I");
                 } else {
                     response.setIsSuccess(false);
-                    response.setMessage("QIC code is being used by a SR Category. You can not delete it.");
+                    response.setMessage("QIC_IS_USED_BY_SR");
                     return response;
                 }
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("QIC code is being used by a supplier. You can not delete it.");
+                response.setMessage("QIC_IS_USED_BY_SUPPLIER");
                 return response;
             }
         } else {
@@ -600,6 +611,7 @@ public class ConfigurationService {
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCode);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
+            response.setSrQICCodes(srQICCodesDAO.getSrQICCode(srQICCode.getQicCode(), srQICCode.getBusinessUnit()));
         } else {
             response.setMessage("Update was unsuccessful");
         }

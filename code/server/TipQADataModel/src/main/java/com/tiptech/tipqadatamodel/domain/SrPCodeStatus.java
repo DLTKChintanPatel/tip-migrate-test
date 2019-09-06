@@ -1,7 +1,8 @@
-// LINT_TAG 438EF4643E3FBC8E5DC3F7B3D80B509B53516FCA8F7A5E16DE19B47A23AF2E04
+// LINT_TAG BAB4EE432A3FF72DED782C901447E771813521AFDFB03E8A7B2CEFCBA7FA0710
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -20,6 +21,7 @@ public class SrPCodeStatus  extends DomainBase {
     private String statusCode;
     private String statusDesc;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
     @JsonSerialize(using=JsonDateSerializer.class)

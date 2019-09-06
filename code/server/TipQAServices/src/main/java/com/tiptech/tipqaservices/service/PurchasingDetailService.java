@@ -1,4 +1,4 @@
-// LINT_TAG 114B92BDD330187181C1AD1F8C30677D1007CD77649F665A2377CF81DB0602D7
+// LINT_TAG 6DA0C6C436F70D4B70591AB0FC50A6C48E17CABE1A397633460A42B1B271637D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,27 @@ public class PurchasingDetailService {
         return(response);
     }
 
+    public PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
+        PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
+        List<PurchasingDetailUpdatePo> poLineRecords = request.getPurchasingDetailRecords();
+        List<PurchasingDetailListResponseDTO> poLineItemList = new ArrayList<>();
+        for (PurchasingDetailUpdatePo poLine: poLineRecords) {
+            PurchasingDetailListResponseDTO dto = new PurchasingDetailListResponseDTO();
+            RiPoLineItem poDb = purchasingDetailDao.reprocessPoLineItem(poLine, request.getLoginId());
+            dto.setPoNumber(poDb.getPoNumber());
+            dto.setPoLine(poDb.getPoLine());
+            dto.setReleaseNumber(poDb.getReleaseNum());
+            dto.setRevision(poDb.getRevision());
+            dto.setBusinessUnit(poDb.getBusinessUnit());
+            dto.setWhoModified(poDb.getWhoModified());
+            dto.setDateModified(poDb.getDateModified());
+            dto.setTransactionStatus(poDb.getTranstat());
+            poLineItemList.add(dto);
+        }
+        response.setPurchasingDetailList(poLineItemList);
+        return response;
+    }
+    
     public PurchasingDetailMassUpdateResponseDTO processPurchasingDetailMassUpdate(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
         PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
 

@@ -1,4 +1,4 @@
-// LINT_TAG 11DB803C9BF167DA142D65D542F9ABA3207A1F926619DD16E7043C54C38D0D1A
+// LINT_TAG 47B66D00BDBA791DA30D6FA304DEEDB9A3EFB4EB9A34EC120A031B5E14011E62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -639,6 +639,13 @@ public class LookupService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(req.getBusinessUnit());
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
+        response.setLoginIdList(loginIdList);
+        return response;
+    }
+    
+    public FindFormLoginIdResponseDTO getLoginIdDetailList(List<String> loginids) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
         response.setLoginIdList(loginIdList);
         return response;
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 758AC8D18B1EDA1106CC98CF1B81D922F7C021257745A5017CD30BCB8107D48D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +71,9 @@ public class TipQALicense {
 
     @JsonProperty("SFE")
     public boolean sfe;
+    
+    @JsonProperty("TCM")
+    public boolean tcm;
 
     @JsonProperty("SN")
     public boolean sn;

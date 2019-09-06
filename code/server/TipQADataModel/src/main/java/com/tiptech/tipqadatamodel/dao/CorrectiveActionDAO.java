@@ -1,4 +1,4 @@
-// LINT_TAG 6B77B3F7B194799D4CBED41A1C3C406135456A73AE2FC2D13B378E917C2409B7
+// LINT_TAG 768ECD2311442F8D74A64C9854E05C30A8527F4C033869F6909349FCB4AE576B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3100,5 +3101,51 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+    
+    public List<ProcessAgentEscalationCaDTO> getCorrectList(String caStatus, String businessUnit){
+        StringBuilder sql = new StringBuilder(3000);
+        sql.append(" SELECT CORRECT.CORRECT_PK, \n");
+        sql.append(" CORRECT.CASN, \n");
+        sql.append(" CORRECT.CA_STATUS, \n");
+        sql.append(" CORRECT.CA_TYPE, \n");
+        sql.append(" CORRECT.CANUMBER, \n");
+        sql.append(" CORRECT.CA_WHO_RESP, \n");
+        sql.append(" CORRECT.WHO_MODIFIED, \n");
+        sql.append(" CORRECT.DATE_MODIFIED, \n");
+        sql.append(" CORRECT.NEXT_ESC_DATE,  \n");
+        sql.append(" CORRECT.LAST_ESC_LOGINID,  \n");
+        sql.append(" CORRECT.BUSINESS_UNIT, \n");
+        sql.append(" CORRECT.REVISION, \n");
+        sql.append(" CAA.ACTION_DATE \n");
+        sql.append(" FROM CORRECT \n");
+        sql.append("    LEFT JOIN CA_AGING CAA ON CORRECT.CASN = CAA.CASN \n");
+        sql.append("        AND CORRECT.BUSINESS_UNIT = CAA.BUSINESS_UNIT \n");
+        sql.append("        AND CAA.ACTION_DATE = ( SELECT MAX(B.ACTION_DATE) FROM CA_AGING B \n");
+        sql.append("                    WHERE CAA.CASN = B.CASN AND CAA.BUSINESS_UNIT = B.BUSINESS_UNIT ) \n");
+        sql.append(" WHERE CORRECT.CA_STATUS = :caStatus AND CORRECT.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("caStatus", caStatus);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> queryList = query.list();
+        List<ProcessAgentEscalationCaDTO> response = new ArrayList<>();
+        queryList.forEach((element) -> {
+            ProcessAgentEscalationCaDTO record = new ProcessAgentEscalationCaDTO(element);
+            response.add(record);
+        });
+        return response;
+    }
+    
+    public Correct getCaEscalationRecord(String canumber, String caStatus, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "canumber", canumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caStatus", caStatus));
+        Correct response = querySingle(Correct.class, conditions);
+        return response;
     }
 }
