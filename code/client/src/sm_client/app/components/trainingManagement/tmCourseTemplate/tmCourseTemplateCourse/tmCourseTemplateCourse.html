@@ -91,9 +91,12 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-md-8 has-feedback">
                         <label>{{vm.vari[0].INSTRUCTOR_ID}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.instructorId"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
+                        <input type="text" id="instructorId" class="form-control" ng-model="vm.domain.currentSelectedRecord.instructorId"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
+                        <span ng-click="!vm.domain.isScreenReadOnly &&  vm.domain.currentSelectedRecord.rstatus == 'A' && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row">
@@ -240,3 +243,4 @@
 </div>
 
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
