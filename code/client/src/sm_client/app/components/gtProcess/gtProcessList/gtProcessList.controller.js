@@ -166,7 +166,7 @@ class GtProcessListController extends GtProcessController {
             let grid = getGridInstance( this.gtProcessGridContainer );
             grid.beginUpdate();
             grid.columnOption( "pmType", "visible", false);
-            grid.columnOption( "crCommRefNum", "visible", false);
+            grid.columnOption( "commRefNum", "visible", false);
             grid.columnOption( "pmDueDate", "visible", false);
             grid.columnOption( "nextPmDate", "visible", false);
             grid.columnOption( "crCalDueDate", "visible", true);
@@ -199,7 +199,7 @@ class GtProcessListController extends GtProcessController {
             let grid = getGridInstance( this.gtProcessGridContainer );
             grid.beginUpdate();
             grid.columnOption( "pmType", "visible", true);
-            grid.columnOption( "crCommRefNum", "visible", true);
+            grid.columnOption( "commRefNum", "visible", true);
             grid.columnOption( "pmDueDate", "visible", true);
             grid.columnOption( "nextPmDate", "visible", true);
             grid.columnOption( "crCalDueDate", "visible", false);
