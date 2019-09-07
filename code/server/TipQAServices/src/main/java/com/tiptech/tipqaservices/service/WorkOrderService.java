@@ -1,4 +1,4 @@
-// LINT_TAG FAE48ACB6636E218E605BA48A4E3D2D2E16EBE2CC879142D23D413DA8B1B7C86
+// LINT_TAG E7D0A3134A24F81D2F892C6D89D32F7DF2B92C309AFDBA97B5020A91602D66F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,7 +402,7 @@ public class WorkOrderService {
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
 
-        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList);
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, req.isIgnoreWildCard());
 
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
@@ -733,7 +733,7 @@ public class WorkOrderService {
         List<JasperPrint> reportList = new ArrayList();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList);
+        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, true);
 
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());

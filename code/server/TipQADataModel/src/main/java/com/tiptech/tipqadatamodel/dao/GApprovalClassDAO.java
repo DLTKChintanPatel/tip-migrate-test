@@ -1,4 +1,4 @@
-// LINT_TAG 560A6AADBE22D1A0105810874CD1643B33BC66DAE540CE207DB2D34F6B354035
+// LINT_TAG E0B57DE31624FEB5B7A1B7961FA1A4E530BF156DB67B2B0CD16C9C0ACA09CD76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ public class GApprovalClassDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
             cr.add(Restrictions.eq("RStatus", "A"));
+        } else if (StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
         }
         if(!StringHelper.isNullorEmpty(appClass)){
             if(appClass.contains("%") || appClass.contains("_")){
