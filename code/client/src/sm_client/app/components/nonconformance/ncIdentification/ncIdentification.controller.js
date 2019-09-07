@@ -1,4 +1,4 @@
-// LINT_TAG 8BEC982B3C9DA8C1ADE5BAF113F072E0A6E1E6AACF21AAD0A40DA7F68C572D0B
+// LINT_TAG 60D0693DE57DFACA1904BE7EC62AD5CB5BEF07B6F8456639550C463C1614435F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1749,7 +1749,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     enableDisableFields() {
-        let lotQtyReadonly = (this.ncType.lockNcLotQty == 'T' && !this.domain.isNcCreating) || (this.ncType.lockNcLotQty == 'T' && this.isFromNcUIConfig) ? 'T' : 'F';
+        let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
 
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");

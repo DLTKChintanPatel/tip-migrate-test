@@ -2,7 +2,10 @@
     <div class="white-bk">
         <div class="row">
             <div class="pull-right">
-                <div class="col-md-10">
+                <div class="col-md-12">
+                <label>
+                    <div dx-check-box='{value: false, text: vm.vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}' ng-model="vm.record.printOneReportForEachSerial" class="dx-check-box-font-fix"></div>
+                </label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.processReport()">{{ vm.vari[0].OK }}</button>
                 </div>
             </div>
@@ -81,14 +84,14 @@
         
     </div>
     <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal" id="warningMessWoTraveller" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

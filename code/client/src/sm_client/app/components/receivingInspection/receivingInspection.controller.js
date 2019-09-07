@@ -1,4 +1,4 @@
-// LINT_TAG 953E531F821D9AB7C7BD3A61B18FDC53AA59EAAFD0BBA04FDB43A1BD1A3053FD
+// LINT_TAG 72BF8BA5216E937BC6E329D051225A9A66E8C3CDBC1857F13D97643D5CD6F91D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -170,6 +170,8 @@ class ReceivingInspectionController extends ComponentController {
                     }
                 }
             });
+        } else {
+            return this.$q.resolve([]);
         }
     }
 

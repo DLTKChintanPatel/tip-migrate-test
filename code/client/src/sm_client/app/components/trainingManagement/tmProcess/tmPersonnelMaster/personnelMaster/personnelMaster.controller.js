@@ -88,7 +88,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     convertDate(record) {
         this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        this.record.dateModified = this.frmtDateToDate( record.dateModified );
+
     }
 
     valChanged () {

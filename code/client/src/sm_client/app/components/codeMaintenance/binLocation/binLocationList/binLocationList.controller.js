@@ -1,13 +1,13 @@
-// LINT_TAG 74549A440479DBD55D1354FE52E19066B8E590A1471C0AB4DF3F19DDDA5F806F
+// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
 'use strict';
 import $log from 'hlog';
-import BinLocationController from '../binLocation.controller'
+import BinLocationController from '../binLocation.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class BinLocationListController extends BinLocationController {
     constructor(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
-        super(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope)
+        super(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class BinLocationListController extends BinLocationController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class BinLocationListController extends BinLocationController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class BinLocationListController extends BinLocationController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class BinLocationListController extends BinLocationController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,27 +80,26 @@ class BinLocationListController extends BinLocationController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'binLocationCode',
-               caption: lang.BIN_LOCATION
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'binLocationCodeDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'binLocationCode',
+                "caption":   lang.BIN_LOCATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'binLocationCodeDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default BinLocationListController;

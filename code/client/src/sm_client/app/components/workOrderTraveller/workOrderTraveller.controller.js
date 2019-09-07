@@ -1,4 +1,4 @@
-// LINT_TAG F5E2EDB78B02A204CF626F5E0B7AC82EF92FEA407FF4EF8ABD9341DFDBDB7D54
+// LINT_TAG 4740B546A51FA7D0A1E48AD57EA98648DE84ED717D6B04E2BC7FB2A12F8590F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,8 +18,9 @@ class workOrderTravellerController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.record.dateCreatedFrom = null;
         this.record.dateCreatedTo = null;
+        this.record.printOneReportForEachSerial = false;
         this.activate();
-
+        this.scope = $scope;
         $scope.$on('tip:logout', (event) => {
             $log.info("transfer tip:logout");
             this.removeOrAddListeners(false);
@@ -88,11 +89,38 @@ class workOrderTravellerController extends ComponentController {
         }
     }
 
-    processReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+    async processReport() {
+        if (await this.validateData()) {
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild( form );
+            return;
+        } else {
+            setTimeout(() => {
+                this.scope.$apply();
+            });
+        }
+    }
+
+    async validateData() {
+        if (this.record.serialNmber && !this.record.workOrder) {
+            this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED; 
+            angular.element('#warningMessWoTraveller').modal('show');
+            return false;
+        }
+        let params = this.prepParamsForReport();
+        params.ignoreWildCard = true;
+        let data = await this.dataService.getWOQueryResult( params );
+        if ( data ) {
+            $log.info( "getWOQueryResult: ", data );
+            if ( data.data.workOrderQueryResult.length == 0 ) {
+                this.warningMessage = this.vari[0].TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA;
+                angular.element( '#warningMessWoTraveller' ).modal( 'show' );
+                return false;
+            } else {
+                return true;
+            }
+        }
     }
 
     constructDownloadForm () {
@@ -133,6 +161,7 @@ class workOrderTravellerController extends ComponentController {
         params.partRevision = this.record.partRevision ? this.record.partRevision : "";
         params.project = this.record.project ? this.record.project : "";
         params.jobdate = this.record.jobdate ? this.record.jobdate : "";
+        params.printOneReportForEachSerial = this.record.printOneReportForEachSerial ? this.record.printOneReportForEachSerial : false;
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
         params.woRoutingTemplate = this.record.woRoutingTemplate ? this.record.woRoutingTemplate : "";

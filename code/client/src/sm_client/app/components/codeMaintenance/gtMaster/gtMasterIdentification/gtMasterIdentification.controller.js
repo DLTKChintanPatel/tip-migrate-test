@@ -44,7 +44,8 @@ class GTMasterIdentificationController extends GTMasterController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
             self.populateCodes();
-            self.updateViews(self);
+            self.formatDate(self);
+            self.loadUILayout(self);
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
@@ -594,7 +595,7 @@ class GTMasterIdentificationController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

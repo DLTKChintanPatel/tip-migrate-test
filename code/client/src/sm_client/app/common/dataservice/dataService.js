@@ -1,4 +1,4 @@
-// LINT_TAG 61577602BCE47C55D1B60BAB94DB97248D8BF79F15A2662FB44F85484FB2C73C
+// LINT_TAG C3A9D2C0BE9D2BF5C4F08D824D75D3BACD7628FB47F2960FB6BC328F9F81B871
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1773,6 +1773,10 @@ class DataService {
 
     createCapability(params) {
         return this.doPut('configuration/capability/create', params);
+    }
+
+    getCapabilityCodeList(params) {
+        return this.doPut('cm/getCapabilityCodeList', params);
     }
 
     updateCapability(params) {

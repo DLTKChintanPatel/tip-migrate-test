@@ -1,4 +1,4 @@
-// LINT_TAG ECC0C7A6CD8432CB3C2F09D52989EC55F8400F84B0D570B7A1D9C69E74A2B2CC
+// LINT_TAG BF021CED4AE601A3BD9C170A7AC2CAC174D7C197F6972CD82F66D4657496D05E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -68,6 +68,20 @@ class GtProcessCaliResultsController extends GtResultController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+        } );
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "gtProcessCaliResults tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 
@@ -287,9 +301,9 @@ class GtProcessCaliResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -775,14 +789,14 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    // handleFailedValidation(message, warningLangValue) {
-    //     let failedValueString = message.split("=")[1];
-    //     let errorMessage = "";
-    //     errorMessage = warningLangValue;
-    //     errorMessage = errorMessage.replace("%1%", failedValueString);
-    //     this.warningMessage = errorMessage;
-    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    // }
+    handleFailedValidation(message, warningLangValue) {
+        let failedValueString = message.split("=")[1];
+        let errorMessage = "";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        this.warningMessage = errorMessage;
+        angular.element("#gtCalibResultsWarningModal").modal("show");
+    }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
@@ -1283,6 +1297,60 @@ class GtProcessCaliResultsController extends GtResultController {
             "showImage":    true,
             "businessUnit": this.domain.gtSelectRow.businessUnit,
         };
+        return params;
+    }
+
+    printLabel () {
+        if (this.validateRequestData()) {
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.domain.gtSelectRow.gtsn || !this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/getLabel";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {};
+        params.gtsn = this.domain.gtSelectRow.gtsn;
+        params.businessUnit = this.userData.businessUnit;
         return params;
     }
 }

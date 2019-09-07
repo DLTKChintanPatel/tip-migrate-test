@@ -62,6 +62,7 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
         self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
         self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
+        self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
         self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
         self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
         self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
@@ -217,7 +218,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "calStatus",
+                "id":                      "commRefNum",
                 "elementType":             "input",
                 "displayLabelID":          "PROCEDURE_CODE",
                 "isVisible":               true,
@@ -225,7 +226,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.gtProcessIdent",
-                "bindValue":               "calStatus",
+                "bindValue":               "commRefNum",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

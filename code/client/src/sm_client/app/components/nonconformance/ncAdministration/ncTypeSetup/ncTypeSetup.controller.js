@@ -1,4 +1,4 @@
-// LINT_TAG 92F4FBDBECB1A93AE99BCB4E92DC5D06D28E021A46E65F106BE121FBF7DBC813
+// LINT_TAG 9CDF9296D558C15008ED5213F02266A579C689BC4AF996E9B105B812E66F8B9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,9 +77,9 @@ class NcTypeSetupController extends ComponentController {
             ncTypeReq.useEmailForNc = this.domain.ncType.useEmailForNc;
 
             for (var prop in this.domain.ncType) {
-                if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
-                    ncTypeReq[prop] = this.domain.ncType[prop];
-                }
+                //if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
+                ncTypeReq[prop] = this.domain.ncType[prop];
+                // }
             }
         }
 

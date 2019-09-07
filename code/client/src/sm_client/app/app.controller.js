@@ -1,4 +1,4 @@
-// LINT_TAG BB866E36939DD173A581B947D333A34BB83F68AAB666F19C1B70D3C6A3C4D96B
+// LINT_TAG BF1CCC936AE251BF536CF51ED088E200C9CFBDD07B2FAC2C35B168A5794729FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2785,18 +2785,18 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrPCodeStatus467'),
                                         "name":       lang.CAPABILITY_CODE,
-                                        "url":        "app.codemaintenance.capabilitycode",
+                                        "url":        "app.codemaintenance.capabilitycode.capabilitycodequery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrPCodeStatus467 ? this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType : "N"
                                     },
                                     {
                                         "isVisible": true, //(!this.userData.restrictSupplier), //TODO: need to update
                                         "name":      lang.QUALITATIVE_INDICATOR,
-                                        "url":       "app.codemaintenance.qualitativeindicator",
+                                        "url":       "app.codemaintenance.qualitativeindicator.qualitativeindicatorquery",
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrVendorType467'),
                                         "name":       lang.SUPPLIER_TYPE,
-                                        "url":        "app.codemaintenance.suppliertype",
+                                        "url":        "app.codemaintenance.suppliertype.suppliertypequery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrVendorType467 ? this.userData.menuAccessMap.SRfrmSrVendorType467.accessType : "N"
                                     },
                                     {
@@ -2808,7 +2808,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmGApprClass467'),
                                         "name":       lang.SURVEY_APPROVAL_CLASS,
-                                        "url":        "app.codemaintenance.surveyapproval",
+                                        "url":        "app.codemaintenance.surveyapproval.surveyapprovalquery",
                                         "accessType": this.userData.menuAccessMap.SRfrmGApprClass467 ? this.userData.menuAccessMap.SRfrmGApprClass467.accessType : "N"
                                     }
 
@@ -3451,14 +3451,10 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.REPORTS
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
+                        "menuName": lang.GENERAL,
                         "ul":       [
                             {
-                                "name": lang.GENERAL,
-                                "li":   [ {
+                                "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
                                     "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
@@ -3477,8 +3473,7 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.LOGGED_IN_USERS,
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
-                                    /*TODO: Add menuAccessMap*/
-                                    "isVisible":  true,
+                                    "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
                                     "accessType": "V"
                                 },
                                 {
@@ -3500,10 +3495,15 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
                                 }
                                 ]
-                            },
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.CODE_MAINTENANCE,
+                        "ul":       [
                             {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+
+                                "li": [
                                     {
                                         "isVisible":  this.userCanViewPage('ACfrmGApprGroups330'),
                                         "name":       lang.APPROVAL_GROUP,
@@ -3572,7 +3572,8 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
                                     },
                                 ]
-                            } ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP,
@@ -4295,6 +4296,8 @@ class AppController extends ComponentController {
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
+            this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
+            this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom);
             this.updatePwAdminForGt();
@@ -4363,7 +4366,7 @@ class AppController extends ComponentController {
         var moduleEnabled = this.userData.clientModuleList.filter(obj => {
             return (obj.name === moduleName && obj.enabled);
         });
-        return moduleEnabled;
+        return moduleEnabled.length > 0;
     }
 
     checkMotd(toState, fromState) {

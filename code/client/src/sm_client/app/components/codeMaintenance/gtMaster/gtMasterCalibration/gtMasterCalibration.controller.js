@@ -141,6 +141,9 @@ class GTMasterCalibrationController extends GTMasterController {
         this.populateCodes();
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
+        setTimeout(() => {
+            this.scope.$apply();
+        });
     }
 
     cancelData() {
@@ -294,7 +297,7 @@ class GTMasterCalibrationController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

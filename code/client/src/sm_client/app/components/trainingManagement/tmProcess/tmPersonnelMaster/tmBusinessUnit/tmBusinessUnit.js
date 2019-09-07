@@ -5,22 +5,24 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import tmBusinessUnitComponent from './tmBusinessUnit.component';
 import tmBusinessUnitService from './tmBusinessUnit.svc';
-// import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
+import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
+
 
 let tmBusinessUnit = angular.module('tmBusinessUnit', [
-    'ui.router','dx','ngSanitize','app.common', 'grid', 
-    // loginIdFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    locationFindForm.name, supplierFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.trainingmanagement.tmpersonnelmaster.tmbusinessunit', {
-                url: '/tmbusinessunit',
-                template: '<tmbusinessunit></tmbusinessunit>'
+                "url":      '/tmbusinessunit',
+                "template": '<tmbusinessunit></tmbusinessunit>'
             });
     })
-.directive('tmbusinessunit', tmBusinessUnitComponent)
-.factory('tmBusinessUnitService', tmBusinessUnitService.factory);
+    .directive('tmbusinessunit', tmBusinessUnitComponent)
+    .factory('tmBusinessUnitService', tmBusinessUnitService.factory);
 
 export default tmBusinessUnit;

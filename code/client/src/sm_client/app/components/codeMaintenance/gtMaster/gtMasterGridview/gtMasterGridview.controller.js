@@ -1,4 +1,4 @@
-// LINT_TAG 5FE6F62E60EF27D3DF89AAB2D29CF23FCC339EA08B411619421FD8955C8A1219
+// LINT_TAG 290F5ED15F5C455F1B0D7D0BC8D429AFA5F6AE4E9CA1D2C7141B0DEA209802BF
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -72,14 +72,17 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
@@ -96,6 +99,7 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
+                self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 self.navToListTab();
             } else {
                 // let params={

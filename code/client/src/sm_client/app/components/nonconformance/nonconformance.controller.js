@@ -1,4 +1,4 @@
-// LINT_TAG 1BAF1321D8403A189FB3CF79BC1A28033881107E51187D4680FF0631AB0C8B26
+// LINT_TAG D697C6C15BAB7D8121DCFA607F487C33548CDFA468CA55ECF168819116BAA45C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -998,7 +998,7 @@ class NonconformanceController extends ComponentController {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-            if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
+            if (this.userData.restrictSupplier && (!this.defaultContacts || this.defaultContacts.length == 0)) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {

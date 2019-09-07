@@ -1,4 +1,4 @@
-// LINT_TAG EE8829AE2FD2AE3F8D0D84B82183D3DF936F63F0815D714FD1C30EE6A8255D7
+// LINT_TAG B7A828E4691C463AB12A4B7C2A326E9EC8B13A0A9205AC5D18F7A19E781A4592
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -34,8 +34,10 @@ class GtMasterViewTransactionController extends GTMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.viewTransactionListGridData.length > 0) {
                 if (keys.length == 0 && self.currentSelectedRecord == null) {

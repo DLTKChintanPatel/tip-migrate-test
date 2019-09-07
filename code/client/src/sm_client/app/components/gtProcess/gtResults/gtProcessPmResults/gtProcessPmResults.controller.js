@@ -1,4 +1,4 @@
-// LINT_TAG C9C6AD8AD1507037A32850DA6026AFFE94CE28E6A8FDE1C14721251C1DF0163C
+// LINT_TAG 1A81750E40FCE91E59B9BF3F6A044025AB1900D7CC2EF6F01A347CA072027495
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -76,6 +76,20 @@ class GtProcessPmResultsController extends GtResultController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+        } );
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "gtProcessPmResults tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 
@@ -307,9 +321,9 @@ class GtProcessPmResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -798,14 +812,14 @@ class GtProcessPmResultsController extends GtResultController {
         }
     }
 
-    // handleFailedValidation(message, warningLangValue) {
-    //     let failedValueString = message.split("=")[1];
-    //     let errorMessage = "";
-    //     errorMessage = warningLangValue;
-    //     errorMessage = errorMessage.replace("%1%", failedValueString);
-    //     this.warningMessage = errorMessage;
-    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    // }
+    handleFailedValidation(message, warningLangValue) {
+        let failedValueString = message.split("=")[1];
+        let errorMessage = "";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        this.warningMessage = errorMessage;
+        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
@@ -1219,9 +1233,9 @@ class GtProcessPmResultsController extends GtResultController {
             "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
         };
         return gridConfig;
     }
