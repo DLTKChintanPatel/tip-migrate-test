@@ -17,14 +17,18 @@ import businessUnitModuleIntegration from './businessUnitModuleIntegration/busin
 import businessUnitEmailIntegration from './businessUnitEmailIntegration/businessUnitEmailIntegration';
 import businessUnitPoDetail from './businessUnitPoDetail/businessUnitPoDetail';
 import businessUnitRiRoutings from './businessUnitRiRoutings/businessUnitRiRoutings';
+import businessUnitSrMonthlyResult from './businessUnitSrMonthlyResult/businessUnitSrMonthlyResult';
+import businessUnitDpmResults from './businessUnitDpmResults/businessUnitDpmResults';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
     'ui.router',
     'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform',
     businessUnitModuleIntegration.name,
     businessUnitEmailIntegration.name,
-    businessUnitPoDetail.name,
+    businessUnitSrMonthlyResult.name,
     businessUnitRiRoutings.name,
+    businessUnitDpmResults.name,
+    businessUnitPoDetail.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
