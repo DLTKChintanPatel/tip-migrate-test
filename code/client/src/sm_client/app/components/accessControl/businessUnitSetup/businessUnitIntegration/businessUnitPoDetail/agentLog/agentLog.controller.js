@@ -1,16 +1,17 @@
-// LINT_TAG 2D59B0260AEC54E8210D91B73BE9DFA164A9065CA9FAF4D6ED59CE7C5F53B427
+// LINT_TAG F92F483E0577C90AD2C9B2AFA53D4A1268A26CB5729F5DAF64744BEE9F5FE78A
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
 import GridController from '../../../../../grid/grid.controller';
-import lodash from 'lodash';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring
-} from '../../../../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
+
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'PODETAIL';
+const AGENT_STATUS_OPTIONS = {
+    "ACTIVE":  'Active',
+    "STOPPED": 'Stopped'
+};
+
 class agentLogController extends businessUnitPoDetail {
     constructor(poDetailAgentLogService, dataService, $state, businessUnitPoDetailDomain, businessUnitSetupDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('agentLog', dataService, businessUnitPoDetailDomain, businessUnitSetupDomain, poDetailAgentLogService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -26,6 +27,7 @@ class agentLogController extends businessUnitPoDetail {
         $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
             this.getAgentLog();
         });
+        this.getAgentLog();
     }
 
     getGridConfigs(self) {
@@ -65,7 +67,7 @@ class agentLogController extends businessUnitPoDetail {
             return;
         }
         let params = {
-            "businessUnit": lodash.get(this.businessSetupDomain, 'currentBuRecord.businessUnit', ''),
+            "businessUnit": this.userData.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "processType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE
@@ -78,26 +80,70 @@ class agentLogController extends businessUnitPoDetail {
             }
         });
     }
+    changeStatus() {
+        const agent = this.domain.agentData;
 
+        let params = {
+            "agentStatusPk":    agent.agentStatusPk,
+            "scheduleInterval": agent.agentOptions.poDetailOptionsData.ScheduleInterval,
+            "scheduleType":     agent.agentOptions.poDetailOptionsData.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
+        };
+
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.agentData.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
+                    this.getResults();
+                }
+            });
+    }
     triggerRunOnce() {
-        //return; // TODO: will remove this line after server side implementation completed
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params = {
-                "mrpType":      this.domain.agentData.mrpType,
-                "agentType":    this.domain.agentData.agentType,
-                "businessUnit": this.domain.agentData.businessUnit
+                "mrpType":       this.domain.agentData.mrpType,
+                "agentType":     this.domain.agentData.agentType,
+                "businessUnit":  this.domain.agentData.businessUnit,
+                "interfaceType": this.domain.agentData.interfaceType,
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    if (data.messageType == 'ERROR' && data.message) {
-                        // this.showWarningMessage(data2.message);
-                    } else {
-                        //todo: update log
-                    }
-                    this.getAgentLog();
+                    this.showWarningMessage(data.message);
+                    this.domain.agentData.agentStatus = 'RunOnce';
                 });
         }
+    }
+
+    refreshLogs() {
+        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
+            return o.agentLogDetailId;
+        }));
+
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "serviceType":   this.domain.agentData.mrpType,
+            "processType":   this.domain.agentData.interfaceType,
+            "agentType":     this.domain.agentData.agentType,
+            "agentStatusPk": this.domain.agentData.agentStatusPk,
+            "lastLogId":     lastLogId
+        };
+
+        this.dataService.getAgentLogUpdates(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
+                    this.domain.agentData = data.agentInfoList[0];
+                }
+            });
     }
 }
 

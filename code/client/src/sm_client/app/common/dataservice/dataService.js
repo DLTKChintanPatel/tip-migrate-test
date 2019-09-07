@@ -1,4 +1,4 @@
-// LINT_TAG C0CC77930FAC417F8CD567D505AF130805271C62CE47B58114B8E469C6A217A6
+// LINT_TAG 61577602BCE47C55D1B60BAB94DB97248D8BF79F15A2662FB44F85484FB2C73C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7849,6 +7849,10 @@ class DataService {
 
     getAgentLogUpdates(params) {
         return this.doPut("interface/getAgentLogUpdate", params);
+    }
+
+    reprocessPoLineItemRecords(params) {
+        return this.doPut("SupplierManagement/reprocessPoLineItemRecords", params);
     }
 
     static factory($q, $http, restService) {
