@@ -1,9 +1,13 @@
-// LINT_TAG DA59B2FE559C6288902B4F2815B58EE8972013FF02DB93DEE7A277C6045858
+// LINT_TAG 413C35452C88B4FF53D5F38306B75ED85F22EC69A609799D2A1C5CCC2A0DED40
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
+import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
+import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
+import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -70,17 +74,67 @@ public class AgentLogPurgeExecutor implements Runnable {
         }
         
         for (AgentInfoDTO agent : agents) {
-            InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+            Long noOfDaysToPurgeLog = getNoOfDaysToPurgeLog(agent);
             
             try {
                 Date currentDate =  dateUtils.getCurrentDBDate();
-                long daysToPurge = Objects.isNull(agentOptions.noOfDaysToPurgeLog) ? 90 : agentOptions.noOfDaysToPurgeLog;
-                Date removeBeforeDate = new Date(currentDate.getTime() - daysToPurge * DAY_IN_MS);
+                Date removeBeforeDate = new Date(currentDate.getTime() - noOfDaysToPurgeLog * DAY_IN_MS);
                 agentLogDAO.deleteAgentLogFromDate(agent.getBusinessUnit(), agent.getMrpType(), 
                         agent.getInterfaceType(), agent.getAgentType(), removeBeforeDate);
             } catch (Exception ex) {
                 logger.error(String.format("%s: %s", AgentLogPurgeExecutor.class.getName(), ex));
             }
         }
+    }   
+    
+    public static Long getNoOfDaysToPurgeLog (AgentInfoDTO agent){
+        Long noOfDaysToPurgeLog = null;
+        String serviceType = agent.getMrpType();
+        String agentType = agent.getAgentType();
+        switch (serviceType){
+            case "CRONS" :
+                switch(agentType){
+                    case "RIROUTINGS":
+                        TRIRoutingsOptions riRoutingsOptions = agent.getAgentOptions().riRoutingsOptions;
+                        noOfDaysToPurgeLog = riRoutingsOptions != null ? riRoutingsOptions.noOfDaysToPurgeLog : null;
+                        break;
+                    case "PODETAIL":
+                        TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
+                        noOfDaysToPurgeLog = poDetailOptions != null ? poDetailOptions.noOfDaysToPurgeLog : null;
+                        break; 
+                    case "DPM":
+                        TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
+                        noOfDaysToPurgeLog = dpmResultOptions != null ? dpmResultOptions.noOfDaysToPurgeLog : null;
+                        break;
+                    case "SRMNTHRSLT":
+                        TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
+                        noOfDaysToPurgeLog = srMonthlyResultOptions != null ? srMonthlyResultOptions.noOfDaysToPurgeLog : null;
+                        break;
+                    case "ESCALATION":
+//                        TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
+//                        noOfDaysToPurgeLog =  tEscalationOptions.noOfDaysToPurgeLog;
+                        break; 
+                    default:
+                        break;
+                }
+                break;
+            case "REPORTS":
+                switch(agentType){
+                    case "RIWARNING" :
+//                        TRIWarningOptions riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
+//                        noOfDaysToPurgeLog = riWarningOptions.noOfDaysToPurgeLog;
+                        break;
+                    default:
+                        break;
+                }
+            case "ORACLE":            
+            case "DELTEK":
+                InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+                noOfDaysToPurgeLog = agentOptions != null ? agentOptions.noOfDaysToPurgeLog : null;
+                break;
+            default :
+                break;
+        }
+        return noOfDaysToPurgeLog != null ? noOfDaysToPurgeLog : 90L;
     }
 }
