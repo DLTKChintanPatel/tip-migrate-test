@@ -1,4 +1,4 @@
-// LINT_TAG 9E7A9F7440F0B87D669628ABC4C3DC9F02C73B29D426FC8B068DAE7A91B08173
+// LINT_TAG 27E523B3A9949291C142078E4B798167B466833BA711289DCDF860FAD32AD65E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3656,11 +3656,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRepairOrder.setResolveByDate((Date)queryResult[15]);
                         stgRepairOrder.setPromiseDate((Date)queryResult[16]);
                         
-                        stgRepairOrder.setQuantity((queryResult[17] != null) ? ((BigDecimal)queryResult[17]).longValue() : null);
+                        stgRepairOrder.setQuantity((queryResult[17] != null) ? ((BigDecimal)queryResult[17]) : null);
                         stgRepairOrder.setUnitOfMeasure((String)queryResult[18]);
-                        stgRepairOrder.setQuantityRcvd((queryResult[19] != null) ? ((BigDecimal)queryResult[19]).longValue() : null);
-                        stgRepairOrder.setQuantityShipped((queryResult[20] != null) ? ((BigDecimal)queryResult[20]).longValue() : null);
-                        stgRepairOrder.setQuantityInWip((queryResult[21] != null) ? ((BigDecimal)queryResult[21]).longValue(): null);
+                        stgRepairOrder.setQuantityRcvd((queryResult[19] != null) ? ((BigDecimal)queryResult[19]) : null);
+                        stgRepairOrder.setQuantityShipped((queryResult[20] != null) ? ((BigDecimal)queryResult[20]) : null);
+                        stgRepairOrder.setQuantityInWip((queryResult[21] != null) ? ((BigDecimal)queryResult[21]) : null);
                         
                         stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRepairOrder.setTransType("A");

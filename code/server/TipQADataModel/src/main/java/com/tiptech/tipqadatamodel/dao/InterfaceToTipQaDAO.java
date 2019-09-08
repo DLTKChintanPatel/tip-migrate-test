@@ -1,4 +1,4 @@
-// LINT_TAG E464F11D81E2968C769BFA4A46AA772D0C57CA988A04E3A4B9A5D58D9109C6CF
+// LINT_TAG 7DF67F2972F3A0FDFC47054B8AB0A5C316D0533E1DD41C00BE68DA6E159CBAA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1053,7 +1053,7 @@ public class InterfaceToTipQaDAO {
         Map<String, Method> result = new HashMap<>();
         try {
             String methodName;
-            methodType = methodType.substring(0, 2);
+            methodType = methodType.substring(0, 3);
             for (String prop: properties) {
                 for (Method method: methods) {
                     methodName = method.getName();
@@ -1409,6 +1409,8 @@ public class InterfaceToTipQaDAO {
                     try {
                         saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
                     } catch (Exception ex) {
+                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "processAgentRepairOrder Saving Exception: " + ex.getMessage(), logs);
                         errorMessage = ex.getMessage();
                     }
 
