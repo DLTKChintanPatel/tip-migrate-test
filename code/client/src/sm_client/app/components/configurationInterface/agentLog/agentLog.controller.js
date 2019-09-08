@@ -1,4 +1,4 @@
-// LINT_TAG BFA7AE444736A771B8BA55E7D42762055FB3933684F32B5459E1E1B1ECFBDC05
+// LINT_TAG 6C567BDA6987BE4502B607085F78D6CB3FDA08BA1D5100466ABFA8DCE6EC27CB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -144,7 +144,9 @@ class agentLogController extends configurationInterface {
                 .then(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
-                        this.domain.agentData.agentStatus = 'RunOnce';
+                        //this.domain.agentData.agentStatus = 'RunOnce';
+                        this.queryData.agentStatus = 'RunOnce';
+                        this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
                     }
                 });
         }
