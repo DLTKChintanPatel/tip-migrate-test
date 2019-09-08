@@ -1,4 +1,4 @@
-// LINT_TAG 5FFDCA11F6EAEF34A7E924B5539F7FCEBA79D76D528BB8EB1BAF204252B8F681
+// LINT_TAG CAE51B55320184C000917C9209DA2927E2600107DE59A0E5470F76185B6CC24
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -214,10 +214,11 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
+                    this.showWarningMessage(data.message);
                     if (data.messageType == 'ERROR' && data.message) {
                         // this.showWarningMessage(data2.message);
-                    } else {
-                        //TODO: update log
+                    } else if (data.messageType == 'INFO') {
+                        this.agentInfoListEscalation.agentStatus = 'RunOnce';
                     }
                 });
         }
@@ -249,6 +250,10 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
 
     refreshDataFields() {
         this.getAgentDetailForEscalation();
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
