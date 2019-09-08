@@ -1,4 +1,4 @@
-// LINT_TAG 1B29DAF9E09A6BE77A5AC8D3D1501F7CFCBDA90FC852F4BAAE7621D9CD04931F
+// LINT_TAG B5C95BDB58144CFBAA3B214F8E0DD8314F712435010B611EF6724721A3A8FA23
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -744,6 +744,8 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+
+            dataGrid.deleteColumn('buttons');
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();

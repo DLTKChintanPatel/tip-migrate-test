@@ -1,4 +1,4 @@
-// LINT_TAG 57D8586B53FBF41794AFA9C3C12E66CB58A5262231A143295FB0656C806AEF4B
+// LINT_TAG 3D0B0585E28C7C9F2FB8F9844890D365719A4EDE56605DEB1CA8FE00D4A0689C
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -203,9 +203,9 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.PASS_QUANTITY,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.passQty;
-                if ( options.data.passQty > 0 ) {
-                    container.css( 'background-color', '#01FF33' );
-                }
+                // if ( options.data.passQty > 0 ) {
+                //     container.css( 'background-color', '#01FF33' );
+                // }
             }
         },
         {
@@ -214,9 +214,9 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.FAIL_QUANTITY,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.failQty;
-                if ( options.data.failQty > 0 ) {
-                    container.css( 'background-color', 'red' );
-                }
+                // if ( options.data.failQty > 0 ) {
+                //     container.css( 'background-color', 'red' );
+                // }
             }
         },
         {
@@ -407,10 +407,16 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.ATTRIBUTE,
             "cellTemplate": function ( container, options ) {
                 container[0].innerText = options.data.attribute;
-                if ( options.data.measurementType == 'V' ) {
+                if ( options.data.measurementType != 'A' ) {
                     container.addClass('readonly');
-                } else if (options.data.measurementType == 'A') {
-                    container.css('background-color', 'yellow');
+                } else {
+                    if (options.data.attribute == 'PASS') {
+                        container.css('background-color', '#01FF33' );
+                    } else if (options.data.attribute == 'FAIL') {
+                        container.css('background-color', 'red');
+                    } else {
+                        container.css('background-color', 'yellow');
+                    }
                 }
             }
         },
