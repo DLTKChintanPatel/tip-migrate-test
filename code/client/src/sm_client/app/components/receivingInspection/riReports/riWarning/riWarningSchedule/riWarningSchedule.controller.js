@@ -1,4 +1,4 @@
-// LINT_TAG 743E56E181DC9716FFBB4F560E893FEE64E899A5324C58F00A519647B02B58EC
+// LINT_TAG 5F613E92D4D717A2B7606EB56AFCA91F73CCA36AF046145BF2C36CB4689E1AEB
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -209,8 +209,9 @@ class RiWarningScheduleController extends RiWarningController {
                 .then(data => {
                     if (data.messageType == 'ERROR' && data.message) {
                         this.showWarningMessage(data.message);
-                    } else {
-                        //todo: update log
+                    } else if (data.messageType == 'INFO') {
+                        this.showWarningMessage(data.message);
+                        this.queryData.agentStatus = 'RunOnce';
                     }
                 });
         }

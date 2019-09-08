@@ -109,11 +109,11 @@
     <div class="row">
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-3 col-sm-3" style="float: right;">
-            <button type="button" class="btn btn-default" ng-click="vm.changeAgentStatus()" ng-disabled="vm.screenIsViewOnly || vm.isActiveDeactivateHidden">
-                {{vm.enableDisableBtn}}
+            <button type="button" class="btn btn-default" ng-click="vm.changeAgentStatus()" ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus == 'RunOnce'">
+                {{vm.queryData.agentStatus == 'Stopped' || vm.queryData.agentStatus == 'RunOnce' ? vm.vari[0].ACTIVE_AGENT : vm.vari[0].DEACTIVATE_AGENT}}
             </button>
             <button type="button" class="btn btn-default" ng-click="vm.triggerRunOnce()"
-                ng-disabled="vm.screenIsViewOnly || vm.isRunOnceHidden">
+                ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus != 'Stopped'">
                 {{vm.vari[0].RUN_ONCE}}
             </button>
         </div>
