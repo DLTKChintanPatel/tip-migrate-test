@@ -1,4 +1,4 @@
-// LINT_TAG 81616E9B7E13B492DF52E8B9B17FFC2B8758DDA72FB9013E5E1B6F93BC9A78B1
+// LINT_TAG 2E5F31E28E1BD742F14032A434B9776E3FB3AF4BC4FAED7F128E29C38D5AC3EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -983,7 +983,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
         sql.append(" and TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append(" and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
-        sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
+            sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        }
         sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
         
         Session session = sessionFactory.getCurrentSession();
@@ -993,7 +995,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("poNumber", req.getPoNumber());
         query.setParameter("poReleaseNum", req.getPoReleaseNum());
         query.setParameter("partNumber", req.getPartNumber());
-        query.setParameter("lotCodeList", req.getLotCodeList());
+        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
+            query.setParameter("lotCodeList", req.getLotCodeList());
+        }
         
         List<Object[]> queryResponse = query.list();
         
