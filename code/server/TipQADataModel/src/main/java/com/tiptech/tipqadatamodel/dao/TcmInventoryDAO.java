@@ -1,4 +1,4 @@
-// LINT_TAG 7FBD41E49BECA3BF8A525AD687B615B0266047817CA34BDB57A2B1DF6465789A
+// LINT_TAG 81616E9B7E13B492DF52E8B9B17FFC2B8758DDA72FB9013E5E1B6F93BC9A78B1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1264,6 +1264,25 @@ public class TcmInventoryDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<MaterialExpirSupOverride> response = new ArrayList<>();
         response.addAll(queryList(MaterialExpirSupOverride.class, conditions));
+        return response;
+    }
+    
+    @Transactional
+    public List<Long> getTransactionPkList(List<Long> transactionSnList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
+        sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
+        sql.append(" WHERE TRANSACTION_SN IN :transactionSnList");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("transactionSnList", transactionSnList);
+        List<Object> queryResponse = query.list();
+        List<Long> response = new ArrayList<>();
+        for(Object element : queryResponse) {
+            response.add(((BigDecimal) element).longValue());
+        }
         return response;
     }
 }

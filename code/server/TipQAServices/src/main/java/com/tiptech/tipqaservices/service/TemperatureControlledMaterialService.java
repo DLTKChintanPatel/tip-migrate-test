@@ -1,4 +1,4 @@
-// LINT_TAG B3087C95629CD4EE2CFEB380D0CE8AFE04BF1D382B5698EC8B8F884B349E1F35
+// LINT_TAG 23A4832D54E5E7BCA6DD2BC8676DA8C7DA8F40AF7CEA8CD6E06924F022A8FFBC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -572,7 +572,9 @@ public class TemperatureControlledMaterialService {
             }
         }
         tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
-        return new TcmTransactionSnListResponseDTO(transactionSnList);
+        TcmTransactionSnListResponseDTO response =  new TcmTransactionSnListResponseDTO(transactionSnList);
+        response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        return response;
     }
     
     private String getContainerAppendAlphaFromNumber(long num) {
@@ -649,7 +651,8 @@ public class TemperatureControlledMaterialService {
                 );
             });
             response.setInventoryList(inventoryRecordList);
-            response.setTransactionSnList(transactionSnList);
+            response.setTransactionSnList(transactionSnList); 
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
         }
         return response;
     }
