@@ -1,4 +1,4 @@
-// LINT_TAG 29AF491DF9B7DAC1B7A7DD5AD1DE3CDB6DC2960187DABACD233369EBF450951E
+// LINT_TAG BF329E9080D0784651F068946595FB7ABD9DF259E4D68193F11AABF2E8309A75
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -268,20 +268,21 @@ class TcmTransactionInController extends ComponentController {
                 this.currentRecord.allocationStatus
         )) {
             let params = {
-                "inventoryList":    this.transactionGridData,
-                "inventoryStatus":  this.currentRecord.inventoryStatus,
-                "allocationStatus": this.currentRecord.allocationStatus,
-                "toolNum":          this.currentRecord.toolNum,
-                "businessUnit":     this.userData.businessUnit,
-                "transactionType":  this.currentRecord.transactionType,
-                "storageType":      this.currentRecord.storageType,
+                "inventoryList":             this.transactionGridData,
+                "inventoryStatus":           this.currentRecord.inventoryStatus,
+                "allocationStatus":          this.currentRecord.allocationStatus,
+                "toolNum":                   this.currentRecord.toolNum,
+                "businessUnit":              this.userData.businessUnit,
+                "transactionType":           this.currentRecord.transactionType,
+                "storageType":               this.currentRecord.storageType,
+                "materialExpirSupOverrides": this.materialExpirSupOverrides
             };
             this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    if (data.transactionSnList) {
-                        this.printSheetList(data.transactionSnList);
+                    if (data.transactionPkList) {
+                        this.printSheetList(data.transactionPkList);
                     }
                     this.resetScreen();
                 }
@@ -555,7 +556,7 @@ class TcmTransactionInController extends ComponentController {
                     this.appendGridData(data.inventoryList);
                     angular.element('#splitModal').modal('hide');
                     if (data.transactionSnList) {
-                        this.printSheetList(data.transactionSnList);
+                        this.printSheetList(data.transactionPkList);
                     }
                 }
             });
@@ -566,21 +567,22 @@ class TcmTransactionInController extends ComponentController {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
 
-    printSheetList(transactionSnList, index = 0) {
-        if (index < transactionSnList.length) {
-            this.printSheet(transactionSnList[index]).then(() => {
-                this.printSheetList(transactionSnList, index + 1);
+    printSheetList(transactionPkList, index = 0) {
+        if (index < transactionPkList.length) {
+            this.printSheet(transactionPkList[index]).then(() => {
+                this.printSheetList(transactionPkList, index + 1);
             });
         }
     }
 
-    printSheet(transactionSn) {
-        let params = {
-            "transactionSn": transactionSn,
-            "businessUnit":  this.userData.businessUnit
+    printSheet(transactionPk) {
+        var params = {
+            "businessUnit":  this.userData.businessUnit,
+            "transactionId": transactionPk,
+            "rStatus":       null,
         };
         return new Promise((resolve, reject) => {
-            this.dataService.printTcmBondingMaterialInfo(params)
+            this.dataService.printMaterialLabel(params)
                 .then(result => {
                     var contentDispositionHeader = result.headers('Content-Disposition');
                     var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
