@@ -1,4 +1,4 @@
-// LINT_TAG 9F738C597CEEE504D9FE0C34C5A678797D919954A10A0ED3AD6E1E51E0A98909
+// LINT_TAG 26E6279F0FEA724A6C97EF192FD661A7FF2A8C0AE51C34E769110B136AD23483
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.util;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
+import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.domain.TRIWarningOptions;
@@ -202,27 +203,36 @@ public class AgentUtil {
                         riRoutingsOptions = agent.getAgentOptions().riRoutingsOptions;
                         scheduleType = riRoutingsOptions.scheduleType;
                         break;
+                    case "PODETAIL":
+                        TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
+                        scheduleType = poDetailOptions.scheduleType;
+                        break; 
+                    case "DPM":
+                        TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
+                        scheduleType = dpmResultOptions.scheduleType;
+                        break;
+                    case "SRMNTHRSLT":
+                        TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
+                        scheduleType = srMonthlyResultOptions.scheduleType;
+                        break;
+                    case "ESCALATION":
+                        TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
+                        scheduleType = tEscalationOptions.scheduleType;
+                        break;
                     default:
                         break;
                 }
                 break;
-            case "PODETAIL":
-                TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
-                scheduleType = poDetailOptions.scheduleType;
-                break;
-            case "DPM":
-                TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
-                scheduleType = dpmResultOptions.scheduleType;
-                break;
             case "REPORTS":
-                TRIWarningOptions riWarningOptions;
-                riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
-                scheduleType = riWarningOptions.scheduleType;
-                break;
-            case "SRMNTHRSLT":
-                TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
-                scheduleType = srMonthlyResultOptions.scheduleType;
-                break;
+                switch(agentType){
+                    case "RIWARNING" :
+                        TRIWarningOptions riWarningOptions;
+                        riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
+                        scheduleType = riWarningOptions.scheduleType;
+                        break;
+                    default:
+                        break;
+                }
             default :
                 InterfaceAgentOptions agentOptions;
                 agentOptions = agent.getAgentOptions().interfaceAgentOptions;
@@ -243,27 +253,36 @@ public class AgentUtil {
                         riRoutingsOptions = agent.getAgentOptions().riRoutingsOptions;
                         scheduleInterval = riRoutingsOptions.scheduleInterval;
                         break;
+                    case "PODETAIL":
+                        TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
+                        scheduleInterval = poDetailOptions.scheduleInterval;
+                        break; 
+                    case "DPM":
+                        TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
+                        scheduleInterval = dpmResultOptions.scheduleInterval;
+                        break;
+                    case "SRMNTHRSLT":
+                        TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
+                        scheduleInterval = srMonthlyResultOptions.scheduleInterval;
+                        break;
+                    case "ESCALATION":
+                        TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
+                        scheduleInterval = tEscalationOptions.scheduleInterval;
+                        break;
                     default:
                         break;
                 }
                 break;
             case "REPORTS":
-                TRIWarningOptions riWarningOptions;
-                riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
-                scheduleInterval = riWarningOptions.scheduleInterval;
-                break;
-            case "PODETAIL":
-                TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
-                scheduleInterval = poDetailOptions.scheduleInterval;
-                break; 
-            case "DPM":
-                TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
-                scheduleInterval = dpmResultOptions.scheduleInterval;
-                break;
-            case "SRMNTHRSLT":
-                TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
-                scheduleInterval = srMonthlyResultOptions.scheduleInterval;
-                break;
+                switch(agentType){
+                    case "RIWARNING" :
+                        TRIWarningOptions riWarningOptions;
+                        riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
+                        scheduleInterval = riWarningOptions.scheduleInterval;
+                        break;
+                    default :
+                        break;
+                }
             default :
                 InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
                 scheduleInterval = agentOptions.scheduleInterval;
