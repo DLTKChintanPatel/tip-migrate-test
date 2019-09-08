@@ -1,4 +1,4 @@
-// LINT_TAG B9D6BC6893B3B4E535EF5A4886A1FA10EFFA6CDCFC8C81FF3CA0B429CEA0D1DF
+// LINT_TAG 21BB307598D23F206B1753C54FADA123A59627DDDDB416353E5F54CA82876C64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,8 +83,6 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.File;
@@ -404,7 +402,7 @@ public class WorkOrderService {
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
 
-        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList);
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, req.isIgnoreWildCard());
 
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
@@ -735,7 +733,7 @@ public class WorkOrderService {
         List<JasperPrint> reportList = new ArrayList();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList);
+        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, true);
 
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());
