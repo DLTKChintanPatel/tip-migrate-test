@@ -6,7 +6,6 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
-
 class TmBusinessUnitController extends TmPersonnelMasterController {
     constructor ( tmBusinessUnitService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'tmBusinessUnit', dataService, tmpersonnelmasterdomain, tmBusinessUnitService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
@@ -363,6 +362,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
         this.record.locationCode = data[0].locateCode;
+        this.domain.recordIsEdited();
     }
 
     openSupplierFindForm() {
@@ -373,8 +373,18 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
             this.record.supplier = selectedRow.supplierNumber;
+            this.domain.recordIsEdited();
         }
         angular.element('#supplierQuery').modal('hide');
+    }
+
+    instructorTypeChanged() {
+        this.domain.recordIsEdited();
+        this.record.instructorType != 'E' ? this.record.supplier = '' : true;
+    }
+    instructorChanged() {
+        this.domain.recordIsEdited();
+        this.record.instructor == 'F' ? this.record.supplier = '' : true;
     }
 }
 
