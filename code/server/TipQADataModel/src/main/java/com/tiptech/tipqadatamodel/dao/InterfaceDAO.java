@@ -1,4 +1,4 @@
-// LINT_TAG FC89A61FF6DF45B32F548BCA7E6079D5BCE3436B764CD1293D70B47B145C59A9
+// LINT_TAG 3EEC2ACA1FD0966159025D49D15A268CF8C091E246E46788A25C9DF995EED174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -357,11 +357,21 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        if (mrpType != null && EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue())) {
+        if ( mrpType != null && (EnumTypes.MRP_TYPE.CRONS.getValue().equals(mrpType.getValue()) || EnumTypes.MRP_TYPE.REPORTS.getValue().equals(mrpType.getValue()) )) {
             sql.append("select V.*");
-            sql.append("from G_AGENT_STATUS_V V");
+            sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
-        }  else {
+        } else if ( mrpType == null){
+            sql.append("select V.*, P.MRP_VERSION");
+            sql.append(" from G_AGENT_STATUS_V V");
+            sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
+            sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
+            sql.append(" LEFT JOIN G_INTERFACE_PROFILE_BU PB");
+            sql.append(" ON P.PROFILE_NAME = PB.PROFILE_NAME");
+            sql.append(" and V.BUSINESS_UNIT = PB.BUSINESS_UNIT");
+            sql.append(" where AGENT_SERVER = :agentServer");
+            sql.append(" ");
+        } else {
             sql.append("select V.*, P.MRP_VERSION ");
             sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
             sql.append("where AGENT_SERVER = :agentServer ");
@@ -433,7 +443,7 @@ public class InterfaceDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
-            sql.append("select V.*");
+            sql.append("select V.* ");
             sql.append("from G_AGENT_STATUS_V V");
             sql.append("  where V.BUSINESS_UNIT = :businessUnit ");
             sql.append("  and V.SERVICE_TYPE = :serviceType ");
