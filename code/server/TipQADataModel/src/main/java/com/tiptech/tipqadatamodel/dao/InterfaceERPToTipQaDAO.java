@@ -1,4 +1,4 @@
-// LINT_TAG 59FFD199BC71CF0E666D8322F2AAB462BA0969E898B9724DFB6B1A0FF3F42DE7
+// LINT_TAG 3E846540732A51921BB5482B721351EF167DD7D941C1170178AFCD0D9392FCC
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -78,9 +78,9 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     }
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
-        if (!isNull(organizationIds)) {
-            return organizationIds;
-        }
+//        if (!isNull(organizationIds)) {
+//            return organizationIds;
+//        }
 
         Session s;
         SQLQuery q;
@@ -95,21 +95,25 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         s = sessionFactoryORA.openSession();
 //        }
 
-        StringJoiner b = new StringJoiner(" ");
+        try{
+            StringJoiner b = new StringJoiner(" ");
 
-        b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-        q = s.createSQLQuery(b.toString());
-        q.setParameterList("orgCodes", orgCodes);
+            b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            q = s.createSQLQuery(b.toString());
+            q.setParameterList("orgCodes", orgCodes);
 
-        organizationIds = (List<String>) q.list();
+            organizationIds = (List<String>) q.list();
+        } finally {
+            s.close();
+        }
         return organizationIds;
     }
 
     public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
-        if (!isNull(operatingUnits)) {
-            return operatingUnits;
-        }
-
+//        if (!isNull(operatingUnits)) {
+//            return operatingUnits;
+//        }
+ 
         Session s;
         SQLQuery q;
 //        if (isNull(sessionFactoryORA)) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7FF9AD40EDF2857B0608F05976C51F9B7AD33DA3673F11466B546FA82AA34861
+// LINT_TAG 4B15B543948CD80085B5E75921166D89FC3851CD4E8623CA5DFD0C5B74236A8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2239,6 +2239,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(operatingUnits.isEmpty()) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Organization Code' is invalid");
+                        return false;
+                    }
+                    
                     query.setParameterList("operatingUnits" ,operatingUnits);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -2310,6 +2316,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(operatingUnits.isEmpty()) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Organization Code' is invalid");
+                        return false;
+                    }
                     query.setParameterList("operatingUnits" ,operatingUnits);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
