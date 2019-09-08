@@ -88,7 +88,7 @@
 
     <!--Requalification Modal-->
     <div class="modal" id="requalification" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="pull-left">
@@ -104,51 +104,51 @@
                 </div>
                 <div class="modal-body">
                     <div class="row" style="padding-top:15px">
-                        <div class="form-group name2 col-md-6">
+                        <div class="form-group name2 col-md-12">
                             <label class="formText">{{vm.vari[0].ITEM_NUMBER}}</label>
                             <input type="text" ng-disabled="true"
-                                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" class="form-control"
+                                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" width = "400px" maxlength="60" class="form-control"
                                    style="width:80%" name="none" autocomplete="off">
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].REQUALIFIED_BY}}</label>
                             <span class="required">*</span>
                             <input id="requalifiedByInput" type="text" ng-model="vm.domain.requalifiedBy"  ng-disabled="!vm.canEdit()" 
-                                   class="form-control"
-                                   style="width:80%" name="requalifiedByInput" autocomplete="off">
+                                    class="form-control"
+                                    style="width:80%" name="requalifiedByInput" autocomplete="off">
                             <span
                                 ng-click="vm.openLoginIdFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].DATE_OF_REQUALIFICATION}}</label>
                             <span class="required">*</span>
                             <input id="newDateOfRequalification" type="date" ng-model="vm.domain.dateOfRequalification" class="form-control" ng-disabled="!vm.canEdit()" 
                                    style="width:80%">
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].AUTHORIZING_DOCUMENT}}</label>
                             <input type="text" capitalize="true" class="form-control"  ng-disabled="!vm.canEdit()" 
-                                   ng-model="vm.domain.authorizingDocument" style="width:80%" name="none" autocomplete="off">
+                                    ng-model="vm.domain.authorizingDocument" style="width:80%" name="none" autocomplete="off">
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
                             <input type="date" ng-disabled="true"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
                             <input type="number" ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
-                                   ng-disabled="true" class="form-control" style="width:80%">
+                                    ng-disabled="true" class="form-control" style="width:80%">
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
@@ -156,27 +156,29 @@
                                    ng-model="vm.domain.newShelfLifeExpirationDate"
                                    style="width:80%">
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
                             <span class="required">*</span>
                             <input id="newRoomMinutes" type="number" class="form-control" ng-disabled="!vm.canEdit()" 
-                                   ng-model="vm.domain.newRemainingRoomMinutes"
-                                   style="width:80%">
+                                    ng-model="vm.domain.newRemainingRoomMinutes"
+                                    style="width:80%">
                         </div>
-                    </div>
-                    <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                             <input type="date" ng-disabled="true"
                                    ng-model="vm.domain.currentSelectedIM.shelfLifeWipExpirationDate" class="form-control"
                                    style="width:80%">
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
                             <input id="newShelfLifeWip" type="date" class="form-control" ng-disabled="!vm.canEdit()" 
-                                   ng-model="vm.domain.newShelfLifeWipExpirationDate"
-                                   style="width:80%">
+                                    ng-model="vm.domain.newShelfLifeWipExpirationDate"
+                                    style="width:80%">
                         </div>
                     </div>
                     <div class="row">
