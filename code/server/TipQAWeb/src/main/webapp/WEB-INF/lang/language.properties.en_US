@@ -9006,3 +9006,5 @@ PURCH_DETAIL = Purch Detail
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN = The Inventory Item Number Shelf Life Expiration Date is near expiration. Do you wish to continue?
 COPY_STEPS = Copy Steps
 WOULD_YOU_LIKE_TO_COPY_OPETATION_CODE_FOR_USE_IN_THE_MANUFACTURING_PLAN = Would you like to copy this Operation Code and make it available for use in the Manufacturing Plan?
+SEND_BUYER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION = Send Buyer Material Over-Consumption Notification
+MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE = Material Over Consumption Notification Template

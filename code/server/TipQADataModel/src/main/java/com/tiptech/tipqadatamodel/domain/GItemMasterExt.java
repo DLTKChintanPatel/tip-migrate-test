@@ -1,4 +1,4 @@
-// LINT_TAG 6F72573B95AFD0BB23042397F9C595EC0D67238DCCC098F5035C253ACAF9188D
+// LINT_TAG E30A3A8FA9CABBCB71FD59E5D7E2B3EFE41C0A4A26D120AAD02676E9B8333D6D
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -20,6 +20,7 @@ public class GItemMasterExt extends DomainBase {
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
     private String tcmOverConsumptionVld;
+    private String sendBuyerMatOverConsNotif;
 
     public GItemMasterExt() {
         
@@ -159,5 +160,13 @@ public class GItemMasterExt extends DomainBase {
 
     public void setTcmOverConsumptionVld(String tcmOverConsumptionVld) {
         this.tcmOverConsumptionVld = tcmOverConsumptionVld;
+    }
+
+    public void setSendBuyerMatOverConsNotif(String sendBuyerMatOverConsNotif) {
+        this.sendBuyerMatOverConsNotif = sendBuyerMatOverConsNotif;
+    }
+
+    public String getSendBuyerMatOverConsNotif() {
+        return sendBuyerMatOverConsNotif;
     }
 }

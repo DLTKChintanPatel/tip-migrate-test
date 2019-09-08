@@ -57,6 +57,9 @@
         <property name="tcmOverConsumptionVld" type="string">
             <column name="TCM_OVER_CONSUMPTION_VLD" length="1"/>
         </property>
+        <property name="sendBuyerMatOverConsNotif" type="string">
+            <column name="SEND_BUYER_MAT_OVER_CONS_NOTIF" length="1"/>
+        </property>
     </class>
 </hibernate-mapping>
 
