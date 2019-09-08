@@ -1,4 +1,4 @@
-// LINT_TAG 7DF67F2972F3A0FDFC47054B8AB0A5C316D0533E1DD41C00BE68DA6E159CBAA6
+// LINT_TAG D99F57B326A2ED4468A85A8A2DA741222E486E5964EC227DF1D6D238BED2623B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1895,14 +1895,14 @@ public class InterfaceToTipQaDAO {
             /*Work Order BOM*/
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOBOM == true)) {
+                    oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
             }
             
             // Wo Operations
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting == true)) {
+                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
             

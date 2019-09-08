@@ -1,4 +1,4 @@
-// LINT_TAG 27E523B3A9949291C142078E4B798167B466833BA711289DCDF860FAD32AD65E
+// LINT_TAG 7FF9AD40EDF2857B0608F05976C51F9B7AD33DA3673F11466B546FA82AA34861
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -627,7 +627,26 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_WORK_ORDER_V";
-            sql.append("select * from TIPQA_WORK_ORDER_V ");
+            sql.append("select  LAST_UPDATE_DATE, \n" // index 0
+                    + " ORGANIZATION_ID, \n"
+                    + " WIP_ENTITY_ID, \n"
+                    + " WORK_ORDER, \n"
+                    + " PRIMARY_ITEM_ID, \n"
+                    + " ORDER_QTY, \n" // index 5
+                    + " JOB_DATE, \n"
+                    + " SCH_COMPLETE_DATE, \n"
+                    + " DATE_RELEASED, \n"
+                    + " PROJECT_ID, \n"
+                    + " TASK_ID, \n" // index 10
+                    + " PART_NUMBER, \n"
+                    + " PLANNER, \n"
+                    + " PART_REVISION, \n"
+                    + " WORK_ORDER_TYPE, \n"
+                    + " WO_STATUS, \n" // index 15
+                    + " ACCT_CLASS_CODE, \n"
+                    + " WAREHOUSE, \n"
+                    + " PLANNING_GROUP, \n"
+                    + " COMPLETION_SUBINVENTORY  from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
             
             if (!isNull(subAgentWorkOrder)) {
@@ -735,13 +754,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
-                        stgWorkOrder.setPartNumber((String) queryResult[10]);
-                        stgWorkOrder.setPlanner((String) queryResult[11]);
-                        stgWorkOrder.setPartRevision((String) queryResult[12]);
-                        stgWorkOrder.setWorkOrderType((queryResult[13] != null)? queryResult[13].toString() : "P");
-                        stgWorkOrder.setWorkOrderStatus((queryResult[14] != null)? queryResult[14].toString() : "REL");
-                        stgWorkOrder.setAcctClassCode((String) queryResult[15]);
-                        stgWorkOrder.setWarehouse((String) queryResult[16]);
+                        stgWorkOrder.setPartNumber((String) queryResult[11]);
+                        stgWorkOrder.setPlanner((String) queryResult[12]);
+                        stgWorkOrder.setPartRevision((String) queryResult[13]);
+                        stgWorkOrder.setWorkOrderType((queryResult[14] != null)? queryResult[14].toString() : "P");
+                        stgWorkOrder.setWorkOrderStatus((queryResult[15] != null)? queryResult[15].toString() : "REL");
+                        stgWorkOrder.setAcctClassCode((String) queryResult[16]);
+                        stgWorkOrder.setWarehouse((String) queryResult[17]);
                         
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
@@ -762,8 +781,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
                 }  finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
                 }
 
@@ -904,8 +923,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
                         }
                     } finally {
-                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                         session.close();
+                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing", logs);
                     }
                 }
@@ -921,7 +940,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             
             /*Work Order BOM*/
-            if (agentOptions.activateWOBOM == true && isNull(subAgentWorkOrder) ) {
+            if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM == true && isNull(subAgentWorkOrder) ) {
                 response = processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
             }
             }
@@ -929,8 +948,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
         }
         return response;
     }
