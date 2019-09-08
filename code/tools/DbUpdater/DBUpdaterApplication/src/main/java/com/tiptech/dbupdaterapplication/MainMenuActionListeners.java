@@ -87,6 +87,7 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
     private void compareDatabase() {
+        Log.appendLog("\n");
         Log.appendLog("Reading Database Properties\n\n");
         List<File> list = new ArrayList<>();
 
@@ -136,7 +137,7 @@ public class MainMenuActionListeners implements ActionListener {
             if(hbmFile.isFile()) {
                 String[] fileExtension = hbmFile.getName().split("\\.");
                 if (fileExtension[fileExtension.length-1].equals("xml")) {
-                    System.out.println(hbmFile.getName());
+                   // System.out.println(hbmFile.getName());
                     list.add(hbmFile);
                 }
             }
@@ -145,7 +146,7 @@ public class MainMenuActionListeners implements ActionListener {
 
 
         HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
-        System.out.println("Source Database Read Done");
+       // System.out.println("Source Database Read Done");
 
         //HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
 
@@ -247,14 +248,15 @@ public class MainMenuActionListeners implements ActionListener {
                     }
                     if(!sourceColumnProperty.isEmpty()) {
                         for(String key : sourceColumnProperty.keySet()) {
-                            misMatchList.add(columnCount + ") Column Name: " + key);
+                            misMatchList.add(columnCount + ") Column Name: " + key.split(":")[1]);
                             misMatchList.add( "\t\tOnly Exist In Target Database");
                             columnCount++;
                         }
                     }
                 }
-
+                
                 sourceDatabase.remove(tableName);
+               
 
                 if(!misMatchList.isEmpty()) {
                     String mismatch = "Comparing " + tableName + ": Found Mismatch \n\t" + String.join("\n\t", misMatchList) + "\n";
@@ -266,7 +268,7 @@ public class MainMenuActionListeners implements ActionListener {
             }
             catch (Exception ex) {
                 Log.appendLog("Parsing Error " + file.getName());
-                System.out.println("Parsing Error " + file.getName());
+//                System.out.println("Parsing Error " + file.getName());
             }
         }).count();
 
@@ -275,18 +277,15 @@ public class MainMenuActionListeners implements ActionListener {
             Log.appendLog(mismatch);
         }
         if(!sourceDatabase.isEmpty()) {
-            //String mismatch =  ;
-            //StringBuilder tables = new StringBuilder("4096");
-            StringJoiner mismatch  = new StringJoiner("Tables Found Only In Source database");
+            StringJoiner mismatch  = new StringJoiner("");
             for(String tableName : sourceDatabase.keySet()) {
                 char c = tableName.charAt(0);
                 if( Character.isUpperCase(c) ) {
                     mismatch.add("\n\t"+ tableName);
                 }
             }
-            Log.appendLog(mismatch.toString());
+            Log.appendLog("Tables Found Only In Source database \n\t"+ mismatch.toString());
         }
-//        System.out.println("Total Done" + totalScriptDone);
     }
 
 
@@ -362,7 +361,7 @@ public class MainMenuActionListeners implements ActionListener {
                         ex.getMessage(),
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
-                Log.appendLog("Error Updating " + ex.getMessage());
+                Log.appendLog("Error Updating ");
                 return;
             }
             Log.appendLog("Connection Rejected");

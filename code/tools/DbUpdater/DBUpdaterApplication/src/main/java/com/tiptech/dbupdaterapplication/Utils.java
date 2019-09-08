@@ -89,7 +89,7 @@ public class Utils {
         return  0;
     }
 
-    private static String getAppdataDirectory () {
+    public static String getAppdataDirectory () {
       //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
         String dbUpdaterFolderPath;

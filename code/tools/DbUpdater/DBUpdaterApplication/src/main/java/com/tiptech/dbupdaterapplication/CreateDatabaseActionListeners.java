@@ -119,18 +119,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
         String username = createNewDatabaseGUI.getUsernameTextField().getText();
         String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
         boolean saveConnection = createNewDatabaseGUI.getSaveConnectionCheckBox().isSelected();
-        //TextArea logs = createNewDatabaseGUI.getLogs();
         ConnectionSettings connectionSettings = new ConnectionSettings(hostName, dbaUsername, dbaPassword, null, databaseType);
 
-//        if(databaseName.isEmpty()) {
-//            JOptionPane.showMessageDialog(createNewDatabaseGUI,
-//                    "Enter A Database name",
-//                    "Warning",
-//                    JOptionPane.WARNING_MESSAGE);
-//            return;
-//        }
 
 
+        Log.appendLog("\n");
         Log.appendLog("Creating new Database "+ databaseName+"\n");
 
         String userSql = null;
@@ -156,6 +149,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 connection = DatabaseConnection.makeConnection(connectionSettings);
                 if(isNewUser) {
                     DatabaseConnection.runSql(connection,userSql);
+                    connectionSettings.setUserName(username);
+                    connectionSettings.setPassword(password);
+                    connection = DatabaseConnection.makeConnection(connectionSettings);
                 }
             }
             else {
@@ -187,15 +183,15 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     mainMenu.checkConnection();
                     mainMenu.checkVersion();
                 } catch (Exception e) {
-                    Log.appendLog("\nconnection Save Error : "+ e.getMessage());
+                    Log.appendLog("Error Saving Connection : "+ e.getMessage());
                 }
             }
             connection.close();
         } catch (SQLException e) {
-            Log.appendLog("\nError Running Sql : "+ e.getMessage());
+            Log.appendLog("Error Running Sql : "+ e.getMessage());
         } catch (Exception e) {
             if(e.getMessage().equals("Directory Not Found")) showError(e.getMessage());
-            else Log.appendLog("\nConnection Error");
+            else Log.appendLog("Connection Error");
         }
         createNewDatabaseGUI.dispose();
     }
@@ -212,7 +208,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
         userSQL.append(username);
         userSQL.append(" FOR LOGIN ");
         userSQL.append(username);
-        userSQL.append("\n\nEXEC sp_addrolemember N'db_datawriter', N'");
+        userSQL.append("\n\nEXEC sp_addrolemember N'db_owner', N'");
         userSQL.append(username);
         userSQL.append("'");
         return  userSQL.toString();

@@ -23,14 +23,29 @@ public class DatabaseConnection {
     }
 
     public static void saveConnection(ConnectionSettings connectionSettings) throws Exception {
-            ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("connection.txt"));
-            outputStream.writeObject(connectionSettings);
-            outputStream.close();
+
+        String appDataFolder = Utils.getAppdataDirectory();
+        String fileName ;
+        if(Settings.os.contains("linux")) {
+            fileName = appDataFolder+"/connection.inf";
+        } else {
+            fileName = appDataFolder+"\\connection.inf";
+        }
+        ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(fileName));
+        outputStream.writeObject(connectionSettings);
+        outputStream.close();
     }
 
     public static ConnectionSettings generateConnection() {
         try {
-            ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream("connection.txt"));
+            String appDataFolder = Utils.getAppdataDirectory();
+            String fileName ;
+            if(Settings.os.contains("linux")) {
+                fileName = appDataFolder+"/connection.inf";
+            } else {
+                fileName = appDataFolder+"\\connection.inf";
+            }
+            ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fileName));
             ConnectionSettings connectionSettings = (ConnectionSettings) objectInputStream.readObject();
             objectInputStream.close();
             return connectionSettings;
@@ -104,7 +119,7 @@ public class DatabaseConnection {
             return;
         }
 
-        Log.appendLog("Running SQL  Scripts from "+ folderPath+"\n");
+        Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
         String sqlCommand = null;
         Runtime rt = Runtime.getRuntime();
@@ -133,18 +148,16 @@ public class DatabaseConnection {
                     if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
                         sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
                         rt = Runtime.getRuntime();
-                        proc = rt.exec(sqlCommand);
                     } else {
                         sqlCommand = "sqlplus "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
-                        proc = rt.exec(sqlCommand);
-                    }
 
+                    }
+                    proc = rt.exec(sqlCommand);
                     BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
                     BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
                     String s = null;
 
                     while ((s = stdInput.readLine()) != null) {
-                        System.out.println(s);
                         if (s.toLowerCase().contains("skipped")) {
                             Log.appendLog(file.getName() + " : Skipped");
                             break;
@@ -156,9 +169,11 @@ public class DatabaseConnection {
                         }
                     }
 
-                    if ((s = stdError.readLine()) != null) {
-                        Log.appendLog(file.getName() +" : Error");
-                        return;
+                    while ((s = stdError.readLine()) != null) {
+                        if(s.contains("error")) {
+                            Log.appendLog(file.getName() + " : Error");
+                            return;
+                        }
                     }
 
                 } catch (Exception e) {

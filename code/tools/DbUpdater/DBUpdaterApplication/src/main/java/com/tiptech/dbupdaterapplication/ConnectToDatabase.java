@@ -36,7 +36,6 @@ public class ConnectToDatabase extends ConnectionGUI {
         saveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //DatabaseConnection.saveConnection(getHostName().getText(), getDbaUsername().getText(), String.valueOf(getDbaPasswordField().getPassword()));
                 ConnectionSettings connectionSettings = new ConnectionSettings(getHostName().getText(),getDbaUsername().getText(),
                         String.valueOf(getDbaPasswordField().getPassword()),getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
                 try {

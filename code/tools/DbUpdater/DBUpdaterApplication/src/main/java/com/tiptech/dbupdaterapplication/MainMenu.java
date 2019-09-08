@@ -38,10 +38,6 @@ public class MainMenu extends JFrame {
         Log.log = this.logs;
     }
 
-//    public TextArea getLogs() {
-//        return logs;
-//    }
-
     private void createGui() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
@@ -180,11 +176,7 @@ public class MainMenu extends JFrame {
             String maxVersion = sqlResult.getString(1);
             connection.close();
             return maxVersion;
-        } catch (SQLException e) {
-            System.out.println("SQL ERROR : "+ e.getMessage());
-            return null;
-        }catch (Exception e) {
-            System.out.println("Exception : "+ e.getMessage());
+        } catch (Exception e) {
             return null;
         }
     }
@@ -201,14 +193,14 @@ public class MainMenu extends JFrame {
             while (scanner.hasNextLine()) {
                 String input = scanner.nextLine();
                 String[] splittedLine = input.split(": ");
-                if(splittedLine.length != 2) continue;;
+                if(splittedLine.length != 2) continue;
                 if("TipQA-DB-Compatible-Version".equalsIgnoreCase(splittedLine[0])) {
                     return splittedLine[1];
                 }
             }
             return  null;
         } catch (Exception e) {
-            System.out.println("MANIFEST.MF not found");
+           // System.out.println("MANIFEST.MF not found");
             return  null;
         }
     }

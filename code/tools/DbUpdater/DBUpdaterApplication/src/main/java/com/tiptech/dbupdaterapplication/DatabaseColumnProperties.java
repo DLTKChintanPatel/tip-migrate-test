@@ -1,4 +1,4 @@
-package com.tiptech.dbupdaterapplication;
+package db.updater;
 
 public class DatabaseColumnProperties {
     String columnName;
