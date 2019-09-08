@@ -1,4 +1,4 @@
-// LINT_TAG 9ECC1DC24FED75D9479095642A62C98275086D110BF02EFF0AC15F6C476CB989
+// LINT_TAG 3C3DAF5AC97357004E0AF43494EE9D53FA6BDF40A16B8AD081F0F2489B18E005
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -50,7 +50,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V") {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {

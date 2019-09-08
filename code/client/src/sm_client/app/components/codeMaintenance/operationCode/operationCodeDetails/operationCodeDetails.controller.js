@@ -1,4 +1,4 @@
-// LINT_TAG 6875FAF71406B209ABB29EF73B85C778B7F097990139391901224094C74C08F0
+// LINT_TAG 150223BE59AE2B19028B919218F3CCDE9AC3909B719E7DC025B01BACC20DFED
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -86,7 +86,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.updateIsApprovalStatus();
 
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType ) {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
@@ -107,6 +107,8 @@ class OperationCodeDetailsController extends OperationCodeController {
                         }
                     }
                 }
+            } else if (this.domain.currentSelectedOperationRecord.planNumber) {
+                this.screenIsViewOnly = true;
             }
         }
         this.dmTemplateAttachmentSettings = {
