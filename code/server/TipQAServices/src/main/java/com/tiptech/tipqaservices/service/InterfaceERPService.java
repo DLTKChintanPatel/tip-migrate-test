@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
-import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -84,12 +83,8 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
-
-        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) {
-            return true;
-        }
-        
-        if (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
+        Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) ;
+        if (noNeedToTestConnection) {
             return true;
         }
 
@@ -223,11 +218,13 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            InterfaceAgentOptions agentOptions;
-            agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
-
+            String scheduleType = AgentUtil.getScheduleType(agentInfo);
+            String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
+            
             if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
-                //todo add log here about returning under TQ-633
+                String message = AgentUtil.getAgentStatusMessage(status,agentInfo);
+                agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    message);
                 return false;
             }
             if (!licenseVerification(agentInfo)) {
@@ -237,7 +234,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             status.setLastRunTime(new Date());
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             }
             agentStatusDAO.update(status);
@@ -284,8 +281,9 @@ public class InterfaceERPService extends BaseBackgroundService {
         String agentType = agentInfo.getAgentType();
 
         try {
-            //todo add dynamic log for different service type under TQ-633
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " + agentType + " interface to staging");
+            
+            String startingLog = AgentUtil.getStartingLog(agentInfo); 
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog);
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:
@@ -356,12 +354,13 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
             }
 
-            //todo add dynamic log for different service type under TQ-633
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed " + agentType + " interface to staging");
+            
+            String completionLog = AgentUtil.getCompletionLog (agentInfo);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog);
 
         } catch (Exception e) {
-            //todo add dynamic log for different service type under TQ-633
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Interface" + agentInfo.getMrpType() + "ToTipQaService.processAgent" + agentType + " Exception: " + e.getMessage());
+            String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

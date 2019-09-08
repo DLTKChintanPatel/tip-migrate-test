@@ -53,7 +53,7 @@ public class GHostVendorPartStatusDAO{
         Boolean isSuccess = false;
         
         try { 
-            tx.setTimeout(1000);            
+                     
             session.update(status);           
             isSuccess = true;
             
