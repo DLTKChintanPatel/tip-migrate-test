@@ -1,4 +1,4 @@
-// LINT_TAG A6D1D144550F7DE85E2A10ACD42B3FD8B27CD4AC14FB03B692C1AD3AA8999EBF
+// LINT_TAG 4A06D0A5E54D29DFF46B49AFF4580477E79B4EDE205F36CD7A24107B42F37884
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -175,7 +175,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false, deleteMissing = true) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
