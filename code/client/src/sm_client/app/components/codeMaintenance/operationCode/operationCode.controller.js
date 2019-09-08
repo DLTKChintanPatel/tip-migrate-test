@@ -1,4 +1,4 @@
-// LINT_TAG 93B3031371550F667990A05B4C5A86E3A104C597ED91408780DBEA678859A997
+// LINT_TAG 907324D3535AC334075EE05E97F992626EDF37FFA2C246D92B34CF5FA5E6991F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -314,7 +314,7 @@ class OperationCodeController extends ComponentController {
     }
 
     addPlanToOperationCode() {
-        this.showWarningMessage('ADD_PLAN_TO_OPERATION_CODE_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.showWarningMessage('WOULD_YOU_LIKE_TO_COPY_OPETATION_CODE_FOR_USE_IN_THE_MANUFACTURING_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
                     "operation": {
