@@ -251,8 +251,10 @@
                                             <div class="col-md-12">
                                                 <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                                 <div class="row no-gutters has-feedback">
-                                                    <div class="col-md-6">
+                                                    <div class="col-md-8">
                                                         <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                                            width = "700px"
+                                                            maxlength="60"
                                                             capitalize = "true"
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
@@ -279,7 +281,7 @@
                                                         </span>
                                                     </div>
                                                     
-                                                    <div class="col-md-6">
+                                                    <div class="col-md-3">
                                                         <div class="pull-right">
                                                             <button class="btn" title="New" ng-click="vm.addNew()"><i 
                                                                 class="glyphicon glyphicon-plus noMargin"></i>

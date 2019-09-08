@@ -41,13 +41,15 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-8">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
+                        width = "400px"
+                        maxlength="60"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
                         ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
                     <span class="input-group-btn">
@@ -70,6 +72,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
@@ -80,8 +84,6 @@
                 ng-disabled="vm.screenReadOnly">
             </select>
         </div>
-    </div>
-    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
@@ -127,6 +129,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
                 <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
@@ -137,8 +141,6 @@
                 >
             </select>
         </div>
-    </div>
-    <div class="row margin-btn-rows">
         <div class = "col-md-4"> 
             <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
             <span>
