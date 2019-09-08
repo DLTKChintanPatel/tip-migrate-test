@@ -1,4 +1,4 @@
-// LINT_TAG 34730523E030222F044F2D1A64787F5727D6688C5B1AF3194D9E0BC71337F19E
+// LINT_TAG BA182A5F9F35B8E3E5F4E803E2C21A44621F74CFB2915412E8431C633F25B304
 'use strict';
 
 class genericNotificationTemplateService {
@@ -61,6 +61,17 @@ class genericNotificationTemplateService {
                 'Customer Name',
                 'Part Number',
                 'RMA Number',
+            ];
+        }
+        if (moduleType == 'TCM') {
+            return [
+                'Work Order',
+                'Project',
+                'Planning Group',
+                'Subinventory',
+                'Lot Code',
+                'Total Required Quantity',
+                'Issued Quantity'
             ];
         }
         return [];

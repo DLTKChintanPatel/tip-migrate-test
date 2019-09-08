@@ -1,4 +1,4 @@
-// LINT_TAG 96576988E33250694C3238E860E60C6559708C126CD4791CDDA04621AA9A074F
+// LINT_TAG 5D51EBC2C0AE45694202CDD079C2848E541B47108859667C5D4F20CEB34B424A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2260,12 +2260,20 @@ class AppController extends ComponentController {
                     {
                         "menuName": lang.SET_UP,
                         "ul":       [ {
-                            "li": [ {
-                                "isVisible":  this.userCanViewPage('TCMfrmIMSetup1010'),
-                                "name":       lang.IM_SETUP,
-                                "url":        "app.imsetup.revisionhistory",
-                                "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
-                            } ]
+                            "li": [
+                                {
+                                    "isVisible":  this.userCanViewPage('TCMfrmIMSetup1010'),
+                                    "name":       lang.IM_SETUP,
+                                    "url":        "app.imsetup.revisionhistory",
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
+                                },
+                                {
+                                    "isVisible":  this.userCanViewPage('TCMfrmNotificationTemplate1010'),
+                                    "name":       lang.NOTIFICATION_TEMPLATE,
+                                    "url":        "app.tcmnotificationtemplate",
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmNotificationTemplate1010')
+                                }
+                            ]
                         } ]
                     }
                 ]
