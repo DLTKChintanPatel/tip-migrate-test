@@ -1,4 +1,4 @@
-// LINT_TAG 9EF7112666E5B43EE2C03D549FD91551AF04B3F24AB3FFA100728500537784AF
+// LINT_TAG 59FFD199BC71CF0E666D8322F2AAB462BA0969E898B9724DFB6B1A0FF3F42DE7
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -43,7 +43,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
 
         Session session = sessionFactory.openSession();
-
+        try {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT * ");
 
@@ -64,8 +64,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         if (viewList.size() == 0) {
             isPresent = false;
         }
-        session.close();
         return isPresent;
+        } finally {
+        session.close();
+        }
     }
 
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {

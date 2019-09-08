@@ -1,4 +1,4 @@
-// LINT_TAG 95BBB8E55887DE616B83B46FD176F663129F7A926267715127A47248122769B0
+// LINT_TAG FE7E3643B418AE1E2995BF2BC199863D71AF53FDB5A9657E6445E8B65CF4C01B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,30 +108,31 @@ public class AgentLogDAO {
 
             Transaction tx = null;
             Session session = sessionFactory.openSession();
-
-            AgentLogDTO firstLog = agentLogDTOs.get(0);
-
-            response = getLogHeaderId(session, insertOnlyDetail, firstLog);
-
             try {
-                tx = session.beginTransaction();
-                tx.setTimeout(10000);
-                if (response > 0L) {
-                    for (AgentLogDTO agentLogDTO: agentLogDTOs) {
-                        if (!Objects.isNull(agentLogDTO)) {
-                            saveLogDetails(session, agentLogDTO, response);
+                AgentLogDTO firstLog = agentLogDTOs.get(0);
+
+                response = getLogHeaderId(session, insertOnlyDetail, firstLog);
+
+                try {
+                    tx = session.beginTransaction();
+                    tx.setTimeout(10000);
+                    if (response > 0L) {
+                        for (AgentLogDTO agentLogDTO: agentLogDTOs) {
+                            if (!Objects.isNull(agentLogDTO)) {
+                                saveLogDetails(session, agentLogDTO, response);
+                            }
                         }
                     }
+                    tx.commit();
                 }
-                tx.commit();
-                session.close();
-            }
-            catch (Exception e) {
-                if (tx != null) {
-                    tx.rollback();
+                catch (Exception e) {
+                    if (tx != null) {
+                        tx.rollback();
+                    }
+                    throw e;
                 }
+            } finally {
                 session.close();
-                throw e;
             }
         }
         return response;
