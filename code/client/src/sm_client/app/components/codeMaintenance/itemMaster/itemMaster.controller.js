@@ -1,4 +1,4 @@
-// LINT_TAG 469F72F7466DFB9E13BA7E27F23F64077C72A01D028C5DBB62D8E0FE314E2E71
+// LINT_TAG 9CDEE268281F05462953F86DA14985780CF6C44719308BDDC8609F21CDE1DDC9
 
 'use strict';
 import $log from 'hlog';
@@ -218,20 +218,21 @@ class ItemMasterController extends ComponentController {
                 "isUpdating":     this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
                 "isActivate":     false,
                 "gItemMasterExt": {
-                    "shelfLifeWarningDays":         this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
-                    "shelfLifeDaysWip":             this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
-                    "temperatureControlledItem":    this.domain.modifiedItemMasterRecord.temperatureControlledItem,
-                    "roomLifeMinutes":              this.domain.modifiedItemMasterRecord.roomLifeMinutes,
-                    "roomLifeWarningMinutes":       this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    "minimumWarmupMinutes":         this.domain.modifiedItemMasterRecord.minimumWarmupMinutes,
-                    "requalificationLimit":         this.domain.modifiedItemMasterRecord.requalificationLimit,
-                    "cureType":                     this.domain.modifiedItemMasterRecord.cureType,
-                    "manufacturingPlanRequired":    this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
-                    "planningApprovalType":         this.domain.headerData.planningApprovalType,
-                    "traceByInventoryItemNumber":   this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
-                    "coolerLifeMinutes":            this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
-                    "coolerLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
-                    "tcmOverConsumptionVld": this.domain.modifiedItemMasterRecord.tcmOverConsumptionVld
+                    "shelfLifeWarningDays":       this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
+                    "shelfLifeDaysWip":           this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
+                    "temperatureControlledItem":  this.domain.modifiedItemMasterRecord.temperatureControlledItem,
+                    "roomLifeMinutes":            this.domain.modifiedItemMasterRecord.roomLifeMinutes,
+                    "roomLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
+                    "minimumWarmupMinutes":       this.domain.modifiedItemMasterRecord.minimumWarmupMinutes,
+                    "requalificationLimit":       this.domain.modifiedItemMasterRecord.requalificationLimit,
+                    "cureType":                   this.domain.modifiedItemMasterRecord.cureType,
+                    "manufacturingPlanRequired":  this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
+                    "planningApprovalType":       this.domain.headerData.planningApprovalType,
+                    "traceByInventoryItemNumber": this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
+                    "coolerLifeMinutes":          this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
+                    "coolerLifeWarningMinutes":   this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
+                    "tcmOverConsumptionVld":      this.domain.modifiedItemMasterRecord.tcmOverConsumptionVld,
+                    "sendBuyerMatOverConsNotif":  this.domain.modifiedItemMasterRecord.sendBuyerMatOverConsNotif
                 }
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };

@@ -1,4 +1,4 @@
-// LINT_TAG 6C498904511201D19349BA743F2422EE1D0BBAB77024C7EA2CCC72A375486E59
+// LINT_TAG 4231B5374004C3DCD77526244F17A5FA5527CA6940BC8FF04310DE69F51D95A2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -241,6 +241,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.cureType = 'N/A';
         this.itemMasterRecord.requalificationLimit = 0;
         this.itemMasterRecord.tcmOverConsumptionVld = "N";
+        this.itemMasterRecord.sendBuyerMatOverConsNotif = "F";
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

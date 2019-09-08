@@ -1,4 +1,4 @@
-// LINT_TAG A9479F2B046899B55F275E1C97D215B6B6CE45B113CE5B7698C3CF4F98F7C516
+// LINT_TAG 7ECFC89E2F9E1051163A2E2186D863893837EC3966281E77CA098DDD25D40475
 'use strict';
 import {
     cloneDeep,
@@ -67,6 +67,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["DMfrmNotificationTemplate651"] || this.userData.menuAccessMap["DMfrmNotificationTemplate651"].accessType !== 'E';
         } else if (this.moduleType == 'CH') {
             this.readOnly = !this.userData.menuAccessMap["CHfrmNotificationTemplate506"] || this.userData.menuAccessMap["CHfrmNotificationTemplate506"].accessType !== 'E';
+        } else if (this.moduleType == 'TCM') {
+            this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -357,6 +359,17 @@ class NotificationTemplateFindFormController {
                 'Customer Name',
                 'Part Number',
                 'RMA Number',
+            ];
+        }
+        if (moduleType == 'TCM') {
+            return [
+                'Work Order',
+                'Project',
+                'Planning Group',
+                'Subinventory',
+                'Lot Code',
+                'Total Required Quantity',
+                'Issued Quantity'
             ];
         }
 
