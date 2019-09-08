@@ -1,7 +1,12 @@
-// LINT_TAG 22231FAAB4B2407004496659978DB40AE28AA4B2F679B324BEDAC5EEDA8C736C
+// LINT_TAG E8B6112BCC1E57D55C46B5EE6897FCC49B33513A9DF902E1CB02F742A30DF722
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -17,8 +22,11 @@ public class AcIdsBumDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
 
-    public AcIdsBum getAcIdsBumByLoginId(String loginId, String businessUnit) throws Exception {
+    public AcIdsBum getAcIdsBumByLoginId(String loginId, String businessUnit, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         AcIdsBum acIdsBum = null;
         Session session = null;
         try {
@@ -28,14 +36,15 @@ public class AcIdsBumDAO {
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             acIdsBum = (AcIdsBum) cr.uniqueResult();
         } catch (Exception e) {
-            e.printStackTrace();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "getAcIdsBumByLoginId: Exception " + e.getMessage(), logs);
         } finally {
             session.close();
         }
         return acIdsBum;
     }
 
-    public Boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, Boolean newRecord) {
+    public Boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, Boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
         Boolean response = false;
         Session session = null;
         try {
@@ -47,7 +56,8 @@ public class AcIdsBumDAO {
             }
             response = true;
         } catch (Exception e) {
-            e.printStackTrace();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs);
         } finally {
             session.close();
         }

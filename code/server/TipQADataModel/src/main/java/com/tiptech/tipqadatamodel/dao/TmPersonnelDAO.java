@@ -1,4 +1,4 @@
-// LINT_TAG 9AF8F6C3D4A397D057E1689EDDE566F2C140198CC0FCFE469EA2D72BC3D2C8EA
+// LINT_TAG 6B87F1C9C5B2D1BE6CE82942F73B503A871CDF7D5366136BF446199BFCFA2C5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -546,14 +546,19 @@ public class TmPersonnelDAO {
     
     public Long getMaxPisn() {
         Long pisn = 0L;
-        Session session = sessionFactory.openSession();
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
-        pisn =  bigDecimal.longValue();
-        session.close();
-        session.close();
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
+            if (bigDecimal != null) {
+                pisn = bigDecimal.longValue();
+            }
+        } finally {
+            session.close();
+        }
         return pisn;
     }
 }

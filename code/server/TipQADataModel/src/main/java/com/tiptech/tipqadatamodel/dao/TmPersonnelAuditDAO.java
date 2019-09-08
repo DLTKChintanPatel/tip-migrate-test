@@ -1,7 +1,12 @@
-// LINT_TAG 3EA0FFF36B482D02508B7559E6B7782CDC365FE684A5C98A076B8345C8D973ED
+// LINT_TAG EE2D6EA8C6458563B58A38939DFDC70A3108B32B3EE59576FD4F76E8FD40954B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.List;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -15,20 +20,20 @@ public class TmPersonnelAuditDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
 
-    public Boolean saveOrUpdatePersonnel(TmPersonnelAudit tmPersonnelAudit, Boolean isNewRecord, long logId) throws Exception {
+    public Boolean saveOrUpdatePersonnel(TmPersonnelAudit tmPersonnelAudit, Boolean isNewRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
         try {
             session = sessionFactory.openSession();
-            if (isNewRecord) {
-                session.save(tmPersonnelAudit);
-            } else {
-                session.update(tmPersonnelAudit);
-            }
+            session.saveOrUpdate(tmPersonnelAudit);
             response = true;
         } catch (Exception e) {
-
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "saveOrUpdate TmPersonnelAudit record: Exception " + e.getMessage(), logs);
         } finally {
             session.close();
         }

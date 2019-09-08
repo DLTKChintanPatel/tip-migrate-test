@@ -1,7 +1,12 @@
-// LINT_TAG 581E08818008A48E2E0C4C99ABD1EBB0124C76674B049CF17E8470ADE19268EC
+// LINT_TAG 11365EA76981F8AFF590ADB5941C296835861F8E1635ED22CDBAE84BBB594C0B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -15,11 +20,15 @@ public class AcIdsBumAuditDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
 
-    public Boolean saveOrUpdateAcIdsBum(AcIdsBumAudit acIdsBumAudit, Boolean newRecord) {
+    public Boolean saveOrUpdateAcIdsBum(AcIdsBumAudit acIdsBumAudit, Boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
         Boolean response = false;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             if (newRecord) {
                 session.save(acIdsBumAudit);
             } else {
@@ -27,7 +36,10 @@ public class AcIdsBumAuditDAO {
             }
             response = true;
         } catch (Exception e) {
-            e.printStackTrace();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
         }
         return response;
     }

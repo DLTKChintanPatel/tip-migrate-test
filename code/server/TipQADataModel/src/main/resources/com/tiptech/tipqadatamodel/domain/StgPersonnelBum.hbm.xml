@@ -4,17 +4,12 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgPersonnelBum" optimistic-lock="version" table="STG_PERSONNEL_BUM">
         <comment>Interface Loginid and Personnel Business Unit table.</comment>
-        <id name="personnelBumPk" type="long">
-            <column name="PERSONNEL_BUM_PK" precision="10" scale="0"/>
+        <id name="personnelBumId" type="long">
+            <column name="PERSONNEL_BUM_ID" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">STG_PERSONNEL_BUM_SEQ</param>
             </generator>
         </id>
-        <property name="personnelBumId" type="long">
-            <column name="PERSONNEL_BUM_ID" not-null="true" precision="10" scale="0">
-                <comment>Unique numeric identifier for each record.</comment>
-            </column>
-        </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
                 <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the

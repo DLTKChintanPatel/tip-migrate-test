@@ -1,4 +1,4 @@
-// LINT_TAG 2E01C9BE3C624792390250159354AB44F746DF0B26A19CFC444C49CD437B132B
+// LINT_TAG 970AD7EB97E0685BC3357E0747F8B4C015F878CE6B5554B39E7516FE5A86FF45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -40,6 +44,9 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords (Session session, String approvalGroup, List<String> businessUnitList, String appliesToModule, String appliesToApprovals ) {
         if(session == null){
@@ -133,16 +140,19 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         return record;
     }
 
-    public Boolean deleteGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList) throws Exception {
+    public Boolean deleteGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+        Session session = null;
         try {
-            Session session = sessionFactory.openSession();
+            session = sessionFactory.openSession();
             List<GApprGroupsToLoginRel> records = getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
             session.delete(records);
-            session.close();
             response = true;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
         }
         return response;
     }

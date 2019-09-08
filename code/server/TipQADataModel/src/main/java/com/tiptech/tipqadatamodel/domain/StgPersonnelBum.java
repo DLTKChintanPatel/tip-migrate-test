@@ -1,9 +1,8 @@
-// LINT_TAG 834A68CAF96DB63550B37E4388E1FC382AB222A8E07E1B99B881FDAE3A2457A8
+// LINT_TAG 8A53D3AA3C387E296BF1E0B90B106F324E4549B1A09AA6BA50A8B3CA72BF3F6F
 package com.tiptech.tipqadatamodel.domain;
 
 public class StgPersonnelBum extends StgBase {
 
-    private long personnelBumPk;
     private long personnelBumId;
     private String tmSupervisor;
     private String deptNum;
@@ -47,8 +46,7 @@ public class StgPersonnelBum extends StgBase {
     public StgPersonnelBum() {
     }
 
-    public StgPersonnelBum(long personnelBumPk, long personnelBumId, String tmSupervisor, String deptNum, String locationCode, String workShift, String loginid, String acSupervisor, String personnelTitle, String tmAllowBuAccess, String acAllowBuAccess, String instructor, String showPartCost, String projectAccess, String printPartCost, String acTrace, String amTrace, String caTrace, String chTrace, String dmTrace, String gtTrace, String ipTrace, String ncTrace, String psTrace, String riTrace, String snTrace, String spcTrace, String srTrace, String tmTrace, String sprTrace, String sfeTrace) {
-        this.personnelBumPk = personnelBumPk;
+    public StgPersonnelBum(long personnelBumId, String tmSupervisor, String deptNum, String locationCode, String workShift, String loginid, String acSupervisor, String personnelTitle, String tmAllowBuAccess, String acAllowBuAccess, String instructor, String showPartCost, String projectAccess, String printPartCost, String acTrace, String amTrace, String caTrace, String chTrace, String dmTrace, String gtTrace, String ipTrace, String ncTrace, String psTrace, String riTrace, String snTrace, String spcTrace, String srTrace, String tmTrace, String sprTrace, String sfeTrace) {
         this.personnelBumId = personnelBumId;
         this.tmSupervisor = tmSupervisor;
         this.deptNum = deptNum;
@@ -79,10 +77,6 @@ public class StgPersonnelBum extends StgBase {
         this.tmTrace = tmTrace;
         this.sprTrace = sprTrace;
         this.sfeTrace = sfeTrace;
-    }
-
-    public void setPersonnelBumPk(long personnelBumPk) {
-        this.personnelBumPk = personnelBumPk;
     }
 
     public void setPersonnelBumId(long personnelBumId) {
@@ -203,10 +197,6 @@ public class StgPersonnelBum extends StgBase {
 
     public void setSfeTrace(String sfeTrace) {
         this.sfeTrace = sfeTrace;
-    }
-
-    public long getPersonnelBumPk() {
-        return personnelBumPk;
     }
 
     public long getPersonnelBumId() {
