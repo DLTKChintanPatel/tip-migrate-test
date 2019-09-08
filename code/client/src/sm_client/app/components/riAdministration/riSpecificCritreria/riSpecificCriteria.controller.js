@@ -1,4 +1,4 @@
-// LINT_TAG 9E08D9F300496AE93A7EB7C6F527B91CC7EB003B5582E8AF5E0F19AB81E6FE06
+// LINT_TAG 838F270336A3FF92A1726A5C12CC98B9195C6B5C358D4BA65F9D6B8AEF2E9280
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -507,9 +507,6 @@ class RiSpecificCriteriaController extends ComponentController {
                 //     this.domain.criteriaGridData.push(data.data.critRecord);
                 // }
                 this.setRecord(data.data.critRecord, this.Scope);
-                if (this.domain.customDataEdited) {
-                    this.critCodeScope.$broadcast('SAVE_CUSTOM_DATA_REVISION');
-                }
             }
             return isSuccess;
         } );

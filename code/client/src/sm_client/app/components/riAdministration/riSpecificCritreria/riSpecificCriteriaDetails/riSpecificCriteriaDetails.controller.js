@@ -1,4 +1,4 @@
-// LINT_TAG 83D3AD564C8B9FBB5CECA4368B164B309C94070DD6AC5BBDAC705B4CA7CF444F
+// LINT_TAG EFF7B457FF435868A6F519DB1F3CD94C1780E072A147BB9FC2B57A907039C564
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -68,10 +68,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         $scope.$on( 'CREATE_NEW_CRIT', function ( event, arg ) {
             self.createNewCrit();
-        } );
-
-        $scope.$on( 'SAVE_CUSTOM_DATA_REVISION', function ( event, arg ) {
-            self.associateCustomDataCalcToCriteria();
         } );
 
         $scope.$on( 'COPY_HEADER', function ( event, arg ) {
@@ -1337,34 +1333,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.toolNumberBtnDisable.cancel = true;
     }
 
-    associateCustomDataCalcToCriteria() {
-        if (this.domain.segmentRecord) {
-            this.updateRecordsToElementsRelation(this.domain.segmentRecord);
-        }
-    }
-
-    updateRecordsToElementsRelation(selectedElement) {
-        let elementIds = {};
-        elementIds[selectedElement.elementId] = "T";
-        let params = {
-            "enableDataCapture": true,
-            "moduleFk":          this.critRecord.riCriteriaPk,
-            "moduleRev":         this.critRecord.critRev,
-            "moduleName":        "RIS",
-            "loginId":           this.userData.loginId,
-            "elementIds":        elementIds,
-            "screenName":        this.name,
-            "businessUnit":      this.userData.businessUnit
-        };
-        this.dataService.updateRecordsToElementsRelation(params).then(data => {
-            let message = data.data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningMessNc').modal('show');
-            }
-        });
-    }
-
     disableCustomFunction() {
         return this.critRecord ? this.critRecord.toleranceType == 'C' ? (this.rispecificcriteriadomain.saveDataDisable ? false : true) : true : true;
     }
@@ -1577,9 +1545,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                                 self.customDataCalcGridData[self.customDataCalcGridData.length - 2].finalChekbox = "T";
                                 self.customDataCalcGridData[self.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
                                 self.customDataCalcGridData[self.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].formula = "";
                             }
                             self.customDataCalcGridData.splice(index, 1);
+                            this.editCustomDataRow = true;
                         });
                     }
                 });
@@ -1685,7 +1653,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 }
                 customAttributes.customGrid = this.customDataCalcGridData;
             }
-    
+
             this.domain.segmentRecord.attributes = JSON.stringify(customAttributes);
             this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
             this.editCustomDataRow = false;
