@@ -80,8 +80,11 @@ public class MainMenuActionListeners implements ActionListener {
             } catch (Exception ex) {
                 if("no connection".equals(ex.getMessage())) {
                     showError("Not Connected to Database");
+                    Log.appendLog("\n\nDatabase Connection Failed");
+                } else{
+                    showError(ex.getMessage());
                 }
-                Log.appendLog("\n\nDatabase Connection Failed");
+
             }
         }
     }
@@ -109,7 +112,6 @@ public class MainMenuActionListeners implements ActionListener {
         String domainlFolderPath = null;
 
         for(File file : listOfFiles) {
-            //System.out.println(file.getName());
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 domainlFolderPath = file.getAbsolutePath() + "\\com\\tiptech\\tipqadatamodel\\domain";
                 if(Settings.os.contains("linux")) {
@@ -133,27 +135,16 @@ public class MainMenuActionListeners implements ActionListener {
             return;
         }
         for(File hbmFile : listofHbmFiles) {
-            //System.out.println(hbmFiles.getName());
             if(hbmFile.isFile()) {
                 String[] fileExtension = hbmFile.getName().split("\\.");
                 if (fileExtension[fileExtension.length-1].equals("xml")) {
-                   // System.out.println(hbmFile.getName());
                     list.add(hbmFile);
                 }
             }
         }
 
-
-
         HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
-       // System.out.println("Source Database Read Done");
-
-        //HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
-
-
-
         List<String> tableMismatch = new ArrayList<>();
-
         Log.appendLog("Comparing Database");
 
         long totalScriptDone = list.parallelStream().peek( file ->{
@@ -267,8 +258,7 @@ public class MainMenuActionListeners implements ActionListener {
                 }
             }
             catch (Exception ex) {
-                Log.appendLog("Parsing Error " + file.getName());
-//                System.out.println("Parsing Error " + file.getName());
+                Log.appendLog("File Parsing Error " + file.getName());
             }
         }).count();
 

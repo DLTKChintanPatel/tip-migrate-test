@@ -107,7 +107,7 @@ public class DatabaseConnection {
         }
 
         if(Settings.os.contains("linux")) {
-            folderPath = folderPath.replaceAll("\\\\","//");
+            folderPath = folderPath.replaceAll("\\\\","/");
         }
 
         File folder = new File(folderPath);
@@ -126,7 +126,7 @@ public class DatabaseConnection {
         Process proc;
         String updateSqlPrepFilePath  = folderPath + "\\update_prep.sql";
         if(Settings.os.contains("linux")) {
-            updateSqlPrepFilePath = updateSqlPrepFilePath.replaceAll("\\\\","//");
+            updateSqlPrepFilePath = updateSqlPrepFilePath.replaceAll("\\\\","/");
         }
 
         File updatePrepSqlFile = new File(updateSqlPrepFilePath);

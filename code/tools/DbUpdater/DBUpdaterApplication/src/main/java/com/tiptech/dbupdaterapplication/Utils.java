@@ -12,7 +12,7 @@ public class Utils {
         try {
             String dbUpdaterFolderPath = getAppdataDirectory();
             File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-            System.out.println(dbUpdaterFolderPath);
+          //  System.out.println(dbUpdaterFolderPath);
             if(!dbUpdaterFolder.exists()) {
                 boolean created = dbUpdaterFolder.mkdir();
                 if(!created) {
@@ -43,7 +43,7 @@ public class Utils {
 
             String dbUpdaterFolderPath = getAppdataDirectory();
             File dbUpdaterFolder = new File(dbUpdaterFolderPath);
-            System.out.println(dbUpdaterFolderPath);
+          //  System.out.println(dbUpdaterFolderPath);
             if(!dbUpdaterFolder.exists()) {
                 return "";
             }

@@ -16,7 +16,6 @@ import java.util.Objects;
 
 public class ConnectionGUI extends JFrame {
     private JComboBox databaseType;
-    private JTextField connectionName;
     private JTextField hostName;
     private JTextField databaseName;
     private JTextField dbaUsername;
@@ -32,10 +31,6 @@ public class ConnectionGUI extends JFrame {
 
     public JComboBox getDatabaseType() {
         return databaseType;
-    }
-
-    public JTextField getConnectionName() {
-        return connectionName;
     }
 
     public JTextField getHostName() {
