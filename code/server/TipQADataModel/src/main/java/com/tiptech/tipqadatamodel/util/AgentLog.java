@@ -1,4 +1,4 @@
-// LINT_TAG EAE9D2DCA22C29FBCECE5FE7A053FC19A4E14BA5F4725AB0FE4A4FFFD668BF
+// LINT_TAG 8688F3CBB8DB9CDF30D159AD7633A95C94400D33E93AF3DB8D9E6DFE289DDC9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
-import com.tiptech.tipqadatamodel.domain.GAgentLogHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
@@ -60,12 +59,12 @@ public class AgentLog {
     public long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException, IOException {
         //return interfaceDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
         
+        writeAgentLog(agentLogDTO);
         return new Callable() {
             long response = 0L; 
             public long callable() {
                 try {
                     response = agentLogDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
-                    writeAgentLog(agentLogDTO);
                 }
                 catch (Exception e) {
                     logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
@@ -83,12 +82,12 @@ public class AgentLog {
     }
 
     public long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException, IOException {
+        writeAgentLog(agentLogDTOs);
         return new Callable() {
             long response = 0L;
             public long callable() {
                 try {
                     response = agentLogDAO.pushAgentLog(agentLogDTOs, insertOnlyDetail);
-                    writeAgentLog(agentLogDTOs);
                 }
                 catch (Exception e) {
                     logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
@@ -219,12 +218,7 @@ public class AgentLog {
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         Date logDate = agentLogDTO.getLogDate();
         if(logDate == null){
-            try {
-                logDate = dateUtils.getCurrentDBDate();
-            } catch (SQLException ex) {
-                logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
-                ex.printStackTrace();
-            }
+            logDate = new Date();
         }
 
         String log = formatter.format(logDate) + " " + 
@@ -235,11 +229,11 @@ public class AgentLog {
            Objects.isNull(agentLogDTO.getServiceType()) ||
            Objects.isNull(agentLogDTO.getProcessType()) ||
            Objects.isNull(agentLogDTO.getAgentType())){
-            GAgentLogHeader header = agentLogDAO.getAgentLogHeader(agentLogDTO.getLogId());
-            agentLogDTO.setBusinessUnit(header.getBusinessUnit());            
-            agentLogDTO.setServiceType(header.getServiceType());
-            agentLogDTO.setProcessType(header.getProcessType());
-            agentLogDTO.setAgentType(header.getAgentType());
+            String def = "Default";
+            agentLogDTO.setBusinessUnit(def);            
+            agentLogDTO.setServiceType(def);
+            agentLogDTO.setProcessType(def);
+            agentLogDTO.setAgentType(def);
         }
         
         Calendar calendar = Calendar.getInstance();
@@ -289,23 +283,18 @@ public class AgentLog {
         AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
         Date logDate = agentLogDTO.getLogDate();
         if(logDate == null){
-            try {
-                logDate = dateUtils.getCurrentDBDate();
-            } catch (SQLException ex) {
-                logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
-                ex.printStackTrace();
-            }
+           logDate = new Date();
         }
         
         if(Objects.isNull(agentLogDTO.getBusinessUnit())|| 
            Objects.isNull(agentLogDTO.getServiceType()) ||
            Objects.isNull(agentLogDTO.getProcessType()) ||
            Objects.isNull(agentLogDTO.getAgentType())){
-            GAgentLogHeader header = agentLogDAO.getAgentLogHeader(agentLogDTO.getLogId());
-            agentLogDTO.setBusinessUnit(header.getBusinessUnit());            
-            agentLogDTO.setServiceType(header.getServiceType());
-            agentLogDTO.setProcessType(header.getProcessType());
-            agentLogDTO.setAgentType(header.getAgentType());
+            String def = "Default";
+            agentLogDTO.setBusinessUnit(def);            
+            agentLogDTO.setServiceType(def);
+            agentLogDTO.setProcessType(def);
+            agentLogDTO.setAgentType(def);
         }
         
         Calendar calendar = Calendar.getInstance();
