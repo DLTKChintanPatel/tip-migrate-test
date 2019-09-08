@@ -1,4 +1,4 @@
-// LINT_TAG 685BE02F5E1C04853848EB70197325EDCFD1D69CD76B48F68A21CDF2C98551B6
+// LINT_TAG 8EEB91AB0BF758ABBB337EA4F9B69990FD91547DF110AC34CBB5C00E9C2BDA1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,8 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+//        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+        resp = ""; //resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);

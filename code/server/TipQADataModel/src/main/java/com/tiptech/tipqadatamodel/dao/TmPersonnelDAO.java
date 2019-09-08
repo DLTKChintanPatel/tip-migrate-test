@@ -1,4 +1,4 @@
-// LINT_TAG EBEFB7DAEB88E24EBCC8374038A02B977AFE1B89ACFE840DB4525CE481F4F82F
+// LINT_TAG 6B87F1C9C5B2D1BE6CE82942F73B503A871CDF7D5366136BF446199BFCFA2C5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -25,10 +27,11 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Criteria;
+import org.hibernate.Transaction;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -541,5 +544,21 @@ public class TmPersonnelDAO {
         }
     }
     
-    
+    public Long getMaxPisn() {
+        Long pisn = 0L;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
+            if (bigDecimal != null) {
+                pisn = bigDecimal.longValue();
+            }
+        } finally {
+            session.close();
+        }
+        return pisn;
+    }
 }
