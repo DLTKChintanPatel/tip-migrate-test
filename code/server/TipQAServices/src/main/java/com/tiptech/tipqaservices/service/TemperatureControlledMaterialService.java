@@ -1,4 +1,4 @@
-// LINT_TAG 23A4832D54E5E7BCA6DD2BC8676DA8C7DA8F40AF7CEA8CD6E06924F022A8FFBC
+// LINT_TAG 276703748541B8C17BEC53A9667BAF40BBF8469CAFB15E948D9A00516B18C89
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -286,6 +286,12 @@ public class TemperatureControlledMaterialService {
                     }
 
                 }
+
+                if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getDateContainerOpened() != null) {
+                    Date newShelfLifeWipExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
+                    inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                }
+
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
