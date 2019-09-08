@@ -1,4 +1,4 @@
-// LINT_TAG B70F66B151A3FB873ADFD80C250F3C0C3785F9BC2040426EA9273D4532584FF2
+// LINT_TAG 9E7A9F7440F0B87D669628ABC4C3DC9F02C73B29D426FC8B068DAE7A91B08173
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -459,8 +459,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             String organizationID = agentOptions.organizationID;
-            String[] warehouseFilters = organizationID.split(";");
-
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
@@ -486,6 +484,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();

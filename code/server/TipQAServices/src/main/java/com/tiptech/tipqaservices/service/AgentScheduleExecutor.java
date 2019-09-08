@@ -1,4 +1,4 @@
-// LINT_TAG ECA8989552A257C4D7915CB6CBCEB9118E76556851F15806CAFF4515DA5CA6E8
+// LINT_TAG FB8A060F81019D6BD9961FA0EEE7DE3BCD6C9ED60BAA4EE20D92827EE921E88B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
@@ -41,12 +42,6 @@ public class AgentScheduleExecutor implements Runnable {
 
     @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
-    
-    @Autowired
-    private InterfaceCronsService interfaceCronsService;
-    
-    @Autowired
-    private InterfaceReportsService interfaceReportsService;
 
     private final InterfaceDAO interfaceDAO;
 
@@ -89,58 +84,57 @@ public class AgentScheduleExecutor implements Runnable {
         if (Objects.isNull(agents) || agents.isEmpty()) {
             return;
         }
-        
 
-        for (AgentInfoDTO agent : agents) {    
-            try {      
-                String scheduleType = AgentUtil.getScheduleType (agent);
-                String scheduleInterval = AgentUtil.getScheduleInterval (agent);
-                AgentProcessRequestDTO c = new AgentProcessRequestDTO(
-                        agent.getBusinessUnit(),
-                        agent.getMrpType(),
-                        agent.getAgentType()
-                );
-                String k = c.getKey();
+        for (AgentInfoDTO agent : agents) {
+            InterfaceAgentOptions agentOptions;
+            agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
-                boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
-                        || (Strings.isBlank(scheduleType) || Strings.isBlank(scheduleInterval))
-                        || (agent.getNextStartTime() == null);
 
-                if (shouldSkipProcessing) {
-                    if (threadMap.containsKey(k)) {
-                        threadMap.get(k).cancel(true);
-                        threadMap.remove(k);
-                    }
-                    continue;
+            AgentProcessRequestDTO c = new AgentProcessRequestDTO(
+                    agent.getBusinessUnit(),
+                    agent.getMrpType(),
+                    agent.getAgentType()
+            );
+
+            String k = c.getKey();
+
+            boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
+                    || (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval))
+                    || (agent.getNextStartTime() == null);
+
+            if (shouldSkipProcessing) {
+                if (threadMap.containsKey(k)) {
+                    threadMap.get(k).cancel(true);
+                    threadMap.remove(k);
                 }
+                continue;
+            }
 
-                if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
-                    continue;
-                }
+            if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
+                continue;
+            }
 
-                AgentETLScheduler processAgent = null;
+            AgentETLScheduler processAgent = null;
 
-                if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
-                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
-                    processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
-                } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())
-                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
-                    processAgent = new AgentETLScheduler(interfaceDeltekToTipQaService, agent, c);
-                } else if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
-                        && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
-                    processAgent = new AgentETLScheduler(interfaceTipQaToOracleService, agent, c);
-                } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
-                    processAgent = new AgentETLScheduler(interfaceCronsService, agent, c);
-                } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
-                    processAgent = new AgentETLScheduler(interfaceReportsService, agent, c);
-                } else {
-                    continue;
-                }
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
+                processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
+            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
+                processAgent = new AgentETLScheduler(interfaceDeltekToTipQaService, agent, c);
+            } else if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())
+                    && agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                processAgent = new AgentETLScheduler(interfaceTipQaToOracleService, agent, c);
+            }  else {
+                continue;
+            }
+            //todo add cron under TQ-633
 
+            try {
                 AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
-                        scheduleType,
-                        scheduleInterval
+                        agentOptions.scheduleType,
+                        agentOptions.scheduleInterval
                 );
 
 
@@ -156,27 +150,21 @@ public class AgentScheduleExecutor implements Runnable {
                     }
                 }
 
-                if (scheduleInfo.getLapse() <= 0L) { 
-                   Date nextStartTime = null;
-                   nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval);
-                   interfaceDAO.updateAgentStatusForAgent(agent.getAgentStatusPk(), agent.getAgentStatus(), nextStartTime);
-                   scheduleInfo = AgentUtil.calculateSchedule(
-                        agent.getNextStartTime().getTime(),
-                        scheduleType,
-                        scheduleInterval
-                    );
+                if (scheduleInfo.getLapse() <= 0L) {
+                    continue;
                 }
+
+
                 threadMap.putIfAbsent(k,
                         scheduler.scheduleWithFixedDelay(
                                 processAgent,
                                 scheduleInfo.getLapse(),
                                 scheduleInfo.getDelay(),
                                 scheduleInfo.getUnit()));
-            
-                } catch (Exception e) {
-                    logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
-                } 
+            } catch (Exception e) {
+                logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
+                return;
+            }
         }
-
     }
 }

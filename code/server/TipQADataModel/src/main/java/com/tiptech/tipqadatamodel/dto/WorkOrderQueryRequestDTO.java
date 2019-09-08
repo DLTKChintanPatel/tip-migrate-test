@@ -1,4 +1,4 @@
-// LINT_TAG EA219B560AE657C8A7B654E90FCC186A15094BCA4AAB60BB170BC412700FBA98
+// LINT_TAG D8CB564193DE432342D5D92B6DB35F8163ED0DB29C22081B2CCFC9CA46D9E595
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date jobDate;
+    private boolean printOneReportForEachSerial;
+    private boolean ignoreWildCard;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -446,5 +448,21 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setJobDate(Date jobDate) {
         this.jobDate = jobDate;
+    }
+
+    public boolean isPrintOneReportForEachSerial() {
+        return printOneReportForEachSerial;
+    }
+
+    public void setPrintOneReportForEachSerial(boolean printOneReportForEachSerial) {
+        this.printOneReportForEachSerial = printOneReportForEachSerial;
+    }
+
+    public boolean isIgnoreWildCard() {
+        return ignoreWildCard;
+    }
+
+    public void setIgnoreWildCard(boolean ignoreWildCard) {
+        this.ignoreWildCard = ignoreWildCard;
     }
 }

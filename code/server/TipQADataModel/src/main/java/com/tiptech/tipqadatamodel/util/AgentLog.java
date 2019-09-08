@@ -1,4 +1,4 @@
-// LINT_TAG B615DD0E41751B6FB3A6FEB15189B98856D60FB986B4633BAA71F8EF1F33A39E
+// LINT_TAG EAE9D2DCA22C29FBCECE5FE7A053FC19A4E14BA5F4725AB0FE4A4FFFD668BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,6 +146,9 @@ public class AgentLog {
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
                 case RI_ROUTINGS:
                     logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().riRoutingsOptions.errorLoggingName);
+                    break;
+                case ESCALATION:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().tEscalationOptions.errorLoggingName);
                     break;
                 case PODETAIL:
                     logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().poDetailOptions.errorLoggingName);

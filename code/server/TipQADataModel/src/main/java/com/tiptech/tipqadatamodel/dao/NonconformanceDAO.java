@@ -1,4 +1,4 @@
-// LINT_TAG DA19EB25E0E1E5DA80C3C5920507D1A539125E12149D0A7F9F842A695F7BDE34
+// LINT_TAG 98BF0B9BC557B0AA2F379194144DFB35C583FE3457A210916691FFEC4E0CB98F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3088,7 +3088,7 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
                 + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         } else {
-            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR0( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
                     + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         }
         if(!"A".equals(userBuInfo.getProjectAccess())){

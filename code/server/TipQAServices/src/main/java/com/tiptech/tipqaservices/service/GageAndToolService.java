@@ -1,4 +1,4 @@
-// LINT_TAG FE74927C48A58A060BCFFDF59F05C621C674513FA25B186D1D1F702FF284B400
+// LINT_TAG D01F7AD6971CEAA62E522C53163AB62390F8B4C7566D9778E326F8F7B7FB8BEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
@@ -327,6 +329,9 @@ public class GageAndToolService {
     private GtCalStdUsedDAO gstCalStdUsedDAO;
     
     @Autowired
+    private GtStdUsedDAO gtStdUsedDAO;
+    
+    @Autowired
     private NonconformanceDAO ncDAO;
     
     @Autowired
@@ -354,7 +359,7 @@ public class GageAndToolService {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<String> gtypeList = gtTypeDao.getGtypeList(buList);
-        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList);
+        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList, buList);
         response.setGtAccess(gtAccess);
         return response;
     }
@@ -2896,6 +2901,9 @@ public class GageAndToolService {
                 response.setMessage("NO_CRITERIA_ON_FILE");
                 return response;
             }
+            else{
+                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());
+            }
         } else {
             if(!isNull(req.getToolCriteria())){
                 logger.info("saveUpdateGtProcess: generateGtCalRecord");
@@ -4301,5 +4309,23 @@ public class GageAndToolService {
         response.setGtCalRecord(calRec);
         return response;
     }
+     
+     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber) throws SQLException{
+         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+         List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
+         for(GtStdUsed gtStdUsed: gtStdUsedList){
+             GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+             gtCalStdUsed.setAutoLoad("T");
+             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
+             gtCalStdUsed.setWhoModified(userInfo.getLoginId());
+             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
+             gtCalStdUsed.setGtCalStdUsedPk(0);
+             gtCalStdUsed.setGtsn(gtsn);
+             gtCalStdUsed.setAppliesToInspection("F");
+             gtCalStdUsed.setDateUsed(null);
+             gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
+         }
+     }
     
 }

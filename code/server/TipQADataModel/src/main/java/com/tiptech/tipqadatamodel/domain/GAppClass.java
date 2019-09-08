@@ -1,7 +1,8 @@
-// LINT_TAG 91AD1F650D8149B4EFC4B9D972B2D19848A4B23743FC15D17362AD3F61BE2B4F
+// LINT_TAG A65B2001F53B013B8B8E0458FABC28A34F3D5EDFF5C97798019EBB0427DF4C47
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -21,6 +22,7 @@ public class GAppClass  extends DomainBase {
     private String appClass;
     private String businessUnit;
     private String appDescription;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
     @JsonSerialize(using=JsonDateSerializer.class)

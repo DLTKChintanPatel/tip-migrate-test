@@ -1,4 +1,4 @@
-// LINT_TAG C40ED797552C24CB2A91043F33BCC2D466C517BE1F7BE2081F8886D2D5E0B7BB
+// LINT_TAG 9C28EB064CFD5C0B6D53870051F6854B11986899D586AF0494648A6F45F7BAE9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -20,6 +20,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateReceiverNumber;
     private boolean validateWorkOrder;
     private boolean validateSerialNumber;
+    private boolean validatePartNumber;
     private Integer id;
 
     public boolean isValidateLotCode() {
@@ -157,14 +158,15 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     public void setValidateSerialNumber(boolean validateSerialNumber) {
         this.validateSerialNumber = validateSerialNumber;
     }
-    
-    
-    
-    
-    
-    
-    
 
+    public boolean isValidatePartNumber() {
+        return validatePartNumber;
+    }
+
+    public void setValidatePartNumber(boolean validatePartNumber) {
+        this.validatePartNumber = validatePartNumber;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

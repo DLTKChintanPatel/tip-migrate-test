@@ -1,4 +1,4 @@
-// LINT_TAG AE7E877A411215C4C4F5124F6B32366E46C5DDB453B82A6670D264D39467F491
+// LINT_TAG 8EEAFC78EC7770387B6AC0E5D5F7FA25F6F7EAAA5734D1A2CCA80D0E192CAACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
@@ -31,6 +33,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +45,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository( value = "DMTypeDAO" )
 @Transactional
-public class DMTypeDAO {
+public class DMTypeDAO extends BaseDAO{
 
     
     final static Logger logger = LogManager.getLogger(DMTypeDAO.class);
@@ -376,4 +380,32 @@ public class DMTypeDAO {
         return resList;
     }
      
+    public DmTypeHist getLatestDmTypeHist(String dmTypeCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmTypeHistByMaxRevision(session, dmTypeCode, businessUnit);
+    }
+    
+    public DmTypeHist getDmTypeHistByMaxRevision(Session session, String dmTypeCode, String businessUnit) {
+        long maxRevision = getMaxRevisionOfDmTypeHist(session, dmTypeCode, businessUnit);
+        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmTypeCode", dmTypeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        DmTypeHist response = querySingle(DmTypeHist.class, conditions);
+        return response;
+    }
+    
+    public long getMaxRevisionOfDmTypeHist(Session session, String dmTypeCode, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(REVISION) AS MAXREV FROM DM_TYPE_HIST WHERE DM_TYPE_CODE = :dmTypeCode AND BUSINESS_UNIT = :businessUnit ");
+ 
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.setParameter("dmTypeCode", dmTypeCode);
+        query.setParameter("businessUnit", businessUnit);
+        Long res = (Long)query.uniqueResult();
+        long max = res == null ? 0 : res;
+        return max;
+    }
 }

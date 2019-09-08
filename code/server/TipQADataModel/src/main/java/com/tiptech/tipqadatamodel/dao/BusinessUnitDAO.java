@@ -1,4 +1,4 @@
-// LINT_TAG 94FB69937DADDFDBD7F7F19C625FCAFD5F61B37D86469560EA82A16D6156F66A
+// LINT_TAG 609CCC6BB0A10EA3E1E2DD28263A72020D6A674DCC5DC39106212A6AA580FB16
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.nio.charset.Charset;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -24,6 +23,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.codec.binary.Base64;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -412,8 +412,9 @@ public class BusinessUnitDAO extends BaseDAO {
     public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         if(!isNullorEmpty(lData)){
             //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
-           Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
-           businessUnitObj.setReportHeaderImage(blob);
+            byte[] logoArr = Base64.decodeBase64(lData);
+            Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(logoArr);
+            businessUnitObj.setReportHeaderImage(blob);
         }
         businessUnitObj.setGBusinessUnitPk(0);
         session.save(businessUnitObj);
