@@ -1,4 +1,4 @@
-// LINT_TAG 484A337AEED4B3450492BEC9B6FF9FEDCB32F3BE7AC254AD61C836907209E8B5
+// LINT_TAG AE63B57229B8F986AFF1CD01E926F6062B51E167BA98707222079C1EC587F114
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -15,7 +15,7 @@ public class GHostTransDispDAO {
     private SessionFactory sessionFactory;
 
     public void saveOrUpdateGHostTrans(GHostTransDisp gHostTransDisp, boolean isNew) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         try {
             if(isNew) {
                 session.save(gHostTransDisp);
@@ -25,7 +25,7 @@ public class GHostTransDispDAO {
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            session.close();
+
         }
     }
 }
