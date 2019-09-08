@@ -1,4 +1,4 @@
-// LINT_TAG B927B8BB9274C0A52E382CA9F2B0364523F15699E784B92EBC595D097C696DEC
+// LINT_TAG 3094929BC4D101D82806732532CCECE5269304814483AB259DC340D9558822E4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7152,7 +7152,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.measure;
+                    container[0].innerText = Number(options.data.measure).toFixed(4);
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     }
