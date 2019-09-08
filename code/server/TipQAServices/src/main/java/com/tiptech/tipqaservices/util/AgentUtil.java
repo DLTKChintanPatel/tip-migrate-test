@@ -1,4 +1,4 @@
-// LINT_TAG 3379D72138541AEEA9649BFD22001F042A2C5A356B6F62DA3A7F9EF9336C2C41
+// LINT_TAG 9F738C597CEEE504D9FE0C34C5A678797D919954A10A0ED3AD6E1E51E0A98909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,11 @@ package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
+import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
 import com.tiptech.tipqadatamodel.domain.TRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.domain.TRIWarningOptions;
+import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -203,10 +206,22 @@ public class AgentUtil {
                         break;
                 }
                 break;
+            case "PODETAIL":
+                TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
+                scheduleType = poDetailOptions.scheduleType;
+                break;
+            case "DPM":
+                TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
+                scheduleType = dpmResultOptions.scheduleType;
+                break;
             case "REPORTS":
                 TRIWarningOptions riWarningOptions;
                 riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
                 scheduleType = riWarningOptions.scheduleType;
+                break;
+            case "SRMNTHRSLT":
+                TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
+                scheduleType = srMonthlyResultOptions.scheduleType;
                 break;
             default :
                 InterfaceAgentOptions agentOptions;
@@ -237,9 +252,20 @@ public class AgentUtil {
                 riWarningOptions = agent.getAgentOptions().tRIWarningOptions;
                 scheduleInterval = riWarningOptions.scheduleInterval;
                 break;
+            case "PODETAIL":
+                TPODetailOptions poDetailOptions = agent.getAgentOptions().poDetailOptions;
+                scheduleInterval = poDetailOptions.scheduleInterval;
+                break; 
+            case "DPM":
+                TDpmResultsOptions dpmResultOptions = agent.getAgentOptions().dpmResultOptions;
+                scheduleInterval = dpmResultOptions.scheduleInterval;
+                break;
+            case "SRMNTHRSLT":
+                TSRMonthlyResultOptions srMonthlyResultOptions = agent.getAgentOptions().srMonthlyResultOptions;
+                scheduleInterval = srMonthlyResultOptions.scheduleInterval;
+                break;
             default :
-                InterfaceAgentOptions agentOptions;
-                agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+                InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
                 scheduleInterval = agentOptions.scheduleInterval;
                 break;
         }
