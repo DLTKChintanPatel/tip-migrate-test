@@ -1,4 +1,4 @@
-// LINT_TAG 811E1DA09EFD9E24AE5BBDBF2D2FD5CEA1BFECD53544221A7F303C0C3C99D4C9
+// LINT_TAG EB742C1663EA4E94AF20F43D8D60031DDE40020EBF8D16EB29614966DF743F9F
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -344,11 +344,13 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode":            "virtual",
-                "showScrollbar":   "always",
-                "useNative":       false,
-                "scrollByContent": true,
-                "scrollByThumb":   true
+                "mode":                "virtual",
+                "showScrollbar":       "always",
+                "useNative":           false,
+                "scrollByContent":     true,
+                "scrollByThumb":       true,
+                "columnRenderingMode": 'virtual',
+                "rowRenderingMode":    'virtual'
             },
             "height":          500,
             "wordWrapEnabled": true,

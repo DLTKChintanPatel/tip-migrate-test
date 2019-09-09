@@ -1,9 +1,10 @@
-// LINT_TAG ED551289D87A371A033A1D6BE3D0996D39991E32E1AEBD51C9DD0C37D421041C
+// LINT_TAG A454DD46BE057595067D32AED1DF28A8AC45FA28F4ABDEB4F2777759030736D4
 
 'use strict';
 import $log from 'hlog';
 import TmCourseTemplateController from '../tmCourseTemplate.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openPersonnelIdFindForm } from '../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmCourseTemplateCourseController extends TmCourseTemplateController {
     constructor ( dataService, tmCourseTemplateDomain, tmCourseTemplateService, tmCourseTemplateCourseService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -130,6 +131,22 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
             this.domain.currentSelectedRecord.skillLevel = selectedRowData.skillLevel;
             this.dataChanged();
         }
+    }
+
+    openPersonnelIdFindFormModal() {
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this, false, true);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData) {
+            this.domain.currentSelectedRecord.instructorId = selectedRowData.personnelId;
+            this.dataChanged();
+        }
+        setTimeout(function() {
+            $("#instructorId").focus()
+            ;
+        }, 200);
     }
 
     dataChanged() {

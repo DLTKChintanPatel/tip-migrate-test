@@ -1788,6 +1788,10 @@ class DataService {
         return this.doPut('configuration/capability/create', params);
     }
 
+    getCapabilityCodeList(params) {
+        return this.doPut('cm/getCapabilityCodeList', params);
+    }
+
     updateCapability(params) {
         return this.doPut('configuration/capability/update', params);
     }
@@ -7105,7 +7109,7 @@ class DataService {
     }
 
     getAgentLog(params) {
-        return this.doPut('interface/getAgentLog', params);
+        return this.doPut('interface/getAgentLog', params, true);
     }
 
     getMassDocReassignmentQueryList(params) {
@@ -7856,6 +7860,10 @@ class DataService {
         return this.doPut("interface/getAgentDetail", params);
     }
 
+    getLoginIdDetailList(params) {
+        return this.doPut("find/getLoginIdDetailList", params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
@@ -7889,6 +7897,10 @@ class DataService {
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
+        return this.doPut("interface/processAgent", params, true);
+    }
+
+    runOnceAgentBackgroundProcessSendEmail(params) {
         return this.doPut("interface/processAgent", params);
     }
 
@@ -8099,6 +8111,35 @@ class DataService {
     getOperationTimeLapseData(params) {
         return this.doPut('dataCapture/getOperationTimeLapseList', params);
     }
+
+    resendErroredEmail(params) {
+        return this.doPut("interface/resendErroredEmail", params);
+    }
+
+    testSMTPConnection(params) {
+        return this.doPut("interface/testSMTPConnection", params);
+    }
+
+    getAgentMaintenanceGridColumns(params) {
+        return this.doPut('interface/getAgentMaintenanceGridColumns', params);
+    }
+
+    getAgentMaintenanceGridData(params) {
+        return this.doPut('interface/getAgentMaintenanceGridData', params);
+    }
+
+    saveAgentMaintenanceGridData(params) {
+        return this.doPut('interface/saveOrUpdateAgentGridMaintenanceData', params);
+    }
+
+    getAgentLogUpdates(params) {
+        return this.doPut("interface/getAgentLogUpdate", params);
+    }
+
+    reprocessPoLineItemRecords(params) {
+        return this.doPut("SupplierManagement/reprocessPoLineItemRecords", params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

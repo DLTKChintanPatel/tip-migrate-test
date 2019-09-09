@@ -1,4 +1,4 @@
-// LINT_TAG E563C852842EC929C6D5AC1ECD57021F8B14AA96BCBC71D7AF74855EA30B4821
+// LINT_TAG B5C95BDB58144CFBAA3B214F8E0DD8314F712435010B611EF6724721A3A8FA23
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -105,6 +105,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.skipDupRowValidation = false;
         this.newData = {} ;
         this.warningMessageOk = null;
+        this.llSerialNumberChanged = false;
         this.llPartNumberChanged = false;
 
         $scope.$on( 'tip:logout', () => {
@@ -745,6 +746,8 @@ class TcDetailController extends TraceableConfigurationController {
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
 
+            dataGrid.deleteColumn('buttons');
+
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -880,6 +883,88 @@ class TcDetailController extends TraceableConfigurationController {
                         }).appendTo(container);
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
+                } else if (col.dataField == 'llSerialNumber') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.llSerialNumber ? options.data.llSerialNumber : '');
+                        // container.append('</span>');
+                        if (options.data.traceBySerialNumber != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                    col.editCellTemplate = (container, options) => {
+                        container.empty();
+                        $('<div style="z-index: 1000;"/>').dxTextBox({
+                            "inputAttr":      { 'style': 'text-transform: uppercase' },
+                            "value":          options.value,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value.toUpperCase());
+                            }
+                        }).appendTo(container);
+                    };
+                } else if (col.dataField == 'lotCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.lotCode ? options.data.lotCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByLotCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'heatCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.heatCode ? options.data.heatCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByHeatCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'dateCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.dateCode ? options.data.dateCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByDateCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'traceCode') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.traceCode ? options.data.traceCode : '');
+                        // container.append('</span>');
+                        if (options.data.traceByTraceCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'workOrder') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.workOrder ? options.data.workOrder : '');
+                        // container.append('</span>');
+                        if (options.data.traceByWorkOrder != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'receiverNumber') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.receiverNumber ? options.data.receiverNumber : '');
+                        // container.append('</span>');
+                        if (options.data.traceByReceiverNumber != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'storedUid') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.storedUid ? options.data.storedUid : '');
+                        // container.append('</span>');
+                        if (options.data.traceByUid != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
                 }
             });
         };
@@ -919,16 +1004,16 @@ class TcDetailController extends TraceableConfigurationController {
                     tempData[keys[i]] = e.newData[keys[i]];
                 }
                 // if (!angular.equals(e.oldData, this.currentLowerRecord) || this.isApplyClicked) {
-                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                        this.newData.data = angular.copy(e.newData);
-                        this.newData.rowId = angular.copy(e.oldData.id);
-                        // thisScope.e = e;
-                        this.tcDetailService.rowUpdating(e, this);
-                    } else {
-                        if ( !e.oldData.isInserted ) {
-                            e.newData.isModified = true;
-                        }
-                    }
+                // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                this.newData.data = angular.copy(e.newData);
+                this.newData.rowId = angular.copy(e.oldData.id);
+                // thisScope.e = e;
+                this.tcDetailService.rowUpdating(e, this);
+                // } else {
+                //     if ( !e.oldData.isInserted ) {
+                //         e.newData.isModified = true;
+                //     }
+                // }
                 // }
             }
             // if ( e.newData.llPartNumber ) {
@@ -970,6 +1055,13 @@ class TcDetailController extends TraceableConfigurationController {
                             this.tcDetailService.checkDupCount(rtn, rowdata, this);
                         });
                     }
+                }
+                if (this.llSerialNumberChanged) {
+                    this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llSerialNumberChanged = false;
                 }
                 if (this.llPartNumberChanged) {
                     this.tcDetailService.updateTraceByFields(rowdata).then(() => {
@@ -1314,6 +1406,7 @@ class TcDetailController extends TraceableConfigurationController {
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
     changeState () {
+        this.reallyContinueWithoutSaving = true;
         this.continueWithoutSaving = true;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
         if ( this.goingToStateWithoutSaving ) {
@@ -1326,7 +1419,7 @@ class TcDetailController extends TraceableConfigurationController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                if ( !this.continueWithoutSaving ) {
+                if ( getGridInstance(this.tcLowerLevelGridContainer).hasEditData() && !this.continueWithoutSaving ) {
                     this.goingToStateWithoutSaving = super.getGoingToState();
                     event.preventDefault();
                     doLogout = false;
@@ -1744,15 +1837,25 @@ class TcDetailController extends TraceableConfigurationController {
 
     updateRows () {
         if ( !this.massDataEntry ) {
+            let lowerLevelList = angular.copy(this.tcModifiedLowerLevelList);
+            for (let row of lowerLevelList) {
+                row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? this.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? this.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? this.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                row.dateConfirmed = typeof row.dateConfirmed != 'string' ? this.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                row.dateModified = typeof row.dateModified != 'string' ? this.dateToFrmtDate(row.dateModified) : row.dateModified;
+                row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? this.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+            }
             let params = {
                 "loginId":                this.userData.loginId,
                 "businessUnit":           this.userData.businessUnit,
                 "ulsn":                   this.snUpperLevel.ulsn,
                 "ulRev":                  this.snUpperLevel.ulRev,
-                "lowerConfigurationList": this.tcModifiedLowerLevelList
+                "lowerConfigurationList": lowerLevelList
             };
             this.tcDetailService.updateTcLowerLevel( params ).then( data => {
                 if ( data.success === 'T' ) {
+                    this.snUpperLevel.ulRev = data.ulRev;
                     this.getTcLowerLevelList();
                 }
             } );
@@ -2128,6 +2231,9 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
             selectedRowData.validateSerialNumber = false;
         }
+        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
+            selectedRowData.validatePartNumber = false;
+        }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.validateReceiverNumber = false;
         }
@@ -2153,6 +2259,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
             selectedRowData.workOrder = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
+            selectedRowData.llSerialNumber = "";
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
             selectedRowData.llPartNumber = "";
@@ -2229,7 +2338,7 @@ class TcDetailController extends TraceableConfigurationController {
                     for (let i = 0; i < data.length; i++) {
                         let lower = data[i];
                         if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                            let rowIndex = grid.getRowIndexByKey(lower);
+                            let rowIndex = grid.getRowIndexByKey(lower.id);
                             if (rowIndex != -1) {
                                 grid.editRow(rowIndex);
                                 grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
@@ -2936,7 +3045,9 @@ class TcDetailController extends TraceableConfigurationController {
             dataGrid.getSelectedRowsData()[0].isDeleted = true;
         }
         //angular.merge(this.rowDelta, theKey);
-        dataGrid.deleteRow(indices[0]);
+        dataGrid.saveEditData().then(() => {
+            dataGrid.deleteRow(indices[0]);
+        });
         // dataGrid.refresh();
         // dataGrid.saveEditData();
     }

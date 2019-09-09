@@ -74,6 +74,7 @@ import './accessControl/accessControl';
 import './accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay';
 import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 import './receivingInspection/receivingInspection';
+import './receivingInspection/riReports/riWarning/riWarning';
 import './codeMaintenance/dmCategory/dmCategory';
 import './codeMaintenance/department/department';
 import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
@@ -261,6 +262,7 @@ export default angular.module('app.components', [
     'app.rispecificcriteria',
     'app.rimaintainlocbyinspection',
     'app.riprioritybyinspection',
+    'app.riwarning',
     riPriorityByPartNumber.name,
     riPriorityByPoLineNumber.name,
     riPriorityByProject.name,

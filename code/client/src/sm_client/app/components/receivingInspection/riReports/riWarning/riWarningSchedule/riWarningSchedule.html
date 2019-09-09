@@ -1,0 +1,131 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-2 col-sm-2" style="float: right;">
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
+                ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                {{vm.vari[0].CANCEL}}
+            </button>
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}"
+                ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                {{vm.vari[0].SAVE}}
+            </button>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-7 col-md-7">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly"
+                        ng-model="vm.tRIWarningOptions.ScheduleType" ng-change="vm.valueChanged()">
+                        <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                </div>
+                <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Weekly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDay"
+                            ng-change="vm.valueChanged()">
+                            <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDate"
+                            ng-change="vm.valueChanged()">
+                            <option ng-repeat="select in vm.monthList" ng-value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div
+                    ng-if="vm.tRIWarningOptions.ScheduleType == 'Minutes' || vm.tRIWarningOptions.ScheduleType == 'Hours'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control"
+                            ng-change="vm.valueChanged()"
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                            ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
+                    </div>
+                </div>
+                <div
+                    ng-if="vm.tRIWarningOptions.ScheduleType == 'Daily' || vm.tRIWarningOptions.ScheduleType == 'Weekly' || vm.tRIWarningOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-3" style="padding-left: 0;">
+                        <input ng-disabled="vm.screenIsViewOnly" type="time" class="form-control"
+                            ng-model="vm.ScheduleTime" style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()"
+                            step="1">
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.tRIWarningOptions.ErrorLoggingName">
+                            <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-5 col-md-5">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus"/>    
+                </div>
+                <div class="col-md-2">
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-3 col-sm-3" style="float: right;">
+            <button type="button" class="btn btn-default" ng-click="vm.changeAgentStatus()" ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus == 'RunOnce'">
+                {{vm.queryData.agentStatus == 'Stopped' || vm.queryData.agentStatus == 'RunOnce' ? vm.vari[0].ACTIVE_AGENT : vm.vari[0].DEACTIVATE_AGENT}}
+            </button>
+            <button type="button" class="btn btn-default" ng-click="vm.triggerRunOnce()"
+                ng-disabled="vm.screenIsViewOnly || vm.queryData.agentStatus != 'Stopped'">
+                {{vm.vari[0].RUN_ONCE}}
+            </button>
+        </div>
+    </div>
+</div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+</style>

@@ -1,45 +1,45 @@
-// LINT_TAG F2FAB336B279AB316213117F6B123DD0CB79C2AAFD2B024603AD3B1370228E91
+// LINT_TAG 4166D069FBC88D121EBC2269E17F613D5DEF579D6AEB08259929ACED236A9C54
 'use strict';
 import $log from 'hlog';
 
 class ipInspectInspectService {
-    constructor ( dataService, $q ) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
         this.$q = $q;
     }
 
-    getIpFaiDetailList ( request ) {
-        return this.dataService.getIpFaiDetailList( request ).then( result => result.data );
+    getIpFaiDetailList(request) {
+        return this.dataService.getIpFaiDetailList(request).then(result => result.data);
     }
 
-    getIpMemoText ( request ) {
-        return this.dataService.getMemoText( request ).then( result => result.data );
+    getIpMemoText(request) {
+        return this.dataService.getMemoText(request).then(result => result.data);
     }
 
-    getAttachment ( request ) {
-        return this.dataService.getAttachment( request ).then( result => result.data );
+    getAttachment(request) {
+        return this.dataService.getAttachment(request).then(result => result.data);
     }
 
-    getMemoHistText ( params ) {
-        return this.dataService.getMemoHistText( params ).then( data => data.data );
+    getMemoHistText(params) {
+        return this.dataService.getMemoHistText(params).then(data => data.data);
     }
 
-    ipInsertCommonCriteria ( params ) {
-        return this.dataService.ipInsertCommonCriteria( params ).then( data => data.data );
+    ipInsertCommonCriteria(params) {
+        return this.dataService.ipInsertCommonCriteria(params).then(data => data.data);
     }
 
-    ipDeleteCriteria ( params ) {
-        return this.dataService.ipDeleteCriteria( params ).then( data => data.data );
+    ipDeleteCriteria(params) {
+        return this.dataService.ipDeleteCriteria(params).then(data => data.data);
     }
 
-    validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang ) {
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
         var deferred = this.$q.defer();
         let validation = {};
-        const dupExits = toolUsage.some( row => {
-            return ( row.toolNum === toolNum ) && ( row.critCode === criteriaRow.critCode ) && ( row.critSn === criteriaRow.critSN ) && ( row.critType === criteriaRow.critType );
-        } );
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
 
-        if ( dupExits ) {
+        if (dupExits) {
             validation.validated = false;
             let message = lang.TOOL_ALREADY_ENTERED_ERROR;
             message = message.replace("%1%", toolNum);
@@ -47,24 +47,24 @@ class ipInspectInspectService {
             validation.message = message;
             validation.askToContinue = false;
             validation.toolNumDesc = "";
-            deferred.resolve( validation );
+            deferred.resolve(validation);
         } else {
-            this.doToolValidation( toolNum, gageValidate, lang ).then( result => {
-                deferred.resolve( result );
-            } );
+            this.doToolValidation(toolNum, gageValidate, lang).then(result => {
+                deferred.resolve(result);
+            });
         }
         return deferred.promise;
     }
 
-    doToolValidation ( toolNum, gageValidate, lang ) {
+    doToolValidation(toolNum, gageValidate, lang) {
         //call server to validate tool and skill.
-        return this.dataService.validateToolNumber( toolNum, gageValidate ).then( result =>{
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
             let message = lang[result.data.message] ? lang[result.data.message] : result.data.message;
             return { "validated": result.data.validated, "message": message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
-        } );
+        });
     }
 
-    saveToolNumEntered ( toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData ) {
+    saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
         //add tool to grid.
         let newTool = {
             "usageSn":             0,
@@ -81,42 +81,42 @@ class ipInspectInspectService {
             "reasonModified":      "I",
             "ipResultToolUsagePk": 0
         };
-        $log.info( 'New Tool entered. ', newTool );
+        $log.info('New Tool entered. ', newTool);
         //Save to database
-        return this.saveTool( newTool ).then( result => {
-            if ( result.ipToolUsage ) {
-                ipToolUsageData.push( result.ipToolUsage );
-                criteriaToolUsageData.push( result.ipToolUsage );
+        return this.saveTool(newTool).then(result => {
+            if (result.ipToolUsage) {
+                ipToolUsageData.push(result.ipToolUsage);
+                criteriaToolUsageData.push(result.ipToolUsage);
             }
-        } );
+        });
     }
-    saveTool ( ipToolUsageRec ) {
-        return this.dataService.ipSaveTool( ipToolUsageRec ).then( result => result.data );
+    saveTool(ipToolUsageRec) {
+        return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);
     }
 
-    deleteTool ( toolNum, criteriaToolUsageData, ipToolUsageData ) {
+    deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
-        for ( let i = 0; ( i < criteriaToolUsageData.length ) && ( index == -1 ); i++ ) {
-            if ( criteriaToolUsageData[i].toolNum === toolNum ) {
+        for (let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++) {
+            if (criteriaToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
         }
-        if ( index > -1 ) {
-            criteriaToolUsageData.splice( index, 1 ); //Delete tool from local array.
+        if (index > -1) {
+            criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
         }
         index = -1;
-        for ( let i = 0; ( i < ipToolUsageData.length ) && ( index == -1 ); i++ ) {
-            if ( ipToolUsageData[i].toolNum === toolNum ) {
+        for (let i = 0; (i < ipToolUsageData.length) && (index == -1); i++) {
+            if (ipToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
         }
-        if ( index > -1 ) {
-            this.dataService.ipDeleteTool( ipToolUsageData[index] ); //Delete from database.
-            ipToolUsageData.splice( index, 1 ); //Delete tool from tool storage array.
+        if (index > -1) {
+            this.dataService.ipDeleteTool(ipToolUsageData[index]); //Delete from database.
+            ipToolUsageData.splice(index, 1); //Delete tool from tool storage array.
         }
     }
 
-    getIpFaiColumns ( lang, $scope, $compile ) {
+    getIpFaiColumns(lang, $scope, $compile) {
         return [
             {
                 "alignment": "center",
@@ -178,10 +178,10 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
-                "cellTemplate": ( container, options ) => {
-                    if ( options.data.whoModified ) {
-                        container.append( `${options.data.whoModified} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                "cellTemplate": (container, options) => {
+                    if (options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -209,10 +209,10 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'reviewedBy',
                 "caption":      lang.REVIEWED_BY,
-                "cellTemplate": ( container, options ) => {
-                    if ( options.data.reviewedBy ) {
-                        container.append( `${options.data.reviewedBy} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                "cellTemplate": (container, options) => {
+                    if (options.data.reviewedBy) {
+                        container.append(`${options.data.reviewedBy} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -245,10 +245,10 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'completedBy',
                 "caption":      lang.COMPLETED_BY,
-                "cellTemplate": ( container, options ) => {
-                    if ( options.data.completedBy ) {
-                        container.append( `${options.data.completedBy} ` );
-                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                "cellTemplate": (container, options) => {
+                    if (options.data.completedBy) {
+                        container.append(`${options.data.completedBy} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -331,7 +331,7 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpToolUsageColumns ( lang, $scope, $compile ) {
+    getIpToolUsageColumns(lang, $scope, $compile) {
         return [
             {
                 "alignment":    "center",
@@ -347,7 +347,7 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpInspectInspectionColumns ( lang, ipType, ipRec, $scope, $compile ) {
+    getIpInspectInspectionColumns(lang, ipType, ipRec, $scope, $compile) {
         return [
             {
                 "alignment":    "center",
@@ -368,7 +368,7 @@ class ipInspectInspectService {
                 "dataField":    'serialNumber',
                 "caption":      lang.SERIAL_NUMBER,
                 "visible":      ipRec.isSerialized == 'T' ? true : false,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.serialNumber ? options.data.serialNumber : "";
                 }
             },
@@ -383,14 +383,14 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.measure;
-                    if ( options.data.measurementType == 'A' ) {
+                    if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {
                         if (options.data.measure !== null && options.data.measure !== undefined) {
                             if (!options.data.isMeasurementFailed) {
-                                container.css('background-color', '#01FF33' );
+                                container.css('background-color', '#01FF33');
                             } else {
                                 container.css('background-color', 'red');
                             }
@@ -404,10 +404,18 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang.PASS_FAIL,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.attribute;
-                    if ( options.data.measurementType == "V" ) {
-                        container.addClass( 'readonly' );
+                    if (options.data.measurementType != "A") {
+                        container.addClass('readonly');
+                    } else {
+                        if (options.data.attribute == 'PASS') {
+                            container.css('background-color', '#01FF33');
+                        } else if (options.data.attribute == 'FAIL') {
+                            container.css('background-color', 'red');
+                        } else {
+                            container.css('background-color', 'yellow');
+                        }
                     }
                 }
             },
@@ -415,15 +423,15 @@ class ipInspectInspectService {
                 "alignment":          "center",
                 "dataField":          'faiComplete',
                 "caption":            lang.FAI_COMPLETE,
-                "visible":            ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A' ) ? true : false,
+                "visible":            (ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
                 "allowEditing":       true,
                 "cssClass":           '',
-                "calculateCellValue": function ( rdata ) {
-                    if ( ( ipType.defPassCritFaiComplete === 'T' && rdata.attribute == 'PASS' ) ||
-                            ( ipType.prevFailCritFaiComplete === 'T' && ( rdata.attribute == 'FAIL' || !rdata.attribute ) ) ) {
+                "calculateCellValue": function (rdata) {
+                    if ((ipType.defPassCritFaiComplete === 'T' && rdata.attribute == 'PASS') ||
+                        (ipType.prevFailCritFaiComplete === 'T' && (rdata.attribute == 'FAIL' || !rdata.attribute))) {
                         this.allowEditing = false;
                         this.cssClass = 'readonly';
-                        if ( rdata.attribute == 'PASS' ) {
+                        if (rdata.attribute == 'PASS') {
                             rdata.faiComplete = 'T';
                         } else {
                             rdata.faiComplete = 'F';
@@ -432,12 +440,12 @@ class ipInspectInspectService {
                         this.allowEditing = true;
                         this.cssClass = '';
                     }
-                    let cellvalue = ( rdata.faiComplete == 'T' || rdata.faiComplete == true ) ? true : false;
+                    let cellvalue = (rdata.faiComplete == 'T' || rdata.faiComplete == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
-                    var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -473,11 +481,11 @@ class ipInspectInspectService {
                 "dataField":    'passQty',
                 "caption":      lang.PASS_QUANTITY,
                 "allowEditing": ipRec.isSerialized == 'T' ? true : false,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.passQty;
-                    if ( options.data.passQty > 0 ) {
-                        container.css( 'background-color', '#01FF33' );
-                    }
+                    // if (options.data.passQty > 0) {
+                    //     container.css('background-color', '#01FF33');
+                    // }
                 }
             },
             {
@@ -485,11 +493,11 @@ class ipInspectInspectService {
                 "dataField":    'failQty',
                 "allowEditing": ipRec.isSerialized == 'T' ? true : false,
                 "caption":      lang.FAIL_QUANTITY,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.failQty;
-                    if ( options.data.failQty > 0 ) {
-                        container.css( 'background-color', 'red' );
-                    }
+                    // if (options.data.failQty > 0) {
+                    //     container.css('background-color', 'red');
+                    // }
                 }
             },
             {
@@ -502,8 +510,8 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'defectCode',
                 "caption":      lang.DEFECT_CODE,
-                "visible":      ( ipType.allowDefectCode == 'T' ) ? true : false,
-                "cellTemplate": function ( container, options ) {
+                "visible":      (ipType.allowDefectCode == 'T') ? true : false,
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
                 }
             },
@@ -537,20 +545,20 @@ class ipInspectInspectService {
         ];
     }
 
-    ipInspectionSave ( request ) {
-        return this.dataService.ipInspectionSave( request ).then( result => result.data );
+    ipInspectionSave(request) {
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
     }
 
-    getSingleCommonCriteriaLookup ( params ) {
-        return this.dataService.getSingleCommonCriteriaLookup( params ).then( result => result.data );
+    getSingleCommonCriteriaLookup(params) {
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
     }
 
-    setInsertCommonCriteria ( params ) {
-        return this.dataService.setInsertCommonCriteria( params ).then( result => result.data );
+    setInsertCommonCriteria(params) {
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
     }
 
-    findCommonCriteriaIpList ( params ) {
-        return this.dataService.findCommonCriteriaIpList( params ).then( result => result.data );
+    findCommonCriteriaIpList(params) {
+        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
     }
 
     getCustomDataCalcRunTimeData(params) {

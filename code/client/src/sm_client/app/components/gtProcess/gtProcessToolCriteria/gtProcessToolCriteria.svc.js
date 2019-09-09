@@ -1,4 +1,4 @@
-// LINT_TAG 3B3EAD957E0A835B388A35ACA83BDFF643D174F85A153026CC5D736854395013
+// LINT_TAG 940DAFAB64C8165CE380737259C1FD13CC9791150388A792BEAD2AE616150150
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -117,7 +117,13 @@ class GtProcessToolCriteriaService {
                     if ( options.data.measurementType != "A" ) {
                         container.addClass( 'readonly' );
                     } else {
-                        container.css('background-color', 'yellow');
+                        if (options.data.attribute == 'PASS') {
+                            container.css('background-color', '#01FF33');
+                        } else if (options.data.attribute == 'FAIL') {
+                            container.css('background-color', 'red');
+                        } else {
+                            container.css('background-color', 'yellow');
+                        }
                     }
                 }
             },

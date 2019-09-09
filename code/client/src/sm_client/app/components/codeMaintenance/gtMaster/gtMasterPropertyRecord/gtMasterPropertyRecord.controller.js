@@ -1,4 +1,4 @@
-// LINT_TAG 5F6B04BA8D2BE1C7B205FFC0F33D9AAA876EF3EAA920F3AB7957E7B3143B2A16
+// LINT_TAG 592230FF7C6EE06F5B907D8156B99C07B05239C0C70C901BFA28DC1E6500D82A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -354,7 +354,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

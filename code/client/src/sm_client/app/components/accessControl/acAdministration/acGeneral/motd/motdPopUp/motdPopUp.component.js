@@ -10,15 +10,15 @@ let motdPopUpComponent = function () {
     return {
         template,
         controller,
-        'restrict':         'E',
-        'controllerAs':     'vm',
+        'restrict':     'E',
+        'controllerAs': 'vm',
         "scope":        {
-                "lang":      '=',
-                "fieldname": '=',
-                "pagescope": '='
-            },
-            'bindToController': true
-	};
-}
+            "lang":      '=',
+            "fieldname": '=',
+            "pagescope": '='
+        },
+        'bindToController': true
+    };
+};
 
 export default motdPopUpComponent;

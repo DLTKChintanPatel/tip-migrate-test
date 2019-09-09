@@ -1,4 +1,4 @@
-// LINT_TAG 67CDA75C869C90A603AC219A6A3185A17BBFBE7E9CA568479F3F422DB290339
+// LINT_TAG 232EA828DAD7489A9C656B7CB49C104F2D0F0B5DA6E23329D7249C85CB99362E
 'use strict';
 
 class Enums {
@@ -461,6 +461,10 @@ class Enums {
         this.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riSpecificCriteriaHistoryList";
         this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER = "riSpecificCriteriaUsageListContainer";
         this.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME = "riSpecificCriteriaUsageList";
+
+        // RI Warning Recipient
+        this.RI_WARNING_RECIPIENT_GRID_CONTAINER = "riWarningRecipientGridContainer";
+        this.RI_WARNING_RECIPIENT_GENERIC_NAME = "riWarningRecipientGenericName";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -1169,7 +1173,7 @@ class Enums {
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
 
-        // Popup 75 
+        // Popup 75
         this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
         this.POP_UP_75_PN_CONTAINER = "popUp75PnContainer";
 
@@ -1191,6 +1195,9 @@ class Enums {
         this.PURCHASING_DETAILS_FOR_NC_CONTAINER = "purchasingDetailGridContainer";
         this.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2 = "purchasingDetailGenericName2";
         this.PURCHASING_DETAILS_FOR_NC_CONTAINER_2 = "purchasingDetailGridContainer2";
+
+        //Interface Configuration Maintenance container
+        this.GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer';
     }
 }
 

@@ -5,208 +5,210 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multipleSelect = false;
+var currentScope = {};
 
-class PersonnelIdFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class PersonnelIdFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'personnelIdFindForm';
         this.$state = $state;
-        this.dataService = dataService
-        this.personnelIdListGridContainer = 'personnelIdListGridContainer'
+        this.dataService = dataService;
+        this.personnelIdListGridContainer = 'personnelIdListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        currentScope = this;
     }
-    
-    initialize(){
+
+    initialize() {
         this.personnelIdListGridConfig = this.getPersonnelIdListGridConfig();
         this.personnelIdListGridData = [];
         this.findForm = {};
         this.ignoreFld = "";
-        if(!this.$state && this.$state.current.name.includes("app.accesscontrol.loginid")){
+        if (!this.$state && this.$state.current.name.includes("app.accesscontrol.loginid")) {
             this.ignoreFld = "LOGINID";
         }
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findPersonnelId(){
+    findPersonnelId() {
         angular.element('#personnelIdListTab').trigger('click');
 
         this.personnelIdListGridData = [];
-        let params ={
-            personnelId: this.findForm.personnelId,
-            loginId: this.findForm.loginId,
-            firstName: this.findForm.firstName,
-            lastName: this.findForm.trainingType,
-            deptNum: this.findForm.lastName,
-            supervisor: this.findForm.supervisor,
-            jobCode: this.findForm.jobCode,
-            instructorType: this.findForm.instructorType,
-            supplier: this.findForm.supplier,
-            pIdExist: this.findForm.pIdExist == true? "T" : this.findForm.pIdExist == false ? "F" : undefined,
-            businessUnit: this.userData.businessUnit,
-            ignoreFld: this.ignoreFld
-        }
+        let params = {
+            "personnelId":    this.findForm.personnelId,
+            "loginId":        this.findForm.loginId,
+            "firstName":      this.findForm.firstName,
+            "lastName":       this.findForm.trainingType,
+            "deptNum":        this.findForm.lastName,
+            "supervisor":     this.findForm.supervisor,
+            "jobCode":        this.findForm.jobCode,
+            "instructorType": this.findForm.instructorType,
+            "supplier":       this.findForm.supplier,
+            "pIdExist":       this.findForm.pIdExist == true ? "T" : this.findForm.pIdExist == false ? "F" : undefined,
+            "businessUnit":   this.userData.businessUnit,
+            "ignoreFld":      this.ignoreFld
+        };
 
         this.dataService.findPersonnelIdList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.personnelIdListGridData = data.data.personnelIdList ? data.data.personnelIdList.filter(element => element.personnelId) : [];
+                if (currentScope.isInstructor) {
+                    this.personnelIdListGridData = this.personnelIdListGridData.filter(row => row.instructor == 'T');
+                }
             }
         });
     }
 
-    getPersonnelIdListGridConfig(){
+    getPersonnelIdListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getPersonnelIdListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-           if (multipleSelect) {
-               getGridInstance(this.personnelIdListGridContainer).option('selection.mode', 'multiple');
-           } else {
-               getGridInstance(this.personnelIdListGridContainer).option('selection.mode', 'single');
-           }
+            if (multipleSelect) {
+                getGridInstance(this.personnelIdListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.personnelIdListGridContainer).option('selection.mode', 'single');
+            }
 
             var dataGrid = getGridInstance(this.personnelIdListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                if(!multipleSelect){
+                if (!multipleSelect) {
                     this.personnelIdRowData = e.component.getSelectedRowsData(0)[0];
                 }
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(!multipleSelect){
+            if (!multipleSelect) {
                 this.personnelIdRowData = e.data;
             }
-            
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getPersonnelIdListGridColumns(lang){
+    getPersonnelIdListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'personnelId',
-                caption: lang.PERSONNEL_ID,
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "caption":   lang.PERSONNEL_ID,
             },
             {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   lang.LOGIN_ID,
             },
             {
-                alignment: 'center',
-                dataField: 'firstname',
-                caption: lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'lastname',
-                caption: lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'firstInitial',
-                caption: lang.FIRST_INITIAL ,
+                "alignment": 'center',
+                "dataField": 'firstInitial',
+                "caption":   lang.FIRST_INITIAL,
             },
             {
-                alignment: 'center',
-                dataField: 'deptNum',
-                caption: lang.DEPT_NUM,
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang.DEPT_NUM,
             },
             {
-                alignment: 'center',
-                dataField: 'supervisor',
-                caption: lang.SUPPLIERVISOR,
+                "alignment": 'center',
+                "dataField": 'supervisor',
+                "caption":   lang.SUPPLIERVISOR,
             },
             {
-                alignment: 'center',
-                dataField: 'pisn',
-                caption: lang.PERSONNEL_NUMBER,
+                "alignment": 'center',
+                "dataField": 'pisn',
+                "caption":   lang.PERSONNEL_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'instructor',
-                caption: lang.INSTRUCTOR,
+                "alignment": 'center',
+                "dataField": 'instructor',
+                "caption":   lang.INSTRUCTOR,
             },
             {
-                alignment: 'center',
-                dataField: 'instructorType',
-                caption: lang.INSTRUCTOR_TYPE,
+                "alignment": 'center',
+                "dataField": 'instructorType',
+                "caption":   lang.INSTRUCTOR_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             }
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    personnelIdGridClickOK(){
-        if(!multipleSelect){
+    personnelIdGridClickOK() {
+        if (!multipleSelect) {
             parentScope.personnelIdFindFormGridClickOK(this.personnelIdRowData);
-        }
-        else{
+        } else {
             let dataGrid = getGridInstance( this.personnelIdListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
             parentScope.personnelIdFindFormGridMutipleClickOK(selectedRows);
         }
 
-        angular.element("#personnelIdQuery").modal("hide")
+        angular.element("#personnelIdQuery").modal("hide");
     }
 
-    personnelIdGridClickCancel(){
+    personnelIdGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.personnelIdRowData = {}
+        this.personnelIdRowData = {};
     }
 }
 
-export function openPersonnelIdFindForm(pageScope, selectionModeMultiple){
+export function openPersonnelIdFindForm(pageScope, selectionModeMultiple, isInstructor) {
     angular.element('#personnelIdQueryTab').trigger('click');
     parentScope = pageScope;
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multipleSelect = true;
-        }
-        else {
+        } else {
             multipleSelect = false;
         }
     } else {
         multipleSelect = false;
     }
+    currentScope.isInstructor = isInstructor ? true : false;
 }
 
 export default PersonnelIdFindFormController;

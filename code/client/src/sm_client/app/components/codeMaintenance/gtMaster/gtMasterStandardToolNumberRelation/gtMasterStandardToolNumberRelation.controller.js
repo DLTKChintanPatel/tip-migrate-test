@@ -1,9 +1,9 @@
-// LINT_TAG B7399044D140FE862B4ABE47E3B20A9E760D153DFC2AE3982AC5EE6C836CD2A9
+// LINT_TAG A2655EF324B6A1EDA71DEF08B048B54277069375F2CE960769778988159E6AC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridSaveEditData } from './../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterStandardToolNumberRelationController extends GTMasterController {
@@ -23,6 +23,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         this.gridStandardListConfig = this.getListGridConfigs(this);
         this.gridDataCopyBeforeInserting = [];
         this.gridCanEdit = !this.domain.viewOnly;
+        this.oldRecord = {};
 
         let self = this;
 
@@ -31,21 +32,38 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             self.getStandardToolNumberData();
         } else {
             self.useAsStandardToolNum = false;
-            self.isUseAsStandardToolNum = false;
+            self.relationDataEdited = false;
         }
 
-        $scope.$on('RECORD_CHANGED', function () {
-            //self.updateGridRow();
-            self.getStandardToolNumberData();
+        $scope.$on( 'SAVE_DATA', function ( ) {
+            self.saveGtMasterDataToDb();
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
         });
-        $scope.$on('DELETE_DATA', function () {
-            //self.updateGridRow();
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.getStandardToolNumberData();
+        } );
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('RECORD_CHANGED', function () {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.getStandardToolNumberData();
         });
     }
 
     disSaveCancleBtn() {
-        if (!this.isUseAsStandardToolNum && !this.relationDataEdited) {
+        if (!this.relationDataEdited) {
             return true;
+        }
+    }
+
+    dataModified() {
+        if (this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
         }
     }
 
@@ -62,24 +80,22 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 } else {
                     this.domain.GtMasterStnRelationData = data.gtStdUsedResponeList;
                     this.standardToolNumListGridData = this.domain.GtMasterStnRelationData;
+                    this.gridDataCopyBeforeInserting = angular.copy(this.standardToolNumListGridData);
                     this.currentRecordIndex = 0;
                     this.stnCurrentSelectedRecord = (this.standardToolNumListGridData && this.standardToolNumListGridData.length > 0) ? this.standardToolNumListGridData[0] : {};
-                    if (this.standardToolNumListGridData && this.standardToolNumListGridData.length > 0) {
-                        this.useAsStandardToolNum = true;
-                        this.isUseAsStandardToolNum = true;
-                        this.relationDataEdited = false;
-                    }
+                    this.useAsStandardToolNum = true;
+                    this.relationDataEdited = false;
                 }
             });
     }
 
-    checkBoxToggled() {
-        if (this.useAsStandardToolNum) {
-            this.useAsStandardToolNum = false;
-        } else {
-            this.useAsStandardToolNum = true;
-        }
-    }
+    // checkBoxToggled() {
+    //     if (this.useAsStandardToolNum) {
+    //         this.useAsStandardToolNum = false;
+    //     } else {
+    //         this.useAsStandardToolNum = true;
+    //     }
+    // }
 
     getgtMasterStnToolRelation(req) {
         return this.dataService.getgtMasterStnToolRelation(req).then(result => result.data);
@@ -102,8 +118,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             let dataGrid = getGridInstance(self.gridStandardListContainer);
             var keys = e.component.getSelectedRowKeys();
             if (self.standardToolNumListGridData && self.standardToolNumListGridData.length > 0) {
@@ -141,7 +159,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
                 //e.component.columnOption("locationCode", "allowEditing", false);
@@ -160,14 +178,14 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.standardToolNumListGridData.indexOf(e.data);
-            if (self.relationDataEdited == true && e.data != self.stnCurrentSelectedRecord) {
+            if ((self.relationDataEdited == true && e.data != self.stnCurrentSelectedRecord) || self.domain.isGtMasterRecReadOnly) {
                 e.cancel = true;
             } else {
                 self.stnCurrentSelectedRecord = e.data;
                 let dataGrid = getGridInstance(self.gridStandardListContainer);
                 dataGrid.selectRows(self.stnCurrentSelectedRecord, false);
                 self.oldRecord.gtMasterPk = e.data.gtMasterPk;
-                self.gridDataCopyBeforeInserting = angular.copy(self.standardToolNumListGridData);
+                // self.gridDataCopyBeforeInserting = angular.copy(self.standardToolNumListGridData);
             }
         };
 
@@ -185,7 +203,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -195,6 +213,24 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                             "message": self.vari[0].ENTER_VALID_SUB_TOOL_NUMBER
                         },
                     ];
+                } else if ( col.dataField === 'appliesToCalibration' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                } else if ( col.dataField === 'appliesToPm' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
                 }
             });
         };
@@ -206,6 +242,21 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.stdToolNum = args.value;
+                    self.relationDataEdited = true;
+                    e.row.data.isToolNumberUpdated = true;
+                };
+            }
+            if (e.dataField == "appliesToCalibration") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.appliesToCalibration = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
+            if (e.dataField == "appliesToPm") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.appliesToPm = args.value;
                     self.relationDataEdited = true;
                 };
             }
@@ -481,7 +532,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
     addStandardToolNum() {
         //this.testStationDataEdited = true;
-        this.testStationNewRecord = true;
+        this.relationNewRecord = true;
         this.relationDataEdited = true;
         let params = {
             "isNew":        true,
@@ -492,17 +543,22 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     }
 
     saveStandardToolNum() {
-        let data = [];
-        let param = {
-            "gtMasterPk":   0,
-            "stdToolNum":   this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
-            "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
-            "isNew":        this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false
-        };
-        data.push(param);
-        if (!this.multiSelectProgramFindForm) {
-            this.saveUpdateStandardToolNum(data);
-        }
+        gridSaveEditData(this.gridStandardListContainer).then(() =>{
+            let data = [];
+            let param = {
+                "gtMasterPk":           0,
+                "stdToolNum":           this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
+                "businessUnit":         this.stnCurrentSelectedRecord.businessUnit,
+                "isNew":                this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false,
+                "appliesToCalibration": this.stnCurrentSelectedRecord.appliesToCalibration,
+                "appliesToPm":          this.stnCurrentSelectedRecord.appliesToPm,
+                "isToolNumberUpdated":  this.stnCurrentSelectedRecord.isToolNumberUpdated ? true : false
+            };
+            data.push(param);
+            if (!this.multiSelectProgramFindForm) {
+                this.saveUpdateStandardToolNum(data);
+            }
+        });
     }
 
     saveUpdateStandardToolNum(data) {
@@ -522,7 +578,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
                         exists = true;
                         break;
                     } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].stdToolNum) {
@@ -540,9 +596,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         "whoModified":          this.userData.loginId,
                         "dateModified":         this.getCurrentDate(),
                         "businessUnit":         data[i].businessUnit,
-                        "appliesToCalibration": data[i].appliesToCalibration ? (data[i].appliesToCalibration == true ? "T" : "F") : "F",
-                        "appliesToPm":          data[i].appliesToPm ? (data[i].appliesToPm == true ? "T" : "F") : "F",
-                        "isNew":                data[i].isNew ? data[i].isNew : false
+                        "appliesToCalibration": data[i].appliesToCalibration ? (data[i].appliesToCalibration == "T" ? "T" : "F") : "F",
+                        "appliesToPm":          data[i].appliesToPm ? (data[i].appliesToPm == "T" ? "T" : "F") : "F",
+                        "isNew":                data[i].isNew ? data[i].isNew : false,
+                        "isDeleted":            false
                     };
                     params.gtStdUsedRequestList.push(gtStandardToolRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
@@ -573,8 +630,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     if (this.multiSelectProgramFindForm) {
-                        this.relationDataEdited = false;
-                        this.relationNewRecord = false;
                         this.multiSelectProgramFindForm = false;
                     }
                     this.domain.GtMasterStnRelationData = result.data.gtStdUsedResponeList;
@@ -588,7 +643,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
     rowCancelChanges() {
         this.currentRecordIndex = this.standardToolNumListGridData.indexOf(this.stnCurrentSelectedRecord);
-        if (this.testStationNewRecord == true) {
+        if (this.relationNewRecord == true) {
             this.standardToolNumListGridData.splice(this.currentRecordIndex, 1);
             if (this.standardToolNumListGridData.length > 0) {
                 if (this.currentRecordIndex == 0) {
@@ -607,12 +662,14 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
         //this.testStationDataEdited = false;
         this.relationDataEdited = false;
-        this.testStationNewRecord = false;
+        this.relationNewRecord = false;
     }
 
     deleteStandardToolNumData() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoStandardToolNumWarningModal').modal('show');
+        if (this.stnCurrentSelectedRecord && this.stnCurrentSelectedRecord.businessUnit) {
+            this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            angular.element('#yesNoStandardToolNumWarningModal').modal('show');
+        }
     }
 
     deleteTestStation() {
@@ -703,6 +760,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             this.LocationGridkey.owningContract = data[0].owningContract;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data[0].businessUnit;
+            this.LocationGridkey.isToolNumberUpdated = true;
             this.relationDataEdited = true;
         }
     }

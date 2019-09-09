@@ -202,9 +202,9 @@ class MotdController extends ComponentController {
     }
 
     cancelChanges() {
-        //this.domain.selectedRow = angular.copy(this.domain.origRow);
+        this.domain.selectedRow = angular.copy(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
         this.clearDomainFlags();
-        //this.scope.$broadcast('CANCEL_MOTD_CHANGES');
+        this.scope.$broadcast('CANCEL_MOTD_CHANGES');
     }
 
     clearDomainFlags() {

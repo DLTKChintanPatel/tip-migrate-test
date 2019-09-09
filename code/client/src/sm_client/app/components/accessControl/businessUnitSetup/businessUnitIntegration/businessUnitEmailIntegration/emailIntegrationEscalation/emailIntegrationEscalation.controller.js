@@ -1,12 +1,17 @@
-// LINT_TAG B181CB190F7F2E59CC86328D3A2B7285F5EF9B003C813DB8BEF6CF9B7971AE5C
+// LINT_TAG CAE51B55320184C000917C9209DA2927E2600107DE59A0E5470F76185B6CC24
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
+const AGENT_STATUS_OPTIONS = {
+    "ACTIVE":  'Active',
+    "STOPPED": 'Stopped'
+};
+
 class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout) {
-        super('emailIntegrationEscalation', dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('emailIntegrationEscalation', dataService, businessUnitSetupDomain, emailIntegrationEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.emailIntegrationEscalationService = emailIntegrationEscalationService;
         this.vari = this.dataService.returnLanguage();
@@ -19,6 +24,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
+        this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
 
         this.getAgentDetailForEscalation();
         this.getAgentServerList();
@@ -196,6 +202,60 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.TEscalationOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
     }
+
+    triggerRunOnce() {
+        if (this.queryData && this.queryData.agentType) {
+            let params = {
+                "mrpType":       this.queryData.mrpType, //CRONS
+                "agentType":     this.queryData.agentType, //ESCALATION
+                "businessUnit":  this.queryData.businessUnit,
+                "interfaceType": this.queryData.interfaceType
+            };
+            this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
+                .then(result => result.data)
+                .then(data => {
+                    this.showWarningMessage(data.message);
+                    if (data.messageType == 'ERROR' && data.message) {
+                        // this.showWarningMessage(data2.message);
+                    } else if (data.messageType == 'INFO') {
+                        this.agentInfoListEscalation.agentStatus = 'RunOnce';
+                    }
+                });
+        }
+    }
+
+    changeStatus() {
+        const agent = this.agentInfoListEscalation;
+
+        let params = {
+            "agentStatusPk":    agent.agentStatusPk,
+            "scheduleInterval": this.TEscalationOptions.ScheduleInterval,
+            "scheduleType":     this.TEscalationOptions.ScheduleType,
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType,
+            "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
+        };
+
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.agentInfoListEscalation.agentStatus = agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED;
+                    this.getAgentDetailForEscalation();
+                }
+            });
+    }
+
+    refreshDataFields() {
+        this.getAgentDetailForEscalation();
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
 }
 
 export default EmailIntegrationEscalationController;
+

@@ -1,11 +1,11 @@
-// LINT_TAG 904490D1170A47CEDA231DE0CCACE018CBF825369221F01CE1A0479460843213
+// LINT_TAG 94D6F2F2DC001CDA30AA05A1ED21E26E7E8FD92A9F96612ECC05805AA4D9BEE4
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 
 class businessUnitAutomationInterfaceController extends BusinessUnitSetupController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitAutomationInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitAutomationInterface', dataService, businessUnitSetupDomain, businessUnitAutomationInterfaceService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitSetupDomain, businessUnitAutomationInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('businessUnitAutomationInterface', dataService, businessUnitSetupDomain, businessUnitAutomationInterfaceService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;

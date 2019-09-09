@@ -1,4 +1,4 @@
-// LINT_TAG C8158AB9D02B6FD5EC639EA7127D0C1E94221CAD84586FA7692435D88F30641F
+// LINT_TAG CA103F89BFE18324171FC8AC1E4E4C32757DC8F7E12F97BC7B3790B0A34042BB
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -813,6 +813,12 @@ class tcDetailService {
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "type":    "buttons",
+                "buttons": [ ],
+                "visible": false,
+                "name":    'buttons'
             }
         ];
         return columns;
@@ -1811,6 +1817,45 @@ class tcDetailService {
         }
     }
 
+    checkSnChars (row, oldLlSerialNumber, thisScope) {
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let activateSnSpecialChars = false;
+        let promise;
+        if (row.llPartNumber) {
+            let params = {
+                "partNumber":   row.llPartNumber,
+                "businessUnit": row.businessUnit ? row.businessUnit : this.dataService.getUser().getUserData().businessUnit
+            };
+            promise = this.dataService.getItemMaster(params, true).then(data => {
+                if (!data.data.message && data.data.itemMaster) {
+                    activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T' && data.data.itemMaster.allowSnSpecialChars != 'T';
+                }
+            });
+        } else {
+            promise = thisScope.$q.resolve([]);
+        }
+        return promise.then(() => {
+            if (activateSnSpecialChars) {
+                let regExp = thisScope.regexFromCommaList(businessUnitObj.specialCharacters);
+                if (regExp.test(row.llSerialNumber)) {
+                    thisScope.warningMessageOk = () => {
+                        thisScope.warningMessageOk = null;
+                        let grid = getGridInstance(thisScope.tcLowerLevelGridContainer);
+                        let rowIndex = grid.getRowIndexByKey(row.id);
+                        if (rowIndex != -1) {
+                            row.llSerialNumber = oldLlSerialNumber;
+                            grid.editRow(rowIndex);
+                            grid.focus(grid.getCellElement(rowIndex, 'llSerialNumber'));
+                        }
+                    };
+                    let warntext = thisScope.vari[0].INVALID_SPECIAL_CHARS_IN_SN;
+                    thisScope.warningMessage = warntext.replace( "%1%", businessUnitObj.specialCharacters );
+                    angular.element('#warningMessageTcDetail').modal('show');
+                }
+            }
+        });
+    }
+
     updateTraceByFields (row) {
         if (row.llPartNumber) {
             let params = {
@@ -1860,71 +1905,81 @@ class tcDetailService {
         if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                // e.oldData.validateSerialNumber = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            // e.oldData.validateSerialNumber = true;
+            thisScope.skipLowerLevelValidation = false;
         }
+
+        if ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.newData.isModified = true;
+            }
+            e.newData.validatePartNumber = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validatePartNumber = false;
+        }
+
         if ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateHeatCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateHeatCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateHeatCode = false;
         }
+
         if ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateLotCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateLotCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateLotCode = false;
         }
+
         if ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateTraceCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateTraceCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateTraceCode = false;
         }
+
         if ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateDateCode = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateDateCode = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateDateCode = false;
         }
+
         if ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateWorkOrder = true;
-                thisScope.skipLowerLevelValidation = false;
             }
+            e.newData.validateWorkOrder = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
+            e.newData.validateWorkOrder = false;
         }
+
         if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
-                e.newData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
             }
-        }
-
-        if ( !e.newData.lotCode ) {
-            e.newData.validateLotCode = false;
-        }
-        if ( !e.newData.heatCode ) {
-            e.newData.validateHeatCode = false;
-        }
-        if ( !e.newData.dateCode ) {
-            e.newData.validateDateCode = false;
-        }
-        if ( !e.newData.traceCode ) {
-            e.newData.validateTraceCode = false;
-        }
-        if ( !e.newData.workOrder ) {
-            e.newData.validateWorkOrder = false;
-        }
-        if ( !e.newData.receiverNumber ) {
+            e.newData.validateReceiverNumber = true;
+            thisScope.skipLowerLevelValidation = false;
+        } else {
             e.newData.validateReceiverNumber = false;
         }
+
         // if(angular.isArray(e.oldData.lotCodeList)){
         //    if(e.oldData.lotCodeList.length > 1){
         //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
@@ -2068,8 +2123,16 @@ class tcDetailService {
                 e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
             }
 
-            e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
-            thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
+            if (e.newData.llSerialNumber) {
+                e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+                thisScope.llSerialNumberChanged = e.newData.llSerialNumber != e.oldData.llSerialNumber;
+                thisScope.oldLlSerialNumber = e.oldData.llSerialNumber;
+            }
+
+            if (e.newData.llPartNumber) {
+                e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+                thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
+            }
 
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
@@ -2361,7 +2424,14 @@ class tcDetailService {
                     let rows = [];
                     thisScope.mapSource._store._array.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
-                            rows.push( element );
+                            let row = angular.copy(element);
+                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                            row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                            rows.push(row);
                         }
                     }, this );
                     //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.

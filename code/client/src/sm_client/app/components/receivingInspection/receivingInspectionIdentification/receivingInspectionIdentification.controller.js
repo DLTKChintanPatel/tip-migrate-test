@@ -1,4 +1,4 @@
-// LINT_TAG 96D6CB421920B4F302928F72014F8CE370F2240F1AE95EECBBD35E64B7100872
+// LINT_TAG 257183B01C84BC209346EE5AC27F8603C5428CE15BCD5EE12C444F5CB8FAE7A6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -74,15 +74,18 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', (event, arg) => {
             this.initializeUILayout();
         });
-        $scope.$on('RI_SETUP_LOADED', () => {
-            this.saveConfiguration();
-
-            //this.initializeUILayout();
+        $scope.$on('RI_SETUP_LOADED', (event, saved) => {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            if (saved) {
+                this.saveConfiguration();
+            } else {
+                this.initializeUILayout();
+            }
         });
         $scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
-            this.initializeUILayout();
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.initializeUILayout();
         });
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             this.initializeUILayout();
@@ -158,30 +161,32 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     setTypeCodes() {
         let self = this;
-        self.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
-        self.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
-        self.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
-        self.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
-        self.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
+        if (self.domain.lookUpUIElementById) {
+            self.domain.lookUpUIElementById.siteCode.isLocked = self.domain.riSetup.lockSiteCode == 'T' ? true : false;
+            self.domain.lookUpUIElementById.poNumber.isLocked = self.domain.riSetup.lockPoFld == 'T' ? true : false;
+            self.domain.lookUpUIElementById.lineNumber.isLocked = self.domain.riSetup.lockPoLineFld == 'T' ? true : false;
+            self.domain.lookUpUIElementById.wdsProject.isLocked = self.domain.riSetup.lockProjectFld == 'T' ? true : false;
+            self.domain.lookUpUIElementById.contract.isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
 
-        self.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
-        self.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
-        self.lookUpUIElementById.commRefNum.validationType = self.domain.riSetup.commCodeValidate;
-        self.lookUpUIElementById.wdsProject.validationType = self.domain.riSetup.projectValidate;
-        self.lookUpUIElementById.contract.validationType = self.domain.riSetup.contractValidate;
-        self.lookUpUIElementById.partGroup.validationType = self.domain.riSetup.partGroupValidate;
-        self.lookUpUIElementById.hostOrderNumber.validationType = self.domain.riSetup.hostOrderNumValidate;
-        self.lookUpUIElementById.factoryCode.validationType = self.domain.riSetup.factoryValidate;
-        self.lookUpUIElementById.programCode.validationType = self.domain.riSetup.programValidate;
-        self.lookUpUIElementById.location.validationType = self.domain.riSetup.locationValidate;
-        self.lookUpUIElementById.warehouse.validationType = self.domain.riSetup.warehouseValidate;
-        self.lookUpUIElementById.supplierPartNumber.validationType = self.domain.riSetup.supplierPartNumValidate;
-        self.lookUpUIElementById.manufacturer.validationType = self.domain.riSetup.manufactrValidate;
-        self.lookUpUIElementById.salesOrderNumber.validationType = self.domain.riSetup.salesOrdNumValidate;
-        self.lookUpUIElementById.salesOrderLineNumber.validationType = self.domain.riSetup.salesOrdLineNumValidate;
-        self.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
-        self.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
-        self.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+            self.domain.lookUpUIElementById.supplier.validationType = self.domain.riSetup.supplierValidate;
+            self.domain.lookUpUIElementById.poNumber.validationType = self.domain.riSetup.poNumberValidate;
+            self.domain.lookUpUIElementById.commRefNum.validationType = self.domain.riSetup.commCodeValidate;
+            self.domain.lookUpUIElementById.wdsProject.validationType = self.domain.riSetup.projectValidate;
+            self.domain.lookUpUIElementById.contract.validationType = self.domain.riSetup.contractValidate;
+            self.domain.lookUpUIElementById.partGroup.validationType = self.domain.riSetup.partGroupValidate;
+            self.domain.lookUpUIElementById.hostOrderNumber.validationType = self.domain.riSetup.hostOrderNumValidate;
+            self.domain.lookUpUIElementById.factoryCode.validationType = self.domain.riSetup.factoryValidate;
+            self.domain.lookUpUIElementById.programCode.validationType = self.domain.riSetup.programValidate;
+            self.domain.lookUpUIElementById.location.validationType = self.domain.riSetup.locationValidate;
+            self.domain.lookUpUIElementById.warehouse.validationType = self.domain.riSetup.warehouseValidate;
+            self.domain.lookUpUIElementById.supplierPartNumber.validationType = self.domain.riSetup.supplierPartNumValidate;
+            self.domain.lookUpUIElementById.manufacturer.validationType = self.domain.riSetup.manufactrValidate;
+            self.domain.lookUpUIElementById.salesOrderNumber.validationType = self.domain.riSetup.salesOrdNumValidate;
+            self.domain.lookUpUIElementById.salesOrderLineNumber.validationType = self.domain.riSetup.salesOrdLineNumValidate;
+            self.domain.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
+            self.domain.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
+            self.domain.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+        }
     }
 
     updateRiSetup(scope) {
@@ -191,30 +196,30 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             return;
         }
         self.riParametersDomain.recordIsEdited = true;
-        self.domain.riSetup.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPoFld = self.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPoLineFld = self.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockProjectFld = self.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockContractFld = self.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockSiteCode = self.domain.lookUpUIElementById.siteCode.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPoFld = self.domain.lookUpUIElementById.poNumber.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockPoLineFld = self.domain.lookUpUIElementById.lineNumber.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockProjectFld = self.domain.lookUpUIElementById.wdsProject.isLocked ? 'T' : 'F';
+        self.domain.riSetup.lockContractFld = self.domain.lookUpUIElementById.contract.isLocked ? 'T' : 'F';
 
-        self.domain.riSetup.supplierValidate = self.lookUpUIElementById.supplier.validationType;
-        self.domain.riSetup.poNumberValidate = self.lookUpUIElementById.poNumber.validationType;
-        self.domain.riSetup.commCodeValidate = self.lookUpUIElementById.commRefNum.validationType;
-        self.domain.riSetup.projectValidate = self.lookUpUIElementById.wdsProject.validationType;
-        self.domain.riSetup.contractValidate = self.lookUpUIElementById.contract.validationType;
-        self.domain.riSetup.partGroupValidate = self.lookUpUIElementById.partGroup.validationType;
-        self.domain.riSetup.hostOrderNumValidate = self.lookUpUIElementById.hostOrderNumber.validationType;
-        self.domain.riSetup.factoryValidate = self.lookUpUIElementById.factoryCode.validationType;
-        self.domain.riSetup.programValidate = self.lookUpUIElementById.programCode.validationType;
-        self.domain.riSetup.locationValidate = self.lookUpUIElementById.location.validationType;
-        self.domain.riSetup.warehouseValidate = self.lookUpUIElementById.warehouse.validationType;
-        self.domain.riSetup.supplierPartNumValidate = self.lookUpUIElementById.supplierPartNumber.validationType;
-        self.domain.riSetup.manufactrValidate = self.lookUpUIElementById.manufacturer.validationType;
-        self.domain.riSetup.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
-        self.domain.riSetup.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
-        self.domain.riSetup.manProcessRefValidate = self.lookUpUIElementById.mfgProcessRef.validationType;
-        self.domain.riSetup.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
-        self.domain.riSetup.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
+        self.domain.riSetup.supplierValidate = self.domain.lookUpUIElementById.supplier.validationType;
+        self.domain.riSetup.poNumberValidate = self.domain.lookUpUIElementById.poNumber.validationType;
+        self.domain.riSetup.commCodeValidate = self.domain.lookUpUIElementById.commRefNum.validationType;
+        self.domain.riSetup.projectValidate = self.domain.lookUpUIElementById.wdsProject.validationType;
+        self.domain.riSetup.contractValidate = self.domain.lookUpUIElementById.contract.validationType;
+        self.domain.riSetup.partGroupValidate = self.domain.lookUpUIElementById.partGroup.validationType;
+        self.domain.riSetup.hostOrderNumValidate = self.domain.lookUpUIElementById.hostOrderNumber.validationType;
+        self.domain.riSetup.factoryValidate = self.domain.lookUpUIElementById.factoryCode.validationType;
+        self.domain.riSetup.programValidate = self.domain.lookUpUIElementById.programCode.validationType;
+        self.domain.riSetup.locationValidate = self.domain.lookUpUIElementById.location.validationType;
+        self.domain.riSetup.warehouseValidate = self.domain.lookUpUIElementById.warehouse.validationType;
+        self.domain.riSetup.supplierPartNumValidate = self.domain.lookUpUIElementById.supplierPartNumber.validationType;
+        self.domain.riSetup.manufactrValidate = self.domain.lookUpUIElementById.manufacturer.validationType;
+        self.domain.riSetup.salesOrdNumValidate = self.domain.lookUpUIElementById.salesOrderNumber.validationType;
+        self.domain.riSetup.salesOrdLineNumValidate = self.domain.lookUpUIElementById.salesOrderLineNumber.validationType;
+        self.domain.riSetup.manProcessRefValidate = self.domain.lookUpUIElementById.mfgProcessRef.validationType;
+        self.domain.riSetup.manPartNumValidate = self.domain.lookUpUIElementById.mfgPartNumber.validationType;
+        self.domain.riSetup.partFamilyValidate = self.domain.lookUpUIElementById.partFamily.validationType;
     }
 
     loadUILayout() {
@@ -271,37 +276,37 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     saveConfiguration() {
-        this.riParametersDomain.stateController.saveChanges(true).then(success => {
-            if (success) {
-                this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+        // this.riParametersDomain.stateController.saveChanges(true).then(success => {
+        //     if (success) {
+        // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
 
-                this.updateRecordsToElementsRelation();
+        this.updateRecordsToElementsRelation();
 
-                let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
-                let revisionView = this.getViewWithoutDataSources(this.revisionView);
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = this.getViewWithoutDataSources(this.RIDrawerView);
+        let revisionView = this.getViewWithoutDataSources(this.revisionView);
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
 
-                let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     'RI',
-                    "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessRiIdent').modal('show');
-                    }
-                    this.initializeUILayout();
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     'RI',
+            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessRiIdent').modal('show');
             }
+            this.initializeUILayout();
         });
+        //     }
+        // });
     }
 
     initUISortingOptions() {

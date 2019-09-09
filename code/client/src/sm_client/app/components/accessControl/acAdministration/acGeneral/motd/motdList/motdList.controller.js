@@ -96,7 +96,7 @@ class MotdListController extends MotdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -114,9 +114,9 @@ class MotdListController extends MotdController {
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.motdListGridContainer );
 
-             let filter = dataGrid.getCombinedFilter();
-             $log.info( 'filter', filter );
-             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             if (this.domain.originalGridData.length > 0) {
                 var lastSelectedRow = self.domain.selectedRow;
@@ -136,10 +136,10 @@ class MotdListController extends MotdController {
                     this.loadMotdMemo();
                 }
 
-                 this.domain.mapSource.filter( filter ? filter : null );
-                 this.domain.mapSource.sort( sortOptions ? sortOptions : null );
+                this.domain.mapSource.filter( filter ? filter : null );
+                this.domain.mapSource.sort( sortOptions ? sortOptions : null );
 
-                 this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
+                this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
 
                 if ( filter || sortOptions ) {
                     this.domain.mapSource.load()

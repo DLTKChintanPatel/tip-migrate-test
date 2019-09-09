@@ -1,4 +1,4 @@
-// LINT_TAG 56D54C84B5A9498890ECA64033283E0B81CB8FDCF4822468827A9169C2FB898F
+// LINT_TAG E13D944DDA99DD7B6AFF3D55B6DBDC0F6877779E09DB20771BF446AD3D99DFFD
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -44,7 +44,8 @@ class GTMasterIdentificationController extends GTMasterController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
             self.populateCodes();
-            self.updateViews(self);
+            self.formatDate(self);
+            self.loadUILayout(self);
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
@@ -596,7 +597,7 @@ class GTMasterIdentificationController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

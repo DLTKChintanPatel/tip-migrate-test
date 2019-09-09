@@ -1,4 +1,4 @@
-// LINT_TAG 5FAC5FE7D6DC6B11D0B0DFE3822215E19E413069E2D831301ECF88CA27B43B41
+// LINT_TAG 27E2D47CE004A4243751154D1D6717665D6CD43427E5FD26DEFAEFACE8AA398D
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -45,7 +45,7 @@ class GtProcessIdentController extends GtProcessController {
         } );
 
         this.sro = true;
-        
+
         self.domain.gtProcessIdent = {};
         if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
@@ -62,6 +62,7 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
         self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
         self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
+        self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
         self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
         self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
         self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
@@ -217,7 +218,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "calStatus",
+                "id":                      "commRefNum",
                 "elementType":             "input",
                 "displayLabelID":          "PROCEDURE_CODE",
                 "isVisible":               true,
@@ -225,7 +226,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.gtProcessIdent",
-                "bindValue":               "calStatus",
+                "bindValue":               "commRefNum",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

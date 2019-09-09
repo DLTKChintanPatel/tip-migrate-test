@@ -1,0 +1,18 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12">
+            <div dx-check-box="{bindingOptions: {disabled:'vm.screenIsViewOnly'}, text:'{{vm.vari[0].OBTAIN_ROUTE_CODE_FROM_ITEM_MASTER_AND_UPDATE_PURCHASE_DETAIL_RECORD_WHEN_REPROCESSING_A_LINE_ITEM}}'}"
+            ng-model="vm.interfaceAgentOptionsData.ReprocessRouteCode" ng-change="vm.valueChanged()"></div>
+        </div>
+    </div>
+    <div class="row text-right">
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly"
+            ng-click="vm.cancelChanges()"
+            ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+        <button class="btn btn-default"
+            ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited"
+            ng-click="vm.saveChanges()"
+            ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+    </div>
+</div>

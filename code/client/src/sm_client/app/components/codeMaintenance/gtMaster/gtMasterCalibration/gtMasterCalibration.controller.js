@@ -1,4 +1,4 @@
-// LINT_TAG FAE55F0155987FBE87EBEA6B60597610C10E0CA24214FAD10B0E7162E31697D7
+// LINT_TAG 4444A068285145CF796E6EB7E7B8AFDE361E3F6BF42EFB467BE47DA6E9326AA8
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -141,6 +141,9 @@ class GTMasterCalibrationController extends GTMasterController {
         this.populateCodes();
         this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
+        setTimeout(() => {
+            this.scope.$apply();
+        });
     }
 
     cancelData() {
@@ -294,7 +297,7 @@ class GTMasterCalibrationController extends GTMasterController {
             //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
-            if (this.domain.viewOnly) {
+            if (this.domain.viewOnly || this.domain.isGtMasterRecReadOnly) {
                 this.setScreenViewOnly();
             }
         }

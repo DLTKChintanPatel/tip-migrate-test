@@ -1,4 +1,4 @@
-// LINT_TAG 1644DCC878F5EE114307E18B99F126D53D06C3B135F0D769B3C4CFEDC8EE0165
+// LINT_TAG B9CB5027E345B712FC7100EA29F3828B2E3EE6A34E6A4FB396FF7BE84907CFDE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,12 +15,20 @@ import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 import businessUnitModuleIntegration from './businessUnitModuleIntegration/businessUnitModuleIntegration';
 import businessUnitEmailIntegration from './businessUnitEmailIntegration/businessUnitEmailIntegration';
+import businessUnitPoDetail from './businessUnitPoDetail/businessUnitPoDetail';
+import businessUnitRiRoutings from './businessUnitRiRoutings/businessUnitRiRoutings';
+import businessUnitSrMonthlyResult from './businessUnitSrMonthlyResult/businessUnitSrMonthlyResult';
+import businessUnitDpmResults from './businessUnitDpmResults/businessUnitDpmResults';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
     'ui.router',
     'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform',
     businessUnitModuleIntegration.name,
-    businessUnitEmailIntegration.name
+    businessUnitEmailIntegration.name,
+    businessUnitSrMonthlyResult.name,
+    businessUnitRiRoutings.name,
+    businessUnitDpmResults.name,
+    businessUnitPoDetail.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

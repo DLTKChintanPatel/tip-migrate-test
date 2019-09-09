@@ -1,4 +1,4 @@
-// LINT_TAG B6A727DB02D9713A76008AE81540DDDA92A0C1E47CE49F301EED79640235E81B
+// LINT_TAG 9CDF9296D558C15008ED5213F02266A579C689BC4AF996E9B105B812E66F8B9A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -67,10 +67,19 @@ class NcTypeSetupController extends ComponentController {
             ncTypeReq.typeCode = this.domain.ncType.typeCode;
             ncTypeReq.typeRev = this.domain.ncType.typeRev;
             ncTypeReq.businessUnit = this.domain.ncType.businessUnit;
+
+            ncTypeReq.notiTempltWarnUser = this.domain.ncType.notiTempltWarnUser;
+            ncTypeReq.notiTempltEscalation = this.domain.ncType.notiTempltEscalation;
+            ncTypeReq.notiTempltAssigned = this.domain.ncType.notiTempltAssigned;
+            ncTypeReq.notiTempltApproved = this.domain.ncType.notiTempltApproved;
+            ncTypeReq.notiTempltTaskCompleted = this.domain.ncType.notiTempltTaskCompleted;
+            ncTypeReq.notiTempltReassigned = this.domain.ncType.notiTempltReassigned;
+            ncTypeReq.useEmailForNc = this.domain.ncType.useEmailForNc;
+
             for (var prop in this.domain.ncType) {
-                if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
-                    ncTypeReq[prop] = this.domain.ncType[prop];
-                }
+                //if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
+                ncTypeReq[prop] = this.domain.ncType[prop];
+                // }
             }
         }
 

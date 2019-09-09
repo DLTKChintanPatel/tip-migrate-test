@@ -1,4 +1,4 @@
-// LINT_TAG 942C7C1843EFD11213BF732A381BBF567DBAFE5C66320BF6173A84804BB10B4D
+// LINT_TAG 911D1063CC7DB96F8DF398374CF279BCB46DF7842E9A83253F8C238F2336FEAD
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2298,10 +2298,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            angular.element('#riserialnumber').modal('hide');
+            angular.element('#rimaintenanceserialnumber').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riserialnumber').modal('hide');
+                angular.element('#rimaintenanceserialnumber').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.reinspectRecord();
             }

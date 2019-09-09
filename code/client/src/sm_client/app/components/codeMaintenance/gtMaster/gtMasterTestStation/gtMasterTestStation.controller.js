@@ -1,4 +1,4 @@
-// LINT_TAG 35BDE2A1E965B2C9D2022756C9BDCFDEE821C8825BFEB802DC06FD2B14322A63
+// LINT_TAG 5D9DCC72B418CC9141B1E6AB723F2D3127E60F766A9AF6CA25C97F32DAB37D06
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -93,11 +93,11 @@ class GTMasterTestStationController extends GTMasterController {
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
                         this.gtMasterTestStationListGridData = this.domain.testStationData;
-                        if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
-                            this.useAsTestStation = true;
-                            // this.isUseAsTestStation = true;
-                            this.relationDataEdited = false;
-                        }
+                        // if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
+                        this.useAsTestStation = true;
+                        // this.isUseAsTestStation = true;
+                        this.relationDataEdited = false;
+                        // }
                     }
                 });
         }
@@ -133,8 +133,10 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     deleteTestStationData() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoTestStationWarningModal').modal('show');
+        if (this.currentTestStationSelectedRecord && this.currentTestStationSelectedRecord.businessUnit) {
+            this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            angular.element('#yesNoTestStationWarningModal').modal('show');
+        }
     }
 
     deleteTestStation() {
@@ -302,8 +304,10 @@ class GTMasterTestStationController extends GTMasterController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             let dataGrid = getGridInstance(self.gridTestStationListContainer);
             var keys = e.component.getSelectedRowKeys();
             if (self.gtMasterTestStationListGridData && self.gtMasterTestStationListGridData.length > 0) {
@@ -341,7 +345,7 @@ class GTMasterTestStationController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("subToolNum", "allowEditing", false);
                 e.component.columnOption("locationCode", "allowEditing", false);
@@ -385,7 +389,7 @@ class GTMasterTestStationController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

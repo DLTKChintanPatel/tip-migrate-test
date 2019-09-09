@@ -1,4 +1,4 @@
-// LINT_TAG 315A13BEE88A3ABCC3DFA0F9A8D10AD460E7CF4B48E45C367679F5A9A0328FB9
+// LINT_TAG 541FA89DD0166F2777088932B35EF9BF1462C9B0B068650D6F2634F7041E4562
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -84,8 +84,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
             var keys = e.component.getSelectedRowKeys();
             if (self.preventiveMaintenanceListGridData && self.preventiveMaintenanceListGridData.length > 0) {
@@ -138,7 +140,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 e.component.columnOption("pmType", "allowEditing", false);
                 e.component.columnOption("VNumber", "allowEditing", false);
                 e.component.columnOption("commRefNum", "allowEditing", false);
@@ -179,7 +181,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -197,7 +199,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProcedureCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };

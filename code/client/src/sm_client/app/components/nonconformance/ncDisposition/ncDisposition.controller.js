@@ -1,4 +1,4 @@
-// LINT_TAG 37DC62F0C35E0DD34DDE7A2BCFDE95C0626F50EA80A72715270CA6EB2464486A
+// LINT_TAG D3188B497478C656202F90CA2BF1433919FDB3196270FBBB476B2060A936D7AD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1438,7 +1438,7 @@ class ncDispositionController extends NonconformanceController {
                                     setTimeout(function () {
                                         self.dataLoading = false;
                                     }, 250);
-                                } 
+                                }
                                 resolve([]);
                             });
                         }
@@ -3327,7 +3327,7 @@ class ncDispositionController extends NonconformanceController {
         let dataToSave = angular.copy(data);
         if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.ncDateCreat) {
             dataToSave.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(dataToSave.ncRecord.ncDateCreat);
-        } 
+        }
         if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dateModified) {
             dataToSave.ncRecord.dateModified = this.dateToFrmtDateDetailed(dataToSave.ncRecord.dateModified);
         }

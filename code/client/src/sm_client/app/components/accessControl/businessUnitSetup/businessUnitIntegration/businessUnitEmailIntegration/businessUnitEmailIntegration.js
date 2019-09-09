@@ -1,4 +1,4 @@
-// LINT_TAG 1D713F9A4628785D0119657B0B402D92242270005E3CC642A573C55B24072973
+// LINT_TAG FEC569DFDFB913836D1C8827B8E9D72177F1F1362AAF5CCEF63A79D3776B0F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,11 +11,13 @@ import businessUnitEmailIntegrationDomain from './businessUnitEmailIntegration.d
 import emailIntegrationEventViewer from './emailIntegrationEventViewer/emailIntegrationEventViewer';
 import emailIntegrationEscalation from './emailIntegrationEscalation/emailIntegrationEscalation';
 import emailIntegrationSmtpConfig from './emailIntegrationSmtpConfig/emailIntegrationSmtpConfig';
+import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let businessUnitEmailIntegration = angular.module('businessUnitEmailIntegration', [
     'ui.router',
     'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform',
     emailIntegrationEventViewer.name,
+    messageDialogBox.name,
     emailIntegrationEscalation.name,
     emailIntegrationSmtpConfig.name
 ])

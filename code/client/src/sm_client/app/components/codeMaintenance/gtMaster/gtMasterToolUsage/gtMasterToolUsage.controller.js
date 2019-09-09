@@ -1,4 +1,4 @@
-// LINT_TAG D291331E06E6C7D081B5023A7FE6EC50C10D41FB18A55876B5DBA62867FC600D
+// LINT_TAG AE55D4484955064CB7F766DA08921B54DCD7EA19CDB5C5545325AA65C3EF0753
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -62,8 +62,10 @@ class GTMasterToolUsageController extends GTMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.routingListGridData.length > 0) {
                 if (keys.length == 0) {

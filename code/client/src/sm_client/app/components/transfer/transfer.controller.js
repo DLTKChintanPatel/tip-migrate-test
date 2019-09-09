@@ -143,6 +143,32 @@ class TransferController extends ComponentController {
                     }
                 }
             }
+            //This is for redirecting to CH identification from other app
+            if (this.userData.menuAccessMap.CHfrmChProcess502 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.complainthandling")) {
+                    let params = {
+                        "chsn": url.searchParams.get("chsn")
+                    };
+                    if (state !== "" && params.chsn !== "") {
+                        this.$state.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
+            //This is for redirecting to DM identification from other app
+            if (this.userData.menuAccessMap.DMfrmDmProcess646 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.documentmanagement.dmprocess")) {
+                    let params = {
+                        "dmsn": url.searchParams.get("dmsn")
+                    };
+                    if (state !== "" && params.dmsn !== "") {
+                        this.$state.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
         }
 
         if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {

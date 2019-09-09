@@ -1,4 +1,4 @@
-// LINT_TAG CF9272D4287E0DC9773CDA73264BFC1411DBB174A3088E18D0C6684BE94D7C11
+// LINT_TAG 9792DEE19641D07BA03D0D02AE794ED4DDAA13EBE8463B6EAD5D5900AB02BB7F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -27,6 +27,8 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
+
+        this.getAssetStatusList();
 
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
@@ -90,13 +92,16 @@ class GTMasterController extends CodeMaintenanceController {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
+                this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 this.segmentScope.$broadcast('CANCEL_DATA');
             } else {
                 this.domain.saveCancel();
+                this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 this.navToQueryTab();
             }
         } else {
             this.domain.saveCancel();
+            this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
     }
@@ -170,11 +175,18 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.assetStatusList = data.statusList;
-                        this.domain.gtMaster.assetStatusList = data.statusList;
+                        if (this.domain.gtMaster ) {
+                            this.domain.gtMaster.assetStatusList = data.statusList;
+                        }
+
+                        this.generateListStatusWithRecalDueDate();
                     }
                 } );
         } else {
-            this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
+            if (this.domain.gtMaster ) {
+                this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
+            }
+            this.generateListStatusWithRecalDueDate();
         }
     }
 
@@ -339,6 +351,7 @@ class GTMasterController extends CodeMaintenanceController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
+        this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
@@ -542,6 +555,7 @@ class GTMasterController extends CodeMaintenanceController {
                             }
                             //Reset the flags
                             this.domain.saveCancel();
+                            this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                             this.segmentScope.$broadcast('RECORD_CHANGED');
                         }
                     });
@@ -556,6 +570,27 @@ class GTMasterController extends CodeMaintenanceController {
             return false;
         }
         return true;
+    }
+
+    generateListStatusWithRecalDueDate() {
+        this.recalStatusList = [];
+        this.recalStatusList = this.domain.assetStatusList.filter(row => row.recalcCalDueChkOutEmp == 'T' || row.recalcCalDueChkOutSup == 'T' || row.recalcCalDueTransOut == 'T').map(ele => ele.gtStatusCode);
+    }
+
+    checkIfSelectedGtMasterHasReadOnlyToolStatus() {
+        let readOnly = false;
+        if (this.recalStatusList && this.recalStatusList.length > 0 && this.userData.gtData && this.domain.currentSelectedRecord && this.userData.gtData.gtPwadmin && this.userData.gtData.gtPwadmin.allowMaintainRecalcStatus == 'F') {
+            if (this.recalStatusList.indexOf(this.domain.currentSelectedRecord.gtStatusCode) > -1) {
+                readOnly = true;
+                if (this.scope) {
+                    this.scope.$parent.$parent.vm.warningMessage = this.vari[0].YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS;
+                } else {
+                    this.warningMessage = this.vari[0].YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS;
+                }
+                angular.element('#warningMessGTMasterFormView').modal('show');
+            }
+        }
+        this.domain.isGtMasterRecReadOnly = readOnly;
     }
 }
 

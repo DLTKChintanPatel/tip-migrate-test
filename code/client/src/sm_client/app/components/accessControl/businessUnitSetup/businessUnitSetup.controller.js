@@ -1,4 +1,4 @@
-// LINT_TAG FA419D31AE6DE968C88C8B615D3CF223270B99A205D0736A5B9F600CC3744B0D
+// LINT_TAG D7852C9A25083E5DBE35C91063B03894FC8CC0A211330196D410718D0E76DC30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,11 +6,12 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class BusinessUnitSetupController extends ComponentController {
-    constructor(name, dataService, businessUnitSetupDomain, businessUnitSetupService, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, businessUnitSetupDomain, businessUnitSetupService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.businessUnitSetupScope = $scope;
         this.domain = businessUnitSetupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.state = $state;
@@ -166,9 +167,7 @@ class BusinessUnitSetupController extends ComponentController {
         };
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show");
-                this.preventWarningMessageClickOk = null;
+                this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.businessUnitList = [];
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
@@ -178,41 +177,21 @@ class BusinessUnitSetupController extends ComponentController {
 
     // save data
     saveData() {
-        let buObjReq = {};
-        this.setCommentTextInReqObj(buObjReq);
-        // this.ncscope.$broadcast('SAVE_DATA');
-
-        if ( !this.domain.currentBuRecord.gbusinessUnitPk) {
-            if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT;
-                angular.element("#menuItemBuWarningModal").modal("show");
-                // this.preventWarningMessageClickOk = function(){
-                //     setTimeout( function () {
-                //         $("#ncTypeFld").focus();
-                // }, 300 );}
-                // return;
-            }
-            // else if(!this.validateDispositionForce()){
-            //     return;
-            // }
-            buObjReq = this.domain.currentBuRecord;
-            // buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
-        } else {
-            // if(!this.validateDispositionForce()){
-            //     return;
-            // }
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk ? this.domain.currentBuRecord.gbusinessUnitPk : 0;
-            buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
-            buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
-            for (var prop in this.domain.currentBuRecord) {
-                if (this.domain.currentBuRecord[prop] != this.domain.originalRecord[prop] ) {
-                    buObjReq[prop] = this.domain.currentBuRecord[prop];
-                }
-            }
+        if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_VALID_BUSINESS_UNIT", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
         }
 
+        let buObjReq = angular.copy(this.domain.currentBuRecord);
+
+        if (!buObjReq.gbusinessUnitPk) {
+            buObjReq.gbusinessUnitPk = 0;
+        }
+        this.setCommentTextInReqObj(buObjReq);
+
+        let tempReportHeaderImage;
         if (buObjReq.reportHeaderImage) {
-            var tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
+            tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
             delete buObjReq.reportHeaderImage;
         }
 
@@ -221,25 +200,16 @@ class BusinessUnitSetupController extends ComponentController {
             "isCreating":           buObjReq.gbusinessUnitPk ? false : true,
             "isUpdating":           buObjReq.gbusinessUnitPk ? true : false,
             "isDeleting":           false,
-            "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null
+            "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null,
+            "gtType":               this.domain.newGtType,
+            "gtTypeBusUnit":        this.domain.newGtTypeBusUnit
             // useHistory:         this.useHistory
         };
+
+        let self = this;
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
-            if (data.data.message == "ACTIVE_DUPLICATE_BU_EXIST") {
-                this.warningMessage = this.vari[0].ACTIVE_DUPLICATE_BU_EXIST;
-                angular.element("#menuItemBuWarningModal").modal("show");
-                // this.preventWarningMessageClickOk = null
-            } else if (data.data.message == "INACTIVE_DUPLICATE_BU_EXIST") {
-                this.warningYesNoMessage = this.vari[0].INACTIVE_DUPLICATE_BU_EXIST;
-                angular.element("#menuItemBuWarningModal").modal("show");
-            //     this.typeHist = data.data.ncTypeHist;
-            //     this.domain.ncType.typeRev = this.typeHist.typeRev;
-            //     this.clickWarningYes = this.setHistoryToData;
-            //     this.clickWarningNo = this.saveData;
-            } else if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show");
-                this.preventWarningMessageClickOk = null;
+            if (data.data.message) {
+                self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.businessUnitResponseObj) {
                     // this.useHistory = false
@@ -257,6 +227,8 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.domain.newGtType = null;
+                    this.domain.newGtTypeBusUnit = null;
                 }
             }
         });
@@ -276,7 +248,9 @@ class BusinessUnitSetupController extends ComponentController {
                 this.parentBuList.push(this.domain.businessUnitList[i].businessUnit);
             }
         }
-        this.addBusinessUnit = [];
+        this.domain.newGtType = null;
+        this.domain.newGtTypeBusUnit = null;
+        this.addBusinessUnit = {};
         this.addBusinessUnit.buType = "CHILD";
         //taken out possibly put into clean db
         // this.addBusinessUnit.assocaiteStandalone = false;
@@ -301,12 +275,12 @@ class BusinessUnitSetupController extends ComponentController {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
                 this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
                 angular.element('#warningMess').modal('show');
-            } else if (this.addBusinessUnit.buType == "MASTER") {
-                angular.element("#buCreateModal").modal("hide");
-                this.createBusinessUnit();
-            } else {
+            } else if (this.addBusinessUnit.buType != "CHILD") {
                 angular.element("#buCreateModal").modal("hide");
                 this.selectToolType();
+            } else {
+                angular.element("#buCreateModal").modal("hide");
+                this.createBusinessUnit();
             }
         } else {
             this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);
@@ -323,8 +297,7 @@ class BusinessUnitSetupController extends ComponentController {
 
         this.dataService.getToolForBuCreate(params).then(data =>{
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show");
+                this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.createToolSelect = data.data.toolType;
                 this.gridGtContainer = "gridGtContainer";
@@ -351,10 +324,12 @@ class BusinessUnitSetupController extends ComponentController {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            //var keys = e.component.getSelectedRowKeys();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            self.addBusinessUnit.gtType = e.selectedRowsData[0].gtype;
+            self.addBusinessUnit.gtTypeBusUnit = e.selectedRowsData[0].businessUnit;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -517,8 +492,7 @@ class BusinessUnitSetupController extends ComponentController {
         };
         this.dataService.getBusinessUnitHistory(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#menuItemBuWarningModal').modal('show');
+                this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.businessUnitList) {
                     this.domain.businessUnitList = data.data.businessUnitList;
@@ -534,8 +508,7 @@ class BusinessUnitSetupController extends ComponentController {
     getBusinessUnitList() {
         this.dataService.getAllBusinessUnitList().then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                angular.element('#menuItemBuWarningModal').modal('show');
+                this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.businessUnitList) {
                     this.domain.businessUnitList = data.businessUnitList;
