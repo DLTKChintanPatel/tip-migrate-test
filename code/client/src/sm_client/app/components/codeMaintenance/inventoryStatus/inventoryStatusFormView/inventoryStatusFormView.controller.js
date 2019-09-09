@@ -1,4 +1,4 @@
-// LINT_TAG 4E473C9AC0D5A48848D0FC1076CF7692F0744854E85CDB71292C479FF71FB3F5
+// LINT_TAG 5627D094353312659B1247F35358941E3CB349E999676402A15792FB68D6C849
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -147,7 +147,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 "preventCheckOut":          'F',
                 "preventCheckIn":           'F',
                 "preReleaseState":          'F',
-                "dfltOpnCntnrTransVal": 'T',
+                "dfltOpnCntnrTransVal":     'T',
                 "inActive":                 'F',
                 "rStatus":                  "A",
                 "alwTransAllocLabWorkOnly": "F"
@@ -239,6 +239,11 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 } else if (response.data) {
                     this.domain.formMode = this.enums.FROM_MODE_BROWSE;
                     let inventoryStatusRecord = response.data;
+                    if (inventoryStatusRecord.defaultForNew === "T") {
+                        self.domain.originalGridData.forEach(record => {
+                            record.defaultForNew = "F";
+                        });
+                    }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);
                     self.domain.originalGridData.push(inventoryStatusRecord);
                     self.domain.currentSelectedRecord = inventoryStatusRecord;
@@ -259,6 +264,11 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 } else if (response) {
                     this.domain.formMode = this.enums.FROM_MODE_BROWSE;
                     let inventoryStatusRecord = response.data;
+                    if (inventoryStatusRecord.defaultForNew === "T") {
+                        self.domain.originalGridData.forEach(record => {
+                            record.defaultForNew = "F";
+                        });
+                    }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);
                     let originalrRecordTobeUpdateIndex = self.domain.originalGridData.findIndex(item => item.id == response.data.id);
                     let visibleItemsIndex = self.domain.visibleItems.findIndex(item => item.id == response.data.id);
