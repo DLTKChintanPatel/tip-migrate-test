@@ -1,4 +1,4 @@
-// LINT_TAG E74FA5812E85E6DE58E489E6307BF4C8CC543F2494B3F7455F0D915701C9CCFC
+// LINT_TAG 2715CB38DC205CDAE87BB5C1981F998F7CBDC69E4AF82DB788CE49C0413D9082
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import java.sql.Statement;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-//import oracle.jdbc.OracleTypes;
+import oracle.jdbc.OracleTypes;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -2277,8 +2277,7 @@ public class BusinessUnitHelperDAO {
             cs.setString("AGENT_OPTIONS", agentOptions);
             cs.setString("REVISED_BY", "system");
             cs.setTimestamp("DATE_REVISED", creationDate);
-            //cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
-            cs.registerOutParameter("AGENT_OPTIONS_PK", 2);
+            cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
             cs.execute();
             agentOptionsPk = cs.getLong("AGENT_OPTIONS_PK");
         } else {
