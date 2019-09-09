@@ -112,6 +112,22 @@
 				<label >{{vm.lang.DURATION}}</label>	
 			</div>
 		</div>
+		<div class="row" style="margin-bottom: 10px;" ng-if="vm.element.minDuration">
+			<div class="col-sm-6">
+				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
+			</div>
+			<div class="col-sm-6">
+				<label >{{vm.lang.MINIMUM_DURATION}}</label>	
+			</div>
+		</div>
+		<div class="row" style="margin-bottom: 10px;" ng-if="vm.element.maxDuration">
+			<div class="col-sm-6">
+				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
+			</div>
+			<div class="col-sm-6">
+				<label >{{vm.lang.MAXIMUM_DURATION}}</label>	
+			</div>
+		</div>
  	</div>
 </div>
 <div ng-if="vm.element.elementType == 'spcDataEntry'" ng-show="vm.element.isVisible">
