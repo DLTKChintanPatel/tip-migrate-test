@@ -1,0 +1,59 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_STATUS}}">{{vm.vari[0].MRP_STATUS}}</label>
+                <select ng-model="vm.domain.queryData.statusCode" class="form-control input-sm" ng-options="item for item in vm.mrpList"></select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_STATUS}}">{{vm.vari[0].SUPPLIER_STATUS}}</label>
+                <input type="text" maxlength="25" class="form-control uppercase" ng-model="vm.domain.queryData.supplierStatus" name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusDesc"  autocomplete="off" name="none"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <div id="queryTabCheckBox1" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSupplier" class="dx-check-box-font-fix"></div>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_SUPPLIER}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <div id="queryTabCheckBox2" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToPart" class="dx-check-box-font-fix"></div>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_SUPPLIER}}">{{vm.vari[0].APPLIES_TO_PART}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <div id="queryTabCheckBox3" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCommodity" class="dx-check-box-font-fix"></div>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_COMMODITY}}">{{vm.vari[0].APPLIES_TO_COMMODITY}}</label>
+            </div>
+        </div>
+    </div>
+</div>
