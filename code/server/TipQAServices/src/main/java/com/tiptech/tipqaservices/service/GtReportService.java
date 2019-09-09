@@ -12,8 +12,10 @@ import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
@@ -29,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
@@ -177,6 +180,7 @@ public class GtReportService {
     
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);      
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Certificate Of Calibration");
@@ -210,42 +214,58 @@ public class GtReportService {
                 //get Common or Specific Criteria
                 if(("C").equals(crit.getCritType())){
                     GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
-                    if(!isNull(calHist)){
-                        crit.setCritDesc(calHist.getCritDesc());
-                        crit.setInstructionMtsn(calHist.getInstMtsn());
-                        crit.setSpecMin(calHist.getSpecMin());
-                        crit.setSpecMax(calHist.getSpecMax());
-                        crit.setTarget(calHist.getTarget());
-                        crit.setMeasurementReq(calHist.getMeasurementReq());
-                        crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
-                        crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
-                        crit.setUnits2(calHist.getUnits2());
-                        crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
-                        crit.setPreloadQtyType(calHist.getPreloadQtyType());
-                        crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                        crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
-                        crit.setPassFailRequired(calHist.getPassFailRequired());
+                    if(isNull(calHist)){
+                        //If history doesn't have criteria then return the latest crit record from regular table
+                        GtCommCrit commCrit = gtCommCritDAO.getCommonCalibration(crit.getCritCode(), simpleBuList);
+                        //if regular table don't have crit than skip the criteria
+                        if(commCrit == null) {
+                            continue;
+                        }
+                        calHist = new GtCommCritHist();
+                        PropertyHelper.copyProperties(commCrit, calHist);
                     }
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
 
                 } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                     GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
-                    if(!isNull(calHist)){
-                        crit.setCritDesc(calHist.getCritDesc());
-                        crit.setInstructionMtsn(calHist.getInstMtsn());
-                        crit.setSpecMin(calHist.getSpecMin());
-                        crit.setSpecMax(calHist.getSpecMax());
-                        crit.setTarget(calHist.getTarget());
-                        crit.setMeasurementReq(calHist.getMeasurementReq());
-                        crit.setComponentPartNumber(calHist.getComponentPartNumber());
-                        crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
-                        crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
-                        crit.setUnits2(calHist.getUnits2());
-                        crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
-                        crit.setPreloadQtyType(calHist.getPreloadQtyType());
-                        crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
-                        crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
-                        crit.setPassFailRequired(calHist.getPassFailRequired());
+                    if(isNull(calHist)){
+                        GtCalCriteria specCrit = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(simpleBuList, crit.getCritSn());
+                        //if regular table don't have crit than skip the criteria
+                        if(specCrit == null) {
+                            continue;
+                        }
+                        calHist = new GtCalCriteriahst();
+                        PropertyHelper.copyProperties(specCrit, calHist);
                     }
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
+
                 } else {
                     //blank criteria 
                     //crit.setCritDesc("INFO");
