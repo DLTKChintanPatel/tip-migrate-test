@@ -1,4 +1,4 @@
-// LINT_TAG BF1CCC936AE251BF536CF51ED088E200C9CFBDD07B2FAC2C35B168A5794729FF
+// LINT_TAG 14EE399CBAAED964626390DC6F2C9737951C7C92A595C82A80C5E39519EC1F7E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2791,7 +2791,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrStatus467'),
                                         "name":       lang.SM_SUPPLIER_STATUS,
-                                        "url":        "app.codemaintenance.supplierstatus",
+                                        "url":        "app.codemaintenance.supplierstatus.supplierstatusquery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrStatus467 ? this.userData.menuAccessMap.SRfrmSrStatus467.accessType : "N"
                                     },
                                     {
