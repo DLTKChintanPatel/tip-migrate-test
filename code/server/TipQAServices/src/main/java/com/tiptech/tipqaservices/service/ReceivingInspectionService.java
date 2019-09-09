@@ -1,4 +1,4 @@
-// LINT_TAG FDE1818E17C25E067E9F5B6B11C9E89FC2B29E62A4CF0448910655E40B8625AB
+// LINT_TAG EB0132BADC60F5D48038A3C329601E102719340880ED7AC1F7F8B425F73B0C11
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3789,7 +3789,7 @@ public class ReceivingInspectionService {
                     resultPair.setMessage("DUP_SN_FOR_INSPECT");
                     addThisFailure(fails, resultPair, ValidationType.Validation, "serialNum", warningsAccepted);
                 }
-                return response;
+//                return response;
             }
         }
 
