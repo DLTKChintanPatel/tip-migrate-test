@@ -1,4 +1,4 @@
-// LINT_TAG E7D0A3134A24F81D2F892C6D89D32F7DF2B92C309AFDBA97B5020A91602D66F4
+// LINT_TAG 1EFC146F216F0AAC3CF4DA4FEF4F0AF93D2445883D3DBF63D020001AD664D3DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1111,6 +1111,22 @@ public class WorkOrderService {
                     workOrderCompleteResponse.setCanClose("N");
                     workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
                     break;
+                }
+                if("N".equals(tempLaunchtType)) {
+                    BigDecimal scrapQty = gWorkOrderOperationSteps.getQtyScrap() == null 
+                            ? new BigDecimal(0L)
+                            : gWorkOrderOperationSteps.getQtyScrap();
+                    BigDecimal mfgQty = gWorkOrderOperationSteps.getQtyMfg() == null 
+                            ? new BigDecimal(0L)
+                            :gWorkOrderOperationSteps.getQtyMfg();
+                    BigDecimal workOrderQty = gWorkOrders.getOrderQty() == null 
+                            ? new BigDecimal(0L)
+                            :gWorkOrders.getOrderQty();
+                    if(mfgQty.compareTo(workOrderQty.subtract(scrapQty)) < 0) {
+                        workOrderCompleteResponse.setCanClose("N");
+                        workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                        break;
+                    }
                 }
             }
         }
