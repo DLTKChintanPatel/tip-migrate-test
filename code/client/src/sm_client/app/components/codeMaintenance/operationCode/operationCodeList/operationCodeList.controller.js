@@ -1,4 +1,4 @@
-// LINT_TAG 97BF550E1B54BD11885B317CA78C1E613FE0C405512647C216EFEE5CD57E1DB2
+// LINT_TAG D1C88EA1759E7A72951AB70E6350EE389237444B1D359FF067DFBC973ED77781
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -162,10 +162,8 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             if (this.domain.currentSelectedOperationRecord.planNumber != null) {
-                this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
             } else {
-                this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
             }
         };
