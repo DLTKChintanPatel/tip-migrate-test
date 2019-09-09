@@ -1,4 +1,4 @@
-// LINT_TAG 14EE399CBAAED964626390DC6F2C9737951C7C92A595C82A80C5E39519EC1F7E
+// LINT_TAG 72FED3648D9A79C1AF8CBC6A8CDA5B161D4D373C68BBA41088993EDA565C7942
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4161,6 +4161,12 @@ class AppController extends ComponentController {
                                         "name":       lang.STANDARD_TEXT,
                                         "url":        "app.codemaintenance.standardtext.standardtextquery",
                                         "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM20'),
+                                        "name":       lang.TRACEABLE_BOM,
+                                        "url":        "app.traceablebom.traceablebomquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
                                     },
                                     {
                                         "name":       lang.WAREHOUSE,
