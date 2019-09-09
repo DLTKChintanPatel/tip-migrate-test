@@ -1101,6 +1101,12 @@ public class TrainingManagementService {
             throw new Exception("DUPLICATE_PERSONNEL_ID_AND_LOGIN_ID_COMBINATION");
         }
         
+        List<TmPersonnel> personnelList = tmPersonnelDAO.checkIfRecordsWithLoginidExist(tmPersonnelDTO.getLoginid());
+        if(personnelList != null && personnelList.size() > 0 && (request.isIsNew() || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+            response.setMessage("DUPLICATE_LOGIN_ID_EXIST");
+            return response;
+        }
+        
         if(!isNull(tmPersonnelDTO)){
             TmPersonnel tmPersonnel = null;
             if(tmPersonnelDTO.getTmPersonnelPk() > 0){
