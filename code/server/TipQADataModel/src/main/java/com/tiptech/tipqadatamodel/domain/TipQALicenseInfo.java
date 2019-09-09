@@ -1,4 +1,4 @@
-// LINT_TAG CAB2CEF77525436EAB19A71E2C45A4C261B292128D28131CC95C00FF59FA11CD
+// LINT_TAG E0DEFFDB7C9D39DC46B07DEF6BDBA0038EB1B463743EB5FA94BD75FB10417A10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,7 +253,7 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasTCMLicense() {
-        return this.qaLicense.tcm;
+        return this.qaLicense.sfe;
     }
     
     @JsonIgnore
