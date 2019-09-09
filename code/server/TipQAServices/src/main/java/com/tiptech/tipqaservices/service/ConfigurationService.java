@@ -1,4 +1,4 @@
-// LINT_TAG DFE910355F184CB7A5464376DF72A7E2B3A846486919C6EED2267ECBDCCE2C99
+// LINT_TAG BF1B673B705C4D34C39E5F45F4CA9FB221D3EA29F8A8B6E53E91CC177F8428B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -627,7 +627,7 @@ public class ConfigurationService {
         }else{
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType(), "A");
+        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getrStatus(), request.getMrp(), request.getCode(), request.getCodeDesc(), request.getAppliesToSupplier(), request.getAppliesToPart(), request.getAppliesToCommodity());
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
     }
@@ -673,7 +673,7 @@ public class ConfigurationService {
             }
             if (isSrStatusUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate supplier status code already exists in the database.");
+                response.setMessage("DUPLICATE_SUPPLIER_STATUS");
                 return response;
             } else if (wasSrStatusedCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -697,6 +697,9 @@ public class ConfigurationService {
         }
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
         response.setIsSuccess(isSuccess);
+        if(isSuccess){
+            response.setSrValidStatus(supplierStatusCodesDAO.getSupplierStatusCode(supplierStatusCode.getSupplierStatus(), supplierStatusCode.getBusinessUnit()));
+        }
         return response;
     }
 
@@ -718,7 +721,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Supplier Status not found for current unit");
+        response.setMessage("SUPPLIER_STATUS_NOT_FOUND");
         return response;
     }
 
@@ -740,31 +743,34 @@ public class ConfigurationService {
 
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Supplier Status is being used. You can not delete it.");
+                response.setMessage("SUPPLIER_STATUS_IS_BEING_USED");
                 return response;
             }
         } else {
-            if (request.isIsDescriptionUpdating()) {
-                statusCode.setStatusDesc(request.getStatusDesc());
-            }
-            if (request.isIsAppliesToSupplierUpdating()) {
-                statusCode.setAppliesToSupplier(request.getAppliesToSupplier());
-            }
-            if (request.isIsAppliesToPartUpdating()) {
-                statusCode.setAppliesToPart(request.getAppliesToPart());
-            }
-            if (request.isIsAppliesToCommodityUpdating()) {
-                statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
-            }
-            if (request.isIsPnAslStatusUpdating()) {
-                statusCode.setPnAslStatus(request.getPnAslStatus());
-            }
+            //if (request.isIsDescriptionUpdating()) {
+            statusCode.setStatusDesc(request.getStatusDesc());
+            //}
+            //if (request.isIsAppliesToSupplierUpdating()) {
+            statusCode.setAppliesToSupplier(request.getAppliesToSupplier());
+            //}
+            //if (request.isIsAppliesToPartUpdating()) {
+            statusCode.setAppliesToPart(request.getAppliesToPart());
+            //}
+            //if (request.isIsAppliesToCommodityUpdating()) {
+            statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+           // }
+            //if (request.isIsPnAslStatusUpdating()) {
+            statusCode.setPnAslStatus(request.getPnAslStatus());
+            //}
         }
         statusCode.setRevisedBy(userInfo.getLoginId());
         statusCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
         response.setIsSuccess(isSuccess);
         response.setSrValidStatus(statusCode);
+        if(isSuccess){
+            response.setSrValidStatus(supplierStatusCodesDAO.getSupplierStatusCode(statusCode.getSupplierStatus(), statusCode.getBusinessUnit()));
+        }
         return response;
     }
 

@@ -1,8 +1,9 @@
-// LINT_TAG 80EF630782310A0B197A5D35FE04E4928009DF5877A636DA554012A00E33634A
+// LINT_TAG 5A70212ACB312442F735AE5DF9555B6132B4391071043256C94A2DB3F6FE3CFB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -25,6 +26,7 @@ public class SrValidStatus  extends DomainBase implements Identifiable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRevised;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private String appliesToSupplier;
