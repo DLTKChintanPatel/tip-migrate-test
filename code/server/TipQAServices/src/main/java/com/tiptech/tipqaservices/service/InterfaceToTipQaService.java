@@ -1,4 +1,4 @@
-// LINT_TAG EFBC14E8BD62BDF6905362F4BEA91C7E7B3A9B3ACAB69D93301EA3888C1CA1FD
+// LINT_TAG 275E9910F0879FB227289B95A053643FF956FAE26FE2F040C856F7749B513E3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
 
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
+                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
 
 
         if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
@@ -95,8 +95,14 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case DEPARTMENT:
                 response = processAgentDepartment(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+            case OPERATION:
+                response = processAgentOperations(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case WORK_CENTER:
                 response = processAgentWorkCenter(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case PERSONNEL:
+                response = processAgentPersonnel(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
 
@@ -312,6 +318,21 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         return response;
     }
 
+    private Boolean processAgentOperations(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Operation staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentOperations(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Operation staging to TipQa");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentOperation Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
     private Boolean processAgentReceiver(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
@@ -357,6 +378,21 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
+    private Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Personnel staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentPersonnel(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Personnel staging to TipQa");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentPersonnel Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         return response;

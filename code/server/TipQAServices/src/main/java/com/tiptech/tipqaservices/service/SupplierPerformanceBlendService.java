@@ -359,8 +359,8 @@ public class SupplierPerformanceBlendService {
         riQualLot.calculate();
         if ((riQualPc.getResult().compareTo(BigDecimal.ZERO) > 0) 
                 || (riQualLot.getResult().compareTo(BigDecimal.ZERO) > 0)) {
-            riQual.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
-            riQual.setWeightLots(srSetup.getRiDelivLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
+            riQual.setWeightPieces(srSetup.getRiWeightPieces() != null ? new BigDecimal(srSetup.getRiWeightPieces()) : BigDecimal.ZERO);
+            riQual.setWeightLots(srSetup.getRiWeightLots() != null ? new BigDecimal(srSetup.getRiWeightLots()) : BigDecimal.ZERO);
             riQual.calculate(riQualPc.getResult(), riQualLot.getResult());
         }
     }

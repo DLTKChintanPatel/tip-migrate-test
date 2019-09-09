@@ -407,4 +407,20 @@ public class SupplierManagementController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/SupplierManagement/reprocessPoLineItemRecords", method = RequestMethod.PUT)
+    public @ResponseBody
+    PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
+        PurchasingDetailMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return purchasingDetailService.reprocessPoLineItemRecords(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PurchasingDetailMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

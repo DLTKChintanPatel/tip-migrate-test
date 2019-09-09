@@ -1,4 +1,4 @@
-// LINT_TAG 708C9E83AD09D5235EE5837D4679057D9E164A13A5518DCCFD41C29F1389097A
+// LINT_TAG 54CF036497CFA740268F369F1F327D17BAB037F8709308AFEE202447DC9F66C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
-import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -32,15 +31,15 @@ public class GtStdUsedDAO extends BaseDAO{
      @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GtStdUsed> getGtStdUsed(List<String> businessUnits, GtStdUsedRequestDTO req) {
+     public List<GtStdUsed> getGtStdUsed(List<String> businessUnits, String toolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStdUsed.class);
 
-        if (!StringHelper.isNullorEmpty(req.getToolNum())) {
-            if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                cr.add(Restrictions.like("toolNum", req.getToolNum()));
+        if (!StringHelper.isNullorEmpty(toolNum)) {
+            if (toolNum.contains("%") || toolNum.contains("_")) {
+                cr.add(Restrictions.like("toolNum", toolNum));
             } else {
-                cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+                cr.add(Restrictions.eq("toolNum", toolNum));
             }
         }
         
@@ -50,13 +49,13 @@ public class GtStdUsedDAO extends BaseDAO{
     
      }
      
-      public GtStdUsed getGtStdUsed(List<String> businessUnits, String toolNum) {
+      public GtStdUsed getGtStdUsed(String businessUnit, String toolNum, String stdToolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStdUsed.class);
        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
-
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.add(Restrictions.eq("stdToolNum", stdToolNum));
     
         GtStdUsed gtStdUsed = (GtStdUsed) cr.uniqueResult();
         return gtStdUsed;

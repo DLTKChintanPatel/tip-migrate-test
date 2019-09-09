@@ -1,4 +1,4 @@
-// LINT_TAG 153841D14C16636721A1D431A5843297B1C0E9E0E53C58083D77EE18CCB78ECB
+// LINT_TAG F12C68BCF8F6F268740D8FE102F30D7FE059B90E5E4875BE56063DFECF23E4A7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,7 @@ public class GHostVendorPartStatus  extends DomainBase {
      private String errorMsg;
      private Date effectiveFrom;
      private Date effectiveTo;
+     private Integer errorCode;
 
     public GHostVendorPartStatus() {
     }
@@ -184,9 +185,11 @@ public class GHostVendorPartStatus  extends DomainBase {
         this.effectiveTo = effectiveTo;
     }
 
+    public Integer getErrorCode() {
+        return errorCode;
+    }
 
-
-
+    public void setErrorCode(Integer errorCode) {
+        this.errorCode = errorCode;
+    }
 }
-
-

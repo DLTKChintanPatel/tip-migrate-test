@@ -1,3 +1,4 @@
+// LINT_TAG 696FA037DE89E267FA7071FFADA330C6779EA83EC7C50F318141FF65BBFDCA5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +38,8 @@ public class PurchasingDetailReceipt {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRec;
+    private String poNumber;
+    private Long poLine;
     
     
     public PurchasingDetailReceipt(Object[] queryResult) {
@@ -64,6 +67,8 @@ public class PurchasingDetailReceipt {
         this.lotQty = (BigDecimal)queryResult[12];
         this.inspStatus = (String)queryResult[13];
         this.dateRec = (Date)queryResult[14];
+        this.poNumber = (String)queryResult[15];
+        this.poLine = queryResult[16] == null ? 0L : ((Number)queryResult[16]).longValue();
     }
 
     public String getReceiverNumber() {
@@ -185,5 +190,23 @@ public class PurchasingDetailReceipt {
     public void setDateRec(Date dateRec) {
         this.dateRec = dateRec;
     }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(Long poLine) {
+        this.poLine = poLine;
+    }
+    
+    
     
 }

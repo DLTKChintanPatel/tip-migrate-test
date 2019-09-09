@@ -1,3 +1,4 @@
+// LINT_TAG C51C912EC77E748B67DCD387E080CDB2BA7903EDB58A304999F17B98738FA20A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +43,7 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     private String businessUnit;
     private String agentType;
     private boolean doNotCalculateRating;
+    private long logId;
 
     public SupplierPerformanceRequestDTO() {
     }
@@ -224,6 +226,14 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
 
     public void setDoNotCalculateRating(boolean doNotCalculateRating) {
         this.doNotCalculateRating = doNotCalculateRating;
+    }
+
+    public long getLogId() {
+        return logId;
+    }
+
+    public void setLogId(long logId) {
+        this.logId = logId;
     }
 
     @Override

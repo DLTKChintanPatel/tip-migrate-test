@@ -1,4 +1,4 @@
-// LINT_TAG 9E217042C8425DFF204E10F55050D9B484BC8CF13624CE757A9599B24C94E54E
+// LINT_TAG 77BF782786F1758C202BB6EEFB728F41082F8D69797B589C0CEBDC38C31EB049
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -78,6 +78,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -399,6 +400,9 @@ public class NonconformanceService {
     
     @Autowired
     private NcTracePopupDAO ncTracePopupDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3589,6 +3593,16 @@ public class NonconformanceService {
                     response.setMessage(canCompleteIP);
             }
             }
+            
+            if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus)) {
+                if(ncTypeHistObj.getNcTypeExtHist() == null) {
+                    ncTypeHistObj.setNcTypeExtHist(new NcTypeExtHist());
+                }
+                NcTypeExtHist ncTypeExt = ncTypeHistObj.getNcTypeExtHist();
+                if("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeExt.getNotiTempltApproved(), null, true);
+                }
+            }
 
             response.setNcRecord(nonconformRes);
         }
@@ -4622,6 +4636,14 @@ public class NonconformanceService {
         updateNc(ncRecord, req.getReassignComntText(), true, "REASSIGN");
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
+        NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(nonconform.getNcType(), nonconform.getNcTypeRev(), nonconform.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
+        if(ncTypeHistObj.getUseEmailForNc() == null || ncTypeHistObj.getUseEmailForNc().isEmpty()) {
+            ncTypeHistObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+        }
+        if("T".equals(ncTypeHistObj.getUseEmailForNc())) {
+            notificationTemplateService.writeEmailRecordForNc(nonconform, ncTypeHistObj.getNotiTempltReassigned(), req.getReassignComntText(), false);
+        }
         return response;
 
     }

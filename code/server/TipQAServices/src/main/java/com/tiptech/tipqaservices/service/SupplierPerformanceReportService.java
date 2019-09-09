@@ -1,3 +1,4 @@
+// LINT_TAG 8717D825C310D48F27FF62D1D21FEA9403C0C792C48878F69CA36F99EBA40F97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,7 +125,7 @@ public class SupplierPerformanceReportService {
         parameters.put("reportTitle", reportDto.getReportTitle());
         parameters.put("introduction", reportDto.getIntroduction());
         parameters.put("closingComment", reportDto.getClosingComment());
-        parameters.put("complimentaryclose", reportDto.getComplimentaryclose());
+        parameters.put("complimentaryclose", (reportDto.getComplimentaryclose() != null ? reportDto.getComplimentaryclose() : ""));
         parameters.put("author", reportDto.getAuthor());
         parameters.put("authorTitle", reportDto.getAuthorTitle());
         parameters.put("trendsText", reportDto.getTrendsText());
@@ -179,7 +180,7 @@ public class SupplierPerformanceReportService {
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
         this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, request.getBusinessUnit());
-        this.fillUncommonReportProperties(vendorList, reportDtoList, SrVendorLetter, request.getBusinessUnit());
+        this.fillUncommonReportProperties(vendorList, reportDtoList);
         Map<String, SupplierPerformanceReportDTO> reportDtoMap = new HashMap<>();
         for(SupplierPerformanceReportDTO reportDto : reportDtoList){
             String key = reportDto.getSupplier() + reportDto.getSiteCode();
@@ -188,20 +189,18 @@ public class SupplierPerformanceReportService {
         
         List<JasperPrint> reportList = new ArrayList();
         for(SupplierSearchDTO vendorOrSite : vendorList){
-            if(vendorOrSite.isUseForPrinting()){
-                if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
-                    SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
-                    JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
-                    if(jasperPrint != null){
-                        reportList.add(jasperPrint);
-                    }
-                    //Email report to vendorOrSite.destinationEmail
-                    if(doSend && jasperPrint != null){
-                        reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
-                        String messageText = "Attached is your monthly supplier performance report.";
-                        String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
-                        emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
-                    }
+            if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
+                SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
+                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
+                if(jasperPrint != null){
+                    reportList.add(jasperPrint);
+                }
+                //Email report to vendorOrSite.destinationEmail
+                if(doSend && jasperPrint != null){
+                    reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                    String messageText = "Attached is your monthly supplier performance report.";
+                    String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
+                    emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
                 }
             }
         }
@@ -248,30 +247,44 @@ public class SupplierPerformanceReportService {
     
     private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, String businessUnit){
         byte[] companyLogo = userInfo.getReportHeaderImage();
-        String companyDetails = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit).getText();
-        String introduction = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getIntroMtsn()), businessUnit).getText();
-        String closingComment = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getCloseMtsn()), businessUnit).getText();
-        String trendsText = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getTrendsMtsn()), businessUnit).getText();
-        for(SupplierSearchDTO vendor : vendorList) {
+        String companyDetails = "";
+        if (reportSetup.getAddressMtsn() != null) {
+            companyDetails = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit).getText();
+        }
+        String introduction = "";
+        if (reportSetup.getIntroMtsn() != null) {
+            introduction = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getIntroMtsn()), businessUnit).getText();
+        }
+        String closingComment = "";
+        if (reportSetup.getCloseMtsn() != null) {
+            closingComment = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getCloseMtsn()), businessUnit).getText();
+        }
+        String trendsText = "";
+        if (reportSetup.getTrendsMtsn() != null) {
+            trendsText = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getTrendsMtsn()), businessUnit).getText();
+        }
+        
+//        for(SupplierSearchDTO vendor : vendorList) {
+        for (int i = 0; i < vendorList.size(); i++) {
             SupplierPerformanceReportDTO reportDto = new SupplierPerformanceReportDTO();
             reportDto.setCompanyLogo(companyLogo);
-            reportDto.setCompanyDetails(companyDetails);
-            reportDto.setIntroduction(introduction);
+            reportDto.setCompanyDetails(companyDetails != null ? companyDetails : "");
+            reportDto.setIntroduction(introduction != null ? introduction : "");
             reportDto.setAttentionTo(reportSetup.getAttention());
             reportDto.setSubjectLine(reportSetup.getSubjectLine());
             reportDto.setSalutation(reportSetup.getSalutation());
             reportDto.setReportTitle(reportSetup.getReportTitle());
-            reportDto.setClosingComment(closingComment);
-            reportDto.setComplimentaryclose(reportSetup.getCompClose());
+            reportDto.setClosingComment(closingComment != null ? closingComment : "");
+            reportDto.setComplimentaryclose(reportSetup.getCompClose() != null ? reportSetup.getCompClose() : "");
             reportDto.setAuthor(reportSetup.getAuthor());
             reportDto.setAuthorTitle(reportSetup.getAuthTitle());
             reportDto.setQualityPerformanceChartlabel(reportSetup.getPrfmChartAvgLbl());
-            reportDto.setTrendsText(trendsText);
+            reportDto.setTrendsText(trendsText != null ? trendsText : "");
             reportDtoList.add(reportDto);
         }
     }
     
-    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, String businessUnit){
+    private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList){
         //set Supplier, sitecode and Address
         for(int i=0; i<vendorList.size(); i++){
             SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i));

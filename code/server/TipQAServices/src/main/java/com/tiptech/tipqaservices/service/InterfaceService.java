@@ -1,4 +1,4 @@
-// LINT_TAG 629162D4A81F3041B976A343C14E9F3A6E4827552606B65737EB52670A69D100
+// LINT_TAG F8825A32DB268EC92742B6F23719A7A1E9B1F133A072F03119729E76AE32C451
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,19 +6,47 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
-import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GEmailMsg;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-//import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
-//import com.tiptech.tipqadatamodel.domain.AgentConfig;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
@@ -29,11 +57,20 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridGenericDataDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
+import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
+import com.tiptech.tipqaservices.dto.SaveAgentGridMaintenanceDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
@@ -47,7 +84,9 @@ import java.util.List;
 import java.util.Objects;
 
 import com.tiptech.tipqaservices.util.AgentUtil;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
@@ -84,7 +123,7 @@ public class InterfaceService {
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private EmailDAO emailDAO;
+    private EmailMsgWebDAO emailMsgWebDAO;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -197,16 +236,28 @@ public class InterfaceService {
         return response;
     }
             
-    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
-        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType, serviceType);
+        
+        for(AgentInfoDTO agentInfoIterator  : agentsInfo){
+            AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
+            if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
+                agentOptions.tEmailOptions.smtpPwd = "";
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = "";
+                String jsonString = mapper.writeValueAsString(res);
+                agentInfoIterator.setAgentOptionsString(jsonString);
+            }
+        }
         response.setAgentInfoList(agentsInfo);
         return response;
     }
     
     public EmailMsgResponseDTO getEmailMsg(String businessUnit) throws SQLException, IOException {
         EmailMsgResponseDTO response = new EmailMsgResponseDTO();
-        List<GEmailMsg> gEmailMsgs = emailDAO.getEmailMsg(businessUnit);
+        List<GEmailMsgWeb> gEmailMsgs = emailMsgWebDAO.getEmailMsgWebs(null, businessUnit);
         response.setgEmailMsg(gEmailMsgs);
         return response;
     }
@@ -293,6 +344,22 @@ public class InterfaceService {
             return new UpdateAgentStatusViewResponseDTO();
         }
         if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            if("CRONS".equals(agentStatus.getMrpType()) && "EMAIL".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTEmailOptions res = mapper.readValue((String)request.getAgentOptions(),  AgentTEmailOptions.class);
+                res.tEmailOptions.smtpPwd = res.tEmailOptions.encryptPassword(res.tEmailOptions.smtpPwd);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
+            
+            if("CRONS".equals(agentStatus.getMrpType()) && "RIROUTINGS".equals(agentStatus.getAgentType())) {
+                ObjectMapper mapper = new ObjectMapper();
+                AgentTRIRoutingsOptions res = mapper.readValue((String)request.getAgentOptions(), AgentTRIRoutingsOptions.class);
+                res.tRIRoutingsOptions.password = res.tRIRoutingsOptions.encryptPassword(res.tRIRoutingsOptions.password);
+                String jsonString = mapper.writeValueAsString(res);
+                request.setAgentOptions(jsonString);
+            }
+            
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
@@ -311,6 +378,16 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
+        
+        if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
+            AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
+            agentOptions.tEmailOptions.smtpPwd = "";
+            ObjectMapper mapper = new ObjectMapper();
+            AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
+            res.tEmailOptions.smtpPwd = "";
+            String jsonString = mapper.writeValueAsString(res);
+            response.getAgentInfo().setAgentOptionsString(jsonString);
+        }
         return response;
     }
     
@@ -327,4 +404,902 @@ public class InterfaceService {
         return response;
     }
     
+    public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
+                Long.toString(request.getSmtpPort()),
+                request.getSmtpUsername(),
+                request.getSmtpPassword(),
+                request.isSmtpUserAuth(),
+                request.isSmtpUseTls()
+        ));
+        return response;
+    }
+
+    public EmailMsgResponseDTO resendErroredEmail(ResendErroredEmailRequest request) throws SQLException, IOException {
+        EmailMsgResponseDTO response = new EmailMsgResponseDTO();
+        List<GEmailMsgWeb> emailMsgList = emailMsgWebDAO.getEmailMsgWebs(request.getMsgId(), request.getBusinessUnit());
+        GEmailMsgWeb emailMsg = null;
+        if(emailMsgList != null && !emailMsgList.isEmpty()) {
+            emailMsg = emailMsgList.get(0);
+        }
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(request.getBusinessUnit(), "EMAIL", "CRONS", "CRONS");
+        AgentInfoDTO agentInfo = null;
+        if(agentsInfo != null && !agentsInfo.isEmpty()) {
+            agentInfo = agentsInfo.get(0);
+        }
+        Date today = dateUtils.getCurrentDBDate();
+        if(emailMsg != null && agentInfo != null) {
+            String commonMessage = "";
+            if(emailMsg.getMessageText() != null) {
+                commonMessage += emailMsg.getMessageText();
+            }
+            if(emailMsg.getMessageText2() != null) {
+                commonMessage += emailMsg.getMessageText2();
+            }
+            String[] msgList = commonMessage.split("\n");
+            commonMessage = msgList[0];
+
+            String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
+            String errorMsgHeader = commonMessage;
+            try {
+                TEmailOptions emailConfig = agentInfo.getAgentOptions().tEmailOptions;
+                NotificationService.sendHTMLEmail(
+                        NotificationService.createEmailSession(
+                                emailConfig.smtpServer,
+                                emailConfig.smtpPort != null ? Long.toString(emailConfig.smtpPort): "",
+                                emailConfig.smtpUserName,
+                                emailConfig.decryptPassword(emailConfig.smtpPwd),
+                                Boolean.parseBoolean(emailConfig.smtpUserAuth),
+                                Boolean.parseBoolean(emailConfig.smtpUseTLS)
+                        ),
+                        emailMsg.getFromEmail(),
+                        emailConfig.smtpUserName,
+                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().split(";")[0] : "",
+                        emailMsg.getSubject(),
+                        emailMsg.getContentText(),
+                        today);
+                emailMsg.setrStatus("D");
+                emailMsg.setSentDate(today);
+                emailMsg.setBothMessageText(successMessage);
+            } catch (Exception ex) {
+                emailMsg.setrStatus("E");
+                emailMsg.setSentDate(today);
+                String errorMessage = "";
+                if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
+                    errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", emailMsg.getRecipientCode() == null ? "": emailMsg.getRecipientCode());
+                } else {
+                    errorMessage = ex.getMessage();
+                }
+                emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
+            }
+            emailMsgWebDAO.updateEmailMsgWebRecord(emailMsg);
+            List<GEmailMsgWeb> updatedMsgs = new ArrayList<>();
+            updatedMsgs.add(emailMsg);
+            response.setgEmailMsg(emailMsgList);
+        }
+        return response;
+    }
+    
+    public GetAgentMaintenanceGridColumnsresponseDTO getAgentMaintenanceGridColumns(GetAgentMaintenanceGridColumnsRequestDTO req){
+        GetAgentMaintenanceGridColumnsresponseDTO response = new GetAgentMaintenanceGridColumnsresponseDTO();
+        if(req.getAgentType() != null) {
+            List<List<AgnetMaintenanceGridDynamicColumnDTO>> columns = getAgentClasses(req.getAgentType());
+            response.setColumns(columns);
+        }
+        return response;
+    }
+    
+    public List<List<AgnetMaintenanceGridDynamicColumnDTO>> getAgentClasses(String agentType) {
+        List<List<AgnetMaintenanceGridDynamicColumnDTO>> classes = new ArrayList();
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet1;
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet2;
+        List<AgnetMaintenanceGridDynamicColumnDTO> columnsSet3;
+        switch(agentType) {
+            case "ASL":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgAslStatus.class,"aslStatus");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgAsl.class,"asl");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "BOM":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgBomUpper.class,"bomUpperLevel");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgBomLower.class,"bomLowerLevel");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "Commodity":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgCommCode.class,"commCode");
+                classes.add(columnsSet1);
+                break;
+            case "Contract":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgProject.class,"project");
+                classes.add(columnsSet1);
+                break;
+            case "Customer":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgCustomer.class,"customer");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgCustomerSites.class,"customerSites");
+                columnsSet3 = getAgentMaintenanceGridColumns(StgCustomerSiteContacts.class,"customerSiteContacts");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                classes.add(columnsSet3);
+                break;
+            case "ItemMaster":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
+                classes.add(columnsSet1);
+                break;
+            case "POLine":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgPoLineItem.class,"poLineItem");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgPoLineItemClause.class,"poLineItemClause");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "Receiver":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgReceiver.class,"receiver");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "RepairOrder":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgRepairOrder.class,"repairOrder");
+                classes.add(columnsSet1);
+                break;
+            case "Routing":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgRouting.class,"routing");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "Vendor":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgVendor.class,"vendor");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgVendorSites.class,"vendorSites");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "WorkOrder":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgWorkOrder.class,"workOrder");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgWorkOrderOperationSteps.class,"workOrderOperationSteps");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            //OutBound Agents
+            case "ASLOut":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostVendorPartStatus.class,"vendorPartStatus");
+                columnsSet2 = getAgentMaintenanceGridColumns(GHostVendorCommodityStatus.class,"vendorCommodityStatus");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "ReceiverOut":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTrans");
+                columnsSet2 = getAgentMaintenanceGridColumns(GHostTransDisp.class,"gHostTransDisp");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            default:
+                break;
+        }
+        return classes;
+    }
+    
+    
+    public List<String> getIgnoredColumnsForAgentMaintenance(String tableType) {
+        List<String> ignoredColumns;
+        switch(tableType) {
+            case "asl":
+               ignoredColumns = new ArrayList() {
+                    {
+                        add("rStatus");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+               };
+               break;
+            case "aslStatus":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("rStatus");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "bomUpperLevel":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("workOrder");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "bomLowerLevel":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("rStatus");
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "commCode":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "project":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                    }
+                };
+                break;
+            case "customer":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "customerSites":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "customerSiteContacts":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "itemMaster":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "poLineItem":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "poLineItemClause":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "receiver":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "serialNum":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "repairOrder":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "operaion":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("lastUpdateDate");
+                    }
+                };
+                break;
+            case "routing":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("routingSequenceId");
+                    }
+                };
+                break;
+            case "vendor":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "vendorSites":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "workOrder":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "workOrderOperationSteps":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostImportedAt");
+                        add("hostModifiedAt");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                    }
+                };
+                break;
+            case "vendorPartStatus":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostVendorPartStatusPk");
+                    }
+                };
+                break;
+            case "vendorCommodityStatus":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostVendorCommStatusPk");
+                    }
+                };
+                break;
+            case "gHostTrans":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("GHostTransPk");
+                        add("costpointQcInspectId");
+                    }
+                };
+                break;
+            case "gHostTransDisp":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("gHostTransPk");
+                        add("GHostTransDispPk");
+                    }
+                };
+                break;
+            default:
+                ignoredColumns = new ArrayList();
+                break;
+        }
+        return ignoredColumns;
+    }
+    
+    public List<String> getNonEditableColumnForAgentMaintenance(String tableType) {
+        List<String> nonEditableColumns;
+        switch(tableType) {
+            case "asl":
+               nonEditableColumns = new ArrayList() {
+                    {
+                        add("id");
+                        add("transactionType");
+                        add("errorCode");
+                        add("errorMsg");
+                        
+                    }
+               };
+               break;
+            case "aslStatus":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("id");
+                        add("transactionType");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "bomUpperLevel":
+                nonEditableColumns = new ArrayList();
+                break;
+            case "bomLowerLevel":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("bomUpperId");
+                        add("bomLowerId");
+                    }
+                };
+                break;
+            case "commCode":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("commCodeId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "project":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("projectId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "customer":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("customerId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "customerSites":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("customerSitesId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "customerSiteContacts":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("customerSiteContactsId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "itemMaster":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("itemMasterId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "poLineItem":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("poLineItemId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "poLineItemClause":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("poLineItemClauseId");
+                        add("errorCode");
+                        add("errorMsg");        
+                    }
+                };
+                break;
+            case "receiver":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("receiverId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "serialNum":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("serialNumId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "repairOrder":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("repairOrderId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "operaion":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("operationId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "routing":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("routeCodeId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "vendor":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("vendorId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "vendorSites":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("vendorSitesId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "workOrder":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("workOrderId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "workOrderOperationSteps":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("workOrderOperationStepsId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "vendorPartStatus":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostTransDate");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "vendorCommodityStatus":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("transId");
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostTransDate");
+                    }
+                };
+                break;
+            case "gHostTrans":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("qaOrderNumber");
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
+                        add("moduleCode");
+                    }
+                };
+                break;
+            case "gHostTransDisp":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("transId");
+                        add("qaOrderNumber");
+                    }
+                };
+                break;
+            default:
+                nonEditableColumns = new ArrayList();
+                break;
+        }
+        return nonEditableColumns;
+    }
+    
+    public <T> List<AgnetMaintenanceGridDynamicColumnDTO> getAgentMaintenanceGridColumns(Class<T> domain, String tableType) {
+        List<AgnetMaintenanceGridDynamicColumnDTO> columns =  new ArrayList();
+        Field[] fieldsSet1 = (domain).getDeclaredFields();
+        Class className = (domain).getSuperclass();
+        List<Field> finalFieldsSet = new ArrayList<Field>(Arrays.asList(fieldsSet1));
+        
+        while(!className.getCanonicalName().contains("DomainBase")) {
+            Field[] fieldsSet2 = className.getDeclaredFields();
+            finalFieldsSet.addAll(Arrays.asList(fieldsSet2));
+            className = className.getSuperclass();
+        }
+        List<String> removableWorkOrderFields = getIgnoredColumnsForAgentMaintenance(tableType);
+        List <String> nonEditableWorkOrderFields = getNonEditableColumnForAgentMaintenance(tableType);
+        for(Field field : finalFieldsSet) {
+            AgnetMaintenanceGridDynamicColumnDTO column = new AgnetMaintenanceGridDynamicColumnDTO();
+            if(!removableWorkOrderFields.contains(field.getName())) {
+                column.setColumnName(field.getName());
+                String dataType = field.getType().getSimpleName();
+                if(("String").equalsIgnoreCase(dataType)){
+                    column.setDataType("string");
+                } else if(("long").equalsIgnoreCase(dataType)
+                        || ("int").equals(dataType)
+                        || ("double").equals(dataType)
+                        || ("BigDecimal").equals(dataType)) {
+                    column.setDataType("number");
+                } else if(("Date").equalsIgnoreCase(dataType)) {
+                    column.setDataType("date");
+                } else if(("Timestamp").equalsIgnoreCase(dataType)){
+                    column.setDataType("datetime");
+                }
+                column.setIsEditable(!nonEditableWorkOrderFields.contains(field.getName()));
+                columns.add(column);
+            }
+        }
+        return columns;
+    }
+    
+    
+    public GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(GetAgentMaintenanceGridDataRequestDTO request) {
+        GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
+        if(request.getAgentType() != null && request.getBoundType() != null) {
+            String agentType = request.getAgentType();
+            String businessUnit = request.getBusinessUnit();
+            List<String> statuses = request.getFilteredStatuses();
+            String hostMrpType = request.getHostMrpType();
+            String boundType = request.getBoundType();
+            GetAgentMaintenanceGridGenericDataDTO gridResults = new GetAgentMaintenanceGridGenericDataDTO();
+            switch(agentType) {
+                case "ASL":
+                    List<StgAslStatus> stgAslStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAslStatus.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    List<StgAsl> stgAslData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAsl.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgAslData(stgAslData);
+                    gridResults.setStgAslStatusData(stgAslStatusData);
+                    break;
+                case "BOM":
+                    List<StgBomUpper> stgBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgBomLowerData(stgBomLowerData);
+                    gridResults.setStgBomUpperData(stgBomUpperData);
+                    break;
+                case "Commodity":
+                    List<StgCommCode> stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgCommCodeData(stgCommCodeData);
+                    break;
+                case "Contract":
+                    List<StgProject> stgProjectData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgProject.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgProjectData(stgProjectData);
+                    break;
+                case "Customer":
+                    List<StgCustomer> stgCustomerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomer.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgCustomerData(stgCustomerData);
+                    List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSites.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgCustomerSitesData(stgCustomerSitesData);
+                    List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSiteContacts.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsData);
+                    break;
+                case "ItemMaster":
+                    List<StgItemMaster> stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgItemMasterData(stgItemMasterData);
+                    break;
+                case "POLine":
+                    List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgPoLineItemData(stgPoLineItemData);
+                    List<StgPoLineItemClause> stgPoLineItemClauseData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItemClause.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgPoLineItemClauseData(stgPoLineItemClauseData);
+                    break;
+                case "Receiver":
+                    List<StgReceiver> stgReceiverData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiver.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgReceiverData(stgReceiverData);
+                    List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSerialNum.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgSerialNumData(stgSerialNumData);
+                    break;
+                case "RepairOrder":
+                    List<StgRepairOrder> stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgRepairOrderData(stgRepairOrderData);
+                    break;
+                case "Routing":
+                    List<StgOperation> stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgOperationData(stgOperationData);
+                    List<StgRouting> stgRouteCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRouting.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgRouteCodeData(stgRouteCodeData);
+                    break;
+                case "Vendor":
+                    List<StgVendor> stgVendorData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendor.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgVendorData(stgVendorData);
+                    List<StgVendorSites> stgVendorSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendorSites.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgVendorSitesData(stgVendorSitesData);
+                    break;
+                case "WorkOrder":
+                    List<StgWorkOrder> stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    gridResults.setStgWorkOrderData(stgWorkOrderData);
+                    List<StgWorkOrderOperationSteps> stgWorkOrderOperationStepData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrderOperationSteps.class, businessUnit, null ,statuses, boundType, null);
+                    gridResults.setStgWorkOrderOperationSteps(stgWorkOrderOperationStepData);
+                    break;
+                case "ASLOut":
+                    List<GHostVendorPartStatus> gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<GHostVendorCommodityStatus> gHostVendorCommodityStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorCommodityStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setgHostVendorPartStatusData(gHostVendorPartStatusData);
+                    gridResults.setgHostVendorCommodityStatusData(gHostVendorCommodityStatusData);
+                    break;
+                case "ReceiverOut":
+                    List<GHostTrans> gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "RI");
+                    List<GHostTransDisp> gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null, statuses, boundType, "RI");
+                    gridResults.setgHostTransData(gHostTransData);
+                    gridResults.setgHostTransDispData(gHostTransDispData);
+                    break;
+                default:
+                    break;
+            }
+            response.setGridData(gridResults);
+        }
+        return response;
+    }
+    
+    
+    public boolean saveOrUpdateAgentGridMaintenanceData(SaveAgentGridMaintenanceDataRequestDTO req){
+        if(req.getAgentType() != null) {
+            List<Object> objects = new ArrayList();
+            switch(req.getAgentType()) {
+                case "ASL":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
+                    break;
+                case "BOM":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomUpperData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
+                    break;
+                case "Commodity":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCommCodeData());
+                    break;
+                case "Contract":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgProjectData());
+                    break;
+                case "Customer":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
+                    break;
+                case "ItemMaster":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
+                    break;
+                case "POLine":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData());
+                    break;
+                case "Receiver":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
+                    break;
+                case "RepairOrder":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgRepairOrderData());
+                    break;
+                case "Routing":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgRouteCodeData());
+                    break;
+                case "Vendor":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgVendorData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
+                    break;
+                case "WorkOrder":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
+                    break;
+                case "ASLOut":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorCommodityStatusData());
+                    break;
+                case "ReceiverOut":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                    break;
+                default:
+                    break;
+            }
+            return interfaceDAO.saveOrUpdateObjectList(objects);
+        }
+        return false;
+    }
 }

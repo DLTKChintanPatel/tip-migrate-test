@@ -1,4 +1,4 @@
-// LINT_TAG 3A8EA52BFB6EFA51ACC995EA9F557C8FE0BCAA679595F886FB554328EF053CD9
+// LINT_TAG 9E716150A6608677EF73389514EBCC65877C5851A49CCD939F04D67928D4D316
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1244,6 +1244,7 @@ public class AuditDAO extends BaseDAO{
                 "             ON     (AM_PROCESS_TO_CRIT.PROCESS_CODE =\n" +
                 "                         AM_AUDIT_TO_PROC.PROCESS_CODE)\n" +
                 "                AND (AM_AUDIT_TO_PROC.BUSINESS_UNIT IN (:businessUnits))\n" +
+                "                AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT = AM_AUDIT_TO_PROC.BUSINESS_UNIT\n" +
                 "         RIGHT JOIN AM_COMM_CRIT\n" +
                 "             ON     (AM_PROCESS_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE)\n" +
                 "                AND (AM_COMM_CRIT.BUSINESS_UNIT IN (:businessUnits))\n" +

@@ -5,6 +5,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+import java.math.BigDecimal;
 import java.util.Date;
 /**
  *
@@ -25,13 +26,13 @@ public class StgRepairOrder extends StgMasterBase {
     private Date dateClosed;
     private Date resolveByDate;
     private Date promiseDate;
-    private Long quantity;
+    private BigDecimal quantity;
     private String unitOfMeasure;
-    private Long quantityRcvd;
-    private Long quantityShipped;
-    private Long quantityInWip;
+    private BigDecimal quantityRcvd;
+    private BigDecimal quantityShipped;
+    private BigDecimal quantityInWip;
     
-    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, Long quantity, String unitOfMeasure, Long quantityRcvd, Long quantityShipped, Long quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, BigDecimal quantity, String unitOfMeasure, BigDecimal quantityRcvd, BigDecimal quantityShipped, BigDecimal quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
         this.repairNumber = repairNumber;
         this.workOrder = workOrder;
         this.partNumber = partNumber;
@@ -178,11 +179,11 @@ public class StgRepairOrder extends StgMasterBase {
         this.promiseDate = promiseDate;
     }
 
-    public Long getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Long quantity) {
+    public void setQuantity(BigDecimal quantity) {
         this.quantity = quantity;
     }
 
@@ -194,27 +195,27 @@ public class StgRepairOrder extends StgMasterBase {
         this.unitOfMeasure = unitOfMeasure;
     }
 
-    public Long getQuantityRcvd() {
+    public BigDecimal getQuantityRcvd() {
         return quantityRcvd;
     }
 
-    public void setQuantityRcvd(Long quantityRcvd) {
+    public void setQuantityRcvd(BigDecimal quantityRcvd) {
         this.quantityRcvd = quantityRcvd;
     }
 
-    public Long getQuantityShipped() {
+    public BigDecimal getQuantityShipped() {
         return quantityShipped;
     }
 
-    public void setQuantityShipped(Long quantityShipped) {
+    public void setQuantityShipped(BigDecimal quantityShipped) {
         this.quantityShipped = quantityShipped;
     }
 
-    public Long getQuantityInWip() {
+    public BigDecimal getQuantityInWip() {
         return quantityInWip;
     }
 
-    public void setQuantityInWip(Long quantityInWip) {
+    public void setQuantityInWip(BigDecimal quantityInWip) {
         this.quantityInWip = quantityInWip;
     }
         

@@ -1,4 +1,4 @@
-// LINT_TAG 25FF303410F2BA16B6F0A3B1A0F833D68A59FDE3AD2E91C193AC4A6017635F04
+// LINT_TAG 5E3356E8A3058355AF282B6C7B1DEFF6B57105160ACD6961440693F7266AD53D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -361,6 +362,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -2095,6 +2099,20 @@ public class CorrectiveActionService extends BaseDAO {
         updateCa(caRecord, req.getReassignComntText());
         Correct correctiveActionRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         response.setCaRecord(correctiveActionRecord);
+
+        CaTypeExtHist caTypeExHistObj = caTypeObj.getCaTypeExt();       
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(correctiveActionRecord.getBusinessUnit());
+
+        if(caTypeExHistObj == null) {           
+            caTypeExHistObj = new CaTypeExtHist();
+        }       
+        if(caTypeExHistObj.getUseEmailForCa() == null || caTypeExHistObj.getUseEmailForCa().isEmpty()) {           
+            caTypeExHistObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
+        if("T".equals(caTypeExHistObj.getUseEmailForCa())) {
+            notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeExHistObj.getNotiTempltReassigned(), false);
+        }
+        
         return response;
 
     }

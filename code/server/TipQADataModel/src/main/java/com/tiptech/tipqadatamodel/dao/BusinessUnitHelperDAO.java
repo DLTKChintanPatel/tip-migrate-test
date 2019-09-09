@@ -31,7 +31,7 @@ import java.sql.Statement;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import oracle.jdbc.OracleTypes;
+//import oracle.jdbc.OracleTypes;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -2277,7 +2277,8 @@ public class BusinessUnitHelperDAO {
             cs.setString("AGENT_OPTIONS", agentOptions);
             cs.setString("REVISED_BY", "system");
             cs.setTimestamp("DATE_REVISED", creationDate);
-            cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
+            //cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
+            cs.registerOutParameter("AGENT_OPTIONS_PK", 2);
             cs.execute();
             agentOptionsPk = cs.getLong("AGENT_OPTIONS_PK");
         } else {

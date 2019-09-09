@@ -1,4 +1,4 @@
-// LINT_TAG 2A59475B85BC557ECD5A7527B5B1CEB52352C4C60FFE75EF8C029A0A2001E1DC
+// LINT_TAG BD394C81FCE20F9C8A228238E4931333D4D5C7B98D13CDBE8CA73613FB51D0B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,6 +225,42 @@ public class NcTypeDAO extends BaseDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.desc(root.get("typeRev")));
+        
+        List<NcTypeHist> typeList = session.createQuery(criteria).setMaxResults(1).getResultList();
+        
+        if(!typeList.isEmpty()) {
+            NcTypeHistDTO dto = new NcTypeHistDTO();
+            NcTypeHist ncTypeHist = typeList.get(0);
+            PropertyHelper.copyProperties(ncTypeHist, dto);
+            NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+            if ( ext == null) {
+                ext = new NcTypeExtHist();
+            }
+            String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+            PropertyHelper.copyProperties(ext, dto, exclude);
+            return dto;
+        } else {
+            return null;
+        }
+        
+    }
+      
+    public NcTypeHistDTO getNcTypeHistForBu(String typeCode, Long typeRev, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        return getNcTypeHistForBu(session, typeCode, typeRev, businessUnit);
+    }
+
+    public NcTypeHistDTO getNcTypeHistForBu(Session session, String typeCode, Long typeRev, String busUnit){
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTypeHist> criteria = builder.createQuery(NcTypeHist.class);
+        Root<NcTypeHist> root = criteria.from(NcTypeHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("typeCode"), typeCode));
+        predicates.add(builder.equal(root.get("typeRev"), typeRev));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         
         List<NcTypeHist> typeList = session.createQuery(criteria).setMaxResults(1).getResultList();
         
@@ -610,7 +646,8 @@ public class NcTypeDAO extends BaseDAO {
         BeanUtils.copyProperties(saveNcType, ncTypeHist);
         
         NcTypeExtHist ncTypeExtHist = new NcTypeExtHist();
-        BeanUtils.copyProperties(saveNcType, ncTypeExtHist);
+        BeanUtils.copyProperties(ncExt, ncTypeExtHist);
+        ncTypeExtHist.setTypeRev(ncTypeHist.getTypeRev());
         
         ncTypeExtHist.setNcTypeHist(ncTypeHist);
         ncTypeHist.setNcTypeExtHist(ncTypeExtHist);

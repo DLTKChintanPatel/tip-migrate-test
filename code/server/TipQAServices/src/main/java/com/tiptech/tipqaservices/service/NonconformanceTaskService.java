@@ -1,4 +1,4 @@
-// LINT_TAG F2E6E1D9EBB0FCC0EA37AD920AB96E0B125923A362D404B99964E618F058CDC8
+// LINT_TAG 370E944DFC2E02DCE2BD0AD22BDEB385435326BA7FDC13EC19E2652F5CDA805A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -73,6 +74,9 @@ public class NonconformanceTaskService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
     
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
@@ -141,6 +145,7 @@ public class NonconformanceTaskService {
         List<NcTaskPlanDTO> ncTaskPlans = request.getNcTaskPlans();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+        NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(request.getBusinessUnit(), request.getNcsn(), request.getLetters(), request.getLineNumbers());
         boolean haveWhoResp = false;
         String newWhoResp = "";
@@ -169,13 +174,20 @@ public class NonconformanceTaskService {
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
             NcTaskPlan ncTaskPlan = new NcTaskPlan();
-
+            boolean assignedToNewUser = false;
+            boolean taskPlanCompleted = false;
             if(isNew){
                 canSave = true;
                 ncTaskPlanDTO.setRevision(1);
                 updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, ncTypeHist, isNew, ncRecord);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
+                if(!isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
+                    assignedToNewUser = true;
+                }
+                if("T".equals(ncTaskPlan.getTaskComplete())) {
+                    taskPlanCompleted = true;
+                }
             }else{
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);
@@ -188,11 +200,28 @@ public class NonconformanceTaskService {
                         ("T".equalsIgnoreCase(ncTaskPlanDTO.getIsResultTextRevised()))  ||
                         ("T".equalsIgnoreCase(ncTaskPlanDTO.getIsTaskPlanTextRevised())));
                 ncTaskPlan.setRevision(canSave? ncTaskPlanOrig.getRevision() + 1 : ncTaskPlanOrig.getRevision());
+                if(( (ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) 
+                        && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())
+                        ) || 
+                        (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
+                    assignedToNewUser = true;
+                }
+                if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F") )){
+                    taskPlanCompleted = true;
+                }
+                
             }
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
+                if(assignedToNewUser && "T".equals(ncTypeHistObj.getSendTaskEmailAssigned())) {
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true);
+                }
+                if(taskPlanCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true);
+                }
+                // send email
             }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
             responseList.add(ncTaskPlanDTO);
@@ -255,6 +284,7 @@ public class NonconformanceTaskService {
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS");                        
+                        // TODO: send email for NC Approved
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
 //  Why would we process to closed if autoprocess isn't enabled?
