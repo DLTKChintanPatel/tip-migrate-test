@@ -1,4 +1,4 @@
-// LINT_TAG 65CBBD29785A09FA8426BA1183EABB8E01E5C4431AB02457A5BA721C79DCDE6C
+// LINT_TAG 276703748541B8C17BEC53A9667BAF40BBF8469CAFB15E948D9A00516B18C89
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -234,7 +234,7 @@ public class TemperatureControlledMaterialService {
                 }
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_WARN");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
             }
         }
@@ -286,6 +286,12 @@ public class TemperatureControlledMaterialService {
                     }
 
                 }
+
+                if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null && inventoryRecord.getDateContainerOpened() != null) {
+                    Date newShelfLifeWipExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
+                    inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
+                }
+
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -572,7 +578,9 @@ public class TemperatureControlledMaterialService {
             }
         }
         tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
-        return new TcmTransactionSnListResponseDTO(transactionSnList);
+        TcmTransactionSnListResponseDTO response =  new TcmTransactionSnListResponseDTO(transactionSnList);
+        response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        return response;
     }
     
     private String getContainerAppendAlphaFromNumber(long num) {
@@ -649,7 +657,8 @@ public class TemperatureControlledMaterialService {
                 );
             });
             response.setInventoryList(inventoryRecordList);
-            response.setTransactionSnList(transactionSnList);
+            response.setTransactionSnList(transactionSnList); 
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
         }
         return response;
     }

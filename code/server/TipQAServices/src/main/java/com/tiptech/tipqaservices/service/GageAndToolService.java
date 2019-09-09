@@ -1,4 +1,4 @@
-// LINT_TAG 60CF154C13F18BF0A6DEFB4CE4B4714ACECF385B621E3601516DD05BE3788075
+// LINT_TAG DFBE9B1508D3682C56EAE18F89A181B78FB8B544461A557850CF1A6A41439C36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrHeader;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
+import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
@@ -77,6 +79,7 @@ import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalRecordFamilyDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
@@ -329,6 +332,9 @@ public class GageAndToolService {
     private GtCalStdUsedDAO gstCalStdUsedDAO;
     
     @Autowired
+    private GtStdUsedDAO gtStdUsedDAO;
+    
+    @Autowired
     private NonconformanceDAO ncDAO;
     
     @Autowired
@@ -356,7 +362,7 @@ public class GageAndToolService {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<String> gtypeList = gtTypeDao.getGtypeList(buList);
-        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList);
+        List<AcGtAccess> gtAccess = stockRoomDao.getToolTypeToStockRoomRel(userInfo.getSecurityGroups(), req.getBusinessUnit(), gtypeList, buList);
         response.setGtAccess(gtAccess);
         return response;
     }
@@ -2538,6 +2544,49 @@ public class GageAndToolService {
                     
                     gtMaster.setCalStatus("C");
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                    
+                    List<GtCalRecordFamilyDTO> gtCalRecordFamilyList = gtMasterDAO.getGtCalRecordFamilyList(request.getBusinessUnit());
+                    for(GtCalRecordFamilyDTO record : gtCalRecordFamilyList){
+                        long passQuantity = gtMasterDAO.getPassQuantity(record.getToolNum(), request.getBusinessUnit());
+                        long failQuantity = gtMasterDAO.getFailQuantity(record.getToolNum(), request.getBusinessUnit());
+                        long frequencyIncrease = 0;
+                        long frequencyDecrease = 0;
+                        long newFrequency = 0;
+                        
+                        if( (passQuantity > 0) && (record.getPrcntGoodFreq() != null) && ((passQuantity >= record.getGtGoodCal()) || record.getGtGoodCal() == 0) ){
+                            frequencyIncrease = (record.getFrequency() * record.getPrcntGoodFreq() / 100);
+                            if(frequencyIncrease == 0){
+                                frequencyIncrease = 1;
+                            }
+                        }
+                        if( (failQuantity > 0) && (record.getPrcntBadFreq() != null) && ((failQuantity >= record.getGtBadCal()) || record.getGtBadCal() == 0) ){
+                            frequencyDecrease = (record.getFrequency() * record.getPrcntBadFreq() / 100);
+                            if(frequencyDecrease == 0){
+                                frequencyDecrease = 1;
+                            }
+                        }
+                        if(frequencyIncrease > 0 || frequencyDecrease > 0){
+                            newFrequency = record.getFrequency() + frequencyIncrease - frequencyDecrease;
+                            
+                            if(record.getMaxFreq() > 0 && newFrequency > record.getMaxFreq()){
+                                newFrequency = record.getMaxFreq();
+                            }
+                            if(record.getMinFreq() > 0 && newFrequency < record.getMinFreq()){
+                                newFrequency = record.getMinFreq();
+                            }
+                            GtMaster gtMasterRecord = gtMasterDAO.getGtMaster(request.getBusinessUnit(), record.getToolNum());
+                            gtMasterRecord.setFrequency(newFrequency);
+                            gtMasterRecord.setOrigFrequency(record.getFrequency());
+                            gtMasterRecord.setFreqChangeDate(today);
+                            gtMasterRecord.setWhoModified("system");
+                            gtMasterRecord.setDateModified(today);
+                            gtMasterRecord.setToolNumRev(record.getToolNumRev() != null ? record.getToolNumRev() + 1 : 1);
+                            gtMasterDAO.saveOrUpdateGtMaster(gtMasterRecord, false);
+                        }
+                    }
+                    List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getGtToolFamilyList(request.getBusinessUnit(), null);
+                    gtToolFamilyList.forEach(item -> item.setGtCronRunDate(today));
+                    gtToolFamilyDAO.saveOrUpdateObjects(gtToolFamilyList);
                 }
                 else{
                     this.handlePMCompletion(gtCalRecordFromReq, gtMaster, request.getGtCalRecordDTO().getGtsn(), request.getGtCalRecordDTO().getToolNum(), today, gtType);
@@ -2854,6 +2903,9 @@ public class GageAndToolService {
             if(isNull(calRecord)){
                 response.setMessage("NO_CRITERIA_ON_FILE");
                 return response;
+            }
+            else{
+                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());
             }
         } else {
             if(!isNull(req.getToolCriteria())){
@@ -4260,6 +4312,24 @@ public class GageAndToolService {
         response.setGtCalRecord(calRec);
         return response;
     }
+     
+     private void insertGtStdUsedToGtCalStdUsed(long gtsn, String businessUnit, String toolNumber) throws SQLException{
+         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+         List<GtStdUsed> gtStdUsedList = gtStdUsedDAO.getGtStdUsed(businessUnits, toolNumber);
+         for(GtStdUsed gtStdUsed: gtStdUsedList){
+             GtCalStdUsed gtCalStdUsed = new GtCalStdUsed();
+             gtCalStdUsed.setAutoLoad("T");
+             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
+             gtCalStdUsed.setWhoModified(userInfo.getLoginId());
+             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
+             gtCalStdUsed.setGtCalStdUsedPk(0);
+             gtCalStdUsed.setGtsn(gtsn);
+             gtCalStdUsed.setAppliesToInspection("F");
+             gtCalStdUsed.setDateUsed(null);
+             gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
+         }
+     }
     
     public GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(GtCriteriaReqToolListRequestDTO req){
         GtCriteriaReqToolListResponseDTO response = new GtCriteriaReqToolListResponseDTO();

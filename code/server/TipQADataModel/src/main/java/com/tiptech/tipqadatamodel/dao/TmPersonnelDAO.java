@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -25,10 +27,11 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
 import org.hibernate.Criteria;
+import org.hibernate.Transaction;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -541,5 +544,21 @@ public class TmPersonnelDAO {
         }
     }
     
-    
+    public Long getMaxPisn() {
+        Long pisn = 0L;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
+            if (bigDecimal != null) {
+                pisn = bigDecimal.longValue();
+            }
+        } finally {
+            session.close();
+        }
+        return pisn;
+    }
 }

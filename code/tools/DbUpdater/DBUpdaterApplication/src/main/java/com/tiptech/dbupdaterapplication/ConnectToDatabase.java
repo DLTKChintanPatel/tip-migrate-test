@@ -1,0 +1,64 @@
+package com.tiptech.dbupdaterapplication;
+
+
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class ConnectToDatabase extends ConnectionGUI {
+
+    public JButton saveButton;
+    public JButton cancelButton;
+    private MainMenu mainMenu;
+
+    public ConnectToDatabase(MainMenu mainMenu) {
+        super("Connect To Database");
+        createGUI();
+        this.mainMenu = mainMenu;
+    }
+
+    private void createGUI() {
+        JPanel connectionPanel = createConnectionPanel();
+        connectionPanel.setBounds(5,1,485,430);
+
+        saveButton = new JButton("Save");
+        cancelButton = new JButton("Cancel");
+        cancelButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+
+        cancelButton.setBounds(250,435,100,30);
+        saveButton.setBounds(120,435,100,30);
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ConnectionSettings connectionSettings = new ConnectionSettings(getHostName().getText(),getDbaUsername().getText(),
+                        String.valueOf(getDbaPasswordField().getPassword()),getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
+                try {
+                    DatabaseConnection.saveConnection(connectionSettings);
+                    mainMenu.checkConnection();
+                    dispose();
+
+                }catch (Exception ex) {
+                    System.out.println(ex.getMessage());
+                    return;
+                }
+            }
+        });
+
+        add(saveButton);
+        add(cancelButton);
+
+        add(connectionPanel);
+        setSize(Settings.WINDOW_WIDTH,Settings.WINDOW_HEIGHT);
+        setLayout(null);
+        setVisible(true);
+        setResizable(false);
+    }
+
+    //private class connectDatabaseActionListene
+}

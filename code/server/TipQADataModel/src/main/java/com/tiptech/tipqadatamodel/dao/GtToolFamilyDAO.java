@@ -1,3 +1,4 @@
+// LINT_TAG A0B57C55B9A5112DB53C2A4E65F682998CBCA4F43D2510141202DD46D314EAFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -160,5 +163,15 @@ public class GtToolFamilyDAO extends BaseDAO {
             throw e;
         }
     
+    }
+    
+    public List<GtToolFamily> getGtToolFamilyList(String businessUnit, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (StringUtils.isNotEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
+        return response;
     }
 }

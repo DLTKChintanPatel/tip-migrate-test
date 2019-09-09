@@ -49,20 +49,20 @@
         <property name="promiseDate" type="timestamp">
             <column name="PROMISE_DATE" length="8"/>
         </property>
-        <property name="quantity" type="java.lang.Long">
-            <column name="QUANTITY" precision="14" scale="0"/>
+        <property name="quantity" type="big_decimal">
+            <column name="QUANTITY" precision="14" scale="4"/>
         </property>
         <property name="unitOfMeasure" type="string">
             <column name="UNIT_OF_MEASURE" length="3"/>
         </property>
-        <property name="quantityRcvd" type="java.lang.Long">
-            <column name="QUANTITY_RCVD" precision="14" scale="0"/>
+        <property name="quantityRcvd" type="big_decimal">
+            <column name="QUANTITY_RCVD" precision="14" scale="4"/>
         </property>
-        <property name="quantityShipped" type="java.lang.Long">
-            <column name="QUANTITY_SHIPPED" precision="14" scale="0"/>
+        <property name="quantityShipped" type="big_decimal">
+            <column name="QUANTITY_SHIPPED" precision="14" scale="4"/>
         </property>
-        <property name="quantityInWip" type="java.lang.Long">
-            <column name="QUANTITY_IN_WIP" precision="14" scale="0"/>
+        <property name="quantityInWip" type="big_decimal">
+            <column name="QUANTITY_IN_WIP" precision="14" scale="4"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3"/>

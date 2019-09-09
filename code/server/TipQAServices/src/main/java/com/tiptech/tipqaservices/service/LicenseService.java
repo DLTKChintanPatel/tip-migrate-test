@@ -71,7 +71,8 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+//        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+        resp = ""; //resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -248,6 +249,11 @@ public class LicenseService {
                         isAccessAllowed = true;
                     }
                     break;
+                case "TCM" :
+                    if(licenseInfo.hasTCMLicense()){
+                        isAccessAllowed = true;
+                    }
+                    break;
                 case "SN" :
                     if(licenseInfo.hasSNLicense()){
                         isAccessAllowed = true;
@@ -286,6 +292,7 @@ public class LicenseService {
                         || licenseInfo.hasRILicense()
                         || licenseInfo.hasSNLicense()
                         || licenseInfo.hasSPCLicense()
+                        || licenseInfo.hasTCMLicense()
                         || licenseInfo.hasTMLicense())) {
                     isAccessAllowed = true;
                 }
@@ -408,6 +415,7 @@ public class LicenseService {
         licenseResponseDTO.setPs(licenseInfo.hasPSLicense());
         licenseResponseDTO.setRi(licenseInfo.hasRILicense());
         licenseResponseDTO.setSfe(licenseInfo.hasSFELicense());
+        licenseResponseDTO.setTcm(licenseInfo.hasTCMLicense());
         licenseResponseDTO.setSn(licenseInfo.hasSNLicense());
         licenseResponseDTO.setSpc(licenseInfo.hasSPCLicense());
         licenseResponseDTO.setSpr(licenseInfo.hasSPRLicense());

@@ -1,4 +1,4 @@
-// LINT_TAG 3426CBA3A47CBBCFF248FC6FA7192FDE9EA8343CD3946BD590BC0726E1D57CF3
+// LINT_TAG 42235A48DBAEF719291C429882EE3711300DFCB1C681A8357ED02DDC03BA0335
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1020,16 +1020,41 @@ public class OperationDAO extends BaseDAO {
             return null;
         }
         GOperation gOp = new GOperation();
-        BeanUtils.copyProperties(getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList), gOp);
+        GOperation gOperationCode = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
+        boolean isRequiredWithPlan = false;
+
+        if(gOperationCode != null){
+            BeanUtils.copyProperties(gOperationCode, gOp);
+        } else{
+            GOperation gOperationByPlan = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
+
+            if(gOperationByPlan != null){
+                isRequiredWithPlan = true;
+                BeanUtils.copyProperties(gOperationByPlan, gOp);
+            }else{
+                List<GOperation> commonOperationCodes = getCommonOperationCodeList(null, businessUnitList);
+                GOperation filteredOperationCode = commonOperationCodes.stream().filter(operation -> operation.getOperationCode().equals(opStep.getOperationCode())).findFirst().orElse(null);
+
+                if(filteredOperationCode != null){
+                    GOperation gOperationCodeFromFiltered = getOperation(filteredOperationCode.getOperationCode(), filteredOperationCode.getPlanNumber(), filteredOperationCode.getPlanRevision(), businessUnitList);
+                    if(gOperationCodeFromFiltered != null){
+                        BeanUtils.copyProperties(gOperationCodeFromFiltered, gOp);
+                    }
+                }
+            }
+        }
+
         Long oldOpPk = gOp.getGOperationPk();
         if(!"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
-            GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
-            if(existingOp != null) {
-                existingOp.setRevision(existingOp.getRevision() + 1);
-                BeanUtils.copyProperties(existingOp, gOp);
-                gOp.setWhoModified(whoModified);
-                gOp.setDateModified(dateUtils.getCurrentDBDate());
-                return gOp;
+            if(!isRequiredWithPlan){
+                GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
+                if(existingOp != null) {
+                    existingOp.setRevision(existingOp.getRevision() + 1);
+                    BeanUtils.copyProperties(existingOp, gOp);
+                    gOp.setWhoModified(whoModified);
+                    gOp.setDateModified(dateUtils.getCurrentDBDate());
+                    return gOp;
+                }
             }
             gOp.setRevision(gOp.getRevision() + 1);
             gOp.setPlanNumber(planNumber);

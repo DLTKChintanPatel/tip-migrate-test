@@ -1,4 +1,4 @@
-// LINT_TAG 998C301F8341254C43C66653EEDB81CEDEA9A44C5CB785FA13BC46D7DF49ED1C
+// LINT_TAG 3BB15C78C2DDEBCE6067F20B5E2750E176C591076DC823B9F3CD37FEA7003F9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -427,7 +427,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("select RPD.RECEIVER_NUM, RPD.PROJECT, RPD.QUANTITY_ORDERED, RPD.QUANTITY_DELIVERED, ");
         sql.append("RPD.TRANSACTION_TYPE, RPD.HOST_MRP_TYPE, RPD.HOST_LAST_IMPORT_DATE, ");
         sql.append("RPD.HOST_ORGANIZATION, RPD.PO_DISTRIBUTION_ID, RPD.PROJECT_ID, ");
-        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC ");
+        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC , RI.PO_NUMBER, RI.LINE_NUMBER ");
         sql.append("from RI_RECORD RI, RI_PO_DISTRIBUTIONS RPD ");
         sql.append("where RI.PO_NUMBER = :poNumber and RI.LINE_NUMBER = :poLine ");
         sql.append("and RI.BUSINESS_UNIT = :businessUnit and RPD.R_STATUS = 'A' ");
@@ -1279,5 +1279,39 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         return qryResponse;
     }
+    
+    @Transactional
+    public RiPoLineItem reprocessPoLineItem(PurchasingDetailUpdatePo request, String loginId) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        RiPoLineItem riPoLineItem = new RiPoLineItem();
+        RiPoLineItemAudit riPoLineAudit = new RiPoLineItemAudit();
+
+        try {
+            riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
+            riPoLineItem.setWhoModified(loginId);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            riPoLineItem.setDateModified(currentDate);
+            long poRevision = request.getRevision() + 1;
+            riPoLineItem.setRevision(poRevision);
+            riPoLineItem.setTranstat("R");
+
+            session.update(riPoLineItem);
+
+            BeanUtils.copyProperties(riPoLineItem, riPoLineAudit);
+
+            session.save(riPoLineAudit);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return riPoLineItem;
+    }       
        
 }

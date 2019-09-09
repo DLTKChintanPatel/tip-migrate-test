@@ -113,6 +113,18 @@ public class StgVendorDAO {
         return response;
     }
 
+    public List<StgVendorSites> getVendorSites(String businessUnit, String vNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgVendorSites.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("vNumber", vNumber));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgVendorSites> response = (List<StgVendorSites>) cr.list();
+        return response;
+    }
+
+
     public Boolean saveVendorSites(StgVendorSites stgVendorSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
 //        Transaction tx = null;

@@ -110,6 +110,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String proprietary;
     private String countryCode;
     private String partDesc;
+    private String partCriticalityCode;
     
     //SfePriority
     private String priority;
@@ -555,5 +556,11 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.priority = priority;
     }
 
-    
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
 }

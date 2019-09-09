@@ -1,4 +1,4 @@
-// LINT_TAG 48E157FDAD1D542CEB6FABC2F92040D936F41C8B8C286FCAF78E168A51EFFA6F
+// LINT_TAG F6D924109D07F47D4CD280A1EC8C140DAEA9A8866C457B3AB4D220CB65D6D2E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1024,7 +1024,7 @@ public class TrainingManagementService {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
 
         TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
-        if(tmCourseTemplate != null){
+        if(tmCourseTemplate != null && !(request.getTmCourseTemplate().getTmCourseTemplatesPk() > 0)){
             response.setMessage("DUPLICATE_COURSE_ID");
             return response;
         }

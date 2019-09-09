@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import java.util.HashMap;
@@ -29,19 +28,13 @@ public class ProcessAgentService {
     @Autowired
     ScheduledTaskExecutorService scheduledTaskExecutorService;
     
-    @Autowired
-    InterfaceDAO interfaceDAO;
-    
-    @Autowired
-    private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
-    
     Map<String, Future<Boolean>> futures = new HashMap<>();
 
     //Callable - run once
-    public Boolean processAgentRunOnce(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws InterruptedException, ExecutionException{
+    public void processAgentRunOnce(AgentProcessRequestDTO agentProcessRequest, InterfaceERPService processHandlerService) throws InterruptedException, ExecutionException{
 
         ScheduledExecutorService scheduler = scheduledTaskExecutorService.getInstance();
-        ProcessAgentThreadRunOnce processAgent = new ProcessAgentThreadRunOnce(agentProcessRequest, agentInfo, interfaceOracleToTipQaService);
+        ProcessAgentThreadRunOnce processAgent = new ProcessAgentThreadRunOnce(agentProcessRequest, processHandlerService);
         String agentId = agentProcessRequest.getBusinessUnit() + agentProcessRequest.getMrpType() + agentProcessRequest.getAgentType();
         
         if (!Objects.isNull(scheduler)) {
@@ -56,8 +49,6 @@ public class ProcessAgentService {
 
         
         //Future<Boolean> future = executor.schedule(processAgentCallable, 0, TimeUnit.MILLISECONDS);
-        
-        return futures.get(agentId).get();
     }
     
     //Runnable - run in a scheduler with fixed delay between each run

@@ -1,4 +1,4 @@
-// LINT_TAG FF29A5CF9C5CB11025FAD7CB8AA47DEDCC90D1B8C496ED730078D0FB48200793
+// LINT_TAG 33C80D9BF8DC1E94941329DE2B51587E5891E3E4A7FB4F217EF182870676CF0D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -305,6 +305,7 @@ public class TraceableConfigurationController {
                     lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
                     lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
                     lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
+                    lowerLevelInputsCheckRequest.setValidatePartNumber(lowerRec.isValidatePartNumber());
                     lowerLevelInputsCheckRequest.setId(lowerRec.getId());
                     lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
                     lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());

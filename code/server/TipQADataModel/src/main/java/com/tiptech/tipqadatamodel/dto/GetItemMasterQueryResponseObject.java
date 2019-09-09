@@ -1,4 +1,4 @@
-// LINT_TAG 22B2E2E9FE71619C1556EFBF9836B9105CDECC385E25779DACC730D587EB345
+// LINT_TAG 9D38FBC0792F8729177B5652512AB19BD12D0BC9E13FDC0538E9696A9A4CACC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,6 +136,7 @@ public class GetItemMasterQueryResponseObject {
      private Long coolerLifeMinutes;
      private Long coolerLifeWarningMinutes;
      private String tcmOverConsumptionVld;
+     private String sendBuyerMatOverConsNotif;
      
 
     public String getModelLoginId() {
@@ -254,7 +255,8 @@ public class GetItemMasterQueryResponseObject {
         this.traceByInventoryItemNumber = (String) queryResult[100];
         this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
         this.tcmOverConsumptionVld = (String) queryResult[102];
-        this.coolerLifeWarningMinutes = (queryResult[103] != null) ? ((BigDecimal)queryResult[103]).longValue() : null;
+        this.sendBuyerMatOverConsNotif = (String) queryResult[103];
+        this.coolerLifeWarningMinutes = (queryResult[104] != null) ? ((BigDecimal)queryResult[104]).longValue() : null;
         
     }
 
@@ -1125,5 +1127,13 @@ public class GetItemMasterQueryResponseObject {
 
     public void setTcmOverConsumptionVld(String tcmOverConsumptionVld) {
         this.tcmOverConsumptionVld = tcmOverConsumptionVld;
+    }
+
+    public void setSendBuyerMatOverConsNotif(String sendBuyerMatOverConsNotif) {
+        this.sendBuyerMatOverConsNotif = sendBuyerMatOverConsNotif;
+    }
+
+    public String getSendBuyerMatOverConsNotif() {
+        return sendBuyerMatOverConsNotif;
     }
 }

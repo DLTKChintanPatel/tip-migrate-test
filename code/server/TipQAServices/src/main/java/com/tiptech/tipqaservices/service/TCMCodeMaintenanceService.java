@@ -1,4 +1,4 @@
-// LINT_TAG 8A1A69CDBD753AADEFAC962687AB461715F67DF1C50B1C56A7E5162087C693F2
+// LINT_TAG D1635CC75C5434237561BB258F119044A72EF8ED4F9A2F7BBCE0E6A11D8312F2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -195,7 +195,9 @@ public class TCMCodeMaintenanceService {
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
         );
-
+        
+        List <TCMInventoryStatus> changedRecords = new ArrayList<TCMInventoryStatus>();
+        
         if (!g.contains(dto.getBusinessUnit())) {
             throw new UnsupportedBusinessUnit("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
         }
@@ -234,6 +236,17 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getDefaultForNew().isEmpty()) {
             e.setDefaultForNew(dto.getDefaultForNew());
+            if (dto.getDefaultForNew().equals("T")) {
+                List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+                businessUnits.add(userInfo.getBusinessUnit());
+                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits);
+                for (TCMInventoryStatus defaultNewAllocStatus : defaultNewAllocList) {
+                    if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
+                        defaultNewAllocStatus.setDefaultForNew("F");
+                        changedRecords.add(defaultNewAllocStatus);
+                    }
+                }
+            }
         }
 
         if (!dto.getInActive().isEmpty()) {
@@ -253,7 +266,9 @@ public class TCMCodeMaintenanceService {
         e.setAuthor(userInfo.getLoginId());
         e.setAuthoredAt(dateUtils.getDateTime());
 
-        inventoryStatusDAO.create(e);
+        
+        changedRecords.add(e);
+        allocationStatusDAO.saveOrUpdateObjects(changedRecords);
         return new ResponseDTO<>(new TCMInventoryStatusDTO(e));
     }
 
@@ -325,6 +340,7 @@ public class TCMCodeMaintenanceService {
 
     public ResponseDTO patch(TCMInventoryStatusDTO dto) {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(dto.getId());
+        List <TCMInventoryStatus> changedRecords = new ArrayList<TCMInventoryStatus>();
 
         if (e == null) {
             throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
@@ -367,6 +383,17 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getDefaultForNew().isEmpty()) {
             e.setDefaultForNew(dto.getDefaultForNew());
+            if (dto.getDefaultForNew().equals("T")) {
+                List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
+                businessUnits.add(userInfo.getBusinessUnit());
+                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits);
+                for (TCMInventoryStatus defaultNewAllocStatus : defaultNewAllocList) {
+                    if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
+                        defaultNewAllocStatus.setDefaultForNew("F");
+                        changedRecords.add(defaultNewAllocStatus);
+                    }
+                }
+            }
         }
         
         if (!dto.getDfltOpnCntnrTransVal().isEmpty()) {
@@ -386,8 +413,8 @@ public class TCMCodeMaintenanceService {
 
         e.setAuthor(userInfo.getLoginId());
         e.setAuthoredAt(dateUtils.getDateTime());
-
-        inventoryStatusDAO.update(e);
+        changedRecords.add(e);
+        inventoryStatusDAO.saveOrUpdateObjects(changedRecords);
         return new ResponseDTO<>(new TCMInventoryStatusDTO(e));
     }
 }

@@ -100,6 +100,9 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String alternate;
     private boolean isFromDashboard;
     private String dashboradSelectedBU;
+    private boolean printOneReportForEachSerial;
+    private boolean ignoreWildCard;
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -483,5 +486,21 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setSelectedWorkOrderSteps(String selectedWorkOrderSteps) {
         this.selectedWorkOrderSteps = selectedWorkOrderSteps;
+    }
+
+    public boolean isPrintOneReportForEachSerial() {
+        return printOneReportForEachSerial;
+    }
+
+    public void setPrintOneReportForEachSerial(boolean printOneReportForEachSerial) {
+        this.printOneReportForEachSerial = printOneReportForEachSerial;
+    }
+
+    public boolean isIgnoreWildCard() {
+        return ignoreWildCard;
+    }
+
+    public void setIgnoreWildCard(boolean ignoreWildCard) {
+        this.ignoreWildCard = ignoreWildCard;
     }
 }

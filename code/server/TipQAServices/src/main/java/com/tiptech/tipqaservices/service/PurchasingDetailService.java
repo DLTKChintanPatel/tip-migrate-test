@@ -223,6 +223,27 @@ public class PurchasingDetailService {
         return(response);
     }
 
+    public PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
+        PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
+        List<PurchasingDetailUpdatePo> poLineRecords = request.getPurchasingDetailRecords();
+        List<PurchasingDetailListResponseDTO> poLineItemList = new ArrayList<>();
+        for (PurchasingDetailUpdatePo poLine: poLineRecords) {
+            PurchasingDetailListResponseDTO dto = new PurchasingDetailListResponseDTO();
+            RiPoLineItem poDb = purchasingDetailDao.reprocessPoLineItem(poLine, request.getLoginId());
+            dto.setPoNumber(poDb.getPoNumber());
+            dto.setPoLine(poDb.getPoLine());
+            dto.setReleaseNumber(poDb.getReleaseNum());
+            dto.setRevision(poDb.getRevision());
+            dto.setBusinessUnit(poDb.getBusinessUnit());
+            dto.setWhoModified(poDb.getWhoModified());
+            dto.setDateModified(poDb.getDateModified());
+            dto.setTransactionStatus(poDb.getTranstat());
+            poLineItemList.add(dto);
+        }
+        response.setPurchasingDetailList(poLineItemList);
+        return response;
+    }
+    
     public PurchasingDetailMassUpdateResponseDTO processPurchasingDetailMassUpdate(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
         PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
 

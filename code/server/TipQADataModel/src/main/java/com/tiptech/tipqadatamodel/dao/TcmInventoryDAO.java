@@ -1,4 +1,4 @@
-// LINT_TAG 7FBD41E49BECA3BF8A525AD687B615B0266047817CA34BDB57A2B1DF6465789A
+// LINT_TAG 2E5F31E28E1BD742F14032A434B9776E3FB3AF4BC4FAED7F128E29C38D5AC3EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -983,7 +983,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append(" and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
         sql.append(" and TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append(" and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
-        sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
+            sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        }
         sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
         
         Session session = sessionFactory.getCurrentSession();
@@ -993,7 +995,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("poNumber", req.getPoNumber());
         query.setParameter("poReleaseNum", req.getPoReleaseNum());
         query.setParameter("partNumber", req.getPartNumber());
-        query.setParameter("lotCodeList", req.getLotCodeList());
+        if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
+            query.setParameter("lotCodeList", req.getLotCodeList());
+        }
         
         List<Object[]> queryResponse = query.list();
         
@@ -1264,6 +1268,25 @@ public class TcmInventoryDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<MaterialExpirSupOverride> response = new ArrayList<>();
         response.addAll(queryList(MaterialExpirSupOverride.class, conditions));
+        return response;
+    }
+    
+    @Transactional
+    public List<Long> getTransactionPkList(List<Long> transactionSnList) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK ");
+        sql.append(" FROM TCM_TRANSACTION TCM_TRANSACTION");
+        sql.append(" WHERE TRANSACTION_SN IN :transactionSnList");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("transactionSnList", transactionSnList);
+        List<Object> queryResponse = query.list();
+        List<Long> response = new ArrayList<>();
+        for(Object element : queryResponse) {
+            response.add(((BigDecimal) element).longValue());
+        }
         return response;
     }
 }

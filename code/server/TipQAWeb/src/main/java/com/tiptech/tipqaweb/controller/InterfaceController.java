@@ -1,4 +1,4 @@
-// LINT_TAG 327A53855DC595C66EB929D46166C8C65665342F151C8A5A4AD54DA1D3A43CD0
+// LINT_TAG 2B779B9A3AF4225D75B8D27CFED1A5F6FB8BC04022F9978B5192BE0F684D2A36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,17 +26,31 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.ResendErroredEmailRequest;
+import com.tiptech.tipqaservices.dto.SaveAgentGridMaintenanceDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
+import com.tiptech.tipqaservices.service.InterfaceCronsService;
+import com.tiptech.tipqaservices.service.InterfaceERPService;
+import com.tiptech.tipqaservices.service.ProcessAgentService;
+import com.tiptech.tipqaservices.service.InterfaceReportsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -64,10 +78,19 @@ public class InterfaceController {
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
 
     @Autowired
+    private InterfaceTipQaToOracleService interfaceTipQaToOracleService;
+
+    @Autowired
     private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
+
+    @Autowired
+    private InterfaceCronsService interfaceCronsService;
+    
+    @Autowired
+    private InterfaceReportsService interfaceReportsService;
 
     @Autowired
     private TipQaCommodityAgent tipQaCommodityAgent;
@@ -75,8 +98,8 @@ public class InterfaceController {
     @Autowired
     private AgentLog agentLog;
 
-//    @Autowired
-//    ProcessAgentService processAgentService;
+    @Autowired
+    ProcessAgentService processAgentService;
     
     @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
     public @ResponseBody
@@ -240,7 +263,7 @@ public class InterfaceController {
         AgentInfoListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType());
+                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType(), request.getServiceType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -409,20 +432,27 @@ public class InterfaceController {
     public @ResponseBody
     BaseDTO processAgent(@RequestBody AgentProcessRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        Boolean result = true;
+        InterfaceERPService processHandlerService = null;
         try {
-            if (request != null && request.validate()) { 
-                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
-                    result = (interfaceOracleToTipQaService.processAgent(request));
-                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                    result = (interfaceDeltekToTipQaService.processAgent(request));
+            if (request != null && request.validate()) {
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
+                    processHandlerService = interfaceOracleToTipQaService;
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
+                    processHandlerService = interfaceDeltekToTipQaService;
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                            && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
+                    processHandlerService = interfaceTipQaToOracleService;
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
+                    processHandlerService =  interfaceCronsService;
+                }  else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.REPORTS.getValue())) {
+                    processHandlerService = interfaceReportsService;
                 }
-                if (result) {
-                    response.setMessage("processed Agent successfully!");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                } else {
-                    response.setMessage("Error processing agent " + request.getAgentType());
-                }
+
+                processAgentService.processAgentRunOnce(request, processHandlerService);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("PROCESS_STARTED_CLICK_REFRESH");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -492,5 +522,102 @@ public class InterfaceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/interface/resendErroredEmail", method = RequestMethod.PUT)
+    public @ResponseBody
+    EmailMsgResponseDTO resendErroredEmail(@RequestBody ResendErroredEmailRequest request) {
+        EmailMsgResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.resendErroredEmail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EmailMsgResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/interface/testSMTPConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testSMTPConnection(@RequestBody SmtpConnectionTestRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.testSMTPConnection(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+ @RequestMapping(value = "/interface/getAgentMaintenanceGridColumns", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentMaintenanceGridColumnsresponseDTO getAgentMaintenanceGridColumns(@RequestBody GetAgentMaintenanceGridColumnsRequestDTO request) {
+        GetAgentMaintenanceGridColumnsresponseDTO response = new GetAgentMaintenanceGridColumnsresponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = interfaceService.getAgentMaintenanceGridColumns(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/interface/getAgentMaintenanceGridData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(@RequestBody GetAgentMaintenanceGridDataRequestDTO request) {
+        GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = interfaceService.getAgentMaintenanceGridData(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/saveOrUpdateAgentGridMaintenanceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO saveOrUpdateAgentGridMaintenanceData(@RequestBody SaveAgentGridMaintenanceDataRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate() && !interfaceService.saveOrUpdateAgentGridMaintenanceData(request)) {
+                response.setMessage("DATA SAVED FAILED");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getAgentLogUpdate", method = RequestMethod.PUT)
+    public @ResponseBody AgentLogUpdateResponseDTO getAgentLogUpdate(@RequestBody AgentLogUpdateRequestDTO request) {
+        AgentLogUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                //response = interfaceService.testSMTPConnection(request);
+                response = new AgentLogUpdateResponseDTO();
+                response.setAgentLogList(agentLog.getAgentLogUpdates(request.getBusinessUnit(), 
+                        request.getServiceType(), request.getProcessType(), request.getAgentType(), 
+                        request.getLastLogId()));
+                response.setAgentInfoList(interfaceService.getAgentInfo(request.getAgentStatusPk()).getAgentInfoList());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentLogUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

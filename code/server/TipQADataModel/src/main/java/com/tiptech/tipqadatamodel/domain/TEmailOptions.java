@@ -1,4 +1,4 @@
-// LINT_TAG E0B43B3928639F30D59E5506D282FBA63BE4BFF02119407405FC94EAA0FE390
+// LINT_TAG E268A8ACF90630060294FDE5E0CFB610B036C07F4134FDFEABEB55B963B8EF15
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -98,6 +98,42 @@ public class TEmailOptions {
     public String errorLoggingName;
 
     public TEmailOptions() {
+    }
+    
+    /**
+     * Encryption Process:
+     * For each character, shift the character left by One bit
+     * Eg. password = "ab"
+     * a = 97 = 1100001, shift it left by 1 bit, 11000010, which is equivalent to Â
+     * b = 98 = 1100010, shift it left by 1 bit, 11000100, which is equivalent to Ä
+     * The encrypted password will be ÂÄ
+     * @return encrypted password
+     * @param password plain text password
+     */
+    public String encryptPassword(String password) {
+        String encryptedText = "";
+        for(int i=0; i<password.length(); i++) {
+            encryptedText = encryptedText + ((char)(password.charAt(i)<<1));
+        }
+        return encryptedText;
+    }
+    
+    /**
+     * Decryption Process:
+     * For each character, shift the character right by One bit
+     * Eg. Encrypted text = "ÂÄ"
+     * Â = 194 = 11000010, shift it left by 1 bit, 1100001, which is equivalent to a
+     * Ä = 196 = 11000100, shift it left by 1 bit, 1100010, which is equivalent to b
+     * The original password will be ab
+     * @return plain text password
+     * @param encryptedText encrypted password
+     */
+    public String decryptPassword(String encryptedText) {
+        String password = "";
+        for(int i=0; i<encryptedText.length(); i++) {
+            password = password + ((char)(encryptedText.charAt(i)>>1));
+        }
+        return password;
     }
 
     @Override

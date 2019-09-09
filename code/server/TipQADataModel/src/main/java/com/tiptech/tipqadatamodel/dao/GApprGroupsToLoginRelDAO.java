@@ -1,4 +1,4 @@
-// LINT_TAG CD49A9CD4A72466F8CF3A9E18DE6C23C00457DD08B8740AA8474338D605E8664
+// LINT_TAG 970AD7EB97E0685BC3357E0747F8B4C015F878CE6B5554B39E7516FE5A86FF45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -40,6 +44,9 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords (Session session, String approvalGroup, List<String> businessUnitList, String appliesToModule, String appliesToApprovals ) {
         if(session == null){
@@ -131,6 +138,23 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         GApprGroupsToLoginRel record = session.createQuery(criteria).getSingleResult();
 
         return record;
+    }
+
+    public Boolean deleteGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
+        Boolean response = false;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            List<GApprGroupsToLoginRel> records = getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
+            session.delete(records);
+            response = true;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs);
+        } finally {
+            session.close();
+        }
+        return response;
     }
 
     public boolean deleteGApprGroupsToLoginRel(String approvalGroup, String businessUnit, String appliesToModule, String loginid) throws Exception {

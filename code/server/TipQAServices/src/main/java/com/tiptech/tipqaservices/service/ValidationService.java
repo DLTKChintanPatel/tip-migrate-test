@@ -1,4 +1,4 @@
-// LINT_TAG 9949DBC995F5A4CCBAE4CAC36631FD290AC841E4F098437FC7972EB21E5C14BC
+// LINT_TAG 8F8A1AF711F6214FFAF4E637A1324C2941B79D5798BF3636A1EEAB9EFF2B489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2008,6 +2008,7 @@ public class ValidationService {
         String receiverNumber = requestDTO.getReceiverNumber();
         String workOrder = requestDTO.getWorkOrder();
         String inventoryItemNumber = requestDTO.getInventoryItemNumber();
+        boolean isValidatePartNumber = requestDTO.isValidatePartNumber();
         boolean isValidateSerialNumber = requestDTO.isValidateSerialNumber();
         boolean isValidateLotCode = requestDTO.isValidateLotCode();
         boolean isValidateDateCode = requestDTO.isValidateDateCode();
@@ -2087,7 +2088,7 @@ public class ValidationService {
                 }
             }
             
-            if(!(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
+            if(isValidatePartNumber && !(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
                 ResultAndMessage pnResultAndMessage = validatePart(partNumber, businessUnit, snSetUpPartNumberValidationType);
                 isPartNumberValid = pnResultAndMessage.isIsSuccessful();
                 if(!isPartNumberValid) {

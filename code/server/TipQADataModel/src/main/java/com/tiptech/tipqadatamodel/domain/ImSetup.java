@@ -1,4 +1,4 @@
-// LINT_TAG CD3D7FA60ADC753F14C8D3E518AEE2B4A8589FA61F94CD8BB4C59B4FB1A36288
+// LINT_TAG 2B104B5DB822923CFE8C3E562DC0FD373F04002D8134E8FBC4AC05BF7ED9FA41
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -15,6 +15,7 @@ public class ImSetup extends DomainBase {
     private String revisedBy;
     private Date revisionDate;
     private String toolNumValidate;
+    private String matlOverConsNotifTemplate;
     private Long imSetupPk;
 
     public ImSetup() {
@@ -106,5 +107,13 @@ public class ImSetup extends DomainBase {
 
     public void setImSetupPk(Long imSetupPk) {
         this.imSetupPk = imSetupPk;
+    }
+
+    public void setMatlOverConsNotifTemplate(String matlOverConsNotifTemplate) {
+        this.matlOverConsNotifTemplate = matlOverConsNotifTemplate;
+    }
+
+    public String getMatlOverConsNotifTemplate() {
+        return matlOverConsNotifTemplate;
     }
 }
