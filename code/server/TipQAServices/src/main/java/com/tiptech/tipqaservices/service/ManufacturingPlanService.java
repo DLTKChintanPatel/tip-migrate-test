@@ -1,4 +1,4 @@
-// LINT_TAG D9FFC204565A469315D56ABBBC02C346A60F094323930A092A119F7206D65412
+// LINT_TAG BE38321C74F7F9B4E5E1A58E51E4F4E0A42B4EF3C0B9F3850F8631F8A8541FE1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -523,6 +523,7 @@ public class ManufacturingPlanService {
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
+        operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         return response;
     }
 
