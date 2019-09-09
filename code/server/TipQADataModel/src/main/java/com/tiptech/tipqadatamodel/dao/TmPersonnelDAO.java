@@ -512,6 +512,20 @@ public class TmPersonnelDAO {
         return personnel;
     }
     
+    public List<TmPersonnel> checkIfRecordsWithLoginidExist(String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPersonnel> criteria = builder.createQuery(TmPersonnel.class);
+        Root<TmPersonnel> root = criteria.from(TmPersonnel.class);
+        List<Predicate> predicates = new ArrayList<>(1);
+        
+        predicates.add(builder.equal(root.get("loginid"), loginid));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmPersonnel>  personnelList = session.createQuery(criteria).list();
+        return personnelList;
+    }
+    
     public TmPersonnelBum getTmPersonnelBumRecordByPk(long tmPersonnelBumPk) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmPersonnelBum.class);
