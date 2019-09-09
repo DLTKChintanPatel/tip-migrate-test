@@ -1,4 +1,4 @@
-// LINT_TAG 73DDEF9ED451DFE40D41243C1A00F50C45BDBA5A1A73593CDBF79AF5134CB5F7
+// LINT_TAG D20E07B74BEC1DE2411A18E863B104791ADC99C9B1F348D86B6972774F0DCB7B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -138,6 +138,8 @@ import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
@@ -348,6 +350,9 @@ public class InspectionService {
     
     @Autowired
     private CustomElementDAO customElementDAO;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -3910,7 +3915,7 @@ public class InspectionService {
         
     }
     
-    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception {
+    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
@@ -4072,6 +4077,22 @@ public class InspectionService {
 //                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
             
             request.setCritRecord(ipCriteria);
+            
+            if(request.getCustomElement() != null) {
+                CustomElementCreateResponseDTO customElementSaveResponse = customDataCaptureService.createOrUpdateCustomElement(request.getCustomElement());
+                EnableCustomDataCaptureRequestDTO customDataCaptureRequestDTO = new EnableCustomDataCaptureRequestDTO();
+                customDataCaptureRequestDTO.setEnableDataCapture(false);
+                customDataCaptureRequestDTO.setModuleFk(ipCriteria.getIpCriteriaPk());
+                customDataCaptureRequestDTO.setModuleRev(ipCriteria.getCritRev());
+                customDataCaptureRequestDTO.setModuleName("IPS");
+                customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
+                customDataCaptureRequestDTO.setScreenName("ipSpecificCriteriaDetail");
+                customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
+            }
         }
         
         return request;   

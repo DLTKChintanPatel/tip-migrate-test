@@ -1,4 +1,4 @@
-// LINT_TAG 3D2BC890C8E02FB8FF427BB8EEB25C2CB5EAB8AD91A3BA961E269F06F65A24CF
+// LINT_TAG A7BADDBA47A846D8EE2430869B3328F2B51FB5E87A19B5E831DA1C872CD0E5A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class SaveIpCriteriaRequestDTO extends BaseDTO {
     private boolean isCreating;
     private boolean isUpdating;
     private List<String> userAcceptedWarnings;
+    private CustomElementCreateRequestDTO customElement;
 
     public IpCriteria getCritRecord () {
         return critRecord;
@@ -60,6 +61,14 @@ public class SaveIpCriteriaRequestDTO extends BaseDTO {
 
     public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
         this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public CustomElementCreateRequestDTO getCustomElement() {
+        return customElement;
+    }
+
+    public void setCustomElement(CustomElementCreateRequestDTO customElement) {
+        this.customElement = customElement;
     }
 
 }
