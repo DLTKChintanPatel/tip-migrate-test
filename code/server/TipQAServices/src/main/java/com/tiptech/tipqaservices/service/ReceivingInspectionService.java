@@ -1,4 +1,4 @@
-// LINT_TAG EB0132BADC60F5D48038A3C329601E102719340880ED7AC1F7F8B425F73B0C11
+// LINT_TAG 8C8C20A0BCFD0ABD0A228052183230EBFBB9472FB83E37706841CD8ACA3815C9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2428,32 +2428,26 @@ public class ReceivingInspectionService {
                         resultUpdated = true;
                     }
                 }
-                if(StringUtils.isNotEmpty(first.getFaiComplete())) {
-                    if(StringUtils.isEmpty(riResult.getFaiComplete())) {
-                        riResult.setFaiComplete(first.getFaiComplete());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getFaiComplete(), first.getFaiComplete())) {
-                        riResult.setFaiComplete(first.getFaiComplete());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getFaiComplete())) {
+                    riResult.setFaiComplete(first.getFaiComplete());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getFaiComplete(), first.getFaiComplete())) {
+                    riResult.setFaiComplete(first.getFaiComplete());
+                    resultUpdated = true;
                 }
-                if(StringUtils.isNotEmpty(first.getOperationStatus())) {
-                    if(StringUtils.isEmpty(riResult.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getOperationStatus(), first.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getOperationStatus())) {
+                    riResult.setOperationStatus(first.getOperationStatus());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getOperationStatus(), first.getOperationStatus())) {
+                    riResult.setOperationStatus(first.getOperationStatus());
+                    resultUpdated = true;
                 }
-                if(StringUtils.isNotEmpty(first.getDefectCode())) {
-                    if(StringUtils.isEmpty(riResult.getDefectCode())) {
-                        riResult.setDefectCode(first.getDefectCode());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
-                        riResult.setDefectCode(first.getDefectCode());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getDefectCode())) {
+                    riResult.setDefectCode(first.getDefectCode());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
+                    riResult.setDefectCode(first.getDefectCode());
+                    resultUpdated = true;
                 }
                 if(first.getResultAttachmentGrp() > 0) {
                     if(riResult.getResultAttachmentGrp() == 0) {
@@ -2549,14 +2543,12 @@ public class ReceivingInspectionService {
                             riNumResult = riResultDAO.getRiNumResult(riNumResultPk);
                         }
 
-                        if (StringUtils.isNotEmpty(rec.getAttribute())) {
-                            if (StringUtils.isEmpty(riNumResult.getAttribute())) {
-                                riNumResult.setAttribute(rec.getAttribute());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getAttribute(), rec.getAttribute())) {
-                                riNumResult.setAttribute(rec.getAttribute());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getAttribute())) {
+                            riNumResult.setAttribute(rec.getAttribute());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getAttribute(), rec.getAttribute())) {
+                            riNumResult.setAttribute(rec.getAttribute());
+                            numResChanged = true;
                         }
                         if (rec.getMeasure() != null) {
                             if (riNumResult.getMeasure() == null) {
@@ -2567,32 +2559,26 @@ public class ReceivingInspectionService {
                                 numResChanged = true;
                             }
                         }
-                        if (StringUtils.isNotEmpty(rec.getSerialNum())) {
-                            if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
-                                riNumResult.setSerialNum(rec.getSerialNum());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getSerialNum(), rec.getSerialNum())) {
-                                riNumResult.setSerialNum(rec.getSerialNum());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
+                            riNumResult.setSerialNum(rec.getSerialNum());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getSerialNum(), rec.getSerialNum())) {
+                            riNumResult.setSerialNum(rec.getSerialNum());
+                            numResChanged = true;
                         }
-                        if (StringUtils.isNotEmpty(rec.getActionCode())) {
-                            if (StringUtils.isEmpty(riNumResult.getActionCode())) {
-                                riNumResult.setActionCode(rec.getActionCode());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getActionCode(), rec.getActionCode())) {
-                                riNumResult.setActionCode(rec.getActionCode());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getActionCode())) {
+                            riNumResult.setActionCode(rec.getActionCode());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getActionCode(), rec.getActionCode())) {
+                            riNumResult.setActionCode(rec.getActionCode());
+                            numResChanged = true;
                         }
-                        if (StringUtils.isNotEmpty(rec.getFindingCode())) {
-                            if (StringUtils.isEmpty(riNumResult.getFindingCode())) {
-                                riNumResult.setFindingCode(rec.getFindingCode());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getFindingCode(), rec.getFindingCode())) {
-                                riNumResult.setFindingCode(rec.getFindingCode());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getFindingCode())) {
+                            riNumResult.setFindingCode(rec.getFindingCode());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getFindingCode(), rec.getFindingCode())) {
+                            riNumResult.setFindingCode(rec.getFindingCode());
+                            numResChanged = true;
                         }
                         if (numResChanged) {
                             riNumResult.setWhoModified(who);

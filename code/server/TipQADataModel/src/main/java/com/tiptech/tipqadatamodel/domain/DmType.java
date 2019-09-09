@@ -1,4 +1,4 @@
-// LINT_TAG 1C2AFCC9A40E4E1E24154DB01A1DC16FF99F2E32F41BA6638EBCD914B0D6F73F
+// LINT_TAG D945F408D624647A54A5470452AA1407EAE5E759E03568B99267EB560956CF5A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,6 +98,24 @@ public class DmType  extends DomainBase {
      private String editOwnerWoReverse;
      private String editDocRevisionWoReverse;
      private String activeViewReleasedNoti;
+     private Integer escOverdueRelViewNoti;
+     private Integer escNotifyRelViewNoti;
+
+    public Integer getEscOverdueRelViewNoti() {
+        return escOverdueRelViewNoti;
+    }
+
+    public void setEscOverdueRelViewNoti(Integer escOverdueRelViewNoti) {
+        this.escOverdueRelViewNoti = escOverdueRelViewNoti;
+    }
+
+    public Integer getEscNotifyRelViewNoti() {
+        return escNotifyRelViewNoti;
+    }
+
+    public void setEscNotifyRelViewNoti(Integer escNotifyRelViewNoti) {
+        this.escNotifyRelViewNoti = escNotifyRelViewNoti;
+    }
 
     // one-to-one
     private DmTypeExt dmTypeExt;
