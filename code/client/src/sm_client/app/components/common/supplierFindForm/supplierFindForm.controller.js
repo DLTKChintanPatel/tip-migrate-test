@@ -172,7 +172,9 @@ class SupplierFindFormController extends ComponentController {
 
     supplierGridClickOK() {
         parentScope.supplierFindFormGridClickOK(this.supplierRowData);
-        parentScope.validateSupplierAndGetSiteCodes();
+        if (parentScope.validateSupplierAndGetSiteCodes) {
+            parentScope.validateSupplierAndGetSiteCodes();
+        }
     }
 
     supplierGridClickCancel() {
