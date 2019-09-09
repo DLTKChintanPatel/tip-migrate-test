@@ -1,4 +1,4 @@
-// LINT_TAG 557D4269F85001684160F5D9BE549F693A03DCE4A79A9108B9E04C89D26365B9
+// LINT_TAG 91470DAE2F49968DEED5893C86E939D70441147025D2D1F121E310D12CD313E2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -231,7 +231,8 @@ class RiCommonCriteriaController extends ComponentController {
             "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
             "isDeleting":        isDeleting ? true : false,
             "isReactivating":    isReactivating ? true : false,
-            "useHistory":        useHistory ? true : false
+            "useHistory":        useHistory ? true : false,
+            "customElement":     this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
         return this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
