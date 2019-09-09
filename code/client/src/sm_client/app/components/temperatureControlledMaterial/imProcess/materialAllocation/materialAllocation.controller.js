@@ -1,4 +1,4 @@
-// LINT_TAG D98542C542B87F93A5C02A2F7AD8ACACBBFBC43458AC288F1DF82C925EFE4534
+// LINT_TAG 9C490C44D162FAB28D1AB03B817637715D4EEB5D5A108B8C7499ADE752ABAF15
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -84,6 +84,7 @@ class MaterialAllocationController extends ComponentController {
     cancelAllChanges() {
         this.submitData = {};
         this.domain.currentUpperSelectedRecord = {};
+        this.domain.currentUpperSelectedRecord.lowerGridData = [];
         this.domain.currentLowerSelectedRecord = {};
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
@@ -122,7 +123,11 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            this.getLowerGridDataList();
+            if (this.domain.currentUpperSelectedRecord.lowerGridData && this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
+                this.domain.lowerGridData = this.domain.currentUpperSelectedRecord.lowerGridData;
+            } else {
+                this.getLowerGridDataList();
+            }
         };
 
         gridConfig.onRowClick = (e) => {
@@ -301,6 +306,7 @@ class MaterialAllocationController extends ComponentController {
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.lowerGridData = result.materialAllocationList ? result.materialAllocationList : [];
+                this.domain.currentUpperSelectedRecord.lowerGridData = this.domain.lowerGridData;
                 this.domain.canSubmit = false;
             }
         });
@@ -357,6 +363,7 @@ class MaterialAllocationController extends ComponentController {
                                 result.materialAllocation.isNew = true;
                                 result.materialAllocation.key = this.domain.allocCount++;
                                 this.domain.lowerGridData.push(result.materialAllocation);
+                                this.domain.currentUpperSelectedRecord.lowerGridData.push(result.materialAllocation);
                                 this.domain.canSubmit = true;
                                 this.focusId('invItemNumberMaterialAllocation');
                             }
@@ -397,6 +404,7 @@ class MaterialAllocationController extends ComponentController {
                         this.updateLowerGrid();
                     } else if (flag === 'byWorkOrder') {
                         this.domain.lowerGridData = [];
+                        this.domain.currentUpperSelectedRecord.lowerGridData = [];
                         this.updateUpperGrid();
                     }
                 }
@@ -423,6 +431,7 @@ class MaterialAllocationController extends ComponentController {
     updateLowerGrid() {
         let currentRecordIndex = this.domain.lowerGridData.indexOf(this.domain.currentLowerSelectedRecord);
         this.domain.lowerGridData.splice(currentRecordIndex, 1);
+        this.domain.currentUpperSelectedRecord.lowerGridData.splice(currentRecordIndex, 1);
         if (this.domain.lowerGridData.length > 0) {
             if (currentRecordIndex == 0) {
                 this.domain.currentLowerSelectedRecord = this.domain.lowerGridData[currentRecordIndex];
@@ -724,6 +733,7 @@ class MaterialAllocationController extends ComponentController {
             this.tempInventoryGridData.isNew = true;
             this.tempInventoryGridData.key = this.domain.allocCount++;
             this.domain.lowerGridData.push(this.tempInventoryGridData);
+            this.domain.currentUpperSelectedRecord.lowerGridData.push(this.tempInventoryGridData);
             this.domain.canSubmit = true;
             this.tempInventoryGridData = {};
             this.drawRedBorder = false;
