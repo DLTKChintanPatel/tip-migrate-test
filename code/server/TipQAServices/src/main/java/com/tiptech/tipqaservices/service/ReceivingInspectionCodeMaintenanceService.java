@@ -1,4 +1,4 @@
-// LINT_TAG 73B6621F875B2BB6DAE5329C4631D10EF778341DC843BC2C146D3F68E3FA1090
+// LINT_TAG 7483826FE892D13A903AE74ACEF9208B783FA9D63FD594DFB412AD907636B062
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -268,7 +268,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(SaveDeleteRiCommonCritRequestDTO request) throws Exception {
+    public SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(SaveDeleteRiCommonCritRequestDTO request) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        RiSetup riSetup = receivingDAO.getRiSetup( request.getBusinessUnit() ).getRiSetup();
         RiCommCrit requestData = request.getCritRecord();
@@ -383,6 +383,22 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setIsInstTextRevised("F");
             
             request.setCritRecord(riCriteria);
+            
+            if(request.getCustomElement() != null) {
+                CustomElementCreateResponseDTO customElementSaveResponse = customDataCaptureService.createOrUpdateCustomElement(request.getCustomElement());
+                EnableCustomDataCaptureRequestDTO customDataCaptureRequestDTO = new EnableCustomDataCaptureRequestDTO();
+                customDataCaptureRequestDTO.setEnableDataCapture(false);
+                customDataCaptureRequestDTO.setModuleFk(riCriteria.getRiCommCritPk());
+                customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
+                customDataCaptureRequestDTO.setModuleName("RIC");
+                customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
+                customDataCaptureRequestDTO.setScreenName("riCommonCriteriaDetail");
+                customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
+            }
         }
         
         return request;   

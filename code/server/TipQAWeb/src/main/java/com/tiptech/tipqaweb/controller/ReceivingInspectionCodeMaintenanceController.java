@@ -1,4 +1,4 @@
-// LINT_TAG 80B91A21DA553490EA06806EA3DB44DC65BCB70DEDB4D0561B09135964FBF78A
+// LINT_TAG 14DB900FA306EBD8D354AF5B72C4A56139930ED134F41E3E813AF58592E1CD2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     }
     
     @RequestMapping(value = "/ri/saveDeleteRiCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request){
+    public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request)throws Throwable{
         SaveDeleteRiCommonCritRequestDTO response = null;
         try {
             if(request.validate()){
