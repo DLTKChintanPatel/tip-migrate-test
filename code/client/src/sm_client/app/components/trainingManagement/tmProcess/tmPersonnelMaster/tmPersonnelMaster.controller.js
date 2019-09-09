@@ -48,6 +48,8 @@ class TmPersonnelMasterController extends ComponentController {
         $scope.$on('OPEN_AUDIT_TRAIL', function ( ) {
             self.loadTmPmHistoryData();
         });
+
+        this.getDepartmentList();
     }
 
     triggerSave() {
@@ -551,6 +553,27 @@ class TmPersonnelMasterController extends ComponentController {
             },
         ];
         return columns;
+    }
+
+    getDepartmentList() {
+        $log.info( 'departmentList' );
+        if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
+            let params = {
+                "rStatus":      "A",
+                "businessUnit": this.userData.businessUnit,
+                "includeChild": false
+            };
+            this.dataService.getDepartmentListForCodeMaintenance( params )
+                .then( data => {
+                    $log.info( 'departmentList: ', data.data );
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessTmPersonnelMaster').modal('show');
+                    } else {
+                        this.domain.departmentList = data.data.departmentList;
+                    }
+                } );
+        }
     }
 }
 

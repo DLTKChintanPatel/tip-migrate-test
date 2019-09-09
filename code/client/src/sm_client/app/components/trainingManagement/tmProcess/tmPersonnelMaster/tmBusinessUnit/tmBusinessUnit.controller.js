@@ -3,7 +3,8 @@
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
-// import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
     constructor ( tmBusinessUnitService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -77,7 +78,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     convertDate(record) {
         if (this.record) {
-            this.record.dateModified = ((record && record.dateModified) ? this.frmtDateToDate( record.dateModified ) : null);
+            // this.record.dateModified = ((record && record.dateModified) ? this.frmtDateToDate( record.dateModified ) : null);
         }
     }
 
@@ -349,6 +350,41 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     auditTrailBtnClicked() {
         this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "TM";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(data) {
+        angular.element('#locationQuery').modal('hide');
+        this.record.locationCode = data[0].locateCode;
+        this.domain.recordIsEdited();
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.record.supplier = selectedRow.supplierNumber;
+            this.domain.recordIsEdited();
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    instructorTypeChanged() {
+        this.domain.recordIsEdited();
+        this.record.instructorType != 'E' ? this.record.supplier = '' : true;
+    }
+    instructorChanged() {
+        this.domain.recordIsEdited();
+        this.record.instructor == 'F' ? this.record.supplier = '' : true;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F1AC7308A6A70BC5C0921CBFCFE924470E8DF58F02830BADA06D5EA39D2D93A8
+// LINT_TAG D7852C9A25083E5DBE35C91063B03894FC8CC0A211330196D410718D0E76DC30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -275,12 +275,12 @@ class BusinessUnitSetupController extends ComponentController {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
                 this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
                 angular.element('#warningMess').modal('show');
-            } else if (this.addBusinessUnit.buType == "MASTER") {
+            } else if (this.addBusinessUnit.buType != "CHILD") {
                 angular.element("#buCreateModal").modal("hide");
                 this.selectToolType();
             } else {
                 angular.element("#buCreateModal").modal("hide");
-                this.selectToolType();
+                this.createBusinessUnit();
             }
         } else {
             this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);

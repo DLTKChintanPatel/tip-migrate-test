@@ -7,20 +7,21 @@ import tmCourseTemplateCourseComponent from './tmCourseTemplateCourse.component'
 import tmCourseTemplateCourseService from './tmCourseTemplateCourse.svc';
 
 import skillLevelFindForm from './../../../common/skillLevelFindForm/skillLevelFindForm';
+import personnelIdFindForm from './../../../common/personnelIdFindForm/personnelIdFindForm';
 
 let tmCourseTemplateCourse = angular.module('app.tmcoursetemplate.tmcoursetemplatecourse', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', skillLevelFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', skillLevelFindForm.name, personnelIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.tmcoursetemplate.tmcoursetemplatecourse', {
-                url: '/tmcoursetemplatecourse',
-                template: '<tmcoursetemplatecourse></tmcoursetemplatecourse>'
+                "url":      '/tmcoursetemplatecourse',
+                "template": '<tmcoursetemplatecourse></tmcoursetemplatecourse>'
             });
     })
-.directive('tmcoursetemplatecourse', tmCourseTemplateCourseComponent)
-.factory('tmCourseTemplateCourseService', tmCourseTemplateCourseService.factory);
+    .directive('tmcoursetemplatecourse', tmCourseTemplateCourseComponent)
+    .factory('tmCourseTemplateCourseService', tmCourseTemplateCourseService.factory);
 
 export default tmCourseTemplateCourse;
