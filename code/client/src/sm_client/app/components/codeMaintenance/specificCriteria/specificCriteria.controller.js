@@ -1,4 +1,4 @@
-// LINT_TAG 689B07FB455EFC9AB487FC9771A51701798D928EB6CB80D8536F4FEE66F22D52
+// LINT_TAG 3EBACD30F3506274E08B75916337A8088F2FE36095083D0A14F4FE1AA1ECEF15
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -421,7 +421,8 @@ class SpecificCriteriaController extends ComponentController {
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           ( this.domain.modifiedCritRecord.ipCriteriaPk != 0 && this.domain.modifiedCritRecord.ipCriteriaPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
+            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
         return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
             let isSuccess = false;
