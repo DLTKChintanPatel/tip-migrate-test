@@ -1,4 +1,4 @@
-// LINT_TAG 3426CBA3A47CBBCFF248FC6FA7192FDE9EA8343CD3946BD590BC0726E1D57CF3
+// LINT_TAG 966183E4687F788B3479B4E55AE653C40147D62C0329A1FB14D65F2554CA71C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -548,7 +548,7 @@ public class OperationDAO extends BaseDAO {
     }
     
     public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
@@ -556,9 +556,9 @@ public class OperationDAO extends BaseDAO {
             BeanUtils.copyProperties(operationRecord, gOperationHist);
             
             GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
-//
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if(isNew){
                 session.save(operationRecord);
             }
@@ -567,13 +567,13 @@ public class OperationDAO extends BaseDAO {
             }
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
-//            tx.commit();
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close(); 
             isSuccess = false;
             throw e; 
