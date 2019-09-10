@@ -1,4 +1,4 @@
-// LINT_TAG 26E9A8C5A6C4A9667859796223C8E204D9BA96C414B678153851099D91E589B4
+// LINT_TAG 395E67623A3B70B6EDC36B811ABD6001C6654257B48FB6542FB7B7FAB35D9BF4
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -593,7 +593,7 @@ class InventoryMasterController extends ComponentController {
             } else if (!record.newShelfLifeExpirationDate) {
                 let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
                 resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
-            } else if (!record.newShelfLifeWipExpirationDate) {
+            } else if (!record.newShelfLifeWipExpirationDate && record.currentShelfLifeWipExpirationDate) {
                 let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
                 resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
             } else if (!record.newRemainingRoomMinutes) {

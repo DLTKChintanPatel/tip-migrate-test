@@ -1,4 +1,4 @@
-// LINT_TAG B4B10BDA28A8EE17B142D4A0008905ECFAD5922AF1F22D47AEFAD6C8BD61F192
+// LINT_TAG 481D21F35C6D6A9687A3379ED55778FAB0A95D2A4F93161A0F0E5CDCEF305094
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -328,6 +328,10 @@ class inventoryController extends InventoryMasterController {
 
         if (typeof record.shelfLifeExpirationDate === 'string') {
             record.shelfLifeExpirationDate = new Date(record.shelfLifeExpirationDate);
+        }
+
+        if (typeof record.shelfLifeWipExpirationDate === 'string') {
+            record.shelfLifeWipExpirationDate = new Date(record.shelfLifeWipExpirationDate);
         }
 
         if (typeof record.dateReceiverCompleted === 'string') {
