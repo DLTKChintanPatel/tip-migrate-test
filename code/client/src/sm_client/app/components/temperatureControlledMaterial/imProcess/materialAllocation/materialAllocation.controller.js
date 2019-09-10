@@ -1,4 +1,4 @@
-// LINT_TAG 9C490C44D162FAB28D1AB03B817637715D4EEB5D5A108B8C7499ADE752ABAF15
+// LINT_TAG 276D5D300DBE8E1294C5794AC29EFFFAFEFC0343E731BC274A4CD8095B8EEAD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -351,11 +351,11 @@ class MaterialAllocationController extends ComponentController {
                         if (data.data.message) {
                             this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
+                            if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                                 this.tempInventoryGridData = result.materialAllocation;
                                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                            } else if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
+                            } else if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeWipExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
                                 this.tempInventoryGridData = result.materialAllocation;
                                 let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
