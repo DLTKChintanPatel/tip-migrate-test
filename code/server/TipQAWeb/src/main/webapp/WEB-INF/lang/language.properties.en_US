@@ -8313,7 +8313,7 @@ QIC_IS_USED_BY_SUPPLIER = QIC code is being used by a supplier. You can not dele
 
 YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS = You are not allowed to edit items with a Recalculate status.
 
-
+FIND_JOB_CODE=Find Job Code
 ENTER_SUPPLER_TYPE = Please enter a Supplier Type
 DUPLICATE_SUPPLIER_TYPE = Duplicate Supplier Type already exists in the database.
 SUPPLIER_IS_BEING_USED = Supplier Type is being used. You can not delete it.
