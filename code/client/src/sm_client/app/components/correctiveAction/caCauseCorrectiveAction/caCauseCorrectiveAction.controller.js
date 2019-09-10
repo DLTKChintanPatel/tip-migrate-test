@@ -78,11 +78,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
                 self.saveData(null, true).then( () => {
-                    self.process(opt.assignTo);
+                    setTimeout(() => {
+                        self.process(opt.assignTo);
+                    }, 500);
                 });
             } else {
                 self.saveData(null, true).then( () => {
-                    self.process();
+                    setTimeout(() => {
+                        self.process();
+                    }, 500);
                 });
             }
         } );
