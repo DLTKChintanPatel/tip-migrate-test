@@ -1,4 +1,4 @@
-// LINT_TAG C3A9D2C0BE9D2BF5C4F08D824D75D3BACD7628FB47F2960FB6BC328F9F81B871
+// LINT_TAG 7DF6488F36B15F7018DD1C0A6C5EAFB66061A1A5320E36D9F2E1CB9ACE34985D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4299,6 +4299,15 @@ class DataService {
 
     getNonconformList(params) {
         return this.doPut('/nc/getNonconformList', params);
+    }
+
+    clearCustomElementIdCache() {
+        this.customElementIdCache = {};
+    }
+
+    clearCustomElementIdCacheEntry(params) {
+        let key = JSON.stringify(params);
+        delete this.customElementIdCache[key];
     }
 
     getAllCustomElements(params) {
