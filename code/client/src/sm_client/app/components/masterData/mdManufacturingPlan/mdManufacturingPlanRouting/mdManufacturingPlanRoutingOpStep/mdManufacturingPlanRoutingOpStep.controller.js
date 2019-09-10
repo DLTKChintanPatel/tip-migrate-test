@@ -1,4 +1,4 @@
-// LINT_TAG 77FC750342BC11D17E5E4CAE509F7BE5690AD797443C57FC4D635E2A45E363FF
+// LINT_TAG A94F2D8203F12FEA419989C3F5BA81834D71EA95710927BE70513A4F1F5EA283
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -11,7 +11,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.Scope = $scope;
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.operationCodes = [];
-        this.getOperationCodeDetailsListForMfg();
+        // this.getOperationCodeDetailsListForMfg();
+        this.getOperationCodes();
         this.opStepListGridData = [];
         this.gridListContainer = 'mfgRoutingStepGridListContainer';
         this.opStepListGenericName = 'mfgRoutingStepGridListGenericName';
@@ -64,23 +65,42 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         });
     }
 
-    getOperationCodeDetailsListForMfg() {
+    // getOperationCodeDetailsListForMfg() {
+    //     let params = {
+    //         "planNumber":   this.domain.currentSelectedRecord.planNumber,
+    //         "planRevision": this.domain.currentSelectedRecord.planRevision,
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     this.dataService.getOperationCodeDetailsListForMfg(params).then(data => {
+    //         console.log(data);
+    //         if (data.data.message) {
+    //             this.warningMessage = data.data.message;
+    //             angular.element('#generalRoutingModal').modal('show');
+    //         } else {
+    //             this.operationCodes = data.data.operationCodeList ? data.data.operationCodeList : [];
+    //             this.calculateGOperationPks();
+    //             this.gridListConfig = this.getListGridConfigs(this);
+    //         }
+    //     });
+    // }
+
+    getOperationCodes() {
         let params = {
-            "planNumber":   this.domain.currentSelectedRecord.planNumber,
-            "planRevision": this.domain.currentSelectedRecord.planRevision,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
         };
-        this.dataService.getOperationCodeDetailsListForMfg(params).then(data => {
-            console.log(data);
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#generalRoutingModal').modal('show');
-            } else {
-                this.operationCodes = data.data.operationCodeList ? data.data.operationCodeList : [];
-                this.calculateGOperationPks();
-                this.gridListConfig = this.getListGridConfigs(this);
-            }
-        });
+
+        this.dataService.getRoutingOpCodes(params)
+            .then(data => {
+                console.log(data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingModal').modal('show');
+                } else {
+                    this.operationCodes = data.data.operationList ? data.data.operationList : [];
+                    this.calculateGOperationPks();
+                    this.gridListConfig = this.getListGridConfigs(this);
+                }
+            });
     }
 
     addStepRelation() {
