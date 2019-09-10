@@ -1,4 +1,4 @@
-// LINT_TAG D20E07B74BEC1DE2411A18E863B104791ADC99C9B1F348D86B6972774F0DCB7B
+// LINT_TAG 16D967C06C866C963037DE1AF03721A5D627CB305893A8B22EBC0D8427CC34A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5257,7 +5257,7 @@ public class InspectionService {
             responseDto.setCustomDataCalc(clobString);
             response.setCustomData(responseDto);
         } else {
-            response = null;
+            response.setCustomData(null);
         }
         return response;
     }
@@ -5300,7 +5300,7 @@ public class InspectionService {
                 critPk = specificCriteria.getIpCriteriaPk();
             }
             moduleName = "IPS";
-            screenName = "specificCriteriaDetail";
+            screenName = "ipSpecificCriteriaDetail";
             
         } else {
             //This is a common criteria
