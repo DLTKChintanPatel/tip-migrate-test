@@ -1,4 +1,4 @@
-// LINT_TAG 150223BE59AE2B19028B919218F3CCDE9AC3909B719E7DC025B01BACC20DFED
+// LINT_TAG 87D4655ED62BA4DA7D2E14E33DEB628BBF7B39FADB191576D35F727160E263F3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -76,7 +76,10 @@ class OperationCodeDetailsController extends OperationCodeController {
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
+        this.requiredToolsList = [];
+        this.clonedRequiredToolList = [];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
+        this.requiredToolChanged(false);
         if (this.operationRecord && this.operationRecord.commonOperation) {
             this.operationRecord.commonOperation = this.operationRecord.commonOperation == 'T' ? true : false;
         }
@@ -143,6 +146,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
+                this.clonedRequiredToolList = angular.copy(this.requiredToolsList);
             }
         });
     }
@@ -191,6 +195,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.isAttachmentGrpTemplateRevised = "F";
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
+        this.requiredToolsList = [];
 
         this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -225,6 +230,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isNew = true;
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();
+        this.requiredToolChanged(false);
     }
 
     requiredToolsListGridConfig(self) {
@@ -323,7 +329,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
             this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
-
+        this.dataModified();
         this.cancelEdit();
     }
 
@@ -336,7 +342,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.toolNumberBtnDisable.cancel = true;
     }
 
-    requiredToolChanged () {
+    requiredToolChanged (triggerDataModified = true) {
         if ( this.operationRecord.reqToolUsage == "T" ) {
             this.operationRecord.minToolsRequired = 1;
             this.isToolNumberDisable = false;
@@ -352,7 +358,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         }
-        this.dataModified();
+        if (triggerDataModified) {
+            this.dataModified();
+        }
     }
 
     openSearchOnTypeFindForm(showOrHide) {
@@ -495,7 +503,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     cancelChanges () {
-        this.operationRecord = this.originalOperationRecord;
+        this.operationRecord = angular.copy(this.originalOperationRecord);
         this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
@@ -506,8 +514,12 @@ class OperationCodeDetailsController extends OperationCodeController {
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.screenIsViewOnly = true;
         }
+        if (this.clonedRequiredToolList) {
+            this.requiredToolsList = angular.copy(this.clonedRequiredToolList);
+        }
         this.initializeDmTemplate();
         this.updateIsApprovalStatus();
+        this.requiredToolChanged(false);
     }
 
     saveData () {
@@ -547,6 +559,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.requiredToolsList = data.requiredToolsList;
+                            this.clonedRequiredToolList = angular.copy(this.requiredToolsList);
                             this.domain.currentSelectedOperationRecord = this.operationRecord;
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
