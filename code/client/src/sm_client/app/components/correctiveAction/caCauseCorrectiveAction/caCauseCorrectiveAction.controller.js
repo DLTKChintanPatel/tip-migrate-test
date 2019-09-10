@@ -77,9 +77,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
-                self.process(opt.assignTo);
+                self.saveData(null, true).then( () => {
+                    self.process(opt.assignTo);
+                });
             } else {
-                self.process();
+                self.saveData(null, true).then( () => {
+                    self.process();
+                });
             }
         } );
 
