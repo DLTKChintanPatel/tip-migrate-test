@@ -1,4 +1,4 @@
-// LINT_TAG B8B0DD9C19BFCF447BDDF5805A215803CBBC1F9C7677C139279B968D9D5E14CE
+// LINT_TAG AB263C8F7B9B93E0D975B0FA9E2C7B13737FF8124F4F74D20796206679B866B7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5066,9 +5066,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshTcGrid() {
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulSerialNumber", "visible", this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulLotCode", "visible", !this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).refresh();
+        let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
+        tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
+        tcllGrid.refresh();
     }
 
     clickApplyChanges() {
