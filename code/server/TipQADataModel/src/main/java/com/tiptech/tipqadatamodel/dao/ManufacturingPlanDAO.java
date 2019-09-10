@@ -1,4 +1,4 @@
-// LINT_TAG 1ADA67BD5EE6465B8BF9059BAB340B82A8C97B7A53BE51C89C025041DC0A5E31
+// LINT_TAG 5D1A5A1878D22D3E1F2340717E800DE29616EC7A524CDF16F9B044C7C5DFDBAB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -835,6 +835,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             session.saveOrUpdate(gOperation);
             response = querySingle(GOperation.class, conditions, session);
             ext.setGOperationPk(response.getGOperationPk());
+            hist.setGOperationPk(response.getGOperationPk());
             session.save(ext);
             session.save(hist);
            }catch(Exception e){

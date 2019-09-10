@@ -1,4 +1,4 @@
-// LINT_TAG 5E64E9E5EF9206E283E4FC0D2E8DAB504AEF763AB2353BCBF97E01E97D7C6893
+// LINT_TAG 604A31084CBDE8924EE11AD09E073F094A290AEFC75A436828EE6B917B08D99C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1090,7 +1090,14 @@ public class UserService {
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        GOperation operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList, req.getOperationCodeRevision());
+        GOperation operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
+                req.getPlanNumber(),
+                req.getPlanRevision(),
+                req.getOperationCodeRevision());
+        if(operationRecord == null) {
+            operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
+                req.getOperationCodeRevision());
+        }
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);

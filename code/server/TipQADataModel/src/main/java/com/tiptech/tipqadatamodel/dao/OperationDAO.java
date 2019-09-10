@@ -1,4 +1,4 @@
-// LINT_TAG 42235A48DBAEF719291C429882EE3711300DFCB1C681A8357ED02DDC03BA0335
+// LINT_TAG 8AC90CF076B0ED7870F6D7AB55E057AF392090AA230C5B3007FA16B744B4B732
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -84,27 +84,40 @@ public class OperationDAO extends BaseDAO {
     }
     
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
+        return getOperationByRev(operationCode, businessUnits, null, null, revision);
+    }
+    
+    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, Long planNumber, Long planRevision, long revision) {
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GOperationHist.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("revision", revision));
-        GOperationHist gOp = (GOperationHist) cr.uniqueResult();
-        //grab and add any extension parameters (or default the value) to GOperation
-        GOperation operationObjCurrent = getOperation(operationCode, businessUnits, null);
         GOperation operationObj = new GOperation();
-        if(gOp == null && operationObjCurrent != null) {    //Handling bad data. We don't necessarily need to do this but I came across lots of bad data
-            gOp = new GOperationHist();
-            BeanUtils.copyProperties(operationObjCurrent, gOp);
+        GOperation operationObjCurrent = getOperation(operationCode, planNumber, planRevision, businessUnits);
+        
+        if(operationObjCurrent != null) {
+            Criteria cr = session.createCriteria(GOperationHist.class);
+            cr.add(Restrictions.in("businessUnit", businessUnits));
+            cr.add(Restrictions.eq("GOperationPk", operationObjCurrent.getGOperationPk()));
+            cr.add(Restrictions.eq("revision", revision));
+            List<GOperationHist> opList = cr.list();
+            GOperationHist gOp = null;
+            if(!opList.isEmpty()) {
+                gOp = opList.get(0);
+            }
+            
+            if(gOp == null) {
+                gOp = new GOperationHist();
+                BeanUtils.copyProperties(operationObjCurrent, gOp);
+            }
+            
+            if(gOp != null && operationObjCurrent != null){
+                GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), planNumber, planRevision, gOp.getRevision());
+                String[] propertiesToIgnore = {"GOperationPk"};
+                BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
+                operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+                operationObj.setGOperationPk(operationObjCurrent.getGOperationPk());
+            }
         }
-        if(gOp != null && operationObjCurrent != null){
-            GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getRevision());
-            String[] propertiesToIgnore = {"GOperationPk"};
-            BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
-            operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
-            operationObj.setGOperationPk(operationObjCurrent.getGOperationPk()); //Need this extra step to make sure that we have correct pk. Hist table doesn't have correct pk always. Otherwise many things can fail at client
-        }
+        
         return operationObj;
     }
 
@@ -379,6 +392,30 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("operationCode", operationCode));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        return result;
+    }
+    
+    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit,
+            Long planNumber, Long planRevision,
+            long revision){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GOperationExt.class); // since it uses composite key, we cannot use criteria builder here
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode",operationCode));
+        if(planNumber == null) {
+            cr.add(Restrictions.isNull("planNumber"));
+        } else {            
+            cr.add(Restrictions.eq("planNumber", planNumber));
+        }
+        if(planRevision == null) {
+            cr.add(Restrictions.isNull("planRevision"));
+        } else {            
+            cr.add(Restrictions.eq("planRevision", planRevision));
+        }
+        cr.add(Restrictions.eq("revision", revision));
         GOperationExt result = (GOperationExt) cr.uniqueResult();
         return result;
     }
@@ -787,7 +824,6 @@ public class OperationDAO extends BaseDAO {
     
     public Boolean saveOrUpdateOperationCode(Session session, GOperation operationRecord, boolean isNew) {
         GOperationHist gOperationHist = new GOperationHist();
-        BeanUtils.copyProperties(operationRecord, gOperationHist);
 
         GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
             
@@ -796,6 +832,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             session.update(operationRecord);
         }
+        BeanUtils.copyProperties(operationRecord, gOperationHist);
         session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
         session.save(gOperationHist);
         
@@ -808,7 +845,6 @@ public class OperationDAO extends BaseDAO {
         Boolean isSuccess = false;
         try { 
             GOperationHist gOperationHist = new GOperationHist();
-            BeanUtils.copyProperties(operationRecord, gOperationHist);
             GOperationExt extensionProperties = new GOperationExt();
             
             BeanUtils.copyProperties(operationRecord, extensionProperties);
@@ -829,6 +865,7 @@ public class OperationDAO extends BaseDAO {
                     operationRecord.getBusinessUnit());
             
             extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
+            BeanUtils.copyProperties(operationRecord, gOperationHist);
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {
