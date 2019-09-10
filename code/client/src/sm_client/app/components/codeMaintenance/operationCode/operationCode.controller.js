@@ -1,4 +1,4 @@
-// LINT_TAG 907324D3535AC334075EE05E97F992626EDF37FFA2C246D92B34CF5FA5E6991F
+// LINT_TAG 898D3044C13495E51849B42F31B5E07537B9F34A014E3755C9D68886167CB4D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -348,7 +348,7 @@ class OperationCodeController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != null
-        || this.domain.currentSelectedOperationRecord.commonOperation == true;
+        || this.domain.currentSelectedOperationRecord.commonOperation == "T";
     }
 
     disabledCopyOperation() {
