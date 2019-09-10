@@ -1,4 +1,4 @@
-// LINT_TAG C3A923D254B767B8EB2BD8C73054EEA761482F01D4BC61DD5E5818ADFD15A165
+// LINT_TAG 848E3AE5CCC4186881F81908903331E98CA83784D22D6842595B7BA0495B9067
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -341,10 +341,12 @@ public class BusinessUnitService {
     public SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(SaveOrUpdateBusinessUnitRequestDTO request)throws Exception{
         SaveOrUpdateBusinessUnitRequestDTO response = new SaveOrUpdateBusinessUnitRequestDTO();
         
+        GBusinessUnit reqBuObj = request.getBusinessUnitObj();
+            
         GBusinessUnit buFromDb = null;
         if(request.isIsDeleting()){
             Session session = sessionFactory.getCurrentSession();
-            buFromDb = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit(), session);
+            buFromDb = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             buFromDb.setRStatus("I");
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
@@ -353,26 +355,30 @@ public class BusinessUnitService {
         }
         else if(request.isIsUpdating()){
             Session session = sessionFactory.getCurrentSession();
-            GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(request.getBusinessUnitObj().getBusinessUnit(), session);
+            GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             
             buFromDb = new GBusinessUnit();
             BeanUtils.copyProperties(buFromDbOld, buFromDb);
             
-            BeanUtils.copyProperties(request.getBusinessUnitObj(), buFromDb,PropertyHelper.getNullPropertyNames(request.getBusinessUnitObj()));
+            BeanUtils.copyProperties(reqBuObj, buFromDb, PropertyHelper.getNullPropertyNames(reqBuObj));
+            if (reqBuObj.getReportImageFilename() == null ) {
+                buFromDb.setReportImageFilename(null);
+                buFromDb.setReportHeaderImage(null);
+            }
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
             buFromDb.setGBusinessUnitPk(0);
-            if("T".equals(request.getBusinessUnitObj().getIsCommentRevised())){
-                buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", request.getBusinessUnitObj().getBusinessUnit(), request.getBusinessUnitObj().getCommentText(), request.getBusinessUnitObj().getHomescreenCommentsMtsn()));
+            if("T".equals(reqBuObj.getIsCommentRevised())){
+                buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", reqBuObj.getBusinessUnit(), reqBuObj.getCommentText(), buFromDb.getHomescreenCommentsMtsn()));
             }
             buFromDbOld.setRStatus("I");
-            businessUnitDao.updateBusinessUnit(session, buFromDb,request.getStrReportHeaderImage(), buFromDbOld);
+            businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
             
         }
         else if(request.isIsCreating()){
             //TODO
-            buFromDb = businessUnitDao.getMaxRevBusinessUnit(request.getBusinessUnitObj().getBusinessUnit());
+            buFromDb = businessUnitDao.getMaxRevBusinessUnit(reqBuObj.getBusinessUnit());
             if(!isNull(buFromDb)){
                 if(buFromDb.getRStatus().equals("A")){
                     response.setMessage("ACTIVE_DUPLICATE_BU_EXIST");
@@ -385,7 +391,7 @@ public class BusinessUnitService {
         }
         if(isNullorEmpty(response.getMessage()) && !request.isIsDeleting()){
             if (buFromDb == null) {
-                buFromDb = request.getBusinessUnitObj();
+                buFromDb = reqBuObj;
             }
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);

@@ -71,10 +71,18 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             cr.add(Restrictions.eq("statusCode", mrp));
         }
         if(!StringHelper.isNullorEmpty(code)) {
-            cr.add(Restrictions.eq("supplierStatus", code));
+            if(code.contains("%") || code.contains("_")){
+                cr.add(Restrictions.like("supplierStatus", code));
+            }else{
+                cr.add(Restrictions.eq("supplierStatus", code));
+            }
         }
         if(!StringHelper.isNullorEmpty(codeDesc)) {
-            cr.add(Restrictions.eq("statusDesc", codeDesc));
+            if(codeDesc.contains("%") || codeDesc.contains("_")){
+                cr.add(Restrictions.like("statusDesc", codeDesc));
+            }else{
+                cr.add(Restrictions.eq("statusDesc", codeDesc));
+            }
         }
         if(!StringHelper.isNullorEmpty(appliesToSupplier)) {
             cr.add(Restrictions.eq("appliesToSupplier", appliesToSupplier));
