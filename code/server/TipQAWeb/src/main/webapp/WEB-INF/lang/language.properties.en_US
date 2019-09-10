@@ -8327,3 +8327,5 @@ DUPLICATE_SUPPLIER_STATUS = Duplicate supplier status code already exists in the
 SUPPLIER_STATUS_NOT_FOUND = Supplier Status not found for current unit
 SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delete it.
 ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
+
+DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.

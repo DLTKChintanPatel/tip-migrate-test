@@ -51,10 +51,18 @@ public class SrQICCodesDAO extends BaseDAO{
             cr.add(Restrictions.eq("rStatus", "A"));
         }
         if(!StringHelper.isNullorEmpty(code)){
-            cr.add(Restrictions.eq("qicCode", code));
+            if(code.contains("%") || code.contains("_")){
+                cr.add(Restrictions.like("qicCode", code));
+            }else{
+                cr.add(Restrictions.eq("qicCode", code));
+            }
         }
         if(!StringHelper.isNullorEmpty(desc)){
-            cr.add(Restrictions.eq("qicDesc", desc));
+            if(desc.contains("%") || desc.contains("_")){
+                cr.add(Restrictions.like("qicDesc", desc));
+            }else{
+                cr.add(Restrictions.eq("qicDesc", desc));
+            }
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return (List<SrQICCodes>) cr.list();
