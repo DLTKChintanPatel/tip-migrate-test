@@ -1,4 +1,4 @@
-// LINT_TAG E7C321A1FEE387547252A4ADF396CB2073AABAFBBA6A89F1CA731F8A1751A9A1
+// LINT_TAG 66DCE8705C9527131807733C754D21FA0D61D2BEBA1C57DC6E11EF1E4B0FDF2C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2280,7 +2280,7 @@ class IpInspectInspectController extends IpInspectController {
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.measure;
+                    container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision);
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
                     } else {
@@ -2509,6 +2509,7 @@ class IpInspectInspectController extends IpInspectController {
                     } else {
                         gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
+                    gridData[i].minimumDecimalPrecision = rows[0].minimumDecimalPrecision == null ? 2 : rows[0].minimumDecimalPrecision;
                 }
                 this.customDataCalcGridData = gridData;
                 this.numOfCustomRows = this.customDataCalcGridData.length;
