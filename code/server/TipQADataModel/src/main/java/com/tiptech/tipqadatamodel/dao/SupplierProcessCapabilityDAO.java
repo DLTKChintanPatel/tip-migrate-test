@@ -107,10 +107,18 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         if(StringUtils.isNotEmpty(statusCode)){
-            cr.add(Restrictions.eq("statusCode", statusCode));
+            if(statusCode.contains("%") || statusCode.contains("_")){
+                cr.add(Restrictions.like("statusCode", statusCode));
+            }else{
+                cr.add(Restrictions.eq("statusCode", statusCode));
+            }
         }
         if(StringUtils.isNotEmpty(statusDesc)){
-            cr.add(Restrictions.eq("statusDesc", statusDesc));
+            if(statusDesc.contains("%") || statusDesc.contains("_")){
+                cr.add(Restrictions.like("statusDesc", statusDesc));
+            }else{
+                cr.add(Restrictions.eq("statusDesc", statusDesc));
+            }
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrPCodeStatus> capabilityCodes = cr.list();
