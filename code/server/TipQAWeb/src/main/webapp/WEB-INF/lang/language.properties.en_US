@@ -8329,3 +8329,12 @@ SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delet
 ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
 
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
+
+NUMBER_REGISTERED = Number Registred
+NUMBER_SCHEDULED = Number Scheduled
+EXPIRED_SKILLS_SEARCH = Expired Skills Search
+
+NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING = No records were found. Try broadening your search before continuing.
+FIND_PERSONNEL_WITH_EXPIRED_SKILL = Find Personnel with %1% Skill already Expired or Expiring in %2% Days
+SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB = Skill Level must be entered in the Class tab before searching expired skills.
+LOOK_AHEAD_DAYS = Look Ahead Days

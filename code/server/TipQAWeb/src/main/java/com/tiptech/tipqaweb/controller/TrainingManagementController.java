@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdWithExpiredSkillRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
@@ -516,6 +518,20 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TmPersonnelMasterAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tm/getPersonnelIdWithExpiredSkill", method = RequestMethod.PUT)
+    public ExpiredSkillPersonnelIdResponseDTO getPersonnelIdWithExpiredSkill(@RequestBody PersonnelIdWithExpiredSkillRequestDTO request) {
+        ExpiredSkillPersonnelIdResponseDTO response = null;
+        try {
+            response = trainingManagementService.getPersonnelIdWithExpiredSkill(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ExpiredSkillPersonnelIdResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
