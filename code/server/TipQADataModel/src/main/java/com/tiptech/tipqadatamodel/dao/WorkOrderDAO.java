@@ -1,4 +1,4 @@
-// LINT_TAG DE556D9CB57C78DF4E32EFC436455930B2374DB1C570575C25101A311C497FC5
+// LINT_TAG 3AD54D118942C95C6A142C5969A0FEDCA9BF9B4063788910466978E465B81F29
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1086,7 +1086,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.PLAN_REVISION, \n ");
         sb.append("G_WORK_ORDERS.ALTERNATE, \n ");
         sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n ");
-        sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS \n ");
+        sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n ");
         sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
