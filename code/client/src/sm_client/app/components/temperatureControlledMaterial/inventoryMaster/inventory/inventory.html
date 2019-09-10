@@ -55,7 +55,7 @@
                 <label>{{vm.vari[0].WORK_ORDER}}</label>
             </div>
             <div class="row">
-                <input class="form-control" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly"
+                <input class="form-control" capitalize="true" ng-disabled="vm.disableField() "
                        type="text"
                        ng-model="vm.record.workOrder" style="width:80%"  ng-blur=vm.workOrderModified()><span
                 ng-click="vm.openWorkOrderFindForm()"
@@ -92,7 +92,7 @@
                 <span class="required" ng-show=!vm.record.workOrder>*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableEditRecord()" id="poNumberInput"
+                <input ng-disabled="vm.disableEditRecord() || vm.disableField()" id="poNumberInput"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        ng-blur="vm.getDataByPoNumber()"
@@ -109,7 +109,7 @@
                 <span class="required" ng-show="!vm.record.workOrder||vm.record.poNumber">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableEditRecord()" class="form-control"
+                <input ng-disabled="vm.disableEditRecord() || vm.disableField()" class="form-control"
                        ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                        ng-blur="vm.getDataByPoNumber()"
                        style="width:80%">
@@ -121,7 +121,7 @@
                 <span class="required" ng-show="!vm.record.workOrder||vm.record.poNumber">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableEditRecord()"
+                <input ng-disabled="vm.disableEditRecord() || vm.disableField()"
                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                        ng-blur="vm.getDataByPoNumber()"
                        style="width:80%">
