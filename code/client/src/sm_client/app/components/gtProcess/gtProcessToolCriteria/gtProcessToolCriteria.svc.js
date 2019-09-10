@@ -1,4 +1,4 @@
-// LINT_TAG 940DAFAB64C8165CE380737259C1FD13CC9791150388A792BEAD2AE616150150
+// LINT_TAG F390521DC367E054D7168D76DD996CFAB59B74830C503CA9AA3DF31C0F97EA4B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,7 +8,7 @@ class GtProcessToolCriteriaService {
         this.dataService = dataService;
     }
 
-    getGtToolCriteriaColumns( lang ) {
+    getGtToolCriteriaColumns(lang) {
         return [
             {
                 "alignment":    "center",
@@ -99,12 +99,24 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.measure;
-                    if ( options.data.measurementType == "A" ) {
-                        container.addClass( 'readonly' );
+                    if (options.data.measurementType == "A") {
+                        container.addClass('readonly');
                     } else {
-                        container.css('background-color', 'yellow');
+                        if ((options.data.specMin || options.data.specMin === 0) && (options.data.specMax || options.data.specMax === 0)) {
+                            if (options.data.measure || options.data.measure === 0) {
+                                if ((options.data.measure >= options.data.specMin) && (options.data.measure <= options.data.specMax)) {
+                                    container.css('background-color', '#01FF33');
+                                } else {
+                                    container.css('background-color', 'red');
+                                }
+                            } else {
+                                container.css('background-color', 'yellow');
+                            }
+                        } else {
+                            container.css('background-color', 'yellow');
+                        }
                     }
                 }
             },
@@ -112,10 +124,10 @@ class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang.ATTRIBUTE,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.attribute;
-                    if ( options.data.measurementType != "A" ) {
-                        container.addClass( 'readonly' );
+                    if (options.data.measurementType != "A") {
+                        container.addClass('readonly');
                     } else {
                         if (options.data.attribute == 'PASS') {
                             container.css('background-color', '#01FF33');
@@ -223,7 +235,7 @@ class GtProcessToolCriteriaService {
         ];
     }
 
-    getGtToolUsageColumns ( lang, $scope, $compile ) {
+    getGtToolUsageColumns(lang, $scope, $compile) {
         return [
             {
                 "alignment":    "center",
@@ -270,7 +282,7 @@ class GtProcessToolCriteriaService {
         ];
     }
 
-    getGtCriteriaColumns( lang ) {
+    getGtCriteriaColumns(lang) {
         return [
             {
                 "alignment":    "center",
@@ -323,38 +335,38 @@ class GtProcessToolCriteriaService {
         ];
     }
 
-    validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate ) {
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
         var deferred = this.$q.defer();
         let validation = {};
-        const dupExits = toolUsage.some( row => {
-            return ( row.toolNum === toolNum ) && ( row.critCode === criteriaRow.critCode ) && ( row.critSn === criteriaRow.critSN ) && ( row.critType === criteriaRow.critType );
-        } );
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
 
-        if ( dupExits ) {
+        if (dupExits) {
             validation.validated = false;
             validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
             validation.askToContinue = false;
             validation.toolNumDesc = "";
-            deferred.resolve( validation );
+            deferred.resolve(validation);
         } else {
-            this.doToolValidation( toolNum, gageValidate ).then( result => {
-                deferred.resolve( result );
-            } );
+            this.doToolValidation(toolNum, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
         }
         return deferred.promise;
     }
 
-    doToolValidation ( toolNum, gageValidate ) {
+    doToolValidation(toolNum, gageValidate) {
         //call server to validate tool and skill.
-        return this.dataService.validateToolNumber( toolNum, gageValidate ).then( result =>{
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
             return { "validated": result.data.validated, "message": result.data.message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
-        } );
+        });
     }
 
-    saveToolNumEntered ( toolNum, currentCriteriaRow, gtsn, businessUnit, loginId, gtCritToolData, criteriaToolUsageData ) {
-        criteriaToolUsageData = gtCritToolData.filter( row => {
-            return ( row.critCode === currentCriteriaRow.critCode ) && ( row.critSn === currentCriteriaRow.critSN ) && ( row.critType === currentCriteriaRow.critType );
-        } );
+    saveToolNumEntered(toolNum, currentCriteriaRow, gtsn, businessUnit, loginId, gtCritToolData, criteriaToolUsageData) {
+        criteriaToolUsageData = gtCritToolData.filter(row => {
+            return (row.critCode === currentCriteriaRow.critCode) && (row.critSn === currentCriteriaRow.critSN) && (row.critType === currentCriteriaRow.critType);
+        });
         //add tool to grid.
         let newTool = {
             "usageSn":             0,
@@ -371,18 +383,18 @@ class GtProcessToolCriteriaService {
             "reasonModified":      "I",
             "gtResultToolUsagePk": 0
         };
-        $log.info( 'New Tool entered. ', newTool );
+        $log.info('New Tool entered. ', newTool);
         //Save to database
-        return this.saveTool( newTool ).then( result => {
-            if ( result.gtToolUsage ) {
-                gtCritToolData.push( result.gtToolUsage );
-                criteriaToolUsageData.push( result.gtToolUsage );
+        return this.saveTool(newTool).then(result => {
+            if (result.gtToolUsage) {
+                gtCritToolData.push(result.gtToolUsage);
+                criteriaToolUsageData.push(result.gtToolUsage);
             }
-        } );
+        });
     }
 
-    saveTool ( gtToolUsageRec ) {
-        return this.dataService.gtSaveTool( gtToolUsageRec ).then( result => result.data );
+    saveTool(gtToolUsageRec) {
+        return this.dataService.gtSaveTool(gtToolUsageRec).then(result => result.data);
     }
 
     static factory(dataService) {
