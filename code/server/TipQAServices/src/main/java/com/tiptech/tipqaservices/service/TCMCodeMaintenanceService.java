@@ -1,4 +1,4 @@
-// LINT_TAG D1635CC75C5434237561BB258F119044A72EF8ED4F9A2F7BBCE0E6A11D8312F2
+// LINT_TAG FEE3546A48AFEE95DB7EC0089B7E2B44266A1435536BDAF58F4247D4D52E0B6B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -239,7 +239,7 @@ public class TCMCodeMaintenanceService {
             if (dto.getDefaultForNew().equals("T")) {
                 List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
                 businessUnits.add(userInfo.getBusinessUnit());
-                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits);
+                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits, dto.getStatus());
                 for (TCMInventoryStatus defaultNewAllocStatus : defaultNewAllocList) {
                     if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
                         defaultNewAllocStatus.setDefaultForNew("F");
@@ -386,7 +386,7 @@ public class TCMCodeMaintenanceService {
             if (dto.getDefaultForNew().equals("T")) {
                 List <String> businessUnits = unitService.getChildBusinessUnits(userInfo.getBusinessUnit());
                 businessUnits.add(userInfo.getBusinessUnit());
-                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits);
+                List<TCMInventoryStatus> defaultNewAllocList = inventoryStatusDAO.getDefaultNewInventoryStatus(businessUnits, dto.getStatus());
                 for (TCMInventoryStatus defaultNewAllocStatus : defaultNewAllocList) {
                     if (!defaultNewAllocStatus.getTitle().equals(dto.getTitle())) {
                         defaultNewAllocStatus.setDefaultForNew("F");
