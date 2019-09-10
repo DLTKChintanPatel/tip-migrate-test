@@ -1,4 +1,4 @@
-// LINT_TAG 3094929BC4D101D82806732532CCECE5269304814483AB259DC340D9558822E4
+// LINT_TAG EEE2C41F7901F4FABE7C83B70FCE3D90154789794CD5BB7B4C66C46A62A40B85
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1250,7 +1250,9 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
-            "operationCodeRevision": selectedRow.opcodeRevision
+            "operationCodeRevision": selectedRow.opcodeRevision,
+            "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+            "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
@@ -3860,7 +3862,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "workOrder":          this.domain.selectedWorkOrderData.workOrder,
                 "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString() : "",
                 "stepOrderSub":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString() : "",
-                "stepSn":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
             this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
                 this.witnessSkillLevelList = [];
