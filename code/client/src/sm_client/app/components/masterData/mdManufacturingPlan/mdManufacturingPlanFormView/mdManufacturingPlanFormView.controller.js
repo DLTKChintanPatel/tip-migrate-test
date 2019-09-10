@@ -1,4 +1,4 @@
-// LINT_TAG F224B97092B1EA2FAF167304DCB16717F6D9C83697930B3C433341B5E2932B97
+// LINT_TAG CDE1EB67A0585615863B0760C9D2DD0E331370940899F268BBDB4B810C28893D
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -291,7 +291,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             "planCommentsText":             this.domain.currentSelectedRecord.planCommentsMemoText,
             "planCommentsUpdated":          this.domain.planCommentsTextEdited,
             "setManufacturingPlanRequired": setManufacturingPlanRequired,
-            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : null
+            "planningApprovalType":         setManufacturingPlanRequired ? this.selectedPlanningApprovalType : this.domain.currentSelectedRecord.planningApprovalType
 
         };
 
