@@ -1,4 +1,4 @@
-// LINT_TAG 2ABE08DA9254CC2D3EFD4864FCB277178626966B5A9F1FF608064CC1B7F60240
+// LINT_TAG 1373E46236306FDE762C5D7456024C0393B646C5774CC4A7D0F733A448067FCB
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -105,9 +105,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-        if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
-            && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
-            && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) {
+        if (this.isFromMfgPlan
+            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null) {
             this.specificInstructionRecord.planApprovalStatus = "NEW";
         } else {
             this.specificInstructionRecord.planApprovalStatus = "APPROVED";
