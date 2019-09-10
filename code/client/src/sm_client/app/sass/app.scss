@@ -2694,6 +2694,10 @@ legend.scheduler-border {
 }
 
 //DevExpressGrid css
+.dx-button .dx-icon {
+  color: #307abb !important;
+}
+
 .dx-datagrid-rowsview td[role=gridcell].readonly {
   background-color: $tipweb-bg-clr-gray;
   border-bottom: 1px solid $tipweb-bg-clr-gray;
