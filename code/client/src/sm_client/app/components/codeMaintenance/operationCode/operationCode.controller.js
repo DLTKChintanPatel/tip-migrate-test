@@ -1,4 +1,4 @@
-// LINT_TAG 898D3044C13495E51849B42F31B5E07537B9F34A014E3755C9D68886167CB4D1
+// LINT_TAG FC089ED46B4F91DD11A411E36B670DD3B62CC092F2E6B7D706AC1383E619075E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -248,7 +248,13 @@ class OperationCodeController extends ComponentController {
     }
 
     openSpecificInstructions() {
-        this.$state.go("app.codemaintenance.specificinstruction.specificinstructionquery",
+        let state = null;
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
+        } else {
+            state = "app.codemaintenance.specificinstruction.specificinstructionquery";
+        }
+        this.$state.go(  state,  
             { "operationCode": (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null) });
     }
 
