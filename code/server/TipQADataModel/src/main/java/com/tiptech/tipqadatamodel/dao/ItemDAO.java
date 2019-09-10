@@ -1,4 +1,4 @@
-// LINT_TAG 738833506127D657535BB4C558A5EA3924AAE6C0BB4DFDE4F1370463210C5E2A
+// LINT_TAG D5A26B60AB61AA8BB536730D643E2E1A4FBF18A4F19E99262A149084D882CE17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2679,6 +2679,7 @@ public class ItemDAO extends BaseDAO {
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
+                " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
                 " AND up.R_STATUS = :rStatus \n ");
         sql.append(" AND up.BUSINESS_UNIT IN (:businessUnit) \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
