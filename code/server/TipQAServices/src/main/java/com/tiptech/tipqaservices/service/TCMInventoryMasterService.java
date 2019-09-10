@@ -1,4 +1,4 @@
-// LINT_TAG 292A98A429819D3C1B99D824FEBD9F5F83F8CCB0650589A7342FBD58FD52FF9E
+// LINT_TAG 1BEF9E4DAE0E75294B1F9DEDE8A350CDCC547929D69168F5A9E7C2153912C283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -63,7 +64,6 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -257,11 +257,13 @@ public class TCMInventoryMasterService {
         
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-            GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
+            GItemMaster gItemMasterRecord = itemDAO.getItemMaster(inventory.getPartNumber(), businessUnitList);
+            GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), businessUnitList);
             if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT") && hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
-                materialAllocation.setPartNumber(workOrder.getPartNumber());
+                materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
+                materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
                 materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
                 materialAllocation.setInventoryStatus(tCMInventoryStatus.getStatus());
                 materialAllocation.setBusinessUnit(request.getBusinessUnit());
@@ -662,7 +664,7 @@ public class TCMInventoryMasterService {
             if(!isNull(inventory)) {
                 TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
                 inventory.setInventoryStatus(req.getNewInvnStatus());
-                if(!isNullorEmpty(req.getMassComments())){
+                if(!StringHelper.isNullorEmpty(req.getMassComments())){
                     String existingMemoText = "";
                     if(inventory.getCommentMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
