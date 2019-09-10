@@ -1,6 +1,7 @@
-// LINT_TAG 16D0ED4DC5B86BB7B9A044D2E47774534EC95E1FDDACA02A8F4F1798C5816C3C
+// LINT_TAG E8947C57F8B84A3771921E69469FEFA039A62FDB1DCCAFC26DC3E3EFDB8D234F
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Date;
 
 public class IMInventoryTransactionRecordDTO {
@@ -47,6 +48,10 @@ public class IMInventoryTransactionRecordDTO {
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
           this.parentWorkOrder = (String) element[i++];
+          if(StringHelper.isNullorEmpty(this.parentWorkOrder)) {
+              this.parentWorkOrder = this.workOrder;
+              this.workOrder = null;
+          }
         }
     }
 
