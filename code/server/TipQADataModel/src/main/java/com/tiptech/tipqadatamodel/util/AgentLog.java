@@ -1,4 +1,4 @@
-// LINT_TAG 59FE3FB03110F2BED1ED0DE7D98E44F355896401FB646D7F84CD384AA585817A
+// LINT_TAG 5C6FB83D33A6885BF8ACE47748D2754DE059CC579A092FCB8B9EA790C5E7AE22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,116 +213,120 @@ public class AgentLog {
         List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLogUpdates(businessUnit, serviceType, processType, agentType, lastLogId);
         return agentLogs;
     }
-     
-    public void writeAgentLog(AgentLogDTO agentLogDTO) {
-        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-        Date logDate = agentLogDTO.getLogDate();
-        if(logDate == null){
-            logDate = new Date();
-        }
 
-        String log = formatter.format(logDate) + " " + 
-                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " + 
-                     agentLogDTO.getLogTrace() + "\r\n";
-        
-        if(Objects.isNull(agentLogDTO.getBusinessUnit())|| 
-           Objects.isNull(agentLogDTO.getServiceType()) ||
-           Objects.isNull(agentLogDTO.getProcessType()) ||
-           Objects.isNull(agentLogDTO.getAgentType())){
-            String def = "Default";
-            agentLogDTO.setBusinessUnit(def);            
-            agentLogDTO.setServiceType(def);
-            agentLogDTO.setProcessType(def);
-            agentLogDTO.setAgentType(def);
-        }
-        
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(logDate);
-        
-        String contextPath = context.getRealPath("");
-        String filePath =  contextPath + "WEB-INF" + File.separator + 
-                           "log" + File.separator +
-                           calendar.get(calendar.YEAR) + File.separator + 
-                           agentLogDTO.getBusinessUnit() + File.separator + 
-                           agentLogDTO.getServiceType() + File.separator + 
-                           agentLogDTO.getProcessType() + File.separator + 
-                           agentLogDTO.getAgentType();
-        
-        File dir = new File(filePath);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-        
-        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
+    public void writeAgentLog(AgentLogDTO agentLogDTO) {
+
         try {
+            SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+            Date logDate = agentLogDTO.getLogDate();
+            if (logDate == null) {
+                logDate = new Date();
+            }
+
+            String log = formatter.format(logDate) + " " +
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " +
+                    agentLogDTO.getLogTrace() + "\r\n";
+
+            if (Objects.isNull(agentLogDTO.getBusinessUnit()) ||
+                    Objects.isNull(agentLogDTO.getServiceType()) ||
+                    Objects.isNull(agentLogDTO.getProcessType()) ||
+                    Objects.isNull(agentLogDTO.getAgentType())) {
+                String def = "Default";
+                agentLogDTO.setBusinessUnit(def);
+                agentLogDTO.setServiceType(def);
+                agentLogDTO.setProcessType(def);
+                agentLogDTO.setAgentType(def);
+            }
+
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(logDate);
+
+            String contextPath = context.getRealPath("");
+            String filePath = contextPath + "WEB-INF" + File.separator +
+                    "log" + File.separator +
+                    calendar.get(calendar.YEAR) + File.separator +
+                    agentLogDTO.getBusinessUnit() + File.separator +
+                    agentLogDTO.getServiceType() + File.separator +
+                    agentLogDTO.getProcessType() + File.separator +
+                    agentLogDTO.getAgentType();
+
+            File dir = new File(filePath);
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            String fileName = String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
             FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
             writer.append(log);
             writer.flush();
             writer.close();
-        }
-        catch (IOException ex) {
+        } catch (Exception ex) {
             logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
             ex.printStackTrace();
         }
     }
-    
+
     public void writeAgentLog(List<AgentLogDTO> agentLogDTOs) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-        
-        if(agentLogDTOs.isEmpty()){
+
+        if (agentLogDTOs.isEmpty()) {
             return;
         }
-        
-        StringBuilder sb = new StringBuilder();
-        for(AgentLogDTO agentLogDTO: agentLogDTOs) {
-            sb.append(formatter.format(agentLogDTO.getLogDate()) + " " + 
-                      EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " + 
-                      agentLogDTO.getLogTrace() + "\r\n");
-        } 
-        
-        AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
-        Date logDate = agentLogDTO.getLogDate();
-        if(logDate == null){
-           logDate = new Date();
-        }
-        
-        if(Objects.isNull(agentLogDTO.getBusinessUnit())|| 
-           Objects.isNull(agentLogDTO.getServiceType()) ||
-           Objects.isNull(agentLogDTO.getProcessType()) ||
-           Objects.isNull(agentLogDTO.getAgentType())){
-            String def = "Default";
-            agentLogDTO.setBusinessUnit(def);            
-            agentLogDTO.setServiceType(def);
-            agentLogDTO.setProcessType(def);
-            agentLogDTO.setAgentType(def);
-        }
-        
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(logDate);
-        
-        String contextPath = context.getRealPath("");
-        String filePath =  contextPath + File.separator + 
-                           "WEB-INF" + File.separator + 
-                           "log" + File.separator +
-                           calendar.get(calendar.YEAR)  + File.separator + 
-                           agentLogDTO.getBusinessUnit() + File.separator + 
-                           agentLogDTO.getServiceType() + File.separator + 
-                           agentLogDTO.getProcessType() + File.separator + 
-                           agentLogDTO.getAgentType();
-        
-        File dir = new File(filePath);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-        
-        String fileName =  String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
+
         try {
+
+            StringBuilder sb = new StringBuilder();
+            for (AgentLogDTO agentLogDTO : agentLogDTOs) {
+                Date logDate = agentLogDTO.getLogDate();
+                if (logDate == null) {
+                    logDate = new Date();
+                }
+                sb.append(formatter.format(logDate) + " " +
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " +
+                        agentLogDTO.getLogTrace() + "\r\n");
+            }
+
+            AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
+            Date logDate = agentLogDTO.getLogDate();
+            if (logDate == null) {
+                logDate = new Date();
+            }
+
+            if (Objects.isNull(agentLogDTO.getBusinessUnit()) ||
+                    Objects.isNull(agentLogDTO.getServiceType()) ||
+                    Objects.isNull(agentLogDTO.getProcessType()) ||
+                    Objects.isNull(agentLogDTO.getAgentType())) {
+                String def = "Default";
+                agentLogDTO.setBusinessUnit(def);
+                agentLogDTO.setServiceType(def);
+                agentLogDTO.setProcessType(def);
+                agentLogDTO.setAgentType(def);
+            }
+
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(logDate);
+
+            String contextPath = context.getRealPath("");
+            String filePath = contextPath + File.separator +
+                    "WEB-INF" + File.separator +
+                    "log" + File.separator +
+                    calendar.get(calendar.YEAR) + File.separator +
+                    agentLogDTO.getBusinessUnit() + File.separator +
+                    agentLogDTO.getServiceType() + File.separator +
+                    agentLogDTO.getProcessType() + File.separator +
+                    agentLogDTO.getAgentType();
+
+            File dir = new File(filePath);
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            String fileName = String.format("%02d.txt", calendar.get(calendar.MONTH) + 1);
             FileWriter writer = new FileWriter(filePath + File.separator + fileName, true);
             writer.append(sb.toString());
             writer.flush();
             writer.close();
-        }
-        catch (IOException ex) {
+        } catch (Exception ex) {
             logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
             ex.printStackTrace();
         }
