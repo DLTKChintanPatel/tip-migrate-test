@@ -1,4 +1,4 @@
-// LINT_TAG BF329E9080D0784651F068946595FB7ABD9DF259E4D68193F11AABF2E8309A75
+// LINT_TAG 45DA4B77E76BDFBE539D11123F7659C67C1BE10C6B7EEE2F2E342EF31EFD76EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -106,6 +106,9 @@ class TcmTransactionInController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    if (row.defaultForNew === 'T') {
+                        this.currentRecord.inventoryStatus = row.title;
+                    }
                     return row.title;
                 }).sort() : [];
             }
