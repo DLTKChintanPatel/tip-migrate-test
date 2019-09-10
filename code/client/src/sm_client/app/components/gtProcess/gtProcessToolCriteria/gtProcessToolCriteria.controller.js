@@ -1,4 +1,4 @@
-// LINT_TAG 5E14E450CB31892683F8A70F4D1D3B1AA56AE4E08ABC975069BCB90BE3060293
+// LINT_TAG 144B09D75444D8B437603EF634EDD72245A67F838E9912C8963217A73F40D13F
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -249,8 +249,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     };
                 }
                 if (col.dataField === 'operationStatus') {
+                    let operationStatusList = angular.copy(self.domain.operationStatusList);
+                    operationStatusList.push({ "statusCode": '' });
                     col.lookup = {
-                        "dataSource":  self.domain.operationStatusList,
+                        "dataSource":  operationStatusList,
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
                     };
