@@ -1,4 +1,4 @@
-// LINT_TAG 304D0B2D6DFAA160923C7755E28E6944E5B653A22AE3701D393661356259A0C8
+// LINT_TAG D9ADE422AD2CE188BD2814447EBCAFC8B34386853AB1ECA88BEC72F26A5B9863
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -413,15 +413,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
+                    let defectCodes = angular.copy(self.inspectionData.defectCodes);
+                    defectCodes.push({ "defectCode": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.defectCodes,
+                        "dataSource":  defectCodes,
                         "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode'
                     };
                 }
                 if (col.dataField === 'serialNum') {
+                    let transactList = angular.copy(self.inspectionData.transactList);
+                    transactList.push({ "beginningSn": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.transactList,
+                        "dataSource":  transactList,
                         "valueExpr":   'beginningSn',
                         "displayExpr": 'beginningSn'
                     };
@@ -446,8 +450,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     };
                 }
                 if (col.dataField === 'operationStatus') {
+                    let operationStati = angular.copy(self.inspectionData.operationStati);
+                    operationStati.push({ "statusCode": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.operationStati,
+                        "dataSource":  operationStati,
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
                     };

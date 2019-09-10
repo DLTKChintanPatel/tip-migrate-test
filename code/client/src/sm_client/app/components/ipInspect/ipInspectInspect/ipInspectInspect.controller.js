@@ -1,4 +1,4 @@
-// LINT_TAG 9A58A7C1A39745F9E576F468756603287F05D62BF64C89825DAF64F10C4C8065
+// LINT_TAG 3C07622B1E807D169E3A14408A7BDC5704CB1FA0AFAC0CDA6F63CAF6A4D2C10B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -233,22 +233,26 @@ class IpInspectInspectController extends IpInspectController {
             }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'defectCode' ) {
+                    let defectCodeList = angular.copy(self.inspectionData.defectCodeList);
+                    defectCodeList.push({ "defectCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.defectCodeList
+                                "store": defectCodeList
                             };
                             return dataSourceConfiguration;
                         },
                         "valueExpr":   'defectCode',
-                        "displayExpr": 'defectCode'
+                        "displayExpr": 'defectCode',
                     };
                 }
                 if ( col.dataField === 'serialNumber' ) {
+                    let serialList = angular.copy(self.inspectionData.serialList);
+                    serialList.push({ "serialNum": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.serialList
+                                "store": serialList
                             };
                             return dataSourceConfiguration;
                         },
@@ -267,10 +271,12 @@ class IpInspectInspectController extends IpInspectController {
                     };
                 }
                 if ( col.dataField === 'operationStatus' ) {
+                    let gOperationStatusList = angular.copy(self.inspectionData.gOperationStatusList);
+                    gOperationStatusList.push({ "statusCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.gOperationStatusList
+                                "store": gOperationStatusList
                             };
                             return dataSourceConfiguration;
                         },
@@ -410,6 +416,11 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.operationStatus = args.value;
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                                self.ipInspectInspectionGridData[i].operationStatus = args.value;
+                            }
+                        }
                     }
                     if ( e.dataField == "defectCode" ) {
                         $log.info( 'onValueChanged', args );
@@ -626,14 +637,14 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     criteriaStatusUpdate ( rowData ) {
-        if ( rowData.row.data.failQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
-        } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
-        } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-            //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
-            rowData.row.data.operationStatus = "";
-        }
+        // if ( rowData.row.data.failQty > 0 ) {
+        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+        // } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
+        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+        // } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
+        //     //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
+        //     rowData.row.data.operationStatus = "";
+        // }
     }
 
     reqSerialMeasurement () {
