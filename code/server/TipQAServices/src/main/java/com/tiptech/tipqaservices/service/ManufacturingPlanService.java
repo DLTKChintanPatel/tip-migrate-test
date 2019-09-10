@@ -1,4 +1,4 @@
-// LINT_TAG BE38321C74F7F9B4E5E1A58E51E4F4E0A42B4EF3C0B9F3850F8631F8A8541FE1
+// LINT_TAG BF6602509F2C53D899347C32E80C26EBDA9D9E2FA0D1705FFC1522CFFA42AC48
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -95,6 +95,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Session;
@@ -800,12 +801,11 @@ public class ManufacturingPlanService {
                             PropertyHelper.copyProperties(itemMaster, itemMasterExt);
                         }
                     }
-                    if(request.isSetManufacturingPlanRequired()) {
-                        itemMasterExt.setManufacturingPlanRequired("T");
-                        itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
-                        additionalObjectsToSave.add(itemMasterExt);
-                        manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
-                    }
+                    itemMasterExt.setManufacturingPlanRequired("T");
+                    itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
+                    additionalObjectsToSave.add(itemMasterExt);
+                    manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
+      
                     
                     GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
                     manufacturingChangeRecord.setApprovalStatus(manufacturinPlan.getPlanApprovalStatus());
@@ -881,15 +881,8 @@ public class ManufacturingPlanService {
             }
         }
         
-        if(isNullorEmpty(errorMessage) && !request.isSetManufacturingPlanRequired()) {
-            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
-            
-            //TQ-9:Question - 02
-            //If there are no records in _EXT table for a Item Master Record or when the "Manufacturing Plan Required" 
-            //field is NULL in database, the software will use the default value for  "Manufacturing Plan Required" which is "F". 
-            if(itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F")) {
-                errorMessage = "MANUFACTURING_PLAN_REQUIRED";
-            }
+        if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {
+            errorMessage = "MANUFACTURING_PLAN_REQUIRED";
         }
         
         return errorMessage;
