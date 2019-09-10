@@ -1,4 +1,4 @@
-// LINT_TAG D1301A68740B56920AB67F49BB1C5E20C0C502E979FECB685BF0C5C26B0C4D83
+// LINT_TAG A9676C1917837A91753EE9B091C72A587C2EFDB70F4F2A047CEDC69FCBE752D5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -58,6 +58,8 @@ public class GOperationHist  extends DomainBase {
      private long revision;
      private Long customPopupRevision;
      private String reworkStep;
+     private Long planNumber;
+     private Long planRevision;
 
     public GOperationHist() {
     }
@@ -435,6 +437,22 @@ public class GOperationHist  extends DomainBase {
 
     public void setReworkStep(String reworkStep) {
         this.reworkStep = reworkStep;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
 
 
