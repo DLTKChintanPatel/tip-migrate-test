@@ -1,4 +1,4 @@
-// LINT_TAG 4DA2128A9A806D459D76E569E1C9B3AD8277C9E7E79A5D496B8ED2B35EB8A04
+// LINT_TAG BD4CCD4CD50FBA129E8816DE034CA4568F0781B7F6102906E9E1B7DE1EA94827
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -724,14 +724,16 @@ public class TemperatureControlledMaterialService {
         BondingMaterialLabel label = new BondingMaterialLabel();
         
         label.setLotCode(bondingMaterialInfo.getLotCode());
-        if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
-            label.setManufacturer(bondingMaterialInfo.getSupplier());
-        }
-        else if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")){
+        if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
             label.setManufacturer(request.getBusinessUnit());
         }
-        else{
-            label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+        else {
+            if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
+                label.setManufacturer(bondingMaterialInfo.getSupplier());
+            }
+            else {
+                label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+            }
         }
         label.setPartNumber(bondingMaterialInfo.getPartNumber());
         label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
@@ -775,7 +777,10 @@ public class TemperatureControlledMaterialService {
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
         label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
-        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
+        Double minimumWarmUpMinutues = 0.0;
+        if (bondingMaterialInfo.getMinimumWarmUpMinutes() != null) {
+            minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
+        }
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
         try{
         Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);

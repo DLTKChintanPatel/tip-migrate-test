@@ -1,4 +1,4 @@
-// LINT_TAG 1BEF9E4DAE0E75294B1F9DEDE8A350CDCC547929D69168F5A9E7C2153912C283
+// LINT_TAG 642F7AB4D474CA0DD8890D2D56FBD164D8B2051918E6C03C152169C9109491BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -562,7 +562,7 @@ public class TCMInventoryMasterService {
         sql.add("SELECT")
                 .add("TCM_TRANSACTION.TCM_TRANSACTION_PK,")
                 .add("TCM_INV_STAT.DESCRIPTION,")
-                .add("RI_PO_LINE_ITEM.PART_NUMBER,")
+                .add("TCM_INVENTORY.PART_NUMBER,")
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("RI_PO_LINE_ITEM.SITE_CODE,")
                 .add("TCM_INVENTORY.DATE_OF_INVENTORY,")
@@ -747,28 +747,38 @@ public class TCMInventoryMasterService {
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()));
         label.setLotCode(materialLabelInfo.getLotCode());
-        if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A")){
-            label.setManufacturer(materialLabelInfo.getSupplier());
-        }
-        else if(materialLabelInfo.getSupplier() == null || materialLabelInfo.getSupplier().equals("")){
+        
+        if(materialLabelInfo.getSupplier() == null || materialLabelInfo.getSupplier().equals("")) {
             label.setManufacturer(request.getBusinessUnit());
         }
-        else{
-            label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
+        else {
+            if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A")){
+                label.setManufacturer(materialLabelInfo.getSupplier());
+            }
+            else {
+                label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
+            }
         }
         label.setPartNumber(materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         if (materialLabelInfo.getExpiresAt() != null){
-            Date date = materialLabelInfo.getExpiresAt();
-            date.setTime(86340000);
+            Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
             String expirationDate = df.format(date);
             label.setExpirationDate(expirationDate);
         }
+        else {
+            label.setExpirationDate("-");
+        }
 
         df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = df.format(materialLabelInfo.getInAt());
-        label.setDateOfInventory(dateOfInventory);
+        if (materialLabelInfo.getInAt() != null) {
+            String dateOfInventory = df.format(materialLabelInfo.getInAt());
+            label.setDateOfInventory(dateOfInventory);
+        }
+        else {
+            label.setDateOfInventory("-");
+        }
         label.setContainer(materialLabelInfo.getContainerCode());
         label.setDescription(materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentDBDate();
