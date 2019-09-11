@@ -1,4 +1,4 @@
-// LINT_TAG C1812FEA7FA88BD9695104F88994E7B28AD7EC09D2106902989127BC53197E03
+// LINT_TAG CC94E9EC1A4C01641343758A34D140B99CAD119ECA120A51DF582D85D1AD54AB
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -248,6 +248,7 @@ function initDragging ( gridInstance ) {
     $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
         "hoverClass": 'column-chooser-drop-hover',
         "drop":       function ( event, ui ) {
+            let start = new Date().getTime();
             gridInstance.beginUpdate();
             let columnChooserView = gridInstance.getView( "columnChooserView" );
             let visibleColumns = columnChooserView._columnsController._columns;
@@ -278,8 +279,18 @@ function initDragging ( gridInstance ) {
             allOptions.customizeColumns( visibleColumns, true );
             columnChooserView._updateList( true );
             gridInstance.option("columns", visibleColumns);
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time9: -" + time);
             gridInstance.endUpdate();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time10: -" + time);
             gridInstance.refresh();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time11: -" + time);
+
             // gridInstance.repaint();
         }
     } );
@@ -344,13 +355,13 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode":             "virtual",
-                "showScrollbar":    "always",
-                "useNative":        false,
-                "scrollByContent":  true,
-                "scrollByThumb":    true,
-                // "columnRenderingMode": 'virtual',
-                "rowRenderingMode": 'virtual'
+                "mode":                "virtual",
+                "showScrollbar":       "always",
+                "useNative":           false,
+                "scrollByContent":     true,
+                "scrollByThumb":       true,
+                "columnRenderingMode": 'virtual',
+                "rowRenderingMode":    'virtual'
             },
             "height":          500,
             "wordWrapEnabled": true,
