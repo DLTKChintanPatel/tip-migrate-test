@@ -1,4 +1,4 @@
-// LINT_TAG CAD76E05CBF80D8B1643C5F99C03AAB7E77ADCA61E04074555BC46B58971BCC3
+// LINT_TAG 9BD7F8C6A1D0F693623E68580F5F5CD2D25891E028FA98FF108F77FA3F0E4B7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -331,7 +331,7 @@ public class SecurityDAO extends BaseDAO {
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
-        sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
+        sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU_WEB MNU ");
         sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
         sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
         if (securityGroupList != null && !securityGroupList.isEmpty()) {
@@ -380,7 +380,7 @@ public class SecurityDAO extends BaseDAO {
             String moduleType, Long acGtsn) {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT, MA.AC_GTSN, MNU.MODULE_SEQ ");
-        sb.append("FROM (SELECT * FROM AC_MENU WHERE MODULE_TYPE = :MODULE_TYPE) MNU ");
+        sb.append("FROM (SELECT * FROM AC_MENU_WEB WHERE MODULE_TYPE = :MODULE_TYPE) MNU ");
         sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS ");
         sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT ");
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3DD40010B60E803D8A025E5B8C7E4974F661FC96A776630208178213CE54A7C0
+// LINT_TAG 1073586BC71E38E4450B5D73E8146EE2C14680875D1D93A917B63FEE2E297593
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2175,7 +2175,7 @@ public class TraceableConfigurationListService {
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         //AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
 
-        if(requestDTO.isIsPnSnCombAccepted() || requestDTO.isSkipBomUpperLevelValidation()) {
+        if(/* requestDTO.isIsPnSnCombAccepted() || */ requestDTO.isSkipBomUpperLevelValidation()) {
             bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
             if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
@@ -2204,7 +2204,7 @@ public class TraceableConfigurationListService {
                     responseDTO.setUlPartRev(requestDTO.getUlPartRevision());
                     return responseDTO;
                 }
-            } else if(isNullorEmpty(requestDTO.getTraceBomPartRev())) {
+            } else if(isNullorEmpty(requestDTO.getTraceBomPartRev()) || substPartRev.equals(requestDTO.getTraceBomPartRev())) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, requestDTO.getBusinessUnit());
                 if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                     bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getBusinessUnit());

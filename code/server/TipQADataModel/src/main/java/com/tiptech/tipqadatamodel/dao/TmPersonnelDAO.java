@@ -8,13 +8,17 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -46,6 +50,10 @@ public class TmPersonnelDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
     
     public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit) {
         StringBuilder sql = new StringBuilder( 1024 );
@@ -555,5 +563,62 @@ public class TmPersonnelDAO {
         }
     }
     
-    
+    public ExpiredSkillPersonnelIdResponseDTO getPersonnelIdsWithExpiredSkill (String businessUnit, String skillLevel, int lookAheadDays) throws SQLException {
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( " SELECT TM_PERSONNEL.PERSONNEL_ID ,\n" +
+                "       TM_PERSONNEL.LOGINID,\n" +
+                "       TM_PERSONNEL.FIRSTNAME,\n" +
+                "       TM_PERSONNEL.LASTNAME,\n" +
+                "       TM_PERSONNEL_BUM.DEPT_NUM,\n" +
+                "       TM_PERSONNEL_BUM.SUPERVISOR,\n" +
+                "       TM_PERSONNEL_BUM.JOB_CODE,\n" +
+                "       TM_PERSONNEL.PISN,\n" +
+                "       G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,\n" +
+                "       G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n" +
+                "       G_SKILLS_TO_EMP.DATE_EXTENDED,\n" +
+                "       G_SKILLS_TO_EMP.REASON_MODIFIED,\n" +
+                "       TM_PERSONNEL_BUM.BUSINESS_UNIT \n" +
+                        "    FROM TM_PERSONNEL\n" +
+                        "          Left Join TM_PERSONNEL_BUM \n" +
+                        "            ON TM_PERSONNEL.PISN =  TM_PERSONNEL_BUM.PISN\n");
+            sb.append( "          Left Join G_SKILLS_TO_EMP \n" +
+                        "            ON TM_PERSONNEL_BUM.PISN = G_SKILLS_TO_EMP.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT AND G_SKILLS_TO_EMP.R_STATUS = 'A'\n");
+         
+
+        sb.append("  WHERE TM_PERSONNEL.PERSONNEL_ID IS NOT NULL "
+                + " AND TM_PERSONNEL.R_STATUS = 'A' \n" );
+        sb.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel \n" +
+                    "       AND (   (G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED IS NULL)\n" +
+                    "            OR (       (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES IS NOT NULL)\n" +
+                    "                   AND (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES < :currentDate)\n" +
+                    "                OR (G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES < :futureDate))) \n");
+        
+       
+        
+        
+        Date currentDate = dateUtils.getCurrentDBDate();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter( "businessUnit", businessUnit);
+        query.setParameter( "skillLevel", skillLevel );
+        query.setParameter( "currentDate", currentDate );
+        query.setParameter( "futureDate", dateUtils.addDay(currentDate, lookAheadDays) );
+
+           
+        ExpiredSkillPersonnelIdResponseDTO responseList = new ExpiredSkillPersonnelIdResponseDTO();
+        List<ExpiredSkillPersonnelIdInfoRespObj> resultList = new ArrayList<>();
+        List<Object[]> result = query.list();
+        
+        for(Object[] element: result){
+            ExpiredSkillPersonnelIdInfoRespObj record = new ExpiredSkillPersonnelIdInfoRespObj(element);
+            resultList.add(record);
+        }
+        if (resultList.isEmpty()) {
+            responseList.setMessage("NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING");
+        }
+        responseList.setExpiredPersonnelIdList(resultList);
+        return responseList;
+    }
+
 }

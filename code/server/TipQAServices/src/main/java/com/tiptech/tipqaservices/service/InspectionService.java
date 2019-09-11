@@ -1,4 +1,4 @@
-// LINT_TAG 9468B85F10E35C39FB676380C46E39F45BDCF144AC0F1B058AFDCAD492D1BD6
+// LINT_TAG 6623E3FACC522FB89429FE88EDA237365D80AB267D25E09196C99412ACBB6CFD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -988,11 +988,6 @@ public class InspectionService {
                 list = new ArrayList<>();
             }
             
-            if ( isCreate ) {
-                // get corred pk
-                ipRecord = inspectionDAO.getIpRecord( ipRecord.getBusinessUnit(), ipRecord.getIpsn() );
-                
-            }
             // add ipsn
             for ( int i = 0; i < list.size(); i++ ) {
                 SerialDTO t = list.get( i );
@@ -1952,6 +1947,7 @@ public class InspectionService {
                 throw new IllegalArgumentException( DebugUtility.objToString( ipType, IpType.class ) );
             }
             if ( "T".equals( ipType.getUseDefIfnoCrit() ) ) {
+                // this will use the MBU if there is one, otherwise the BU
                 int idx = buList.size() - 1;
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
                 criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, lotQty, ipType, buList.get( 0 ), ipRec.getPartNumber(), ipRec.getOperationCode() ) );

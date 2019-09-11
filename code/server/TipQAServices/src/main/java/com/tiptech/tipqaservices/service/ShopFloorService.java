@@ -2388,6 +2388,7 @@ public class ShopFloorService {
             routeCodeRequest.setRouteRev(record.getRouteRev());
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
+            routeCodeRequest.setHostOrganization(record.getHostOrganization());
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeFindForm(routeCodeRequest, businessUnitList);
@@ -2412,7 +2413,8 @@ public class ShopFloorService {
                     record.getRouteCode(), 
                     record.getRouteNumber(), 
                     record.getRouteRev(),
-                    record.getBusinessUnit());
+                    record.getBusinessUnit(),
+                    record.getHostOrganization());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
