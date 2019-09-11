@@ -1,4 +1,4 @@
-// LINT_TAG 1238C920C46AFC824CB2C3EE124D7CBCF384BBC8A65BC3A007354C0C6F702031
+// LINT_TAG 1817A2D634B1F20451EB1536B952F00CF14DDF831E3B9A20A2904B3B43B2034D
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -80,6 +80,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.summeryChanges = data.summeryChanges;
+                    if (data.dateModified) {
+                        this.domain.currentSelectedRecord.dateModified =  this.dateToFrmtDateDetailedWithoutAmPm(data.dateModified);
+                    }
+                    this.domain.currentSelectedRecord.whoModified = data.revisedBy;
+                    this.domain.currentSelectedRecord.auditRevision = data.auditRevision;
                 }
             });
         }

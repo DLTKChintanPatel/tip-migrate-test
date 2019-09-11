@@ -1,4 +1,4 @@
-// LINT_TAG E7F132A0F469DA743C6A96EFDD3E1B1904E4CBD0CC7BD9F65B04FFE42249EEBA
+// LINT_TAG EA38F6F77141361DE6548959B9DBF38065781DED4F719B4DF79D04A0BEB07124
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -239,7 +239,8 @@ class SpecificInstructionController extends ComponentController {
                         "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
                     },
                     "isSpecificInstructionDetailUpdated": true,
-                    "businessUnit":                       this.userData.businessUnit
+                    "businessUnit":                       this.userData.businessUnit,
+                    "isFromManufacturingPlan":            true
                 };
 
                 this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
