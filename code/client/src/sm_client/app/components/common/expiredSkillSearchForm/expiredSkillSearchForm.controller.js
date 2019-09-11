@@ -166,7 +166,7 @@ class ExpiredSkillSearchFormController {
     }
 
     updateHeader(numDays) {
-        this.modalHeading = this.modalHeading.replace("%1%", this.findForm.skillLevel).replace("%2%", numDays || 0);
+        this.modalHeading = this.vari[0].FIND_PERSONNEL_WITH_EXPIRED_SKILL.replace("%1%", this.findForm.skillLevel).replace("%2%", numDays || 0);
     }
 }
 

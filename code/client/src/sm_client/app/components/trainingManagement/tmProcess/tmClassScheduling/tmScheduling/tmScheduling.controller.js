@@ -566,6 +566,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, false);
         } else {
             this.warningMessage = this.vari[0].SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB;
+            angular.element("#tmClassSchedulingWarningModal").modal("show");
         }
     }
 
