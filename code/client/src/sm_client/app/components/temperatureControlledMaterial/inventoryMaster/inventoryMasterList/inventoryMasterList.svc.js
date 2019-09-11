@@ -1,4 +1,4 @@
-// LINT_TAG CE66DBB26E2C0EDA2C4C53B9083D68ED8B65A2048D94F4F2610FD56A4C65D378
+// LINT_TAG ABD9CBEECA6FCDB2DC1CE960A66300D7C53373438A6E8FEE9ED2A15B962F54C9
 'use strict';
 
 class inventoryMasterListService {
@@ -98,11 +98,6 @@ class inventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'cureType',
                 "caption":   lang.CURE_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'msdsNumber',
-                "caption":   lang.MSDS_NUMBER
             },
             {
                 "alignment": 'center',
