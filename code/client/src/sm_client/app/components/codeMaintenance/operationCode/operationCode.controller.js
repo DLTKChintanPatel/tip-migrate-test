@@ -1,4 +1,4 @@
-// LINT_TAG FC089ED46B4F91DD11A411E36B670DD3B62CC092F2E6B7D706AC1383E619075E
+// LINT_TAG EB0B01A1375BE612EBB8191E3AF6C9BFE98AA1B5887E63B2B8C1B7CE58AD8FD1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -254,7 +254,7 @@ class OperationCodeController extends ComponentController {
         } else {
             state = "app.codemaintenance.specificinstruction.specificinstructionquery";
         }
-        this.$state.go(  state,  
+        this.$state.go(  state,
             { "operationCode": (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null) });
     }
 
@@ -327,7 +327,8 @@ class OperationCodeController extends ComponentController {
                         ...this.domain.currentSelectedOperationRecord,
                         "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
                         "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
+                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus,
+                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation === true ? 'T' : (this.domain.currentSelectedOperationRecord.commonOperation === false ? 'F' : this.domain.currentSelectedOperationRecord.commonOperation)
                     },
                     "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
                 };
