@@ -8329,7 +8329,7 @@ SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delet
 ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
 
-NUMBER_REGISTERED = Number Registred
+NUMBER_REGISTERED = Number Registered
 NUMBER_SCHEDULED = Number Scheduled
 EXPIRED_SKILLS_SEARCH = Expired Skills Search
 
