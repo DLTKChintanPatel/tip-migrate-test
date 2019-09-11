@@ -1,4 +1,4 @@
-// LINT_TAG 8F727C0DC4E88993BEAB585D5A8FF94DD007586A6B5C106F3B60B1D670EFC66B
+// LINT_TAG 9A7AB76CE7AA4D3CC707729C052BF9D46C5098B738225942813DB3C26BDCF3E1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -437,6 +437,8 @@ public class OperationCodeService {
                 operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
             }
+            GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(newOperationRecord);
+            operationDAO.saveOrUpdate(changeEvent);
             //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
             GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(), businessUnitList);
             newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
