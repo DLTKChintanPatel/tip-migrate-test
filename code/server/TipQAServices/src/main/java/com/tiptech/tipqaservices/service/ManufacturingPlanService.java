@@ -1,4 +1,4 @@
-// LINT_TAG BF6602509F2C53D899347C32E80C26EBDA9D9E2FA0D1705FFC1522CFFA42AC48
+// LINT_TAG 6296912B4C7625640ADEB4BE3DD9B3C572548FC872CADA8982A49ED3EE3B280
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -801,9 +801,11 @@ public class ManufacturingPlanService {
                             PropertyHelper.copyProperties(itemMaster, itemMasterExt);
                         }
                     }
-                    itemMasterExt.setManufacturingPlanRequired("T");
-                    itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
-                    additionalObjectsToSave.add(itemMasterExt);
+                    if(!isNullorEmpty(request.getPlanningApprovalType()) || itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
+                        itemMasterExt.setManufacturingPlanRequired("T");
+                        itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
+                        additionalObjectsToSave.add(itemMasterExt);
+                    }
                     manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
       
                     
@@ -882,7 +884,11 @@ public class ManufacturingPlanService {
         }
         
         if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {
-            errorMessage = "MANUFACTURING_PLAN_REQUIRED";
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
+            
+            if(itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
+                errorMessage = "MANUFACTURING_PLAN_REQUIRED";
+            }
         }
         
         return errorMessage;
