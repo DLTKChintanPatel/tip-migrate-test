@@ -1,4 +1,4 @@
-// LINT_TAG 5B052241AFD43474E1D8BDBF726D5587F61CD139C6539B00A8E777F97DBF4E79
+// LINT_TAG D77B89F22062573EFB9D044486116DBC616E163E905A74ACCFD91A90EEF3BB9C
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -83,7 +83,8 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToRI":        this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
             "appliesToIP":        this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
             "appliesToCH":        this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
-            "dataCaptureLevel":   this.dataCaptureLevel
+            "dataCaptureLevel":   this.dataCaptureLevel,
+            "isFromDataSegmentQuery": true
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if (data.message) {
