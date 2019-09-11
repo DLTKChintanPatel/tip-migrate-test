@@ -1,4 +1,4 @@
-// LINT_TAG D7A1FBB0F971C22B91291EB2C709DD398F211E4042535914E7151245E46FFED0
+// LINT_TAG A33507454DD2251FD6455661401DA33BD5C5B4D4E54641DF7DA0D412FEC337F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,7 +292,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
-        sql.append(" , JOIN G_ROUTE_OPERATION_STEPS op");
+        sql.append(" INNER JOIN G_ROUTE_OPERATION_STEPS op ON (op.ROUTE_CODE = rc.ROUTE_CODE) ");
         sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
 //        }
 //        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))

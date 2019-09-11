@@ -1,4 +1,4 @@
-// LINT_TAG 1EFC146F216F0AAC3CF4DA4FEF4F0AF93D2445883D3DBF63D020001AD664D3DE
+// LINT_TAG E1C66DE472A2313FCECF81711E94D2941F09083C6B787BD316C7889CC22FF15D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -224,7 +224,7 @@ public class WorkOrderService {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), request.getAllowQueryLbu().equals("T"));
+        List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
 
