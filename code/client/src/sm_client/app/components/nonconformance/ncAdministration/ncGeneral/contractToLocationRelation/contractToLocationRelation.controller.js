@@ -1,4 +1,4 @@
-// LINT_TAG B86215F51D368F72F3814C23C44F2A882C22282F060E93142813D014B0174B0F
+// LINT_TAG 5AC535FF7558413016692541D5B0544C44478A229C723363E9C7D9A797F5955E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,27 +15,26 @@ class ContractToLocationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmContractToLocation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmContractToLocation199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmContractToLocation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmContractToLocation953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getContractData(contractData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            contract: contractData.contract,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "contract":     contractData.contract,
+        };
         this.dataService.getContractLocationData(params)
             .then(data => {
                 $log.info('contractLocationData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalContractLocationWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.contractLocationData){
+                } else {
+                    if (data.data.contractLocationData) {
                         this.domain.contractLocationData = data.data.contractLocationData;
-                    }else{
+                    } else {
                         this.domain.contractLocationData = [];
                     }
                     
@@ -44,7 +43,6 @@ class ContractToLocationRelationController extends ComponentController {
                     } else {
                         this.Scope.$broadcast('CONTRACT_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +59,32 @@ class ContractToLocationRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1 && this.domain.selectedContractIndex > 0) {
             this.domain.selectedContractIndex--;
-            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex]
-            this.getContractData(this.domain.selectedContract)
+            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex];
+            this.getContractData(this.domain.selectedContract);
         }
     }
 
     nextRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1 && this.domain.selectedContractIndex < this.domain.contractList.length - 1) {
             this.domain.selectedContractIndex++;
-            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex]
-            this.getContractData(this.domain.selectedContract)
+            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex];
+            this.getContractData(this.domain.selectedContract);
         }
-
     }
 
     firstRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1) {
             this.domain.selectedContractIndex = 0;
-            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex]
-            this.getContractData(this.domain.selectedContract)
+            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex];
+            this.getContractData(this.domain.selectedContract);
         }
-
     }
 
     lastRecord() {
         if (this.domain.contractList && this.domain.contractList.length > 1) {
             this.domain.selectedContractIndex = this.domain.contractList.length - 1;
-            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex]
-            this.getContractData(this.domain.selectedContract)
+            this.domain.selectedContract = this.domain.contractList[this.domain.selectedContractIndex];
+            this.getContractData(this.domain.selectedContract);
         }
     }
 

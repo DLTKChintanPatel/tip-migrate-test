@@ -1,4 +1,4 @@
-// LINT_TAG C11EFA9527EF39E5FB6509C02CEB3F8FAFED2595AB4E0DCDEA337EB54A704D0
+// LINT_TAG 9EB0B5046BADFD00B274AE4E04943B8ED9589450E3B8A3069DD8E2B2CCAC4F7A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,27 +15,26 @@ class ProcessToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmNcProcessToDefect199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcProcessToDefect199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getProcessData(processData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            processCode: processData.processCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "processCode":  processData.processCode
+        };
         this.dataService.getProcessDefectData(params)
             .then(data => {
                 $log.info('ProcessDefectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProcessDefectWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.processDefectData){
+                } else {
+                    if (data.data.processDefectData) {
                         this.domain.processDefectData = data.data.processDefectData;
-                    }else{
+                    } else {
                         this.domain.processDefectData = [];
                     }
 
@@ -44,7 +43,6 @@ class ProcessToDefectRelationController extends ComponentController {
                     } else {
                         this.Scope.$broadcast('PROCESS_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +59,32 @@ class ProcessToDefectRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.processList && this.domain.processList.length > 1 && this.domain.selectedProcessIndex > 0) {
             this.domain.selectedProcessIndex--;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex]
-            this.getProcessData(this.domain.selectedProcess)
+            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
+            this.getProcessData(this.domain.selectedProcess);
         }
     }
 
     nextRecord() {
         if (this.domain.processList && this.domain.processList.length > 1 && this.domain.selectedProcessIndex < this.domain.processList.length - 1) {
             this.domain.selectedProcessIndex++;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex]
-            this.getProcessData(this.domain.selectedProcess)
+            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
+            this.getProcessData(this.domain.selectedProcess);
         }
-
     }
 
     firstRecord() {
         if (this.domain.processList && this.domain.processList.length > 1) {
             this.domain.selectedProcessIndex = 0;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex]
-            this.getProcessData(this.domain.selectedProcess)
+            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
+            this.getProcessData(this.domain.selectedProcess);
         }
-
     }
 
     lastRecord() {
         if (this.domain.processList && this.domain.processList.length > 1) {
             this.domain.selectedProcessIndex = this.domain.processList.length - 1;
-            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex]
-            this.getProcessData(this.domain.selectedProcess)
+            this.domain.selectedProcess = this.domain.processList[this.domain.selectedProcessIndex];
+            this.getProcessData(this.domain.selectedProcess);
         }
     }
 
