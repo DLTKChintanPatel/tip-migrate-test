@@ -746,6 +746,7 @@ class ComplaintHandlingController extends ComponentController {
                 "chPo":          chRecord.chPo,
                 "chLn":          chRecord.chLn,
                 "releaseNum":    chRecord.releaseNum,
+                "chRev":         chRecord.chRev,
                 "isChViewOnly":  false
             };
             let chList = this.domain.getChList();
@@ -777,6 +778,7 @@ class ComplaintHandlingController extends ComponentController {
                 "chPo":          chRecord.chPo,
                 "chLn":          chRecord.chLn,
                 "releaseNum":    chRecord.releaseNum,
+                "chRev":         chRecord.chRev,
                 "isChViewOnly":  false
             };
             let chList = this.domain.getChList();
