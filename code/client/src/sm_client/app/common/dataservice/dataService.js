@@ -7827,6 +7827,10 @@ class DataService {
         return this.doPut("cm/savePopupCodeSetupData", params);
     }
 
+    getPersonnelIdWithExpiredSkill(params) {
+        return this.doPut("tm/getPersonnelIdWithExpiredSkill", params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

@@ -1,4 +1,4 @@
-// LINT_TAG B5C95BDB58144CFBAA3B214F8E0DD8314F712435010B611EF6724721A3A8FA23
+// LINT_TAG 1A4A8CA97878F69E0719A25DEE4FBF4C92BADE89F81C7939654DF2EBCEAC08A9
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -745,7 +745,7 @@ class TcDetailController extends TraceableConfigurationController {
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
 
-            dataGrid.deleteColumn('buttons');
+            e.component.columnOption("command:edit", "visible", false);
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -2655,7 +2655,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.domain.partList.push({ "partNo": data.snUpperLevelList[0].ulPartNumber, "ulsn": data.snUpperLevelList[0].ulsn });
                     this.$timeout(() => {
-                        this.$state.go( "app.traceableconfiguration.tcdetail", { "reload": 'app.traceableconfiguration.tcdetail' } );
+                        this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
                     }, 0);
                 }
                 angular.element('#tcCreateModal').modal('hide');

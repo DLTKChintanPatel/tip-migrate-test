@@ -1,4 +1,4 @@
-// LINT_TAG CA103F89BFE18324171FC8AC1E4E4C32757DC8F7E12F97BC7B3790B0A34042BB
+// LINT_TAG E8243D1FA83CBCFBB9601C21011C1F349A05B2A111884B4E2C127482F48B99CE
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -763,13 +763,7 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
                 "caption":      lang.REVISION //MDA
-            },
-            {
-                "type":    "buttons",
-                "buttons": [ ],
-                "visible": false,
-                "name":    'buttons'
-            },
+            }
         ];
         return columns;
     }
@@ -2078,37 +2072,37 @@ class tcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-            // if ( !thisScope.skipLowerLevelValidation ) {
-            //     thisScope.currentLowerRecord = e.oldData;
-            //     let d = $.Deferred();
-            //     e.cancel = d.promise();
-            //     this.validateLowerLevelRowInputs( e )
-            //         .then( data => {
-            //             if ( data.isValid ) {
-            //                 e.newData.traceBySerialNumber = data.traceBySerialNumber;
-            //                 e.newData.traceByLotCode = data.traceByLotCode;
-            //                 e.newData.traceByHeatCode = data.traceByHeatCode;
-            //                 e.newData.partDesc = data.partDesc;
-            //                 d.resolve();
-            //             } else {
-            //                 let errors = JSON.parse( data.invalidFieldMessage );
-            //                 let warnings = JSON.parse( data.notFoundFieldMessage );
-            //                 let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
-            //                 if ( errors || inValidSnPnCombination ) {
-            //                     d.reject();
-            //                 } else {
-            //                     d.resolve();
-            //                 }
-            //                 this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
-            //             //    this.successCheck = "F";
-            //             //    angular.element('#warningMessageTcDetail').modal('show');
-            //             //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
-            //             //    dataGrid.selectRows(e.oldData.id, false);
-            //             //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
-            //             //    dataGrid.editCell(row, 'llPartNumber');
-            //             }
-            //         } );
-            // }
+            if ( !thisScope.skipLowerLevelValidation ) {
+                thisScope.currentLowerRecord = e.oldData;
+                let d = $.Deferred();
+                e.cancel = d.promise();
+                this.validateLowerLevelRowInputs( e )
+                    .then( data => {
+                        if ( data.isValid ) {
+                            // e.newData.traceBySerialNumber = data.traceBySerialNumber;
+                            // e.newData.traceByLotCode = data.traceByLotCode;
+                            // e.newData.traceByHeatCode = data.traceByHeatCode;
+                            e.newData.partDesc = data.partDesc;
+                            d.resolve();
+                        } else {
+                            let errors = JSON.parse( data.invalidFieldMessage );
+                            let warnings = JSON.parse( data.notFoundFieldMessage );
+                            let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
+                            if ( errors || inValidSnPnCombination ) {
+                                d.reject();
+                            } else {
+                                d.resolve();
+                            }
+                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
+                        //    this.successCheck = "F";
+                        //    angular.element('#warningMessageTcDetail').modal('show');
+                        //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+                        //    dataGrid.selectRows(e.oldData.id, false);
+                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
+                        //    dataGrid.editCell(row, 'llPartNumber');
+                        }
+                    } );
+            }
         }
         if ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) {
             e.newData.llRefDesignator = angular.uppercase( e.newData.llRefDesignator );

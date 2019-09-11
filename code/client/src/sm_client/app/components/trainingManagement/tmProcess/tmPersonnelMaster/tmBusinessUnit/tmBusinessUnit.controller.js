@@ -1,10 +1,11 @@
-// LINT_TAG 103C9D1E7B6573ADAFF384D47EC835F425F845BCD6BE6C9D43BAD25A3D10C068
+// LINT_TAG BFD8667EDC3574E3E0A7A36D573CACD797F5249A3BDF8008784F3A7D0A2D1631
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { openJobCodeFindForm } from '../../../../common/jobCodeFindForm/jobCodeFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
     constructor ( tmBusinessUnitService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -126,25 +127,27 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
+
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-            superCustomizeColumns( columns );
-            if ( refreshColumnOnly ) {
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
                 return;
             }
-            // $.each( columns, ( index, col ) => {
-            //     if (col.dataField === 'jobCode') {
-            //         col.cellTemplate = (container, options) => {
-            //             if (options.data.jobCode) {
-            //                 container.append(`${options.data.jobCode} `);
-            //             } else {
-            //                 container.append(` `);
-            //             }
-            //             let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-            //             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
-            //         };
-            //     }
-            // } );
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'jobCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.jobCode) {
+                            container.append(`${options.data.jobCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openJobCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
         };
         // gridConfig.onEditingStart = (e) => {
         //     let index = self.tmBusinessUnitListData.indexOf(e.data);
@@ -204,6 +207,24 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             getToolBarConfig( e, self, self.tmBusinessUnitListGridContainer, self.tmBusinessUnitListGenericName, self.tmBusinessUnitListGridConfig, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
+    }
+
+    //Find Form Start
+    openJobCodeFindForm(index) {
+        let datagrid = getGridInstance(this.tmBusinessUnitListGridContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.tmBusinessUnitListData);
+        this.oldRecord = this.gridKey;
+        this.multiSelectFindForm = false;
+        openJobCodeFindForm(this);
+    }
+
+    approvalGroupClickOk(data) {
+        this.gridKey.jobCode = data.jobCode;
+        this.gridKey.jobCodeDesc = data.jobCodeDesc;
+        this.gridKey.origBusinessUnit = data.businessUnit;
+        // this.relationDataEdited = true;
+        // this.relationNewRecord = true;
     }
 
     getTmBusinessUnitGridColumns(lang) {

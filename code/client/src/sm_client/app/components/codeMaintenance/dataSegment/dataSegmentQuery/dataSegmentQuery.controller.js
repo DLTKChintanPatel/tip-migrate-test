@@ -28,6 +28,8 @@ class DataSegmentQueryController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+
+        this.domain.originalGridData = this.domain.dataSegmentGridData;
     }
 
     setUserAccess() {

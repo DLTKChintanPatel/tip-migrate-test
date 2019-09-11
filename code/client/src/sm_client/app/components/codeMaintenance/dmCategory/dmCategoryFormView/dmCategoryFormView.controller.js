@@ -52,7 +52,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             "dmCategory":        '',
             "dmCategoryDesc":    '',
             "businessUnit":      '',
-            "appliesToDmViewer": false
+            "appliesToDmViewer": 'F'
         };
 
         this.disabledState = {
@@ -168,7 +168,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.disabledState.dmCategory = false;
         this.disabledState.dmCategoryDesc = false;
         this.disabledState.businessUnit = true;
-        his.disabledState.appliesToDmViewer = false;
+        this.disabledState.appliesToDmViewer = false;
 
         //Update model
         this.timeout(() => {
@@ -176,7 +176,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 "dmCategory":        '',
                 "dmCategoryDesc":    '',
                 "businessUnit":      this.userData.businessUnit,
-                "appliesToDmViewer": false
+                "appliesToDmViewer": 'F'
             };
 
             //Disable/Clear the grid.
