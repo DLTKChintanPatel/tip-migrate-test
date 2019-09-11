@@ -1,4 +1,4 @@
-// LINT_TAG 898D3044C13495E51849B42F31B5E07537B9F34A014E3755C9D68886167CB4D1
+// LINT_TAG EB0B01A1375BE612EBB8191E3AF6C9BFE98AA1B5887E63B2B8C1B7CE58AD8FD1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -248,7 +248,13 @@ class OperationCodeController extends ComponentController {
     }
 
     openSpecificInstructions() {
-        this.$state.go("app.codemaintenance.specificinstruction.specificinstructionquery",
+        let state = null;
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
+        } else {
+            state = "app.codemaintenance.specificinstruction.specificinstructionquery";
+        }
+        this.$state.go(  state,
             { "operationCode": (this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord.operationCode : null) });
     }
 
@@ -321,7 +327,8 @@ class OperationCodeController extends ComponentController {
                         ...this.domain.currentSelectedOperationRecord,
                         "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
                         "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
+                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus,
+                        "commonOperation":    this.domain.currentSelectedOperationRecord.commonOperation === true ? 'T' : (this.domain.currentSelectedOperationRecord.commonOperation === false ? 'F' : this.domain.currentSelectedOperationRecord.commonOperation)
                     },
                     "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
                 };

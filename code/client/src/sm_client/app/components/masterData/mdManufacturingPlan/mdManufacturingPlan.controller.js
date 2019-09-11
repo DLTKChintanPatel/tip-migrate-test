@@ -1,4 +1,4 @@
-// LINT_TAG 728E8392852E777AB2663F744971331BAA73AC2D128F70FD1C493E2F5F2ED080
+// LINT_TAG 4E0B62C55C2CB861BC6DF07359B3A42CCA840FC41BAC0DAB7A69E74ADB6557B9
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -353,16 +353,36 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openWorkOrderFindForm() {
-        let findForm = {
-            "partNumber":          this.domain.currentSelectedRecord.partNumber,
-            "disablePartNumber":   true,
-            "partRevision":        this.domain.currentSelectedRecord.partRevision,
-            "disablePartRevision": true,
-            "alternate":           this.domain.currentSelectedRecord.alternate,
-            "disableAlternate":    true
+        let params = {
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "businessUnit": this.userData.businessUnit
         };
-        openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-        angular.element('WorkOrderFind').modal('show');
+        if (params.planNumber && params.planRevision && params.businessUnit) {
+            this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                console.log(data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!data.data) {
+                        data.data = {};
+                    }
+                    let routingData = data.data;
+                    let findForm = {
+                        "partNumber":            this.domain.currentSelectedRecord.partNumber,
+                        "disablePartNumber":     true,
+                        "partRevision":          this.domain.currentSelectedRecord.partRevision,
+                        "disablePartRevision":   true,
+                        "alternate":             this.domain.currentSelectedRecord.alternate,
+                        "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
+                        "disableRouteCodeUsed":  true
+                    };
+                    openWorkOrderFindForm(this, null, null, null, true, findForm, true);
+                    angular.element('WorkOrderFind').modal('show');
+                }
+            });
+        }
     }
 
     recordChanged() {

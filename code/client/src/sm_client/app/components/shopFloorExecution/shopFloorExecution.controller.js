@@ -1252,6 +1252,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
+            "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),

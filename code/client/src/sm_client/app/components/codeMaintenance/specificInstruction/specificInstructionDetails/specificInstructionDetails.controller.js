@@ -1,4 +1,4 @@
-// LINT_TAG 1373E46236306FDE762C5D7456024C0393B646C5774CC4A7D0F733A448067FCB
+// LINT_TAG B613C8D1C7A5277AC88F81E3F7BF0E84567F65C48D3AAF9E8C9602B46FB95AB8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -125,9 +125,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
-        if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
-            && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-            this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+        if (this.isFromMfgPlan
+            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
         }

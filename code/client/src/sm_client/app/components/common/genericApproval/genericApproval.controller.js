@@ -1,4 +1,4 @@
-// LINT_TAG 5181EDC2ED912FF11AD93BDC6616F89368682BFAA5D6A7124CCC4AAA3F4D7DF4
+// LINT_TAG 9FA8FA3F629A2EAFD7720FCBAE317D84A7E4033537B8D7E055C275726F6C53E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -91,7 +91,6 @@ class GaApprovalsController extends ComponentController {
                     }
                 });
             }
-            this.dateCompleted = new Date(this.parentObject.dateModified);
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
                 "moduleType":          this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
@@ -120,6 +119,14 @@ class GaApprovalsController extends ComponentController {
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
+        } 
+
+        if (this.planApprovalStatus != "NEW") {
+            this.dateCompleted = new Date(this.parentObject.dateModified);
+            this.whoCompleted = this.parentObject.whoModified;
+        } else {
+            this.dateCompleted = null;
+            this.whoCompleted = null;
         }
     }
 

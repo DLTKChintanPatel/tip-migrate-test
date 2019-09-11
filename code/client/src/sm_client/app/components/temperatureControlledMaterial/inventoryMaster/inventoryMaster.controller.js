@@ -1,4 +1,4 @@
-// LINT_TAG 395E67623A3B70B6EDC36B811ABD6001C6654257B48FB6542FB7B7FAB35D9BF4
+// LINT_TAG 2DE3F5BC4656659092C6D96E90A016830F5ADCF0F1166BDEFC931EEA0DF02639
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -322,6 +322,10 @@ class InventoryMasterController extends ComponentController {
 
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
             params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeWipExpirationDate);
+        }
+
+        if (typeof params.inventory.dateContainerOpened === 'object') {
+            params.inventory.dateContainerOpened = self.dateToFrmtDate(params.inventory.dateContainerOpened);
         }
     }
 

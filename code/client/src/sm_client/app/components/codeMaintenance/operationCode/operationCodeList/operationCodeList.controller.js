@@ -1,4 +1,4 @@
-// LINT_TAG D1C88EA1759E7A72951AB70E6350EE389237444B1D359FF067DFBC973ED77781
+// LINT_TAG 4AEE7876A64CB0117B44026F5FC16F57E44EF59F87188BDB74E014711044AF2C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,7 +21,7 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridCanEdit = false;
         this.operationCodeListGridData = [];
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -161,6 +161,7 @@ class OperationCodeListController extends OperationCodeController {
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
             if (this.domain.currentSelectedOperationRecord.planNumber != null) {
                 this.domain.deleteDisable = true;
             } else {
@@ -178,6 +179,7 @@ class OperationCodeListController extends OperationCodeController {
             } else {
                 this.domain.currentSelectedOperationRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
+                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
             }
         };
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);

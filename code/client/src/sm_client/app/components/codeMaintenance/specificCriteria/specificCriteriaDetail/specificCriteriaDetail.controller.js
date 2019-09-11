@@ -1,4 +1,4 @@
-// LINT_TAG 2F3AB451E3598A427922FE34C8B233FDD141318C5487065E963E85EBD78F0EF6
+// LINT_TAG 57C996C8DCFA0ED5E96A049B2BE7DAD8B33381B29DAECAF7E1BA9CFD5474326
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1258,13 +1258,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "IP"
-        };
-        openDataSegmentFindForm(this, true, findFormParams, this.timeout);
-    }
-
     dataSegmentFindFormGridClickOK(selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements && selectedElements.length > 0) {
@@ -1629,7 +1622,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 }
                 customAttributes.customGrid = this.customDataCalcGridData;
             }
-    
+
             this.domain.segmentRecord.attributes = JSON.stringify(customAttributes);
             this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
             this.editCustomDataRow = false;
