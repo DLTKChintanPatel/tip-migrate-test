@@ -1,4 +1,4 @@
-// LINT_TAG 4B15B543948CD80085B5E75921166D89FC3851CD4E8623CA5DFD0C5B74236A8B
+// LINT_TAG D299127A81FDCE78A92B43D6AAC04A466932CFD2E316F45BCE6D54C9C5F09B77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,11 +206,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
             lastRan = hostDateObj.getDateModified();
 
-
-            if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty", logs);
-                return false;
-            }
 
             Date currentDate = null;
 
@@ -962,11 +957,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             Date lastRan = hostDateObj.getDateModified();
 
-            if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM filter 'Attachment Organization Codes' is empty", logs);
-                return false;
-            }
-
             Date currentDate = null;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -1015,8 +1005,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Date hostRecordDate = null;
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-                    String organizationID = agentOptions.attachmentOrganization;
-                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
+                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+
+                    if(orgIds.isEmpty()){
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        return false;
+                    }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     query.setParameter("orgIds", orgIds);
