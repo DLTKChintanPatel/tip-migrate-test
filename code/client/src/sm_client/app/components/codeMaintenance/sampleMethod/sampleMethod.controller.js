@@ -1,10 +1,10 @@
-// LINT_TAG E65D7491E32AE7506B6F926C4EAE3A2A0C57E226604D579C6293476C1B396EF6
+// LINT_TAG B7FF1C70BF409D71966C74300D9765FF1C7C1AC8EF21C70CDC68235341B3070A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class SampleMethodController extends ComponentController {
-    constructor(name, sampleMethodService, dataService, $state, sampleMethodDomain, $stateParams, $q, $scope,$timeout) {
+    constructor(name, sampleMethodService, dataService, $state, sampleMethodDomain, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = sampleMethodDomain;
         this.Scope = $scope.vm;
@@ -40,10 +40,9 @@ class SampleMethodController extends ComponentController {
         }
 
         this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["RIfrmGSamplePlans99"].accessType == 'E') {
+        if (this.userData.menuAccessMap["MDfrmSampleMethod953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -107,27 +106,26 @@ class SampleMethodController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentSampleMethodGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_SELECTED_SAMPLE_METHOD_RECORD;
         angular.element("#cmWarningDelete").modal('show');
     }
 
     deleteSelectedRecord() {
-        if(this.domain.currentSelectedRecord.tipDefault == 'T'){
+        if (this.domain.currentSelectedRecord.tipDefault == 'T') {
             this.warningMessage = this.getVariMessage('CANNOT_DELETE_A_TIP_DEFAULT_SAMPLE_METHOD');
             angular.element('#warningSampleMethod').modal("show");
             return;
         }
         let params = {
-            sampleMethod: {
+            "sampleMethod": {
                 ...this.domain.currentSelectedRecord,
                 samplForRiTrace: this.domain.currentSelectedRecord.samplForRiTrace ? 'T' : 'F',
                 samplForIpTrace: this.domain.currentSelectedRecord.samplForIpTrace ? 'T' : 'F',
             },
-            isNew: false,
-            isDeleting: true,
-            businessUnit: this.userData.businessUnit
+            "isNew":        false,
+            "isDeleting":   true,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.sampleMethodService.saveOrUpdateRecord(params).then(data => {
@@ -143,7 +141,7 @@ class SampleMethodController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentSampleMethodGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(record => !angular.equals(record, this.domain.currentSelectedRecord));
         if (this.domain.currentSampleMethodGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
@@ -220,7 +218,6 @@ class SampleMethodController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default SampleMethodController;

@@ -21,7 +21,7 @@ del /Q .\product\*
 
 echo %time%
 call node-sass --output-style compressed ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css
-call jspm bundle-sfx src/sm_client/bootstrap product/app.js --skip-source-maps
+call .\\node_modules\\.bin\\jspm bundle-sfx src/sm_client/bootstrap product/app.js --skip-source-maps --max_old_space_size=8192
 call .\\node_modules\\.bin\\gulp js --max_old_space_size=8192
 echo %time%
 
