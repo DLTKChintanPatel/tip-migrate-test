@@ -1,4 +1,4 @@
-// LINT_TAG AEF50647B410648E9160F6623C2C7C20C3E9CEAEA47ECE5AAF99CE4A150E6228
+// LINT_TAG 400F45EE0BBCA22C0808CB49EF32ABE7D0B3BFE1C4790180130718A6E4EB9398
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -24,6 +24,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smDomainData.smLine =  {};
         this.smAssociatedSubtiersGridData = [];
         this.gridCanEdit = false;
+        this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : 'N/A';
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -39,7 +40,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || !this.domain.currentSiteCode);
+        this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || !this.currentSiteCode);
         this.smAssociatedSubtiersgridCanEdit = !this.isSmAssocSubViewOnly;
 
         this.subtAdd = true;
@@ -170,7 +171,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         let associatedSubtiersRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.currentSiteCode
+            "siteCode":       this.currentSiteCode
         };
         this.smAssociatedSubtiersGridData = this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
@@ -257,7 +258,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             let SubtierSupplierDeleteDTO = {
                 "supplierNumber":   this.domain.currentSupplierNumber,
                 "businessUnit":     this.userData.businessUnit,
-                "siteCode":         this.domain.currentSiteCode,
+                "siteCode":         this.currentSiteCode,
                 "delSubtierNumber": delNum
             };
             // make call to delete the subtier relationship
@@ -301,7 +302,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             this.subtCancel = true;
             return;
         }
-        if ( !this.domain.currentSiteCode ) {
+        if ( !this.currentSiteCode ) {
             this.warningMessage = this.vari[0].SUBTIER_PRIMARY_SITE;
             angular.element('#warningMess').modal('show');
             dataGrid.cancelEditData();
@@ -321,7 +322,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         let SubtierSupplierAddDTO = {
             "supplierNumber":   this.domain.currentSupplierNumber,
             "businessUnit":     this.userData.businessUnit,
-            "siteCode":         this.domain.currentSiteCode,
+            "siteCode":         this.currentSiteCode,
             "newSubtierNumber": newNum
         };
         // call to create
@@ -380,7 +381,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     }
 
     checkPrerequisites() {
-        if (angular.isObject(this.domain.currentSiteCode)) {
+        if (angular.isObject(this.currentSiteCode)) {
             this.subtAdd = true;
             this.$state.go('error', { "data": "SITE_CODE not set" });
             angular.element('#warnMess').modal('show');
