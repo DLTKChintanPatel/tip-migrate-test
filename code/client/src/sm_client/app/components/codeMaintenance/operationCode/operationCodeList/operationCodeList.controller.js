@@ -1,4 +1,4 @@
-// LINT_TAG F016DFC678FD60C80AACABAE0C9F3DB0B73999773C088B60DD4A18DA11A8B38
+// LINT_TAG 4AEE7876A64CB0117B44026F5FC16F57E44EF59F87188BDB74E014711044AF2C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,7 +21,7 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridCanEdit = false;
         this.operationCodeListGridData = [];
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
