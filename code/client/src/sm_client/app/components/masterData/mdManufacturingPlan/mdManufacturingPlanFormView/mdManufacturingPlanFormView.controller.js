@@ -1,4 +1,4 @@
-// LINT_TAG CDE1EB67A0585615863B0760C9D2DD0E331370940899F268BBDB4B810C28893D
+// LINT_TAG 1238C920C46AFC824CB2C3EE124D7CBCF384BBC8A65BC3A007354C0C6F702031
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -69,7 +69,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     loadSummeryChanges() {
-        if (this.domain.currentSelectedRecord) {
+        if ( !this.objectIsEmpty(this.domain.currentSelectedRecord) && !!this.domain.currentSelectedRecord.businessUnit) {
             let params = {
                 "planNumber":   this.domain.currentSelectedRecord.planNumber,
                 "planRevision": this.domain.currentSelectedRecord.planRevision,
