@@ -1,4 +1,4 @@
-// LINT_TAG 87D4655ED62BA4DA7D2E14E33DEB628BBF7B39FADB191576D35F727160E263F3
+// LINT_TAG 100F928811370EE79196C4208173188B429CD23C15CFB07382CEB67F4CB57D55
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -130,7 +130,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isNew = false;
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.initializeDmTemplate();
-        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) || !!this.domain.currentSelectedOperationRecord.businessUnit) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
         }
     }
