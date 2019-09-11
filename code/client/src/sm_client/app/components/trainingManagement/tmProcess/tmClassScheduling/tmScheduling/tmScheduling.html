@@ -3,6 +3,9 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
+                <lable>{{vm.vari[0].NUMBER_REGISTERED}}</lable> <input type="number" ng-model="vm.numRegisted" readonly class="form-control" style="width: 60px;display: inline-block">
+                <lable>{{vm.vari[0].NUMBER_SCHEDULED}}</lable> <input type="number" ng-model="vm.numScheduled" readonly class="form-control" style="width: 60px;display: inline-block">
+                <button class="btn" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly()" ng-click="vm.openExpiredSkillSearchFormModal()">{{ vm.vari[0].EXPIRED_SKILLS_SEARCH}}</button>
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly()  " ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly() " ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.isScreenReadOnly() " ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -31,6 +34,9 @@
 
 <!-- Find -->
 <tipbinlocationfindform lang='vm.vari[0]' pagescope='vm'></tipbinlocationfindform>
+
+<!-- Find -->
+<tipexpiredskillsearchform lang='vm.vari[0]' pagescope='vm'></tipexpiredskillsearchform>
 
 
 <!-- Warning Modal -->
