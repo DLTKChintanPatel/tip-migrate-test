@@ -1,4 +1,4 @@
-// LINT_TAG E8243D1FA83CBCFBB9601C21011C1F349A05B2A111884B4E2C127482F48B99CE
+// LINT_TAG B6DD2C7A309F7234D2046DD740374522B4AF3B39C066954C61C35FB8EE163C50
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -763,6 +763,13 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
                 "caption":      lang.REVISION //MDA
+            },
+            {
+                "type":    'buttons',
+                "buttons": [ 'edit', 'save', 'cancel' ],
+                "name":    'myButtons',
+                "visible": false,
+                "caption": lang.BUTTONS
             }
         ];
         return columns;

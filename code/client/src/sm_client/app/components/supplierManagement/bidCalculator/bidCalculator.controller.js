@@ -1,4 +1,4 @@
-// LINT_TAG 895F628D2821E6ABECB1771EA783371FD3F0A48D8691F562B9C815FCB9670407
+// LINT_TAG 8A39D88C6E8848E225BC181DA796570CDECDA0C2EC83901CBD26544A34D33CA9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -84,9 +84,11 @@ class BidCalculatorController extends ComponentController {
                                 if (value.siteCode === ea.value) {
                                     e.row.data.costFactor = value.costFactor;
                                     e.row.data.rating = value.rating;
+                                    e.row.data.certified = value.certified;
 
                                     grid.cellValue(rowIndex, 'costFactor', value.costFactor);
                                     grid.cellValue(rowIndex, 'rating', value.rating);
+                                    grid.cellValue(rowIndex, 'certified', value.certified);
                                 }
                             });
                         }
@@ -122,27 +124,42 @@ class BidCalculatorController extends ComponentController {
                         .then(data => {
                             e.row.data.siteCodeList = data.siteRating;
                             grid.cellValue(rowIndex, 'supplierName', data.supplierName);
+                            grid.cellValue(rowIndex, 'siteCode', "");
                             grid.cellValue(rowIndex, 'ratingType', data.ratingType);
-                            if (e.row.data.siteCodeList && e.row.data.siteCodeList.length > 0) {
-                                e.editorElement.dxSelectBox({
-                                    "dataSource":     e.row.data.siteCodeList,
-                                    "value":          "",
-                                    // valueExpr: 'id',
-                                    "valueExpr":      'siteCode',
-                                    "displayExpr":    'siteCode',
-                                    "onValueChanged": function (ea) {
-                                        e.setValue(ea.value);
-                                        angular.forEach(e.row.data.siteCodeList, function (value, key) {
-                                            if (value.siteCode === ea.value) {
-                                                e.row.data.costFactor = value.costFactor;
-                                                e.row.data.rating = value.rating;
-                                                grid.cellValue(rowIndex, 'costFactor', value.costFactor);
-                                                grid.cellValue(rowIndex, 'rating', value.rating);
-                                            }
-                                        });
-                                    }
-                                });
-                            }
+                            setTimeout(() => {
+                                if (e.row.data.siteCodeList && e.row.data.siteCodeList.length > 1) {
+                                    e.editorElement.dxSelectBox({
+                                        "dataSource":     e.row.data.siteCodeList,
+                                        "value":          "",
+                                        // valueExpr: 'id',
+                                        "valueExpr":      'siteCode',
+                                        "displayExpr":    'siteCode',
+                                        "onValueChanged": function (ea) {
+                                            e.setValue(ea.value);
+                                            angular.forEach(e.row.data.siteCodeList, function (value, key) {
+                                                if (value.siteCode === ea.value) {
+                                                    e.row.data.costFactor = value.costFactor;
+                                                    e.row.data.rating = value.rating;
+                                                    grid.cellValue(rowIndex, 'costFactor', value.costFactor);
+                                                    grid.cellValue(rowIndex, 'rating', value.rating);
+                                                }
+                                            });
+                                        }
+                                    });
+                                }
+                                if (e.row.data.siteCodeList && e.row.data.siteCodeList.length == 1) {
+                                    grid.cellValue(rowIndex, 'costFactor', e.row.data.siteCodeList[0].costFactor);
+                                    grid.cellValue(rowIndex, 'rating', e.row.data.siteCodeList[0].rating);
+                                    e.editorElement.dxSelectBox({
+                                        "value":        "",
+                                        // valueExpr: 'id',
+                                        "valueExpr":    'siteCode',
+                                        "displayExpr":  'siteCode',
+                                        "allowEditing": false,
+                                        "cssClass":     'readonly'
+                                    });
+                                }
+                            }, 500);
                         });
                 };
             }
@@ -151,8 +168,8 @@ class BidCalculatorController extends ComponentController {
                     $log.info( 'onValueChanged', args );
                     e.row.data.bidPrice = args.value;
                     //calculate relative cost and adjusted cost
-                    e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
-                    e.row.data.adjustedCost = (e.row.data.costFactor * args.value).toFixed(2);
+                    // e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
+                    // e.row.data.adjustedCost = (e.row.data.costFactor * args.value).toFixed(2);
                 };
             }
         };
