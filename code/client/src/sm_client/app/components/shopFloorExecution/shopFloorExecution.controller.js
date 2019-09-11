@@ -1,4 +1,4 @@
-// LINT_TAG 17704B786BDD675A4055371AAE29E8BDD603C643B7DBF94FA7D69CC5BC87030F
+// LINT_TAG 2D11F4A3401F1A98DA31867A0BA881FE574F97D03C22C71BE3F6BA4FAD3C3560
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1250,6 +1250,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
+            "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),

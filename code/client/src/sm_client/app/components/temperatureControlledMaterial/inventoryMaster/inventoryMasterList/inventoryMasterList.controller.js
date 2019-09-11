@@ -1,4 +1,4 @@
-// LINT_TAG 9EA2E11B0DF3FD75DE91D1DC82F9707B5914DE5DC7F62278BD1BAB36220C208A
+// LINT_TAG CE629EB813B6499A64A608183B412187660C2DADD9F5B3EA37FAB8850B3A23F1
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -114,6 +114,8 @@ class InventoryMasterListController extends InventoryMasterController {
                 } else {
                     this.firstLoad = true;
                     self.domain.inventoryMasterListGridData = data.data.inventoryRecords;
+                    self.updateDateGridColumns(self);
+
                     self.mapSource = new DevExpress.data.DataSource({
                         "store":    self.domain.inventoryMasterListGridData ? self.domain.inventoryMasterListGridData : [],
                         "paginate": false
@@ -125,6 +127,27 @@ class InventoryMasterListController extends InventoryMasterController {
                     }
                 }
             });
+    }
+
+    updateDateGridColumns(self) {
+        var datagrid = getGridInstance(this.inventoryMasterListGridContainer);
+        var columnCount = datagrid.columnCount();
+        var dateFields = [];
+
+        for (var i = 0; i < columnCount; i++) {
+            var column = datagrid.columnOption(i);
+            if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
+                dateFields.push(column.dataField);
+            }
+        }
+
+        for (var j = 0; j < self.domain.inventoryMasterListGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
+                if (self.domain.inventoryMasterListGridData[j][dateFields[k]]) {
+                    self.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(self.domain.inventoryMasterListGridData[j][dateFields[k]]);
+                }
+            }
+        }
     }
 
     changeSelectedRow() {

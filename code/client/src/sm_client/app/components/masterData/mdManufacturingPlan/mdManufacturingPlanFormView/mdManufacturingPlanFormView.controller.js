@@ -1,4 +1,4 @@
-// LINT_TAG 1238C920C46AFC824CB2C3EE124D7CBCF384BBC8A65BC3A007354C0C6F702031
+// LINT_TAG 4755785D3ECE0B0D84FD37638C7491C599C15AE69C6DD6E706F224414A9A3AA3
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -80,6 +80,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.summeryChanges = data.summeryChanges;
+                    if (data.dateModified) {
+                        this.domain.currentSelectedRecord.dateModified =  this.dateToFrmtDateDetailedWithoutAmPm(data.dateModified);
+                    }
+                    this.domain.currentSelectedRecord.whoModified = data.revisedBy;
+                    this.domain.currentSelectedRecord.auditRevision = data.auditRevision;
                 }
             });
         }
@@ -380,13 +385,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             };
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+                    this.partInfoFromItemMaster(data.data.itemMaster, data.data.itemMasterExt);
                 }
             });
         }
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec, recExt) {
         this.domain.currentSelectedRecord.partDesc = rec.partDesc;
         this.domain.currentSelectedRecord.partRevision = rec.partRevision;
         this.domain.currentSelectedRecord.partPlanner = rec.partPlanner;
@@ -395,7 +400,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.domain.currentSelectedRecord.modelNumber = rec.modelNumber;
         this.domain.currentSelectedRecord.commRefNum = rec.commRefNum;
         this.domain.currentSelectedRecord.msdsNumber = rec.msdsNumber;
-        this.domain.currentSelectedRecord.planningApprovalType = rec.planningApprovalType;
+        this.domain.currentSelectedRecord.planningApprovalType = recExt.planningApprovalType;
     }
 }
 
