@@ -77,4 +77,59 @@
     </div>
 </div>
 
+<div class="modal" id="srCategoryPreview" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="text-align: center">
+                        {{vm.vari[0].CHANGING_CR_CATEGORY_WARNING}}
+                    </div>
+                </div>
+                <div class="row" ng-show="vm.activateBySiteCode">
+                    <div class="col-md-6">
+                        <!-- {{vm.vari[0].SITE_CODE}}: <span style="width: 400px; display: inline-block;">{{vm.previewQicData.siteCode}}</span>  -->
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.previewQicData.siteCode" readonly name="none" autocomplete="off">
+                    </div>
+                    <div class="col-md-6">
+                        <span style="white-space:nowrap; display:inline-block" class="pull-right">
+                            <button class="btn btn-default" ng-disabled="vm.canQicSitePrev()" ng-click="vm.firstQicSite()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn btn-default" ng-disabled="vm.canQicSitePrev()" ng-click="vm.prevQicSite()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                            <button class="btn btn-default" ng-disabled="vm.canQicSiteNext()" ng-click="vm.nextQicSite()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                            <button class="btn btn-default" ng-disabled="vm.canQicSiteNext()" ng-click="vm.lastQicSite()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <tipgrid 
+                            gridcontainer="vm.smQAContainer" 
+                            gridconfig="vm.smQAGridConfig" 
+                            results="vm.previewQicData.srQicRanks" 
+                            gridcanedit="false"
+                            stategenericname= "vm.smQAGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smQAContainer]" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>                
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3 col-md-3 col-xs-3">
+                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}">{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.previewTotalScore" ng-readonly="true" name="none" autocomplete="off">
+                    </div>
+                    <div class=" col-sm-3 col-md-3 col-xs-3">
+                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.previewTotalWeight" ng-readonly="true" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.updateSrCategoryCancel()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.updateSrCategory()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

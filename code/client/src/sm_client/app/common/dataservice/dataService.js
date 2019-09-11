@@ -1,4 +1,4 @@
-// LINT_TAG C3A9D2C0BE9D2BF5C4F08D824D75D3BACD7628FB47F2960FB6BC328F9F81B871
+// LINT_TAG 38A2DC2B433C78166F5C3ECBAFD113704F5ABECA3A773A2BE1A413B850F751F0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1877,6 +1877,10 @@ class DataService {
 
     getSrCategoryData(params) {
         return this.doPut('configuration/suppliercategory/get', params);
+    }
+
+    previewSrQICRanks(params) {
+        return this.doPut('sm/previewSrQICRanks', params);
     }
 
     getSrSetup(params) {
