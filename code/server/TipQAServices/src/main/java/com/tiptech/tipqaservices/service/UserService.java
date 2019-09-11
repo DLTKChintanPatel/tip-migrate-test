@@ -1094,7 +1094,9 @@ public class UserService {
                 req.getPlanNumber(),
                 req.getPlanRevision(),
                 req.getOperationCodeRevision());
-        if(operationRecord == null) {
+        if(operationRecord == null) { 
+            // If operation record is not found (by plan details) 
+            // then the operation must be a common operation whose plan details will be null
             operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
                 req.getOperationCodeRevision());
         }
