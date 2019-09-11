@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
+import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -74,6 +75,7 @@ import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdWithExpiredSkillRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
@@ -602,6 +604,12 @@ public class TrainingManagementService {
         return response;
     }
         
+    
+    public ExpiredSkillPersonnelIdResponseDTO getPersonnelIdWithExpiredSkill(PersonnelIdWithExpiredSkillRequestDTO request) throws SQLException {
+        ExpiredSkillPersonnelIdResponseDTO response = tmPersonnelDAO.getPersonnelIdsWithExpiredSkill(request.getBusinessUnit(), request.getSkillLevel(), request.getLookAheadDays());
+        return response;
+    }
+    
     public TmEscalationResponseDTO getTmEscalationList(TmEscalationRequestDTO request) {
         TmEscalationResponseDTO response = new TmEscalationResponseDTO();
         List<String> businessUnitList = new ArrayList(1);
