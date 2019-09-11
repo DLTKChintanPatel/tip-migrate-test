@@ -1,4 +1,4 @@
-// LINT_TAG 9A7AB76CE7AA4D3CC707729C052BF9D46C5098B738225942813DB3C26BDCF3E1
+// LINT_TAG 24D0FA3D36D5FEAE135195CA49F58BF57DAAA1701B9CCBE2765129B1A5AA9CDD
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -178,7 +178,8 @@ public class OperationCodeService {
                                 request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                                 request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                                 request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
-                                if(isNull(request.getOperationRecord().getPlanRevision())){
+                                // If plan number is null then we do not need to add plan revision
+                                if(isNull(request.getOperationRecord().getPlanRevision()) && !isNull(request.getOperationRecord().getPlanNumber())){
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
@@ -201,7 +202,8 @@ public class OperationCodeService {
                             request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                             request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
-                            if(isNull(request.getOperationRecord().getPlanRevision())){
+                            // If plan number is null then we do not need to add plan revision
+                            if(isNull(request.getOperationRecord().getPlanRevision()) && request.getOperationRecord().getPlanNumber() != null){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                             }
                             operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null, request.getRequiredToolsList());

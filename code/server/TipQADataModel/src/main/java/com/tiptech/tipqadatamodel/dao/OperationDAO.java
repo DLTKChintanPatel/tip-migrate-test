@@ -1,4 +1,4 @@
-// LINT_TAG 530F8FFFF4D830B8337D998C5243489449B9929FE95C98F3E15464F6385D55F2
+// LINT_TAG 6A931EB57563847D48F82D4EDF3C126A9EAE6BAAF28A3A7D09A715F729C27845
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1086,6 +1086,16 @@ public class OperationDAO extends BaseDAO {
         return queryList(GOperationToSnDefect.class, conditions);
     }
     
+    public GOperation cloneOperationCodeForPlan(GOperation gOp, List<String> businessUnitList, 
+            Long planNumber, Long planRevision, String whoModified,
+            boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
+        GRouteOperationSteps operationStepMock = new GRouteOperationSteps();
+        operationStepMock.setOperationCode(gOp.getOperationCode());
+        operationStepMock.setPlanNumber(gOp.getPlanNumber());
+        operationStepMock.setPlanRevision(gOp.getPlanRevision());
+        return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList);
+    }
+    
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
             boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
@@ -1118,6 +1128,8 @@ public class OperationDAO extends BaseDAO {
         }
 
         Long oldOpPk = gOp.getGOperationPk();
+        // If the operation is common then no clone
+        // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
         if(!"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
             if(!isRequiredWithPlan){
                 GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
@@ -1216,9 +1228,11 @@ public class OperationDAO extends BaseDAO {
                 
                 if(captureList != null){
                     List<GUiCustomRecords> customRecords = captureList.get(i);
-                    for(GUiCustomRecords capture: customRecords) {
-                        capture.setModuleFk(gOp.getGOperationPk());
-                        session.save(capture);
+                    if(customRecords != null) {
+                        for(GUiCustomRecords capture: customRecords) {
+                            capture.setModuleFk(gOp.getGOperationPk());
+                            session.save(capture);
+                        }
                     }
                 }
             }

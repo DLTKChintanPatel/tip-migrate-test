@@ -1,4 +1,4 @@
-// LINT_TAG D290690B759842E90BFE0AC90620D7E3263794B2F82D3E43E2A51C5825F58EC7
+// LINT_TAG 61F31762AA3656A1C4EB48BBE0B9FD73509F3FAEFDC7E922376559A93B9B682
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -416,17 +416,19 @@ public class ManufacturingPlanService {
         }
         
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
-        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
         plan.setAlternate(routeCode.getAlternate());
-        savePlanReq.setManufacturingPlan(plan);
-        String errMessage = manufacturingPlanValidationCheck(savePlanReq, businessUnitList);
-        if (!isNullorEmpty(errMessage)) {
-            response.setMessage(errMessage);
-            return response;
-        }
+//        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+//        savePlanReq.setManufacturingPlan(plan);
+//        savePlanReq.setPlanningApprovalType(plan.getPlanningApprovalType());
+//        String errMessage = manufacturingPlanValidationCheck(savePlanReq, businessUnitList);
+//        if (!isNullorEmpty(errMessage)) {
+//            response.setMessage(errMessage);
+//            return response;
+//        }
 
         List<GOperation> oldOperationList = new ArrayList<>();
         List<GOperation> operationList = new ArrayList<>();
+        List<List<GUiCustomRecords> > captureList = new ArrayList<>();
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteRev(),
@@ -454,49 +456,26 @@ public class ManufacturingPlanService {
             if(continueClone == false) {
                 continue;
             }
+            List<GUiCustomRecords> customRecords = new ArrayList<>();
+            GOperation gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
+                                    planNumber, planRevision, userInfo.getLoginId(),
+                                    true, saveObjectList, customRecords);
             
-            GOperation gOp = new GOperation();
-            GOperation gOperationCode = operationDAO.getOperation(step.getOperationCode(), planNumber, planRevision, businessUnitList);
-
-            if(gOperationCode != null){
-                BeanUtils.copyProperties(gOperationCode, gOp);
-            } 
-            else{
-                GOperation gOperationByPlan = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
-                if(gOperationByPlan != null){
-                    BeanUtils.copyProperties(gOperationByPlan, gOp);
-                }
-                else{
-                    List<GOperation> commonOperationCodes = operationDAO.getCommonOperationCodeList(null, businessUnitList);
-                    GOperation filteredOperationCode = commonOperationCodes.stream().filter(operation -> operation.getOperationCode().equals(step.getOperationCode())).findFirst().orElse(null);
-                     if(filteredOperationCode != null){
-                        GOperation gOperationCodeFromFiltered = operationDAO.getOperation(filteredOperationCode.getOperationCode(), filteredOperationCode.getPlanNumber(), filteredOperationCode.getPlanRevision(), businessUnitList);
-                        if(gOperationCodeFromFiltered != null){
-                            BeanUtils.copyProperties(gOperationCodeFromFiltered, gOp);
-                        }
-                    }
-                }
-            }
-            
-            if (!"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
+            if(gOp != null) {
                 GOperation oldOperation = new GOperation();
                 oldOperation.setOperationCode(step.getOperationCode());
                 oldOperation.setPlanNumber(step.getPlanNumber());
                 oldOperation.setPlanRevision(step.getPlanRevision());
                 oldOperation.setRevision(gOp.getRevision());
                 oldOperationList.add(oldOperation);
-                gOp.setRevision(gOp.getRevision() + 1);
-                gOp.setPlanNumber(planNumber);
-                gOp.setPlanRevision(req.getPlanRevision());
-                gOp.setPlanApprovalStatus("NEW");
-                gOp.setWhoModified(userInfo.getLoginId());
-                gOp.setDateModified(dateUtils.getCurrentDBDate());
-                
+
+                step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
                 step.setPlanNumber(gOp.getPlanNumber());
                 step.setPlanRevision(gOp.getPlanRevision());
 
                 operationList.add(gOp);
+                captureList.add(customRecords);
             }
         }
         routeCode.setPlanNumber(req.getPlanNumber());
@@ -521,7 +500,7 @@ public class ManufacturingPlanService {
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
         }
-        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, null);
+        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
@@ -1132,14 +1111,33 @@ public class ManufacturingPlanService {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
-        GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
-        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent, null);
+        // We can add an operation to plan only if it has no plan number
+        // But in request, the plan number is set and expect the operation code to be updated with this plan number
+        Long planNumber = operation.getPlanNumber();
+        Long planRevision = operation.getPlanRevision();
+        operation.setPlanRevision(null);
+        operation.setPlanNumber(null);
+        // plan approval status for updated operation code will be "NEW" since it will be part of plan
+        List<Object> saveObjectList = new ArrayList<>();
+        List<GUiCustomRecords> captureList = new ArrayList<>();
+        
+        // We will clone the operation code when add to plan as per discussion on 10 Sept 2019 (TQ-592)
+        operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList);
+        if(operation != null) {
+            List<GOperation> operationList = new ArrayList<>();
+            operationList.add(operation);
+            List<List<GUiCustomRecords> > saveCaptureList = new ArrayList<>();
+            saveCaptureList.add(captureList);
+            GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
+            saveObjectList.add(changeEvent);
+            operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, saveCaptureList);
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList, null);
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
         gManufacturingPlan.setWhoModified(userInfo.getLoginId());
         gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
         manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
-        response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
+            response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
+        }
         return response;
     }
     
