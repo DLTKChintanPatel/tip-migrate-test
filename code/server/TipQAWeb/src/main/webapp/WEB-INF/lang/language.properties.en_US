@@ -8337,4 +8337,5 @@ NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING = No records were 
 FIND_PERSONNEL_WITH_EXPIRED_SKILL = Find Personnel with %1% Skill already Expired or Expiring in %2% Days
 SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB = Skill Level must be entered in the Class tab before searching expired skills.
 LOOK_AHEAD_DAYS = Look Ahead Days
+
 LOWER_LEVEL = Lower Level
