@@ -37,11 +37,12 @@ class QueryBuildController extends PurchasingDetailController{
         this.queryBuildService.shipNext = false;
         this.queryBuildService.shipLast = false;    
         
-        if ( !this.queryBuildService.userCanEdit ) {
-            if ( this.userData.suppliers ) {
-                this.queryBuildService.getDefaultPurchaseData(this.userData);
-            }
-        }
+        // if ( !this.queryBuildService.userCanEdit ) {
+        //     if ( this.userData.suppliers ) {
+        //         this.queryBuildService.getDefaultPurchaseData(this.userData);
+        //     }
+        // }
+        this.supplierChanged();
     }
 
     setLanguageAfterInit() {

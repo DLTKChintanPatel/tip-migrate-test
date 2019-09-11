@@ -544,11 +544,11 @@ class LoginIdController extends ComponentController {
                 "businessUnit": self.userData.businessUnit
             };
 
-            self.loginIdService.getMemoText( loginIdCommentTextParams )
+            self.dataService.getMemo( loginIdCommentTextParams )
                 .then( data => {
                     self.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
-                    self.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
-                    self.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
+                    self.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
+                    self.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
                 } );
         }
     }
@@ -562,11 +562,11 @@ class LoginIdController extends ComponentController {
                 "businessUnit": self.userData.businessUnit
             };
 
-            self.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
+            self.dataService.getMemo(currentBusinessUnitCommentTextParams)
                 .then( data => {
                     self.domain.currentBusinessUnitDetail.commentTextUpdated = false;
-                    self.domain.currentBusinessUnitDetail.commentText = data.text;
-                    self.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
+                    self.domain.currentBusinessUnitDetail.commentText = data.data.text;
+                    self.domain.preserveCurrentBusinessUnitDetail.commentText = data.data.text;
                 } );
         }
     }

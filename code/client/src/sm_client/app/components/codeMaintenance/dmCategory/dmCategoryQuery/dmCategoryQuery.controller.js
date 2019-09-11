@@ -16,6 +16,7 @@ class DMCategoryQueryController extends DMCategoryController {
         this.domain = dmcategorydomain;
         this.$state = $state;
         let that = this;
+        this.domain.isActiveQuery = true;
 
         //Default Events
         $scope.$on('LANGUAGE_READY', function () {
