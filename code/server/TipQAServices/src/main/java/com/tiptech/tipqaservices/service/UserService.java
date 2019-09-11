@@ -1,4 +1,4 @@
-// LINT_TAG 604A31084CBDE8924EE11AD09E073F094A290AEFC75A436828EE6B917B08D99C
+// LINT_TAG 58D76E8B96A0B0ADE84EB95ACEAD9CA97A69BDB88F4801C99F471FE588F42C90
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1090,13 +1090,9 @@ public class UserService {
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        GOperation operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
-                req.getPlanNumber(),
-                req.getPlanRevision(),
-                req.getOperationCodeRevision());
-        if(operationRecord == null) { 
-            // If operation record is not found (by plan details) 
-            // then the operation must be a common operation whose plan details will be null
+        
+        GOperation operationRecord = operationDAO.getOperationByRev(businessUnitList, req.getgOperationPk(), req.getOperationCodeRevision());
+        if(operationRecord == null) {
             operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
                 req.getOperationCodeRevision());
         }
