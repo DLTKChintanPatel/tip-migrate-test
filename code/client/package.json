@@ -5,7 +5,7 @@
   "scripts": {
     "init": "npm install",
     "install": "jspm install",
-    "start": "node src/server/app.js",
+    "start": "jspm bundle-sfx src/sm_client/bootstrap product/app.js --skip-source-maps --max_old_space_size=8192",
     "test": "gulp test"
   },
   "dependencies": {
