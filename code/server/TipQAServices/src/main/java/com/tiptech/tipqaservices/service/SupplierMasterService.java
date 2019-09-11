@@ -1,4 +1,4 @@
-// LINT_TAG E5259C448B1884EE498228F5D559316E9A95351C11C213765CC667F1DAAAB6A0
+// LINT_TAG 8FCFEC4E5F59EFC62C1C1D23EDB6327F3D34F24B42C12EBA6AE66565750846F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -139,6 +140,9 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
+import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewDTO;
+import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
@@ -159,6 +163,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -320,7 +325,7 @@ public class SupplierMasterService {
     
     @Autowired
     SupplierRatingDAO supplierRatingDAO;
-    
+     
     private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
@@ -533,6 +538,10 @@ public class SupplierMasterService {
             if ( canSave ) {
                 isSuccess = gVendorDAO.updateSmRecord( smRecord );//
                 if ( isSuccess ) {
+                    //update category qic data
+                    if(!smRecord.getSrCategory().equals(originalSmRecord.getSrCategory())){
+                        updateCategoryUicRanks(smRecord, originalSmRecord);
+                    }
                     response.setSmRecord( smRecord );
                     //Create default site if supplier is managed by sites
                     if ( !request.isManageSupplierBySiteCode() && "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
@@ -545,6 +554,54 @@ public class SupplierMasterService {
         }
         response.setIsSuccess( isSuccess );
         return response;
+    }
+    
+    public void updateCategoryUicRanks(GVendor smRecord, GVendor originalSmRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            //get all vendor sites
+            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(smRecord.getBusinessUnit(), smRecord.getVNumber(), "A");
+            for(GVendorSites site : siteList){
+                //get current list
+                List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList( originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), site.getSiteCode(), smRecord.getVNumber() );
+                //get new possible list 
+                List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(smRecord.getSrCategory(), smRecord.getBusinessUnit());
+                for(SrQicWeights weights : qicWeights){ 
+                    SrQicRanks tmpRank = new SrQicRanks();
+                    //check if rank already exists to reuse
+                    for(SrQicRanks ranks : srQicRanksFromDb) {
+                        if(weights.getQicCode().equals(ranks.getQicCode())){
+                            //calculate new rank based on new weight and old score. we are matching users score
+                            ranks.setQicWeight(weights.getQicWeight());
+                            ranks.setScore(BigDecimal.valueOf((ranks.getRank()/ranks.getQicWeight())*100L));
+                            ranks.setSrCategory(smRecord.getSrCategory());
+                            tmpRank = ranks;
+                        }
+                    }
+                    //create new rank if old rank does not exist
+                    if(isNullorEmpty(tmpRank.getQicCode())){
+                        tmpRank = new SrQicRanks(smRecord.getVNumber(), weights.getQicCode(), weights.getQicWeight(), 100L, weights.getBusinessUnit(), weights.getSrCategory(), site.getSiteCode(), BigDecimal.valueOf(weights.getQicWeight()));
+                    }
+                    //save rank
+                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank());
+                }
+            }
+            //delete old ranks
+            qicRanksDAO.deleteQicPerSupplier(session, smRecord.getVNumber(), originalSmRecord.getSrCategory(), smRecord.getBusinessUnit());
+            
+            tx.commit();
+            session.close ();
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            if(tx != null) {
+                tx.rollback();
+                session.close();
+            }
+            throw e;
+        }
     }
 
     public SmCreateOrUpdateResponseDTO reactivateSupplier ( BaseSupplierRequestDTO request ) throws Exception {
@@ -1469,6 +1526,44 @@ public class SupplierMasterService {
             srQicListResponse.add( srQicRanksUpdate );
         }
         response.setSrQICRanksList( srQicListResponse );
+        return response;
+    }
+    
+    public SrQICRanksPreviewResponseDTO previewSrQICRanks (SrQICRanksPreviewRequestDTO req) {
+        SrQICRanksPreviewResponseDTO response = new SrQICRanksPreviewResponseDTO();
+        List<SrQICRanksPreviewDTO> previewList = new ArrayList<>();
+        GVendor vendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
+        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        if(!vendor.getSrCategory().equals(req.getSrCategory())){
+            response.setNewPreview(Boolean.TRUE);
+            //get all vendor sites
+            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(vendor.getBusinessUnit(), req.getSupplierNumber(), "A", bu.getActivateSupplierBySiteCode());
+            for(GVendorSites site : siteList){
+                //get current list
+                List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList( vendor.getSrCategory(), vendor.getBusinessUnit(), site.getSiteCode(), req.getSupplierNumber() );
+                //get new possible list 
+                List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(req.getSrCategory(), req.getBusinessUnit());
+                SrQICRanksPreviewDTO preview = new SrQICRanksPreviewDTO(site.getSiteCode());
+                for(SrQicWeights weights : qicWeights){ 
+                    SrQicRanks tmpRank = new SrQicRanks();
+                    for(SrQicRanks ranks : srQicRanksFromDb) {
+                        if(weights.getQicCode().equals(ranks.getQicCode())){
+                            //calculate new rank based on new weight and old score. we are matching users score
+                            ranks.setQicWeight(weights.getQicWeight());
+                            ranks.setScore(BigDecimal.valueOf((double)((double)ranks.getRank()/100L)*ranks.getQicWeight()));
+                            ranks.setSrCategory(req.getSrCategory());
+                            tmpRank = ranks;
+                        }
+                    }
+                    if(isNullorEmpty(tmpRank.getQicCode())){
+                        tmpRank = new SrQicRanks(req.getSupplierNumber(), weights.getQicCode(), weights.getQicWeight(), 100L, weights.getBusinessUnit(), weights.getSrCategory(), site.getSiteCode(), BigDecimal.valueOf(weights.getQicWeight()));
+                    }
+                    preview.addSrQicRanks(tmpRank);
+                }
+                previewList.add(preview);
+            }
+        }
+        response.setSrQICRanksList(previewList);
         return response;
     }
 

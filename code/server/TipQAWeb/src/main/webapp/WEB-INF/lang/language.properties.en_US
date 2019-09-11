@@ -8329,3 +8329,5 @@ SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delet
 ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
 
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
+
+CHANGING_CR_CATEGORY_WARNING = Changing the Supplier Category will add new Qualitative Indicators that did not previosuly exist and remove any that are not in the new Supplier Category.  Do you wish to Continue?
