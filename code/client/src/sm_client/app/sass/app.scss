@@ -4627,3 +4627,15 @@ div.camera-modal > div.modal-dialog {
 .selectedAgent a {
     color: black !important;
 }
+
+.cell-findform-edit {
+  margin: -0.5em -0.5em -0.5em -0.5em;
+  padding: 12px 17px 10px 10px;
+  display: inline-block;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cell-findform-editbox {
+  display: inline-block;
+}
