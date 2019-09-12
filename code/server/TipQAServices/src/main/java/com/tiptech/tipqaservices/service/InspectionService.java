@@ -3028,7 +3028,8 @@ public class InspectionService {
         
         dto.setSampleSize(sampleSize.longValue());
         
-        response.setIpCrit( generateRequiredMeasurementRows( dto, serials, ipRec.getIpsn() ) );
+        List<InspectionSaveCritDTO> list = generateRequiredMeasurementRows( dto, serials, ipRec.getIpsn() );
+        response.setIpCrit( list );
         return response;
     }
     
