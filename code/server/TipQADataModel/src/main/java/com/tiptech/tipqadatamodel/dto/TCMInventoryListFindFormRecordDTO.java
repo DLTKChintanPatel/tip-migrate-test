@@ -1,4 +1,4 @@
-// LINT_TAG E4F1B060E73AAE8E9C513657BB0FFBC6FC059E6A98690749E87A5DAAB4C7A6E0
+// LINT_TAG 2225DA23CCAE9D0B0A0631CB9A4F53CF89904F6A37195F0F0139FF74DF8154AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,9 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfInventory;
-
+    private String workOrder;
+    private String receiverNumber;
+    
     public TCMInventoryListFindFormRecordDTO() {
     }
 
@@ -36,6 +38,22 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
         this.dateOfInventory = dateOfInventory;
     }
 
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+    
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
     }
