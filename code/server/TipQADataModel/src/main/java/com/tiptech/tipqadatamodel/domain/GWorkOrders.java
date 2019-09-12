@@ -1,4 +1,4 @@
-// LINT_TAG 78EB58236784F744B440D1174E265A43B469BAE5328F552163647698603B33BC
+// LINT_TAG E78C393EC35AB6DA22FC3869205A80BBD59AB6ADCF54657961E4DA6454E0419D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,6 +98,7 @@ public class GWorkOrders  extends DomainBase {
     @Getter
     @Setter
     private String planApprovalStatus;
+    private String completionSubinventory;
 
     public GWorkOrders() {
         super();
@@ -118,7 +119,7 @@ public class GWorkOrders  extends DomainBase {
         this.routeReleased = routeReleased;
         this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
-    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String mrpRouteRev, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse) {
+    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String mrpRouteRev, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
        this.GWorkOrdersPk = GWorkOrdersPk;
        this.workOrder = workOrder;
        this.partNumber = partNumber;
@@ -170,6 +171,7 @@ public class GWorkOrders  extends DomainBase {
        this.factoryCode = factoryCode;
        this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
        this.warehouse = warehouse;
+       this.completionSubinventory = completionSubinventory;
     }
    
     public long getGWorkOrdersPk() {
@@ -530,9 +532,13 @@ public class GWorkOrders  extends DomainBase {
         this.warehouse = warehouse;
     }
 
+    public String getCompletionSubinventory() {
+        return completionSubinventory;
+    }
 
-
-
+    public void setCompletionSubinventory(String completionSubinventory) {
+        this.completionSubinventory = completionSubinventory;
+    }
 }
 
 

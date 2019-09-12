@@ -1,4 +1,4 @@
-// LINT_TAG C583BE6942DA46CE10E6A033E2F1E7D2BE9A2EF2C72258EF5C4AE2D6282CF50D
+// LINT_TAG E11C32086F7C344566553CFA3B3F20B35EE1172DFC730868AFF00FBD8FE1BEC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.QAToOracleOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -72,6 +73,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private GHostTransDeliverDAO gHostTransDeliverDAO;
+
+    @Autowired
+    private GWorkOrderDAO gWorkOrderDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -745,8 +749,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public void addSqlValue(StringBuilder sql, Object value, Boolean comma) {
         if (notNull(value)) {
             if (value.getClass().getSimpleName().contains("String")) {
-                sql.append(" '" + value + "'");
-            } else {
+                sql.append(" '" + value + "' ");
+            } else if (value.getClass().getSimpleName().contains("Timestamp")) {
+                sql.append(" TIMESTAMP '" + value + "' ");
+            }
+            else {
                 sql.append(" " + value + " ");
             }
         } else {
@@ -2244,6 +2251,127 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } finally {
             if (session != null) {
                 session.close();
+            }
+        }
+        return response;
+    }
+
+    public Long getNextSequenceFromWipInterface(Session sessionOra, long logId, List<AgentLogDTO> logs) throws Exception {
+        Long response = null;
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT WIP.WIP_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
+            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
+            response = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in operationOut: " + e.getMessage(), logs);
+        }
+        return response;
+    }
+
+    public Long insertIntoWipMoveTransInterface(Session sessionOra, GHostTrans record,
+                                                   long logId, List<AgentLogDTO> logs) throws Exception {
+        Long response = null;
+        try {
+            Long nextSequence = getNextSequenceFromWipInterface(sessionOra, logId, logs);
+
+            boolean notNullFlag = false;
+            Long transQty = 0L;
+            if (notNull(record.getQtyAccepted())) {transQty += record.getQtyAccepted().longValue(); notNullFlag = true;}
+            if (notNull(record.getQtyRejected())) {transQty += record.getQtyRejected().longValue(); notNullFlag = true;}
+            if (notNull(record.getQtyScrap())) {transQty += record.getQtyScrap().longValue(); notNullFlag = true;}
+            if (notNullFlag == false) {transQty = null;}
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" INSERT INTO WIP.WIP_MOVE_TXN_INTERFACE ( ");
+            sql.append(" TRANSACTION_ID, CREATED_BY_NAME, LAST_UPDATE_DATE, LAST_UPDATED_BY_NAME, CREATION_DATE, PROCESS_PHASE, ");
+            sql.append(" PROCESS_STATUS, ORGANIZATION_CODE, WIP_ENTITY_NAME, TRANSACTION_DATE, TRANSACTION_QUANTITY, ");
+            sql.append(" TRANSACTION_UOM, TRANSACTION_TYPE, FM_OPERATION_SEQ_NUM, FM_INTRAOPERATION_STEP_TYPE ) ");
+            sql.append(" VALUES ( ");
+            addSqlValue(sql, nextSequence, true);
+            sql.append(" 'TIPQA', SYSDATE, -1, ");
+            addSqlValue(sql, record.getDateCompleted(), true);
+            sql.append(" 1, 1, ");
+            addSqlValue(sql, record.getWarehouse(), true);
+            addSqlValue(sql, record.getQaOrderNumber(), true);
+            addSqlValue(sql, record.getDateCompleted(), true);
+            addSqlValue(sql, transQty, true);
+            addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
+            sql.append(" 1, ");
+            addSqlValue(sql, record.getStepOrder(), true);
+            sql.append(" 1 ");
+            sql.append(" ) ");
+
+            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
+            sqlQuery.executeUpdate();
+
+            response = nextSequence;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in operationOut: " + e.getMessage(), logs);
+        }
+        return response;
+    }
+
+    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        Session sessionOra = null;
+        Session session = null;
+        Transaction txOra = null;
+        Transaction tx = null;
+        try {
+            sessionOra = sessionFactoryORA.openSession();
+            session = sessionFactory.openSession();
+            txOra = sessionOra.beginTransaction();
+            tx = session.beginTransaction();
+            List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
+            for (GHostTrans record: gHostTrans) {
+                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs);
+
+                record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
+                gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+
+                if (notNull(interfaceTransId)) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Processed SFE Operation Completion Record: Interface Transaction ID " + interfaceTransId
+                    + " for Work Order " + record.getHostOrderNumber() + " Step Order " + record.getStepOrder(), logs);
+                } else {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "SFE Operation Completion Record Failed: Interface Transaction ID " + interfaceTransId
+                    + " for Work Order " + record.getHostOrderNumber() + " Step Order " + record.getStepOrder(), logs);
+                }
+            }
+
+            gHostTrans = getGHostTransRecords("WO", "R", logId, logs);
+            for (GHostTrans record: gHostTrans) {
+                GWorkOrders gWorkOrders = gWorkOrderDAO.getWorkOrder(record.getQaOrderNumber(), record.getBusinessUnit());
+
+                if ((notNull(gWorkOrders) && notNull(gWorkOrders.getCompletionSubinventory())) == false) {
+                    record.setTranstat("E");
+                    gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+                }
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in operationOut: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed operationOut");
+
+            if (txOra != null) {
+                txOra.commit();
+            }
+            if (tx != null) {
+                tx.commit();
+            }
+            if (session != null) {
+                session.close();
+            }
+            if (sessionOra != null) {
+                sessionOra.close();
             }
         }
         return response;

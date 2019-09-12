@@ -226,5 +226,9 @@
         <property name="planApprovalStatus" type="string">
             <column length="8" name="PLAN_APPROVAL_STATUS" not-null="true"/>
         </property>
+        <property name="completionSubinventory" type="string">
+            <column name="COMPLETION_SUBINVENTORY" length="10" not-null="false">
+            </column>
+        </property>
     </class>
 </hibernate-mapping>
