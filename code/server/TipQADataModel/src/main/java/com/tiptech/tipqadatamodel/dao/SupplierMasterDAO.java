@@ -1,4 +1,4 @@
-// LINT_TAG C45241511D0906F1817DEC731CFBC05FB75F36ED51731136626AE8FB96037B70
+// LINT_TAG B8271B8EA6AFF9D5381E1E53906F1F8C025A598D1F03DB268B511E13301CFE5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,6 +366,33 @@ public class SupplierMasterDAO {
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("VNumber"), vNumber));
         predicates.add(builder.equal(root.get("RStatus"), rStatus));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("siteCode")));
+
+        List<GVendorSites> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+    
+    public List<GVendorSites> getSiteDetailsList(String businessUnit, String vNumber, String rStatus, String manageBySite) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSiteDetailsList(session, businessUnit, vNumber, rStatus, manageBySite);
+    }
+    
+    public List<GVendorSites> getSiteDetailsList(Session session, String businessUnit, String vNumber, String rStatus, String manageBySite) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GVendorSites> criteria = builder.createQuery(GVendorSites.class);
+        Root<GVendorSites> root = criteria.from(GVendorSites.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("VNumber"), vNumber));
+        predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        if(!isNullorEmpty(manageBySite) && "F".equals(manageBySite)){
+            predicates.add(builder.equal(root.get("siteCode"), "N/A"));
+        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
