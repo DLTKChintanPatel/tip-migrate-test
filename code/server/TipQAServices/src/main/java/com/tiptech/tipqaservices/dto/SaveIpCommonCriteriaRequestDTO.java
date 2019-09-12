@@ -1,4 +1,4 @@
-// LINT_TAG 34EE7B8DD2E1E4DF14A048156C4AD8ADB54453B0E13A44A1F14A084F95AEB25D
+// LINT_TAG 1990C7E51BF7642150577CFF3AF2DC398686DE1FB970F7A0CE64706CB68B668E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseDTO {
     private boolean isUpdating;
     private List<String> userAcceptedWarnings;
     private List<IpCritRequiredTools> requiredToolsList;
+    private CustomElementCreateRequestDTO customElement;
 
     public IpCommCritWithText getCritRecord () {
         return critRecord;
@@ -69,6 +70,14 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseDTO {
 
     public void setRequiredToolsList(List<IpCritRequiredTools> requiredToolsList) {
         this.requiredToolsList = requiredToolsList;
+    }
+    
+       public void setCustomElement(CustomElementCreateRequestDTO customElement) {
+        this.customElement = customElement;
+    }
+
+    public CustomElementCreateRequestDTO getCustomElement() {
+        return customElement;
     }
 
 }

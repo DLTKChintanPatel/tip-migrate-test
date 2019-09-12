@@ -1,4 +1,4 @@
-// LINT_TAG 85059AADF67D1011595FC029D7CF61E60A626B44F0C8E1A9E26C517969927CFE
+// LINT_TAG D348A9433A473943996383D4A8A4A63C0DD9401F5A0CC865B5D29D746B139F69
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -716,7 +716,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
-    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request){
+    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request)throws Throwable{
         SaveIpCommonCriteriaRequestDTO response = null;
         try {
             if ( request != null && request.validate() ) {
