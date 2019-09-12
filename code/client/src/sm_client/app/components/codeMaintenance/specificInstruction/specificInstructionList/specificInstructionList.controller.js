@@ -1,4 +1,4 @@
-// LINT_TAG 64BDEB791DD52C5634868319C0CA1C48B5835E78B0BA1E8929A86679D9A28012
+// LINT_TAG 7C4D1B41D9D40429820433588A69F3E8F55C72FF2FA01904B8085F9F3E68672C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -13,7 +13,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+        this.domain.createNewDisable = true;// !this.canCreateSpecificInstruction();
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -210,7 +210,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             const data = e.selectedRowsData[0];
             this.domain.currentSelectedSpecificInstructionRecord = data;
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(data);
-            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+            this.domain.createNewDisable = true;//!this.canCreateSpecificInstruction();
             this.domain.deleteDisable = true; // no functionality was implemented in this screen to delete a row
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
