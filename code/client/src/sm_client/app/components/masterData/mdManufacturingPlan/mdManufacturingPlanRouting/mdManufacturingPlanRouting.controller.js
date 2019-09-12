@@ -1,4 +1,4 @@
-// LINT_TAG E58F05A8B2AFAD665D9BFEE34AB9DDAB302F8B96BD2AA82DCCEA5FBD48924641
+// LINT_TAG 5FF48BD187C2769958EB1282D6F791975287B1893AC37FED3D2A3A8A27A75E5E
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -518,7 +518,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     findRouting() {
         angular.element("#routeCodeQuery").modal('show');
         this.fromCopyPlan = false;
-        openRouteCodeFindForm(this, false, false);
+        openRouteCodeFindForm(this, false, false, this.domain.currentSelectedRecord.planNumber);
     }
 
     copyPlanClick() {
