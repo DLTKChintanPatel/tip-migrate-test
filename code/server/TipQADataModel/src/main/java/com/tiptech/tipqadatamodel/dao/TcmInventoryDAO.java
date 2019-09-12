@@ -1,4 +1,4 @@
-// LINT_TAG C922A1D86F97BE4EB0275C90AFF89BE58FBFA9B9DDB6DD64A0E79C493A2AFF6C
+// LINT_TAG CA8FDD7D77998F850ACA75F6BEA62D86E96144164F404843D24DD750AD60C7A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -562,7 +562,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
         sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
-        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
         sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
         sql.append("       ON (TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS ");
         sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
