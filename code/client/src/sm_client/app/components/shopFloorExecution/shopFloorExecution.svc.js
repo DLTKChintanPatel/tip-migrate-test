@@ -1,4 +1,4 @@
-// LINT_TAG 5492C650544B71BB290C9ECFB0DC8E41A87CE557DB322328F7C7601F1950BF42
+// LINT_TAG E7BFA0064BB698F9A4D8CFD645E01AA7E32CBDBA51D566DBB6F719BD6D40150
 'use strict';
 import $log from 'hlog';
 
@@ -427,13 +427,7 @@ class ShopFloorExecutionService {
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang.SHELF_LIFE_EXPIRATION,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeExpiration;
-                    if (options.data.traceByShelfLife === 'T') {
-                        container.css('background-color', '#3693F8');
-                    }
-                }
+                "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
@@ -766,6 +760,31 @@ class ShopFloorExecutionService {
 
     checkForTimeLapseWarning(params) {
         return this.dataService.getTimeLapseWarningData(params).then(result => result.data);
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+    dateToFrmtDateDetailedWithoutAmPm(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory(dataService) {
