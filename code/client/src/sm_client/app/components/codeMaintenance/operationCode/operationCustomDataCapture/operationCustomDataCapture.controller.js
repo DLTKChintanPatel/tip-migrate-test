@@ -1,4 +1,4 @@
-// LINT_TAG C3D0829E1E5AD7E9EBAC7A200139B15978EA9BD0A2682EDD3A464D6142BA69ED
+// LINT_TAG 6CD3C02B1D328B7F3EFA3894887E72AD4618FB90BD824436275767D7C385FC95
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,6 +21,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dateModified = "";
         this.whoModified = "";
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
+        this.viewPieceGrid = false;
         this.customRecordRev = "";
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -28,6 +29,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.screenIsViewOnly = false;
             self.initializeVariables();
+            self.viewPieceGrid = false;
             self.loadElements();
         } );
         $scope.$on( 'SAVE_DATA', function () {
@@ -36,6 +38,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'CANCEL_DATA', function () {
             self.cancelChanges();
         } );
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (!self.domain.saveDataDisable) {
+                event.preventDefault();
+                this.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+            }
+        });
         super.activate();
         this.initializeVariables();
         this.screenIsViewOnly = false;
@@ -95,6 +104,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             } );
             this.saveConfiguration();
         }
+        let kparams = {
+            "moduleFk":   this.operationRecord.goperationPk,
+            "moduleRev":  this.operationRecord.revision,
+            "moduleName": "SN",
+        };
+        this.dataService.clearCustomElementIdCacheEntry(kparams);
     }
 
     openModalForPieceLevelElements(elementId) {
@@ -110,7 +125,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
         this.customDataCaptureView = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            $log.info("params: ", params);
             this.operationCustomDataCaptureService.getAllCustomElements(params).then(data => {
+                $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -140,6 +157,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }, 250);
                 }
             });
+        } else {
+            this.viewPieceGrid = false;
         }
         this.initUISortingOptions();
     }
@@ -192,6 +211,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 columns.push(column);
             }
         }
+        this.viewPieceGrid = columns.length > 1 ? true : false;
         return columns;
     }
 
@@ -278,7 +298,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED },
             { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
         ],
-        this.selectedElementType = { "id": 'input', "name": 'Text Field' }; //This sets the default value of the select in the ui
+        this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
     }
 
     clickPlus () {
@@ -339,8 +359,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
-    dataSegmentFindFormGridClickOK (selectedRow) {
-        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+    dataSegmentFindFormGridClickOK (selectedRows) {
+        let selectedElements = selectedRows.length > 0 ? selectedRows : null;
         if ( selectedElements ) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
@@ -358,16 +378,23 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     } else {
                         newElementToAdd.isRequired = 'T';
                     }
-                    
                     this.prepareElementToDisplay( newElementToAdd );
                     this.customDataCaptureView.push( newElementToAdd );
-                    //Update the Piece Level grid
-                    let updatedColumns = this.generateColumnsFromElements();
-                    let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                    dataGrid.option("columns", updatedColumns);
-                    this.dataModified();
                 }
             }
+            //Update the Piece Level grid
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+            // let updatedColumns = this.generateColumnsFromElements();
+            // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            // if (!dataGrid) {
+            //     // TODO
+            //     this.loadPieceLevelDataCaptureGrid();
+            //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            // }
+            // dataGrid.option("columns", updatedColumns);
+
+            this.dataModified();
         }
     }
 
@@ -495,6 +522,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }
                 }
             }
+            this.$timeout( () => { }, 0); // sync only
         } );
     }
 

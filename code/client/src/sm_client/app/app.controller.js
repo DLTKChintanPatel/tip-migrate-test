@@ -1,4 +1,4 @@
-// LINT_TAG 5CF9BCF4B178FA65168672F595F387D2F3AF6BD056CEB2C3F2DDA3DB86AB69BB
+// LINT_TAG BC711B4EEC2A0B457492ECA55F0D1C2370C851ACE16E1E09BFC84F965C43E99D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4377,7 +4377,7 @@ class AppController extends ComponentController {
                 //this.submitLANG();
                 //this.vari = this.dataService.returnLanguage();
             } else {
-                //transefer state return because no data is setup yet
+            //transefer state return because no data is setup yet
                 return;
             }
         } else {
