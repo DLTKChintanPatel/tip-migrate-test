@@ -420,8 +420,11 @@ class AppController extends ComponentController {
         this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
             gridConfig.onContentReady = (e) => {
-                $log.info('onContentReady', e);
-                e.component.refresh();
+                if (document.getElementById("submitBU").disabled == true) {
+                    $log.info('onContentReady', e);
+                    e.component.refresh();
+                    e.component.repaint();
+                }
             };
             var customGridConfig = {
                 "dataSource": {
