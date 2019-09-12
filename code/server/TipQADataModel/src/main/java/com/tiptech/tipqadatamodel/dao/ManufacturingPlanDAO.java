@@ -1,4 +1,4 @@
-// LINT_TAG 5D1A5A1878D22D3E1F2340717E800DE29616EC7A524CDF16F9B044C7C5DFDBAB
+// LINT_TAG F101FA5CF7BD5583227D337289711393CA16AF418F3DAC39D3A81CD25E26CA51
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -747,28 +747,37 @@ public class ManufacturingPlanDAO extends BaseDAO{
          if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-         
         GManufacturingPlan response = new GManufacturingPlan();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRivision));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        GManufacturingPlan gManufacturingPlan = querySingle(GManufacturingPlan.class, conditions, session);
-        long auditRivision = gManufacturingPlan.getAuditRevision();
-
+        Transaction tx = null;
         try {
-            gManufacturingPlan.setPlanApprovalStatus("WAITING");
-            gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
-            gManufacturingPlan.setWhoModified(loginId);            
-            gManufacturingPlan.setAuditRevision(auditRivision + 1);
-            GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
-            BeanUtils.copyProperties(gManufacturingPlan, hist);
-            session.saveOrUpdate(gManufacturingPlan);
-            session.saveOrUpdate(hist);
-            response = querySingle(GManufacturingPlan.class, conditions, session);
-            
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRivision));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            GManufacturingPlan gManufacturingPlan = querySingle(GManufacturingPlan.class, conditions, session);
+            long auditRivision = gManufacturingPlan.getAuditRevision();
+            try {
+                gManufacturingPlan.setPlanApprovalStatus("WAITING");
+                gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+                gManufacturingPlan.setWhoModified(loginId);            
+                gManufacturingPlan.setAuditRevision(auditRivision + 1);
+                GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+                BeanUtils.copyProperties(gManufacturingPlan, hist);
+                session.saveOrUpdate(gManufacturingPlan);
+                session.saveOrUpdate(hist);
+                response = querySingle(GManufacturingPlan.class, conditions, session);
+
+            } catch (Exception e) {
+               throw e;
+            }
+            tx.commit();
         } catch (Exception e) {
-           throw e;
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            throw e;
         }
 
         return response;

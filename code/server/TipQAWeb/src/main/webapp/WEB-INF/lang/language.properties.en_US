@@ -9079,3 +9079,5 @@ REPROCESS_LINE_ITEM = Reprocess Line Item
 
 TCM_PARAMETERS = TCM Parameters
 SDS_NUMBER = SDS Number
+
+SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING = Setting this Plan to be Ready for Approval will also set any associated records to be Ready for Approval as well. Do you wish to continue?
