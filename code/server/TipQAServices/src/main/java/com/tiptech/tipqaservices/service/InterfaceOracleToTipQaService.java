@@ -101,4 +101,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
         return interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
     }
+
+    @Override
+    Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return  interfaceOracleToTipQaDAO.processAgentInventory(agentInfo, logId);
+    }
 }

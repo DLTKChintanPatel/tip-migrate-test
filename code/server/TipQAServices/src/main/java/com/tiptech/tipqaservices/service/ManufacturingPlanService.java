@@ -1,4 +1,4 @@
-// LINT_TAG BF6602509F2C53D899347C32E80C26EBDA9D9E2FA0D1705FFC1522CFFA42AC48
+// LINT_TAG D290690B759842E90BFE0AC90620D7E3263794B2F82D3E43E2A51C5825F58EC7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -396,6 +396,7 @@ public class ManufacturingPlanService {
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList);
+        operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
@@ -525,6 +526,11 @@ public class ManufacturingPlanService {
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
+        gManufacturingPlan.setWhoModified(userInfo.getLoginId());
+        gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+        manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
         return response;
     }
 
@@ -637,6 +643,7 @@ public class ManufacturingPlanService {
         }
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
+        operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
@@ -801,9 +808,11 @@ public class ManufacturingPlanService {
                             PropertyHelper.copyProperties(itemMaster, itemMasterExt);
                         }
                     }
-                    itemMasterExt.setManufacturingPlanRequired("T");
-                    itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
-                    additionalObjectsToSave.add(itemMasterExt);
+                    if(!isNullorEmpty(request.getPlanningApprovalType()) || itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
+                        itemMasterExt.setManufacturingPlanRequired("T");
+                        itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
+                        additionalObjectsToSave.add(itemMasterExt);
+                    }
                     manufacturinPlan.setPlanningApprovalType(itemMasterExt.getPlanningApprovalType());
       
                     
@@ -882,7 +891,11 @@ public class ManufacturingPlanService {
         }
         
         if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {
-            errorMessage = "MANUFACTURING_PLAN_REQUIRED";
+            GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(manufacturingPlan.getPartNumber(), businessUnitList);
+            
+            if(itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
+                errorMessage = "MANUFACTURING_PLAN_REQUIRED";
+            }
         }
         
         return errorMessage;
@@ -1121,6 +1134,11 @@ public class ManufacturingPlanService {
         GOperation operation = request.getOperation();
         GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
         operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent, null);
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList, null);
+        gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
+        gManufacturingPlan.setWhoModified(userInfo.getLoginId());
+        gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+        manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
@@ -1202,6 +1220,10 @@ public class ManufacturingPlanService {
         GetSummeryChagesForPlanResponseDTO response = new GetSummeryChagesForPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
+        GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        response.setDateModified(gManufacturingPlan.getDateModified());
+        response.setAuditRevision(gManufacturingPlan.getAuditRevision());
+        response.setRevisedBy(gManufacturingPlan.getWhoModified());
         return response;
     }
     

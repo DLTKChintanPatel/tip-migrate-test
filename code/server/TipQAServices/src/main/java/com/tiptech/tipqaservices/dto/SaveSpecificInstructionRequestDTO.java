@@ -1,3 +1,4 @@
+// LINT_TAG E4FEBDD2A7436B9D8C4B2349A35082057F412FCDEFE231BDCFD32BC8203C91DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 
 public class SaveSpecificInstructionRequestDTO {
     private boolean isSpecificInstructionDetailUpdated;
+    private boolean isFromManufacturingPlan;
     private boolean isSpecificInstructionCommentUpdated;
     private String specificInstructionCommentText;
     private SnSpecInstructions snSpecificInstruction;
@@ -44,5 +46,13 @@ public class SaveSpecificInstructionRequestDTO {
 
     public String getSpecificInstructionCommentText() {
         return specificInstructionCommentText;
+    }
+
+    public boolean isIsFromManufacturingPlan() {
+        return isFromManufacturingPlan;
+    }
+    
+    public void setIsFromManufacturingPlan(boolean isFromManufacturingPlan) {
+        this.isFromManufacturingPlan = isFromManufacturingPlan;
     }
 }

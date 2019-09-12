@@ -1946,7 +1946,7 @@ public class BusinessUnitHelperDAO {
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
-            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder"};
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
