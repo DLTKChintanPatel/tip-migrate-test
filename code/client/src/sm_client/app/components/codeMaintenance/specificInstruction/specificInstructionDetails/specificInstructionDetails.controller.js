@@ -1,4 +1,4 @@
-// LINT_TAG CBB873B7C982BA2A8909719A53CFA4246CB498BE9AEACF65A6765874B5D0206
+// LINT_TAG 9B808530FA6B3D9768E2AAB506AD299703FADD00217255E7654646B8247D4FE3
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -210,6 +210,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType
                 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V"
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
+                || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan)
                 || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
@@ -542,7 +543,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
-                this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );
+                this.$state.go( this.urlNavigateToList );
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {

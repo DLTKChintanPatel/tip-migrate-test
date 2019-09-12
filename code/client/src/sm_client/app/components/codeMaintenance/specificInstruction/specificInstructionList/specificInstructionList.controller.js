@@ -1,4 +1,4 @@
-// LINT_TAG 300AC43BE77028A951204DD3887B045EDED37DA5F963BC6F32C7FEB8D2711E97
+// LINT_TAG 64BDEB791DD52C5634868319C0CA1C48B5835E78B0BA1E8929A86679D9A28012
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -13,7 +13,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -207,10 +207,13 @@ class SpecificInstructionListController extends SpecificInstructionController {
             //     this.domain.auditTrailDisable = true;
             //     this.specificInstructionListGridCanEdit = false;
             // } else {
+            const data = e.selectedRowsData[0];
+            this.domain.currentSelectedSpecificInstructionRecord = data;
+            this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(data);
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-            this.domain.deleteDisable = !this.canEditSpecificInstruction();
-            this.domain.isCopyHeaderDisable = !this.canEditSpecificInstruction();
-            this.domain.auditTrailDisable = !this.canEditSpecificInstruction();
+            this.domain.deleteDisable = true; // no functionality was implemented in this screen to delete a row
+            this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
+            this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
             // }
         };
