@@ -365,7 +365,8 @@ public final class EnumTypes {
         ESCALATION("ESCALATION"),
         DPM_RESULTS("DPM"),
         PODETAIL("PODETAIL"),
-	    PERSONNEL("Personnel");
+	    PERSONNEL("Personnel"),
+        INVENTORY("Inventory");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;

@@ -1,4 +1,4 @@
-// LINT_TAG 276703748541B8C17BEC53A9667BAF40BBF8469CAFB15E948D9A00516B18C89
+// LINT_TAG 4DA2128A9A806D459D76E569E1C9B3AD8277C9E7E79A5D496B8ED2B35EB8A04
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -434,17 +434,7 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(false);
                     break;
                 }
-                Calendar compareDate = Calendar.getInstance();
-                compareDate.setTime(dateUtils.getCurrentDBDate());
-                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
-                }
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
-                    response.setTakeConfirmation(true);
-                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
-                }
+
                 List<ImMaterialAllocationTransactionInDTO> materialAllocations = tcmInventoryDAO.getMaterialAllocationByInventoryNumberExt(record.getInventoryItemNumber(), req.getBusinessUnit());
                 for(ImMaterialAllocationTransactionInDTO allocRecord : materialAllocations){
                     if(allocRecord != null && allocRecord.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes()!= null
@@ -454,6 +444,23 @@ public class TemperatureControlledMaterialService {
                         response.setCoolerLifeWarningMinutes(record.getCoolerLifeWarningMinutes());
                         response.setMessage("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN");
                     }
+                }
+                Calendar currentDate = Calendar.getInstance();
+                currentDate.setTime(dateUtils.getCurrentDBDate());
+                Calendar compareDate = Calendar.getInstance();
+                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                }
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
+                }
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN");
                 }
             }
         }

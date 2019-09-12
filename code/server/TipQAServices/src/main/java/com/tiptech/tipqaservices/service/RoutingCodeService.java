@@ -1,4 +1,4 @@
-// LINT_TAG 71371BA2C6EF6FA63BF12DDF5EE0E3A44DB615E323153A04CA96A980B185FA22
+// LINT_TAG C80B49682C9AAC527E95E60272EA8549EA03D5BD9E8AB20195A941241CAFF982
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,7 +194,7 @@ public class RoutingCodeService {
                if (savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
                    response.setMessage(savePlanResp.getMessage());
                }
-               routeCodeDAO.saveObject(
+               routeCodeDAO.saveOrUpdate(
                        manufacturingPlanService.updateChangeEventForRouting(routeOld, routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList)
                );
            }

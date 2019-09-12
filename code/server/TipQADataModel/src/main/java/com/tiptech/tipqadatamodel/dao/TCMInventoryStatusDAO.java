@@ -1,4 +1,4 @@
-// LINT_TAG E4AB0F4041CCAD2786D22A286FAE73C40F3A92A80AFDB8EC892B3E44A1DCEF2D
+// LINT_TAG BA735F2993AE002BCB96C8EE7E3BFDA694E39EB030DFFF859F451BE29127D7D4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
@@ -88,9 +88,10 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         return queryList(TCMInventoryStatus.class, conditions);
     }
     
-    public List<TCMInventoryStatus> getDefaultNewInventoryStatus(List<String> businessUnitList) {
+    public List<TCMInventoryStatus> getDefaultNewInventoryStatus(List<String> businessUnitList, String status) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "defaultForNew", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "status", status));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TCMInventoryStatus.class, conditions);
     }

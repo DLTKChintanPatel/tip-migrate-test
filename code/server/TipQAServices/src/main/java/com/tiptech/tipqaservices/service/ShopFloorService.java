@@ -1,4 +1,4 @@
-// LINT_TAG 2E218BB1B5AD102D419D2B369B986803A97DA8058BB040749B0F917F4608EAF8
+// LINT_TAG FDF8A9A84C665AD69A3807D210322D608B29ED50FDE96C90D0C42B0D3EDE37E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -802,6 +803,13 @@ public class ShopFloorService {
             
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
+                GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
+                gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
+                gManufacturingPlan.setWhoModified(userInfo.getLoginId());
+                gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
+            }
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
                                                                                                       specificInstructionToSave.getSpecInstRev());
