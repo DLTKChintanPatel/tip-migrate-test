@@ -1,4 +1,4 @@
-// LINT_TAG E54F009999CE4E8452B0138D4206CFAC07F3D3C846E0CCD452CA7020E977740A
+// LINT_TAG E6A40A8473E59B5FAE879148B4E8B32DB15580435DE4A8CDAF38C6A24DB9056D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -15,7 +15,7 @@ class DayOfWeekController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
 
-        if (this.userData.menuAccessMap.NCfrmGAgeHours199.accessType == "V" || !this.userData.menuAccessMap.NCfrmGAgeHours199.accessType) {
+        if (this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType) {
             this.screenIsViewOnly = true;
         }
 
@@ -50,16 +50,15 @@ class DayOfWeekController extends ComponentController {
 
     loadDayOfWeek() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getDayOfWeekData(params)
             .then(data => {
                 $log.info('dayOfWeekData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#dayOfWeekWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.dayOfWeekListData = data.data.dayOfWeekList;
                     this.getWeekOffDays();
                     this.dayDataEdited = false;
@@ -68,7 +67,6 @@ class DayOfWeekController extends ComponentController {
     }
 
     addDayData() {
-
         this.copyCurrentSelectedData = angular.copy(this.objectData.currentSelectedData);
         this.copyCurrentSelectedDay = angular.copy(this.objectData.currentSelectedDay);
         this.copyListOfDays = angular.copy(this.listOfDays);
@@ -77,13 +75,13 @@ class DayOfWeekController extends ComponentController {
         this.listOfDays = [];
         this.dayDataEdited = true;
         this.disabledNavigationBar = true;
-        this.tempDayArray = [1, 2, 3, 4, 5, 6, 7];
+        this.tempDayArray = [ 1, 2, 3, 4, 5, 6, 7 ];
         this.availableDays = [];
         if (this.copyListOfDays.length > 0) {
             for (var i = 0; i < this.copyListOfDays.length; i++) {
                 this.tempDayArray = this.remove(this.tempDayArray, this.copyListOfDays[i].dow);
             }
-            this.availableDays = this.tempDayArray; 
+            this.availableDays = this.tempDayArray;
             for (var j = 0; j < this.availableDays.length; j++) {
                 let day;
                 day = this.getWeekDay(this.availableDays[j]);
@@ -114,16 +112,16 @@ class DayOfWeekController extends ComponentController {
     }
 
     saveDayData() {
-        if(this.objectData.currentSelectedDay.dow){
+        if (this.objectData.currentSelectedDay.dow) {
             if (!this.objectData.currentSelectedData.gageHoursPk) {
                 this.objectData.currentSelectedData.dow = this.objectData.currentSelectedDay.dow;
                 this.objectData.currentSelectedData.businessUnit = this.userData.businessUnit;
                 this.objectData.currentSelectedData.gageHoursPk = 0;
             }
             let params = {
-                gAgeHours: this.objectData.currentSelectedData,
-                businessUnit: this.userData.businessUnit
-            }
+                "gAgeHours":    this.objectData.currentSelectedData,
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.saveDayData(params)
                 .then(data => {
                     $log.info('deleteDayData: ', data);
@@ -137,7 +135,7 @@ class DayOfWeekController extends ComponentController {
                         this.getWeekOffDays();
                     }
                 });
-        }else{
+        } else {
             this.warningMessage = this.vari[0].WARRING_SELECT_DAY_OF_WEEK;
             angular.element('#dayOfWeekWarningModal').modal('show');
         }
@@ -145,9 +143,9 @@ class DayOfWeekController extends ComponentController {
 
     deleteDayData() {
         let params = {
-            dow: this.objectData.currentSelectedData.dow,
-            businessUnit: this.userData.businessUnit
-        }
+            "dow":          this.objectData.currentSelectedData.dow,
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.deleteDayData(params)
             .then(data => {
                 $log.info('deleteDayData: ', data);
@@ -177,10 +175,12 @@ class DayOfWeekController extends ComponentController {
     dayChanged(data) {
         let dow = null;
         if (data.dow) {
-            dow = data.dow; 
+            dow = data.dow;
             this.selectedDayOfWeekIndex = this.dayOfWeekListData.findIndex(item => item.dow == dow);
         }
-        let obj = this.dayOfWeekListData.find((o) => { return o.dow == dow });
+        let obj = this.dayOfWeekListData.find((o) => {
+            return o.dow == dow;
+        });
         if (obj) {
             this.objectData.currentSelectedData = obj;
         } else {
@@ -245,7 +245,6 @@ class DayOfWeekController extends ComponentController {
             this.selectedDayOfWeekIndex++;
             this.updateNavigationData(this.selectedDayOfWeekIndex);
         }
-
     }
 
     firstRecord() {
@@ -262,7 +261,7 @@ class DayOfWeekController extends ComponentController {
         }
     }
 
-    updateNavigationData(selectedDayOfWeekIndex){
+    updateNavigationData(selectedDayOfWeekIndex) {
         this.objectData.currentSelectedData = this.dayOfWeekListData[selectedDayOfWeekIndex];
         let dayInfo = this.getWeekDay(this.objectData.currentSelectedData.dow);
         let index = this.listOfDays.findIndex(item => item.dow == dayInfo.dow);
@@ -306,6 +305,5 @@ class DayOfWeekController extends ComponentController {
         }
         return result;
     }
-
 }
 export default DayOfWeekController;

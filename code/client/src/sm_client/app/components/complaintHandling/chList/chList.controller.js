@@ -35,12 +35,12 @@ class ChListController extends ComplaintHandlingController {
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of CH list when we switch back to CH from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
-            this.domain.setChList([]);
-            this.domain.query = '';
-            this.domain.sfeWorkOrder = {};
-            this.domain.sfeOperation = {};
-        }
+        // if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
+        //     this.domain.setChList([]);
+        //     this.domain.query = '';
+        //     this.domain.sfeWorkOrder = {};
+        //     this.domain.sfeOperation = {};
+        // }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
         if (this.domain.isShopFloorCh) {

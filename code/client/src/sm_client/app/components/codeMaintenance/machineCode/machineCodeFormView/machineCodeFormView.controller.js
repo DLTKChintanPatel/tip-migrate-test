@@ -1,25 +1,25 @@
-// LINT_TAG 6A0576588C479945E7BDF65B7EDD89F197B3CBE8E79A11FB36195AB33D681A6C
+// LINT_TAG CED1A170102303E20E3FBD734B07E5DE5BA010C184E49E38C9A0CA2E784FE805
 'use strict';
 import $log from 'hlog';
-import MachineCodeController from '../machineCode.controller'
+import MachineCodeController from '../machineCode.controller';
 
 class MachineCodeFormViewController extends MachineCodeController {
     constructor(machineCodeFormViewService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $location, $timeout, machineCodeService, messageDialogBoxService) {
-        super("machineCodeFormView", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("machineCodeFormView", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.machineCodeFormViewService = machineCodeFormViewService;
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewMachineCodeRecord())
+            this.changeRecordTo(this.getNewMachineCodeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('MACHINE_CODE_RECORD_CHANGED', (event, arg) => {
             if (this.domain.newRecord) {
-                this.changeRecordTo(this.getNewMachineCodeRecord())
+                this.changeRecordTo(this.getNewMachineCodeRecord());
             } else {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
             }
@@ -29,17 +29,17 @@ class MachineCodeFormViewController extends MachineCodeController {
             this.saveData();
         });
     }
-        
+    
     getNewMachineCodeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.SPCfrmSpcMachine454 && this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -47,9 +47,9 @@ class MachineCodeFormViewController extends MachineCodeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let isValid = true;
-        if(!this.record.machine) {
+        if (!this.record.machine) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -57,33 +57,33 @@ class MachineCodeFormViewController extends MachineCodeController {
         return isValid;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         let params = {
-            spcMachine: {
+            "spcMachine": {
                 ...this.record,
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.record.businessUnit
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.record.businessUnit
         };
 
         this.machineCodeFormViewService.saveOrUpdateSpcMachine(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.spcMachine){
+            } else if (data.spcMachine) {
                 this.domain.currentSelectedRecord = data.spcMachine;
                 let index = this.domain.originalGridData.findIndex(item => item.spcMachinesPk == this.domain.currentSelectedRecord.spcMachinesPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.spcMachinesPk == this.domain.currentSelectedRecord.spcMachinesPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -93,7 +93,7 @@ class MachineCodeFormViewController extends MachineCodeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {

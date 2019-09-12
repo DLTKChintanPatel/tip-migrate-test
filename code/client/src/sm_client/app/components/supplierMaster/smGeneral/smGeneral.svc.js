@@ -1,4 +1,4 @@
-// LINT_TAG 3BB09BEA528B1A26863BB95D4312FCE1AA73D100ACA7F994DEA3AF8D7CF10213
+// LINT_TAG 436855393A175ED0BB47500EF000677F3CF3A17139C0DF3F592A96539945413E
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,41 @@ class smGeneralService {
 
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'qicCode',
+                "caption":      lang.QIC_CODE,
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'qicWeight',
+                "caption":      lang.QIC_WEIGHT,
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rank',
+                "caption":      lang.QIC_RANK,
+                "dataType":     'number',
+                "format":       "#,##0.##",
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'score',
+                "caption":      lang.SCORE,
+                "dataType":     'number',
+                "format":       "#,##0.##",
+                "allowEditing": false,
+            }
+
+        ];
+        return columns;
     }
 
     static factory(dataService) {

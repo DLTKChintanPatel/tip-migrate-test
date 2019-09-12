@@ -1,4 +1,4 @@
-// LINT_TAG 27D699AFC2F398E0D2C209578AC15F43F08881CCAB7B69D28BA456B6F9F20E8C
+// LINT_TAG F77511F5E9EF36984492F93EE90F48B9C65767C0ECBEDF53756B00F2C5DF3A5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,27 +15,26 @@ class DefectLocationToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmGDefectLocToDefect199.accessType == "V" || !this.userData.menuAccessMap.NCfrmGDefectLocToDefect199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getDefectLocationData(defectLocationData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            defectLocation: defectLocationData.defectLocation,
-        }
+            "businessUnit":   this.userData.businessUnit,
+            "defectLocation": defectLocationData.defectLocation
+        };
         this.dataService.getDefectLocationDefectData(params)
             .then(data => {
                 $log.info('defectLocationDefectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalDefectLocationWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.defectLocationDefectData){
+                } else {
+                    if (data.data.defectLocationDefectData) {
                         this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
-                    }else{
+                    } else {
                         this.domain.defectLocationDefectData = [];
                     }
                     
@@ -44,7 +43,6 @@ class DefectLocationToDefectRelationController extends ComponentController {
                     } else {
                         this.Scope.$broadcast('DEFECT_LOCATION_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +59,32 @@ class DefectLocationToDefectRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.defectLocationList && this.domain.defectLocationList.length > 1 && this.domain.selecteDefectLocationIndex > 0) {
             this.domain.selecteDefectLocationIndex--;
-            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex]
-            this.getDefectLocationData(this.domain.selectedDefectLocation)
+            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex];
+            this.getDefectLocationData(this.domain.selectedDefectLocation);
         }
     }
 
     nextRecord() {
         if (this.domain.defectLocationList && this.domain.defectLocationList.length > 1 && this.domain.selecteDefectLocationIndex < this.domain.defectLocationList.length - 1) {
             this.domain.selecteDefectLocationIndex++;
-            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex]
-            this.getDefectLocationData(this.domain.selectedDefectLocation)
+            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex];
+            this.getDefectLocationData(this.domain.selectedDefectLocation);
         }
-
     }
 
     firstRecord() {
         if (this.domain.defectLocationList && this.domain.defectLocationList.length > 1) {
             this.domain.selecteDefectLocationIndex = 0;
-            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex]
-            this.getDefectLocationData(this.domain.selectedDefectLocation)
+            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex];
+            this.getDefectLocationData(this.domain.selectedDefectLocation);
         }
-
     }
 
     lastRecord() {
         if (this.domain.defectLocationList && this.domain.defectLocationList.length > 1) {
             this.domain.selecteDefectLocationIndex = this.domain.defectLocationList.length - 1;
-            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex]
-            this.getDefectLocationData(this.domain.selectedDefectLocation)
+            this.domain.selectedDefectLocation = this.domain.defectLocationList[this.domain.selecteDefectLocationIndex];
+            this.getDefectLocationData(this.domain.selectedDefectLocation);
         }
     }
 

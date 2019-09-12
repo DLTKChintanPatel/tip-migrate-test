@@ -1,4 +1,4 @@
-// LINT_TAG 526B2157AD87131D398A0B797DC380C60F0FEA88B5509461EFF7B3CC2EF2B5E2
+// LINT_TAG F142D8C6286E490E58E51E21BD44741F9742FA5CB08B47FB93E7D6F05F1477DF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -42,7 +42,7 @@ class MachineCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
-        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.SPCfrmSpcMachine454 && this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmMachineCode953 && this.userData.menuAccessMap.MDfrmMachineCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;

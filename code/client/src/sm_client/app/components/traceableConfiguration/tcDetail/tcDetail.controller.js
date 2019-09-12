@@ -1,4 +1,4 @@
-// LINT_TAG B5C95BDB58144CFBAA3B214F8E0DD8314F712435010B611EF6724721A3A8FA23
+// LINT_TAG 57723A5CDD550ACF267B5EF246FAB236A5D8D55B61D54D6B12A75E3BBD123C17
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -745,7 +745,7 @@ class TcDetailController extends TraceableConfigurationController {
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
 
-            dataGrid.deleteColumn('buttons');
+            e.component.beginUpdate();
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -781,6 +781,8 @@ class TcDetailController extends TraceableConfigurationController {
                         } );
                 }
             }
+
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -811,7 +813,9 @@ class TcDetailController extends TraceableConfigurationController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if (col.dataField === 'llPartNumber') {
+                if (col.type === 'buttons') {
+                    col.visible = false;
+                } else if (col.dataField === 'llPartNumber') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.llPartNumber) {
                             container.append(`${options.data.llPartNumber} `);
@@ -2655,7 +2659,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.domain.partList.push({ "partNo": data.snUpperLevelList[0].ulPartNumber, "ulsn": data.snUpperLevelList[0].ulsn });
                     this.$timeout(() => {
-                        this.$state.go( "app.traceableconfiguration.tcdetail", { "reload": 'app.traceableconfiguration.tcdetail' } );
+                        this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
                     }, 0);
                 }
                 angular.element('#tcCreateModal').modal('hide');

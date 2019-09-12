@@ -1,4 +1,4 @@
-// LINT_TAG C3B6A06D036D815F58F1CFCE1926BD43275850CECB0D65719300F2DE0DB95ACA
+// LINT_TAG 383B9BC34791CBEDDB5E030F394B7C619B4DD003AC0E416EA6F3F53511DFAB5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,36 +15,33 @@ class FactoryToDefectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmFactoryToDefect199.accessType == "V" || !this.userData.menuAccessMap.NCfrmFactoryToDefect199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType == "V" || !this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getFactoryData(FactoryData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: FactoryData.factoryCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  FactoryData.factoryCode
+        };
         this.dataService.getFactoryDefectData(params)
             .then(data => {
                 $log.info('factoryCodeDefectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalFactoryDefectWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.factoryDefectData){
+                } else {
+                    if (data.data.factoryDefectData) {
                         this.domain.factoryCodeDefectData = data.data.factoryDefectData;
-                    }else{
+                    } else {
                         this.domain.factoryCodeDefectData = [];
                     }
-  
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {
                         this.Scope.$broadcast('FACTORY_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +58,32 @@ class FactoryToDefectRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1 && this.domain.selectedFactoryIndex > 0) {
             this.domain.selectedFactoryIndex--;
-            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
     }
 
     nextRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1 && this.domain.selectedFactoryIndex < this.domain.factoryCodeList.length - 1) {
             this.domain.selectedFactoryIndex++;
-            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
-
     }
-
+    
     firstRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1) {
             this.domain.selectedFactoryIndex = 0;
-            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
-
     }
 
     lastRecord() {
         if (this.domain.factoryCodeList && this.domain.factoryCodeList.length > 1) {
             this.domain.selectedFactoryIndex = this.domain.factoryCodeList.length - 1;
-            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryCodeList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
     }
 

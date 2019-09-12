@@ -11,20 +11,19 @@ import {
     updatePivotGridConfig
 } from '../../grid/grid.controller';
 
-
-class PurchasingDetailController extends SupplierManagementController{
+class PurchasingDetailController extends SupplierManagementController {
     constructor(purchasingDetailService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('purchasingDetail', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;   
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
         this.parent = SupplierManagementController;
-        this.pdService = purchasingDetailService;   
-        this.pdService.scope = $scope;  
-        this.vari = this.dataService.returnLanguage();  
+        this.pdService = purchasingDetailService;
+        this.pdService.scope = $scope;
+        this.vari = this.dataService.returnLanguage();
         this.pdService.vari = this.vari;
         this.$state = $state;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
@@ -34,13 +33,13 @@ class PurchasingDetailController extends SupplierManagementController{
         this.purchaseData = this.pdService.purchaseData;
 
         this.gridViewDataGrid = this.pdService.gridViewDataGrid;
-       
+
         let self = this;
-        $scope.$on('UPDATE_LANG',function(){
+        $scope.$on('UPDATE_LANG', function() {
             self.vari = self.dataService.returnLanguage();
             self.pdService.vari = self.vari;
-        });          
-        
+        });
+
         this.pdService.shipFirst = false;
         this.pdService.shipPrev = false;
         this.pdService.shipNext = false;
@@ -51,14 +50,14 @@ class PurchasingDetailController extends SupplierManagementController{
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.pdService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
-            this.$state.go('error', { data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         } else {
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E") {
                 this.pdService.userCanEdit = true;
             } else {
                 this.pdService.userCanEdit = false;
             }
-            if(this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
+            if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
                 $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
             }
             if (this.userData.restrictSupplier) {
@@ -72,13 +71,13 @@ class PurchasingDetailController extends SupplierManagementController{
                 }
             }
 
-            this.pdService.getRouteCodeList({ businessUnit: this.userData.businessUnit });
+            this.pdService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
 
-            this.pdService.canDelete = this.pdService.userCanEdit
+            this.pdService.canDelete = this.pdService.userCanEdit;
         }
     }
 
-    moveToFirstShipment(){
+    moveToFirstShipment() {
         this.pdService.shipIndex = 0;
         this.pdService.shipFirst = false;
         this.pdService.shipPrev = false;
@@ -110,7 +109,7 @@ class PurchasingDetailController extends SupplierManagementController{
     //         this.pdService.shipNext = true;
     //         this.pdService.shipLast = true;
     //     }
-        
+
     // }
 
     // moveNextShipment(){
@@ -133,7 +132,7 @@ class PurchasingDetailController extends SupplierManagementController{
     //         this.pdService.shipLast = true;
     //     }
     // }
-    
+
     // moveToLastShipment(){
     //     this.pdService.shipIndex = this.pdService.shipLastIdx;
     //     //this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
@@ -148,9 +147,9 @@ class PurchasingDetailController extends SupplierManagementController{
     //     }
     // }
 
-    selectPOLine(rowData){
+    selectPOLine(rowData) {
         this.pdService.origPoLine = angular.copy(rowData);
-        this.pdService.purchaseData.poNumber = rowData.poNumber; 
+        this.pdService.purchaseData.poNumber = rowData.poNumber;
         this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.pdService.purchaseData.poLine = rowData.poLine;
         this.pdService.purchaseData.businessUnit = rowData.businessUnit;
@@ -163,8 +162,8 @@ class PurchasingDetailController extends SupplierManagementController{
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    moveToFirst(){
-        if(!this.pdService.canSave) {
+    moveToFirst() {
+        if (!this.pdService.canSave) {
             this.pdService.opLineIndex = 0;
             this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
         } else {
@@ -172,10 +171,10 @@ class PurchasingDetailController extends SupplierManagementController{
         }
     }
 
-    movePrev(){
-        if(!this.pdService.canSave) {
-            if (this.pdService.opLineIndex > 0){
-                this.pdService.opLineIndex--;            
+    movePrev() {
+        if (!this.pdService.canSave) {
+            if (this.pdService.opLineIndex > 0) {
+                this.pdService.opLineIndex--;
             }
             this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
         } else {
@@ -194,9 +193,9 @@ class PurchasingDetailController extends SupplierManagementController{
         }
     }
 
-    moveToLast(){
-        if(!this.pdService.canSave) {
-            this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
+    moveToLast() {
+        if (!this.pdService.canSave) {
+            this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length - 1;
             this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);
         } else {
             this.needToSaveOrCancel();
@@ -221,30 +220,30 @@ class PurchasingDetailController extends SupplierManagementController{
                self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle) {
             var params = this.pdService.getParamBase();
             $log.info("loginId: " + params.loginId);
-            var updateRecord = 
+            var updateRecord =
             {
-                "rStatus": self.pdService.BooleanToAStatus(self.pdService.activeStatusToggle),
-                "poNumber": self.pdService.currentPOLine.poNumber, 
-                "poLine": self.pdService.currentPOLine.poLine,
-                "releaseNumber": self.pdService.currentPOLine.releaseNumber,
-                "businessUnit": self.pdService.currentPOLine.businessUnit,
-                "routeCode": self.pdService.currentPOLine.routeCode,
-                "planningStatus":self.pdService.currentPOLine.planningStatus,
-                "inspRequired": self.pdService.currentPOLine.inspRequired,
-                "poLineStatus": self.pdService.currentPOLine.poLineStatus,
+                "rStatus":          self.pdService.BooleanToAStatus(self.pdService.activeStatusToggle),
+                "poNumber":         self.pdService.currentPOLine.poNumber,
+                "poLine":           self.pdService.currentPOLine.poLine,
+                "releaseNumber":    self.pdService.currentPOLine.releaseNumber,
+                "businessUnit":     self.pdService.currentPOLine.businessUnit,
+                "routeCode":        self.pdService.currentPOLine.routeCode,
+                "planningStatus":   self.pdService.currentPOLine.planningStatus,
+                "inspRequired":     self.pdService.currentPOLine.inspRequired,
+                "poLineStatus":     self.pdService.currentPOLine.poLineStatus,
                 "hostOrganization": self.pdService.currentPOLine.hostOrganization,
-                "revision": self.pdService.currentPOLine.revision
-            }
+                "revision":         self.pdService.currentPOLine.revision
+            };
             params.purchasingDetailRecord = updateRecord;
-            params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting
+            params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting;
             params.newRouteCode = self.pdService.newRouteCode;
             params.newPlanningStatus = self.pdService.newPlanningStatus;
             var inspectionRequiredString = "";
             if (!(self.pdService.newInspRequired == null)) {
-                if (self.pdService.newInspRequired){
-                    inspectionRequiredString = "T"
+                if (self.pdService.newInspRequired) {
+                    inspectionRequiredString = "T";
                 } else {
-                    inspectionRequiredString = "F"
+                    inspectionRequiredString = "F";
                 }
             }
 
@@ -260,12 +259,10 @@ class PurchasingDetailController extends SupplierManagementController{
             params.attachmentGrp = self.pdService.currentPOLine.attachmentGrp;
             params.isAttachmentRevised = self.pdService.currentPOLine.isAttachmentRevised;
             this.pdService.updatePD(params);
-            if(params.rStatusNeedsUpdate)
-            {
+            if (params.rStatusNeedsUpdate) {
                 params.rStatusNeedsUpdate = false;
             }
-
-        }   
+        }
         self.pdService.canSave = false;
     }
 
@@ -294,52 +291,50 @@ class PurchasingDetailController extends SupplierManagementController{
         //this.pdService.newInspRequired = false;
         angular.element("#warnPoInspRequired").modal("hide");
     }
-    
+
     deletePO(action) {
         let params = {
-            poNumber: this.pdService.currentPOLine.poNumber,
-            releaseNumber: this.pdService.currentPOLine.releaseNumber,
-            poLine: this.pdService.currentPOLine.poLine,
-            businessUnit: this.pdService.currentPOLine.businessUnit
-        }
+            "poNumber":      this.pdService.currentPOLine.poNumber,
+            "releaseNumber": this.pdService.currentPOLine.releaseNumber,
+            "poLine":        this.pdService.currentPOLine.poLine,
+            "businessUnit":  this.pdService.currentPOLine.businessUnit
+        };
         this.dataService.deletePO(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.$state.go('error', { data: this.warningMessage });     
-            }
-            else {
+                this.$state.go('error', { "data": this.warningMessage });
+            } else {
                 this.removePO();
-            }            
+            }
         });
     }
-    
+
     viewReactivateButton() {
         let canReactivate = false;
-        if ( (this.pdService.userCanEdit) 
+        if ( (this.pdService.userCanEdit)
             && (this.pdService.currentPOLine.currentPOLine)
             && (this.domain.pdService.currentPOLine.businessUnit == this.userData.businessUnit)
             && (this.domain.pdService.currentPOLine.rstatus == 'I')
-           ) {
+        ) {
             canReactivate = true;
         }
         return canReactivate;
     }
-    
+
     reactivatePO(action) {
         let params = {
-            poNumber: this.pdService.currentPOLine.poNumber,
-            releaseNumber: this.pdService.currentPOLine.releaseNumber,
-            poLine: this.pdService.currentPOLine.poLine,
-            businessUnit: this.pdService.currentPOLine.businessUnit
-        }
+            "poNumber":      this.pdService.currentPOLine.poNumber,
+            "releaseNumber": this.pdService.currentPOLine.releaseNumber,
+            "poLine":        this.pdService.currentPOLine.poLine,
+            "businessUnit":  this.pdService.currentPOLine.businessUnit
+        };
         this.dataService.reactivatePO(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.$state.go('error', { data: this.warningMessage });     
+                this.$state.go('error', { "data": this.warningMessage });
+            } else {
+                this.removePO();
             }
-            else {
-                this.removePO();   
-            }    
         });
     }
 
@@ -352,7 +347,7 @@ class PurchasingDetailController extends SupplierManagementController{
             if (this.pdService.opLineIndex > 0) {
                 this.pdService.opLineIndex -= 1;
             } else {
-                if(this.$state.current.name.indexOf('gridview') == -1) {
+                if (this.$state.current.name.indexOf('gridview') == -1) {
                     this.pdService.sortedFilteredGpoLineList.splice(0, 1);
                 }
             }
@@ -390,25 +385,23 @@ class PurchasingDetailController extends SupplierManagementController{
         if (this.pdService.currentPOLine.inspRequired == 'F') {
             this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
             angular.element("#warnPoInspRequiredPreviewCrit").modal("show");
-        }
-        else {
+        } else {
             let params = {
-                businessUnit: this.pdService.currentPOLine.businessUnit,
-                partNumber: this.pdService.currentPOLine.partNumber,
-                partRevision: this.pdService.currentPOLine.partRevision,
-                poNumber: this.pdService.currentPOLine.poNumber,
-                poLine: this.pdService.currentPOLine.poLine,
-                supplier: this.pdService.currentPOLine.supplier,
-                siteCode: this.pdService.currentPOLine.siteCode,
-                commodity: this.pdService.currentPOLine.commodityCode,
-                partGroup: this.pdService.currentPOLine.partGroup
-            }
+                "businessUnit": this.pdService.currentPOLine.businessUnit,
+                "partNumber":   this.pdService.currentPOLine.partNumber,
+                "partRevision": this.pdService.currentPOLine.partRevision,
+                "poNumber":     this.pdService.currentPOLine.poNumber,
+                "poLine":       this.pdService.currentPOLine.poLine,
+                "supplier":     this.pdService.currentPOLine.supplier,
+                "siteCode":     this.pdService.currentPOLine.siteCode,
+                "commodity":    this.pdService.currentPOLine.commodityCode,
+                "partGroup":    this.pdService.currentPOLine.partGroup
+            };
             this.dataService.getInspectionPlans(params).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.$state.go('error', { data: this.warningMessage });     
-                }
-                else {
+                    this.$state.go('error', { "data": this.warningMessage });
+                } else {
                     //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
                     //  critCode;
                     //  critDesc;
@@ -422,7 +415,7 @@ class PurchasingDetailController extends SupplierManagementController{
                     //  manufacturer;
                     //  instMtsn;
                     //  receiverNum;
-                    //plus these below from 
+                    //plus these below from
                     //  this.pdService.currentPOLine.partNumber
                     //  this.pdService.currentPOLine.partRevision
                     //  this.pdService.currentPOLine.poNumber
@@ -432,7 +425,7 @@ class PurchasingDetailController extends SupplierManagementController{
                     //  this.pdService.currentPOLine.siteCode
                     //  this.pdService.currentPOLine.poLineNotes
                     //  this.pdService.currentPOLine's attachment filename
-                }            
+                }
             });
 
             $log.info( "downloadReport" );
@@ -446,18 +439,17 @@ class PurchasingDetailController extends SupplierManagementController{
     displayAuditTrail() {
         if (this.pdService.currentPOLine) {
             let params = {
-                businessUnit: this.pdService.currentPOLine.businessUnit ? this.pdService.currentPOLine.businessUnit : this.userData.businessUnit,
-                poNumber: this.pdService.currentPOLine.poNumber,
-                releaseNumber: this.pdService.currentPOLine.releaseNumber,
-                poLine: this.pdService.currentPOLine.poLine
-            }
+                "businessUnit":  this.pdService.currentPOLine.businessUnit ? this.pdService.currentPOLine.businessUnit : this.userData.businessUnit,
+                "poNumber":      this.pdService.currentPOLine.poNumber,
+                "releaseNumber": this.pdService.currentPOLine.releaseNumber,
+                "poLine":        this.pdService.currentPOLine.poLine
+            };
             this.dataService.getPoAuditTrail(params).then(result => {
                 let data = result.data;
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.$state.go('error', { data: this.warningMessage });
-                }
-                else {
+                    this.$state.go('error', { "data": this.warningMessage });
+                } else {
                     this.poAuditGridData = data.auditTrail;
                     getGridInstance(this.poAuditGridContainer).refresh();
                     angular.element('#poAuditTrailModal').modal('show');
@@ -466,7 +458,6 @@ class PurchasingDetailController extends SupplierManagementController{
         }
     }
 
-    
     getPoAuditGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -475,7 +466,7 @@ class PurchasingDetailController extends SupplierManagementController{
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -484,12 +475,12 @@ class PurchasingDetailController extends SupplierManagementController{
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
         gridConfig.height = 250;
         gridConfig.width = "100%";
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -497,17 +488,16 @@ class PurchasingDetailController extends SupplierManagementController{
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.poAuditGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if(!selectedRows || selectedRows.length == 0) {
+            if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.poAuditGridData[0], false);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.poAuditGridContainer, this.poAuditGenericName );
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
-            e, 
-            this, 
-            this.poAuditGridContainer, 
-            this.poAuditGenericName, 
-            this.gridConfigList, 
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
+            this,
+            this.poAuditGridContainer,
+            this.poAuditGenericName,
+            this.gridConfigList,
             this.vari[0]);
 
         return gridConfig;
@@ -530,8 +520,6 @@ class PurchasingDetailController extends SupplierManagementController{
         }
         return doLogout;
     }
-
 }
-
 
 export default PurchasingDetailController;
