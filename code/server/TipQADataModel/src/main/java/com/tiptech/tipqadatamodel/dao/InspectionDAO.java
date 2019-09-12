@@ -1,4 +1,4 @@
-// LINT_TAG 6608BB0D39FD296A9F7AD9937060837E1825997713106EA1E7C27D97B4D5E214
+// LINT_TAG 9EA8C77A068A1DF043CC72C3566F62DCFAE8B6CA7C9CED510EA1CB7C8DAB2ED1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -176,28 +176,37 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-
-    public void saveIpResult ( IpResult ipResult ) throws Exception {
+    
+    public void saveIpResult ( IpResult ipResult ) {
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
+        
+        try (Session session = sessionFactory.openSession();) {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            IpResultAudit ipResultAudit = new IpResultAudit();
-            PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
-            session.saveOrUpdate( ipResult );
-            session.save( ipResultAudit );
+            saveIpResult(session, ipResult);
+            
             tx.commit();
-            session.close();
-
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         }
+    }
+
+    public void saveIpResult ( Session session, IpResult ipResult ) {
+        
+        if (ipResult.getIpResultPk() < 1) {
+            session.save( ipResult );
+        } else {
+            session.update( ipResult );
+        }
+        
+        IpResultAudit ipResultAudit = new IpResultAudit();
+        PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
+        
+        session.save( ipResultAudit );
     }
     
     public IpFirstReceipt getIpFirstReceipt( long ipFirstReceiptPk ) {
@@ -554,9 +563,13 @@ public class InspectionDAO extends BaseDAO {
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp;
     }
-
+    
     public IpRecord getIpRecord ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
+        return getIpRecord(session, businessUnit, ipsn);
+    }
+
+    public IpRecord getIpRecord ( Session session, String businessUnit, long ipsn ) {
         Criteria cr = session.createCriteria( IpRecord.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
