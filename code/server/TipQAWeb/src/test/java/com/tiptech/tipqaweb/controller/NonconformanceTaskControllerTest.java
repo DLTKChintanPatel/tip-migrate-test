@@ -1,3 +1,4 @@
+// LINT_TAG 78F2BBE96177FE8005ACAE979AEB557E8AFF0F35C1FB90336EF907142D56A69C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -8,13 +9,10 @@ import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
-import java.util.HashSet;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 /**
@@ -68,10 +66,10 @@ public class NonconformanceTaskControllerTest {
             NonconformanceTaskLoadResponseDTO result = instance.loadNonconformanceTask(request);
 
             //Assert
-            assertEquals(expResult, result);
+            Assert.assertEquals(expResult, result);
             System.out.println(testLoadNonconformanceTask + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLoadNonconformanceTask + nullRequest + testFailed + e);
+            Assert.fail(testLoadNonconformanceTask + nullRequest + testFailed + e);
         }
     }
 
@@ -92,10 +90,10 @@ public class NonconformanceTaskControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            Assert.assertTrue(resultValue.contains(expValue));
             System.out.println(testLoadNonconformanceTask + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLoadNonconformanceTask + emptyRequest + testFailed + e);
+            Assert.fail(testLoadNonconformanceTask + emptyRequest + testFailed + e);
         }
     }
 
@@ -116,10 +114,10 @@ public class NonconformanceTaskControllerTest {
             NonconformanceTaskSaveResponseDTO result = instance.saveNonconformanceTask(request);
 
             //Assert
-            assertEquals(expResult, result);
+            Assert.assertEquals(expResult, result);
             System.out.println(testSaveNonconformanceTask + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNonconformanceTask + nullRequest + testFailed + e);
+            Assert.fail(testSaveNonconformanceTask + nullRequest + testFailed + e);
         }
     }
 
@@ -140,10 +138,10 @@ public class NonconformanceTaskControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            Assert.assertTrue(resultValue.contains(expValue));
             System.out.println(testSaveNonconformanceTask + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNonconformanceTask + emptyRequest + testFailed + e);
+            Assert.fail(testSaveNonconformanceTask + emptyRequest + testFailed + e);
         }
     }
 
@@ -166,10 +164,10 @@ public class NonconformanceTaskControllerTest {
             NonconformanceTaskSaveResponseDTO result = instance.nonconformanceTaskCleanup(aRequest, request);
             
             //Assert
-            assertEquals(expResult, result);
+            Assert.assertEquals(expResult, result);
             System.out.println(testNonconformanceTaskCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceTaskCleanup + nullRequest + testFailed + e);
+            Assert.fail(testNonconformanceTaskCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -192,10 +190,10 @@ public class NonconformanceTaskControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            Assert.assertTrue(resultValue.contains(expValue));
             System.out.println(testNonconformanceTaskCleanup + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceTaskCleanup + emptyRequest + testFailed + e);
+            Assert.fail(testNonconformanceTaskCleanup + emptyRequest + testFailed + e);
         }
     }
 
@@ -215,10 +213,10 @@ public class NonconformanceTaskControllerTest {
             NcTaskPlanListDTO result = instance.saveNcTaskPlans(request);
 
             //Assert
-            assertEquals(expResult, result);
+            Assert.assertEquals(expResult, result);
             System.out.println(testSaveNcTaskPlans + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcTaskPlans + nullRequest + testFailed + e);
+            Assert.fail(testSaveNcTaskPlans + nullRequest + testFailed + e);
         }
     }
 
@@ -238,10 +236,10 @@ public class NonconformanceTaskControllerTest {
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            Assert.assertTrue(resultValue.contains(expValue));
             System.out.println(testSaveNcTaskPlans + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcTaskPlans + emptyRequest + testFailed + e);
+            Assert.fail(testSaveNcTaskPlans + emptyRequest + testFailed + e);
         }
     }
 
@@ -259,13 +257,13 @@ public class NonconformanceTaskControllerTest {
             NcTaskPlanTemplatesDTO expResult = null;
 
             //Act
-            NcTaskPlanTemplatesDTO result = instance.getCaTaskPlanTemplate(req);
+            NcTaskPlanTemplatesDTO result = instance.getNcTaskPlanTemplate(req);
 
             //Assert
-            assertEquals(expResult, result);
+            Assert.assertEquals(expResult, result);
             System.out.println(testGetCaTaskPlanTemplate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCaTaskPlanTemplate + nullRequest + testFailed + e);
+            Assert.fail(testGetCaTaskPlanTemplate + nullRequest + testFailed + e);
         }
     }
 
@@ -282,14 +280,14 @@ public class NonconformanceTaskControllerTest {
             NonconformanceTaskController instance = new NonconformanceTaskController();
 
             //Act
-            NcTaskPlanTemplatesDTO result = instance.getCaTaskPlanTemplate(req);
+            NcTaskPlanTemplatesDTO result = instance.getNcTaskPlanTemplate(req);
             resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            Assert.assertTrue(resultValue.contains(expValue));
             System.out.println(testGetCaTaskPlanTemplate + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCaTaskPlanTemplate + emptyRequest + testFailed + e);
+            Assert.fail(testGetCaTaskPlanTemplate + emptyRequest + testFailed + e);
         }
     }
 

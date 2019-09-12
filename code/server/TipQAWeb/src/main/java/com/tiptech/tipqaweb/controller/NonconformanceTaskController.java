@@ -1,7 +1,8 @@
-// LINT_TAG 84F9DBEADA2FF18908D6DA63E797F84A9646A00E6320E2E67E1ECD35F056371F
+// LINT_TAG 2EEEC30BC6F5D8E6130AD999E58BE64870C87E5C464084E9EA55CF1104F1CB79
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
@@ -134,13 +135,33 @@ public class NonconformanceTaskController {
     }
 
     @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
-    public NcTaskPlanTemplatesDTO getCaTaskPlanTemplate(@RequestBody NcBaseDTO req) {
+    public NcTaskPlanTemplatesDTO getNcTaskPlanTemplate(@RequestBody NcBaseDTO req) {
         NcTaskPlanTemplatesDTO response = null;
         List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
         try {
             if (req != null && req.validate()) {
                 response = new NcTaskPlanTemplatesDTO();
                 taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
+                response.setTaskPlanTemplates(taskPlanTemplates);
+            }
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplatesDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    /*Returns all NC Task Plan Template*/
+    @RequestMapping(value = "/nc/getNcTaskPlanTemplateList", method = RequestMethod.PUT)
+    public NcTaskPlanTemplatesDTO getNcTaskPlanTemplateList(@RequestBody BaseRequestDTO req) {
+        NcTaskPlanTemplatesDTO response = null;
+        List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
+        try {
+            if (req != null && req.validate()) {
+                response = new NcTaskPlanTemplatesDTO();
+                taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplateList(req);
                 response.setTaskPlanTemplates(taskPlanTemplates);
             }
         } catch (Exception e) {
