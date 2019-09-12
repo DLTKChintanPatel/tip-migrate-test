@@ -177,7 +177,7 @@
                         <div class="col-md-12 col-sm-12">
                             <label >{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}</label>
                             <span>
-                                <select ng-model="vm.domain.headerData.manufacturingPlanRequired" style="text-transform: capitalize" class="form-control">
+                                <select ng-model="vm.domain.headerData.manufacturingPlanRequired" ng-change="vm.manufacturingPlanRequiredChanged()" style="text-transform: capitalize" class="form-control">
                                     <option value="yes">{{vm.vari[0].YES}}</option>
                                     <option value="no">{{vm.vari[0].NO}}</option>
                                 </select>
@@ -188,7 +188,7 @@
                         <div class="col-md-12 col-sm-12">
                             <label >{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
                             <span>
-                                <select ng-model="vm.domain.headerData.planningApprovalType" style="text-transform: capitalize" ng-disabled="vm.domain.headerData.manufacturingPlanRequired == 'no'" class="form-control" id="im-planning-approval-type" ng-options="approvalType for approvalType in vm.domain.headerData.planningApprovalTypeList">
+                                <select ng-model="vm.domain.headerData.planningApprovalType" style="text-transform: capitalize" ng-change="vm.dataChanged()" ng-disabled="vm.domain.headerData.manufacturingPlanRequired == 'no'" class="form-control" id="im-planning-approval-type" ng-options="approvalType for approvalType in vm.domain.headerData.planningApprovalTypeList">
                                 </select>
                             </span>
                         </div>

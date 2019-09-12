@@ -1,4 +1,4 @@
-// LINT_TAG 141B01330A606C8F84E2416B3BFD0C18AEF5C05DA65412DE640F9FC08E0A8628
+// LINT_TAG 592D1F4F80C9A096B1956BA3F4422F95B7655B4B85BCB8799EA6F6DEF8557704
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1529,8 +1529,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#customDataCalcModal').modal('hide');
         }

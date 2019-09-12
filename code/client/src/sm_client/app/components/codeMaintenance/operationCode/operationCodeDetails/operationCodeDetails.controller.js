@@ -1,4 +1,4 @@
-// LINT_TAG 87D4655ED62BA4DA7D2E14E33DEB628BBF7B39FADB191576D35F727160E263F3
+// LINT_TAG 8F4813990F13D1D4956698BE1AD648F727A53AB170D4669C0BD2FD36F9159248
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -54,13 +54,20 @@ class OperationCodeDetailsController extends OperationCodeController {
             self1.cancelChanges();
         } );
         $scope.$on( 'CREATE_OPERATION_CODE', function ( event, arg ) {
+            self1.domain.isNewOperationCodeMode = false;
             self1.createNewOperationCode();
         } );
         $scope.$on( 'DELETE_OPERATION_CODE', function ( event, arg ) {
             self1.deleteOperationCode();
         } );
+
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
+
+        if ( this.domain.isNewOperationCodeMode ) {
+            this.domain.isNewOperationCodeMode = false;
+            self1.createNewOperationCode();
+        }
     }
 
     initializeVariables () {
@@ -130,7 +137,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isNew = false;
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.initializeDmTemplate();
-        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) || !!this.domain.currentSelectedOperationRecord.businessUnit) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
         }
     }

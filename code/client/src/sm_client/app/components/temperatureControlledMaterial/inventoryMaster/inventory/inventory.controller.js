@@ -1,4 +1,4 @@
-// LINT_TAG 481D21F35C6D6A9687A3379ED55778FAB0A95D2A4F93161A0F0E5CDCEF305094
+// LINT_TAG 408B56CAEABF8350D06EC4DF7682C5DD883A7299270E5A51378741CC94DCD2D4
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -34,6 +34,8 @@ class inventoryController extends InventoryMasterController {
             self.record.revision = 1;
             self.record.revisedBy = this.userData.loginId;
             self.record.dateRevised = null;
+            // mslLevel default value is 1(From Database)
+            self.record.mslLevel = '1';
             self.record.dateOfInventory = new Date();
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
@@ -167,7 +169,8 @@ class inventoryController extends InventoryMasterController {
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
-                self.record.mslLevel = data.data.mslLevel;
+                // mslLevel default value is 1(From Database)
+                self.record.mslLevel = data.data.mslLevel ? data.data.mslLevel : '1';
                 self.record.shelfLifeDaysWip = data.data.shelfLifeDaysWip;
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
@@ -467,7 +470,8 @@ class inventoryController extends InventoryMasterController {
             this.record.roomLifeMinutes = "";
             this.record.requalificationLimit = "";
             this.record.shelfLifeWarningDays = "";
-            this.record.mslLevel = "";
+            // mslLevel default value is 1(From Database)
+            this.record.mslLevel = "1";
             this.record.shelfLifeWarningHours = "";
             this.record.shelfLifeExpirationDate = "";
             this.record.remainingRoomMinutes = "";
@@ -574,7 +578,8 @@ class inventoryController extends InventoryMasterController {
         this.record.partBuyer = rec.partBuyer;
         this.record.roomLifeMinutes = recExt ? recExt.roomLifeMinutes : null;
         this.record.msdsNumber = rec.msdsNumber;
-        this.record.mslLevel = rec.mslLevel;
+        // mslLevel default value is 1(From Database)
+        this.record.mslLevel = rec.mslLevel ? rec.mslLevel : '1';
         this.record.shelfLifeWarningDays = recExt ? recExt.shelfLifeWarningDays : null;
         this.record.shelfLifeWarningHours = this.record.shelfLifeWarningDays ? this.record.shelfLifeWarningDays * 24 : null;
         this.record.remainingRoomMinutes = this.record.roomLifeMinutes ? this.record.roomLifeMinutes : null;

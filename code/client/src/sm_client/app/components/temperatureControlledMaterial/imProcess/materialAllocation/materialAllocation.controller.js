@@ -1,4 +1,4 @@
-// LINT_TAG 276D5D300DBE8E1294C5794AC29EFFFAFEFC0343E731BC274A4CD8095B8EEAD6
+// LINT_TAG D512EE840F2364D8A83CAAF36184FFE9F05C2AAFD0EBEFB11EFAB203ED65857B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -124,7 +124,7 @@ class MaterialAllocationController extends ComponentController {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
             if (this.domain.currentUpperSelectedRecord.lowerGridData && this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
-                this.domain.lowerGridData = this.domain.currentUpperSelectedRecord.lowerGridData;
+                this.domain.lowerGridData =  angular.copy(this.domain.currentUpperSelectedRecord.lowerGridData);
             } else {
                 this.getLowerGridDataList();
             }
@@ -306,7 +306,7 @@ class MaterialAllocationController extends ComponentController {
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.lowerGridData = result.materialAllocationList ? result.materialAllocationList : [];
-                this.domain.currentUpperSelectedRecord.lowerGridData = this.domain.lowerGridData;
+                this.domain.currentUpperSelectedRecord.lowerGridData = angular.copy(this.domain.lowerGridData);
                 this.domain.canSubmit = false;
             }
         });

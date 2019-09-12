@@ -1,4 +1,4 @@
-// LINT_TAG 12647CA209091117C1CFC2ACBF434BB53DE4D2ED43C8B57B4957FA7A49F9E03E
+// LINT_TAG EA38F6F77141361DE6548959B9DBF38065781DED4F719B4DF79D04A0BEB07124
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -214,7 +214,13 @@ class SpecificInstructionController extends ComponentController {
     }
 
     openOperationCodeDetails() {
-        this.$state.go("app.operationcode.operationcodequery",
+        let state = null;
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+            state = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
+        } else {
+            state = "app.operationcode.operationcodequery";
+        }
+        this.$state.go( state,
             { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
     }
 
@@ -233,7 +239,8 @@ class SpecificInstructionController extends ComponentController {
                         "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
                     },
                     "isSpecificInstructionDetailUpdated": true,
-                    "businessUnit":                       this.userData.businessUnit
+                    "businessUnit":                       this.userData.businessUnit,
+                    "isFromManufacturingPlan":            true
                 };
 
                 this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {

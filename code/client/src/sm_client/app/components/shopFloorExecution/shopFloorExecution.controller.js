@@ -1,4 +1,4 @@
-// LINT_TAG 17704B786BDD675A4055371AAE29E8BDD603C643B7DBF94FA7D69CC5BC87030F
+// LINT_TAG 25F7DFA6DFEA422E0004B212CBAC209E960FE5A71EAD28ADBB5A0B37411A8A4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1105,7 +1105,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "routeRev":      selectedWorkOrderData.routeRev,
                 "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
-                "partNumber":    selectedWorkOrderData.partNumber
+                "partNumber":    selectedWorkOrderData.partNumber,
+                "planNumber":    selectedWorkOrderData.planNumber,
+                "planRevision":  selectedWorkOrderData.planRevision
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
@@ -1250,6 +1252,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
+            "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
@@ -2851,7 +2854,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "routeRev":      this.domain.selectedWorkOrderData.routeRev,
                 "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
-                "partNumber":    this.domain.selectedWorkOrderData.partNumber
+                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+                "planNumber":    selectedWorkOrderData.planNumber,
+                "planRevision":  selectedWorkOrderData.planRevision
             };
             return this.dataService.getOperationsList(params).then(data => {
                 if (data.data.message) {
