@@ -1,4 +1,4 @@
-// LINT_TAG 5A78951EC5E4F48616EB98EC39AAEE4627FFBF109AF768244D9D63B22B110982
+// LINT_TAG E8A97117E01E97118AD4AE213D6142E6217A07188D414022DF1E405E3AC8638F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,224 +8,222 @@ var lookupParams = {};
 var singleSelect = false;
 
 class DataSegmentFindFormController {
-	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout){
+    constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout) {
         this.name = 'dataSegmentFindForm';
         this.$timeout = $timeout;
-        this.dataService = dataService
+        this.dataService = dataService;
         this.$state = $state;
         this.dataSegmentService = datasegmentservice;
-        this.dataSegmentListGridContainer = 'dataSegmentListGridContainer'
+        this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.dataSegmentListGridData = [];
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findDataSegment(){
+    findDataSegment() {
         let self = this;
         angular.element('#fdatasegmentResult').trigger('click');
-        
+
         self.dataSegmentListGridData = [];
         let params = {
-            label: self.segmentName,
-            elementType: self.segmentType? self.segmentType.id : "",
-            businessUnit: self.userData.businessUnit,
-            appliesToNC: lookupParams.appliesTo == 'NC' ? "T" : null,
-            appliesToCH: lookupParams.appliesTo == 'CH' ? "T" : null,
-            appliesToAM: lookupParams.appliesTo == 'AM' ? "T" : null,
-            appliesToDM: lookupParams.appliesTo == 'DM' ? "T" : null,
-            appliesToGT: lookupParams.appliesTo == 'GT' ? "T" : null,
-            appliesToCA: lookupParams.appliesTo == 'CA' ? "T" : null,
-            appliesToRI: lookupParams.appliesTo == 'RI' ? "T" : null,
-            appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
-            appliesToIP: lookupParams.appliesTo == 'IP' ? 'T' : null
+            "label":              self.segmentName,
+            "elementType":        self.segmentType ? self.segmentType.id : "",
+            "businessUnit":       self.userData.businessUnit,
+            "appliesToNC":        lookupParams.appliesTo == 'NC' ? "T" : null,
+            "appliesToCH":        lookupParams.appliesTo == 'CH' ? "T" : null,
+            "appliesToAM":        lookupParams.appliesTo == 'AM' ? "T" : null,
+            "appliesToDM":        lookupParams.appliesTo == 'DM' ? "T" : null,
+            "appliesToGT":        lookupParams.appliesTo == 'GT' ? "T" : null,
+            "appliesToCA":        lookupParams.appliesTo == 'CA' ? "T" : null,
+            "appliesToRI":        lookupParams.appliesTo == 'RI' ? "T" : null,
+            "appliesToOperation": lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
+            "appliesToIP":        lookupParams.appliesTo == 'IP' ? 'T' : null
         };
         self.dataService.findCustomElement(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 self.dataSegmentListGridConfig = self.getDataSegmentListGridConfig();
                 self.dataSegmentListGridData = data.data.customElements;
             }
         });
     }
 
-    getDataSegmentListGridConfig(){
+    getDataSegmentListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getDataSegmentListGridColumns(this.vari[0], );
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.dataSegmentListGridContainer);
             if ( singleSelect ) {
                 dataGrid.option( 'selection.mode', 'single' );
-            } else{
+            } else {
                 dataGrid.option( 'selection.mode', 'multiple' );
             }
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.dataSegmentRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.dataSegmentRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
     addNewDataSegment() {
         angular.element('#dataSegmentQuery').modal('hide');
-        this.$state.go('app.datasegment.datasegmentdetail', { redirectToState: this.$state.current.name });
+        this.$state.go('app.datasegment.datasegmentdetail', { "redirectToState": this.$state.current.name });
     }
 
-    getDataSegmentListGridColumns(lang){
+    getDataSegmentListGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'label',
-                caption: lang.SEGMENT_NAME
+            {
+                "alignment": 'center',
+                "dataField": 'label',
+                "caption":   lang.SEGMENT_NAME
             },
-            {            
-                alignment: 'center',
-                dataField: 'elementType',
-                caption: lang.SEGMENT_TYPE,
-                cellTemplate: function (container, options) {
+            {
+                "alignment":    'center',
+                "dataField":    'elementType',
+                "caption":      lang.SEGMENT_TYPE,
+                "cellTemplate": function (container, options) {
                     let segmentType = self.segmentTypeList.find( x => x.id === options.data.elementType );
                     container[0].innerText = options.data.elementType ? segmentType.name : "";
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToOperation',
-                caption: lang.APPLIES_TO_OPERATION,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToOperation',
+                "caption":            lang.APPLIES_TO_OPERATION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNC',
-                caption: lang.APPLIES_TO_NC_NAME,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNC',
+                "caption":            lang.APPLIES_TO_NC_NAME,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToRI',
-                caption: lang.APPLIES_TO_RI,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRI',
+                "caption":            lang.APPLIES_TO_RI,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToIP',
-                caption: lang.APPLIES_TO_IP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToIP',
+                "caption":            lang.APPLIES_TO_IP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToCH',
-                caption: lang.APPLIES_TO_CH,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCH',
+                "caption":            lang.APPLIES_TO_CH,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToAM',
-                caption: lang.APPLIES_TO_AM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToAM',
+                "caption":            lang.APPLIES_TO_AM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToDM',
-                caption: lang.APPLIES_TO_DM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToDM',
+                "caption":            lang.APPLIES_TO_DM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToGT',
-                caption: lang.APPLIES_TO_GT,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToGT',
+                "caption":            lang.APPLIES_TO_GT,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true) ? true : false;
                     return cellvalue;
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToCA',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCA',
+                "caption":            lang.APPLIES_TO_CA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true) ? true : false;
                     return cellvalue;
                 }
             }
-        ]
+        ];
         return columns;
     }
 
-    dataSegmentGridClickOK(){
+    dataSegmentGridClickOK() {
         let dataGrid = getGridInstance(this.dataSegmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.dataSegmentFindFormGridClickOK(selectedRows);
-        angular.element('#dataSegmentQuery').modal('hide');  
+        angular.element('#dataSegmentQuery').modal('hide');
         this.dataSegmentGridClickCancel();
     }
 
-    dataSegmentGridClickCancel(){
+    dataSegmentGridClickCancel() {
         this.clearFields();
         if ( parentScope.dataSegmentFindFormClickCancel ) {
             parentScope.dataSegmentFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={} ;
+    clearFields() {
+        this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
         this.dataSegmentRowData = {};
     }
-
 }
 
 export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay) {
@@ -238,8 +236,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
     if ( selectionModeSingle ) {
         if ( selectionModeSingle == true ) {
             singleSelect = true;
-        }
-        else {
+        } else {
             singleSelect = false;
         }
     } else {
