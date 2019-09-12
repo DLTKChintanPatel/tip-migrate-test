@@ -1,10 +1,10 @@
-// LINT_TAG E3080AA71FB09A741A7C73BE4B438E91CD87586275A6D449E001B661313E7012
+// LINT_TAG 300AC43BE77028A951204DD3887B045EDED37DA5F963BC6F32C7FEB8D2711E97
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-
+import lodash from 'lodash';
 class SpecificInstructionListController extends SpecificInstructionController {
     constructor(specificInstructionListService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
         super('specificinstructionlist', dataService, specificInstructionDomain, specificInstructionListService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService);
@@ -52,6 +52,11 @@ class SpecificInstructionListController extends SpecificInstructionController {
             self1.changeSelectedRow();
         });
 
+        $scope.$on('CREATE_SPECIFIC_INSTRUCTION', () => {
+            this.domain.createNewRecord = true;
+            $state.go(self1.urlNavigateToDetails);
+        });
+
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_UPDATED', function(event, arg) {
             self1.loadData();
         });
@@ -64,6 +69,27 @@ class SpecificInstructionListController extends SpecificInstructionController {
             "store":    this.domain.specificInstructionGridData.slice(),
             "paginate": false
         });
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
+            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+        );
+    }
+
+    canEditSpecificInstruction() {
+        return !(
+            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
+            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (!this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null) != null) ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null)
+                != lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.planNumber', null))
+        );
     }
 
     loadData() {
@@ -89,7 +115,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
             "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
-            "rStatus": "A"
+            "rStatus":      "A"
         };
         this.specificInstructionListService.getSpecificInstructiosForPlan(params).then(data => {
             if (data.message) {
@@ -174,19 +200,19 @@ class SpecificInstructionListController extends SpecificInstructionController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null) {
-                this.domain.createNewDisable = true;
-                this.domain.deleteDisable = true;
-                this.domain.isCopyHeaderDisable = true;
-                this.domain.auditTrailDisable = true;
-                this.specificInstructionListGridCanEdit = false;
-            } else {
-                this.domain.createNewDisable = false;
-                this.domain.deleteDisable = false;
-                this.domain.isCopyHeaderDisable = false;
-                this.domain.auditTrailDisable = false;
-                this.specificInstructionListGridCanEdit = true;
-            }
+            // if (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null) {
+            //     this.domain.createNewDisable = true;
+            //     this.domain.deleteDisable = true;
+            //     this.domain.isCopyHeaderDisable = true;
+            //     this.domain.auditTrailDisable = true;
+            //     this.specificInstructionListGridCanEdit = false;
+            // } else {
+            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+            this.domain.deleteDisable = !this.canEditSpecificInstruction();
+            this.domain.isCopyHeaderDisable = !this.canEditSpecificInstruction();
+            this.domain.auditTrailDisable = !this.canEditSpecificInstruction();
+            this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
+            // }
         };
 
         gridConfig.onRowClick = (e) => {
