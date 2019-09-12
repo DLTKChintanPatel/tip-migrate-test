@@ -1,4 +1,4 @@
-// LINT_TAG 23EB6B031CF24AF2252B3337FFEAC2579F1EA2E960C711F7A916967EABB573E8
+// LINT_TAG 2B26513A01E21600F44A281031C0EB5F77C8CD268F555210DBC5ABBE5D142F7E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -999,11 +999,12 @@ class IpInspectInspectController extends IpInspectController {
             };
             let self = this;
             this.ipInspectService.addIpCommonCriteria( params ).then( data =>{
+                $log.info("addIpCommonCriteria result: ", data);
                 if ( data.message ) {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    data2.ipCrit.forEach( row =>{
+                    data.ipCrit.forEach( row =>{
                         row.passQty = 0;
                         row.failQty = 0;
                         this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
