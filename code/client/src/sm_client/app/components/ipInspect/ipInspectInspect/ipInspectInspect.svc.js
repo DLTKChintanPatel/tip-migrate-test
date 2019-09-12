@@ -1,4 +1,4 @@
-// LINT_TAG 4166D069FBC88D121EBC2269E17F613D5DEF579D6AEB08259929ACED236A9C54
+// LINT_TAG E0ECBBC5A8561DF8AAA3AD9D9E156AD80CFB12648B92C97BBBA24B7AA26D87DC
 'use strict';
 import $log from 'hlog';
 
@@ -555,6 +555,10 @@ class ipInspectInspectService {
 
     setInsertCommonCriteria(params) {
         return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
+    addIpCommonCriteria(params) {
+        return this.dataService.addIpCommonCriteria(params).then(result => result.data);
     }
 
     findCommonCriteriaIpList(params) {

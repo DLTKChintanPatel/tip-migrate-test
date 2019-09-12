@@ -1,4 +1,4 @@
-// LINT_TAG 3D814E47DDAE8B3CFBF2C702A2B2B541765258621716BB474609A9CCD05C9AF4
+// LINT_TAG B8E095818989E79265F9E382239E5F0060F1A8B130190A47184AA0DA114F91CD
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -226,6 +226,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.label = "";
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
+        this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
@@ -247,10 +248,11 @@ class DataSegmentDetailController extends DataSegmentController {
 
     dataModified() {
         this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
     }
 
     cancelChanges() {
-        this.domain.saveDataDisable = true;
         this.loadData();
     }
 
@@ -374,6 +376,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.whoModified = data.element.whoModified;
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
+                        this.segmentRecord.elementType = data.element.elementType;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                         let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
                         let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
@@ -383,7 +386,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
                     }
-                    this.domain.saveDataDisable = true;
+                    this.setUserAccess();
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
                         this.$state.go(this.redirectToState);
@@ -522,6 +525,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.elementId = data.element.elementId;
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
+                    this.segmentRecord.elementType = data.element.elementType;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                     let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
                     let segmentType = segmentTypeList.find( x => x.id === params.elementType );
@@ -537,7 +541,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                     this.newRecord = false;
                 }
-                this.domain.saveDataDisable = true;
+                this.setUserAccess();
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
                     this.$state.go(this.redirectToState);

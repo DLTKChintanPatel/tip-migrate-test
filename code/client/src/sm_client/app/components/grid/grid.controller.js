@@ -1,4 +1,4 @@
-// LINT_TAG C1812FEA7FA88BD9695104F88994E7B28AD7EC09D2106902989127BC53197E03
+// LINT_TAG 41699E0C88EC40B1890B128EA4A7394E4039AF7C34D4502F887D7982E9071723
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -248,6 +248,7 @@ function initDragging ( gridInstance ) {
     $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
         "hoverClass": 'column-chooser-drop-hover',
         "drop":       function ( event, ui ) {
+            let start = new Date().getTime();
             gridInstance.beginUpdate();
             let columnChooserView = gridInstance.getView( "columnChooserView" );
             let visibleColumns = columnChooserView._columnsController._columns;
@@ -278,8 +279,18 @@ function initDragging ( gridInstance ) {
             allOptions.customizeColumns( visibleColumns, true );
             columnChooserView._updateList( true );
             gridInstance.option("columns", visibleColumns);
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time9: -" + time);
             gridInstance.endUpdate();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time10: -" + time);
             gridInstance.refresh();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time11: -" + time);
+
             // gridInstance.repaint();
         }
     } );
@@ -344,13 +355,13 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode":             "virtual",
-                "showScrollbar":    "always",
-                "useNative":        false,
-                "scrollByContent":  true,
-                "scrollByThumb":    true,
-                // "columnRenderingMode": 'virtual',
-                "rowRenderingMode": 'virtual'
+                "mode":                "virtual",
+                "showScrollbar":       "always",
+                "useNative":           false,
+                "scrollByContent":     true,
+                "scrollByThumb":       true,
+                "columnRenderingMode": 'virtual',
+                "rowRenderingMode":    'virtual'
             },
             "height":          500,
             "wordWrapEnabled": true,
@@ -382,6 +393,15 @@ class GridController {
                         }
                     }
                 }
+                //Change the color of filtered row
+                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');  
+                $.each(filteredIcons, function(ind, item) {  
+                    $(item).closest('td').addClass('filterApplied');  
+                });
+                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');  
+                $.each(notFilteredIcons, function(ind, item) {  
+                    $(item).closest('td').removeClass('filterApplied');
+                });
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {

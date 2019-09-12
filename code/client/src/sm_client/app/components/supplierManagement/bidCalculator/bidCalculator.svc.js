@@ -1,4 +1,4 @@
-// LINT_TAG D8EAB747DF65041330A86C04B637D0BD78CBAF972840FB3924BEA571118D500D
+// LINT_TAG 406D94460D0BCBD145A65A8838C7C90D2ABAEB2DE77C73E0B990997B4539171D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,7 +22,11 @@ class BidCalculatorService {
         return this.dataService.getSupplierData(params).then(result => result.data)
             .then(data => {
                 angular.forEach(data.siteRating, function (value, key) {
-                    value.costFactor = Math.round(10000 / value.rating) / 100;
+                    if (value.rating) {
+                        value.costFactor = Math.round(10000 / value.rating) / 100;
+                    } else {
+                        value.costFactor = 0;
+                    }
                     angular.forEach(params.supplierList, function (val, k) {
                         if (value.supplierId == val.supplierId) {
                             value.siteCode = val.siteCode;
@@ -69,10 +73,8 @@ class BidCalculatorService {
                 "dataField":    'certified',
                 "caption":      lang.CERTIFIED,
                 "allowEditing": false,
-                "lookup":       {
-                    "dataSource": [ 'T', 'F' ],
-                },
-                "cssClass": 'readonly',
+                "cssClass":     'readonly',
+                "dataType":     'boolean',
             },
             {
                 "alignment":    'center',

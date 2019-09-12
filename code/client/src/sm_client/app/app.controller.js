@@ -1,4 +1,4 @@
-// LINT_TAG C11BC7E3908253DEA6BF97C7644E3BB9F3E92A4785F100FFF8E580A7B41ACCC1
+// LINT_TAG AC71AAA604069C15819F84D8275514EE1789F5361BA4B519062AD74AEF2EAB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -419,6 +419,10 @@ class AppController extends ComponentController {
 
         this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
+            gridConfig.onContentReady = (e) => {
+                $log.info('onContentReady', e);
+                e.component.refresh();
+            };
             var customGridConfig = {
                 "dataSource": {
                     "store": {

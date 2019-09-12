@@ -1,4 +1,4 @@
-// LINT_TAG 8A2AE3DB4849D48551C179860F1721F0F6792D1775A3E95CDCB8B72B2B1C51F5
+// LINT_TAG 714EA390129D78AD77DDFF13EF16E92190A4DDA522A13B915F810019EC999803
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -745,7 +745,7 @@ class TcDetailController extends TraceableConfigurationController {
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
 
-            dataGrid.deleteColumn('buttons');
+            e.component.beginUpdate();
 
             if ( self.tcLowerLevelList.length > 0 && e.component._isReady ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -781,6 +781,8 @@ class TcDetailController extends TraceableConfigurationController {
                         } );
                 }
             }
+
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -811,7 +813,9 @@ class TcDetailController extends TraceableConfigurationController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if (col.dataField === 'llPartNumber') {
+                if (col.type === 'buttons') {
+                    col.visible = false;
+                } else if (col.dataField === 'llPartNumber') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.llPartNumber) {
                             container.append(`${options.data.llPartNumber} `);

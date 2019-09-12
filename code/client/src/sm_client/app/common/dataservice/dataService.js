@@ -1,4 +1,4 @@
-// LINT_TAG 7DF6488F36B15F7018DD1C0A6C5EAFB66061A1A5320E36D9F2E1CB9ACE34985D
+// LINT_TAG 2B3AE0C86A6DE474C6C6BFC641946C4A74DDACB976B905824ACFB64DBE3EF6C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1015,6 +1015,10 @@ class DataService {
         return this.doPut('IPInspection/insertcommoncriteria', qryParms);
     }
 
+    addIpCommonCriteria(params) {
+        return this.doPut('ipInspection/addCommonCriteria', params);
+    }
+
     applyChangesToTcConfiguration(saveRequest, sync) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('traceableConfiguration/cleanup', saveRequest); //cleanup performs apply changes, unlock and logout.
@@ -1877,6 +1881,10 @@ class DataService {
 
     getSrCategoryData(params) {
         return this.doPut('configuration/suppliercategory/get', params);
+    }
+
+    previewSrQICRanks(params) {
+        return this.doPut('sm/previewSrQICRanks', params);
     }
 
     getSrSetup(params) {

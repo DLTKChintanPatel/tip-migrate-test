@@ -1,4 +1,4 @@
-// LINT_TAG 5E22C608A1B8561405B6F318B07F32ABA5655FCB53F8977715DEAEFCF6D6446
+// LINT_TAG 4F23F40FBE278A14CD2A722F541BE40C2878C0ED594479954E2CDB9BE79B74F9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -35,12 +35,12 @@ class ChListController extends ComplaintHandlingController {
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of CH list when we switch back to CH from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
-            this.domain.setChList([]);
-            this.domain.query = '';
-            this.domain.sfeWorkOrder = {};
-            this.domain.sfeOperation = {};
-        }
+        // if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
+        //     this.domain.setChList([]);
+        //     this.domain.query = '';
+        //     this.domain.sfeWorkOrder = {};
+        //     this.domain.sfeOperation = {};
+        // }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
         if (this.domain.isShopFloorCh) {

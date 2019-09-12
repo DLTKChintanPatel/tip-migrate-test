@@ -1,4 +1,4 @@
-// LINT_TAG BFD8667EDC3574E3E0A7A36D573CACD797F5249A3BDF8008784F3A7D0A2D1631
+// LINT_TAG 24BF839D61DD2F541F90578905D53627345AB997535A0B6FF1CA08B643A2614B
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -216,15 +216,19 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.gridDataCopyBeforeInserting = angular.copy(this.tmBusinessUnitListData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
+        angular.element("#jobCodeQuery").modal('show');
         openJobCodeFindForm(this);
     }
 
-    approvalGroupClickOk(data) {
-        this.gridKey.jobCode = data.jobCode;
-        this.gridKey.jobCodeDesc = data.jobCodeDesc;
-        this.gridKey.origBusinessUnit = data.businessUnit;
-        // this.relationDataEdited = true;
-        // this.relationNewRecord = true;
+    jobCodeFindFormGridClickOK(data) {
+        angular.element("#jobCodeQuery").modal('hide');
+        if (data && data[0]) {
+            this.gridKey.jobCode = data[0].jobCode;
+            this.gridKey.jobCodeDesc = data[0].jobCodeDesc;
+            this.gridKey.origBusinessUnit = data[0].businessUnit;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+        }
     }
 
     getTmBusinessUnitGridColumns(lang) {
