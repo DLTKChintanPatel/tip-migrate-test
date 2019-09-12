@@ -1,4 +1,4 @@
-// LINT_TAG 5B2F5BDFF0B4850D6F19736D6AFF5918822838F6903435CF9C9923BD8102367B
+// LINT_TAG 493126AE87E64883FD1337F32DE3DAA869F480992F127F42D4C692E89374682
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -306,16 +306,18 @@ public class TCMWORelationsService {
      public WOMaterialInfoResponseDTO getMaterialInfoForMaterialAllocation(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
-                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER,")
-                .add("G_WORK_ORDERS.PART_NUMBER,")
+                .add("IM_MATERIAL_ALLOCATION.WORK_ORDER PARENT_WORK_ORDER,")
+                .add("G_WORK_ORDERS.PART_NUMBER PARENT_PART_NUMBER,")
+                .add("TCM_INVENTORY.WORK_ORDER,")
+                .add("TCM_INVENTORY.PART_NUMBER,")
+                .add("G_ITEM_MASTER.PART_DESC,")
                 .add("RI_PO_LINE_ITEM.SUPPLIER,")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER,")
                 .add("TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,")
                 .add("TCM_TRANSACTION.ROOM_TEMP_EXPIRATION,")
                 .add("TCM_INVENTORY.PRE_RELEASE_NUMBER,")
                 .add("IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID,")
-                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE,")
-                .add("G_ITEM_MASTER.PART_DESC");
+                .add("IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE ");
 
         sql.add("FROM IM_MATERIAL_ALLOCATION");
 
@@ -342,7 +344,7 @@ public class TCMWORelationsService {
                 .add("G_WORK_ORDERS.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
         
         sql.add("LEFT JOIN G_ITEM_MASTER ON (")
-                .add("G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
+                .add("TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER")
                 .add("AND")
                 .add("G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)");
                 

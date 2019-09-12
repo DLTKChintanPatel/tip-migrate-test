@@ -1,4 +1,4 @@
-// LINT_TAG B3A04D71193509D9D988ED42AC54D0C96F707A8A9B14E5AF78B1FE2666F380AD
+// LINT_TAG 6EF8E3F264C7298F9B6507A0ECDBDCA18D2E42ABC26E89358B5880D31206DE10
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -19,6 +19,16 @@ public class TestInspectListRequestDTO {
     
     private Long planNumber;
     private Long planRevision;
+    
+    private Long gOperationPk;
+
+    public Long getgOperationPk() {
+        return gOperationPk;
+    }
+
+    public void setgOperationPk(Long gOperationPk) {
+        this.gOperationPk = gOperationPk;
+    }
 
     public String getWorkOrder() {
         return workOrder;

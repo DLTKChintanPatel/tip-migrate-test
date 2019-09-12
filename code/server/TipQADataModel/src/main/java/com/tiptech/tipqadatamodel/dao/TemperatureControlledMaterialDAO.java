@@ -1,4 +1,4 @@
-// LINT_TAG E44A7F064E6A6A7ABE2B5CB24B99DBE05B8816C81CA2C936033F9F7C39B90395
+// LINT_TAG C8D21DECFA227E130B8EAFDF7187F405CDDFFFBD462DD1E667BD56F1637F0401
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -324,7 +324,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" LEFT JOIN G_ITEM_MASTER_EXT ON ( ");
-        sql.append(" 	RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append(" 	TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
         sql.append(" 	AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
