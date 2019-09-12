@@ -1,4 +1,4 @@
-// LINT_TAG 79E2C2258B3DFEFE124F27AB09AEEBFA1262AE27217C7618DAE0AE44FE3B9B08
+// LINT_TAG 4BDB413CA20DB9EC9CD87C7317BC97D5181B009B91ECF9BA945881B08CE1DB48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8140,6 +8140,9 @@ class DataService {
         return this.doPut("SupplierManagement/reprocessPoLineItemRecords", params);
     }
 
+    getInspectMachineFuncResponse(url, params) {
+        return this.doPut(url, params, true);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

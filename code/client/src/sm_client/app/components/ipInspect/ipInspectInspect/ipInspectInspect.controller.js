@@ -1,4 +1,4 @@
-// LINT_TAG 66DCE8705C9527131807733C754D21FA0D61D2BEBA1C57DC6E11EF1E4B0FDF2C
+// LINT_TAG 3FB315279EF2ED4D4B7A86040ADEB700B51E4FB15E81ADD8EA862E84C48E0386
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2635,6 +2635,124 @@ class IpInspectInspectController extends IpInspectController {
             }
         }
         getGridInstance(this.customDataCalcGridContainer).refresh();
+    }
+
+    disableMachineButton() {
+        let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+        if (dataGrid) {
+            let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+            if (row && row.length > 0 && this.domain.ipSelectRow) {
+                return !(row[0].machineCapable == 'T' && this.domain.ipSelectRow.inspStatus == 'S');
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    machine() {
+        angular.element("#ipMachineModal").modal('show');
+        let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
+        this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
+    }
+    disableMachineDataPromptOk() {
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+    }
+    machineDataPromptClickOk() {
+        angular.element("#ipMachineModal").modal('hide');
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+            if (rows && rows.length > 0) {
+                let params = {
+                    "deviceId":      this.currentCritCodeDeviceId,
+                    "testName":      rows[0].critCode,
+                    "orderNumber":   this.domain.ipSelectRow.workOrder,
+                    "operationCode": this.domain.ipSelectRow.operationCode,
+                };
+                if (this.currentCritCodeMachineDataRetrievalMethod == 'S') {
+                    this.machineFunction(url, params, this.selectedRowIndex);
+                } else if (this.currentCritCodeMachineDataRetrievalMethod == 'P') {
+                    this.isInPollingMode = true;
+                    if (this.isInPollingMode) {
+                        this.pollingCount = 0;
+                        this.machineFunction(url, params, this.selectedRowIndex);
+                    }
+                } else if (this.currentCritCodeMachineDataRetrievalMethod == 'A') {
+                    this.isInAutoAcceptMode = true;
+                    if (this.isInAutoAcceptMode) {
+                        this.autoAcceptMachineStartIndex = this.selectedRowIndex;
+                        this.machineFunction(url, params, this.selectedRowIndex);
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    machineFunction(url, params, index) {
+        if (this.isInAutoAcceptMode) {
+            if ((this.isNullOrEmpty(this.ipInspectInspectionGridData[index].measue)
+            && this.ipInspectInspectionGridData[index].machineDataRetrievalMethod == 'A')
+            || this.autoAcceptMachineStartIndex == index) {
+                let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+                if (dataGrid) {
+                    dataGrid.selectRows([ index ]);
+                    this.selectedRowIndex = index;
+                    params.deviceId = this.ipInspectInspectionGridData[index].machineDataDeviceId;
+                    params.testName = this.ipInspectInspectionGridData[index].critCode;
+                }
+            } else {
+                index += 1;
+                if (index == this.ipInspectInspectionGridData.length) {
+                    index = 0;
+                }
+                if (index == this.autoAcceptMachineStartIndex) {
+                    return;
+                }
+                this.machineFunction(url, params, index);
+                return;
+            }
+        }
+        this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            if (data.data.message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.value) {
+                    if (this.isInPollingMode || this.isInAutoAcceptMode
+                        || this.ipInspectInspectionGridData[index].machineDataRetrievalMethod == 'S') {
+                        this.ipInspectInspectionGridData[index].measure = data.data.value;
+                    }
+                    if (this.isInPollingMode) {
+                        this.$timeout(() => {
+                            if (this.isInPollingMode) {
+                                this.machineFunction(url, params, index);
+                            }
+                        }, 500);
+                    }
+                    if (this.isInAutoAcceptMode) {
+                        index += 1;
+                        if (index == this.ipInspectInspectionGridData.length) {
+                            index = 0;
+                        }
+                        if (index != this.autoAcceptMachineStartIndex) {
+                            this.machineFunction(url, params, index);
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    hideAcceptForMachine() {
+        return !(this.isInPollingMode);
+    }
+
+    acceptPolingValueForMachineFunction() {
+        this.isInPollingMode = false;
     }
 }
 
