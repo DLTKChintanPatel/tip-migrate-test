@@ -340,8 +340,8 @@
                         <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || vm.domain.externalDomain == null && vm.domain.accessType != 'E'">
                             <span class="glyphicon glyphicon-remove"></span>
                         </button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.hasEditData() || vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
                     
                         <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
                             <span class="glyphicon glyphicon-ok"></span>
