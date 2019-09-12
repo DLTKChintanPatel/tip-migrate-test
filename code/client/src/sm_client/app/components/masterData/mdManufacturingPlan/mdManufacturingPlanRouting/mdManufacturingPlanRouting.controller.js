@@ -1,4 +1,4 @@
-// LINT_TAG FAABB03B1AE15BCA8A74B36F314D314BD137596BB9621D67AFB7183469B4314D
+// LINT_TAG E58F05A8B2AFAD665D9BFEE34AB9DDAB302F8B96BD2AA82DCCEA5FBD48924641
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -499,7 +499,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     canFindRouting() {
         return !this.domain.routeScreenReadOnly
             && !this.domain.routeRecordEdited
-            && this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && (this.objectIsEmpty(this.domain.routingData.gRouteCode) ? true : (this.domain.routingData.gRouteCode.planNumber ?
+                (this.domain.routingData.gRouteCode.planNumber != this.domain.currentSelectedRecord.planNumber
+                    || this.domain.routingData.gRouteCode.planRevision != this.domain.currentSelectedRecord.planRevision) : true))
             && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
