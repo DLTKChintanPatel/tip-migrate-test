@@ -4269,4 +4269,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution");
     }
+
+    public Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
+        processSnTransaction(agentInfo,logId);
+        return true;
+    }
+
+    private void processSnTransaction(AgentInfoDTO agentInfo,  long logId) throws Exception {
+
+    }
+
 }

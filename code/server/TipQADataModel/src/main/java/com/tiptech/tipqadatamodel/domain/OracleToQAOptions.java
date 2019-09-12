@@ -142,8 +142,9 @@ public class OracleToQAOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-    
 
+    @JsonProperty("SubInventories")
+    public String subInventories;
      
 
 
@@ -165,7 +166,7 @@ public class OracleToQAOptions {
                 + activateReceiverInternal + ", embeddedSNAssign=" + embeddedSNAssign + ", activateWOCustomer="
                 + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName="
                 + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID
-                + ", CombineReceivers=" + CombineReceivers + '}';
+                + ", CombineReceivers=" + CombineReceivers + ", subInventories="+ subInventories + '}';
     }
 
 }

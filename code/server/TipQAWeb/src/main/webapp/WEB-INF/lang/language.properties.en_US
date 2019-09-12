@@ -9079,3 +9079,5 @@ REPROCESS_LINE_ITEM = Reprocess Line Item
 
 TCM_PARAMETERS = TCM Parameters
 SDS_NUMBER = SDS Number
+AVAILABLE_SUBINVENTORIES = Available Subinventories - separate with semicolon (Case sensitive)
+
