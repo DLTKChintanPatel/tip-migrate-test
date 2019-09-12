@@ -1,9 +1,13 @@
-// LINT_TAG A36EFF8A7C4493B19C057239E7BD41E370F8A0AFCBA114C6BCB3B8E3A77903A4
+// LINT_TAG 116AC80BF165049FFE2548B9BAEECBAD886800EF649654A8C7639BB70FA86DFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
+import { openPoNumberFindForm } from "../../common/poNumberFindForm/poNumberFindForm.controller";
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 
 var parentScope = {};
 var woff;
@@ -32,6 +36,19 @@ class InventoryItemNumberFindFormController extends ComponentController {
         this.inventoryItemNumberListGridData = [];
         this.findForm = {};
         this.isOKDisabled = true;
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getInventoryStatusByStatusType(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    var inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
+                }
+            });
     }
 
     setup ( forcedPartNumber, traceMethod ) {
@@ -60,7 +77,9 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "toolNum":             this.findForm.toolNum,
             "inventoryStatus":     this.findForm.inventoryStatus,
             "poNumber":            this.findForm.poNumber,
-            "dateOfInventory":     this.findForm.dateOfInventory
+            "dateOfInventory":     this.findForm.dateOfInventory,
+            "workOrder":           this.findForm.workOrder,
+            "receiverNumber":      this.findForm.receiverNumber
         };
         this.dataService.findInventoryItemNumberList( params ).then( data => {
             if ( data.data.message ) {
@@ -126,7 +145,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.ASSET_NUMBER
+                "caption":   lang.STORAGE_LOCATION_ASSET_NUMBER
             },
             {
                 "alignment": 'center',
@@ -143,6 +162,16 @@ class InventoryItemNumberFindFormController extends ComponentController {
                 "dataField": 'dateOfInventory',
                 "dataType":  'date',
                 "caption":   lang.DATE_OF_INVENTORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVER_NUMBER
             }
         ];
         return columns;
@@ -189,6 +218,74 @@ class InventoryItemNumberFindFormController extends ComponentController {
         woff.setup( forcedPartNumber, traceMethod );
         angular.element( '#InventoryItemNumberFind' ).modal('show');
         angular.element( '#fiinQueryTab' ).trigger( 'click' );
+    }
+
+    openPoNumberFindForm() {
+        angular.element('#InventoryItemNumberFind').modal('hide');
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(data) {
+        this.findForm.poNumber = data[0].poNumber;
+        this.hideSubModalForm('poNumberQuery');
+    }
+
+    poNumberGridClickCancel() {
+        this.hideSubModalForm('poNumberQuery');
+    }
+
+    openReceiverFindForm () {
+        angular.element('#InventoryItemNumberFind').modal('hide');
+        angular.element( '#receiverQuery' ).modal( 'show' );
+        openReceiverFindForm( this );
+    }
+
+    receiverFindFormGridClickOK ( selectedRow ) {
+        this.findForm.receiverNumber = selectedRow.receiverNum;
+        this.hideSubModalForm('receiverQuery');
+    }
+
+    receiverFindFormClickCancel() {
+        this.hideSubModalForm('receiverQuery');
+    }
+
+    openWorkOrderFindForm () {
+        angular.element('#InventoryItemNumberFind').modal('hide');
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this);
+    }
+
+    workOrderFindFormClickCancel() {
+        this.hideSubModalForm('WorkOrderFind');
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        this.findForm.workOrder = selectedRow.workOrder;
+        this.hideSubModalForm('WorkOrderFind');
+    }
+
+    openAssetNumberFindForm() {
+        angular.element('#InventoryItemNumberFind').modal('hide');
+        angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this, false);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        this.findForm.toolNum = selectedRows[0].toolNum;
+        this.hideSubModalForm('assetNumberQuery');
+    }
+
+    assetNumberGridClickCancel() {
+        this.hideSubModalForm('assetNumberQuery');
+    }
+
+    hideSubModalForm(div) {
+        angular.element('#' + div).modal('hide');
+        angular.element('#InventoryItemNumberFind').modal('show');
+        setTimeout(() => {
+            angular.element('#fiinQueryTab').trigger('click');
+        }, 100);
     }
 }
 
