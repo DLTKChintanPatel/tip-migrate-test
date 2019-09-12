@@ -1,4 +1,4 @@
-// LINT_TAG 3B97F96384B9B8B9C231B6DAF6F55640E6966F279487780DA956CA7C578E5892
+// LINT_TAG 4D0DF6B1D5F4E0ACF78A1B43911D5E5E75FC1D0A0B8B229B79D773AE218097BA
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -604,9 +604,30 @@ class NonTraceableResultController extends RIResultController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                    this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
+                        .then(data => {
+                            $log.info('Received: ', data);
+                            if (data.message) {
+                                this.$state.go('error', { "data": data.message });
+                            } else {
+                                this.domain.associatedSubtiers = data.data.subtiers;
+                                this.domain.associatedSubtiersIndices = [];
+                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                                    let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
+                                        return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
+                                    });
+                                    if (findIndex == -1) {
+                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = false;
+                                    } else {
+                                        this.domain.associatedSubtiersIndices.push(i);
+                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
+                                    }
+                                }
+                            }
+                            openRIAssociatedSubTierSuppliersListingModal();
+                        });
                 }
             });
-        openRIAssociatedSubTierSuppliersListingModal(this);
     }
 
     RIAssocaitedSubTierSuppliersCLickOk() {

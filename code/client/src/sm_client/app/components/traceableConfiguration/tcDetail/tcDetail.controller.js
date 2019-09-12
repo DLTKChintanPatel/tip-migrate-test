@@ -1,4 +1,4 @@
-// LINT_TAG B5C95BDB58144CFBAA3B214F8E0DD8314F712435010B611EF6724721A3A8FA23
+// LINT_TAG CECE6EB3575A5713A04027741C76EB34ACE9E7E5ED869D1B85CFC1591E3633E7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -871,17 +871,6 @@ class TcDetailController extends TraceableConfigurationController {
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
-                    };
-                    col.editCellTemplate = (container, options) => {
-                        container.empty();
-                        $('<div style="z-index: 1000;"/>').dxTextBox({
-                            "inputAttr":      { 'style': 'text-transform: uppercase' },
-                            "value":          options.value,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value.toUpperCase());
-                            }
-                        }).appendTo(container);
-                        container.append(this.$compile(`<i class="fa fa-ellipsis-v" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
                 } else if (col.dataField == 'llSerialNumber') {
                     col.cellTemplate = (container, options) => {

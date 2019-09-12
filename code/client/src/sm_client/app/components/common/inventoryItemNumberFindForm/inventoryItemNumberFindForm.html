@@ -24,7 +24,7 @@
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">Clear</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">Cancel</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.inventoryItemNumberGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">Cancel</button>
                             <button type="button" class="btn btn-primary" ng-click="vm.findInventoryItemNumber()" ng-attr-title="{{vm.vari[0].QUERY}}">Query</button>
                         </div>
                     </div>
@@ -41,18 +41,28 @@
                                 <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.lotCode"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-5">
-                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.toolNum"  name="none" autocomplete="off"/>
+                                <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.toolNum"  name="none" autocomplete="off">
+                                <span
+                                    ng-click="vm.openAssetNumberFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5">
                                 <label>{{vm.vari[0].INVENTORY_STATUS}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.inventoryStatus"  name="none" autocomplete="off"/>
+                                <!-- <input type="text" class="form-control" ng-model="vm.findForm.inventoryStatus"  name="none" autocomplete="off"/> -->
+                                <select class="form-control" ng-model="vm.findForm.inventoryStatus" ng-options="x for x in vm.inventoryStatusList">
+                                </select>
                             </div>
                             <div class="col-sm-5">
                                 <label>{{vm.vari[0].PO_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.poNumber"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" ng-model="vm.findForm.poNumber"  name="none" autocomplete="off">
+                                <span
+                                    ng-click="vm.openPoNumberFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>                                   
                         <div class="row margin-btn-rows">
@@ -63,6 +73,24 @@
                             <div class="col-sm-5">
                                 <label>{{vm.vari[0].DATE_OF_INVENTORY}}</label>
                                 <input type="date" class="form-control" ng-model="vm.findForm.dateOfInventory" />
+                            </div>
+                        </div> 
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-5">
+                                <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                <input class="form-control" capitalize="true" type="text" ng-model="vm.findForm.workOrder" autocomplete="off">
+                                <span
+                                    ng-click="vm.openWorkOrderFindForm()"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                            <div class="col-sm-5">
+                                <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.receiverNumber" capitalize="true" name="none" autocomplete="off">
+                                <span 
+                                    ng-click="vm.openReceiverFindForm()" 
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                     </div>
@@ -90,3 +118,7 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

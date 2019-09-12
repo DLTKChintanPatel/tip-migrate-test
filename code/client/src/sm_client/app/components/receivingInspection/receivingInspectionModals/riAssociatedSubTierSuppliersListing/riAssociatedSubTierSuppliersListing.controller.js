@@ -1,4 +1,4 @@
-// LINT_TAG 674D4A1E93C42138DC45E574A50019CB790CF97219845F87E3E55911F1B3C4C9
+// LINT_TAG 3EE7E76715839A3F2B15660B4D19ACF27F6CB4F06D706FE415AC8EE3B82A5C95
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -52,17 +52,78 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results'
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
-            getGridInstance(self.associatedSubTierSuppliersGridContainer).option( 'selection.mode', 'multiple' );
+            if (this.isFirstTime) {
+                dataGrid.selectRowsByIndexes(this.domain.associatedSubtiersIndices);
+                this.isFirstTime = false;
+            }
+            // let selectedRowsData = dataGrid.getSelectedRowsData();
+            // for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+            //     let findIndex = selectedRowsData.findIndex(record => record.supplierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber);
+
+            //     if (findIndex == -1) {
+            //         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = false;
+            //     } else {
+            //         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
+            //     }
+            // }
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
+            if (e.currentSelectedRowKeys.length > 0) {
+                let valueChanged = false;
+                e.currentSelectedRowKeys.forEach(record => {
+                    let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+                    if (index != -1) {
+                        if (!this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
+                            this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = true;
+                        }
+                    }
+                });
+            }
+            if (e.currentDeselectedRowKeys.length > 0) {
+                let valueChanged = false;
+                e.currentDeselectedRowKeys.forEach(record => {
+                    let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+                    if (index != -1) {
+                        if (this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
+                            this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = false;
+                        }
+                    }
+                });
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onSelectionChanged', e);
         };
         return gridConfig;
+    }
+
+    updateValues(e) {
+        if (e.currentSelectedRowKeys.length > 0) {
+            e.currentSelectedRowKeys.forEach(record => {
+                let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+                if (index != -1) {
+                    this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = true;
+                }
+            });
+        }
+        if (e.currentDeselectedRowKeys.length > 0) {
+            e.currentDeselectedRowKeys.forEach(record => {
+                let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+                if (index != -1) {
+                    this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = false;
+                }
+            });
+        }
     }
 
     getAssociatedSubTierSuppliersGridColumns(self) {
@@ -112,6 +173,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
 
 export function openRIAssociatedSubTierSuppliersListingModal() {
     angular.element('#selectassociatedsubtiersupplier').modal('show');
+    rias.isFirstTime = true;
     rias.loadAssociatedSubTierSuppliersData();
 }
 

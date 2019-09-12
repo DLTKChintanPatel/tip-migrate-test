@@ -1,4 +1,4 @@
-// LINT_TAG 25F7DFA6DFEA422E0004B212CBAC209E960FE5A71EAD28ADBB5A0B37411A8A4B
+// LINT_TAG 86718D490BFCB2656E5B3175BD05B87D5AE23F7C5CEEC3DDEE4E77B0EB9B412D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5783,6 +5783,14 @@ class ShopFloorExecutionController extends ComponentController {
                     this.tcDetailService.checkDoubles(rowdata).then(rtn => {
                         this.tcDetailService.checkDupCount(rtn, rowdata, this);
                     });
+                }
+            }
+        };
+
+        gridConfig.onCellPrepared = (options) => {
+            if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
+                if (options.row.data.traceByShelfLife == 'T') {
+                    options.cellElement.css('background-color', '#3693F8');
                 }
             }
         };

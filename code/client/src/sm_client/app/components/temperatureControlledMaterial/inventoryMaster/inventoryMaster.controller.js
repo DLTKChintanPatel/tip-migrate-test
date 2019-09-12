@@ -1,4 +1,4 @@
-// LINT_TAG 2DE3F5BC4656659092C6D96E90A016830F5ADCF0F1166BDEFC931EEA0DF02639
+// LINT_TAG ACD23A708B45B53F554AC83504EE75AA0023FD0CB843E403751DF0A79C694DFD
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -119,7 +119,7 @@ class InventoryMasterController extends ComponentController {
         params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
         params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate;
         params.businessUnit = this.userData.businessUnit;
-
+        params.remainingRoomMinutes = this.domain.currentSelectedIM.remainingRoomMinutes;
         return params;
     }
 
