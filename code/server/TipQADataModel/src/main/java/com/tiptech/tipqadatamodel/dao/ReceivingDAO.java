@@ -1,4 +1,4 @@
-// LINT_TAG 4EDA4894DE834FC9E9FF8E515E99460832724FA5417E4D14B7C0C3E12F2F68A1
+// LINT_TAG 5402B0A255F545A905ABE9358136859D45E4B45CE73BB29EBCD2432518A47D86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2807,6 +2807,40 @@ public class ReceivingDAO extends BaseDAO {
             return riNumCustDataCalcHist;
         } else {
             return null;
+        }
+    }
+    
+    @Transactional
+    public List<RiSubTierAssociation> getRiSubTierAssociationList(long riRecordPk, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiSubTierAssociation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("riRecordPk", riRecordPk));
+        List<RiSubTierAssociation> response = cr.list();
+        return response;
+    }
+    
+    @Transactional
+    public void saveNewRiSubTierAssociation(List <RiSubTierAssociation> toSave, List <RiSubTierAssociation> toDelete) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(Object object : toDelete) {
+                session.delete(object);
+            }
+            for (Object object: toSave) {
+                session.saveOrUpdate(object);
+            }
+            tx.commit();
+            success = true;
+        } catch (Exception e) {
+            tx.rollback();
+            success = false;
+            throw e;
+        } finally {
+            session.close();
         }
     }
 }

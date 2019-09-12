@@ -1,4 +1,4 @@
-// LINT_TAG B15180C3E773CCC99A61AAA5B05B5E8AD4588C7399AB49E92365396041DA193B
+// LINT_TAG E8886787F47587519B5BFFB3B3E6E67998DAEFF755A406DDBBBE3B10A5E6A4A4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -92,6 +92,8 @@ import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
@@ -5615,15 +5617,32 @@ public class ReceivingInspectionService {
     
     public void SaveRiSubTierAssociation(SaveRiSubTierAssociationRequestDTO request) throws Exception {
         List <RiSubTierAssociation> riSubTierAssociations = request.getRiSubTierAssociations();
+        List <RiSubTierAssociation> riSubTierAssociationsToSave = new ArrayList<>();
+        List <RiSubTierAssociation> riSubTierAssociationsToDelete = new ArrayList<>();
         if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
             for(RiSubTierAssociation record: riSubTierAssociations) {
                 RiSubTierAssociation riAssociation = receivingDAO.getRiSubTierAssociation(record.getRiRecordPk(), record.getBusinessUnit(), record.getSubTierName());
-                if( riAssociation != null ) {
-                    throw new Exception("DUPLICATE_RECORD");
+                if( riAssociation == null ) {
+                    riSubTierAssociationsToSave.add(record);
                 }
             }
-            receivingDAO.saveOrUpdateObjects(riSubTierAssociations);
         }
+        List <RiSubTierAssociation> prevAssociations = receivingDAO.getRiSubTierAssociationList(request.getRiRecordPk(), request.getBusinessUnit());
+        if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
+            riSubTierAssociationsToDelete = prevAssociations;
+        }
+        else {
+            for(RiSubTierAssociation record: prevAssociations) {
+
+                List<RiSubTierAssociation> l = riSubTierAssociations.stream()
+                        .filter(s -> record.getSubTierName().equals(s.getSubTierName()))
+                        .collect(Collectors.toList());
+                if (isNull(l) || l.size() == 0) {
+                    riSubTierAssociationsToDelete.add(record);
+                }
+            }
+        }
+        receivingDAO.saveNewRiSubTierAssociation(riSubTierAssociationsToSave, riSubTierAssociationsToDelete);
     }
     
     public GetCustomDataCalcRunTimeDataResponseDTO getRiCustomDataCalcRunTimeData(GetCustomDataCalcRunTimeDataRequestDTO request) throws Exception {
@@ -5991,6 +6010,12 @@ public class ReceivingInspectionService {
              riResultDAO.saveRiNumResult(riNumResult);             
          }
                   
+         return response;         
+     }
+     
+     public AssociatedSubTierListResponseDTO getAssociatedSupplierSubtiersList(AssociatedSubTierListRequestDTO req) throws Exception {
+         List<RiSubTierAssociation>  riSubTierAssociationRecords = receivingDAO.getRiSubTierAssociationList(req.getRiRecordPk(), req.getBusinessUnit());
+         AssociatedSubTierListResponseDTO response = new AssociatedSubTierListResponseDTO(riSubTierAssociationRecords);
          return response;         
      }
 }

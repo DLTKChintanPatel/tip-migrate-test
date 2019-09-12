@@ -1,4 +1,4 @@
-// LINT_TAG 2C2160247554110272C1600F5925C875629401AF57583DC90A6809893AE11ADA
+// LINT_TAG 8A2368F4DB9DB2E3F4437A355536E41C3FBE5E85083F1C3633E19E422B5CD03A
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -80,6 +80,8 @@ import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1084,6 +1086,21 @@ public class ReceivingInspectionController {
         try{
             if(request != null && request.validate()) {
                 response = receivingInspectionService.saveRiNumCustomDataCalcHist(request);
+            }
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getAssociatedSupplierSubtiersList", method = RequestMethod.PUT)
+    public AssociatedSubTierListResponseDTO getAssociatedSupplierSubtiersList(@RequestBody AssociatedSubTierListRequestDTO request) {
+        AssociatedSubTierListResponseDTO response = new AssociatedSubTierListResponseDTO();
+        try{
+            if(request != null && request.validate()) {
+                response = receivingInspectionService.getAssociatedSupplierSubtiersList(request);
             }
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);
