@@ -1,4 +1,4 @@
-// LINT_TAG 61758425D31931C438BC1E1831F71FDB6B02C40A7B184DDA1B470D1DD48F7BC9
+// LINT_TAG F2EE4E9AFA719D72085031D048B6A8BA9B3A3F7DF3C77144B46568DEA9011B55
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1461,6 +1461,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     } else {
                         this.createNewCustomElement();
                     }
+                    // TODO:
+                    //Data is not loading in datagrid on first attempt
+                    getGridInstance(this.customDataCalcGridContainer).refresh();
                 }
             });
         }
