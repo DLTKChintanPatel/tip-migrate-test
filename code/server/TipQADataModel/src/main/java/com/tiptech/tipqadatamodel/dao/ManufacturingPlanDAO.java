@@ -439,6 +439,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.R_STATUS = 'A'");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
