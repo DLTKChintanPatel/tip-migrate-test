@@ -1,4 +1,4 @@
-// LINT_TAG 3C07622B1E807D169E3A14408A7BDC5704CB1FA0AFAC0CDA6F63CAF6A4D2C10B
+// LINT_TAG 23EB6B031CF24AF2252B3337FFEAC2579F1EA2E960C711F7A916967EABB573E8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -992,53 +992,22 @@ class IpInspectInspectController extends IpInspectController {
             //this.insertCriteriaObj.commonCriteria.isNewCriteriaRow = true;
             //this.inspectionData.specificCriteriaDTOList.push(this.insertCriteriaObj.commonCriteria);
             let params = {
-                "critCode":     this.insertCriteriaObj.commonCriteria,
-                "businessUnit": this.userData.businessUnit,
+                "ipsn":          this.inspectionData.ipRec.ipsn,
+                "critCode":      this.insertCriteriaObj.commonCriteria,
+                "businessUnit":  this.userData.businessUnit,
+                "serialNumbers": this.inspectionData.serialList
             };
-            let newCrit = [];
             let self = this;
-            this.ipInspectService.findCommonCriteriaIpList( params ).then( data =>{
+            this.ipInspectService.addIpCommonCriteria( params ).then( data =>{
                 if ( data.message ) {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if ( data.commonCriteriaList.length == 1 ) {
-                        let qry = {
-                            "critCode":     this.insertCriteriaObj.commonCriteria,
-                            "critRev":      data.commonCriteriaList[0].critRev,
-                            "lotQty":       this.inspectionData.ipRec.lotQty,
-                            "businessUnit": this.userData.businessUnit,
-                        };
-                        newCrit = data.commonCriteriaList[0];
-                        this.ipInspectService.getSingleCommonCriteriaLookup( qry ).then( data1 =>{
-                            if ( data1.message ) {
-                                let warningMessage = self.getVariMessage(data1.message);
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                angular.merge( newCrit, data1 );
-                                newCrit.critType = "I";
-                                let insert = {
-                                    "ipsn":                      this.inspectionData.ipRec.ipsn,
-                                    "ipCrit":                    newCrit,
-                                    "serialNumbers":             this.inspectionData.serialList,
-                                    "lotQty":                    this.inspectionData.ipRec.lotQty,
-                                    "requireSerialMeasurements": this.inspectionData.ipTypeObj.requireSerialMeasurements,
-                                };
-                                this.ipInspectService.setInsertCommonCriteria( insert ).then( data2 =>{
-                                    if ( data2.message ) {
-                                        let warningMessage = self.getVariMessage(data2.message);
-                                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else {
-                                        data2.ipCrit.forEach( row =>{
-                                            row.passQty = 0;
-                                            row.failQty = 0;
-                                            this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
-                                        } );
-                                    }
-                                } );
-                            }
-                        } );
-                    }
+                    data2.ipCrit.forEach( row =>{
+                        row.passQty = 0;
+                        row.failQty = 0;
+                        this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
+                    } );
                 }
             } );
         } else if ( this.insertCriteriaObj.blankCriteria != null ) {

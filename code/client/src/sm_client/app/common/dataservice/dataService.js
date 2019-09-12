@@ -1,4 +1,4 @@
-// LINT_TAG 38A2DC2B433C78166F5C3ECBAFD113704F5ABECA3A773A2BE1A413B850F751F0
+// LINT_TAG 2B3AE0C86A6DE474C6C6BFC641946C4A74DDACB976B905824ACFB64DBE3EF6C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1013,6 +1013,10 @@ class DataService {
     // duplicate? see ipInsertCommonCriteria
     setInsertCommonCriteria(qryParms) {
         return this.doPut('IPInspection/insertcommoncriteria', qryParms);
+    }
+
+    addIpCommonCriteria(params) {
+        return this.doPut('ipInspection/addCommonCriteria', params);
     }
 
     applyChangesToTcConfiguration(saveRequest, sync) {
@@ -4303,6 +4307,15 @@ class DataService {
 
     getNonconformList(params) {
         return this.doPut('/nc/getNonconformList', params);
+    }
+
+    clearCustomElementIdCache() {
+        this.customElementIdCache = {};
+    }
+
+    clearCustomElementIdCacheEntry(params) {
+        let key = JSON.stringify(params);
+        delete this.customElementIdCache[key];
     }
 
     getAllCustomElements(params) {

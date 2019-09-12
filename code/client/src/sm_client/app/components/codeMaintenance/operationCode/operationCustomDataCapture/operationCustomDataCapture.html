@@ -51,7 +51,7 @@
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
+                        <input type="checkbox" ng-disabled="element.elementType == 'sectionHeader' && !element.isRequired" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].REQUIRED}}</label>
                         <span class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span>
                     </div>
@@ -66,19 +66,21 @@
         </div>
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
-        <tipgrid 
-            gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
-            gridconfig= "vm.pieceLevelElementsGridConfig" 
-            results= "vm.pieceLevelElementsGridData" 
-            gridcanedit= "vm.pieceLevelElementsGridCanEdit"
-            stategenericname= "vm.pieceLevelElementsConfigGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
+        <div ng-if="vm.viewPieceGrid">
+            <tipgrid 
+                gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
+                gridconfig= "vm.pieceLevelElementsGridConfig" 
+                results= "vm.pieceLevelElementsGridData" 
+                gridcanedit= "vm.pieceLevelElementsGridCanEdit"
+                stategenericname= "vm.pieceLevelElementsConfigGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm">
+            </tipgrid>
+        </div>
     </div>
 </div>
 
