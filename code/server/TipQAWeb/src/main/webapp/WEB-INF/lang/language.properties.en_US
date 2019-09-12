@@ -8310,9 +8310,7 @@ QIC_NOT_FOUND = Qualitiative Indicator code not found for current unit
 QIC_NOT_FOUND_FOR_RELATION = QIC code not found for updateRelation.
 QIC_IS_USED_BY_SR = QIC code is being used by a SR Category. You can not delete it.
 QIC_IS_USED_BY_SUPPLIER = QIC code is being used by a supplier. You can not delete it.
-
 YOU_ARE_NOT_ALLOWED_TO_EDIT_WITH_A_RECALCULATE_STATUS = You are not allowed to edit items with a Recalculate status.
-
 FIND_JOB_CODE=Find Job Code
 ENTER_SUPPLER_TYPE = Please enter a Supplier Type
 DUPLICATE_SUPPLIER_TYPE = Duplicate Supplier Type already exists in the database.
@@ -8328,17 +8326,15 @@ SUPPLIER_STATUS_NOT_FOUND = Supplier Status not found for current unit
 SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delete it.
 ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
-
 NUMBER_REGISTERED = Number Registered
 NUMBER_SCHEDULED = Number Scheduled
 EXPIRED_SKILLS_SEARCH = Expired Skills Search
-
 NO_RECORDS_FOUND_TRY_BROADENING_YOUR_SEARCH_BEFORE_CONTINUING = No records were found. Try broadening your search before continuing.
 FIND_PERSONNEL_WITH_EXPIRED_SKILL = Find Personnel with %1% Skill already Expired or Expiring in %2% Days
 SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB = Skill Level must be entered in the Class tab before searching expired skills.
 LOOK_AHEAD_DAYS = Look Ahead Days
-
 LOWER_LEVEL = Lower Level
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
+BUTTONS = Buttons
 
 CHANGING_CR_CATEGORY_WARNING = Changing the Supplier Category will add new Qualitative Indicators that did not previously exist and remove any that are not in the new Supplier Category.  Do you wish to Continue?
