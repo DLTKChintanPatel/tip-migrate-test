@@ -393,6 +393,15 @@ class GridController {
                         }
                     }
                 }
+                //Change the color of filtered row
+                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');  
+                $.each(filteredIcons, function(ind, item) {  
+                    $(item).closest('td').addClass('filterApplied');  
+                });
+                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');  
+                $.each(notFilteredIcons, function(ind, item) {  
+                    $(item).closest('td').removeClass('filterApplied');
+                });
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {
