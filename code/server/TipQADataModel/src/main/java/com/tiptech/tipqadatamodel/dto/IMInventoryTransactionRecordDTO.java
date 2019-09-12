@@ -1,7 +1,10 @@
-// LINT_TAG E8947C57F8B84A3771921E69469FEFA039A62FDB1DCCAFC26DC3E3EFDB8D234F
+// LINT_TAG 6B9EE5AFEAD086E0FDDA5EF3C54C69857C7DB8D97C105842DF00833B2524D29E
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class IMInventoryTransactionRecordDTO {
@@ -22,6 +25,38 @@ public class IMInventoryTransactionRecordDTO {
     private Long shelfLifeWarningDays;
     private Date shelfLifeWipExpirationDate;
     private Long coolerLifeWarningMinutes;
+    private String toolNum;
+    private String poNumber;
+    private Date dateOfInventory;
+    private String receivedBy;
+    private String receiverNumber;
+    private long requalificationPerformed;
+    private String inspectedBy;
+    private long commentMtsn;
+    private Long attachmentGrp;
+    private long revision;
+    private String revisedBy;
+    private Date dateRevised;
+    private String receiverDisposition;
+    private String certificateNumber;
+    private String rStatus;
+    private long tcmInventoryPk;
+    private long poLine;
+    private long poReleaseNum;
+    private Date dateReceiverCompleted;
+    private Long transactionSn;
+    private String containerOpened;
+    private Date dateContainerOpened;
+    private String partBuyer;
+    private String partPlanner;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    private String mslLevel;
+    private String msdsNumber;
+    private Long shelfLifeDaysWip;
+    private Long roomLifeWarningMinutes;
+    private Long coolerLifeMinutes;
+    private TcmTransaction tcmTransaction;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -44,6 +79,51 @@ public class IMInventoryTransactionRecordDTO {
         this.shelfLifeWipExpirationDate = (Date) element[i++];
         this.coolerLifeWarningMinutes = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
+        this.toolNum = (String)element[i++];
+        this.poNumber = (String)element[i++];
+        this.dateOfInventory = (Date)element[i++];
+        this.receivedBy = (String)element[i++];
+        this.receiverNumber = (String)element[i++];
+        this.requalificationPerformed = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.inspectedBy = (String)element[i++];
+        this.commentMtsn = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.attachmentGrp = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.revision = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.revisedBy = (String)element[i++];
+        this.dateRevised = (Date)element[i++];
+        this.receiverDisposition = (String)element[i++];
+        this.certificateNumber = (String)element[i++];
+        this.rStatus = (String)element[i++];
+        this.tcmInventoryPk = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.poLine = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.poReleaseNum = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.dateReceiverCompleted = (Date)element[i++];
+        this.transactionSn = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.containerOpened = (String)element[i++];
+        this.dateContainerOpened = (Date)element[i++];
+        this.partBuyer = (String)element[i++];
+        this.partPlanner = (String)element[i++];
+        this.roomLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.mslLevel = (String)element[i++];
+        this.msdsNumber = (String)element[i++];
+        this.shelfLifeDaysWip = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.roomLifeWarningMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.coolerLifeMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+
         if(forWorkOrder){
           this.workOrder = (String) element[i++];
           this.allocationStatus = (String) element[i++];
@@ -174,6 +254,7 @@ public class IMInventoryTransactionRecordDTO {
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
+
     public Long getCoolerLifeWarningMinutes() {
         return coolerLifeWarningMinutes;
     }
@@ -182,4 +263,259 @@ public class IMInventoryTransactionRecordDTO {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Date getDateOfInventory() {
+        return dateOfInventory;
+    }
+
+    public void setDateOfInventory(Date dateOfInventory) {
+        this.dateOfInventory = dateOfInventory;
+    }
+
+    public String getReceivedBy() {
+        return receivedBy;
+    }
+
+    public void setReceivedBy(String receivedBy) {
+        this.receivedBy = receivedBy;
+    }
+
+    public long getRequalificationPerformed() {
+        return requalificationPerformed;
+    }
+
+    public void setRequalificationPerformed(long requalificationPerformed) {
+        this.requalificationPerformed = requalificationPerformed;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public long getCommentMtsn() {
+        return commentMtsn;
+    }
+
+    public void setCommentMtsn(long commentMtsn) {
+        this.commentMtsn = commentMtsn;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public String getReceiverDisposition() {
+        return receiverDisposition;
+    }
+
+    public void setReceiverDisposition(String receiverDisposition) {
+        this.receiverDisposition = receiverDisposition;
+    }
+
+    public String getCertificateNumber() {
+        return certificateNumber;
+    }
+
+    public void setCertificateNumber(String certificateNumber) {
+        this.certificateNumber = certificateNumber;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public long getTcmInventoryPk() {
+        return tcmInventoryPk;
+    }
+
+    public void setTcmInventoryPk(long tcmInventoryPk) {
+        this.tcmInventoryPk = tcmInventoryPk;
+    }
+
+    public Long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
+
+    public long getPoReleaseNum() {
+        return poReleaseNum;
+    }
+
+    public void setPoReleaseNum(long poReleaseNum) {
+        this.poReleaseNum = poReleaseNum;
+    }
+
+    public Date getDateReceiverCompleted() {
+        return dateReceiverCompleted;
+    }
+
+    public void setDateReceiverCompleted(Date dateReceiverCompleted) {
+        this.dateReceiverCompleted = dateReceiverCompleted;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public Long getTransactionSn() {
+        return transactionSn;
+    }
+
+    public void setTransactionSn(Long transactionSn) {
+        this.transactionSn = transactionSn;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
+    }
+
+    public Date getDateContainerOpened() {
+        return dateContainerOpened;
+    }
+
+    public void setDateContainerOpened(Date dateContainerOpened) {
+        this.dateContainerOpened = dateContainerOpened;
+    }
+
+    public String getPartBuyer() {
+        return this.partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartPlanner() {
+        return this.partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getMslLevel() {
+        return this.mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public String getMsdsNumber() {
+        return this.msdsNumber;
+    }
+
+    public void setMsdsNumber(String msdsNumber) {
+        this.msdsNumber = msdsNumber;
+    }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public String getInspectedBy() {
+        return inspectedBy;
+    }
+
+    public void setInspectedBy(String inspectedBy) {
+        this.inspectedBy = inspectedBy;
+    }
+
+    public TcmTransaction getTcmTransaction() {
+        return tcmTransaction;
+    }
+
+    public void setTcmTransaction(TcmTransaction tcmTransaction) {
+        this.tcmTransaction = tcmTransaction;
+    }
 }
