@@ -1,4 +1,4 @@
-// LINT_TAG 7D4D3756C7D368D34B240BB0E0243D0F425E2019EE59433D66B6319ECBC886A3
+// LINT_TAG 9CF83A7EE171F8B60E9413479E1901D868FF4438DCC547DF260228B2FE13368
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -81,6 +81,9 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long spcCritSn;
     private String inspectionLevel;
     private long ipNumResultPk;
+    private String machineCapable;
+    private String machineDataRetrievalMethod;
+    private String machineDataDeviceId;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -597,8 +600,30 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.inspectionLevel = inspectionLevel;
     }
     
-    
-    
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
+    public String getMachineDataRetrievalMethod() {
+        return machineDataRetrievalMethod;
+    }
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) {
+        this.machineDataRetrievalMethod = machineDataRetrievalMethod;
+    }
+
+    public String getMachineDataDeviceId() {
+        return machineDataDeviceId;
+    }
+
+    public void setMachineDataDeviceId(String machineDataDeviceId) {
+        this.machineDataDeviceId = machineDataDeviceId;
+    }
+  
     @Override
     public String toString() {
         StringBuilder strBuilder = new StringBuilder(100);

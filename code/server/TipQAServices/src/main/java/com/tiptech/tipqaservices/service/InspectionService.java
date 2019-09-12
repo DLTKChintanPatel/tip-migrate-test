@@ -1,4 +1,4 @@
-// LINT_TAG 16D967C06C866C963037DE1AF03721A5D627CB305893A8B22EBC0D8427CC34A6
+// LINT_TAG ADE8BA5222590EE48BDD6BB14236C723BD57F5BE646D2F133068E24192DC3D88
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1860,6 +1860,9 @@ public class InspectionService {
                     if ( "S".equals( ipResult.getCritType() ) ) {
                         inspectionCriteriaDTO.setPeriodType( ipCriteria.getPeriodType() );
                     }
+                    inspectionCriteriaDTO.setMachineCapable(ipCriteria.getMachineCapable());
+                    inspectionCriteriaDTO.setMachineDataDeviceId(ipCriteria.getMachineDataDeviceId());
+                    inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCriteria.getMachineDataRetrievalMethod());
                 }
                 
             } else {  //Common Criteria. 
