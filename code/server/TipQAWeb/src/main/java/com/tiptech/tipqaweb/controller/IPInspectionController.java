@@ -1,4 +1,4 @@
-// LINT_TAG 2D7C1C80F7D88A1E8D51897E242C43E2237E22972781E0FA956B9C1FB367DA3D
+// LINT_TAG B9D94B300303FCC4AD85D138A380B9E117111B45492A2C9538A6CA3E8F739750
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
+import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
@@ -401,6 +402,22 @@ public class IPInspectionController {
             logger.error(th.getMessage(), th);
             //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
             response = new RecordLockingResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipInspection/addCommonCriteria", method = RequestMethod.PUT)
+    public InsertCommonCriteriaResponseDTO addCommonCriteria( @RequestBody AddCommonCriteriaRequestDTO req ) {
+        InsertCommonCriteriaResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.addCommonCriteria(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new InsertCommonCriteriaResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
