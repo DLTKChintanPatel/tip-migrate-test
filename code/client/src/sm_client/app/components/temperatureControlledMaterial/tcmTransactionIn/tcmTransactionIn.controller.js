@@ -1,4 +1,4 @@
-// LINT_TAG 3FFA4B11E9AF402BA971FD5487D2E02C7CD5BA346D82B6F5B2C2D4C92109AC0F
+// LINT_TAG 630F43770214FF5C6BC1DC5102C36ECBB8B7EE644D296DE4C11A2FD2A3580D0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -557,9 +557,9 @@ class TcmTransactionInController extends ComponentController {
     splitItemOk() {
         if (this.splitQuantity > 1) {
             let params = {
-                "inventoryItemNumber": this.currentSelectedRecord.inventoryItemNumber,
-                "splitNumber":         this.splitQuantity,
-                "businessUnit":        this.userData.businessUnit
+                "inventory":    this.currentSelectedRecord,
+                "splitNumber":  this.splitQuantity,
+                "businessUnit": this.userData.businessUnit
             };
             this.tcmTransactionInService.splitInventoryItemTransactionIn(params).then(data => {
                 if (data.message) {
@@ -568,9 +568,6 @@ class TcmTransactionInController extends ComponentController {
                     this.deleteRecord();
                     this.appendGridData(data.inventoryList);
                     angular.element('#splitModal').modal('hide');
-                    if (data.transactionSnList) {
-                        this.printSheetList(data.transactionPkList);
-                    }
                 }
             });
         }
