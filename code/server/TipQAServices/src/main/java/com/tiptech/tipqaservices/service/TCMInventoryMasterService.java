@@ -1,4 +1,4 @@
-// LINT_TAG 642F7AB4D474CA0DD8890D2D56FBD164D8B2051918E6C03C152169C9109491BA
+// LINT_TAG 142022507D50687241BFCC99446B4CFA3C5AA69418F384A6779138851151C467
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabel;
 import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JRException;
@@ -612,18 +611,35 @@ public class TCMInventoryMasterService {
         request.getMaterialExpirationDate().setHours(23);
         request.getMaterialExpirationDate().setMinutes(59);
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "tcmLabelReport" + File.separator + "TCMLabelReport.jasper";
+        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        String compiledReportFilePath = "";
+        if(bu.getUseCode39Extended().equals("F")){
+            compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReport.jasper";
+        }
+        else{
+            compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
+        }
         response = this.fillTcmLabel(compiledReportFilePath, request);
         return response;
     }
 
     public ReportResponseDTO fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-        List<TcmLabel> labelContents = new ArrayList<>();
+        List<MaterialLabel> labelContents = new ArrayList<>();
 
-        TcmLabel label = new TcmLabel();
+        MaterialLabel label = new MaterialLabel();
 
         label.setLotCode(request.getSupplierLotCode());
-        label.setSupplier(request.getSupplier() + "-" + request.getSiteCode());
+        if(StringHelper.isNullorEmpty(request.getSupplier())) {
+            label.setManufacturer(request.getBusinessUnit());
+        }
+        else {
+            if(StringHelper.isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals("N/A")){
+                label.setManufacturer(request.getSupplier());
+            }
+            else {
+                label.setManufacturer(request.getSupplier() + "-" + request.getSiteCode());
+            }
+        }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -636,7 +652,15 @@ public class TCMInventoryMasterService {
         label.setDescription(request.getDescription());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-
+        label.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
+        String qrCodeString = "";
+        qrCodeString += "PN:" + label.getPartNumber() + "; ";
+        qrCodeString += "RR:" + label.getLotCode() + "; ";
+        qrCodeString += "SN:" + label.getContainer() + "; ";
+        qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
+        qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
+        qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
+        label.setQrCode(qrCodeString);
         labelContents.add(label);
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
@@ -748,11 +772,11 @@ public class TCMInventoryMasterService {
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()));
         label.setLotCode(materialLabelInfo.getLotCode());
         
-        if(materialLabelInfo.getSupplier() == null || materialLabelInfo.getSupplier().equals("")) {
+        if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
         else {
-            if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A")){
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
                 label.setManufacturer(materialLabelInfo.getSupplier());
             }
             else {
