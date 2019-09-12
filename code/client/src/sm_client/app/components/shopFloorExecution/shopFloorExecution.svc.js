@@ -1,4 +1,4 @@
-// LINT_TAG BA59972B970F1B76DF12163C42B031133A5593DDF35C3DB2FA53EFC0709DC26B
+// LINT_TAG 5492C650544B71BB290C9ECFB0DC8E41A87CE557DB322328F7C7601F1950BF42
 'use strict';
 import $log from 'hlog';
 
@@ -529,7 +529,7 @@ class ShopFloorExecutionService {
             "alignment": 'center',
             "dataField": 'shelfLifeExpirationDate',
             "dataType":  'date',
-            "caption":   lang.EXPIRATION_DATE
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
         },
         {
             "alignment": 'center',
@@ -541,6 +541,12 @@ class ShopFloorExecutionService {
             "dataField": 'dateModified',
             "dataType":  'date',
             "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'shelfLifeWipExpirationDate',
+            "dataType":  'date',
+            "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
         }
         ];
         return columns;
