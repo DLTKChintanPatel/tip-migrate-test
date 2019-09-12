@@ -1,4 +1,4 @@
-// LINT_TAG 2F7DB1AD8058F38AF65D964EA3585176A19DB72675C317CF54D8551FECA9EAB5
+// LINT_TAG 6A18FE5B01279AC2791504EF3AEB55B6039FB22ED4FC2BE50AE7E9AE279E943B
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -321,6 +321,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
     }
 
     getApprovalListColumn(lang, isLocationVisible) {
+        let self = this;
         let columns = [
             {
                 "alignment":    'center',
@@ -336,10 +337,21 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "dataType":     'number',
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "allowEditing": true,
-                "caption":      lang.APPROVAL_GROUP
+                "alignment":        'center',
+                "dataField":        'approvalGroup',
+                "allowEditing":     true,
+                "caption":          lang.APPROVAL_GROUP,
+                "editCellTemplate": function(cellElement, cellInfo) {
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    $("<div class='cell-findform-editbox'>")
+                        .dxTextBox({
+                            "value":          cellInfo.data.title,
+                            "onValueChanged": function(e) {
+                                cellInfo.setValue(e.value);
+                            },
+                        })
+                        .appendTo(cellElement);
+                }
             },
             {
                 "alignment":    'center',
@@ -369,10 +381,21 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'locateCode',
-                "allowEditing": isLocationVisible,
-                "caption":      lang.LOCATION_CODE,
+                "alignment":        'center',
+                "dataField":        'locateCode',
+                "allowEditing":     isLocationVisible,
+                "caption":          lang.LOCATION_CODE,
+                "editCellTemplate": function(cellElement, cellInfo) {
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLocationCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    $("<div class='cell-findform-editbox'>")
+                        .dxTextBox({
+                            "value":          cellInfo.data.title,
+                            "onValueChanged": function(e) {
+                                cellInfo.setValue(e.value);
+                            },
+                        })
+                        .appendTo(cellElement);
+                }
             }
         ];
         return columns;
