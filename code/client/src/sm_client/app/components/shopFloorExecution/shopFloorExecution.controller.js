@@ -1,4 +1,4 @@
-// LINT_TAG AB263C8F7B9B93E0D975B0FA9E2C7B13737FF8124F4F74D20796206679B866B7
+// LINT_TAG 33E642C087E64153DC6D34BFE960763A37468359B67E2234F27972BB05E0375A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3828,7 +3828,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture) {  //validate required field if completing partially/all
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
+                if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader' && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                     this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
                     isValid = false;
                 }
