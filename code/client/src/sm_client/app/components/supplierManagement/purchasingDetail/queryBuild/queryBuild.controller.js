@@ -1,4 +1,4 @@
-// LINT_TAG 6440BEE6BC5919908BA4C173204500A242E6F7A073F08EE6294E7A4941A8C1A4
+// LINT_TAG 567148443EA3252F860671FDFB916732140032DF5DB4DD3129AA431991EB193F
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -10,13 +10,13 @@ import { openPartFamilyFindForm } from '../../../common/partFamilyFindForm/partF
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 
-class QueryBuildController extends PurchasingDetailController{
-    constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+class QueryBuildController extends PurchasingDetailController {
+    constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;  
-        this.queryBuildService = queryBuildService;   
-        this.vari = this.dataService.returnLanguage();    
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
+        this.queryBuildService = queryBuildService;
+        this.vari = this.dataService.returnLanguage();
         this.siteCodeArray = [];
         this.purchaseData = this.queryBuildService.purchaseData;
 
@@ -24,19 +24,18 @@ class QueryBuildController extends PurchasingDetailController{
 
         if (this.vari) {
             this.setLanguageAfterInit();
-        }
-        else {
+        } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+                self.vari = self.dataService.returnLanguage();
                 self.setLanguageAfterInit();
-        });          
+            });
         }
 
         this.queryBuildService.shipFirst = false;
         this.queryBuildService.shipPrev = false;
         this.queryBuildService.shipNext = false;
-        this.queryBuildService.shipLast = false;    
-        
+        this.queryBuildService.shipLast = false;
+
         // if ( !this.queryBuildService.userCanEdit ) {
         //     if ( this.userData.suppliers ) {
         //         this.queryBuildService.getDefaultPurchaseData(this.userData);
@@ -47,46 +46,46 @@ class QueryBuildController extends PurchasingDetailController{
 
     setLanguageAfterInit() {
         this.poLineStatus = {
-            "": this.vari[0].BLANK,
+            "":  this.vari[0].BLANK,
             "O": this.vari[0].OPEN,
             "C": this.vari[0].CLOSE,
             "V": this.vari[0].VD
         };
         this.purchaseType = {
-            "": this.vari[0].BLANK,
+            "":  this.vari[0].BLANK,
             "O": this.vari[0].PURCHASE_ORDER,
             "S": this.vari[0].PURCHASE_SCHEDULE,
         };
         this.transactionStatusMap = {
-            "": this.vari[0].BLANK,
+            "":  this.vari[0].BLANK,
             "R": this.vari[0].REPROCESS,
             "C": this.vari[0].CLOSED
         };
     }
 
-    getQueryData(){
+    getQueryData() {
         this.queryBuildService.opLineIndex = 0;
-        this.queryBuildService.getPurchaseData(); 
+        this.queryBuildService.getPurchaseData();
     }
 
-    clearFields(){
+    clearFields() {
         this.queryBuildService.resetPurchaseDataFilters();
     }
 
-    getParamBase(){
+    getParamBase() {
         let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
-        } 
+            "loginId":      userData.loginId,
+            "businessUnit": userData.businessUnit,
+            "partNumber":   this.partNumber
+        };
     }
-    
+
     supplierChanged() {
         if (this.purchaseData && this.purchaseData.supplierSearch) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.purchaseData.supplierSearch
+                "supplier":     this.purchaseData.supplierSearch
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
@@ -97,14 +96,14 @@ class QueryBuildController extends PurchasingDetailController{
     validateSupplierAndGetSiteCodes () {
         // DO NOTHING HERE
     }
-    
+
     openPartNumberFindForm () {
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             this.purchaseData.partNumSearch = rowData[0].partNumber;
         }
     }
@@ -117,20 +116,20 @@ class QueryBuildController extends PurchasingDetailController{
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        if(supplierRowData && supplierRowData.supplierNumber) {
+        if (supplierRowData && supplierRowData.supplierNumber) {
             this.purchaseData.supplierSearch = supplierRowData.supplierNumber;
             this.supplierChanged();
         }
     }
 
-    openCommodityFindForm(){
+    openCommodityFindForm() {
         angular.element('#commodityQuery').modal('show');
-        openCommodityFindForm(this, false)
+        openCommodityFindForm(this, false);
     }
 
     commodityFindFormGridClickOK(selectedRows) {
         angular.element('#commodityQuery').modal('hide');
-        if(selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].commRefNum) {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].commRefNum) {
             this.purchaseData.commodityCode = selectedRows[0].commRefNum;
         }
     }
@@ -141,7 +140,7 @@ class QueryBuildController extends PurchasingDetailController{
     }
     partFamilyFindFormGridClickOK(data) {
         angular.element('#partFamilyQuery').modal('hide');
-        if(data && data.length > 0 && data[0] && data[0].partFamily) {
+        if (data && data.length > 0 && data[0] && data[0].partFamily) {
             this.purchaseData.partFamily = data[0].partFamily;
         }
     }
@@ -163,11 +162,10 @@ class QueryBuildController extends PurchasingDetailController{
     }
 
     partCriticalityFindFormGridClickOK(rowData) {
-        if(rowData && rowData.partCriticalityCode) {
+        if (rowData && rowData.partCriticalityCode) {
             this.purchaseData.partCriticalityCode = rowData.partCriticalityCode;
         }
     }
-
 }
 
 export default QueryBuildController;

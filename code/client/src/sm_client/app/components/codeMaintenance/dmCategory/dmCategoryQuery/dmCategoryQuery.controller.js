@@ -1,17 +1,15 @@
-// LINT_TAG EB3C489678687BBC7E089EE0313D0B7029DB9940CC50C67569BA28C4214192D3
+// LINT_TAG 7C804618A97A487AC5E0BB63A29AB9367B02BA9B8BD4E56B3B8EBC094938A1F0
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 
 class DMCategoryQueryController extends DMCategoryController {
-
-    constructor(dataService, $state, $q, $scope,//For Component
+    constructor(dataService, $state, $q, $scope, //For Component
         dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService, //For Base
         dmCategoryQueryService /*For DM category query */) {
-
         super('dmCategoryQuery', dataService, $state, $q, $scope, //For component
             dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService /*For Base*/);
-        
-            //Default properties
+
+        //Default properties
         this.dmCategoryQueryService = dmCategoryQueryService;
         this.domain = dmcategorydomain;
         this.$state = $state;
@@ -26,30 +24,26 @@ class DMCategoryQueryController extends DMCategoryController {
         this.domain.setQueryModeBtnState();
     }
 
-
     clearQuery() {
         this.domain.resetQueryModel();
     }
 
     queryData() {
-
         let params = {
-            dmCategory: this.domain.queryModel.dmCategory,
-            dmCategoryDesc: this.domain.queryModel.dmCategoryDesc,
-            rstatus: this.domain.queryModel.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "dmCategory":     this.domain.queryModel.dmCategory,
+            "dmCategoryDesc": this.domain.queryModel.dmCategoryDesc,
+            "rstatus":        this.domain.queryModel.active == true ? "A" : "I",
+            "businessUnit":   this.userData.businessUnit,
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;
 
         this.dmCategoryQueryService.getDmCategoryList(params)
             .then(data => {
-
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-
                     //Fresh Query, reset domain data
                     this.domain.gridData = [];
                     this.domain.currentRecordIndex = -1;
@@ -70,7 +64,6 @@ class DMCategoryQueryController extends DMCategoryController {
                 }
             });
     }
-
 }
 
 export default DMCategoryQueryController;
