@@ -1,4 +1,4 @@
-// LINT_TAG 9AD6C8DF321CAAA3039EB91BA04EA37026105075921F281BD407D0F70D8D93F8
+// LINT_TAG 4D9532AB62AEB9EB40EE63E1BEAD83DD91868B76C8490D0D0B56B23047AC8E60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -820,6 +820,7 @@ public class ShopFloorService {
                 specificInstructionResponse.setPlanNumber(specificInstructionToSave.getPlanNumber());
                 specificInstructionResponse.setPlanRevision(specificInstructionToSave.getPlanRevision());
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
+                specificInstructionResponse.setPlanningApprovalType(specificInstructionToSave.getPlanningApprovalType());
                 response.setSnSpecificInstruction(specificInstructionResponse);
             } else {
                 response.setMessage("RECORD_NOT_FOUND");
