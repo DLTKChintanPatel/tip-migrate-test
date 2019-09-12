@@ -1,4 +1,4 @@
-// LINT_TAG A33507454DD2251FD6455661401DA33BD5C5B4D4E54641DF7DA0D412FEC337F7
+// LINT_TAG 246C3C684D4B790EBF3908D4195C8662A673809828C7C2830C8743E82953A473
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,6 +159,8 @@ public class GRouteCodeDAO extends BaseDAO{
 
         if(req.getPlanNumber() != null){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
+        } else if( req.getParentPlanNumber() != -1 ){
+            sql.append(" AND rc.PLAN_NUMBER is null ");
         }
 
         if(req.getPlanRevision() != null){
