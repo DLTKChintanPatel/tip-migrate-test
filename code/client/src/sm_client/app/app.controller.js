@@ -419,6 +419,10 @@ class AppController extends ComponentController {
 
         this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
+            gridConfig.onContentReady = (e) => {
+                $log.info('onContentReady', e);
+                e.component.refresh();
+            };
             var customGridConfig = {
                 "dataSource": {
                     "store": {
