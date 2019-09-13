@@ -2231,6 +2231,15 @@ class AuditIdentificationController extends AuditProcessController {
                     this.auditIdentificationData.amRecord = data.amRecord;
                     this.amRecord = data.amRecord;
                     this.domain.amRecord = data.amRecord;
+                    this.domain.selectedListRow = this.amRecord;
+                    let auditList = this.domain.getAuditList();
+                    let self = this;
+                    auditList.forEach(function(row) {
+                        if (row.amsn == self.auditIdentificationData.amRecord.amsn) {
+                            row.auditStatus = "S";
+                            return;
+                        }
+                    });
                     this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
                     this.updateViews();
                     this.setHeaderInfo(this.amRecord, this.parentScope);

@@ -1,4 +1,4 @@
-// LINT_TAG BD8D12F3D7351B0F80BE9DB86A203C84762BFA944972F170280504A6B2B1D97B
+// LINT_TAG 77A77CAEC96171E12C1A3C315F09F5EF650C1CA5A8E5B077942717F7F7BAD5EC
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -91,6 +91,8 @@ class SourceListController extends SourceInspectionController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
 
