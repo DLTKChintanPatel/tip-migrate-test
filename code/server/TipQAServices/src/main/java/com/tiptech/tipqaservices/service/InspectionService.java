@@ -1,4 +1,4 @@
-// LINT_TAG 6623E3FACC522FB89429FE88EDA237365D80AB267D25E09196C99412ACBB6CFD
+// LINT_TAG EEA94C67BB1323CF10E87DF109C3993BC9E43B3D1D3CE9A607BB018775B47C22
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -131,6 +130,7 @@ import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
@@ -218,6 +218,9 @@ public class InspectionService {
     private ContractDAO contractDAO;
     
     @Autowired
+    private CriteriaDAO criteriaDAO;
+    
+    @Autowired
     private DateUtils dateUtils;
     
     @Autowired
@@ -230,7 +233,7 @@ public class InspectionService {
     private InspectionDAO inspectionDAO;
     
     @Autowired
-    InspectionUtilService inspectionUtilService;
+    private InspectionUtilService inspectionUtilService;
     
     @Autowired
     private IpToolUsageDAO ipToolUsageDAO;
@@ -309,12 +312,6 @@ public class InspectionService {
     
     @Autowired
     private SpcService spcService;
-    
-    @Autowired
-    SnProcDAO snProcDAO;
-    
-    @Autowired
-    CriteriaDAO criteriaDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -1549,7 +1546,7 @@ public class InspectionService {
         }
         ipNumResult.setMeasurementType( dto.getMeasurementType() );
         ipNumResult.setDisplayNumber( displayNum );
-        if ( serial != null && !"".equals( serial ) ) {
+        if ( StringUtils.isNotEmpty(serial) ) {
             ipNumResult.setSerialNum( serial );
         }
         if ( !ipNumResult.getCritType().equals( "X" ) ) {
@@ -2974,6 +2971,66 @@ public class InspectionService {
         
         logger.log( Level.DEBUG, "callsaveGHostTrans" );
         saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
+    }
+    
+    @Transactional
+    public InsertCommonCriteriaResponseDTO addCommonCriteria( AddCommonCriteriaRequestDTO req ) throws Exception {
+        InsertCommonCriteriaResponseDTO response = new InsertCommonCriteriaResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+        
+        List<IpCommCrit> commCritList = criteriaDAO.getIpCommonCriteriaList(buList, req.getCritCode(), null, null);
+        
+        IpRecord ipRec = inspectionDAO.getIpRecord(session, req.getBusinessUnit(), req.getIpsn());
+        IpSetup ipSetup = inspectionDAO.getIpSetup(req.getBusinessUnit());
+        IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
+        
+        IpCommCrit crit = commCritList.get(0);
+        
+        // figure sample size
+        IpMaster ipMaster = inspectionDAO.getIpMasterRecord(session, ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());
+        String currentLevel = this.getCurrentLevel(session, crit.getPlanCode(), req.getBusinessUnit(), ipMaster, ipSetup);
+        String inspectLevel = this.getInspectionLevel(session, crit.getPlanCode(), currentLevel, req.getBusinessUnit(), crit.getInspectionLevel());
+        BigDecimal sampleSize = this.getSampleSizeByCalulation(session, crit.getPlanCode(), currentLevel, inspectLevel, crit.getAql(), req.getBusinessUnit(), crit.getPercentQty(), crit.getMeasurementType(), ipRec.getLotQty());
+        
+        IpResult ipResult = new IpResult();
+        copyProperties( crit, ipResult );
+        
+        ipResult.setRevision( 1L );
+        ipResult.setBlankInstMtsn( 0L );
+        ipResult.setCritSn( 0L );
+        ipResult.setIpsn( ipRec.getIpsn() );
+        ipResult.setBusinessUnit( ipRec.getBusinessUnit() );
+        ipResult.setOriginatingBusinessUnit(crit.getBusinessUnit());
+        ipResult.setIntCritType( "N" );
+        ipResult.setCritType( "I" );
+        ipResult.setLoginId( crit.getWhoModified() );
+        ipResult.setSampleSize(sampleSize);
+        ipResult.setRevisionDate( utilDAO.getDBCurrentDate(session) );
+        
+        inspectionDAO.saveIpResult( session, ipResult );
+        
+        List<String> serials = new ArrayList();
+        if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() ) && ( req.getSerialNumbers().size() == 1
+                || ( ( req.getSerialNumbers().size() > 1 ) && ( ipRec.getLotQty().compareTo( sampleSize ) == 0 ) ))) {
+            for ( SerialNumberSaveDTO sn : req.getSerialNumbers() ) {
+                serials.add( sn.getSerialNum() );
+            }
+            Collections.sort( serials );
+        }
+        
+        InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
+        copyProperties(crit, dto);
+        dto.setCritSN(0L);
+        dto.setCritType( ipResult.getCritType() );
+        
+        dto.setSampleSize(sampleSize.longValue());
+        
+        List<InspectionSaveCritDTO> list = generateRequiredMeasurementRows( dto, serials, ipRec.getIpsn() );
+        response.setIpCrit( list );
+        return response;
     }
     
     public InsertCommonCriteriaResponseDTO insertCommonCriteria ( InsertCommonCriteriaRequestDTO insertCommonCriteriaRequestDTO ) throws Exception {
@@ -4565,7 +4622,7 @@ public class InspectionService {
         return sampleSize.setScale(0, RoundingMode.CEILING);
     }
     
-    private String getCurrentLevel(Session session, String planCode, String busUnit, IpMaster ipMaster, IpSetup ipSetup) throws Throwable {
+    private String getCurrentLevel(Session session, String planCode, String busUnit, IpMaster ipMaster, IpSetup ipSetup) {
         String currentLevel = null;
         switch(planCode) {
             case "%":
