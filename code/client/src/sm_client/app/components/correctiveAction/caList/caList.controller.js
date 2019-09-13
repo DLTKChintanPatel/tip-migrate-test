@@ -1,4 +1,4 @@
-// LINT_TAG 9EE1612575FD762DB6976471720493C9918176D8E39E90B2B3E8CF41BC39F3EC
+// LINT_TAG 53B7049278CB8A6A131B6CB9FC7D9668C005EBE5B55F7974DB4EC65B6BC3D052
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -178,9 +178,8 @@ class CaListController extends CorrectiveActionController {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
