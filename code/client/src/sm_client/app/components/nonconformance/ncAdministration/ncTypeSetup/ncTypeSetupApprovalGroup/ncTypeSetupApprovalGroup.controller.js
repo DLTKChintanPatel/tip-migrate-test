@@ -348,6 +348,9 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             "value":          cellInfo.data.title,
                             "onValueChanged": function(e) {
                                 cellInfo.setValue(e.value);
+                                self.dispositionOrApprovalGrpChanged = true;
+                                self.dataChangedInGrid();
+                                cellInfo.data.isEdited = "T";
                             },
                         })
                         .appendTo(cellElement);
@@ -392,6 +395,9 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             "value":          cellInfo.data.title,
                             "onValueChanged": function(e) {
                                 cellInfo.setValue(e.value);
+                                self.dispositionOrApprovalGrpChanged = true;
+                                self.dataChangedInGrid();
+                                cellInfo.data.isEdited = "T";
                             },
                         })
                         .appendTo(cellElement);

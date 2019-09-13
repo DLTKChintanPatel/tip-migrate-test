@@ -165,3 +165,44 @@
 <tipworkorderfindform pagescope="vm" lang="vm.vari[0]"></tipworkorderfindform>
 <tipprogramfindform pagescope="vm" lang="vm.vari[0]"></tipprogramfindform>
 <tipworkcenterfind pagescope="vm" lang="vm.vari[0]"></tipworkcenterfind>
+
+<!-- Audit Modal -->
+<div class="modal fade" id="employeeCheckedOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header" style="text-align: center">
+                <h5 class="modal-title">{{vm.vari[0].GT_LABEL}}</h5>
+            </div>
+            <div class="modal-body" > 
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer= "vm.employeeCheckedOutGridContainer" 
+                            gridconfig= "vm.employeeCheckedOutGridConfig" 
+                            results= "vm.domain.employeeCheckedOutList" 
+                            gridcanedit= "false"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.printSelection" value="A"/>
+                        <label>{{vm.vari[0].PRINT_ALL_TOOLS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.printSelection" value="S"/>
+                        <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_TOOLS}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.fetchLabels()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length">{{vm.vari[0].CANCEL}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
