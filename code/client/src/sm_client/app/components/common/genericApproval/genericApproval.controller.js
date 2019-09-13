@@ -1,4 +1,4 @@
-// LINT_TAG 509BDDFAC1871339AC480E84C22580C295B1B6D99C4AC40E70609E4A5863B0D5
+// LINT_TAG C06E952DF742F8E745C4CDA7BDE49BC216292B0418E4A4BAB02A2EF249131704
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -123,10 +123,15 @@ class GaApprovalsController extends ComponentController {
 
         if (this.planApprovalStatus != "NEW") {
             this.dateCompleted = null;
-            if (this.parentObject && this.parentObject.dateModified) {
-                this.dateCompleted = new Date(this.parentObject.dateModified);
+            this.whoCompleted = null;
+            if (this.parentObject) {
+                if (this.parentObject.dateModified) {
+                    this.dateCompleted = new Date(this.parentObject.dateModified);
+                }
+                if (this.parentObject.whoModified) {
+                    this.whoCompleted = this.parentObject.whoModified;
+                }
             }
-            this.whoCompleted = this.parentObject.whoModified;
         } else {
             this.dateCompleted = null;
             this.whoCompleted = null;
