@@ -1,4 +1,4 @@
-// LINT_TAG 294D87AA8328394E1187FA7D8CDB00F97571848EA17FD02B809E85C8C1E9FDA6
+// LINT_TAG 88F98184EFF4D0A62A6DC85A56847D48DBAB4A7D3958F010A9BDCB4617A0174D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -107,7 +107,8 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = true;
         //gridConfig['selection'] = { mode: "multiple" };
-
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

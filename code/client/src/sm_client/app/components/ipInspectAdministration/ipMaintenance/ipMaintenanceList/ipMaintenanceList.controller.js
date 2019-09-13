@@ -1,4 +1,4 @@
-// LINT_TAG B014BB9B449A9BCEE4512E74AEBB5825E90077B62D9445A24971B6FCA5C04272
+// LINT_TAG A94462A4C8850C9AC71640FAD9E447F62C94FD3580D2C5D563D33FCAD77EF9D3
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -24,7 +24,7 @@ class IpMaintenanceListController extends IpMaintenanceController {
 
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipListService = ipMaintenanceListService;
-        
+
         this.results = null;
         var self = this;
         if ( this.vari ) {
@@ -37,12 +37,12 @@ class IpMaintenanceListController extends IpMaintenanceController {
         }
 
         this.queryArg = {
-            queryType: 'IP',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadIpListGrid,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'IP',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadIpListGrid,
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         this.activate();
@@ -86,14 +86,16 @@ class IpMaintenanceListController extends IpMaintenanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -148,8 +150,8 @@ class IpMaintenanceListController extends IpMaintenanceController {
                 self.changeSelectedRow();
             }
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
-            } 
+                self.navToFormViewTab();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.ipListGenericName, this.gridConfigList, this.vari[0] );
