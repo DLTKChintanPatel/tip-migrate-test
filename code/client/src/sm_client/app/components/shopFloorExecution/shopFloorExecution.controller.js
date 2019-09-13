@@ -80,7 +80,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
-        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration20);
+        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -3455,6 +3455,9 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8";
                             }
+                            if (this.customDataCaptureView[i].elementType === 'datetime') {
+                                this.customDataCaptureView[i].showStampUnStampButton = true;
+                            }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
@@ -4128,10 +4131,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startStampClickEvent(element) {
-        if (!element.dataSource[element.bindValue2]) {
+        if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
-                element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                if (element.elementType == "timeControlled") {
+                    element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                } else if ( element.elementType == "datetime") {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                }
+
                 this.startOperationIfNotStarted();
                 if (this.checkForOvenAutoclave(element)) {
                     this.initiateInventoryGrid(element, true);
@@ -4139,8 +4147,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             //Un-Stemp
-            element.dataSource[element.bindValue2] = "";
-            this.updateTimeDurationFields(element);
+            if (element.elementType == "timeControlled") {
+                element.dataSource[element.bindValue2] = "";
+                this.updateTimeDurationFields(element);
+            } else if (element.elementType == "datetime") {
+                element.dataSource[element.bindValue] = "";
+            }
         }
         this.customeElementDataUpdated();
     }

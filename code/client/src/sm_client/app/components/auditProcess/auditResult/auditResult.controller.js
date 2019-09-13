@@ -735,6 +735,7 @@ class AuditResultController extends AuditProcessController {
             }
             this.domain.amRecord = data1.auditIdentificationData.amRecord;
             this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
+            this.domain.selectedListRow = this.domain.amRecord;
             this.setHeaderInfo(this.domain.amRecord, this.parentScope);
             this.updateResultSection(this.domain.amRecord);
             this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
@@ -1277,6 +1278,14 @@ class AuditResultController extends AuditProcessController {
                         }
                         self.domain.amRecord = data1.auditIdentificationData.amRecord;
                         self.auditCriteriaAndDetails.auditRecord = self.domain.amRecord;
+                        this.domain.selectedListRow = self.domain.amRecord;
+                        let auditList = this.domain.getAuditList();
+                        auditList.forEach(function(row) {
+                            if (row.amsn == self.domain.amRecord.amsn) {
+                                row.auditStatus = "C";
+                                return;
+                            }
+                        });
                         self.setHeaderInfo(self.domain.amRecord, self.parentScope);
                         self.updateResultSection(self.domain.amRecord);
                         self.applyMenuItemAccess();
@@ -2032,7 +2041,7 @@ class AuditResultController extends AuditProcessController {
                 "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
                 "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
                 "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
-                "caProgramCode":    this.auditCriteriaAndDetails.auditRecord.programCode
+                "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
             };
             let caRecordDataInfo = {
                 "loginId":          this.userData.loginId,
@@ -2066,7 +2075,7 @@ class AuditResultController extends AuditProcessController {
                 "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
                 "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
                 "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
-                "caProgramCode":    this.auditCriteriaAndDetails.auditRecord.programCode
+                "caProgramcode":    this.auditCriteriaAndDetails.auditRecord.programCode
             };
             let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
             let selectedCriterias = dataGrid.getSelectedRowsData();
