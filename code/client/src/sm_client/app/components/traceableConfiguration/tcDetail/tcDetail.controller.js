@@ -702,13 +702,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     applyMenuItemAccess () {
-        if ( !this.userData.menuAccessMap.SNfrmSnConfiguration20 ) {
+        if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
             this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType == "E" ) {
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = true;
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType == "V" ) {
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
             this.isScreenViewOnly = true;
             this.userCanEditLower = false;
         }
