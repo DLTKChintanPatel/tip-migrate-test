@@ -8338,3 +8338,9 @@ DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Pl
 BUTTONS = Buttons
 
 CHANGING_CR_CATEGORY_WARNING = Changing the Supplier Category will add new Qualitative Indicators that did not previously exist and remove any that are not in the new Supplier Category.  Do you wish to Continue?
+GT_LABEL = GT Label
+PRINT_ALL_TOOLS = Print all Tool numbers
+PRINT_CURRENTLY_SELECTED_TOOLS = Print currently Selected Tool Numbers
+ID=ID
+LOC=Loc
+DUE=Due
