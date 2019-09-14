@@ -1,4 +1,4 @@
-// LINT_TAG 164E6E805D72F7D27F4364B71920BED8504ABA999B2E8236282CA524B34DA993
+// LINT_TAG B408AB3D59CC741E0D4951339F59DE9578FBCF57FCFCF8ADE17F94F6E0D137DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,9 +96,15 @@ import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
@@ -112,11 +118,6 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.AcExportClassification;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -151,7 +152,6 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
-import com.tiptech.tipqadatamodel.domain.GOperationStatusHist;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -235,7 +235,6 @@ import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CloneDataRequestDTO;
@@ -256,6 +255,7 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
@@ -270,10 +270,6 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -467,6 +463,10 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseDTO;
@@ -902,6 +902,8 @@ public class CommonCodeMaintService {
     @Autowired
     private SupplierProcessCapabilityDAO processCapabilityDAO;
     
+    @Autowired
+    private UtilDAO utilDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -4510,26 +4512,35 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    @Transactional
     public CriteriaStatusUpdateResponseDTO updateSaveCriteriaStatus(CriteriaStatusUpdateRequestDTO request) throws Exception {
         CriteriaStatusUpdateResponseDTO response = new CriteriaStatusUpdateResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits);
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
+        GOperationStatus operationStatus = gOperationStatusDAO.getCriteriaStatus(session, request.getCriteriaStatus().getStatusCode(), businessUnits);
         if(operationStatus != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CRITERIA_STATUS");
-        } else {
-            request.getCriteriaStatus().setDateModified(dateUtils.getCurrentDBDate());
-            request.getCriteriaStatus().setWhoModified(userInfo.getLoginId());
-            if(request.isIsNew()) {
-                request.getCriteriaStatus().setRevision(1L);
-            } else {
-                request.getCriteriaStatus().setRevision(operationStatus.getRevision() + 1L);
-                GOperationStatusHist statusHist = new GOperationStatusHist();
-                PropertyHelper.copyProperties(request.getCriteriaStatus(), statusHist);
-                gOperationStatusDAO.saveOrUpdate(statusHist);
-            }
-            gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
-            response.setCriteriaStatus(gOperationStatusDAO.getCriteriaStatus(request.getCriteriaStatus().getStatusCode(), businessUnits));
+            return response;
+        } 
+        if(request.isIsNew()) {
+            operationStatus = new GOperationStatus();
+            operationStatus.setRevision(0);
+            operationStatus.setRStatus("A");
+            operationStatus.setBusinessUnit(request.getBusinessUnit());
         }
+        
+        String[] exclude = { "gOperationStatusPk", "revision", "rStatus", "RStatus", "rstatus", "whoModified", "dateModified", "businessUnit" };
+        PropertyHelper.copyProperties(request.getCriteriaStatus(), operationStatus, exclude);
+        
+        operationStatus.setDateModified(utilDAO.getDBCurrentDate(session));
+        operationStatus.setWhoModified(userInfo.getLoginId());
+        operationStatus.setRevision(operationStatus.getRevision() + 1L);
+               
+        gOperationStatusDAO.saveCriteriaStatus(session, operationStatus);
+        
+        response.setCriteriaStatus(operationStatus);
 
         return response;
     }

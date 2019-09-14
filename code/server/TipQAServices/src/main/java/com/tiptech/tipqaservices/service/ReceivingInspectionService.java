@@ -1,4 +1,4 @@
-// LINT_TAG 8C8C20A0BCFD0ABD0A228052183230EBFBB9472FB83E37706841CD8ACA3815C9
+// LINT_TAG 1D518E939C026427BD1C2033C4FD438BD6E9EB6453C6744E46C3A7172E482622
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1260,7 +1260,7 @@ public class ReceivingInspectionService {
 
     private void setMasterKeyDefault(RiSetup riSetup, MasterKeySelectIF dto) {
         dto.setPartNumber(riSetup.getDfltKeyRelVal());
-        dto.setPartRevision(riSetup.getSubstPartRev());
+        dto.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"");
         dto.setSupplier(riSetup.getDfltKeyRelVal());
         dto.setSiteCode(riSetup.getDfltKeyRelVal());
         dto.setManufacturer(riSetup.getDfltKeyRelVal());
@@ -1456,9 +1456,13 @@ public class ReceivingInspectionService {
 
     private String getVendorMrpErrorMessage(RiSetup riSetup) {
         StringBuilder sb = new StringBuilder(121);
-        sb.append(riSetup.getDfltContact1());
+        if(riSetup.getDfltContact1() != null) {
+            sb.append(riSetup.getDfltContact1());
+        }
         sb.append((sb.length() > 0 ? " " : ""));
-        sb.append(riSetup.getDfltContact2());
+        if(riSetup.getDfltContact2() != null) {
+            sb.append(riSetup.getDfltContact2());
+        }
         return sb.toString();
     }
 

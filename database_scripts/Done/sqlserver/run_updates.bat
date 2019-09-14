@@ -1,0 +1,495 @@
+@echo off
+
+REM Execution of this SqlServer scripts will be something like:
+REM 
+REM sqlcmd -E -S<myserver> -d<dbname> -i run_updates.sql -o<outputfile.log> -r 1
+REM 
+REM   -E = Trusted Connection
+REM   -e = Echo's input
+REM   -r = Redirect all output
+REM
+REM where <myserver> is your servername:
+REM  ie. testserv-10\tipqa
+REM
+REM where <dbname> is your database:
+REM  ie. 710_db
+REM
+REM where <outputfile.log> is the name of the log file
+REM  ie. update_mssql.log
+
+
+ECHO.
+ECHO *****************************************************************************
+ECHO *                                                                           *
+ECHO * A value for the prompted values must be provided for the scripts to work! *
+ECHO *                                                                           *
+ECHO *****************************************************************************
+ECHO.
+
+REM Check to see if environment variables are defined first. If not, prompt for input
+if (%MSSQL_SERVERNAME%) == () goto :promptserver
+set servername = %MSSQL_SERVERNAME%
+goto :checkdb
+
+:promptserver
+set /p servername=MSSQL ServerName? 
+if servername == () goto :end
+
+:checkdb
+if (%MSSQL_DBNAME%) == () goto :promptdb
+set dbname = %MSSQL_DBNAME%
+goto :checklog
+
+:promptdb
+set /p dbname=MSSQL Database name? 
+if dbname == () goto :end
+
+:checklog
+if (%MSSQL_LOG%) == () goto :promptlog
+set logname = %MSSQL_LOG%
+goto :start
+
+:promptlog
+set /p logname=MSSQL Output log? 
+if logname == () goto :end
+
+set /p uname=User Name:
+set /p pwd=Password:
+REM sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i"%%G" -b >> output.log 2>&1
+
+REM All of the SQL executes go here.  Be sure to check for ERRORLEVEL
+REM after each sqlcmd execution and exit if an error occurred.
+REM 
+
+:start
+ECHO.
+ECHO Start SQL run
+REM sqlcmd -E -S%servername% -d%dbname% -e -i setdbrev.sql  -r 1 > %logname%
+
+REM sqlcmd command line parameters:
+REM  -E Uses a trusted connection instead of requesting a password.
+REM  -S Specifies the instance of Microsoft® SQL Server™ 2000 to connect to. 
+REM  -d Issues a USE db_name statement when sqlcmd is started.
+REM  -e Echoes input.
+REM  -i Identifies the file that contains a batch of SQL statements or stored procedures.  
+REM  -b Specifies that sqlcmd exits and returns a DOS ERRORLEVEL value when an error occurs.
+REM  -r Redirects message output to the screen (stderr). (1 = all message output including "print")
+
+
+REM --------------------------------------------
+REM Create sql_update table and procedures.
+REM --------------------------------------------
+
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i update_prep.sql -b -r 1 > %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+
+REM --------------------------------------------
+REM Run all SQL statements
+REM --------------------------------------------
+REM sqlcmd -E -S%servername% -d%dbname% -e -i m190508a.sql  -b -r 1 >> %logname%
+REM sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508a.sql  -b -r 1 >> %logname%
+
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190510a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190514a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190514b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190516c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190516d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190516e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190516f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190521a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190521b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190521c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522g.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190522h.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190524a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190524b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190524c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190524d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190527c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190527d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190528c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190528d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190529a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190529b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190531a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190531b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190531c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190609f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190611a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190611b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613g.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613h.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613i.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190613j.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190614a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190614b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190618a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190618b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190618c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190618d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190619a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190619b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190619c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190620a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190620b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190620c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190620d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190620e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190624a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190624b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190624c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190625a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190625b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190626a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190626b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190626c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190626d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627h.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627j.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190627k.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190628a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190628b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190630a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190630b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190703a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190703b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190703c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190708g.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190709a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190710a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190711a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190711b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190711c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190711d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190711e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190712a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190712b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190714a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190715a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190715b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190715c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190715d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190715e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190716a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190716b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190717a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190718c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190718d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190722a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190723a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190724a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190725a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190725b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190728a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190728b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190730d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190730e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190730f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190731f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190801b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190801c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190801d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190804a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190805g.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190806a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190806b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190806c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190806d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190807a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190808a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190808b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190808c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190808d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190812a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190813a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190813b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190814a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190815a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190815b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190816a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190816b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190816c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190816d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190816e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190820a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190820b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190822a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190822b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190822c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190826b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190827a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190827b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190827c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190827d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190828a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190829a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190901a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190905a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190905b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190905c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190905d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190910c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190910d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190910e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190912c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190913a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190913b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190913c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+
+REM --------------------------------------------
+REM Set the date/time of the upgrade
+REM --------------------------------------------
+
+goto success
+
+
+:error
+ECHO.
+ECHO *****************************************************************************
+ECHO *                                                                           *
+ECHO * An Error has occured during the SQL update. Execution terminated.         *
+ECHO *                                                                           *
+ECHO *****************************************************************************
+ECHO.
+goto finish
+
+
+:success
+ECHO.
+ECHO **********************************************
+ECHO *                                            *
+ECHO *  This update has completed without errors  *
+ECHO *                                            *
+ECHO **********************************************
+ECHO. 
+goto finish
+
+:finish
+ECHO.
+set /p logname=Press Enter to close window
+
+:end
