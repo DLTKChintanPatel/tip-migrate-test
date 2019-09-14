@@ -1,4 +1,4 @@
-// LINT_TAG 88F98184EFF4D0A62A6DC85A56847D48DBAB4A7D3958F010A9BDCB4617A0174D
+// LINT_TAG 4495373D59B117C4B1ADE6FB365B7A770D28A58C5FCA205269521C737FB0F6DB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -105,7 +105,6 @@ class SupplierQueryController extends SupplierMasterController {
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.scrolling = true;
         //gridConfig['selection'] = { mode: "multiple" };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
