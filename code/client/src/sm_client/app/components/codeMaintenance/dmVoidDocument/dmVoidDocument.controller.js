@@ -1,4 +1,4 @@
-// LINT_TAG F7EBC51A8E2E3D4899976090DE0F7BE0C52FCA9558A043ACCD7B216B8B057999
+// LINT_TAG CA2BCE296A05BDC214174DD427723946FD67C4C5E0F529D95AD58156BC51DC28
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,9 +15,6 @@ class DMVoidDocumentController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        // if (this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcVoidDocument199.accessType) {
-        //     this.domain.screenIsViewOnly = true;
-        // }
         if (this.userData.menuAccessMap.DMfrmDmVoid657) {
             if (this.userData.menuAccessMap.DMfrmDmVoid657.accessType == "E") {
                 this.domain.viewOnly = false;
@@ -28,10 +25,10 @@ class DMVoidDocumentController extends ComponentController {
             }
         }
     }
-    saveVoidDocumentData(){
+    saveVoidDocumentData() {
         this.Scope.$broadcast('SAVE_ESCALATION_DATA');
     }
-    rowCancelChanges(){
+    rowCancelChanges() {
         this.Scope.$broadcast('CANCEL_ESCALATION_UPDATE');
     }
     
@@ -66,7 +63,6 @@ class DMVoidDocumentController extends ComponentController {
             this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             //this.getContractData(this.domain.selectedVoidDocument)
         }
-
     }
 
     firstRecord() {
@@ -76,7 +72,6 @@ class DMVoidDocumentController extends ComponentController {
             this.Scope.$broadcast('DM_VOID_DOCUMENT_RECORD_CHANGED');
             // this.getContractData(this.domain.selectedVoidDocument)
         }
-
     }
 
     lastRecord() {
