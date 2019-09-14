@@ -1,4 +1,4 @@
-// LINT_TAG 520FF7788735FF40099052BEB73F8DDC0786C9FEEBB33C43ECAEA6152BFCA5E5
+// LINT_TAG D5D085BE0193E53EBD81BC1FD268C9EC01EC62F07938FC2432DB72E601BBE5CB
 'use strict';
 
 class caIdentificationService {
@@ -71,7 +71,8 @@ class caIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'modLinkNum',
-                "caption":   lang.DOCUMENT
+                "caption":   lang.DOCUMENT,
+                "width":     "165px"
             },
             {
                 "alignment": 'center',
