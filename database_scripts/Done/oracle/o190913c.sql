@@ -1,4 +1,12 @@
---Adding a dropdown caType list for ca type, adding to ca quickfind and changing for ca type
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Paul
+       date: 09/13/2019
+    versions: WEB
+      issue: 
+       desc: Adding a dropdown caType list for ca type, adding to ca quickfind and changing for ca type
+*/
 
 -- new op group for caType
 insert into q_op_group (name, query)
@@ -72,3 +80,5 @@ update q_type_quickfield
 set q_order = 14
 where q_type = 'CA'
 and q_field_id = 299;
+
+Insert Into SQL_UPDATE values ('o190913c', '10.0.0.05', SYSDATE, SYSDATE);
