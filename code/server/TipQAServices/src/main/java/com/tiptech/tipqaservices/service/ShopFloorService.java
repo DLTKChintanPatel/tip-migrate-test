@@ -886,15 +886,15 @@ public class ShopFloorService {
         
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
-        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+//        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+//        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
         
         // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+//        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
             response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
-        } else {
-            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
-        }
+//        } else {
+//            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
+//        }
         return;
     }
 
