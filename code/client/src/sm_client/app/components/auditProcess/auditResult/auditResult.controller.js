@@ -1377,7 +1377,7 @@ class AuditResultController extends AuditProcessController {
             factoryCode = amRecord.factoryCode;
         }
         let scheduledDate = new Date(currentDate);
-        if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C') {
+        if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C' && amRecord.scheduledDate) {
             scheduledDate = new Date(amRecord.scheduledDate);
         }
         if (this.auditCriteriaAndDetails.amType.freqType == 'D') {

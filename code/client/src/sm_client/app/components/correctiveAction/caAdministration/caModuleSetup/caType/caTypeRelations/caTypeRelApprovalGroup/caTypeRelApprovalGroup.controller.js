@@ -1,4 +1,4 @@
-// LINT_TAG A27DCF88A229382DBC03B6BC57A27FC8BB3E3C33D45BBE7B7E8D70DFA60DB48D
+// LINT_TAG 763C700DCEA1EE8BCFB9D546782769EE4DE429A6591F22ADB87125D34C3B3E7B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,12 +10,12 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-import {openLocationFindForm} from '../../../../../../common/locationFindForm/locationFindForm.controller';
-import {openPersonApprovalGroupModal} from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLocationFindForm } from '../../../../../../common/locationFindForm/locationFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaTypeRelApprovalGroupController extends CaTypeController {
     constructor(caTypeRelApprovalGroupService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("caTypeRelApprovalGroup", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeRelApprovalGroup", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -30,12 +30,12 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.selectedRelation = {};
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = "caTypeRelApprovalGroup";
-        if(this.userData.menuAccessMap.CAfrmCaApprovals160 && this.userData.menuAccessMap.CAfrmCaApprovals160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -43,24 +43,24 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.caTypeRelApprovalGroupService.getCaTypeApprGroupRelList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeApprGroupRelList != null) {
+                    if (data.caTypeApprGroupRelList != null) {
                         this.gridData = data.caTypeApprGroupRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -68,9 +68,9 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         let gridColumns = self.caTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
-        if(!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+        if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
             let locationCodeColumnIndex = gridColumns.findIndex(item => item.dataField == 'locateCode');
-            if(locationCodeColumnIndex != -1) {
+            if (locationCodeColumnIndex != -1) {
                 gridColumns.splice(locationCodeColumnIndex, 1);
             }
         }
@@ -78,17 +78,17 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": true,
+            "mode":          'cell',
+            "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -129,7 +129,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                 e.component.columnOption("locateCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -137,7 +137,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -149,7 +149,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -167,8 +167,8 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         },
                     ];
                 } else if (col.dataField === 'locateCode') {
@@ -184,8 +184,8 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOCATION_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOCATION_CODE
                         },
                     ];
                 }
@@ -201,13 +201,13 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                     e.row.data.groupId = args.value;
                     self.domain.relationDataEdited = true;
                 };
-            } else if(e.dataField == 'asmntOrder') {
+            } else if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     self.domain.relationDataEdited = true;
                 };
-            } else if(e.dataField == 'locateCode') {
+            } else if (e.dataField == 'locateCode') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.locateCode = args.value;
@@ -220,14 +220,14 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     }
 
     openLocationCodeFindForm(index) {
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#locationQuery').modal('show');
             openLocationFindForm(this);
         }
     }
 
     locationFindFormGridClickOK (selectedRows) {
-        if(selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
+        if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
             angular.element('#locationQuery').modal('hide');
             this.selectedRelation.locateCode = selectedRows[0].locateCode;
             this.domain.relationDataEdited = true;
@@ -237,7 +237,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     openGridApprovalGroupFindForm(index) {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
         }
     }
@@ -249,33 +249,33 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {
-        if(this.selectMultipleRelation) {
-            if(selectedRows && selectedRows.length > 0) {
+        if (this.selectMultipleRelation) {
+            if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
-                if(exist) {
+                if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
-                    selectedRows.forEach(function(element){
-                        if(element.apprGrp) {
+                    selectedRows.forEach(function(element) {
+                        if (element.apprGrp) {
                             let params = {
-                                caTypeApprGroupRelRecord: {
-                                    caType: self.domain.currentSelectedRecord.type,
-                                    groupId: element.apprGrp, 
-                                    asmntOrder: null,
-                                    groupDesc: null,
-                                    locateCode: null,
-                                    dateModifiedText: null,
-                                    whoModified: null,
-                                    origBusinessUnit: element.businessUnit,
-                                    businessUnit: self.userData.businessUnit
+                                "caTypeApprGroupRelRecord": {
+                                    "caType":           self.domain.currentSelectedRecord.type,
+                                    "groupId":          element.apprGrp, 
+                                    "asmntOrder":       null,
+                                    "groupDesc":        null,
+                                    "locateCode":       null,
+                                    "dateModifiedText": null,
+                                    "whoModified":      null,
+                                    "origBusinessUnit": element.businessUnit,
+                                    "businessUnit":     self.userData.businessUnit
                                 },
-                                isNew: true
-                            }
-    
+                                "isNew": true
+                            };
+                            
                             self.caTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
-                                if(data.message) {
+                                if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -287,7 +287,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                 }
             }
         } else {
-            if(selectedRows && selectedRows[0] && selectedRows[0].apprGrp) {
+            if (selectedRows && selectedRows[0] && selectedRows[0].apprGrp) {
                 this.selectedRelation.groupId = selectedRows[0].apprGrp;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.groupDesc = selectedRows[0].description;
@@ -300,16 +300,16 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            groupId: null, 
-            asmntOrder: null,
-            groupDesc: null,
-            locateCode: null,
-            dateModifiedText: null,
-            whoModified: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "caType":           this.domain.currentSelectedRecord.type,
+            "groupId":          null, 
+            "asmntOrder":       null,
+            "groupDesc":        null,
+            "locateCode":       null,
+            "dateModifiedText": null,
+            "whoModified":      null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -319,9 +319,9 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -337,24 +337,24 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
     saveRelationChanges() {
         let params = {
-            caTypeApprGroupRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
+            "caTypeApprGroupRelRecord": this.selectedRelation,
+            "isNew":                    this.isCreatingNewRelation
         };
 
-        if(params.caTypeApprGroupRelRecord.groupId) {
+        if (params.caTypeApprGroupRelRecord.groupId) {
             this.caTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
+                    if (index != -1) {
                         this.gridData[index] = data.caTypeApprGroupRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_GROUP_ID;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -363,38 +363,37 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            groupId: this.selectedRelation.groupId,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "caType":       this.selectedRelation.caType,
+            "groupId":      this.selectedRelation.groupId,
+            "businessUnit": this.selectedRelation.businessUnit
+        };
 
         this.caTypeRelApprovalGroupService.deleteCaTypeApprGroupRelRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);

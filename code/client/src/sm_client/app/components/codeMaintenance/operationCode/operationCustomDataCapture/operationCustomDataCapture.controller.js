@@ -1,4 +1,4 @@
-// LINT_TAG 6CD3C02B1D328B7F3EFA3894887E72AD4618FB90BD824436275767D7C385FC95
+// LINT_TAG 2389381F9284E6B665D8C7D91CA3615314E11C3357617E1BE30502DC179E5B6C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -123,6 +123,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "moduleRev":  this.operationRecord.revision,
             "moduleName": "SN",
         };
+        this.dateModified = null;
+        this.whoModified = null;
+        this.customRecordRev = null;
+        //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);

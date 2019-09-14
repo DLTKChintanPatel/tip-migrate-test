@@ -1,4 +1,4 @@
-// LINT_TAG AE0D79DED31490930666AD6295CCB9A9251AFE4F85211AF5AEF57910535E67E
+// LINT_TAG F640187E1305D772D3D70C0AB468E187413EF814B4F716C7A17DB3C387302F3B
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -14,7 +14,7 @@ import { openCaCodeFindForm } from '../../../../../../common/caCodeFindForm/caCo
 
 class CaTypeRelCorrectiveActionController extends CaTypeController {
     constructor(caTypeRelCorrectiveActionService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("caTypeRelCorrectiveAction", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeRelCorrectiveAction", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,12 +29,12 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelCorrectiveAction";
-        if(this.userData.menuAccessMap.CAfrmCaTypeToCA160 && this.userData.menuAccessMap.CAfrmCaTypeToCA160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAtsCorrectActionRelations182 && this.userData.menuAccessMap.CAtsCorrectActionRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -42,24 +42,24 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.caTypeRelCorrectiveActionService.getCaTypeCorrectCdRelList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeCorrectCdRelList != null) {
+                    if (data.caTypeCorrectCdRelList != null) {
                         this.gridData = data.caTypeCorrectCdRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -70,17 +70,17 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": true,
+            "mode":          'cell',
+            "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -118,7 +118,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
                 e.component.columnOption("correctCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -126,7 +126,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -138,7 +138,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -156,8 +156,8 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_CORRECTIVE_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CORRECTIVE_CODE
                         },
                     ];
                 }
@@ -182,7 +182,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
     openGridCorrectiveActionFindForm(index) {
         $log.info('openGridCorrectiveActionFindForm');
         this.selectMultipleRelation = false;
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#caCodeQuery').modal('show');
             openCaCodeFindForm(this, this.selectMultipleRelation);
         }
@@ -197,27 +197,27 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     caCodeFindFormGridMutipleClickOK(selectedRows) {
         $log.info(`caCodeFindFormGridMutipleClickOK: ${JSON.stringify(selectedRows)}`);
-        if(selectedRows && selectedRows.length > 0) {
+        if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.correctCode == item.correctCode));
-            if(exist) {
+            if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;
-                selectedRows.forEach(function(element){
-                    if(element.correctCode) {
+                selectedRows.forEach(function(element) {
+                    if (element.correctCode) {
                         let params = {
-                            caTypeCorrectCdRelRecord: {
-                                caType: self.domain.currentSelectedRecord.type,
-                                correctCode: element.correctCode,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: self.userData.businessUnit
+                            "caTypeCorrectCdRelRecord": {
+                                "caType":           self.domain.currentSelectedRecord.type,
+                                "correctCode":      element.correctCode,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     self.userData.businessUnit
                             },
-                            isNew: true
-                        }
+                            "isNew": true
+                        };
                         
                         self.caTypeRelCorrectiveActionService.updateSaveCaTypeCorrectCdRelRecord(params).then(data => {
-                            if(data.message) {
+                            if (data.message) {
                                 let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
@@ -232,7 +232,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     caCodeFindFormGridClickOK(selectedRow) {
         $log.info(`caCodeFindFormGridClickOK: ${JSON.stringify(selectedRow)}`);
-        if(selectedRow && selectedRow.correctCode && this.selectedRelation) {
+        if (selectedRow && selectedRow.correctCode && this.selectedRelation) {
             this.selectedRelation.correctCode = selectedRow.correctCode;
             this.selectedRelation.correctLongDesc = selectedRow.correctLongDesc;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
@@ -245,12 +245,12 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            correctCode: null,
-            correctLongDesc: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "caType":           this.domain.currentSelectedRecord.type,
+            "correctCode":      null,
+            "correctLongDesc":  null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -260,9 +260,9 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -278,24 +278,24 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     saveRelationChanges() {
         let params = {
-            caTypeCorrectCdRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
+            "caTypeCorrectCdRelRecord": this.selectedRelation,
+            "isNew":                    this.isCreatingNewRelation
         };
 
-        if(params.caTypeCorrectCdRelRecord.correctCode) {
+        if (params.caTypeCorrectCdRelRecord.correctCode) {
             this.caTypeRelCorrectiveActionService.updateSaveCaTypeCorrectCdRelRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
+                    if (index != -1) {
                         this.gridData[index] = data.caTypeCorrectCdRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_CORRECTIVE_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -304,38 +304,37 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            correctCode: this.selectedRelation.correctCode,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "caType":       this.selectedRelation.caType,
+            "correctCode":  this.selectedRelation.correctCode,
+            "businessUnit": this.selectedRelation.businessUnit
+        };
 
         this.caTypeRelCorrectiveActionService.deleteCaTypeCorrectCdRelRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);

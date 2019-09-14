@@ -1,4 +1,4 @@
-// LINT_TAG 2B26513A01E21600F44A281031C0EB5F77C8CD268F555210DBC5ABBE5D142F7E
+// LINT_TAG 9865206AFF051AB353B50E37F8F81F2FA0F7CCF14568DBBD80B95217E6616B00
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -459,12 +459,22 @@ class IpInspectInspectController extends IpInspectController {
                 if ( e.data.measurementType === 'V' ) {
                     e.cancel = true;
                 }
-            } else if (e.column.dataField === 'passQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1))) {
+            } else if (e.column.dataField === 'passQty' || e.column.dataField === 'failQty') {
+                let overrideNoEdit = false;
+                if (self.userData.consolidatedSecurityGroup.allowIpUseCriteriaStatus == 'T') {
+                    let statusCode = e.data.operationStatus;
+                    let opStatus = self.inspectionData.gOperationStatusList.find( item => {
+                        return item.statusCode == statusCode;
+                    });
+                    if ( opStatus.suppressCriteriaMeasureIp == 'T') {
+                        overrideNoEdit = true;
+                    }
+                }
+                if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                     e.cancel = true;
                 }
-            } else if (e.column.dataField === 'failQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1))) {
+                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
+                            && !overrideNoEdit) {
                     e.cancel = true;
                 }
             }

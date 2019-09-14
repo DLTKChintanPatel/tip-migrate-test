@@ -3446,8 +3446,8 @@ class AppController extends ComponentController {
                                 "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
-                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
-                                    "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
+                                    "isVisible":  this.userCanViewPage('ACfrmCloneData326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
                                 }, {
                                     "name":       lang.RECORD_LOCK,
                                     "url":        "app.codemaintenance.recordlock.recordlockquery",
@@ -3754,13 +3754,7 @@ class AppController extends ComponentController {
                                         "name":       lang.AUDIT_MANAGEMENT,
                                         "url":        "app.auditprocess.auditlist",
                                         "accessType": (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
-                                    },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
-                                    //     "name":       lang.AUDIT_SCHEDULING,
-                                    //     "url":        "app.auditscheduling.auditschedulinglist",
-                                    //     "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
-                                    // }
+                                    }
                                 ]
                             }
                         ]
