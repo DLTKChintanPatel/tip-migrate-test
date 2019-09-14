@@ -1,4 +1,4 @@
-// LINT_TAG 215CF210DC56CE57E67DB2B0A0A5382963D0745A8875CB7D1A2401FF096DDE35
+// LINT_TAG 9A3FD6EE53CCC8638BEC928A448672F4ED41D8B21044E83E0503309715DFFAAB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -3444,7 +3444,7 @@ class CaIdentificationController extends CorrectiveActionController {
     createLinkedCaFromCHCallback(caRecord, selectedLetters) {
         if (this.complainthandlingdomain) {
             this.chData = this.complainthandlingdomain.getChData();
-            let chProductComplaint = this.stateParams.caDataInfo.destinationLines;
+            let chProductComplaint = this.chData.chProductComplaint;
             for (let j = 0; j < chProductComplaint.length; j++) {
                 for (let i = 0; i < selectedLetters.length; i++) {
                     if (chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
