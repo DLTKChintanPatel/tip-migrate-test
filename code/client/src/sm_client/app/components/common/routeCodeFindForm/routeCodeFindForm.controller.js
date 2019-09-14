@@ -1,4 +1,4 @@
-// LINT_TAG 4F3727B258C18EDB2179F756F21BC536E3F33CE074B5BF45DA5722AD25F744C1
+// LINT_TAG 53405E9F042D4762A3645B78DCA13A665E56D9E2CF0FC1EE610540E85EB1DBDB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -283,7 +283,7 @@ class RouteCodeFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.ROUTE_REVISION,
+                "caption":   lang.SUB_STEP_ORDER,
             },
             {
                 "alignment": 'center',
