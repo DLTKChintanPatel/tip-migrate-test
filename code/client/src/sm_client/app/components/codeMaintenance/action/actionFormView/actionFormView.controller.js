@@ -1,25 +1,25 @@
-// LINT_TAG 79F0BE2300732A4C8124B219317464E4AF165448F8088A0653EA33A84460D9B1
+// LINT_TAG 4DCCC9F584AB352F8FB5FF309F5D6B905C40D796C30EBE9A94686F20D60CA969
 'use strict';
 import $log from 'hlog';
-import ActionController from '../action.controller'
+import ActionController from '../action.controller';
 
 class ActionFormViewController extends ActionController {
     constructor(actionFormViewService, dataService, $state, actionDomain, $stateParams, $q, $scope, $location, $timeout, actionService, messageDialogBoxService) {
-        super("actionFormView", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("actionFormView", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.actionFormViewService = actionFormViewService;
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewActionRecord())
+            this.changeRecordTo(this.getNewActionRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('RI_CLAUSE_RECORD_CHANGED', function (event, arg) {
-            if(self.domain.newRecord) {
-                self.changeRecordTo(self.getNewActionRecord())
+            if (self.domain.newRecord) {
+                self.changeRecordTo(self.getNewActionRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
@@ -34,23 +34,23 @@ class ActionFormViewController extends ActionController {
         this.timeout(() => {
             this.record = angular.copy(record);
             this.record.isReplacementAction = this.record.isReplacementAction === 'T';
-            if(this.userData.menuAccessMap.RIfrmGActionCodes92 && this.userData.menuAccessMap.RIfrmGActionCodes92.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
             }
         }, 0);
     }
-        
+    
     getNewActionRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
-        }
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      'A'
+        };
     }
 
-    validationCheck(){
-        if(!this.record.actionCode || !this.record.actionCode.trim()) {
+    validationCheck() {
+        if (!this.record.actionCode || !this.record.actionCode.trim()) {
             this.messageDialogBoxService.show(this.vari[0].MISSING_ACTION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#actionCode').focus();
             });
@@ -59,40 +59,40 @@ class ActionFormViewController extends ActionController {
         return false;
     }
 
-    saveData(){
+    saveData() {
         if (this.validationCheck()) {
             return;
         }
         let params = {
-            actionCode: {
+            "actionCode": {
                 ...this.record
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
         params.actionCode.isReplacementAction = params.actionCode.isReplacementAction === true ? 'T' : 'F';
 
         this.actionFormViewService.saveOrUpdateActionCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if(data.message === 'DUPLICATE_ACTION_CODE') {
+                if (data.message === 'DUPLICATE_ACTION_CODE') {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#actionCode').focus();
                     });
                 } else {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-            } else if (data.actionCode){
+            } else if (data.actionCode) {
                 this.domain.currentSelectedRecord = data.actionCode;
                 let index = this.domain.originalGridData.findIndex(item => item.actionCode == this.domain.currentSelectedRecord.actionCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.actionCode == this.domain.currentSelectedRecord.actionCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -101,7 +101,7 @@ class ActionFormViewController extends ActionController {
                 this.clearFlags();
                 this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
