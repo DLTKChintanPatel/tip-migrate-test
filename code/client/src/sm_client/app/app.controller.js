@@ -1,4 +1,4 @@
-// LINT_TAG BC711B4EEC2A0B457492ECA55F0D1C2370C851ACE16E1E09BFC84F965C43E99D
+// LINT_TAG 66B9C1682D4CE0976F5C95B4A59D1A52B885147E45290D5F0CE407CE39B22B10
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -419,13 +419,6 @@ class AppController extends ComponentController {
 
         this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
-            gridConfig.onContentReady = (e) => {
-                if (document.getElementById("submitBU").disabled == true) {
-                    $log.info('onContentReady', e);
-                    e.component.refresh();
-                    e.component.repaint();
-                }
-            };
             var customGridConfig = {
                 "dataSource": {
                     "store": {
