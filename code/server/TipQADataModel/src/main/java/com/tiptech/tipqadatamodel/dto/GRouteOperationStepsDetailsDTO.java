@@ -1,6 +1,8 @@
 // LINT_TAG 885F666C297D3F23D7E8815DE60C311FEAAB34AE419301E27241EBE28157B3BE
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+
 public class GRouteOperationStepsDetailsDTO {
 
     private Long stepOrder;
@@ -14,6 +16,12 @@ public class GRouteOperationStepsDetailsDTO {
     private String opControlOsp;
     private Long opcodeRevision;
     private String reworkStep;
+    private String altOperation;
+    private String fromHost;
+    private Long routingSequenceId;
+    private Long routeNumber;
+    private BigDecimal operationHours;
+
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -34,6 +42,15 @@ public class GRouteOperationStepsDetailsDTO {
         this.opcodeRevision = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.reworkStep = (String) element[i++];
+        this.altOperation = (String) element[i++];
+        this.fromHost = (String) element[i++];
+        this.routingSequenceId = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.routeNumber = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
+        this.operationHours = element[i] != null ? new BigDecimal(((Number)element[i]).toString()) : BigDecimal.ZERO;
+        i++;
+
     }
 
     public Long getStepOrder() {
@@ -123,4 +140,46 @@ public class GRouteOperationStepsDetailsDTO {
     public void setReworkStep(String reworkStep) {
         this.reworkStep = reworkStep;
     }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
+    }
+
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
+
+    public Long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(Long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
+
+    public Long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(Long routeNumber) {
+        this.routeNumber = routeNumber;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
+    }
+    
+    
 }

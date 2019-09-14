@@ -590,7 +590,12 @@ public class GRouteCodeDAO {
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_OSP, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, ");
-        sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_STEP ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_STEP, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ALT_OPERATION, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.FROM_HOST, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_HOURS ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
         sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ) ");
         sql.append(" WHERE     ( G_ROUTE_OPERATION_STEPS.ROUTE_CODE = :routeCode )  ");

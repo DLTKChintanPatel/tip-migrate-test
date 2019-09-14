@@ -8351,3 +8351,5 @@ DEFECT_LOCATION_RELATIONS=Defect Location Relations
 FACTORY_CODE_RELATIONS=Factory Code Relations
 PROCESS_CODE_RELATIONS=Process Code Relations
 STANDARD_TEXT_RELATIONS=Standard Text Relations
+
+ROUTING_SEQUENCE_ID = Routing Sequence Id
