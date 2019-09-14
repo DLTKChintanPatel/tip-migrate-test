@@ -1,4 +1,4 @@
-// LINT_TAG 4EA83E3365861E533D872CE513B94795B0C33250B62ADC21750F755FDA42C852
+// LINT_TAG 142B19D71DCDEF94EACF3604C63122CD45C8FB8715B1FF8E639210DDBE851462
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
@@ -2036,7 +2035,7 @@ public class ShopFloorService {
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
-                    boolean clearData = (i == request.getSerialNumbers().size() - 1);
+                    boolean clearData = (i == request.getSerialNumbers().size() - 1) && !request.getWorkOrderOperationStep().getOperationStatus().equals("C");
                     customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
                 }
             }
@@ -2057,9 +2056,13 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = null;
         SnTransHist  snTransHistRecord = new SnTransHist();
         Long snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "");
+        boolean clearFlag = true;
         //Update SnCustomData
         if(snTransHistSn != null) {
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), true);
+            if(request.getWorkOrderOperationStep().getOperationStatus() != null && request.getWorkOrderOperationStep().getOperationStatus().equals("C")) {
+                clearFlag = false;
+            }
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag);
         }
         response = performCompletionUpdates(request);
         return response;
