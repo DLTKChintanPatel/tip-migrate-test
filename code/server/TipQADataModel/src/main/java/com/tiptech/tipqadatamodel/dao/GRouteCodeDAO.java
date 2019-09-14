@@ -1,4 +1,4 @@
-// LINT_TAG 497750E00A1753402528110ECE23B834ED585A16AA9F9FFB5272E62D599E2B10
+// LINT_TAG 5A5B287EA60116DE3ED2F0E1A8FE4FCD9C7277AD6CCFC49524F80BD093A52533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -595,7 +595,8 @@ public class GRouteCodeDAO {
         sql.append(" G_ROUTE_OPERATION_STEPS.FROM_HOST, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER, ");
-        sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_HOURS ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_HOURS, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
         sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ) ");
         sql.append(" WHERE     ( G_ROUTE_OPERATION_STEPS.ROUTE_CODE = :routeCode )  ");

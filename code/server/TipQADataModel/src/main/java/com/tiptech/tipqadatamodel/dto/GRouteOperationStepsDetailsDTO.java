@@ -1,4 +1,4 @@
-// LINT_TAG 885F666C297D3F23D7E8815DE60C311FEAAB34AE419301E27241EBE28157B3BE
+// LINT_TAG 8B0871B50E46862E1DCFEFCB00DF28C8FC4468EEF3C2DF6C3CD178960E5A8CB0
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -21,7 +21,7 @@ public class GRouteOperationStepsDetailsDTO {
     private Long routingSequenceId;
     private Long routeNumber;
     private BigDecimal operationHours;
-
+    private String businessUnit;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -50,6 +50,7 @@ public class GRouteOperationStepsDetailsDTO {
         i++;
         this.operationHours = element[i] != null ? new BigDecimal(((Number)element[i]).toString()) : BigDecimal.ZERO;
         i++;
+        this.businessUnit = (String) element[i++];
 
     }
 
@@ -180,6 +181,13 @@ public class GRouteOperationStepsDetailsDTO {
     public void setOperationHours(BigDecimal operationHours) {
         this.operationHours = operationHours;
     }
-    
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
     
 }
