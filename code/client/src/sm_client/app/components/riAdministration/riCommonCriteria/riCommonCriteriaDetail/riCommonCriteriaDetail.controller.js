@@ -1,4 +1,4 @@
-// LINT_TAG 8F2AEECE8D57B82BECBDCE6D779BFE039208F508919839297822D0D07481EF4A
+// LINT_TAG B2B636FB7606F56BFBDE33EA58DDCCAE3A115141FF62CF3272631B1FC93AE1A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -127,6 +127,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolsList = [];
         this.domain.requiredToolsList = [];
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.isToleranceTypeCustom = false;
     }
 
     initAttachmentBars () {
@@ -179,12 +180,14 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
             { "label": "P - Product", "value": "P" }
         ];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
+        console.log("ROW Selecteddddddddddddddd: ",this.domain.selectedListRow);
         if ( this.domain.selectedListRow ) {
             this.oldMethod = this.domain.selectedListRow.planCode;
             this.oldClassification = this.domain.selectedListRow.classification;
@@ -210,6 +213,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 } else {
                     $("#instructionsMemo").html(this.domain.selectedListRow.instText);
                 }
+            }
+            if (this.domain.selectedListRow.toleranceType == "C") {
+                this.isToleranceTypeCustom = true;
             }
             // this.updateHeaderInfo(this.domain.selectedListRow)
             this.getRequiredToolsGridList(this.domain.selectedListRow);
@@ -1479,7 +1485,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "moduleName":         "RIC",
             "loginId":            this.userData.loginId,
             "elementType":        "customDataCalculation",
-            "label":              this.domain.selectedListRow.critCode + " - " + this.domain.selectedListRow.critSn,
+            "label":              'RI - ' + this.domain.selectedListRow.critCode,
             "isVisible":          true,
             "canDelete":          true,
             "mruCapable":         'F',
@@ -1529,7 +1535,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            this.messageDialogBoxService(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#customDataCalcModal').modal('hide');
         }
