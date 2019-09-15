@@ -1,4 +1,4 @@
-// LINT_TAG BAF635E388313640FD201B5985283F9288D64B98CE1054CDA0EEB46DEAA0A239
+// LINT_TAG FD2763754D8EEF2114DB9BEF7DEA19FDF1F01941CB3B9B646C6E18D0CCCEF207
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -903,6 +903,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
+        this.isToleranceControlCustom = false;
         if ( this.critRecord.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -962,6 +963,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
+
+        if (!this.isDataModified && this.critRecord.toleranceType == "C" ) {
+            this.isToleranceControlCustom = true;
+        }
     }
 
     calculateToleranceFieldValues() {
