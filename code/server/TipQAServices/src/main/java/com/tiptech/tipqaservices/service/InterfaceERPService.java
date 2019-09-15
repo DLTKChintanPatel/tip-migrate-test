@@ -354,6 +354,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case PODETAIL:
                     response = processAgentPODetail(agentInfo, logId);
                     break;
+                case INVENTORY:
+                    response = processAgentInventory(agentInfo,logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -448,7 +451,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-   Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 
@@ -461,6 +464,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentPODetail(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentInventory(AgentInfoDTO agentInfoDTO, long logId) throws Exception {
         return true;
     }
 }
