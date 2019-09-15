@@ -1,4 +1,4 @@
-// LINT_TAG B39EE578BABAD5013E7D1C9A6B30A83BE1D2BB41F0C2ECAA6EF6DA9C5FB778F3
+// LINT_TAG 63D148EC74AB2C2949C31AC21180DB619DD0AD3B909B44BF3E9C8DA56F551016
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -73,6 +73,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();

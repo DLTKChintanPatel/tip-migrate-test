@@ -1,4 +1,4 @@
-// LINT_TAG 347E31594515A823855378F7DE3539B5173F1BD0AF748866FAB9EE2CCD0B132F
+// LINT_TAG CC078469B2B34C428B3921CEB556813562F3DB2D85CB6DF25C496C1798AB355B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -226,24 +226,30 @@ class LinkedNcCreationPromptController {
             "parentRecord":                this.parentRecord,
             "transactionList":             this.transactionList
         };
-        this.$timeout(() => {
-            this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
-        }, 0);
-        // this.dataService.saveNcIdentification(params).then(data => {
-        //     $log.info("saveNcIdentification result: ", data);
-        //     data = data.data;
-        //     if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
-        //         this.handleCreatedNcRecord(data.nonconformance);
-        //     } else {
-        //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-        //         if (this.warningMessage) {
-        //             angular.element('#warningMessLinedNcCreate').modal('show');
-        //         } else {
-        //             this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
-        //             angular.element('#warningMessLinedNcCreate').modal('show');
-        //         }
-        //     }
-        // });
+
+        if (this.parentModule == 'RI') {
+            //For RI
+            this.$timeout(() => {
+                this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+            }, 0);
+        } else {
+            //TODO - Need to handle other module similar to RI
+            this.dataService.saveNcIdentification(ncRecordParams).then(data => {
+                $log.info("saveNcIdentification result: ", data);
+                data = data.data;
+                if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
+                    this.handleCreatedNcRecord(data.nonconformance);
+                } else {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    if (this.warningMessage) {
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    } else {
+                        this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
+                        angular.element('#warningMessLinedNcCreate').modal('show');
+                    }
+                }
+            });
+        }
     }
 
     generateSerialList() {

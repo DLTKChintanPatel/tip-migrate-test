@@ -1,4 +1,4 @@
-// LINT_TAG 32B3BB51E6560E45AEF6B4243957C87C60C23A06BA24BC7598F45E70D5FBC3CD
+// LINT_TAG 84ECDA58D8A7CC36408030CF1E427D8327C5297C4696F8C83EFE41D90B013D1D
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelController {
     constructor(tmPersonnelToSkillRelationListService, dataService, $state, tmpersonneltoskillrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain,tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
+        super('tmPersonnelToSkillRelationList', dataService, tmpersonneltoskillrelationdomain, tmPersonnelToSkillRelationListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location = $location;
@@ -17,13 +17,13 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         this.tmPersonnelToSkillRelationListService = tmPersonnelToSkillRelationListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        this.dataService = dataService;
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.tmPersonnelToSkillRelationListGridContainer = this.enums.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
         this.tmPersonnelToSkillRelationListGenericName = this.enums.TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME;
-        this.tmPersonnelToSkillRelationList = []
+        this.tmPersonnelToSkillRelationList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -31,12 +31,12 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         this.multipleSelection = false;
 
         this.queryArg = {
-            "queryType": 'TM_PTS',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'TM_PTS',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.performQuery,
-            "autoLoad": true,
-            "ctx": this
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         var self = this;
@@ -69,30 +69,27 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
-
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.tmPersonnelToSkillRelationList = this.domain.tmPersonnelToSkillRelGridData? this.domain.tmPersonnelToSkillRelGridData: [];
+    loadListData() {
+        this.tmPersonnelToSkillRelationList = this.domain.tmPersonnelToSkillRelGridData ? this.domain.tmPersonnelToSkillRelGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.tmPersonnelToSkillRelationList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.tmPersonnelToSkillRelationList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -102,7 +99,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         gridConfig.columns = this.tmPersonnelToSkillRelationListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -112,6 +109,8 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -123,7 +122,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.tmPersonnelToSkillRelGridData && this.domain.tmPersonnelToSkillRelGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -147,8 +146,6 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                     this.changeSelectedRow();
                 }
 
-
-
                 let self_ = this;
                 if ( filter || sortOptions ) {
                     self_.mapSource.load()
@@ -159,7 +156,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -189,9 +186,8 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                 this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex];
                 this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmPersonnelToSkillRelationListGridContainer, self.tmPersonnelToSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -204,11 +200,10 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
 
     performQuery(params) {
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#tmPersonnelToSkillRelationListWarningModal").modal("show")
-            }
-            else{
+                angular.element("#tmPersonnelToSkillRelationListWarningModal").modal("show");
+            } else {
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
                 this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
@@ -236,11 +231,10 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
     }
-  
 }
 
 export default TmPersonnelToSkillRelListController;

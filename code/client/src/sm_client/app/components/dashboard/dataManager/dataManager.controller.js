@@ -1,4 +1,4 @@
-// LINT_TAG E173C5CC11E8D790D068F5FC2EEA9F50A86E7BC182E587155CC547654B03E52F
+// LINT_TAG D85A6303091CCDC99738E56D72D9F8C60CAB5FEB9965E0F560140B940602725D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,7 +10,7 @@ import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/que
 const REST = new WeakMap();
 
 class DataManagerController extends ComponentController {
-    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element){
+    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
         super('dataManager', dataService, $state, $q, $scope);
         this.dataManagerService = DataManagerService;
         this.domain = domain;
@@ -30,20 +30,20 @@ class DataManagerController extends ComponentController {
 
         var self = this;
 
-        if (!this.vari){
+        if (!this.vari) {
             this.initLanguage($timeout);
         }
 
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.loadAggregateFunctions();
         });
 
-        if (this.vari){
+        if (this.vari) {
             this.dataManagerGridConfig = this.getDataManagerGridConfig(this.vari);
             this.lang = this.vari[0];
         } else {
-            $scope.$on('LANGUAGE_READY',function(event,arg){
+            $scope.$on('LANGUAGE_READY', function(event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
                 self.lang = self.vari[0];
@@ -65,13 +65,12 @@ class DataManagerController extends ComponentController {
             }
         });
 
-
         Globalize.addCultureInfo("en", {
-            messages: {
-                "dxList-selectAll": "Select all",
-                "dxDataGrid-headerFilterOK": "Ok",
+            "messages": {
+                "dxList-selectAll":              "Select all",
+                "dxDataGrid-headerFilterOK":     "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText": "No data"
+                "dxDataGrid-noDataText":         "No data"
             }
         });
 
@@ -86,14 +85,14 @@ class DataManagerController extends ComponentController {
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
         // this.loadAllFieldOperators();
-        if(this.vari){
+        if (this.vari) {
             this.loadAggregateFunctions();
         }
     }
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
-        if(this.vari && this.vari.length > 0){
+        if (this.vari && this.vari.length > 0) {
             this.lang = this.vari[0];
         }
     }
@@ -104,7 +103,7 @@ class DataManagerController extends ComponentController {
                 !!this.addDataSet.dataSource &&
                 !!this.addDataSet.updateFrequency &&
                 !!this.addDataSet.aggregateFunction &&
-                (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false: true;
+                (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false : true;
 
         if (!isDisabled && (this.addDataSet.aggregateFunction != "count")) {
             isDisabled =  (this.addDataSet.aggregateColumn == 0);
@@ -128,7 +127,7 @@ class DataManagerController extends ComponentController {
         return isDisabled;
     }
 
-    getDataManagerGridConfig(vari){
+    getDataManagerGridConfig(vari) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.dataManagerService.getDataManagerGridColumns(vari[0]);
@@ -137,16 +136,16 @@ class DataManagerController extends ComponentController {
         //     mode: 'row'
         // };
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': true,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
-        gridConfig['filterRow']= {
-            visible: true
+        gridConfig['filterRow'] = {
+            "visible": true
         };
-        gridConfig['paging']= {
-            pageSize: 15
+        gridConfig['paging'] = {
+            "pageSize": 15
         };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
@@ -162,13 +161,13 @@ class DataManagerController extends ComponentController {
             }
         };
         gridConfig['headerFilter'] = {
-            visible: false
+            "visible": false
         };
         gridConfig["export"] = {
-            enabled: false
+            "enabled": false
         };
         gridConfig["columnChooser"] = {
-            enabled: false
+            "enabled": false
         };
         // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
@@ -259,7 +258,6 @@ class DataManagerController extends ComponentController {
                     //     self.loadExistingQuery();
                     // });
                 }
-
             });
     }
 
@@ -321,8 +319,8 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 $log.info('loadDataSources Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
-                }else{
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
                 }
             });
@@ -331,24 +329,24 @@ class DataManagerController extends ComponentController {
     loadAllFrequencies() {
         this.frequencyOptions = [
             {
-                displayLabel: 'Daily',
-                value: 'daily'
+                "displayLabel": 'Daily',
+                "value":        'daily'
             },
             {
-                displayLabel: 'Hourly',
-                value: 'hourly'
+                "displayLabel": 'Hourly',
+                "value":        'hourly'
             },
             {
-                displayLabel: 'Weekly',
-                value: 'weekly'
+                "displayLabel": 'Weekly',
+                "value":        'weekly'
             },
             {
-                displayLabel: 'Monthly',
-                value: 'monthly'
+                "displayLabel": 'Monthly',
+                "value":        'monthly'
             },
             {
-                displayLabel: 'Custom',
-                value: 'custom'
+                "displayLabel": 'Custom',
+                "value":        'custom'
             }
         ];
     }
@@ -356,20 +354,20 @@ class DataManagerController extends ComponentController {
     loadAllFrequenceIntervals() {
         this.frequencyIntervals = [
             {
-                displayLabel: 'Days',
-                value: 'days'
+                "displayLabel": 'Days',
+                "value":        'days'
             },
             {
-                displayLabel: 'Hours',
-                value: 'hours'
+                "displayLabel": 'Hours',
+                "value":        'hours'
             },
             {
-                displayLabel: 'Weeks',
-                value: 'weeks'
+                "displayLabel": 'Weeks',
+                "value":        'weeks'
             },
             {
-                displayLabel: 'Months',
-                value: 'months'
+                "displayLabel": 'Months',
+                "value":        'months'
             }
         ];
     }
@@ -387,7 +385,7 @@ class DataManagerController extends ComponentController {
         return this
             .dataService
             .getFieldsForQueryType({
-                queryType: queryType
+                "queryType": queryType
             });
     }
 
@@ -395,13 +393,14 @@ class DataManagerController extends ComponentController {
         return this
             .dataService
             .getOperatorsForQueryType({
-                queryType: queryType
+                "queryType": queryType
             });
     }
 
     onChangeOfDataSource() {
         var self = this;
         this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
+            $log.info("fetchOperatorsForQueryType result: ", data);
             self.fieldsForQueryType = data.data.fields;
             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
             self.addDataSet.selectedColumns = [];
@@ -436,12 +435,12 @@ class DataManagerController extends ComponentController {
     updateSelectedColumns(scope, remainingColumns) {
         scope.addDataSet.columnsToSelect = [];
         let uniqueId = 0;
-        if(this.addDataSet.dataSource){
+        if (this.addDataSet.dataSource) {
             uniqueId = scope.getUniqueIdByModule(this.addDataSet.dataSource);
         }
-        if(uniqueId != 0 ){
+        if (uniqueId != 0 ) {
             for (var i = 0; i  < remainingColumns.length; i++) {
-                if(remainingColumns[i].id == uniqueId){
+                if (remainingColumns[i].id == uniqueId) {
                     remainingColumns[i].isDisabled = true;
                     scope.addDataSet.columnsToSelect.push(remainingColumns[i].id);
                     scope.addToSelectedColumns();
@@ -450,19 +449,19 @@ class DataManagerController extends ComponentController {
         }
     }
 
-    getUniqueIdByModule(moduleName){
+    getUniqueIdByModule(moduleName) {
         let uniqueId = 0;
-        switch(this.addDataSet.dataSource) {
+        switch (this.addDataSet.dataSource) {
             case "NC":
-                uniqueId = 115
+                uniqueId = 115;
                 this.aggregateFunctionDisabled = false;
                 break;
             case "CA":
-                uniqueId = 53
+                uniqueId = 53;
                 this.aggregateFunctionDisabled = false;
                 break;
             case "AM":
-                uniqueId = 21
+                uniqueId = 21;
                 this.aggregateFunctionDisabled = false;
                 break;
             case "SI":
@@ -483,17 +482,16 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 $log.info('loadDataManagerGrid Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
-                }else{
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
                     this.dataManagerGridData = data.data;
                     // this.gridData = data.data;
                     // this.filterRstatus(this.gridData);
-                    }
+                }
                 this.normalizeScheduleData(this.dataManagerGridData);
             });
-
     }
-/* This code is for toggling Active/Inactive rstatus*/
+    /* This code is for toggling Active/Inactive rstatus*/
 
     // filterRstatus(result){
     //     var activeStatus = [];
@@ -524,7 +522,6 @@ class DataManagerController extends ComponentController {
             }
             record.scheduleValue = scheduleValue;
         }
-
     }
 
     addDataset() {
@@ -535,11 +532,11 @@ class DataManagerController extends ComponentController {
 
     saveUpdateDataSet() {
         var dataToBeSaved = {
-            description: this.addDataSet.dataSetName,
-            queryType: this.addDataSet.dataSource,
-            scheduleType: this.addDataSet.updateFrequency,
-            aggregateFunction: this.addDataSet.aggregateFunction,
-            aggregateColumn: this.addDataSet.aggregateColumn
+            "description":       this.addDataSet.dataSetName,
+            "queryType":         this.addDataSet.dataSource,
+            "scheduleType":      this.addDataSet.updateFrequency,
+            "aggregateFunction": this.addDataSet.aggregateFunction,
+            "aggregateColumn":   this.addDataSet.aggregateColumn
         };
         if (dataToBeSaved.scheduleType === 'custom') {
             dataToBeSaved['scheduleInterval'] = this.addDataSet.customFrequencyType;
@@ -556,7 +553,7 @@ class DataManagerController extends ComponentController {
             dataToBeSaved['queryId'] =  this.lastClickedCell.data.itemId;
             methodToBeCalled = 'updateQuery';
             dataToBeSaved["businessUnit"] = this.addDataSet.executeBusinessUnit;
-        }else{
+        } else {
             dataToBeSaved["businessUnit"] = this.userData.businessUnit;
         }
 
@@ -572,12 +569,12 @@ class DataManagerController extends ComponentController {
         this
             .dataService
             .deactivateDataSet({
-                queryId: this.lastClickedCell.data.itemId
+                "queryId": this.lastClickedCell.data.itemId
             })
             .then(data => {
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
-                } else{
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
                     this.loadDataManagerGrid();
                 }
             }, err => {
@@ -648,91 +645,97 @@ class DataManagerController extends ComponentController {
         $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
         let columnField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "columns",
-            bindValue: "column" + this.bindCounter,
-            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            ngChangeEventName: "onColumnChange"
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        true,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "colsrc",
+            "dataSource":        this.colsrc,
+            "dropdownselection": "columns",
+            "bindValue":         "column" + this.bindCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+            "ngChangeEventName": "onColumnChange"
         };
-        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        columnField.ngChangeEvent = (bindValue, id) => {
+            self.onColumnChange(bindValue, id);
+        };
         this.queryView.push(columnField);
 
         let operationField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            dropdownselection: "",
-            bindValue: "operation" + this.bindCounter,
-            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            ngChangeEventName: "onOperationChange"
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        true,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "dataSource":        this.opsrc,
+            "dropdownselection": "",
+            "bindValue":         "operation" + this.bindCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            "ngChangeEventName": "onOperationChange"
         };
-        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        operationField.ngChangeEvent = (bindValue, id) => {
+            self.onOperationChange(bindValue, id);
+        };
         this.queryView.push(operationField);
 
         let criteriaField = {
-            id: this.counter++,
-            elementType: "QBinput",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            dataSourceName: "valsrc",
-            dataSource: this.valsrc,
-            bindValue: "criteria" + this.bindCounter,
-            displayLabelID: "BLANK",
-            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
-            ngClickEventName: "deleteCondition"
+            "id":               this.counter++,
+            "elementType":      "QBinput",
+            "isVisible":        true,
+            "isReadOnly":       false,
+            "isRequired":       false,
+            "drawRedBorder":    false,
+            "dataSourceName":   "valsrc",
+            "dataSource":       this.valsrc,
+            "bindValue":        "criteria" + this.bindCounter,
+            "displayLabelID":   "BLANK",
+            "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            "ngClickEventName": "deleteCondition"
         };
-        criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+        criteriaField.ngClickEvent = (id) => {
+            self.deleteCondition(id);
+        };
         this.queryView.push(criteriaField);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
         $log.info('addCondition:counter: ', this.counter);
     }
 
     setupQueryBuilder() {
-        var fields = this.fieldsForQueryType;
-        var operators = this.fieldOperators;
+        let fields = this.fieldsForQueryType;
+        let operators = this.fieldOperators;
 
-        for ( var item of fields ) {
-            var newc = {
-                "id": item.id,
-                "name": this.lang[item.displayKey],
-                "group": this.lang[item.groupingKey],
+        for ( let item of fields ) {
+            let newc = {
+                "id":      item.id,
+                "name":    this.getVariMessage(item.displayKey),
+                "group":   this.getVariMessage(item.groupingKey),
                 "opGroup": item.qOpGroupName
             };
             this.columns.push(newc);
         }
         // let newName;
-        for ( var item2 of operators ) {
-            var newo = {
-                "id": item2.id,
-                "name": this.getVariMessage(item2.displayKey),
-                "opGroup": item2.qOpGroupName,
+        for ( let item2 of operators ) {
+            let newo = {
+                "id":         item2.id,
+                "name":       this.getVariMessage(item2.displayKey),
+                "opGroup":    item2.qOpGroupName,
                 "valAllowed": item2.valueAllowed,
-                "valType": item2.valueType
+                "valType":    item2.valueType
             };
             if ( this.ops.get(item2.qOpGroupName) ) {
                 this.ops.get(item2.qOpGroupName).push(newo);
             } else {
-                this.ops.set(item2.qOpGroupName, [newo]);
+                this.ops.set(item2.qOpGroupName, [ newo ]);
             }
             if ( item2.choices ) {
                 let myOptName = "op" + item2.id;
                 let choices = [];
                 for ( var choice of item2.choices ) {
-                    var newSelect = {
+                    let newSelect = {
                         "id": choice.id
-                    }
+                    };
                     if ( choice.name && choice.name.length > 0 ) {
                         newSelect.name = this.getVariMessage(choice.name);
                     } else {
@@ -744,7 +747,7 @@ class DataManagerController extends ComponentController {
             }
         }
         let this_ = this;
-        this.ops.forEach(function(val, key, map){
+        this.ops.forEach(function(val, key, map) {
             let name = "op" + key;
             this_.opsrc[name] = val;
         });
@@ -759,45 +762,44 @@ class DataManagerController extends ComponentController {
     }
 
     prepareUIFields() {
-
         let column = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "colsrc",
-            dropdownselection: "columns",
-            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            // bindValue: "column" + this.bindCounter,
-            ngChangeEventName: "onColumnChange"
-        },
-        operation = {
+                "elementType":       "QBdropdownOper",
+                "displayLabelID":    "BLANK",
+                "isRequired":        true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "datasourceName":    "colsrc",
+                "dropdownselection": "columns",
+                "width":             'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+                // bindValue: "column" + this.bindCounter,
+                "ngChangeEventName": "onColumnChange"
+            },
+            operation = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            //dropdownselection: "ops",
-            // bindValue: "operation" + this.bindCounter,
-            ngChangeEventName: "onOperationChange",
-        },
-        criteria = {
+                "elementType":       "QBdropdownOper",
+                "displayLabelID":    "BLANK",
+                "isRequired":        true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "opsrc",
+                "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+                //dropdownselection: "ops",
+                // bindValue: "operation" + this.bindCounter,
+                "ngChangeEventName": "onOperationChange",
+            },
+            criteria = {
             // id: this.counter++,
             //elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
-            // bindValue: "criteria" + this.bindCounter,
-            ngClickEventName: "deleteCondition"
-        };
+                "displayLabelID":   "CRITERIA",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+                // bindValue: "criteria" + this.bindCounter,
+                "ngClickEventName": "deleteCondition"
+            };
 
         this.queryView = [];
         this.counter = 1;
@@ -816,7 +818,9 @@ class DataManagerController extends ComponentController {
                 columnField.defaultValue = item.columnValue;
                 columnField.dataSource = self.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
-                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+                columnField.ngChangeEvent = (bindValue, id) => {
+                    self.onColumnChange(bindValue, id);
+                };
 
                 let field = self.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
@@ -829,7 +833,9 @@ class DataManagerController extends ComponentController {
                 operationField.defaultValue = String(item.operationValue);
                 operationField.dataSource = self.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
-                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+                operationField.ngChangeEvent = (bindValue, id) => {
+                    self.onOperationChange(bindValue, id);
+                };
 
                 let op = self.getOpById(item.operationValue);
                 let oid = op.id;
@@ -874,17 +880,21 @@ class DataManagerController extends ComponentController {
                         criteriaField.defaultValue2 = item.criteriaValue[1];
                         criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                         criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
-                        // this rolls through to default to do the main fields
+                        criteriaField.defaultValue = item.criteriaValue;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:
                         criteriaField.defaultValue = item.criteriaValue && item.criteriaValue.length ? item.criteriaValue[0] : null;
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                 }
-                criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+                criteriaField.ngClickEvent = (id) => {
+                    self.deleteCondition(id);
+                };
                 if ( op.valAllowed === "F" ) {
                     criteriaField.isReadOnly = true;
                 }
@@ -895,30 +905,32 @@ class DataManagerController extends ComponentController {
             });
         }
         //this.assignUILayoutDataSources(this.queryView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
     }
 
     getColumnById(cid) {
-        return this.columns.find(function(o){return o.id == cid});
+        return this.columns.find(function(o) {
+            return o.id == cid;
+        });
     }
 
-    onColumnChange(bindValue,id) {
+    onColumnChange(bindValue, id) {
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onColumnChange.oid = " + oid);
         let field = this.getColumnById(oid);
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
-        this.lookUpUIElementById[id+1].dropdownselection = "op" + ogName;
+        this.lookUpUIElementById[id + 1].dropdownselection = "op" + ogName;
     }
 
-    onOperationChange(bindValue,id) {
+    onOperationChange(bindValue, id) {
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
         if ( oid ) {
             let op = this.getOpById(oid);
-            var element = this.lookUpUIElementById[id+1];
+            var element = this.lookUpUIElementById[id + 1];
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
                 element.bindValue = "";
@@ -950,7 +962,6 @@ class DataManagerController extends ComponentController {
                         break;
                 }
             }
-
         }
     }
 
@@ -959,7 +970,7 @@ class DataManagerController extends ComponentController {
         let conditions = [];
         let delim = "[" + this.dataService.getListDelimiters() + "]";
         $log.info("delim: " + delim);
-        let sreg = new RegExp(delim)
+        let sreg = new RegExp(delim);
         $log.info("sreg: " + sreg);
 
         let self = this;
@@ -967,7 +978,7 @@ class DataManagerController extends ComponentController {
         let tempCondition = {};
         this.queryView.forEach(function (element, index) {
             let key = null;
-            switch ( index%3 ) {
+            switch ( index % 3 ) {
                 case 0:
                     key = "columnValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
@@ -981,55 +992,61 @@ class DataManagerController extends ComponentController {
                     }
                     break;
                 case 2:
-                    key = "criteriaValue";
-                    let op = self.getOpById(tempCondition.operationValue);
-                    if ( op.valAllowed == "T" ) {
-                        switch ( op.valType ) {
-                            case "listtext":
-                                var result = [];
-                                let str = element.dataSource[element.bindValue];
-                                $log.info("str: " + str);
-                                let temp = str.split(sreg);
-                                temp.forEach(function(s){
-                                    $log.info("s: " + s);
-                                    if ( s.trim() ) {
-                                        result.push(s.trim());
+                    {
+                        key = "criteriaValue";
+                        let op = self.getOpById(tempCondition.operationValue);
+                        if ( op.valAllowed == "T" ) {
+                            switch ( op.valType ) {
+                                case "listtext":
+                                    {
+                                        var result = [];
+                                        let str = element.dataSource[element.bindValue];
+                                        $log.info("str: " + str);
+                                        let temp = str.split(sreg);
+                                        temp.forEach(function(s) {
+                                            $log.info("s: " + s);
+                                            if ( s.trim() ) {
+                                                result.push(s.trim());
+                                            }
+                                        });
+                                        tempCondition[key] = result;
                                     }
-                                });
-                                tempCondition[key] = result;
-                                break;
-                            case "doubledate":
-                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
-                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
-                                break;
-                            case "doublenumber":
-                                tempCondition[key] = [(element.dataSource[element.bindValue])];
-                                tempCondition[key].push(element.dataSource[element.bindValue2]);
-                                break;
-                            case "date":
-                                let tdate = element.dataSource[element.bindValue];
-                                let tstr = self.dateToFrmtDate(tdate);
-                                tempCondition[key] = [tstr];
-                                break;
-                            case "choicemulti":
-                                tempCondition[key] = element.dataSource[element.bindValue];
-                                break;
-                            default:
-                                tempCondition[key] = [(element.dataSource[element.bindValue])];
-                                break;
+                                    break;
+                                case "doubledate":
+                                    tempCondition[key] = [ self.dateToFrmtDate(element.dataSource[element.bindValue]) ];
+                                    tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                    break;
+                                case "doublenumber":
+                                    tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
+                                    tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                    break;
+                                case "date":
+                                    {
+                                        let tdate = element.dataSource[element.bindValue];
+                                        let tstr = self.dateToFrmtDate(tdate);
+                                        tempCondition[key] = [ tstr ];
+                                    }
+                                    break;
+                                case "choicemulti":
+                                    tempCondition[key] = element.dataSource[element.bindValue];
+                                    break;
+                                default:
+                                    tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
+                                    break;
+                            }
                         }
-                    }
 
-                    conditions.push(tempCondition);
-                    tempCondition = {};
+                        conditions.push(tempCondition);
+                        tempCondition = {};
+                    }
                     break;
                 default:
                     break;
             }
         });
 
-       $log.info("captureConditions: " + JSON.stringify(conditions) );
-       return  conditions;
+        $log.info("captureConditions: " + JSON.stringify(conditions) );
+        return  conditions;
     }
 
     deleteCondition(id) {
@@ -1043,19 +1060,19 @@ class DataManagerController extends ComponentController {
         }
 
         if (index !== -1) {
-            for (var j = index-2; j <= index; j++) {
+            for (var j = index - 2; j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
             }
-            this.queryView.splice(index-2, 3);
+            this.queryView.splice(index - 2, 3);
         }
     }
 
     clearFilters() {
         $log.info("clear");
         try {
-            while(this.queryView.length) {
+            while (this.queryView.length) {
                 this.deleteCondition(this.queryView[2].id);
             }
         } catch (e) {
@@ -1064,10 +1081,12 @@ class DataManagerController extends ComponentController {
     }
 
     getOpById(oid) {
-        var iter = this.ops.values();
-        var arr;
-        while ( arr = iter.next().value ) {
-            var op = arr.find(function(o){return o.id === oid;});
+        let iter = this.ops.values();
+        let arr;
+        while ( (arr = iter.next().value) ) {
+            let op = arr.find((o) => {
+                return o.id === oid;
+            });
             if ( op ) {
                 return op;
             }
@@ -1082,9 +1101,9 @@ class DataManagerController extends ComponentController {
         for ( var item of fields ) {
             if (item.qOpGroupName == 'number') {
                 var newc = {
-                    "id": item.id,
-                    "name": this.lang[item.displayKey],
-                    "group": this.lang[item.groupingKey],
+                    "id":      item.id,
+                    "name":    this.getVariMessage(item.displayKey),
+                    "group":   this.getVariMessage(item.groupingKey),
                     "opGroup": item.qOpGroupName
                 };
                 this.addDataSet.aggregateColumns.push(newc);
@@ -1095,13 +1114,13 @@ class DataManagerController extends ComponentController {
     onChangeOfAggregateFunction() {
         this.aggregateColumnEnabled = (this.addDataSet.aggregateFunction != 'count');
         if (!this.aggregateColumnEnabled) {
-            this.addDataSet.aggregateColumn = 0;            
-            if(this.addDataSet){
+            this.addDataSet.aggregateColumn = 0;
+            if (this.addDataSet) {
                 let uniqueId = this.getUniqueIdByModule(this.addDataSet.dataSource);
                 this.addDataSet.aggregateColumn = uniqueId;
             }
         }
-                // this.addDataSet.aggregateColumn = '';
+        // this.addDataSet.aggregateColumn = '';
         // this.addDataSet.aggregateFunction = '';
 
         // if (this.addDataSet.aggregateColumn != '') {
@@ -1117,22 +1136,21 @@ class DataManagerController extends ComponentController {
     loadAggregateFunctions() {
         this.aggregateFunctions = [
             {
-                id: "1",
-                displayLabel: this.vari[0].AGGREGATE_COUNT,
-                value: 'count'
+                "id":           "1",
+                "displayLabel": this.vari[0].AGGREGATE_COUNT,
+                "value":        'count'
             },
             {
-                id: "2",
-                displayLabel: this.vari[0].AGGREGATE_SUM,
-                value: 'sum'
+                "id":           "2",
+                "displayLabel": this.vari[0].AGGREGATE_SUM,
+                "value":        'sum'
             },
             {
-                id: "3",
-                displayLabel: this.vari[0].AGGREGATE_AVG,
-                value: 'avg'
+                "id":           "3",
+                "displayLabel": this.vari[0].AGGREGATE_AVG,
+                "value":        'avg'
             }
         ];
     }
-
 }
 export default DataManagerController;

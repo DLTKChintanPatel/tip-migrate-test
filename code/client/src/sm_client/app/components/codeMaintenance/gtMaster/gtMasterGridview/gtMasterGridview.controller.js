@@ -1,4 +1,4 @@
-// LINT_TAG 290F5ED15F5C455F1B0D7D0BC8D429AFA5F6AE4E9CA1D2C7141B0DEA209802BF
+// LINT_TAG 4B41CACDA88184FC8354BE08B087FBE160E648EEF0521202B404AA8AAE0D1BD2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -72,6 +72,8 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

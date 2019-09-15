@@ -1,4 +1,4 @@
-// LINT_TAG AAC23B826DF1750A6C0E718112255D20956FCAED75634A87FD1221ED430A4003
+// LINT_TAG 361715FAAFB1C27A6B50F9CE75C211E120A158C28C21AF42653C89B06E5EF476
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -76,9 +76,8 @@ class dmListController extends dmProcessController {
         gridConfig.paging = {
             "enabled": false
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {

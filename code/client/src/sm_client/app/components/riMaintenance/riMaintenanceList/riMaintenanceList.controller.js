@@ -1,4 +1,4 @@
-// LINT_TAG AD1FC174CD2CA7BFE22A9FC3573B5FFA6EB2589C1BD5FCA8E4B288A90D300132
+// LINT_TAG A64B7C3CB1C4693A62DD46CD464EF0700FE3AE8102C33E8FB343F03C2E793FC2
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -101,6 +101,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
