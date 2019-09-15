@@ -533,7 +533,7 @@ class SFEQueryPopupController extends ComponentController {
             var element = this.lookUpUIElementById[id + 1];
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
-                element.bindValue = "";
+                element.dataSource[element.bindValue] = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
