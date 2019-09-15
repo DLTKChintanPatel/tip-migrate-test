@@ -1,4 +1,4 @@
-// LINT_TAG 508DAF4FCF02D10AE9965B45DE855D26694F67111FB53B29CACB8D369D7EA8
+// LINT_TAG C640FCBF59B09563D444C0BD9C6BF78ABEFF4E2CBCDF2219069712081A5A4A8F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -451,12 +451,12 @@ class RIInitiationController extends ReceivingInspectionController {
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
                     this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-                        .then(data => {
-                            $log.info('Received: ', data);
-                            if (data.message) {
-                                this.$state.go('error', { "data": data.message });
+                        .then(associatedData => {
+                            $log.info('Received: ', associatedData);
+                            if (associatedData.message) {
+                                this.$state.go('error', { "data": associatedData.message });
                             } else {
-                                this.domain.associatedSubtiers = data.data.subtiers;
+                                this.domain.associatedSubtiers = associatedData.data.subtiers;
                                 this.domain.associatedSubtiersIndices = [];
                                 for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {

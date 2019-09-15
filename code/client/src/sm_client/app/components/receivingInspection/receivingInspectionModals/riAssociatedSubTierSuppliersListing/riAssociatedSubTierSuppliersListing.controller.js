@@ -1,4 +1,4 @@
-// LINT_TAG 3EE7E76715839A3F2B15660B4D19ACF27F6CB4F06D706FE415AC8EE3B82A5C95
+// LINT_TAG A8DC66AF8399D54D0A878EB915B44261A14BAE72FDB23A350D87E4441E03BAF5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -79,7 +79,6 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
             $log.info('onSelectionChanged', e);
             let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
             if (e.currentSelectedRowKeys.length > 0) {
-                let valueChanged = false;
                 e.currentSelectedRowKeys.forEach(record => {
                     let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
                     if (index != -1) {
@@ -90,7 +89,6 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 });
             }
             if (e.currentDeselectedRowKeys.length > 0) {
-                let valueChanged = false;
                 e.currentDeselectedRowKeys.forEach(record => {
                     let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
                     if (index != -1) {
@@ -100,10 +98,9 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                     }
                 });
             }
+            dataGrid.selectRows(e.selectedRowKeys);
         };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
+
         return gridConfig;
     }
 
