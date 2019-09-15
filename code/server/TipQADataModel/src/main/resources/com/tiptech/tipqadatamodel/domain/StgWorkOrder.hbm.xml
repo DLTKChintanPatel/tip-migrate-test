@@ -107,6 +107,9 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
+        <property name="completionSubinventory" type="string">
+            <column name="COMPLETION_SUBINVENTORY" length="10"/>
+        </property>
     </class>
 </hibernate-mapping>
 
