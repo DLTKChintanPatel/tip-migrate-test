@@ -1,4 +1,4 @@
-// LINT_TAG B2B636FB7606F56BFBDE33EA58DDCCAE3A115141FF62CF3272631B1FC93AE1A
+// LINT_TAG A66A7649F7297F9EB9EA792C76D7FBF3CD0DAEFCE860A69F2EB09A7D489FABF3
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -180,14 +180,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
             { "label": "P - Product", "value": "P" }
         ];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
-        console.log("ROW Selecteddddddddddddddd: ",this.domain.selectedListRow);
         if ( this.domain.selectedListRow ) {
             this.oldMethod = this.domain.selectedListRow.planCode;
             this.oldClassification = this.domain.selectedListRow.classification;
@@ -213,9 +211,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 } else {
                     $("#instructionsMemo").html(this.domain.selectedListRow.instText);
                 }
-            }
-            if (this.domain.selectedListRow.toleranceType == "C") {
-                this.isToleranceTypeCustom = true;
             }
             // this.updateHeaderInfo(this.domain.selectedListRow)
             this.getRequiredToolsGridList(this.domain.selectedListRow);
@@ -800,6 +795,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
+        this.isToleranceTypeCustom = false;
         if ( this.domain.selectedListRow.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -859,6 +855,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
+
+        if (!this.isDataModified && this.domain.selectedListRow.toleranceType == "C") {
+            this.isToleranceTypeCustom = true;
+        }
     }
 
     calculateToleranceFieldValues() {
