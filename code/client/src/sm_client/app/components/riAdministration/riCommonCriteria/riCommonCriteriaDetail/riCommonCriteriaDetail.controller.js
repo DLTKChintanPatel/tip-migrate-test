@@ -1,4 +1,4 @@
-// LINT_TAG 592D1F4F80C9A096B1956BA3F4422F95B7655B4B85BCB8799EA6F6DEF8557704
+// LINT_TAG A66A7649F7297F9EB9EA792C76D7FBF3CD0DAEFCE860A69F2EB09A7D489FABF3
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -127,6 +127,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolsList = [];
         this.domain.requiredToolsList = [];
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.isToleranceTypeCustom = false;
     }
 
     initAttachmentBars () {
@@ -794,6 +795,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
+        this.isToleranceTypeCustom = false;
         if ( this.domain.selectedListRow.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -853,6 +855,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
+
+        if (!this.isDataModified && this.domain.selectedListRow.toleranceType == "C") {
+            this.isToleranceTypeCustom = true;
+        }
     }
 
     calculateToleranceFieldValues() {
@@ -1479,7 +1485,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "moduleName":         "RIC",
             "loginId":            this.userData.loginId,
             "elementType":        "customDataCalculation",
-            "label":              this.domain.selectedListRow.critCode + " - " + this.domain.selectedListRow.critSn,
+            "label":              'RI - ' + this.domain.selectedListRow.critCode,
             "isVisible":          true,
             "canDelete":          true,
             "mruCapable":         'F',
