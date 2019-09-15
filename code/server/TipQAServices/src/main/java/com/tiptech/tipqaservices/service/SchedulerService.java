@@ -1,4 +1,4 @@
-// LINT_TAG 49BEEF91A198F03A4B576F5423D9DFEF79209EBFD26ADA2A73045419114EA1C1
+// LINT_TAG E8E3AAE985063B71639C54BFD2CED689A843240E8AD0C894974A6DEA39343D09
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
 import java.io.StringReader;
 import java.util.Calendar;
 import java.util.Date;
@@ -68,7 +67,7 @@ public class SchedulerService {
 
     @Autowired
     ApplicationContext context;
-
+    
     @Autowired
     UserDAO userDAO;
 
@@ -145,10 +144,10 @@ private void scheduleOverdueJobs() {
         ObjectMapper objectMapper = new ObjectMapper();
         try {
             GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
-            
-            QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
 
             try {
+                QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
+                
                 if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                     String query = formatValueQuery(q, qOptions);
                     LOGGER.debug("Value Query formed :: \n" + query);
@@ -178,7 +177,7 @@ private void scheduleOverdueJobs() {
 //                    LOGGER.warn("Exception parsing and executing query", e);
 //                }
 //            }
-        } catch (IOException e) {
+        } catch (Throwable e) {
             LOGGER.warn("Exception parsing and executing query", e);
         }
     }
@@ -221,7 +220,25 @@ private void scheduleOverdueJobs() {
                 hasCol = true;
             }
             if(StringUtils.isEmpty(tableName)) {
-                throw new IllegalArgumentException("No tableName found");
+                switch(q.getQueryType()) {
+                     case "NC":
+                        tableName = "NONCONFORM";
+                        break;
+                    case "CA":
+                        tableName = "CORRECT";
+                        break;
+                    case "AM":
+                        tableName = "AM_RECORD";
+                        break;
+                    case "SI":
+                        tableName = "RI_RECORD";
+                        break;
+                    case "SM":
+                        tableName = "G_VENDOR";
+                        break;
+                    default:
+                        throw new IllegalArgumentException("No tableName found");
+                }
             }
             switch (agFunc) {
                 case "sum":

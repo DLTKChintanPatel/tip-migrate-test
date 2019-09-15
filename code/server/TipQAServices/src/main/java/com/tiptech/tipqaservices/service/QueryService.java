@@ -1,4 +1,4 @@
-// LINT_TAG DA329F5882A19FC8AD135EF1DB90D45E9D9EA9D5B457F8D96AF5D8263D52FA2B
+// LINT_TAG 7B87B28B57CE220F8F56388D5FA3975D19181BFA4FD8530919A221592BBEC772
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,7 @@ public class QueryService {
         }
     }
 
-    public List<String> processDate(Map<String, Date> dates, QOperation op, List value, Date today, String keyBase, int varCnt) throws Throwable {
+    public List<String> processDate(Map<String, Date> dates, QOperation op, List value, Date today, String keyBase, int varCnt) throws Exception {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String temp = "";
         String temp2 = "";
@@ -497,7 +497,7 @@ public class QueryService {
     }
     
     private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType,
-            Date today, String relation, boolean isFirst) throws Throwable {
+            Date today, String relation, boolean isFirst) throws Exception {
         logger.debug("process.columnValue: " + crit.getColumnValue());
 
         List<String> criteria = dto.getCriteria();
@@ -636,7 +636,7 @@ public class QueryService {
         return varCnt;
     }
 
-    private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Throwable {
+    private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Exception {
         List<String> criteria = dto.getCriteria();
 
         JsonNode conditionNode = node.get("conditions");
@@ -685,7 +685,7 @@ public class QueryService {
         return varCnt;
     }
 
-    public QueryOptionsDTO processQuery(String queryType, String conditions) throws Throwable {
+    public QueryOptionsDTO processQuery(String queryType, String conditions) throws Exception {
         logger.debug("conditions: " + conditions);
         QueryOptionsDTO result = new QueryOptionsDTO();
         JoinManager joins = new JoinManager();

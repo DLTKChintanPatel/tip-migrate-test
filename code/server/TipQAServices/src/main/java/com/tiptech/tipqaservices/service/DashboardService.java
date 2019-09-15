@@ -1,4 +1,4 @@
-// LINT_TAG C34D6F3030BEE07FEA36FE1B1417FCEF7BA6CFB13025FF6682A23C0F8AB85B9B
+// LINT_TAG EAB93D9AAA8FAB8909870BFE0AEA98EFCFC386BDBEB0EAE47E8EE05A589A2B39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,6 @@ import static com.tiptech.tipqaservices.service.QueryService.logger;
 import java.io.StringReader;
 import java.sql.Clob;
 import java.sql.SQLException;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -105,6 +104,9 @@ public class DashboardService {
 
     @Autowired
     QueryDAO queryDAO;
+    
+    @Autowired
+    private QueryService queryService;
     
     @Autowired
     SchedulerService schedulerService;
@@ -466,7 +468,6 @@ public class DashboardService {
         int varCnt = 0;
         Set<String> tj = new HashSet();
 
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         Date today = DateUtils.truncate(new Date(), Calendar.DAY_OF_MONTH);
 
         try {
@@ -506,7 +507,8 @@ public class DashboardService {
 
                 // add variables
                 String key = null;
-                if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())) {
+                if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
+                        || "choicemulti".equals(op.getValueType()) ) {
                     varCnt++;
                     key = "QB" + Integer.toString(varCnt);
                     variables.put(key, value);
@@ -518,13 +520,7 @@ public class DashboardService {
                 template = template.replace("col", colName);
                 String temp = "";
                 String temp2 = "";
-                String ds;
-                String ds2;
-                Date dres;
-                Date dres2;
-                int shift;
-                int shift2;
-
+                
                 if ( value != null && value.size() > 0 ) {
                     if ( key != null ) {
                         temp = ":" + key;
@@ -540,171 +536,16 @@ public class DashboardService {
                                 }
                                 break;
                             case "date":
-                                switch ( op.getValueType() ) {
-                                    case "date":
-                                        // opGroup: date, valueType: date
-                                        switch( op.getId() ) {
-                                            case "101":
-                                                // opGroup: date, valueType: date, opId: 101
-                                                ds = value.get(0).toString();
-                                                dres =  df.parse(ds);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                dres2 = DateUtils.addDays(dres, 1);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                            default:
-                                                ds = value.get(0).toString();
-                                                dres =  df.parse(ds);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                break;
-                                        }
-                                        break;
-                                    case "doubledate":
-                                        // opGroup: date, valueType: doubledate
-                                        ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
-                                        varCnt++;
-                                        key = "QB" + Integer.toString(varCnt);
-                                        dates.put(key, dres);
-                                        temp = ":" + key;
-                                        ds2 = value.get(1).toString();
-                                        dres2 =  df.parse(ds2);
-                                        varCnt++;
-                                        key = "QB" + Integer.toString(varCnt);
-                                        dates.put(key, dres2);
-                                        temp2 = ":" + key;
-                                        break;
-                                    case "number":
-                                        // opGroup: date, valueType: number
-                                        switch( op.getId() ) {
-                                            case "105":
-                                                // opGroup: date, valueType: number, opId: 105
-                                                ds = value.get(0).toString();
-                                                shift = Integer.parseInt(ds);
-                                                shift = ( shift > 0 ? shift * -1 : shift );
-                                                dres = DateUtils.addDays(today, shift);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                dres2 = DateUtils.addDays(today, 1);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                            case "106":
-                                                // opGroup: date, valueType: number, opId: 106
-                                                ds = value.get(0).toString();
-                                                shift = Integer.parseInt(ds);
-                                                shift = ( shift < 0 ? shift * -1 : shift );
-                                                dres = today;
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                dres2 = DateUtils.addDays(today, shift);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                            default:
-                                                // opGroup: date, valueType: number, opId: --
-                                                temp = value.get(0).toString();
-                                                break;
-                                        }
-                                        break;
-                                    case "doublenumber":
-                                        // opGroup: date, valueType: doublenumber
-                                        switch ( op.getId() ) {
-                                            case "107":
-                                                // opGroup: date, valueType: doublenumber, opId: 107
-                                                ds = value.get(0).toString();
-                                                shift = Integer.parseInt(ds);
-                                                shift = ( shift > 0 ? shift * -1 : shift );
-                                                ds2 = value.get(1).toString();
-                                                shift2 = Integer.parseInt(ds2);
-                                                shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
-                                                if (shift2 > shift) {
-                                                    dres = DateUtils.addDays(today, shift);
-                                                    dres2 = DateUtils.addDays(today, shift2);
-                                                } else {
-                                                    dres =DateUtils.addDays(today, shift2);
-                                                    dres2 = DateUtils.addDays(today, shift);
-                                                }
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                            case "108":
-                                                // opGroup: date, valueType: doublenumber, opId: 108
-                                                ds = value.get(0).toString();
-                                                shift = Integer.parseInt(ds);
-                                                shift = ( shift < 0 ? shift * -1 : shift );
-                                                ds2 = value.get(1).toString();
-                                                shift2 = Integer.parseInt(ds2);
-                                                shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
-                                                if (shift2 > shift) {
-                                                    dres = DateUtils.addDays(today, shift);
-                                                    dres2 = DateUtils.addDays(today, shift2);
-                                                } else {
-                                                    dres = DateUtils.addDays(today, shift2);
-                                                    dres2 = DateUtils.addDays(today, shift);
-                                                }
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                            default:
-                                                // opGroup: date, valueType: doublenumber, opId: --
-                                                ds = value.get(0).toString();
-                                                shift = Integer.parseInt(ds);
-                                                shift = ( shift > 0 ? shift * -1 : shift );
-                                                ds2 = value.get(1).toString();
-                                                shift2 = Integer.parseInt(ds2);
-                                                shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
-                                                dres = DateUtils.addDays(today, shift);
-                                                dres2 = DateUtils.addDays(today, shift2);
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres);
-                                                temp = ":" + key;
-                                                varCnt++;
-                                                key = "QB" + Integer.toString(varCnt);
-                                                dates.put(key, dres2);
-                                                temp2 = ":" + key;
-                                                break;
-                                        } // end date / doublenumber
-                                        break;
+                                varCnt++;
+                                List<String> dateres = queryService.processDate(dates, op, value, today, "QB"+varCnt, 1);
+                                switch(dateres.size()) {
+                                    case 2:
+                                        temp2 = dateres.get(1);
+                                    case 1:
+                                        temp = dateres.get(0);
                                     default:
-                                        ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
-                                        varCnt++;
-                                        key = "QB" + Integer.toString(varCnt);
-                                        dates.put(key, dres);
-                                        temp = ":" + key;
                                         break;
-                                } // end of opgroup = date
+                                }
                                 break;
                             default:
                                 temp = ((String) value.get(0));
