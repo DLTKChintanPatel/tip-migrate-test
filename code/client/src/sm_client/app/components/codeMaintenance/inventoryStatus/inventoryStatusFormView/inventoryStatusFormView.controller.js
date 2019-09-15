@@ -1,4 +1,4 @@
-// LINT_TAG 5627D094353312659B1247F35358941E3CB349E999676402A15792FB68D6C849
+// LINT_TAG 939E765314B5C3CF3F4B9A67CEE221E3AB3DA7D02FD976930506850B174A5A8D
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -241,7 +241,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     let inventoryStatusRecord = response.data;
                     if (inventoryStatusRecord.defaultForNew === "T") {
                         self.domain.originalGridData.forEach(record => {
-                            record.defaultForNew = "F";
+                            if (inventoryStatusRecord.status == record.status && inventoryStatusRecord.title != record.title) {
+                                record.defaultForNew = "F";
+                            }
                         });
                     }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);
@@ -266,7 +268,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     let inventoryStatusRecord = response.data;
                     if (inventoryStatusRecord.defaultForNew === "T") {
                         self.domain.originalGridData.forEach(record => {
-                            record.defaultForNew = "F";
+                            if (inventoryStatusRecord.status == record.status && inventoryStatusRecord.title != record.title) {
+                                record.defaultForNew = "F";
+                            }
                         });
                     }
                     inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);

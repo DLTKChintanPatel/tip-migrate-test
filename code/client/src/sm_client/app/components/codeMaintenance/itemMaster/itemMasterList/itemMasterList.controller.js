@@ -1,4 +1,4 @@
-// LINT_TAG DE671021314B42740264933D89A9F506C052515CCD87C9D7420F2C8CDB119493
+// LINT_TAG 92B1A9A53ED2FBFA35BC736E7B27375E280370341C4A1CFC195011D4FA962035
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -128,6 +128,10 @@ class ItemMasterListController extends ItemMasterController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
+        
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode ='virtual';
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

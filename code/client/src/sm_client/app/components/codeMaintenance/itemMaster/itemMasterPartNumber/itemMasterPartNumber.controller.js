@@ -1,4 +1,4 @@
-// LINT_TAG 4231B5374004C3DCD77526244F17A5FA5527CA6940BC8FF04310DE69F51D95A2
+// LINT_TAG C4766193D4C141EDAAD2EA741FB23DDEF58F8BD52B701CA575FE3474260184E2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -438,6 +438,13 @@ class ItemMasterPartNumber extends ItemMasterController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    manufacturingPlanRequiredChanged() {
+        if (this.domain.headerData.manufacturingPlanRequired == "no") {
+            this.domain.headerData.planningApprovalType = null;
+        }
+        this.dataChanged();
     }
 }
 

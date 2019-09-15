@@ -1,4 +1,4 @@
-// LINT_TAG D1C88EA1759E7A72951AB70E6350EE389237444B1D359FF067DFBC973ED77781
+// LINT_TAG C5C2ED4DAE9B9B0B92FC3BAB98E44039E93ABD87A20995A50182A39072939031
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -161,6 +161,7 @@ class OperationCodeListController extends OperationCodeController {
         };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
             if (this.domain.currentSelectedOperationRecord.planNumber != null) {
                 this.domain.deleteDisable = true;
             } else {
@@ -178,6 +179,7 @@ class OperationCodeListController extends OperationCodeController {
             } else {
                 this.domain.currentSelectedOperationRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
+                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
             }
         };
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);

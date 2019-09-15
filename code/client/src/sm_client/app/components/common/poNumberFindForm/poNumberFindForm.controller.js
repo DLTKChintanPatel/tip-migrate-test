@@ -1,4 +1,4 @@
-// LINT_TAG 329851DF6DE6C27623C8450BB985E28D063F3713DD99091DC88CF498C463697B
+// LINT_TAG B886592AD1B27F734EB3BDA091FBF24C31E07F71B91837C1C4118BC2C5EAD1E1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,28 +46,28 @@ class PoNumberFindFormController {
     findPoNumberCodes () {
         angular.element( '#fponumResult' ).trigger( 'click' );
         this.poNumberListGridData = [];
-        if(this.findForm.poNumber) {
+        if (this.findForm.poNumber) {
             this.dataService.addMRUEntry('poNumberMRU', this.findForm.poNumber);
         }
-        if(this.findForm.releaseNumber) {
+        if (this.findForm.releaseNumber) {
             this.dataService.addMRUEntry('releaseNumbersMRU', this.findForm.releaseNumber);
         }
-        if(this.findForm.poLineNumber) {
+        if (this.findForm.poLineNumber) {
             this.dataService.addMRUEntry('poLineNumberMRU', this.findForm.poLineNumber);
         }
-        if(this.findForm.partNumber) {
+        if (this.findForm.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.findForm.partNumber);
         }
-        if(this.findForm.supplier) {
+        if (this.findForm.supplier) {
             this.dataService.addMRUEntry('supplierMRU', this.findForm.supplier);
         }
-        if(this.findForm.partGroup) {
+        if (this.findForm.partGroup) {
             this.dataService.addMRUEntry('partGroupMRU', this.findForm.partGroup);
         }
-        if(this.findForm.commodityCode) {
+        if (this.findForm.commodityCode) {
             this.dataService.addMRUEntry('commodityCodeMRU', this.findForm.commodityCode);
         }
-        if(this.findForm.siteCode) {
+        if (this.findForm.siteCode) {
             this.dataService.addMRUEntry('siteCodeMRU', this.findForm.siteCode);
         }
         if ( this.userData.restrictSupplier ) {
@@ -183,6 +183,9 @@ class PoNumberFindFormController {
 
     poNumberGridClickCancel () {
         this.clearFields();
+        if (parentScope.poNumberGridClickCancel) {
+            parentScope.poNumberGridClickCancel();
+        }
     }
 
     clearFields () {

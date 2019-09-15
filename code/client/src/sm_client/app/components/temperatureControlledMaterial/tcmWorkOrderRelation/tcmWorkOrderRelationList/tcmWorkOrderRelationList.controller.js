@@ -133,6 +133,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         },
         {
             "alignment": 'center',
+            "dataType": 'date',
             "dataField": 'dateScheduled',
             "caption":   self.vari[0].DATE_SCHEDULED
         },

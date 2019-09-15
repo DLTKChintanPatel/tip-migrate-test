@@ -1,4 +1,4 @@
-// LINT_TAG DEBD3161075BA59E16B23E840529A6D12BBF86E15F96219DA703C58821C9491C
+// LINT_TAG 14D91840909A976061D34F10E7E4455DB05354CAAD0BD67A7BAC6C0B549E92B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -106,6 +106,9 @@ class TcmTransactionOutController extends ComponentController {
             } else {
                 this.inventoryStatusListData = data.inventoryStatusList ? data.inventoryStatusList.sort() : [];
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    if (row.defaultForNew === 'T') {
+                        this.currentRecord.inventoryStatus = row.title;
+                    }
                     return row.title;
                 }).sort() : [];
             }

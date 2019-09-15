@@ -1,4 +1,4 @@
-// LINT_TAG FAABB03B1AE15BCA8A74B36F314D314BD137596BB9621D67AFB7183469B4314D
+// LINT_TAG 5FF48BD187C2769958EB1282D6F791975287B1893AC37FED3D2A3A8A27A75E5E
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -499,7 +499,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     canFindRouting() {
         return !this.domain.routeScreenReadOnly
             && !this.domain.routeRecordEdited
-            && this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && (this.objectIsEmpty(this.domain.routingData.gRouteCode) ? true : (this.domain.routingData.gRouteCode.planNumber ?
+                (this.domain.routingData.gRouteCode.planNumber != this.domain.currentSelectedRecord.planNumber
+                    || this.domain.routingData.gRouteCode.planRevision != this.domain.currentSelectedRecord.planRevision) : true))
             && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
@@ -516,7 +518,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     findRouting() {
         angular.element("#routeCodeQuery").modal('show');
         this.fromCopyPlan = false;
-        openRouteCodeFindForm(this, false, false);
+        openRouteCodeFindForm(this, false, false, this.domain.currentSelectedRecord.planNumber);
     }
 
     copyPlanClick() {

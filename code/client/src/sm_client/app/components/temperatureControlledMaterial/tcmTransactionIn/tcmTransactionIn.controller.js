@@ -1,4 +1,4 @@
-// LINT_TAG BF329E9080D0784651F068946595FB7ABD9DF259E4D68193F11AABF2E8309A75
+// LINT_TAG 630F43770214FF5C6BC1DC5102C36ECBB8B7EE644D296DE4C11A2FD2A3580D0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -106,6 +106,9 @@ class TcmTransactionInController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
+                    if (row.defaultForNew === 'T') {
+                        this.currentRecord.inventoryStatus = row.title;
+                    }
                     return row.title;
                 }).sort() : [];
             }
@@ -389,6 +392,16 @@ class TcmTransactionInController extends ComponentController {
                         this.tempInventoryGridData = data.inventoryList;
                         let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                         openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                    } else if (data.message === "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN") {
+                        let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN;
+
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.appendGridData(data.inventoryList);
+                            } else {
+                                this.setFocusToMainField();
+                            }
+                        });
                     } else if (data.message === "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN") {
                         let warningMessage = this.vari[0].THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN;
                         warningMessage = warningMessage.replace("%1%", '(' + data.remainingCoolerMinutes + ')');
@@ -544,9 +557,9 @@ class TcmTransactionInController extends ComponentController {
     splitItemOk() {
         if (this.splitQuantity > 1) {
             let params = {
-                "inventoryItemNumber": this.currentSelectedRecord.inventoryItemNumber,
-                "splitNumber":         this.splitQuantity,
-                "businessUnit":        this.userData.businessUnit
+                "inventory":    this.currentSelectedRecord,
+                "splitNumber":  this.splitQuantity,
+                "businessUnit": this.userData.businessUnit
             };
             this.tcmTransactionInService.splitInventoryItemTransactionIn(params).then(data => {
                 if (data.message) {
@@ -555,9 +568,6 @@ class TcmTransactionInController extends ComponentController {
                     this.deleteRecord();
                     this.appendGridData(data.inventoryList);
                     angular.element('#splitModal').modal('hide');
-                    if (data.transactionSnList) {
-                        this.printSheetList(data.transactionPkList);
-                    }
                 }
             });
         }

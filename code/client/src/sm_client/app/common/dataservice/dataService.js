@@ -8064,8 +8064,8 @@ class DataService {
         return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
     }
 
-    getTimeLapseOperationData(params){
-        return this.doPut('sf/getTimeLapseOperationData', params)
+    getTimeLapseOperationData(params) {
+        return this.doPut('sf/getTimeLapseOperationData', params);
     }
 
     getTimeLapseWarningData(params) {
@@ -8103,7 +8103,7 @@ class DataService {
     getMotdQueryResult(params) {
         return this.doPut('/getMotdQueryResult', params);
     }
-    
+
     saveOperationTimeLapseData(params) {
         return this.doPut('dataCapture/createOrUpdateOperationTimeLapse', params);
     }
@@ -8142,6 +8142,10 @@ class DataService {
 
     getInspectMachineFuncResponse(url, params) {
         return this.doPut(url, params, true);
+    }
+
+    getAssociatedSupplierSubtiersList(request) {
+        return this.doPut('ri/getAssociatedSupplierSubtiersList', request);
     }
 
     static factory($q, $http, restService) {

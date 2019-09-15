@@ -1,4 +1,4 @@
-// LINT_TAG CE66DBB26E2C0EDA2C4C53B9083D68ED8B65A2048D94F4F2610FD56A4C65D378
+// LINT_TAG C27B3A0EF9F08FC5A471828FECC0A29BD834B1407A2C98999785E3AF85BDE0FB
 'use strict';
 
 class inventoryMasterListService {
@@ -62,6 +62,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
+                "dataType":  'date',
                 "caption":   lang.DATE_OF_INVENTORY
             },
             {
@@ -101,17 +102,13 @@ class inventoryMasterListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'msdsNumber',
-                "caption":   lang.MSDS_NUMBER
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'shelfLife',
                 "caption":   lang.SHELF_LIFE
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
@@ -137,6 +134,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateReceiverCompleted',
+                "dataType":  'date',
                 "caption":   lang.DATE_RECEIVER_COMPLETED
             },
             {
@@ -172,6 +170,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateContainerOpened',
+                "dataType":  'date',
                 "caption":   lang.DATE_CONTAINER_OPENED
             },
             {
@@ -197,6 +196,7 @@ class inventoryMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
+                "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
         ];
