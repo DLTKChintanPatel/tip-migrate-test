@@ -1,4 +1,4 @@
-// LINT_TAG B4B9BDC651A795DE5DB9E9A86AC832B5292F68E636D1A295FE0D4823D992E597
+// LINT_TAG 95AA747C4969AB06267A54B2AECD630BBC142264BD983594816C8E15D5BA219
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -81,14 +81,14 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
     public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         
-        Session s = factory.getCurrentSession();
+        Session session = factory.getCurrentSession();
         try {
             validateAsl(asl, logId, agentInfo, logs);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 if (isNewRecord) {
-                    s.save(asl);
+                    session.save(asl);
                 } else {
-                    s.update(asl);
+                    session.update(asl);
                 }
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved asl: " + asl.getId()));
@@ -113,12 +113,24 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         Date currentTime = dateUtils.getCurrentDBDate();
         stgAsl.setSupplierNumber(stgAsl.validate("SUPPLIER_NUMBER", stgAsl.getSupplierNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setSiteCode(stgAsl.validate("SITE_CODE", stgAsl.getSiteCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setTransactionType(stgAsl.validate("TRANSACTION_TYPE", stgAsl.getTransactionType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setTransType(stgAsl.validate("TRANS_TYPE", stgAsl.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
         stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+    }
+
+    public List<StgAsl> getAslList(String businessUnit){
+
+        Session session = factory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgAsl.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgAsl> response = (List<StgAsl>) cr.list();
+        return response;
     }
 }
 

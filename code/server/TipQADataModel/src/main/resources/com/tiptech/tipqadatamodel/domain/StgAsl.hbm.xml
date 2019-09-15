@@ -26,9 +26,15 @@
         <property name="status" type="string">
             <column length="20" name="SUPPLIER_STATUS"/>
         </property>
+        <property name="commodityCode" type="string">
+            <column length="81" name="COMMODITY_CODE" not-null="true">
+                <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                    is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+            </column>
+        </property>
         <!--common-->
         <!--transactionType-->
-        <property name="transactionType" type="string">
+        <property name="transType" type="string">
             <column length="1" name="TRANS_TYPE">
                 <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
             </column>
