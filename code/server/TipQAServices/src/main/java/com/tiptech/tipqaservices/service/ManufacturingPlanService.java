@@ -1,4 +1,4 @@
-// LINT_TAG 89470C31CD4919B107408548B3FE52D88CAF338E5ABFE3614F9AC58503F4E017
+// LINT_TAG CE4B256DA4C9F3EE6ADEDF9FA85328E0420B328896256E3A6AD8DEE905B31A8A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -481,9 +481,7 @@ public class ManufacturingPlanService {
         }
         routeCode.setPlanNumber(req.getPlanNumber());
         routeCode.setPlanRevision(req.getPlanRevision());
-        if(routeCode.getPlanApprovalStatus() == null) {
-            routeCode.setPlanApprovalStatus("NEW");
-        }
+        routeCode.setPlanApprovalStatus("NEW");
         
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
         applyReqDto.setIsNew(false);
