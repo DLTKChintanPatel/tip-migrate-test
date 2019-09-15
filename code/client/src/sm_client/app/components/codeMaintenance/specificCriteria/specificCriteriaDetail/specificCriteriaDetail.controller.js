@@ -1,4 +1,4 @@
-// LINT_TAG 57C996C8DCFA0ED5E96A049B2BE7DAD8B33381B29DAECAF7E1BA9CFD5474326
+// LINT_TAG F691F8245817A737E473620E6CE1F2E4E59353A1799649F913DE384820A0801B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -897,6 +897,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
+        this.isToleranceControlCustom = false;
         if (this.critRecord) {
             if ( this.critRecord.toleranceType == "T" ) {
                 this.specMinDisable = true;
@@ -957,6 +958,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.emptyCharecteristicFields();
             this.dataChanged();
+
+            if (!this.isDataModified && this.critRecord.toleranceType == "C" ) {
+                this.isToleranceControlCustom = true;
+            }
         }
     }
 
