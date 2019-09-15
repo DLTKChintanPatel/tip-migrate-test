@@ -1,4 +1,4 @@
-// LINT_TAG E8886787F47587519B5BFFB3B3E6E67998DAEFF755A406DDBBBE3B10A5E6A4A4
+// LINT_TAG 6336F877D93A8BE88A9779802DB3A1D1895D26A6FC32EC413359AFC5F4558DDE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5628,7 +5628,7 @@ public class ReceivingInspectionService {
             }
         }
         List <RiSubTierAssociation> prevAssociations = receivingDAO.getRiSubTierAssociationList(request.getRiRecordPk(), request.getBusinessUnit());
-        if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
+        if(riSubTierAssociations == null || riSubTierAssociations.isEmpty()) {
             riSubTierAssociationsToDelete = prevAssociations;
         }
         else {
