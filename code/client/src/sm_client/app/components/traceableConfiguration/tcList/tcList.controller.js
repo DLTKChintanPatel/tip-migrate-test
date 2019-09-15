@@ -1,4 +1,4 @@
-// LINT_TAG DD75E6AFE8B31B029CE1D2E44B9F89C593EFADE01B6DF14A41A4E37DEFEC5DA1
+// LINT_TAG A0F48E1A9487A657E46C76EDDC0AE961DAB9E9F64E6ECBB96E170344C32A85C5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -146,6 +146,8 @@ class TcListController extends TraceableConfigurationController {
         gridConfig.selection = {
             "mode": 'single'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e, true );

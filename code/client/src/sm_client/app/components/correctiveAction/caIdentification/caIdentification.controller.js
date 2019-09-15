@@ -1,4 +1,4 @@
-// LINT_TAG 196E6D54BB605E77BD3ED270A836B116C04C85FEC55D8587950F27EF8D0859C8
+// LINT_TAG 2C817DA5BB67A5B3064A7CEE32C5437DAFA1E51928F83705755805B6B46054A9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -26,7 +26,7 @@ import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.cont
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain ) {
         super('caIdentification', dataService, correctiveactiondomain, caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
         this.stateName = $state.current.name;
         this.state = $state;
@@ -37,7 +37,8 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.stateParams && this.stateParams.amIdentificationParams) {
             this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
         }
-
+        this.complainthandlingdomain = complainthandlingdomain;
+        this.nonconformancedomain = nonconformancedomain;
         //if redirected from a ca-link
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("casn"))  {
@@ -85,6 +86,10 @@ class CaIdentificationController extends CorrectiveActionController {
             $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+        }
+
+        if (this.stateParams.isCreateFromOtherMod) {
+            this.handleIncomingDataFromOtherModule();
         }
 
         $scope.$on('tip:logout', () => {
@@ -180,6 +185,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord = this.caData.caResults;
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+            if (this.stateParams.isCreateFromOtherMod) {
+                this.assignDatafromOtherModToCa();
+            } 
             super.setHeaderInfo(this.caRecord, this.parentScope);
             this.initUISortingOptions();
             this.loadCAIdentificationData();
@@ -1623,10 +1631,14 @@ class CaIdentificationController extends CorrectiveActionController {
                                     }
 
                                     if (coRecordParams.isCaCreating) {
-                                        if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
-                                            this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                                        if (this.stateParams.isCreateFromOtherMod) {
+                                            this.handleCreatedCaRecordFromNC(this.caRecord);
                                         } else {
-                                            this.$state.go('app.correctiveaction.cadiscrepancy');
+                                            if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
+                                                this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                                            } else {
+                                                this.$state.go('app.correctiveaction.cadiscrepancy');
+                                            }
                                         }
                                     }
                                     // this.drawRedBorders();
@@ -2772,6 +2784,17 @@ class CaIdentificationController extends CorrectiveActionController {
                                 container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
                             }
                         };
+                        col.editCellTemplate = (cellElement, cellInfo) => {
+                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
+                            $("<div class='cell-findform-editbox'>")
+                                .dxTextBox({
+                                    "value":          cellInfo.data.modLinkNum,
+                                    "onValueChanged": function(e) {
+                                        cellInfo.setValue(e.value);
+                                    },
+                                })
+                                .appendTo(cellElement);
+                        };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
                     // col.cellTemplate = (container, options) => {
@@ -3222,6 +3245,268 @@ class CaIdentificationController extends CorrectiveActionController {
         } else {
             this.caRecord.workCenterDesc = "";
         }
+    }
+
+    // Handle creating NC from other mods
+    handleIncomingDataFromOtherModule() {
+        this.domain.setIsCaCreating(true);
+        // this.domain.caTypeModified = false;
+        // if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
+        //     this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+        // }
+        this.domain.setSelectedListRow(null);
+        this.domain.setCaType(this.stateParams.caType);
+    }
+
+    assignDatafromOtherModToCa() {
+        this.caRecord = this.stateParams.caDataInfo.caRecordParams.correct;
+        this.caData.caResults = this.caRecord;
+        this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
+    }
+
+    handleCreatedCaRecordFromNC(caRecord) {
+        let letterFieldName = this.stateParams.caDataInfo.letterFieldName;
+        // let selectLinesNotSerialNumbers = this.stateParams.caDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.caDataInfo.selectedLetters;
+        let parentLines = this.stateParams.caDataInfo.parentLines;
+        let caType = this.domain.getCaType();
+        let caLineDList = [];
+        let self = this;
+        for (let j = 0; j < parentLines.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                if (parentLines[j][letterFieldName] == selectedLetters[i][letterFieldName]) {
+                    // parentLines[j].canumber = data.caResults.canumber;
+                    let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
+                    if ( parentLines[j].nclineMtsn && parentLines[j].nclineMtsn > 0) {
+                        calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
+                        calineD.discrepSourceBU = parentLines[j].businessUnit;
+                        calineD.discrepSourceModule = this.parentModule;
+                    }
+                    caLineDList.push(calineD);
+                }
+            }
+        }
+        this.updateDataBasedOnCaType(caType, caLineDList).then(() => {
+            let param_B = {
+                "caLineDList":  caLineDList,
+                "casn":         caRecord.casn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveCaDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        self.warningMessage = self.getVariMessage(message);
+                        angular.element('#warningMessCaIdent').modal('show');
+                    } else {
+                        this.handleCreatedCaRecordFromOtherMods(caRecord, selectedLetters);
+                        // parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
+                    }
+                });
+        });
+    }
+
+    updateDataBasedOnCaType(caType, caLineDList) {
+        let defer = $.Deferred();
+
+        this.dataService.getCurrentDBTime().then(data => {
+            data = data.data;
+            if (data.currentDate) {
+                if (caType.defaultContainDays) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "indexDate":    data.currentDate,
+                        "offset":       caType.defaultContainDays
+                    };
+                    this.dataService.getNextDateInRange( params )
+                        .then( data => {
+                            data = data.data;
+                            this.updateContainementDate(data.nextDateInRange, caLineDList);
+                            defer.resolve();
+                        } );
+                } else {
+                    this.updateContainementDate(data.currentDate, caLineDList);
+                    defer.resolve();
+                }
+            } else {
+                defer.resolve();
+            }
+        });
+        return defer.promise();
+    }
+
+    updateContainementDate(dateContainmentDue, caLineDList) {
+        for (let i = 0; i < caLineDList.length; i++) {
+            caLineDList[i].dateContainmentDue = dateContainmentDue;
+        }
+    }
+
+    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation, caType) {
+        let caLineItem =
+        {
+            "casn":                       casn,
+            "caLetter":                   this.getLetterFromNumber(currentNumber),
+            "discrepMtsn":                0,
+            "revisedBy":                  null,
+            "revisedDate":                null,
+            "popupComplete":              'F',
+            "attachmentGrp":              0,
+            "caCategory":                 '',
+            "businessUnit":               businessUnit,
+            "revision":                   1,
+            "isTextRevised":              'F',
+            "processCode":                processCode ? processCode : '',
+            "caLetterOrd":                0,
+            "isPopupRevised":             'F',
+            "isAttachmentRevised":        'F',
+            "eraImplemented":             'F',
+            "eraPerformedBy":             '',
+            "dateEraComplete":            null,
+            "eraMtsn":                    0,
+            "eraAttachmentGrp":           0,
+            "isEraTextRevised":           'F',
+            "isEraAttachmentRevised":     'F',
+            "containImplemented":         'F',
+            "containPerformedBy":         '',
+            "dateContainComplete":        null,
+            "containMtsn":                0,
+            "containAttachmentGrp":       0,
+            "isContainTextRevised":       'F',
+            "isContainAttachmentRevised": 'F',
+            "d2ProblemDefined":           'F',
+            "dateContainmentDue":         null,
+            "isLetterDeleted":            'F',
+            "defectLocation":             defectLocation ? defectLocation : '',
+            "riskCompleted":              'F',
+            "riskCompletedBy":            '',
+            "dateRiskCompleted":          null,
+            "riskMtsn":                   0,
+            "riskAttachmentGrp":          0,
+            "isRiskTextRevised":          'F',
+            "isRiskAttachmentRevised":    'F',
+            "riskAssessmentLevel":        ''
+        };
+        return caLineItem;
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    handleCreatedCaRecordFromOtherMods(caRecord, selectedLetters) {
+        switch (this.stateParams.fromModule) {
+            case "NC":
+                this.createLinkedCaFromNCCallback(caRecord, selectedLetters);
+                break;
+            case "CH":
+                this.createLinkedCaFromCHCallback(caRecord, selectedLetters);
+                break;
+            default:
+                break;
+        }
+    }
+
+    createLinkedCaFromNCCallback(caRecord, selectedLetters) {
+        let parentLines = this.stateParams.caDataInfo.parentLines;
+        for (let j = 0; j < parentLines.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                if (parentLines[j].ncLetter == selectedLetters[i].ncLetter) {
+                    parentLines[j].canumber = caRecord.canumber;
+                }
+            }
+        }
+        let params_C = {
+            "ncLineList":   parentLines,
+            "ncsn":         caRecord.modLinkSn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.dataService.saveNcDiscrepancy( params_C )
+            .then( data2 => {
+                data2 = data2.data;
+                if (data2.message) {
+                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (this.nonconformancedomain) {
+                        this.ncData = this.nonconformancedomain.getNcData();
+                        this.ncData.nclines = data2.ncLineList;
+                    }
+                    this.getCaRecordInfoAfterDescrpCreation();
+                    // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+                }
+            });
+    }
+
+    createLinkedCaFromCHCallback(caRecord, selectedLetters) {
+        if (this.complainthandlingdomain) {
+            this.chData = this.complainthandlingdomain.getChData();
+            let chProductComplaint = this.chData.chProductComplaint;
+            for (let j = 0; j < chProductComplaint.length; j++) {
+                for (let i = 0; i < selectedLetters.length; i++) {
+                    if (chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
+                        chProductComplaint[j].product.casn = caRecord.casn;
+                    }
+                }
+            }
+            let params_C = {
+                "chProductComplaint": chProductComplaint,
+                "chsn":               caRecord.modLinkSn,
+                "businessUnit":       this.userData.businessUnit,
+                "loginId":            this.userData.loginId
+            };
+            return this.dataService.saveChProductComplaint( params_C )
+                .then( data2 => {
+                    data2 = data2.data;
+                    if (data2.message) {
+                        let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.chData.chProductComplaint = data2.chProductComplaint;
+                        this.getCaRecordInfoAfterDescrpCreation();
+                        // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+                    }
+                });
+        }
+    }
+
+    getCaRecordInfoAfterDescrpCreation() {
+        let params = {
+            "casn":         this.caRecord.casn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "isCaViewOnly": true,
+        };
+        this.caIdentificationService.getCaData(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessCaIdent').modal('show');
+                } else {
+                    if (data) {
+                        // this.domain.setDomainData( data );
+                        super.updateDomainData(data, this.parentScope);
+                        this.caData = data;
+                        this.caRecord = this.caData.caResults;
+                        this.domain.currentCaRecordIndex = 0;
+                        this.domain.setCaRecord(this.caRecord);
+                    }
+                }
+            });
     }
 }
 

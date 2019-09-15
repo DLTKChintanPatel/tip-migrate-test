@@ -1,4 +1,4 @@
-// LINT_TAG 8643992A7CED48E36E47BA76BC6AB0EF87F4B9794270301AF6378774BF7DD740
+// LINT_TAG 49CE52602A2620E9E015C91C0BEDD5A0141476060C13999F2A05392805283A2C
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -36,12 +36,12 @@ class mdRoutingController extends masterDataController {
             }
         } );
 
-        if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953.accessType ) {
             this.domain.screenIsViewOnly = true;
-            if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+            if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.$state.go( 'error', { "data": this.warningMessage } );
-            } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+            } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
                 //Do nothing
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 41699E0C88EC40B1890B128EA4A7394E4039AF7C34D4502F887D7982E9071723
+// LINT_TAG 40FF1D2AD37F463D5FAE249107AC53C507A08CFB16728ED4A7D9F7E942DE95EE
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -355,13 +355,11 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode":                "virtual",
-                "showScrollbar":       "always",
-                "useNative":           false,
-                "scrollByContent":     true,
-                "scrollByThumb":       true,
-                "columnRenderingMode": 'virtual',
-                "rowRenderingMode":    'virtual'
+                "mode":            "virtual",
+                "showScrollbar":   "always",
+                "useNative":       false,
+                "scrollByContent": true,
+                "scrollByThumb":   true
             },
             "height":          500,
             "wordWrapEnabled": true,
@@ -394,12 +392,12 @@ class GridController {
                     }
                 }
                 //Change the color of filtered row
-                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');  
-                $.each(filteredIcons, function(ind, item) {  
-                    $(item).closest('td').addClass('filterApplied');  
+                var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
+                $.each(filteredIcons, function(ind, item) {
+                    $(item).closest('td').addClass('filterApplied');
                 });
-                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');  
-                $.each(notFilteredIcons, function(ind, item) {  
+                var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
+                $.each(notFilteredIcons, function(ind, item) {
                     $(item).closest('td').removeClass('filterApplied');
                 });
             },

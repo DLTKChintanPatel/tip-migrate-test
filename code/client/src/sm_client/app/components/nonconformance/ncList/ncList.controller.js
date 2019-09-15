@@ -1,4 +1,4 @@
-// LINT_TAG 2BDDF3BB85B210529609FEFC571E0BC2BC620D33760C5D827321718DEC499D8E
+// LINT_TAG 99636A6B2EF342BFB701A1DBEDD29F341BB9614BBAC6F8A97D9DE125DACFE789
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -316,9 +316,8 @@ class NcListController extends NonconformanceController {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         gridConfig.bindingOptions = {

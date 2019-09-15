@@ -1,4 +1,4 @@
-// LINT_TAG 6E42F506064A63A2D961513906D87ED4DC7C7908210E55984AAC6DFAC924848
+// LINT_TAG 5ED3E4C1C4F6F25A08FE6CA3A76442C36F7BDD1BDA424C0C69D91A66BFBBE571
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -42,7 +42,7 @@ class ActionController extends CodeMaintenanceController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmGActionCodes92 && this.userData.menuAccessMap.RIfrmGActionCodes92.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmAction953 && this.userData.menuAccessMap.MDfrmAction953.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +87,7 @@ class ActionController extends CodeMaintenanceController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,8 +95,8 @@ class ActionController extends CodeMaintenanceController {
 
     reactivateSelectedRecord() {
         let params = {
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            actionCode: this.domain.currentSelectedRecord.actionCode
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "actionCode":   this.domain.currentSelectedRecord.actionCode
         };
 
         this.actionService.deleteOrReactivateActionCode(params).then(data => {
@@ -111,8 +111,8 @@ class ActionController extends CodeMaintenanceController {
 
     deleteSelectedRecord() {
         let params = {
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            actionCode: this.domain.currentSelectedRecord.actionCode
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "actionCode":   this.domain.currentSelectedRecord.actionCode
         };
 
         this.actionService.deleteOrReactivateActionCode(params).then(data => {

@@ -80,7 +80,7 @@
                         <div class="row" ng-show="vm.addDataSet.dataSource">
                             <div class="col-md-5">
                                 <label for="columnsToSelect" class="label-block"> {{ vm.vari[0].COLUMNS_AVAILABLE}} </label>
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.addDataSet.remainingColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as vm.getVariMessage(option.displayKey) for option in vm.addDataSet.remainingColumns"></select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">

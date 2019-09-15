@@ -1,4 +1,4 @@
-// LINT_TAG 7CDBFAD96382BC1EA8DE5A4690669F8C38A7285295E089E97276C90BC20DBF45
+// LINT_TAG 2B95BEA65DC077429143631B5777A5228B160C364CDEC0DA444E40275DEB18A4
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -9,11 +9,13 @@ import { openContractFindForm } from '../../../../../common/contractFindForm/con
 import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
+import GridController from './../../../../../grid/grid.controller';
 
 class OutByEmployeeController extends CheckOutTransactionController {
     constructor(checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
         $stateParams, $q, $scope, $timeout, messageDialogBoxService,
-        gtOutByEmployeeService) {
+        gtOutByEmployeeService, restService) {
         super("OutByEmployee", checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
             $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
@@ -27,6 +29,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
+        this.restService = restService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
@@ -41,6 +45,10 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
         $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
             self.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
+
+        $scope.$on('GT_TRANSACTION_PRINT_LABELS', () => {
+            self.togglePrintOutLabels();
         });
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
@@ -176,6 +184,106 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     //     }
     // }
+
+    togglePrintOutLabels() {
+        this.printSelection = "A";
+        this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
+        this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1(this);
+        angular.element('#employeeCheckedOutModal').modal('show');
+    }
+
+    employeeCheckedOutGridConfig1(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getEmployeeCheckedOutColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        return gridConfig;
+    }
+
+    getEmployeeCheckedOutColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastCalDate',
+                "caption":   lang.DATE_LAST_CALIBRATED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'calDueDate',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE
+            }
+        ];
+        return columns;
+    }
+
+    fetchLabels() {
+        let selectedRows = [];
+        if (this.printSelection == "S") {
+            let dataGrid = getGridInstance(this.employeeCheckedOutGridContainer);
+            selectedRows = dataGrid.getSelectedRowsData();
+        } else {
+            selectedRows = this.domain.employeeCheckedOutList;
+        }
+        for (var i = 0; i < selectedRows.length;i++) {
+            let form = this.constructDownloadForm(selectedRows[i]);
+            form.submit();
+            document.body.removeChild( form );
+        }
+    }
+
+    constructDownloadForm (row) {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/gt/downloadTransactionOutCSV';
+        var form = document.createElement( "form" );
+        form.target = '_blank';
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form, row );
+
+        document.body.appendChild( form );
+        // this.warningMessage = this.vari[0].CSV_CREATED;
+        // angular.element( '#warningMess' ).modal( 'show' );
+
+        return form;
+    }
+
+    addFieldsToDownloadForm ( form, row ) {
+        let data = JSON.stringify( this.prepParamsForReport(row) );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
+    }
+
+    prepParamsForReport (row) {
+        return {
+            "toolNum":     row.toolNum,
+            "lastCalDate": row.lastCalDate,
+            "calDueDate":  row.calDueDate,
+        };
+    }
 }
 
 export default OutByEmployeeController;

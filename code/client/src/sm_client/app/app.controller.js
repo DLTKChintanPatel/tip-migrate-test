@@ -1,4 +1,4 @@
-// LINT_TAG BC711B4EEC2A0B457492ECA55F0D1C2370C851ACE16E1E09BFC84F965C43E99D
+// LINT_TAG 66B9C1682D4CE0976F5C95B4A59D1A52B885147E45290D5F0CE407CE39B22B10
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -419,13 +419,6 @@ class AppController extends ComponentController {
 
         this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
-            gridConfig.onContentReady = (e) => {
-                if (document.getElementById("submitBU").disabled == true) {
-                    $log.info('onContentReady', e);
-                    e.component.refresh();
-                    e.component.repaint();
-                }
-            };
             var customGridConfig = {
                 "dataSource": {
                     "store": {
@@ -1737,10 +1730,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.MASS_DATA_ENTRY,
                                         "url":        "app.traceconfigmassdataentry",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     }
                                 ]
                             }
@@ -1834,10 +1827,10 @@ class AppController extends ComponentController {
 
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEtsWOPriority834'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmGWorkOrders822'),
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
-                                        "accessType": this.userData.menuAccessMap.SFEtsWOPriority834 ? this.userData.menuAccessMap.SFEtsWOPriority834.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SFEfrmGWorkOrders822 ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N"
                                     }
                                 ]
                             }
@@ -1877,10 +1870,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.TRACEABLE_CONFIGURATION,
                                         "url":        "app.traceableconfiguration.tclist",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5'),
@@ -1889,10 +1882,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM5 ? this.userData.menuAccessMap.SNfrmSnBOM5.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5'),
@@ -1913,10 +1906,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.MASS_DATA_ENTRY,
                                         "url":        "app.traceconfigmassdataentry",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     }
                                 ]
                             }
@@ -3453,8 +3446,8 @@ class AppController extends ComponentController {
                                 "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
-                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
-                                    "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
+                                    "isVisible":  this.userCanViewPage('ACfrmCloneData326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
                                 }, {
                                     "name":       lang.RECORD_LOCK,
                                     "url":        "app.codemaintenance.recordlock.recordlockquery",
@@ -3761,13 +3754,7 @@ class AppController extends ComponentController {
                                         "name":       lang.AUDIT_MANAGEMENT,
                                         "url":        "app.auditprocess.auditlist",
                                         "accessType": (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
-                                    },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
-                                    //     "name":       lang.AUDIT_SCHEDULING,
-                                    //     "url":        "app.auditscheduling.auditschedulinglist",
-                                    //     "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
-                                    // }
+                                    }
                                 ]
                             }
                         ]
@@ -4170,10 +4157,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM5 ? this.userData.menuAccessMap.SNfrmSnBOM5.accessType : "N"
                                     },
                                     {
                                         "name":       lang.WAREHOUSE,

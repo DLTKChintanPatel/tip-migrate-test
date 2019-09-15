@@ -1,4 +1,4 @@
-// LINT_TAG 6A4399D0EC948AA28A52C1E6502AD95A38F42DF7DD1FEBC6EFA7A4786DFCD02A
+// LINT_TAG C7E82EAB067280F30BE9F89900643C1F8A4EAF0C69B90976ABB003A32A63EC94
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,7 +29,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelDefectLocation";
-        if (this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160 && this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;

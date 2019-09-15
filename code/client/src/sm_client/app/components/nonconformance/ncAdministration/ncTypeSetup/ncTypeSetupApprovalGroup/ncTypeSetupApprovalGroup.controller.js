@@ -1,4 +1,4 @@
-// LINT_TAG 6A18FE5B01279AC2791504EF3AEB55B6039FB22ED4FC2BE50AE7E9AE279E943B
+// LINT_TAG AD99AD33D499361AA84A2B5609D02B2FFA8F392554572CE185C694902EC281A6
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -345,9 +345,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${cellInfo.rowIndex})"></i>`)(self.scope));
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":          cellInfo.data.title,
+                            "value":          cellInfo.data.approvalGroup,
                             "onValueChanged": function(e) {
                                 cellInfo.setValue(e.value);
+                                self.dispositionOrApprovalGrpChanged = true;
+                                self.dataChangedInGrid();
+                                cellInfo.data.isEdited = "T";
                             },
                         })
                         .appendTo(cellElement);
@@ -392,6 +395,9 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                             "value":          cellInfo.data.title,
                             "onValueChanged": function(e) {
                                 cellInfo.setValue(e.value);
+                                self.dispositionOrApprovalGrpChanged = true;
+                                self.dataChangedInGrid();
+                                cellInfo.data.isEdited = "T";
                             },
                         })
                         .appendTo(cellElement);

@@ -1,4 +1,4 @@
-// LINT_TAG 94A14740216EB65CEFA79969C7E2FA9248590BB585471D9C39F5F15CB18F276A
+// LINT_TAG 46C6DFA3FA14D6061C99D53AECF98EAD6E11E66B45361EE3CFDD2D1A4BE793CE
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -459,7 +459,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     setFieldReadOnlyStatus() {
-        return this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V";
+        return !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T");
     }
 
     defaultUiFields() {
@@ -1303,13 +1303,13 @@ class AuditIdentificationController extends AuditProcessController {
             }
 
             if (!this.domain.isAuditReadOnly) {
-                this.lookUpUIElementById["5"].isReadOnly = this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V";
+                this.lookUpUIElementById["5"].isReadOnly = !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T");
                 // if(this.amTypeData.lockSiteCode == "T"){
                 //     this.lookUpUIElementById["5"].isReadOnly = true;
                 // }
 
                 this.lookUpUIElementById["11"].isReadOnly = false;
-                if (this.amTypeData.lockFactoryFld == "T" || (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "V")) {
+                if (this.amTypeData.lockFactoryFld == "T" || !(this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
                     this.lookUpUIElementById["11"].isReadOnly = true;
                 }
 
@@ -2231,6 +2231,15 @@ class AuditIdentificationController extends AuditProcessController {
                     this.auditIdentificationData.amRecord = data.amRecord;
                     this.amRecord = data.amRecord;
                     this.domain.amRecord = data.amRecord;
+                    this.domain.selectedListRow = this.amRecord;
+                    let auditList = this.domain.getAuditList();
+                    let self = this;
+                    auditList.forEach(function(row) {
+                        if (row.amsn == self.auditIdentificationData.amRecord.amsn) {
+                            row.auditStatus = "S";
+                            return;
+                        }
+                    });
                     this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
                     this.updateViews();
                     this.setHeaderInfo(this.amRecord, this.parentScope);
