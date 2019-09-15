@@ -630,6 +630,25 @@ class SFEQueryPopupController extends ComponentController {
         $log.info('addCondition:counter: ', this.counter);
     }
 
+    isCriteriaElement(element) {
+        return element && element.bindValue && element.bindValue.startsWith("criteria");
+    }
+
+    removeElement(element) {
+        let bindCount = element.bindValue.split("criteria")[1];
+        bindCount = Number.parseInt(bindCount);
+        if ( !Number.isNaN(bindCount)) {
+            const probableElement = [
+                "column" + bindCount,
+                "operation" + bindCount,
+                "criteria" + bindCount,
+            ];
+            this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue));
+            this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
+            $log.info('removeCondition: bind index: ', bindCount);
+        }
+    }
+
     prepareUIFields() {
         $log.info("prepareUIFields");
 
