@@ -1,4 +1,4 @@
-// LINT_TAG F2EE4E9AFA719D72085031D048B6A8BA9B3A3F7DF3C77144B46568DEA9011B55
+// LINT_TAG 654DEC740472B360EEF35B73C82FCAD585A408E65E67789CF97431674C77A698
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -126,6 +126,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
         this.timeout = $timeout;
+        this.isToleranceTypeCustom = false;
     }
 
     initAttachmentBars () {
@@ -957,6 +958,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
+        this.isToleranceTypeCustom = false;
         if ( this.critRecord.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -1016,6 +1018,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
+
+        if (!this.isDataModified && this.critRecord.toleranceType == "C") {
+            this.isToleranceTypeCustom = true;
+        }
     }
 
     calculateToleranceFieldValues () {
@@ -1476,7 +1482,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "moduleName":         "IPC",
             "loginId":            this.userData.loginId,
             "elementType":        "customDataCalculation",
-            "label":              this.critRecord.critCode + " - " + this.critRecord.critSn,
+            "label":              'IP - ' + this.critRecord.critCode,
             "isVisible":          true,
             "canDelete":          true,
             "mruCapable":         'F',
