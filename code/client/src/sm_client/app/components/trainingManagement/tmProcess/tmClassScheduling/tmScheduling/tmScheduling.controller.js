@@ -271,7 +271,9 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     loadClassSchedulingList () {
         this.screenIsViewOnly = false;
-        this.tmClassSchedulingListData = angular.copy( this.domain.currentSelectedRecord.tmSchedulingDTO );
+        if (this.domain.currentSelectedRecord) {
+            this.tmClassSchedulingListData = angular.copy( this.domain.currentSelectedRecord.tmSchedulingDTO );
+        }
         this.originalClassSchedulingData = angular.copy( this.tmClassSchedulingListData );
         if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly ) {
             this.screenIsViewOnly = true;
