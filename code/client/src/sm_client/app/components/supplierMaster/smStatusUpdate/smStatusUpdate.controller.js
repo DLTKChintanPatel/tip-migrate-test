@@ -1,4 +1,4 @@
-// LINT_TAG 63D87610F45DE38CB7FE2829D95C8EFC9796A0B5A37632555FD0B8B774B400B8
+// LINT_TAG 60CB599B609A3CDB90885D89C5FCD0B1DF86C8E3D6275C2F3FFC9B8A55C263E3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -209,40 +209,44 @@ class SmStatusUpdateController extends SupplierMasterController {
 
     saveSupplierStatus(rowData) {
         $log.info("rowData: " + rowData);
-        if (rowData) {
-            rowData.VNumber = this.suppliermasterSelectedRow.supplier;
-            rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
-            let request = {
-                "loginId":                     this.userData.loginId,
-                "businessUnit":                this.userData.businessUnit,
-                "masterBusinessUnit":          this.userData.masterBusinessUnit,
-                "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-                "siteCode":                    this.suppliermasterSelectedRow.siteCode,
-                "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
-                "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
-                "supplierStatus":              rowData
-            };
-            return this.smStatusUpdateService.saveSupplierStatus(request, true)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+        let self = this;
+        let dataGrid = getGridInstance(self.smSupplierStatusGridContainer);
+        dataGrid.saveEditData().then( () => {
+            if (rowData) {
+                rowData.VNumber = self.suppliermasterSelectedRow.supplier;
+                rowData.siteCode = self.suppliermasterSelectedRow.siteCode;
+                let request = {
+                    "loginId":                     self.userData.loginId,
+                    "businessUnit":                self.userData.businessUnit,
+                    "masterBusinessUnit":          self.userData.masterBusinessUnit,
+                    "supplierNumber":              self.suppliermasterSelectedRow.supplier,
+                    "siteCode":                    self.suppliermasterSelectedRow.siteCode,
+                    "manageSupplierBySiteCode":    self.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+                    "defaultBusinessUnitSiteCode": self.userData.businessUnitObj.defaultSiteCode,
+                    "supplierStatus":              rowData
+                };
+                return self.smStatusUpdateService.saveSupplierStatus(request, true)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                self.warningMessage = message;
+                            } else {
+                                self.warningMessage = self.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                            if (data.messageType == 'INFO') {
+                                self.smSupplierStatusGridData = data.supplierSupplierStatus;
+                                self.domain.dataEdited = false;
+                            }
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            //this.loadStatusCodeList();
+                            self.domain.dataEdited = false;
                         }
-                        angular.element('#warningMess').modal('show');
-                        if (data.messageType == 'INFO') {
-                            this.smSupplierStatusGridData = data.supplierSupplierStatus;
-                            this.domain.dataEdited = false;
-                        }
-                    } else {
-                        //this.loadStatusCodeList();
-                        this.domain.dataEdited = false;
-                    }
-                });
-        }
+                    });
+            }
+        });
     }
 
     clickAdd() {
@@ -298,7 +302,13 @@ class SmStatusUpdateController extends SupplierMasterController {
         if (this.warningMessage) {
             defer.reject(this.warningMessage);
         } else {
-            defer.resolve();
+            // defer.resolve();
+            // If row data is valid we need to insert the record in first position of the grid. grid doesn't have any inbuild function to do that. In order to do that we need to cancel row insert if all data are valid and Insert the new row manually at 1st position and save it in database.
+            defer.reject();
+            let dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
+            dataGrid.cancelEditData();
+            this.smSupplierStatusGridData.unshift(rowData);
+            this.saveSupplierStatus(rowData);
         }
 
         // return this.warningMessage? false : true;

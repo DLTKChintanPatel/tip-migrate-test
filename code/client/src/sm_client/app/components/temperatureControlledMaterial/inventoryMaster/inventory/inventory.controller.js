@@ -32,6 +32,8 @@ class inventoryController extends InventoryMasterController {
             self.record.revision = 1;
             self.record.revisedBy = this.userData.loginId;
             self.record.dateRevised = null;
+        } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
+            self.generateCopyRecord();
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -39,8 +41,8 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
-            this.setAttachmentConfig();
-            if (this.domain.newRecord) {
+            self.setAttachmentConfig();
+            if (this.domain.newRecord && !this.domain.copyRecordWIP) {
                 self.record = {};
                 self.memoText = '';
                 self.memoEdited = false;
@@ -52,6 +54,8 @@ class inventoryController extends InventoryMasterController {
                 self.record.inventoryStatus = this.domain.defaultForNewStatus;
                 self.inventoryMasterAttachSettings.attachmentGrp = 0;
                 self.record.dateRevised = null;
+            } else if (self.domain.newRecord && self.domain.copyRecordWIP) {
+                self.generateCopyRecord();
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
@@ -83,6 +87,10 @@ class inventoryController extends InventoryMasterController {
 
     disableField() {
         return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly;
+    }
+
+    disableFieldAdvanced() {
+        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly || this.domain.copyRecordWIP;
     }
 
     showToolNumAsterisk() {
@@ -216,6 +224,10 @@ class inventoryController extends InventoryMasterController {
         return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
 
+    disableFldBasedOnCondition() {
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
+    }
+
     saveInventoryMasterAttachments(attachmentGrp) {
         this.record.attachmentGrp = attachmentGrp;
         this.dataChanged();
@@ -236,10 +248,11 @@ class inventoryController extends InventoryMasterController {
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
             "businessUnit":   this.userData.businessUnit,
-            "commentUpdated": this.prevMemoText == this.memoText ? false : true,
+            "commentUpdated": this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
             "commentText":    this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":          this.domain.newRecord
         };
+        params.inventory.inventoryItemNumber =  this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber;
 
         self.formateBeforeSaving(params);
 
@@ -460,7 +473,48 @@ class inventoryController extends InventoryMasterController {
 
     clearFlags() {
         this.domain.recordEdited = false;
+        this.domain.copyRecordWIP = false;
         this.domain.newRecord = false;
+    }
+
+    // copyRecord Code start
+    generateCopyRecord() {
+        this.memoEdited = false;
+        this.record = {} ;
+        this.record = angular.copy(this.domain.currentSelectedIM);
+        this.record.inventoryItemNumber = "";
+        this.record.container = "";
+        this.record.requalificationPerformed = 0;
+        this.record.preReleaseNumber = "";
+        this.record.revisedBy = this.userData.loginId;
+        this.record.dateRevised = null;
+        this.record.revision = 1;
+        this.record.commentMtsn = 0;
+        this.record.tcmInventoryPk = 0;
+        this.formatForUi(this.record);
+        this.gernateCopyOfAttachments(this.record);
+    }
+
+    gernateCopyOfAttachments(record) {
+        if (record.attachmentGrp && record.attachmentGrp > 0) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'TCM';
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = record.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = record.attachmentGrp;
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'TCM';
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+            let promise = this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    record.attachmentGrp = result.data;
+                    this.inventoryMasterAttachSettings.attachmentGrp = record.attachmentGrp;
+                } );
+        }
     }
 }
 
