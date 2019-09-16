@@ -1,4 +1,4 @@
-// LINT_TAG EC2F9CAB583C12D61310DA9D8DC9620FF5F076706B1E3ECA8DFDB4AF7B33297
+// LINT_TAG 855D63CBEEEE78F82ED57E1DB7D627A1AD56CCA7194F7ABCB3A9F9BBE609E29B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -110,6 +110,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             for (let i = 0; i < self.domain.RICriteriaListData.length; i++) {
                 if (self.domain.RICriteriaListData[i].riResultPk == self.domain.currentSelectedRICriteria.riResultPk) {
                     rows.push(self.domain.RICriteriaListData[i]);
+                }
+            }
+            if (self.isInAutoAcceptMode) {
+                for (var j = 0 ; j < self.domain.RICriteriaListData.length ; j++) {
+                    if (self.domain.RICriteriaListData[j].machineDataChanged) {
+                        if (!rows.includes(self.domain.RICriteriaListData[j])) {
+                            rows.push(self.domain.RICriteriaListData[j]);
+                        }
+                    }
                 }
             }
             self.defer = $.Deferred();
@@ -1198,6 +1207,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                 }
                 this.domain.setFlagChange(false);
+                this.isInAutoAcceptMode = false;
                 // this.resetSaveChecks();
                 deferred.resolve(true);
             }
@@ -2902,6 +2912,129 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
         };
         reader.readAsText(file);
+    }
+
+    disableMachineButton() {
+        let dataGrid = getGridInstance( this.RICriteriaGridContainer );
+        if (dataGrid) {
+            let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+            if (row && row.length > 0 && this.domain.currentSelectedRI) {
+                return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    machine() {
+        angular.element("#riMachineModal").modal('show');
+        this.isInPollingMode = false;
+        this.isInAutoAcceptMode = false;
+        let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+        this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
+        this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
+    }
+
+    disableMachineDataPromptOk() {
+        return this.currentCritCodeDeviceId == "" || this.currentCritCodeDeviceId == null;
+    }
+
+    machineDataPromptClickOk() {
+        angular.element("#riMachineModal").modal('hide');
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+            if (rows && rows.length > 0) {
+                let params = {
+                    "deviceId":    this.currentCritCodeDeviceId,
+                    "testName":    rows[0].critCode,
+                    "orderNumber": this.domain.currentSelectedRI.receiverNum
+                };
+                if (this.currentCritCodeMachineDataRetrievalMethod == 'S') {
+                    this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
+                } else if (this.currentCritCodeMachineDataRetrievalMethod == 'P') {
+                    this.isInPollingMode = true;
+                    if (this.isInPollingMode) {
+                        this.pollingCount = 0;
+                        this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
+                    }
+                } else if (this.currentCritCodeMachineDataRetrievalMethod == 'A') {
+                    this.isInAutoAcceptMode = true;
+                    if (this.isInAutoAcceptMode) {
+                        this.autoAcceptMachineStartIndex = this.domain.currentRICriteriaIndex;
+                        this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    machineFunction(url, params, index) {
+        if (this.isInAutoAcceptMode) {
+            if ((this.isNullOrEmpty(this.domain.RICriteriaListData[index].measue)
+            && this.domain.RICriteriaListData[index].machineDataRetrievalMethod == 'A')
+            || this.autoAcceptMachineStartIndex == index) {
+                params.deviceId = this.domain.RICriteriaListData[index].machineDataDeviceId;
+                params.testName = this.domain.RICriteriaListData[index].critCode;
+            } else {
+                index += 1;
+                if (index == this.domain.RICriteriaListData.length) {
+                    index = 0;
+                }
+                if (index == this.autoAcceptMachineStartIndex) {
+                    return;
+                }
+                this.machineFunction(url, params, index);
+                return;
+            }
+        }
+        this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            if (data.data.message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.value) {
+                    if (this.isInPollingMode || this.isInAutoAcceptMode
+                        || this.domain.RICriteriaListData[index].machineDataRetrievalMethod == 'S') {
+                        this.domain.RICriteriaListData[index].measure = data.data.value;
+                        if (this.isInAutoAcceptMode) {
+                            this.domain.RICriteriaListData[index].machineDataChanged = true;
+                        }
+                        if (!this.isInPollingMode) {
+                            this.domain.setFlagChange(true);
+                        }
+                    }
+                    if (this.isInPollingMode) {
+                        this.$timeout(() => {
+                            if (this.isInPollingMode) {
+                                this.machineFunction(url, params, index);
+                            }
+                        }, 500);
+                    }
+                    if (this.isInAutoAcceptMode) {
+                        index += 1;
+                        if (index == this.domain.RICriteriaListData.length) {
+                            index = 0;
+                        }
+                        if (index != this.autoAcceptMachineStartIndex) {
+                            this.machineFunction(url, params, index);
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    hideAcceptForMachine() {
+        return !(this.isInPollingMode);
+    }
+
+    acceptPolingValueForMachineFunction() {
+        this.isInPollingMode = false;
+        this.domain.setFlagChange(true);
     }
 }
 
