@@ -143,6 +143,10 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
                 break;
+            case "Inventory":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
+                break;
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
@@ -312,6 +316,20 @@ class maintainenceController extends configurationInterface {
             case "ItemMaster":
                 agent = {
                     "grid": "itemMaster"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                break;
+            case "Inventory":
+                agent = {
+                    "grid": "snTransactions"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                agent = {
+                    "grid": "lotTransactions"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
@@ -495,6 +513,10 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ItemMaster":
                 saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Inventory":
+                saveRequest.stgSnTransactionsData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgLotTransactionsData = toBeSavedOrUpdatedRows[1];
                 break;
             case "POLine":
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
