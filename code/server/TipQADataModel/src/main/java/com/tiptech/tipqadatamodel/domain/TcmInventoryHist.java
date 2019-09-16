@@ -1,4 +1,4 @@
-// LINT_TAG C533141D077FC52E2B8D1E8F001DC553B1EDC5E9A93693F0B7D6AB9937663C79
+// LINT_TAG 61FB18E8C80BFBE25C784A0E97A8DA8E1072A6CED5BA33E34D44F6D5104C2626
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -45,6 +45,21 @@ public class TcmInventoryHist extends DomainBase {
     private String businessUnit;
     private long tcmInventoryPk;
     private long tcmInventoryHistPk;
+    private String workOrder;
+    private String containerOpened;
+    private Date dateContainerOpened;
+    private String partNumber;
+    private String partBuyer;
+    private String partPlanner;
+    private Long roomLifeMinutes;
+    private Long requalificationLimit;
+    private String mslLevel;
+    private String msdsNumber;
+    private Long shelfLifeDaysWip;
+    private Long shelfLifeWarningDays;
+    private Long roomLifeWarningMinutes;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -268,5 +283,125 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
+    }
+
+    public Date getDateContainerOpened() {
+        return dateContainerOpened;
+    }
+
+    public void setDateContainerOpened(Date dateContainerOpened) {
+        this.dateContainerOpened = dateContainerOpened;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartBuyer() {
+        return partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public Long getRoomLifeMinutes() {
+        return roomLifeMinutes;
+    }
+
+    public void setRoomLifeMinutes(Long roomLifeMinutes) {
+        this.roomLifeMinutes = roomLifeMinutes;
+    }
+
+    public Long getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(Long requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public String getMsdsNumber() {
+        return msdsNumber;
+    }
+
+    public void setMsdsNumber(String msdsNumber) {
+        this.msdsNumber = msdsNumber;
+    }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+    public Long getShelfLifeWarningDays() {
+        return shelfLifeWarningDays;
+    }
+
+    public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
+        this.shelfLifeWarningDays = shelfLifeWarningDays;
+    }
+
+    public Long getRoomLifeWarningMinutes() {
+        return roomLifeWarningMinutes;
+    }
+
+    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
+        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }
