@@ -1,4 +1,4 @@
-// LINT_TAG 8FCFEC4E5F59EFC62C1C1D23EDB6327F3D34F24B42C12EBA6AE66565750846F2
+// LINT_TAG 207F7BA0E8337C40320847DC8D038281DB59255131C9C59CEA3477EFA30D604F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1241,7 +1241,7 @@ public class SupplierMasterService {
         //Insert record in SR_STAT_CHANGE
         SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
         SrStatChange supplierStatus = new SrStatChange();
-        BeanUtils.copyProperties( supplierStatusDto, supplierStatus );
+        BeanUtils.copyProperties( supplierStatusDto, supplierStatus, PropertyHelper.getNullPropertyNames(supplierStatusDto));
         supplierStatus.setVNumber( req.getSupplierNumber() );
         supplierStatus.setCDatetime( dateUtils.getCurrentDBDate() );
         supplierStatus.setLoginid( req.getLoginId() );
@@ -1250,18 +1250,18 @@ public class SupplierMasterService {
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
-        if ( !req.isManageSupplierBySiteCode() ) {
-            vendor.setVStatus( supplierStatus.getNewStatus() );
-            gVendorDAO.updateSmRecord( vendor );
-        }
+        vendor.setVStatus( supplierStatus.getNewStatus() );
+        gVendorDAO.updateSmRecord( vendor );
+        
 
         //Create outbound record
         if ( success ) {
             this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor );
         }
 
-        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        return response;
+//        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        //return getSupplierStatusList(req);
+        return new SupplierStatusListResponseDTO();
     }
 
     private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor ) throws SQLException {
