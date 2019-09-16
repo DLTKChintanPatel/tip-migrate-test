@@ -1,4 +1,4 @@
-// LINT_TAG 957182C377A4C33D401A84A0BA9AD71ADD9E570A9C5577A2F249D942E3062853
+// LINT_TAG 2BF371914E46707BBFEFEFAE1926CD1BEDDAB6F0FBC227E59941D404FE9DAAD4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -545,6 +545,7 @@ class SourceCreateController extends ComponentController {
         let reqParams = {
             "risn":         siRecord.risn,
             "supplier":     siRecord.supplier,
+            "siteCode":     siRecord.siteCode,
             "lotQty":       siRecord.lotQty,
             "poNumber":     angular.uppercase(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
@@ -610,6 +611,7 @@ class SourceCreateController extends ComponentController {
         let request = {
             "risn":                     params.risn,
             "supplier":                 params.supplier,
+            "siteCode":                 params.siteCode,
             "businessUnit":             userData.businessUnit,
             "masterBusinessUnit":       userData.masterBusinessUnit,
             "lotQty":                   params.lotQty,

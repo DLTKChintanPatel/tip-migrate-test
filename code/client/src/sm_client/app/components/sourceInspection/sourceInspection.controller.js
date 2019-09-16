@@ -1,4 +1,4 @@
-// LINT_TAG A0F1ECDCC5A87DE79DC701E1F586338572E17AFB647D1EEE4C4A62AC787424B5
+// LINT_TAG D07E76AD94B9105BE8D0B83D01AA8B282EEA1F87AF32E34C34B938C413A5EF3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -488,6 +488,8 @@ class SourceInspectionController extends ComponentController {
                             resolve(true);
                         }
                     });
+                } else {
+                    resolve(true);
                 }
             } else {
                 if (isValid) {
@@ -573,6 +575,7 @@ class SourceInspectionController extends ComponentController {
         let reqParams = {
             "risn":         siRecord.risn,
             "supplier":     siRecord.supplier,
+            "siteCode":     siRecord.siteCode,
             "lotQty":       siRecord.lotQty,
             "poNumber":     angular.uppercase(siRecord.poNumber),
             "poLine":       siRecord.lineNumber,
@@ -774,6 +777,7 @@ class SourceInspectionController extends ComponentController {
         let request = {
             "risn":                     params.risn,
             "supplier":                 params.supplier,
+            "siteCode":                 params.siteCode,
             "businessUnit":             userData.businessUnit,
             "masterBusinessUnit":       userData.masterBusinessUnit,
             "lotQty":                   params.lotQty,
