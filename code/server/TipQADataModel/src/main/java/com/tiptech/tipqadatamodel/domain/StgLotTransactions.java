@@ -1,0 +1,199 @@
+// LINT_TAG F23FBFC51A8315476FF29D2542AA2F1F12F339719DD96D9F9D33359B3023DDD9
+
+package com.tiptech.tipqadatamodel.domain;
+
+import java.util.Date;
+
+public class StgLotTransactions extends StgMasterBase {
+    private long stgLotTransactionsId;
+    private String warehouse;
+    private String partNumber;
+    private String partDesc;
+    private String partDesc2;
+    private String unitOfMeasure;
+    private String partRevision;
+    private Long locatorId;
+    private String locationDescription;
+    private String row;
+    private String rack;
+    private String bin;
+    private String projectId;
+    private String taskId;
+    private String delimiter;
+    private String locator;
+    private String lotNumber;
+    private Date expirationDate;
+    private String planningGroup;
+    private String transactionQuantity;
+    private String subInventory;
+
+    public String getSubInventory() {
+        return subInventory;
+    }
+
+    public void setSubInventory(String subInventory) {
+        this.subInventory = subInventory;
+    }
+
+    public long getStgLotTransactionsId() {
+        return stgLotTransactionsId;
+    }
+
+    public void setStgLotTransactionsId(long stgLotTransactionsId) {
+        this.stgLotTransactionsId = stgLotTransactionsId;
+    }
+
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getPartDesc2() {
+        return partDesc2;
+    }
+
+    public void setPartDesc2(String partDesc2) {
+        this.partDesc2 = partDesc2;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public Long getLocatorId() {
+        return locatorId;
+    }
+
+    public void setLocatorId(Long locatorId) {
+        this.locatorId = locatorId;
+    }
+
+    public String getLocationDescription() {
+        return locationDescription;
+    }
+
+    public void setLocationDescription(String locationDescription) {
+        this.locationDescription = locationDescription;
+    }
+
+    public String getRow() {
+        return row;
+    }
+
+    public void setRow(String row) {
+        this.row = row;
+    }
+
+    public String getRack() {
+        return rack;
+    }
+
+    public void setRack(String rack) {
+        this.rack = rack;
+    }
+
+    public String getBin() {
+        return bin;
+    }
+
+    public void setBin(String bin) {
+        this.bin = bin;
+    }
+
+    public String getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(String projectId) {
+        this.projectId = projectId;
+    }
+
+    public String getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(String taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getDelimiter() {
+        return delimiter;
+    }
+
+    public void setDelimiter(String delimiter) {
+        this.delimiter = delimiter;
+    }
+
+    public String getLocator() {
+        return locator;
+    }
+
+    public void setLocator(String locator) {
+        this.locator = locator;
+    }
+
+    public String getLotNumber() {
+        return lotNumber;
+    }
+
+    public void setLotNumber(String lotNumber) {
+        this.lotNumber = lotNumber;
+    }
+
+    public Date getExpirationDate() {
+        return expirationDate;
+    }
+
+    public void setExpirationDate(Date expirationDate) {
+        this.expirationDate = expirationDate;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public String getTransactionQuantity() {
+        return transactionQuantity;
+    }
+
+    public void setTransactionQuantity(String transactionQuantity) {
+        this.transactionQuantity = transactionQuantity;
+    }
+
+}

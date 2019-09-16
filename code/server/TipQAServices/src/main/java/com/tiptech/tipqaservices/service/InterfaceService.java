@@ -1,4 +1,4 @@
-// LINT_TAG F8825A32DB268EC92742B6F23719A7A1E9B1F133A072F03119729E76AE32C451
+// LINT_TAG 970E1792FFCCC5FE15B45D367A50F2EEF0DED6E5391135F1DE5E4BF8219E8CAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
@@ -528,6 +530,12 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
                 classes.add(columnsSet1);
                 break;
+            case "Inventory":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgLotTransactions.class, "lotTransactions");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
             case "POLine":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgPoLineItem.class,"poLineItem");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgPoLineItemClause.class,"poLineItemClause");
@@ -861,6 +869,22 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "snTransactions":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("stgSnTransactionsId");
+                        add("hostMrpType");
+                    }
+                };
+                break;
+            case "lotTransactions":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("stgLotTransactionsId");
+                        add("hostMrpType");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1096,6 +1120,31 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "snTransactions":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("hostLastImportDate");
+                        add("hostLastModifiedDate");
+                        add("businessUnit");
+                        add("rStatus");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "lotTransactions":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("hostLastImportDate");
+                        add("hostLastModifiedDate");
+                        add("businessUnit");
+                        add("rStatus");
+                        add("errorCode");
+                        add("errorMsg");
+                        add("transType");
+                    }
+                };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1183,6 +1232,12 @@ public class InterfaceService {
                     List<StgItemMaster> stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgItemMasterData(stgItemMasterData);
                     break;
+                case "Inventory":
+                    List<StgSnTransactions> stgSnTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnTransactions.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<StgLotTransactions> stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgLotTransactions.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgSnTransactionsData(stgSnTransactionsData);
+                    gridResults.setStgLotTransactionsData(stgLotTransactionsData);
+                    break;
                 case "POLine":
                     List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgPoLineItemData(stgPoLineItemData);
@@ -1263,6 +1318,10 @@ public class InterfaceService {
                     break;
                 case "ItemMaster":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
+                    break;
+                case "Inventory":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgLotTransactionsData());
                     break;
                 case "POLine":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemData());
