@@ -1,4 +1,4 @@
-// LINT_TAG 3F50A3B8C7CBF58F218A99FEB20E69D3BA1AF857AC9AAF073AD714E7EBD0219A
+// LINT_TAG 9CD7BE2523E923AFF166ABF380039E79BAF4D849C7BBBAF45F125298D2ACBAD0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2735,7 +2735,9 @@ class IpInspectInspectController extends IpInspectController {
                         if (this.isInAutoAcceptMode) {
                             this.ipInspectInspectionGridData[index].machineDataChanged = true;
                         }
-                        this.domain.setFlagChange(true);
+                        if (!this.isInPollingMode) {
+                            this.domain.setFlagChange(true);
+                        }
                     }
                     if (this.isInPollingMode) {
                         this.$timeout(() => {
@@ -2763,6 +2765,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     acceptPolingValueForMachineFunction() {
+        this.domain.setFlagChange(true);
         this.isInPollingMode = false;
     }
 }
