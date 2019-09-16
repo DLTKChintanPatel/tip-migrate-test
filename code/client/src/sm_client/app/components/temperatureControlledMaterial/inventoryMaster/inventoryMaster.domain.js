@@ -13,6 +13,7 @@ class InventoryMasterDomain {
         // General
         this.recordEdited = false;
         this.newRecord = false;
+        this.copyRecordWIP = false;
         this.isScreenReadOnly = false;
         this.pwAdmin = {};
         this.imSetup = {};
@@ -59,6 +60,7 @@ class InventoryMasterDomain {
 
     cancelChanges() {
         this.recordEdited = false;
+        this.copyRecordWIP = false;
         this.clearIdentificationTab();
     }
 
