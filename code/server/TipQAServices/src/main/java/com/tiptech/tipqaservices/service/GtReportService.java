@@ -1,4 +1,4 @@
-// LINT_TAG 4D03F0EA04B89EF86680999E963AA965847ECFD1A7E4F2B6AF56B235071DB44
+// LINT_TAG 1FA84448717370D7AAAE26071199EDBD9FF20422749D2FE0895FC138B57E8080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -375,6 +376,32 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, gtCalRecord.getToolNum() + "_" + "GT Label.pdf");
 
+        return response;
+    }
+    
+    public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        response = this.fillTransactionOutPdf(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request) throws JRException {
+
+        Map parameters = new HashMap();
+        parameters.put("toolNum", request.getToolNum());
+        parameters.put("locationCode", request.getLocationCode());
+        parameters.put("calDueDate", request.getCalDueDate());
+        
+        JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, request.getToolNum() + "_" + "transactionOut.pdf");
+        
         return response;
     }
 }

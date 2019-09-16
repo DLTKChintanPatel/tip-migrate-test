@@ -1,10 +1,12 @@
-// LINT_TAG A495B32529591CE26542289F78046EFFC5E9D01B4A49F55A16712A95418B1E57
+// LINT_TAG 990E0ED7273FF8F9935B13AAE74EE90528E5DC76322F71CB5B4565DC6DF561AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
 
 /**
  *
@@ -14,6 +16,24 @@ public class GtTransactionOutCvsDTO {
     private String toolNum;
     private String lastCalDate;
     private String calDueDate;
+    private String locationCode;
+    private List<GtTransactionOutCvsListDTO> cvsList;
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public List<GtTransactionOutCvsListDTO> getCvsList() {
+        return cvsList;
+    }
+
+    public void setCvsList(List<GtTransactionOutCvsListDTO> cvsList) {
+        this.cvsList = cvsList;
+    }
 
     public String getToolNum() {
         return toolNum;
