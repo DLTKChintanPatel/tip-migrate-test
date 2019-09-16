@@ -1,4 +1,4 @@
-// LINT_TAG 3FA0F97B5382F4B2DCF043239D7CCA3353BCEE3E1CD6A5A524B9A279101363A6
+// LINT_TAG 762BB0D723E31A03544C10D1CA1F8F7441D93863F4C7EBCDC9292683944AA253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResp
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
@@ -936,6 +937,21 @@ public class ShopFloorController {
             }
         } catch (Throwable e) {
             response = new TimeLapseWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sfe/outboundRecordCreationNonTcm", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO outboundRecordCreationNonTcm(@RequestBody OutboundRecordCreationNonTcmReqDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.outboundRecordCreationNonTcm(request);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
