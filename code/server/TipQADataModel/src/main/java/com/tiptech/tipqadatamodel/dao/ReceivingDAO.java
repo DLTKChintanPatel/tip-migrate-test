@@ -1,4 +1,4 @@
-// LINT_TAG ADFD6D516881AD400137F1D7D1EB6B3947C033A64E5D46DA880ECD634AAE463D
+// LINT_TAG 1FED0A54FD3E630F7FC6FB7215AD07C6790000A1DBF999ADD597AAF39C67DCB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -911,7 +911,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP, \n");
         sql.append("  RI_CRITERIA.SPC_CRIT_SN, \n");
         sql.append("  RI_COMM_CRIT_HIST.SPC_CRIT_SN AS SPC_CRIT_SN2, ");
-        sql.append("  RI_NUM_RESULT.NUM_RESULT_SN \n");
+        sql.append("  RI_NUM_RESULT.NUM_RESULT_SN, \n");   // 75
+        sql.append("  RI_CRITERIA.MACHINE_CAPABLE, \n");
+        sql.append("  RI_CRITERIA.MACHINE_DATA_RETRIEVAL_METHOD, \n");
+        sql.append("  RI_CRITERIA.MACHINE_DATA_DEVICE_ID, \n");
+        sql.append("  RI_COMM_CRIT_HIST.MACHINE_CAPABLE AS MACHINE_CAPABLE2, \n"); // 79
+        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_RETRIEVAL_METHOD AS MACHINE_DATA_RETRIEVAL_METHOD2, \n");
+        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_DEVICE_ID AS MACHINE_DATA_DEVICE_ID2 \n");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
@@ -1049,6 +1055,9 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setToleranceType((String)item[70]);
                 dto.setSpcCritSn(!isNull(item[73]) ? Long.valueOf(((Number)item[73]).toString()) : null);
+                dto.setMachineCapable((String)item[76]);
+                dto.setMachineDataRetrievalMethod((String)item[77]);
+                dto.setMachineDataDeviceId((String)item[78]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1077,6 +1086,9 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setToleranceType((String)item[71]);
                 dto.setSpcCritSn(!isNull(item[74]) ? Long.valueOf(((Number)item[74]).toString()) : null);
+                dto.setMachineCapable((String)item[79]);
+                dto.setMachineDataRetrievalMethod((String)item[80]);
+                dto.setMachineDataDeviceId((String)item[81]);
             }
 
             response.add(dto);
