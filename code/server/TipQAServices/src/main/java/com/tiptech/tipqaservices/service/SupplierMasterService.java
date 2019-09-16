@@ -1,4 +1,4 @@
-// LINT_TAG 207F7BA0E8337C40320847DC8D038281DB59255131C9C59CEA3477EFA30D604F
+// LINT_TAG CA74DD9A5BA8BADB29499D766BCB04126796D3943C22C2FA8B54C83CF12DADC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1250,8 +1250,10 @@ public class SupplierMasterService {
 
         //Update status in G_VENDOR
         GVendor vendor = gVendorDAO.getGVendor( req.getSupplierNumber(), req.getBusinessUnit() );
-        vendor.setVStatus( supplierStatus.getNewStatus() );
-        gVendorDAO.updateSmRecord( vendor );
+        if( !req.isManageSupplierBySiteCode()) {
+            vendor.setVStatus( supplierStatus.getNewStatus() );
+            gVendorDAO.updateSmRecord( vendor );
+        }
         
 
         //Create outbound record
