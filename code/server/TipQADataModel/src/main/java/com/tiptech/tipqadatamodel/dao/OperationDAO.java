@@ -1,4 +1,4 @@
-// LINT_TAG 6A931EB57563847D48F82D4EDF3C126A9EAE6BAAF28A3A7D09A715F729C27845
+// LINT_TAG 6C26F96BC438DCCE0D5FC7594DB64D28D96C7D51875DD3488AC2824A900BB8E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -561,7 +561,8 @@ public class OperationDAO extends BaseDAO {
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION "
                 + " AND (A.PLAN_NUMBER = C.PLAN_NUMBER OR "
                 +" (A.PLAN_NUMBER IS NULL AND C.PLAN_NUMBER IS NULL))"
-                + " AND A.PLAN_REVISION = C.PLAN_REVISION "
+                + " AND (A.PLAN_REVISION = C.PLAN_REVISION OR "
+                +" (A.PLAN_REVISION IS NULL AND C.PLAN_REVISION IS NULL))"
                 + " AND A.BUSINESS_UNIT IN (:businessUnitList)");
         
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
