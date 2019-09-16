@@ -1,4 +1,4 @@
-// LINT_TAG 25695C7BC26A7F3901B8437934F2ED7DE2A67CD601005D62067E3628A2150AB0
+// LINT_TAG EA8B26A238B3B5DB5A9B777AA67A5C5A34F536735AAED01518C284B845840385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,26 +58,6 @@ public class TcmInventory extends DomainBase {
     private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
     private Long transactionSn;
-    private String workOrder;
-    private String containerOpened;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateContainerOpened;    
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date shelfLifeWipExpirationDate;
-    private String partNumber;
-    private String partBuyer;
-    private String partPlanner;
-    private Long roomLifeMinutes;
-    private Long requalificationLimit;
-    private String mslLevel;
-    private String msdsNumber;
-    private Long shelfLifeDaysWip;
-    private Long shelfLifeWarningDays;
-    private Long roomLifeWarningMinutes;
-    private Long coolerLifeMinutes;
-    private Long coolerLifeWarningMinutes;
     
     public TcmInventory() {
     }
@@ -333,133 +313,5 @@ public class TcmInventory extends DomainBase {
 
     public void setTransactionSn(Long transactionSn) {
         this.transactionSn = transactionSn;
-    }
-
-    public String getWorkOrder() {
-        return workOrder;
-    }
-
-    public void setWorkOrder(String workOrder) {
-        this.workOrder = workOrder;
-    }
-
-    public String getContainerOpened() {
-        return containerOpened;
-    }
-
-    public void setContainerOpened(String containerOpened) {
-        this.containerOpened = containerOpened;
-    }
-
-    public Date getDateContainerOpened() {
-        return dateContainerOpened;
-    }
-
-    public void setDateContainerOpened(Date dateContainerOpened) {
-        this.dateContainerOpened = dateContainerOpened;
-    }
-
-    public Date getShelfLifeWipExpirationDate() {
-        return shelfLifeWipExpirationDate;
-    }
-
-    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
-        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
-    }
-
-    public String getPartNumber() {
-        return partNumber;
-    }
-
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
-    }
-
-    public String getPartBuyer() {
-        return partBuyer;
-    }
-
-    public void setPartBuyer(String partBuyer) {
-        this.partBuyer = partBuyer;
-    }
-
-    public String getPartPlanner() {
-        return partPlanner;
-    }
-
-    public void setPartPlanner(String partPlanner) {
-        this.partPlanner = partPlanner;
-    }
-
-    public Long getRoomLifeMinutes() {
-        return roomLifeMinutes;
-    }
-
-    public void setRoomLifeMinutes(Long roomLifeMinutes) {
-        this.roomLifeMinutes = roomLifeMinutes;
-    }
-
-    public Long getRequalificationLimit() {
-        return requalificationLimit;
-    }
-
-    public void setRequalificationLimit(Long requalificationLimit) {
-        this.requalificationLimit = requalificationLimit;
-    }
-
-    public String getMslLevel() {
-        return mslLevel;
-    }
-
-    public void setMslLevel(String mslLevel) {
-        this.mslLevel = mslLevel;
-    }
-
-    public String getMsdsNumber() {
-        return msdsNumber;
-    }
-
-    public void setMsdsNumber(String msdsNumber) {
-        this.msdsNumber = msdsNumber;
-    }
-
-    public Long getShelfLifeDaysWip() {
-        return shelfLifeDaysWip;
-    }
-
-    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
-        this.shelfLifeDaysWip = shelfLifeDaysWip;
-    }
-
-    public Long getShelfLifeWarningDays() {
-        return shelfLifeWarningDays;
-    }
-
-    public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
-        this.shelfLifeWarningDays = shelfLifeWarningDays;
-    }
-
-    public Long getRoomLifeWarningMinutes() {
-        return roomLifeWarningMinutes;
-    }
-
-    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
-        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
-    }
-
-    public Long getCoolerLifeMinutes() {
-        return coolerLifeMinutes;
-    }
-
-    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
-        this.coolerLifeMinutes = coolerLifeMinutes;
-    }
-
-    public Long getCoolerLifeWarningMinutes() {
-        return coolerLifeWarningMinutes;
-    }
-
-    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
-        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }

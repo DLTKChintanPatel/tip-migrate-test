@@ -1,4 +1,4 @@
-// LINT_TAG 9D5613AA3A3F0943745571851165036ED9EA0C84CEBD41A13E01377933601D62
+// LINT_TAG 49A427E846C9F833B761322E8A7288FC701BFDA91C6F0B76EAE17F3DAF077356
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,11 +74,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Long attachmentGrp;
     private String cureType;
     private String statusType;
-    private long shelfLifeDaysWip;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date shelfLifeWipExpirationDate;
-    
+
 
     public TCMInventoryRecordDTO() {
     }
@@ -141,8 +137,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.shelfLifeWarningDays = element[i] == null ? 0 : ((Number) element[i]).longValue();
         i++;
         this.receivedBy = (String) element[i++];
-        this.dateRevised = (Date) element[i++];
-        this.shelfLifeWipExpirationDate = (Date) element[i++];
+        this.dateRevised = (Date) element[i];
     }
     
     public String getInventoryItemNumber() {
@@ -487,22 +482,6 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setStatusType(String statusType) {
         this.statusType = statusType;
-    }
-
-    public long getShelfLifeDaysWip() {
-        return shelfLifeDaysWip;
-    }
-
-    public void setShelfLifeDaysWip(long shelfLifeDaysWip) {
-        this.shelfLifeDaysWip = shelfLifeDaysWip;
-    }
-
-    public Date getShelfLifeWipExpirationDate() {
-        return shelfLifeWipExpirationDate;
-    }
-
-    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
-        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
     
 }
