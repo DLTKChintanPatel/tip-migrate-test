@@ -466,7 +466,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("WHERE 1=1 ");
 
             if (!agentOptions.organizationID.isEmpty()) {
-                sql.append("AND WAREHOUSE IN (:warehouseFilters) ");
+                sql.append(" AND WAREHOUSE IN :warehouseFilters ");
             }
 
 
@@ -479,7 +479,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
+            //List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -493,7 +493,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
-                        query.setParameterList("warehouseFilters", warehouseFilters);
+                        query.setParameterList("warehouseFilters", organizationID.split(";"));
                     }
 
                     if (!isNull(lastRan)) {
