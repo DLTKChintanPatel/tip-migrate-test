@@ -1,4 +1,4 @@
-// LINT_TAG 11DB803C9BF167DA142D65D542F9ABA3207A1F926619DD16E7043C54C38D0D1A
+// LINT_TAG B985D14D914FF3CF82DE1AF01C88CD2448F98E36C79B3CEA32EE3D72BFBBBBB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -65,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -258,7 +260,10 @@ public class LookupService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
-
+    
+    @Autowired
+    BusinessUnitDAO businessUnitDAO;
+    
     @Autowired
     private GVendorDAO gVendorDAO;
 
@@ -487,8 +492,21 @@ public class LookupService {
 
     public FindSupplierResponseDTO findSupplierList(FindSupplierRequestDTO request) {
         FindSupplierResponseDTO response = new FindSupplierResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<Object[]> supplierDataList = gVendorDAO.findSuppliers(request, buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(gBusinessUnit == null) {
+            throw new IllegalArgumentException("The provided business unit : "+request.getBusinessUnit() +" does not exist in the system and is invalid.");
+        }
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        buList.add(gBusinessUnit.getParentBu());
+        
+        List<Object[]> supplierDataList = null;
+        if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+            supplierDataList = gVendorDAO.findSiteManagedSuppliers(request, buList);
+        } else {
+            supplierDataList = gVendorDAO.findSuppliers(request, buList);
+        }
+        
         List<FindSupplierRecordDataDTO> supplierList = new ArrayList<>();
         for (Object[] temp : supplierDataList) {
             FindSupplierRecordDataDTO supplierRecordData = new FindSupplierRecordDataDTO();
