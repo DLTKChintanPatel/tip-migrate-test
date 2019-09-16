@@ -37,6 +37,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
+        this.domain.employeeCheckedOutTempList = [];
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
@@ -186,6 +187,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     // }
 
     togglePrintOutLabels() {
+        this.domain.employeeCheckedOutTempList = this.domain.originalTreeListData.concat(this.domain.employeeCheckedOutList);
         this.printSelection = "A";
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1(this);
