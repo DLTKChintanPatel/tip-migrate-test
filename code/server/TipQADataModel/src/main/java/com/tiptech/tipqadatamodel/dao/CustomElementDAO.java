@@ -1,4 +1,4 @@
-// LINT_TAG B36F7962E5632FBF8F7305CC5148D90DBD8B122C8611526AE190FBC9AC3C487B
+// LINT_TAG 9F418635828498B5B6D427FCBD93118D421276F489BB330F48E2CCED5DDB22AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -816,14 +816,15 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> findCustomElements(
             String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
+            String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery) {
         Session session = sessionFactory.getCurrentSession();
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, dataCaptureLevel);
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, dataCaptureLevel, isFromDataSegmentQuery);
     }
     
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -832,6 +833,7 @@ public class CustomElementDAO extends BaseDAO {
                     "    MAX(REVISION) REVISION\n" +
                     "  FROM G_UI_ELEMENTS\n" +
                     "  WHERE 1=1 \n");
+        
         if( !StringHelper.isNullorEmpty(appliesToOperation) ) {
             sql.append( " AND APPLIES_TO_OPERATION = :appliesToOperation \n");
         }
@@ -874,6 +876,7 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(elementType)){            
             sql.append(" AND ELEMENT_TYPE = :elementType \n");
         }
+        
         sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
         sql.append(" GROUP BY ELEMENT_ID\n");
                     
@@ -881,7 +884,14 @@ public class CustomElementDAO extends BaseDAO {
                     "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
                     "   AND A.REVISION = B.REVISION "+
                     "   AND A.R_STATUS = 'A' ");
-            
+        if(isFromDataSegmentQuery){
+                     sql.append(" WHERE A.G_UI_ELEMENTS_PK Not IN(\n" +
+                    "SELECT G_UI_ELEMENTS_PK\n" +
+                    "FROM t_gdots_sql.dbo.G_UI_ELEMENTS\n" +
+                    "WHERE ELEMENT_TYPE = 'customDataCalculation' AND APPLIES_TO_OPERATION = 'F'\n" +
+                    "\n" +
+                    ")\n");
+        }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElements.class);
@@ -923,6 +933,7 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
         }
         List<GUiElements> result = query.list();
+
         return result;
     }
     
