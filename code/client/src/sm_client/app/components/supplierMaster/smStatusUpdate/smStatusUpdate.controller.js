@@ -1,22 +1,21 @@
-// LINT_TAG E2ABDF78594F09CA87733BC100E24D705A18609B535C9F6084C6C8A52E74A073
+// LINT_TAG 63D87610F45DE38CB7FE2829D95C8EFC9796A0B5A37632555FD0B8B774B400B8
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridAddRow, gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
-
+import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SmStatusUpdateController extends SupplierMasterController {
     constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-        
+
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
         this.smStatusUpdateService = smStatusUpdateService;
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
         this.smSupplierStatusGridGenericName = this.enums.SUPPLIER_STATUS_GRID_GENERIC_NAME;
         this.statusCodes = [];
-        this.smSupplierStatusGridData = []
+        this.smSupplierStatusGridData = [];
         this.$scope = $scope;
         this.$compile = $compile;
         if (this.vari) {
@@ -32,7 +31,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });  
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -42,15 +41,15 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
         this.loadStatusCodeList();
 
-        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();   
-        if(this.suppliermasterSelectedRow){
-            this.loadSupplierStatus();            
-        } 
-        this.applyMenuItemAccess(); 
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
+        if (this.suppliermasterSelectedRow) {
+            this.loadSupplierStatus();
+        }
+        this.applyMenuItemAccess();
 
         let self = this;
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
-            self.suppliermasterSelectedRow = self.domain.getCurrentSupplier();   
+        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
+            self.suppliermasterSelectedRow = self.domain.getCurrentSupplier();
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
@@ -64,11 +63,11 @@ class SmStatusUpdateController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            if(self.suppliermasterSelectedRow){
-                self.loadSupplierStatus();                
+            if (self.suppliermasterSelectedRow) {
+                self.loadSupplierStatus();
             }
             self.applyMenuItemAccess();
         });
@@ -80,105 +79,104 @@ class SmStatusUpdateController extends SupplierMasterController {
         $scope.$on('SR_RECORD_CANCEL', function () {
             $log.info("cancel");
         });
-            
     }
-    
-    getListGridConfig(){
+
+    getListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
-        }
+        };
         let superCustomizeColumns = gridConfig['customizeColumns'];
-        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly ) => {
+        gridConfig['customizeColumns'] = ( columns, refreshColumnOnly ) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
-                $.each(columns, function (index, col) {
-                    if (col.dataField === 'supplierStatus') {
-                        col.lookup = {
-                            dataSource: function (options) {
-                                var dataSourceConfiguration = {
-                                    store: self.statusCodes
-                                };
-                                return dataSourceConfiguration;
-                            },
-                            valueExpr: 'supplierStatus',
-                            displayExpr: 'supplierStatus'
-                        }
-                    }
-                });
-        }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'supplierStatus') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.statusCodes
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'supplierStatus',
+                        "displayExpr": 'supplierStatus'
+                    };
+                }
+            });
+        };
         gridConfig['onEditorPreparing'] = (e) => {
-            $log.info('onEditorPreparing', e);            
-            if(e.parentType == "dataRow"){
+            $log.info('onEditorPreparing', e);
+            if (e.parentType == "dataRow") {
                 e.editorOptions.disabled = !e.row.inserted;
             }
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     self.onStatusCodeChange(args.value);
-                }
+                };
             }
-        }
+        };
         gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart', e);  
+            $log.info('onEditingStart', e);
             let currentRow = gridGetRowIndexByKey(this.smSupplierStatusGridContainer, e.key);
-            if(this.selectedRowIndex !== currentRow){
+            if (this.selectedRowIndex !== currentRow) {
                 gridSelectRows(this.smSupplierStatusGridContainer, e.key, false);
             }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         gridConfig['onRowRemoved'] = (e) => {
-            $log.info('onRowRemoved', e);    
+            $log.info('onRowRemoved', e);
             gridSaveEditData(this.smSupplierStatusGridContainer);
-            this.saveSupplierStatus(true);        
-        }
+            this.saveSupplierStatus(true);
+        };
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-            e.data.loginid = this.userData.loginId;                
+            e.data.loginid = this.userData.loginId;
             e.data.businessUnit = this.userData.businessUnit;
             e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
-            e.data.CDatetime = this.dateToFrmtDate(new Date());  
-        }
+            e.data.CDatetime = this.dateToFrmtDate(new Date());
+        };
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            let defer = $.Deferred();            
+            let defer = $.Deferred();
             this.validateNewStatus(e.data, defer);
             e.cancel = defer.promise();
-        }
+        };
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.saveSupplierStatus(e.data);
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smSupplierStatusGridContainer, this.smSupplierStatusGridGenericName);                                                    
+        };
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smSupplierStatusGridContainer, this.smSupplierStatusGridGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smSupplierStatusGridContainer, this.smSupplierStatusGridGenericName, this.gridConfigList, this.vari[0]);
 
-        return gridConfig;   
+        return gridConfig;
     }
 
     loadSupplierStatus() {
         let request = {
-            loginId : this.userData.loginId,
-            supplierNumber : this.suppliermasterSelectedRow.supplier,
-            siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
-            businessUnit : this.domain.supplierBusinessUnit,
-            masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
-        }
+            "loginId":                     this.userData.loginId,
+            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
+            "siteCode":                    this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+            "businessUnit":                this.domain.supplierBusinessUnit,
+            "masterBusinessUnit":          this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
+        };
         // TODO wrong manageSupplierBySiteCode, should be from supplierBusinessUnit, not user
         this.smStatusUpdateService.loadSupplierStatus(request)
             .then(data => {
@@ -189,70 +187,70 @@ class SmStatusUpdateController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    this.$state.go('error', { data:  this.warningMessage });                    
+                    this.$state.go('error', { "data": this.warningMessage });
                 } else {
                     this.smSupplierStatusGridData = data.supplierStatusList;
                 }
             });
     }
 
-    loadStatusCodeList(){
+    loadStatusCodeList() {
         let params = {
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit,
-            statusCodeType : 'SUPPLIER'
-        }
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "statusCodeType": 'SUPPLIER'
+        };
         this.smStatusUpdateService.getSupplierStatusList(params)
             .then(data => {
                 $log.info('Received: ', data);
                 this.statusCodes = data.supplierStatusCodes;
-        });
+            });
     }
 
     saveSupplierStatus(rowData) {
-        $log.info("rowData: " + rowData)
-        if(rowData){
+        $log.info("rowData: " + rowData);
+        if (rowData) {
             rowData.VNumber = this.suppliermasterSelectedRow.supplier;
             rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
-        }
-        let request = {
-            loginId : this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            masterBusinessUnit: this.userData.masterBusinessUnit,
-            supplierNumber: this.suppliermasterSelectedRow.supplier, 
-            siteCode: this.suppliermasterSelectedRow.siteCode, 
-            manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode === 'T'? true:false, 
-            defaultBusinessUnitSiteCode: this.userData.businessUnitObj.defaultSiteCode,
-            supplierStatus: rowData
-        }
-        return this.smStatusUpdateService.saveSupplierStatus(request, true)
-            .then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+            let request = {
+                "loginId":                     this.userData.loginId,
+                "businessUnit":                this.userData.businessUnit,
+                "masterBusinessUnit":          this.userData.masterBusinessUnit,
+                "supplierNumber":              this.suppliermasterSelectedRow.supplier,
+                "siteCode":                    this.suppliermasterSelectedRow.siteCode,
+                "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+                "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
+                "supplierStatus":              rowData
+            };
+            return this.smStatusUpdateService.saveSupplierStatus(request, true)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                        if (data.messageType == 'INFO') {
+                            this.smSupplierStatusGridData = data.supplierSupplierStatus;
+                            this.domain.dataEdited = false;
+                        }
                     } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element('#warningMess').modal('show');
-                    if (data.messageType == 'INFO'){
-                        this.smSupplierStatusGridData = data.supplierSupplierStatus;
+                        //this.loadStatusCodeList();
                         this.domain.dataEdited = false;
                     }
-                }else{
-                    this.loadStatusCodeList();
-                    this.domain.dataEdited = false;
-                }
-        });
+                });
+        }
     }
 
     clickAdd() {
         $log.info('clickAdd');
-        
+
         gridAddRow(this.smSupplierStatusGridContainer);
+        this.domain.dataEdited = true;
         //this.smPartStatusGridConfig.gridAddRow(this.smPartStatusGridContainer);
-        
     }
 
     getSelectedRow() {
@@ -260,17 +258,17 @@ class SmStatusUpdateController extends SupplierMasterController {
         return rows[0];
     }
 
-    onStatusCodeChange(val){
+    onStatusCodeChange(val) {
         var dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
         let self = this;
-        for (var i = 0; i < self.statusCodes.length; i++) { 
+        for (var i = 0; i < self.statusCodes.length; i++) {
             var statusCodeDetails = self.statusCodes[i];
             if (statusCodeDetails.supplierStatus !== val) {
                 continue;
             }
             dataGrid.cellValue(0, "supplierStatus", statusCodeDetails.supplierStatus);
             dataGrid.cellValue(0, "newStatus", statusCodeDetails.statusCode);
-            dataGrid.cellValue(0, "statusDescription", statusCodeDetails.statusDesc); 
+            dataGrid.cellValue(0, "statusDescription", statusCodeDetails.statusDesc);
             break;
         }
     }
@@ -278,7 +276,7 @@ class SmStatusUpdateController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -289,20 +287,20 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.gridCanEdit = false;
     }
 
-    validateNewStatus(rowData, defer){
+    validateNewStatus(rowData, defer) {
         this.warningMessage = '';
-        if(!rowData.supplierStatus){
+        if (!rowData.supplierStatus) {
             this.warningMessage = this.vari[0].SUPPLIER_STATUS_BLANK_WARN;
         }
-        if(!rowData.creason){
+        if (!rowData.creason) {
             this.warningMessage = this.vari[0].REASON_STATUS_CHANGED_BLANK_WARN;
         }
-        if(this.warningMessage){
-            defer.reject(this.warningMessage);            
-        }else{
+        if (this.warningMessage) {
+            defer.reject(this.warningMessage);
+        } else {
             defer.resolve();
         }
-        
+
         // return this.warningMessage? false : true;
     }
 
@@ -314,7 +312,7 @@ class SmStatusUpdateController extends SupplierMasterController {
                 this.viewInfoDrilldown(data.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
-    }      
+    }
 }
 
 export default SmStatusUpdateController;
