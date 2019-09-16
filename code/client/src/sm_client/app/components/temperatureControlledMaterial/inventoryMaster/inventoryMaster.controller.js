@@ -412,6 +412,10 @@ class InventoryMasterController extends ComponentController {
         return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
+    disableCopyRecordBtn() {
+        return this.$state.current.name != "app.inventorymaster.inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
+    }
+
     saveChanges() {
         this.$scope.$broadcast('SAVE_CHANGES');
     }
@@ -423,6 +427,7 @@ class InventoryMasterController extends ComponentController {
 
     clearFlags() {
         this.domain.recordEdited = false;
+        this.domain.copyRecordWIP = false;
         this.domain.newRecord = false;
     }
 
@@ -626,6 +631,22 @@ class InventoryMasterController extends ComponentController {
         }
         this.domain.createMapSource();
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
+    }
+
+    // Copy Record Code
+    copyRecordBtnClicked() {
+        let warningMessage = this.vari[0].COPY_CURRENT_RECORD_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.startCopyRecord();
+                }
+            });
+    }
+
+    startCopyRecord() {
+        this.domain.copyRecordWIP = true;
+        this.createIm();
     }
 }
 

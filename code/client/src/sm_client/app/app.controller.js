@@ -2640,7 +2640,7 @@ class AppController extends ComponentController {
                                 "li":   [
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMJobCode575'),
-                                        "name":       lang.JOB_TYPE,
+                                        "name":       lang.JOB_CODE,
                                         "url":        "app.trainingmanagement.tmjobtype.tmjobtypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
                                     },
@@ -3525,7 +3525,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMJobCode575'),
-                                        "name":       lang.JOB_TYPE,
+                                        "name":       lang.JOB_CODE,
                                         "url":        "app.trainingmanagement.tmjobtype.tmjobtypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
                                     },
