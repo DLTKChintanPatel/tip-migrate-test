@@ -1,4 +1,4 @@
-// LINT_TAG 3C3DAF5AC97357004E0AF43494EE9D53FA6BDF40A16B8AD081F0F2489B18E005
+// LINT_TAG 90EFE62770D65C4360D53151860E3B092A1EAF4FC8B525B5635D1AB8A459AFA2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -218,8 +218,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                         this.loadUILayout();
-                        this.loadPieceLevelDataCaptureGrid();
                     }
+                    this.loadPieceLevelDataCaptureGrid();
                     this.applyUserAccess();
                     let self = this;
                     setTimeout(function () {
