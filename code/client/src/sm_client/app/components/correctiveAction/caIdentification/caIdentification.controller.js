@@ -1,4 +1,4 @@
-// LINT_TAG 2C817DA5BB67A5B3064A7CEE32C5437DAFA1E51928F83705755805B6B46054A9
+// LINT_TAG 726093A198BD7F8C05EA7421CF78B72D4F9CFF0A8C2C57FFD9BA418594A195F7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1559,7 +1559,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
                 coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
-
+                coRecordParams.modLinkNum = this.caRecord.modLinkNum;
                 if (cleanup) {
                     if (!coRecordParams.isCaCreating) {
                         super.saveAndCleanup(coRecordParams, cleanup);
@@ -3260,6 +3260,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     assignDatafromOtherModToCa() {
         this.caRecord = this.stateParams.caDataInfo.caRecordParams.correct;
+        this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
         this.caData.caResults = this.caRecord;
         this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
     }

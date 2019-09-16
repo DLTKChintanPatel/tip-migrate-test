@@ -1,4 +1,4 @@
-// LINT_TAG 9CFA05DDB80E60F47201A83C300C42D865FF0FC10791041F4438EEAF4941EFDB
+// LINT_TAG 60CB599B609A3CDB90885D89C5FCD0B1DF86C8E3D6275C2F3FFC9B8A55C263E3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -302,7 +302,13 @@ class SmStatusUpdateController extends SupplierMasterController {
         if (this.warningMessage) {
             defer.reject(this.warningMessage);
         } else {
-            defer.resolve();
+            // defer.resolve();
+            // If row data is valid we need to insert the record in first position of the grid. grid doesn't have any inbuild function to do that. In order to do that we need to cancel row insert if all data are valid and Insert the new row manually at 1st position and save it in database.
+            defer.reject();
+            let dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
+            dataGrid.cancelEditData();
+            this.smSupplierStatusGridData.unshift(rowData);
+            this.saveSupplierStatus(rowData);
         }
 
         // return this.warningMessage? false : true;

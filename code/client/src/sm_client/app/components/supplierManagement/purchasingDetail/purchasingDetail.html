@@ -10,7 +10,7 @@
     </ul>
 </div>
 <h4 class="header-contents">
-    <div style="display: inline-block;"><i class="fa fa-dollar"></i>{{vm.vari[0].PURCHASING_DETAIL}}</div>
+    <div style="display: inline-block;">{{vm.vari[0].PURCHASING_DETAIL}}</div>
     <div class="pull-right">
         <button class="btn" title="{{vm.vari[0].REACTIVATE}}" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-show="!vm.pdService.currentlyActive" ng-click="vm.reactivatePO()"><div class="fixed-length" style="width: 86px;">{{vm.vari[0].REACTIVATE}}</div></button>
         <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
