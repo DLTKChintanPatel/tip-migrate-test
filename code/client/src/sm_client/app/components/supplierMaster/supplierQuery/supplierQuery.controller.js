@@ -1,4 +1,4 @@
-// LINT_TAG 4495373D59B117C4B1ADE6FB365B7A770D28A58C5FCA205269521C737FB0F6DB
+// LINT_TAG 7EA3685E71BD536150027DB3E4D6835E8567F28B3F1A710EDEB9D9C10E05B747
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -130,7 +130,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
 
-            if ( keys.length == 0 && self.domain.currentRecordIndex != null) {
+            if ( keys.length == 0 && self.smListGridData && self.domain.currentRecordIndex != null) {
                 self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
                 if (self.smRowData) {
                     self.domain.setSmRecord(self.smRowData);
