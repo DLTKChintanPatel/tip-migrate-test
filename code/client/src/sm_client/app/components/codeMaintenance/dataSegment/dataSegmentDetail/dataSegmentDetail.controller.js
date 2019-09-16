@@ -1,4 +1,4 @@
-// LINT_TAG DAA0DBA73CBBAE3843106F548141D7575C826DE5FA3D85AE34155CEF6DBB1953
+// LINT_TAG D75F3070D49B35CFEA7B1D4B2718D2D70AFA30404B133832E8846A85A9BC12FF
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -225,6 +225,16 @@ class DataSegmentDetailController extends DataSegmentController {
             this.customDataCaptureView = [];
             this.previewElement = angular.copy(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
+
+            if (this.selectedElementType.id == "customDataCalculation") {
+                this.isCustomDataCalculation = true;
+            } else {
+                this.isCustomDataCalculation = false;
+            }
+
+            if (this.newRecord == true) {
+                this.initializeAppliesTo();
+            }
             this.previewElement.isReadOnly = true;
             this.previewElement.isVisible = true;
             this.previewElement.canDelete = false;
@@ -274,6 +284,24 @@ class DataSegmentDetailController extends DataSegmentController {
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
         this.dataModified();
+        this.initializeAppliesTo();
+    }
+
+    initializeAppliesTo() {
+        if (this.selectedElementType.id == "customDataCalculation") {
+            this.segmentRecord.appliesToOperation = true;
+        } else {
+            this.segmentRecord.appliesToOperation = false;
+            this.segmentRecord.appliesToAM = false;
+            this.segmentRecord.appliesToDM = false;
+            this.segmentRecord.appliesToGT = false;
+            this.segmentRecord.appliesToSN = false;
+            this.segmentRecord.appliesToCA = false;
+            this.segmentRecord.appliesToNC = false;
+            this.segmentRecord.appliesToCH = false;
+            this.segmentRecord.appliesToRI = false;
+            this.segmentRecord.appliesToIP = false;
+        }
     }
 
     dataModified() {
@@ -854,10 +882,11 @@ class DataSegmentDetailController extends DataSegmentController {
 
     loadTimeLapseEventListGrid() {
         let params = {
-            "label":            "",
-            "elementType":      "",
-            "businessUnit":     this.userData.businessUnit,
-            "dataCaptureLevel": ""
+            "label":                  "",
+            "elementType":            "",
+            "businessUnit":           this.userData.businessUnit,
+            "dataCaptureLevel":       "",
+            "isFromDataSegmentQuery": true
         };
         return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
             if (data.message) {
