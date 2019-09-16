@@ -9086,3 +9086,7 @@ SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING = Setting this Plan to be Ready
 MACHINE_DATA_CAPTURE = Machine Data Capture
 ACCEPT = Accept
 REMOVE_ELEMENT = Remove Element
+
+TASK_NAME = Task Name
+TASK = Task
+PLANNING_GROUP = Planning Group

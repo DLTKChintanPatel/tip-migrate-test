@@ -1,4 +1,4 @@
-// LINT_TAG DB2D145D86FD2F852D9244893DE55F8DB5E5AE10D583EF9B643C7DC6D4CECB2
+// LINT_TAG 153F049FD6E1F1BE54222421FE7D568D664599DE909FB5C090B40805AAC48443
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -666,7 +666,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             
             StringBuilder projectSql = new StringBuilder(1024);
             String contractViewName = "TIPQA_CONTRACT_V";
-            projectSql.append("select PROJECT from TIPQA_CONTRACT_V ");
+            projectSql.append("select PROJECT, PROJECT_DESC, TASK_NAME from TIPQA_CONTRACT_V ");
             projectSql.append("where PROJECT_ID = :projectId ");
             if (!agentOptions.organizationID.isEmpty()) {
                 projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
@@ -714,6 +714,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     
                     String project = null;
                     String contract = null;
+                    String projectDesc = null;
+                    String taskName = null;
                     
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
@@ -726,9 +728,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
                             
-                            project = (String) projectQuery.getSingleResult();
+                            List<Object[]> projectQueryResult = projectQuery.list();
+                            for (Object[] result : projectQueryResult)
+                            {
+                                project =  (String )result[0];
+                                projectDesc = (String) result[0];
+                                taskName = (String) result[0];
+                            }
+                            
                         } else {
                             project = null;
+                            projectDesc = null;
+                            taskName = null;
                         }
                         
                         if (project != null) {
@@ -754,6 +765,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
+                        stgWorkOrder.setProjectId((queryResult[9] != null)? ((BigDecimal)queryResult[9]).longValue(): null);
+                        stgWorkOrder.setTaskId((queryResult[10] != null)? ((BigDecimal)queryResult[10]).longValue(): null);
                         stgWorkOrder.setPartNumber((String) queryResult[11]);
                         stgWorkOrder.setPlanner((String) queryResult[12]);
                         stgWorkOrder.setPartRevision((String) queryResult[13]);
@@ -761,10 +774,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWorkOrderStatus((queryResult[15] != null)? queryResult[15].toString() : "REL");
                         stgWorkOrder.setAcctClassCode((String) queryResult[16]);
                         stgWorkOrder.setWarehouse((String) queryResult[17]);
+                        stgWorkOrder.setPlanningGroup((String) queryResult[18]);
                         stgWorkOrder.setCompletionSubinventory((String) queryResult[19]);
                         
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
+                        stgWorkOrder.setProjectDesc(projectDesc);
+                        stgWorkOrder.setTaskName(taskName);
                         
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
 
