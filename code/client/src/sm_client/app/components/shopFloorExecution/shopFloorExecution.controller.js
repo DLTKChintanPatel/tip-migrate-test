@@ -1,4 +1,4 @@
-// LINT_TAG 74797B8D8143AB10590A4DFE2CCD003F1BD6C6143C81E396E1D7D3728BADA60B
+// LINT_TAG BD3B134D50B0303EB6A445B881D06F43FA08F4AF3A4117D1FB2FAD9EF9CBC84C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4870,17 +4870,17 @@ class ShopFloorExecutionController extends ComponentController {
                     if (dataCollectionClicked) {
                         this.dataService.getCurrentDBTime().then(result => {
                             for ( let i = 0; i < data.materialAllocationList.length; i++ ) {
-                                if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
+                                if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
+                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
+                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].roomTemperatureExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
                                     warningMessage = warningMessage.replace("%1%", '(' + data.materialAllocationList[i].inventoryItemNumber + ')');
@@ -4943,13 +4943,14 @@ class ShopFloorExecutionController extends ComponentController {
                         if (materialRecord.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
                             let warningMessage = "";
                             let flag = false;
-                            if (new Date(curDate) > new Date(row.shelfLifeWipExpirationDate)) {
-                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                flag = true;
-                            } else if (new Date(curDate) > new Date(row.shelfLifeExpirationDate)) {
+
+                            if (!this.isNullOrEmpty(row.shelfLifeExpirationDate) && new Date(curDate) > new Date(row.shelfLifeExpirationDate)) {
                                 warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
-                            } else if (new Date(curDate) > new Date(row.roomTemperatureExpirationDate)) {
+                            } else if (!this.isNullOrEmpty(row.shelfLifeWipExpirationDate) && new Date(curDate) > new Date(row.shelfLifeWipExpirationDate)) {
+                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                flag = true;
+                            } else if (!this.isNullOrEmpty(row.roomTemperatureExpirationDate) && new Date(curDate) > new Date(row.roomTemperatureExpirationDate)) {
                                 warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
                             }
