@@ -1,4 +1,4 @@
-// LINT_TAG 3019EA41763749FC561AA5642CAD0806B3E7CDCA2C57F336D47FD5E451BB45C0
+// LINT_TAG 495823D47A2514A98B5F5F2AB4FBD2FC587A2052B3A6B05746D1C0D0237557E7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -90,10 +90,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.PRE_RELEASE_NUMBER, \n");
         sql.append("	TCM_INVENTORY.R_STATUS, \n");
         sql.append("	TCM_INVENTORY.BUSINESS_UNIT, \n");
-        sql.append("	G_ITEM_MASTER.PART_NUMBER, \n");
-        sql.append("	G_ITEM_MASTER.PART_BUYER, \n");
+        sql.append("	TCM_INVENTORY.PART_NUMBER, \n");
+        sql.append("	TCM_INVENTORY.PART_BUYER, \n");
         sql.append("	COALESCE(G_ITEM_MASTER.PART_DESC,G_ITEM_MASTER.PART_DESC2) as PART_DESC, \n");
-        sql.append("	G_ITEM_MASTER.PART_PLANNER, \n");
+        sql.append("	TCM_INVENTORY.PART_PLANNER, \n");
         sql.append("    TCM_INVENTORY.INSPECTED_BY, \n");
         sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, \n");
         sql.append("    RI_PO_LINE_ITEM.SUPPLIER, \n");
@@ -113,7 +113,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.ATTACHMENT_GRP, \n");
         sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE, \n");
-        sql.append("    TCM_INV_STAT.STATUS \n");
+        sql.append("    TCM_INV_STAT.STATUS, \n");
+        sql.append("    TCM_INVENTORY.MANUFACTURE_DATE, \n");
+        sql.append("    G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
+        sql.append("    G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -127,7 +130,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN RI_PO_LINE_ITEM ON TCM_INVENTORY.PO_NUMBER = RI_PO_LINE_ITEM.PO_NUMBER AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :buList ) AND TCM_INVENTORY.PO_RELEASE_NUM = RI_PO_LINE_ITEM.RELEASE_NUM AND TCM_INVENTORY.PO_LINE = RI_PO_LINE_ITEM.PO_LINE \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.G_ITEM_MASTER_PK = G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK \n");
         sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for(String join : qOptions.getJoins()) {
@@ -232,6 +235,11 @@ public class TcmInventoryDAO extends BaseDAO{
             }
             inventory.setCureType((String) item[41]);
             inventory.setStatusType((String) item[42]);
+            if(item[43] != null) {
+                inventory.setManufactureDate((Date) item[43]);
+            }
+            inventory.setRequireManufactureDate((String) item[44]);
+            
             results.add(inventory);
         }
         

@@ -1,4 +1,4 @@
-// LINT_TAG 37D479701000818F29F4284F8E94CB7D609AF5D4BF788B88127213AEF3011CF
+// LINT_TAG F0C426B73633808CA263A8F1B4BDD5B67260D97E6F53E02D711F7FA21AE41207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author rafiul
  */
-public class TCMInventoryListResponseDTO extends BaseDTO{
+public class TCMInventoryListResponseDTO extends BaseDTO {
     private List<TCMInventoryRecordDTO> inventoryRecords;
 
     public TCMInventoryListResponseDTO() {

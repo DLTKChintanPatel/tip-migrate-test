@@ -39,6 +39,33 @@
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3"/>
         </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50"/>
+        </property>
+        <property name="manufacturingPlanRequired" type="string">
+            <column name="MANUFACTURING_PLAN_REQUIRED" length="1"/>
+        </property>
+        <property name="traceByInventoryItemNumber" type="string">
+            <column name="TRACE_BY_INVENTORY_ITEM_NUMBER" length="1"/>
+        </property>
+        <property name="coolerLifeMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="coolerLifeWarningMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="tcmOverConsumptionVld" type="string">
+            <column name="TCM_OVER_CONSUMPTION_VLD" length="1"/>
+        </property>
+        <property name="sendBuyerMatOverConsNotif" type="string">
+            <column name="SEND_BUYER_MAT_OVER_CONS_NOTIF" length="1"/>
+        </property>
+        <property name="requireManufactureDate" type="string">
+            <column name="REQUIRE_MANUFACTURE_DATE" length="1"/>
+        </property>
+        <property name="warnDaysPastManufacture" type="java.lang.Long">
+            <column name="WARN_DAYS_PAST_MANUFACTURE" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>
 

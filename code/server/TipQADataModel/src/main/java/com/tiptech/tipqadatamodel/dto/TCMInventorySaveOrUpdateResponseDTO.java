@@ -1,4 +1,4 @@
-// LINT_TAG A8B6DB5660D71CEB70DCD501C7C2A1BC29CC6194047D9755A72D2D3EE4E62948
+// LINT_TAG A6E769E313A0E6E8FC665BD35BE0A0E0E139476247F0646B4785854DB6320DB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
  *
  * @author rafiul
  */
-public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO{
+public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
     private TcmInventory inventory;
 
     public TCMInventorySaveOrUpdateResponseDTO() {
