@@ -1,4 +1,4 @@
-// LINT_TAG 77E4FB5D3535AF109FFAC7F26BB3BB2B2E143F9E0F131408692C3D97F1CF03A2
+// LINT_TAG 6DBBD11058FD264A616FD10D27A4B2854E19E94AB03D9A05346B1A7D6F0EC445
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,15 @@ public class FindCustomElementsRequestDTO {
     private String appliesToDM;
     private String appliesToGT;
     private String dataCaptureLevel;
+    private boolean isFromDataSegmentQuery;
+
+    public boolean isIsFromDataSegmentQuery() {
+        return isFromDataSegmentQuery;
+    }
+
+    public void setIsFromDataSegmentQuery(boolean isFromDataSegmentQuery) {
+        this.isFromDataSegmentQuery = isFromDataSegmentQuery;
+    }
 
     public String getLabel() {
         return label;

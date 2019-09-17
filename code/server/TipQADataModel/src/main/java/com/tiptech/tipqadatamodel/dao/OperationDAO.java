@@ -1,4 +1,4 @@
-// LINT_TAG 6A931EB57563847D48F82D4EDF3C126A9EAE6BAAF28A3A7D09A715F729C27845
+// LINT_TAG 62B241F09B6345418BC017F5A93DE8475D6559CBFAA8BE14103D07560465EEE0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -561,7 +561,8 @@ public class OperationDAO extends BaseDAO {
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION "
                 + " AND (A.PLAN_NUMBER = C.PLAN_NUMBER OR "
                 +" (A.PLAN_NUMBER IS NULL AND C.PLAN_NUMBER IS NULL))"
-                + " AND A.PLAN_REVISION = C.PLAN_REVISION "
+                + " AND (A.PLAN_REVISION = C.PLAN_REVISION OR "
+                +" (A.PLAN_REVISION IS NULL AND C.PLAN_REVISION IS NULL))"
                 + " AND A.BUSINESS_UNIT IN (:businessUnitList)");
         
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
@@ -696,7 +697,7 @@ public class OperationDAO extends BaseDAO {
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "");
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "", false);
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();

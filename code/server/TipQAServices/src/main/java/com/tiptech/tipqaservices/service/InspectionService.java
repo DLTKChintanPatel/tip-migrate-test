@@ -1,4 +1,4 @@
-// LINT_TAG ADE8BA5222590EE48BDD6BB14236C723BD57F5BE646D2F133068E24192DC3D88
+// LINT_TAG 7602E5ABE0D0009DD16830F6BB3D807402B2961BD3417884682864A52A62E9DF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1895,6 +1895,9 @@ public class InspectionService {
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                    inspectionCriteriaDTO.setMachineCapable(ipCommCrit.getMachineCapable());
+                    inspectionCriteriaDTO.setMachineDataDeviceId(ipCommCrit.getMachineDataDeviceId());
+                    inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCommCrit.getMachineDataRetrievalMethod());
                 }
             }
             
