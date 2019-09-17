@@ -1,4 +1,4 @@
-// LINT_TAG 74F4A0569629C4632E40562C29532CDE466E9F1063D9CC68FB08CC0925A3DAE5
+// LINT_TAG C0292A7E6F275DC0B98C3897AA532C088030EEB1EFF5D588B49A1DF168DF8E96
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -170,6 +170,26 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
                 break;
+            case "MaterialTransactions":
+                this.agentMaintenanceGrid[
+                    this.agentGrids[0].grid
+                ] = agentGridData.gHostTransData
+                    ? agentGridData.gHostTransData
+                    : [];
+                this.agentMaintenanceGrid[
+                    this.agentGrids[1].grid
+                ] = agentGridData.gHostTransDispData
+                    ? agentGridData.gHostTransDispData
+                    : [];
+                break;
+            case "Operation":
+                this.agentMaintenanceGrid[
+                    this.agentGrids[0].grid
+                ] = agentGridData.gHostTransData
+                    ? agentGridData.gHostTransData
+                    : [];
+                break;
+
             default:
                 break;
         }
@@ -238,7 +258,12 @@ class maintainenceController extends configurationInterface {
         this.gridAgentMaintenanceConfig = {};
         this.arrayOfGridColumns = {};
         this.agentGridDataBackup = {};
-        if (agentType == "ASLOut" || agentType == "ReceiverOut") {
+        if (
+            agentType == "ASLOut" ||
+            agentType == "ReceiverOut" ||
+            agentType == "MaterialTransactions" ||
+            agentType == "Operation"
+        ) {
             this.boundType = "out";
         } else {
             this.boundType = "in";
@@ -423,6 +448,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 break;
+            case "Operation":
+                agent = {
+                    "grid": "gHostTrans"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] =
+                    this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                break;
             default:
                 break;
         }
@@ -526,6 +560,13 @@ class maintainenceController extends configurationInterface {
             case "ReceiverOut":
                 saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "MaterialTransactions":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "Operation":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;
