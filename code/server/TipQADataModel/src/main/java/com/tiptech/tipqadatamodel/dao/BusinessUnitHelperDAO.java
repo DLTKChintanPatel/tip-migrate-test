@@ -1981,7 +1981,7 @@ public class BusinessUnitHelperDAO {
         long interfaceOptionsPk = this.insertAgentOptions(session, "oracleoutbound", conn, creationDate);
         
         String[] agentType = 
-        {"ReceiverOut", "ASLOut" , "MaterialTransactions"};
+        {"ReceiverOut", "ASLOut" , "MaterialTransactions", "Operation"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
