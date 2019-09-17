@@ -1,4 +1,4 @@
-// LINT_TAG A66A7649F7297F9EB9EA792C76D7FBF3CD0DAEFCE860A69F2EB09A7D489FABF3
+// LINT_TAG EA60D483684C461ADED56C89F40F03963F387D8BA2CD773A0D80040DC067B258
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -180,6 +180,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
@@ -204,6 +205,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            if (this.domain.selectedListRow.toleranceType == "C") {
+                this.isToleranceTypeCustom = true;
+            }
             this.methodChanged();
             if (!this.domain.recordCreationInProcess) {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
@@ -777,6 +781,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.manageScreenAccess();
         this.dataChanged();
+        this.isToleranceTypeCustom = false;
     }
 
     getCritStatusBasedOnParams () {
@@ -795,7 +800,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
-        this.isToleranceTypeCustom = false;
         if ( this.domain.selectedListRow.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -855,10 +859,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
-
-        if (!this.isDataModified && this.domain.selectedListRow.toleranceType == "C") {
-            this.isToleranceTypeCustom = true;
-        }
     }
 
     calculateToleranceFieldValues() {
