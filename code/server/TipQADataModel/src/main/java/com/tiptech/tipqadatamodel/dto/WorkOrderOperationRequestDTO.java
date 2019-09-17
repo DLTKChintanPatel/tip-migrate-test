@@ -1,12 +1,10 @@
-// LINT_TAG 26581C3B02FD93CD97E62C5D200FA5A0D2142027C0C78F929445A02DB5A16256
+// LINT_TAG E318908C083B7903DD5F203A76CAA98FE37220C8EA7D067E6D1E96C7CAA733AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 /**
  *
@@ -17,6 +15,24 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     private String workOrder;
     private long routeRev;
     private String partNumber;
+    private long planNumber;
+    private long planRevision;
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
 
     public String getWorkOrder() {
         return workOrder;

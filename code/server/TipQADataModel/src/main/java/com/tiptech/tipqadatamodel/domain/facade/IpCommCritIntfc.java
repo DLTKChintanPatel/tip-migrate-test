@@ -1,4 +1,4 @@
-// LINT_TAG 75DB42536D811E87879EA2C33C2245831EB583F057EC84BCB5A25C37846076C9
+// LINT_TAG BFEE4A827407C59023C4AAB053173A87C4D29F00F2EB0F3A86BC19AFFE4D8AD5
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -57,4 +57,16 @@ public interface IpCommCritIntfc extends CommCritIntfc {
     public Long getSpcCritSn();
     
     public void setSpcCritSn(Long spcCritSn);
+    
+    public String getMachineCapable();
+
+    public void setMachineCapable(String machineCapable);
+
+    public String getMachineDataRetrievalMethod();
+
+    public void setMachineDataRetrievalMethod(String machineDataRetrievalMethod) ;
+
+    public String getMachineDataDeviceId();
+
+    public void setMachineDataDeviceId(String machineDataDeviceId);
 }

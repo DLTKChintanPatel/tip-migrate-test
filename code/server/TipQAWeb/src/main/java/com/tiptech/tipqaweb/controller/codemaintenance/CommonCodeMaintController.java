@@ -1,4 +1,4 @@
-// LINT_TAG DFB56566C65A112A78A834C6F02F82D8CC90DB288F5C2743F81F148264D1ADB3
+// LINT_TAG BBEB0C78A0108538266D24BC0D796626666DE477CCC0033C90CC8DC4A95B6841
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -336,6 +336,8 @@ import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InspectMachineFunctionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InspectMachineFunctionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
@@ -347,6 +349,7 @@ import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
 import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -3717,4 +3720,16 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+  
+    @RequestMapping(value = "/cm/inspectionMachineFunction", method = RequestMethod.PUT)
+    public InspectMachineFunctionResponseDTO inspectMachineFunction(@RequestBody InspectMachineFunctionRequestDTO request) {
+        InspectMachineFunctionResponseDTO response = new InspectMachineFunctionResponseDTO();
+        if(request != null) {
+            Random rand = new Random();
+            long value = rand.nextInt(50);
+            response.setValue(value);
+            response.setTestName(request.getTestName());
+        }
+        return response;
+    }   
 }

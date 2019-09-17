@@ -1,4 +1,4 @@
-// LINT_TAG 4DA2128A9A806D459D76E569E1C9B3AD8277C9E7E79A5D496B8ED2B35EB8A04
+// LINT_TAG 403723C96E0E34E1689614643AC834367FAE465B1E8BFDAAE48C0AE44F0CE6C6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -109,6 +111,9 @@ public class TemperatureControlledMaterialService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+
+    @Autowired
+    private ItemDAO itemDAO;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -224,7 +229,7 @@ public class TemperatureControlledMaterialService {
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
@@ -363,6 +368,7 @@ public class TemperatureControlledMaterialService {
         buList.add(req.getBusinessUnit());
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
+        List<IMInventoryTransactionRecordDTO> responseInventoryRecordList = new ArrayList<>();
         GetInventoryRecordForTransactionOutResponseDTO response = new GetInventoryRecordForTransactionOutResponseDTO();
         boolean success = true;
         TcmPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), TcmPwadmin.class);
@@ -387,6 +393,10 @@ public class TemperatureControlledMaterialService {
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(record.getTransactionSn(),withParentBuList);
+                record.setTcmTransaction(transactionOutRecord);
+                responseInventoryRecordList.add(record);
+
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
@@ -450,7 +460,7 @@ public class TemperatureControlledMaterialService {
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
@@ -465,7 +475,7 @@ public class TemperatureControlledMaterialService {
             }
         }
         if (success == true) {
-            response.setInventoryList(inventoryRecordList);
+            response.setInventoryList(responseInventoryRecordList);
         }
         return response;
     }
@@ -511,9 +521,9 @@ public class TemperatureControlledMaterialService {
             if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
-                
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
-                
+                TcmInventory inventoryRecord = new TcmInventory();
+                BeanUtils.copyProperties(record, inventoryRecord);
+
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
                 inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
@@ -524,8 +534,11 @@ public class TemperatureControlledMaterialService {
                     inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                 }
 
-                TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
-                if(transactionOutRecord == null) {
+                TcmTransaction transactionOutRecord = new TcmTransaction();
+
+                if(record.getTcmTransaction() != null){
+                    BeanUtils.copyProperties(record.getTcmTransaction(), transactionOutRecord);
+                }else {
                     continue;
                 }
                 transactionOutRecord.setRoomTemperatureExpirationDate(null);
@@ -611,22 +624,28 @@ public class TemperatureControlledMaterialService {
         GetInventoryRecordForTransactionOutResponseDTO response = new GetInventoryRecordForTransactionOutResponseDTO();
         List<String> buList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
-        List<Object> saveObjectList = new ArrayList<>();
-        List<String> inventoryItemNumberList = new ArrayList<>();
-        List<Long> transactionSnList = new ArrayList<>();
+        List<IMInventoryTransactionRecordDTO> iMInventoryTransactionRecordList = new ArrayList<>();
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
-        TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(),withParentBuList);
+        TcmInventory inventoryRecord = new TcmInventory();
+        TcmTransaction transactionOutRecord = new TcmTransaction();
+
+        if(req.getInventory() !=  null){
+            BeanUtils.copyProperties(req.getInventory(), inventoryRecord);
+            if(req.getInventory().getTcmTransaction() != null) {
+                BeanUtils.copyProperties(req.getInventory().getTcmTransaction(), transactionOutRecord);
+            }
+        }
+
         if(req.getSplitNumber() > 1) {
-            for(long i=2;i<=req.getSplitNumber();i++) {
+            for(long i=1;i<req.getSplitNumber();i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
+                IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
                 BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
                 newInventoryRecord.setTcmInventoryPk(0L);
                 newInventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
                 newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode()+"/"+ newInventoryRecord.getContainer());
-                inventoryItemNumberList.add(newInventoryRecord.getInventoryItemNumber());
                 
                 TcmTransaction newTransactionOut = new TcmTransaction();
                 BeanUtils.copyProperties(transactionOutRecord, newTransactionOut);
@@ -634,38 +653,36 @@ public class TemperatureControlledMaterialService {
                 ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
                 newTransactionOut.setTransactionSn(zNextIdTransactionSn.getNextId());
                 newInventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
-                transactionSnList.add(zNextIdTransactionSn.getNextId());
                 newTransactionOut.setRStatus("A");
                 newTransactionOut.setTcmTransactionPk(0);
-                
-                TcmInventoryHist inventoryHist = new TcmInventoryHist();
-                BeanUtils.copyProperties(newInventoryRecord, inventoryHist);
-                saveObjectList.add(newInventoryRecord);
-                saveObjectList.add(inventoryHist);
-                saveObjectList.add(newTransactionOut);
+
+                BeanUtils.copyProperties(newInventoryRecord, iMInventoryTransactionRecord);
+                iMInventoryTransactionRecord.setTcmTransaction(newTransactionOut);
+                iMInventoryTransactionRecordList.add(iMInventoryTransactionRecord);
             }
-            inventoryRecord.setContainer(inventoryRecord.getContainer()+"A");
+            IMInventoryTransactionRecordDTO originIMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
+            inventoryRecord.setContainer(inventoryRecord.getContainer());
             transactionOutRecord.setContainer(inventoryRecord.getContainer());
             inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
             inventoryRecord.setRevisedBy(userInfo.getLoginId());
-            saveObjectList.add(inventoryRecord);
-            inventoryItemNumberList.add(inventoryRecord.getInventoryItemNumber());
-            transactionSnList.add(transactionOutRecord.getTransactionSn());
-            TcmInventoryHist inventoryHist = new TcmInventoryHist();
-            BeanUtils.copyProperties(inventoryRecord, inventoryHist);
-            saveObjectList.add(inventoryHist);
-            saveObjectList.add(transactionOutRecord);
-            temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
+
+            BeanUtils.copyProperties(inventoryRecord, originIMInventoryTransactionRecord);
+            originIMInventoryTransactionRecord.setTcmTransaction(transactionOutRecord);
+            iMInventoryTransactionRecordList.add(originIMInventoryTransactionRecord);
             List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
-            inventoryItemNumberList.forEach(inventoryItemNumber -> {
-                inventoryRecordList.add(
-                    temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                        inventoryItemNumber, buList, withParentBuList).get(0)
-                );
+            List<String> businessUnits = new ArrayList<>(buList);
+            businessUnits.addAll(withParentBuList);
+
+            iMInventoryTransactionRecordList.forEach(inventoryItem -> {
+                IMInventoryTransactionRecordDTO inventoryRecordData = new IMInventoryTransactionRecordDTO();
+                BeanUtils.copyProperties(inventoryItem, inventoryRecordData);
+
+                GItemMaster item = itemDAO.getItemMaster( inventoryItem.getPartNumber(), businessUnits );
+                inventoryRecordData.setPartDesc(item.getPartDesc());
+                inventoryRecordList.add(inventoryRecordData);
             });
+
             response.setInventoryList(inventoryRecordList);
-            response.setTransactionSnList(transactionSnList); 
-            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
         }
         return response;
     }
@@ -724,14 +741,16 @@ public class TemperatureControlledMaterialService {
         BondingMaterialLabel label = new BondingMaterialLabel();
         
         label.setLotCode(bondingMaterialInfo.getLotCode());
-        if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
-            label.setManufacturer(bondingMaterialInfo.getSupplier());
-        }
-        else if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")){
+        if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")) {
             label.setManufacturer(request.getBusinessUnit());
         }
-        else{
-            label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+        else {
+            if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
+                label.setManufacturer(bondingMaterialInfo.getSupplier());
+            }
+            else {
+                label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+            }
         }
         label.setPartNumber(bondingMaterialInfo.getPartNumber());
         label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
@@ -775,7 +794,10 @@ public class TemperatureControlledMaterialService {
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
         label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
-        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
+        Double minimumWarmUpMinutues = 0.0;
+        if (bondingMaterialInfo.getMinimumWarmUpMinutes() != null) {
+            minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
+        }
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
         try{
         Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);

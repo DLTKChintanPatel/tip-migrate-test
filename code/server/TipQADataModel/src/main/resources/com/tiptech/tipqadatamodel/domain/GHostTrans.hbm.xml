@@ -285,5 +285,18 @@
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>
+    <!-- These Three Fields were adden for Issue 687 -->
+    <property name="taskId" type="java.lang.Long">
+      <column name="TASK_ID" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="projectId" type="java.lang.Long">
+      <column name="PROJECT_ID"  precision="10" scale="0">
+      </column>
+    </property>
+   <property name="locatorId" type="java.lang.Long">
+      <column name="LOCATOR_ID" precision="10" scale="0">
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

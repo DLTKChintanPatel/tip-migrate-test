@@ -1,4 +1,4 @@
-// LINT_TAG 8F70BD004F77335DDFB1D673A5E63EF30693FCF954258921ED40BF8F1B650926
+// LINT_TAG 652BAD705ACE6783B10A8E36B76C861854984BF334E56A3A4CA0BD51CAC7EF8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,12 +26,14 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -75,6 +77,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
+import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -86,6 +89,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
@@ -393,6 +397,18 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private StgPersonnelBumDAO stgPersonnelBumDAO;
+
+    @Autowired
+    private StgSnTransactionsDAO stgSnTransactionsDAO;
+
+    @Autowired
+    private StgLotTransactionsDAO stgLotTransactionsDAO;
+
+    @Autowired
+    private GSnTransactionsDAO gSnTransactionsDAO;
+
+    @Autowired
+    private GLotTransactionsDAO gLotTransactionsDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -4229,5 +4245,115 @@ public class InterfaceToTipQaDAO {
         }
         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
         return saveResult;
+    }
+
+    public Boolean processAgentInventory(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
+        Session session = sessionFactory.openSession();
+        try {
+            Boolean response = processSnTransaction(businessUnit, agentInfo, logId, session);
+            response = processLotTransaction(businessUnit, agentInfo, logId, session) && response;
+            return response;
+        } finally {
+            session.close();
+        }
+    }
+
+    private Boolean processSnTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId, Session session) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SnTransaction");
+            List<StgSnTransactions> stgSnTransactionsList = stgSnTransactionsDAO.getSnTransactions(businessUnit, session);
+            for(StgSnTransactions snTransactions : stgSnTransactionsList) {
+                String errorMessage = null;
+                String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
+                                "Lot Code: %s, Warehouse: %s, " +
+                                "Subinventory: %s", snTransactions.getPartNumber(), snTransactions.getTransactionQuantity(),snTransactions.getSerialnum(),
+                        snTransactions.getWarehouse(), snTransactions.getSubinventory());
+                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
+                GSnTransactions gSnTransactions = gSnTransactionsDAO.getGSnTransactionFromStg(snTransactions);
+                Boolean newRecord = !(gSnTransactions.getgSnTransactionsPk() > 0L);
+                if("A".equals(gSnTransactions.getrStatus())) {
+                    if ("D".equals(snTransactions.getTransType()) && !newRecord) {
+                        gSnTransactions.setrStatus("I");  //Inactivate the commodity in main table
+                    }
+                    gSnTransactions.setHostLastImportDate(snTransactions.getHostLastImportDate());
+                    gSnTransactions.setHostMrpType(snTransactions.getHostMrpType());
+                    gSnTransactions.setHostOrganization(snTransactions.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
+                    applyOverwriteSettings(logId, agentInfo, snTransactions, gSnTransactions, newRecord,
+                            new HashMap<>(), propertiesToSkip); // rstatus
+                    Boolean saveResult = false;
+                    try {
+                        saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord, session);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                    }
+                    snTransactions.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, snTransactions);
+                    stgSnTransactionsDAO.saveSnTransaction(snTransactions, false, logId, agentInfo, logs, session);
+                }
+            }
+            response = true;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processSnTransaction Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SnTransactions");
+        }
+        return  response;
+    }
+
+    private Boolean processLotTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId, Session session) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started LotTransaction");
+            List<StgLotTransactions> stgLotTransactionsList = stgLotTransactionsDAO.getLotTransactions(businessUnit, session);
+            for(StgLotTransactions lotTransactions : stgLotTransactionsList) {
+                String errorMessage = null;
+                String logMessage = String.format("LotTransaction Record Part Number: %s, Quantity: %s, " +
+                                "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
+                                "Subinventory: %s", lotTransactions.getPartNumber(), lotTransactions.getTransactionQuantity(),lotTransactions.getLotNumber(),
+                        String.valueOf(lotTransactions.getExpirationDate()), lotTransactions.getWarehouse(), lotTransactions.getSubinventory());
+
+                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
+                GLotTransactions gLotTransactions = gLotTransactionsDAO.getGLotTransactionFromStg(lotTransactions);
+                Boolean newRecord = !(gLotTransactions.getgLotTransactionsPk() > 0L);
+                if("A".equals(gLotTransactions.getrStatus())) {
+                    if ("D".equals(lotTransactions.getTransType()) && !newRecord) {
+                        gLotTransactions.setrStatus("I");  //Inactivate the commodity in main table
+                    }
+                    gLotTransactions.setHostLastImportDate(lotTransactions.getHostLastImportDate());
+                    gLotTransactions.setHostMrpType(lotTransactions.getHostMrpType());
+                    gLotTransactions.setHostOrganization(lotTransactions.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
+                    applyOverwriteSettings(logId, agentInfo, lotTransactions, gLotTransactions, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+                    Boolean saveResult = false;
+                    try {
+                        saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord, session);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                    }
+                    lotTransactions.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
+                    stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs, session);
+                }
+            }
+            response = true;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processLotTransaction Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed LotTransactions");
+        }
+        return  response;
     }
 }

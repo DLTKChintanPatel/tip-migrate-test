@@ -1,4 +1,4 @@
-// LINT_TAG D69A5D5FE184CFAAC7A67567193A0FA538DC6482DCA4BAF817E5AE82889226ED
+// LINT_TAG F089E7D98AE78166A4A248121064849DFBFC4D9ED9E4ED6ADE994F5400CD64B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -777,7 +777,8 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null, 
-                    null);
+                    null,
+                    false);
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
@@ -830,7 +831,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getDataCaptureLevel());
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getDataCaptureLevel(), false);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1859,7 +1860,8 @@ public class CustomDataCaptureService {
         List<GUiElements> customElements = customElementDao.findCustomElements(
                 request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
-                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(), request.getDataCaptureLevel());
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
+                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

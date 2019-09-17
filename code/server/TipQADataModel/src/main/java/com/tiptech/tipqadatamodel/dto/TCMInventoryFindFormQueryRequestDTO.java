@@ -1,4 +1,4 @@
-// LINT_TAG 41A633FB4338E6213FD20C1DE7D5BF1AD2B7E5A36F303B838B991990AACE7CE1
+// LINT_TAG 68ECCCEF85C6F5B380009F9C92EE12321D5A29A46A8DF4FB3F203BF40367FA57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,9 +16,27 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String inventoryStatus;
     private String poNumber;
     private Date dateOfInventory;
+    private String workOrder;
+    private String receiverNumber;
     
     public TCMInventoryFindFormQueryRequestDTO() {
     
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
     }
     
     public String getInventoryItemNumber() {

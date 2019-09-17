@@ -1,4 +1,4 @@
-// LINT_TAG BE2F7A2C24B294580A3F34A814E93CE89E72E789400AD3B9C9369C9A2DAE4E06
+// LINT_TAG 7F9AA9DEF57F659D7EA6084A83CEC83E2F7A4B7961B884EEB46BD7470BC49A43
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -13,6 +13,7 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String supplierLotCode;
     private String container;
     private Date materialExpirationDate;
+    private String remainingRoomMinutes;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -84,5 +85,13 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setMaterialExpirationDate(Date materialExpirationDate) {
         this.materialExpirationDate = materialExpirationDate;
+    }
+
+    public String getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setRemainingRoomMinutes(String remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
     }
 }

@@ -9080,4 +9080,14 @@ REPROCESS_LINE_ITEM = Reprocess Line Item
 TCM_PARAMETERS = TCM Parameters
 SDS_NUMBER = SDS Number
 AVAILABLE_SUBINVENTORIES = Available Subinventories - separate with semicolon (Case sensitive)
+SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING = Setting this Plan to be Ready for Approval will also set any associated records to be Ready for Approval as well. Do you wish to continue?
+MANUFACTURING_PLAN_INFO_FIELDS=Info Fields
+SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING = Setting this Plan to be Ready for Approval will also set any associated records to be Ready for Approval as well. Do you wish to continue?
+MACHINE_DATA_CAPTURE = Machine Data Capture
+ACCEPT = Accept
+REMOVE_ELEMENT = Remove Element
+SEND_RECEIVER_LOT_TRANSACTIONS_TO_ORACLE = Send Receiver Lot Transactions to Oracle
+SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_ORACLE = Send Work Order Material Transactions to Oracle
 
+TASK_NAME = Task Name
+PLANNING_GROUP = Planning Group

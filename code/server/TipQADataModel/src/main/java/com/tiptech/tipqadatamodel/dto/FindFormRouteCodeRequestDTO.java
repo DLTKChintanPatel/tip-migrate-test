@@ -1,4 +1,4 @@
-// LINT_TAG 39115A4646573E06062172CB26995E21017F40C285C3B95333C503199D874147
+// LINT_TAG FF3D6B4FD7E034BDFE759B021C23B63DADD7779EC18E79982E9F96A45FCFB9D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private boolean currentBusinessUnitOnly;
     private Long planNumber;
     private Long planRevision;
+    private Long parentPlanNumber;
 
     public long getRouteRev() {
         return routeRev;
@@ -138,6 +139,14 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public Long getParentPlanNumber() {
+        return parentPlanNumber;
+    }
+
+    public void setParentPlanNumber(Long parentPlanNumber) {
+        this.parentPlanNumber = parentPlanNumber;
     }
 
     @Override
