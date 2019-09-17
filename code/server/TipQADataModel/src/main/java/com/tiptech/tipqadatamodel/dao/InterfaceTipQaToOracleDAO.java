@@ -1,4 +1,4 @@
-// LINT_TAG 6FEA318400F7CC1988AA898234B3037491FC4A3B24D5228CCDBD283AADD9A5D5
+// LINT_TAG ECAF2ECA8EBC73DF38B0251CBD72B75F2A378202D5E546A29D1144812DC5938C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         long success = -1;
         
         try{
-            //Date now = dateUtils.getDateTime();  
+              
             java.sql.Timestamp now = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
             StringBuilder sql = new StringBuilder();
             sql.append("BEGIN ");
@@ -102,15 +102,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" CREATED_BY,TRANSACTION_DATE,ITEM_SEGMENT1,");
             sql.append(" ORGANIZATION_ID,TRANSACTION_QUANTITY,TRANSACTION_UOM,TRANSACTION_SOURCE_NAME,");
             sql.append(" TRANSACTION_TYPE_ID,OPERATION_SEQ_NUM,SUBINVENTORY_CODE,PROJECT_ID,TASK_ID,LOCATOR_ID,");
-            sql.append(" REVISION");//@todo,LOT_EXPIRATION_DATE");
+            sql.append(" REVISION");
             sql.append(" )");
-            sql.append(" VALUES ("); //@todo INV.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,
-            sql.append(" PO.PO_APPROVED_SUPPLIER_LIST_S.nextval,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
+            sql.append(" VALUES (");
+            sql.append(" INV.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
             sql.append(" :transactionMode,:lastUpdatedBy,:lastUpdateDate,:creationDate,");
             sql.append(" :createdBy,:transactionDate,:itemSegment1,");
             sql.append(" :organizationId,:transactionQuantity,:transactionUom,:transactionSourceName,");
             sql.append(" :transactionTypeId,:operationSeqNum,:subinventoryCode,:projectId,:taskId,:locatorId,");
-            sql.append(" :revision");//@todo,:lotExpirationDate");
+            sql.append(" :revision");
             sql.append(" )");
             sql.append(" RETURNING TRANSACTION_INTERFACE_ID into :transactionInterfaceId ;");
             sql.append(" END;");
@@ -147,7 +147,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             if(gHostTrans.getTaskId() != null) {
                 query.setLong("taskId",gHostTrans.getTaskId());
-            } else{
+            } else {
                 query.setNull("taskId",java.sql.Types.NUMERIC);
             }
             if(gHostTrans.getLocatorId() != null) {
@@ -156,19 +156,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 query.setNull("locatorId",java.sql.Types.NUMERIC);
             }
             query.setString("revision",gHostTrans.getPartRevision());
-            //query.setTimestamp("lotExpirationDate",(java.sql.Timestamp) gHostTransDisp.getShelfLifeExpire());
             query.registerOutParameter("transactionInterfaceId", java.sql.Types.NUMERIC);
             query.execute();
             success = query.getLong("transactionInterfaceId");
             return success;
         } catch (Exception e){
-            
             Exception exception = new Exception(e);
             throw exception;
-            
-        } finally {
-            success = -1;
-        }
+        } 
     }
     void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
         
@@ -180,12 +175,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" (");
             sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_LINE_ID,PROCESS_FLAG,");
             sql.append(" LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
-            sql.append(" CREATED_BY,TRANSACTION_QUANTITY,LOT_NUMBER");  ///Adding lot unknowningliy.
+            sql.append(" CREATED_BY,TRANSACTION_QUANTITY,LOT_NUMBER,LOT_EXPIRATION_DATE");  ///Adding lot unknowningliy.
             sql.append(" )");
             sql.append(" VALUES (");
             sql.append(" :transactionInterfaceId,:sourceCode,:sourceLineId,:processFlag,");
             sql.append(" :lastUpdatedBy,:lastUpdateDate,:creationDate,");
-            sql.append(" :createdBy,:transactionQuantity,:lotNumber");
+            sql.append(" :createdBy,:transactionQuantity,:lotNumber,:lotExpirationDate");
             sql.append(" )");
             
             SQLQuery query = sessionOra.createSQLQuery(sql.toString());
@@ -199,7 +194,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("creationDate",gHostTrans.getDateCompleted());
             query.setParameter("createdBy",-1L);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("lotNumber",1L); /// Forcing values because not Nullable 
+            query.setParameter("lotNumber",gHostTransDisp.getLotCode()); 
+            query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire());
             query.executeUpdate();
             
         } catch (Exception e) {
@@ -259,10 +255,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sessionOra = sessionFactoryORA.openSession();     
                 
                 try {
-                    List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransList (session);
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started MaterialTransactions Agent", logs);
+                    List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransList (session,agentInfo);
                     
                     for( GHostTrans gHostTrans : gHostTransList){
-                        GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getTransId());
+                        GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getTransId(), agentInfo);
                         if(gHostTransDisp == null){
                             continue;
                         }
@@ -274,10 +271,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                            
                            id = insertIntoTransactionsInterface (session, sessionOra,gHostTrans,gHostTransDisp,tx);
                            
+                           if(gHostTransDisp.getLotCode() != null) {
                            insertIntoTransactionsLotInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
-                           
+                           }
+                           if(gHostTransDisp.getSerialNum() != null) {
                            insertIntoSerialNumbersInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
-                           
+                           }
                            gHostTrans.setTranstat("C");
                            gHostTransDisp.setTranstat("C");
                            gHostTransDAO.updateGHostTrans(gHostTrans, session);

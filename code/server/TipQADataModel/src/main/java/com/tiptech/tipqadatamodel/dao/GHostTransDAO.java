@@ -1,7 +1,8 @@
-// LINT_TAG F9A1E1C696FD191A6FCEC29BF9C51D2DC03C0A13899B414DCAAD0B3FD00AC20E
+// LINT_TAG E56236DC5F93BA689407E5CBC1397690DC3B8214FC939D262B18C64EC3048938
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -43,10 +44,11 @@ public class GHostTransDAO {
         }
     }
     
-    List <GHostTrans> getGHostTransList (Session session) {
+    List <GHostTrans> getGHostTransList (Session session, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTrans.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
+        cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         List <GHostTrans> GHostTransList = cr.list();
         return GHostTransList;
     }
