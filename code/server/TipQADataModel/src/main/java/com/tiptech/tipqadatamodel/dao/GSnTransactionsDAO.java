@@ -1,17 +1,43 @@
-// LINT_TAG A3EE98857E4F1FDE3266E8B4F01D03A87CDB6CC4B67DA3AAD06DB9F06CD4D138
+// LINT_TAG C3B090A4E09F72D80068180B67FFA2055B88149992C2D7A5494CB285D7C052B1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GSnTransactionsDAO")
+@Transactional
 public class GSnTransactionsDAO {
 
-//    public GSnTransactions getGSnTransaction() {
-//
-//    }
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public GSnTransactions getGSnTransactionFromStg(StgSnTransactions stgSnTransactions) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSnTransactions.class);
+        cr.add(Restrictions.eq("warehouse",stgSnTransactions.getWarehouse()));
+        cr.add(Restrictions.eq("partNumber",stgSnTransactions.getPartNumber()));
+        cr.add(Restrictions.eq("partRevision",stgSnTransactions.getPartRevision()));
+        cr.add(Restrictions.eq("subinventory",stgSnTransactions.getSubinventory()));
+        cr.add(Restrictions.eq("locatorId",stgSnTransactions.getLocatorId()));
+        cr.add(Restrictions.eq("projectId",stgSnTransactions.getProjectId()));
+        cr.add(Restrictions.eq("taskId",stgSnTransactions.getTaskId()));
+        cr.add(Restrictions.eq("lotNumber",stgSnTransactions.getLotNumber()));
+        cr.add(Restrictions.eq("planningGroup",stgSnTransactions.getPlanningGroup()));
+        GSnTransactions gSnTransactions =  (GSnTransactions) cr.uniqueResult();
+        if(gSnTransactions == null) {
+            gSnTransactions = new GSnTransactions();
+            gSnTransactions.setrStatus("A");
+        }
+        return  gSnTransactions;
+    }
 
     public Boolean saveGSnTransaction(GSnTransactions gSnTransactions, Boolean isNewRecord, Session session) {
         Boolean response = false;

@@ -1,4 +1,4 @@
-// LINT_TAG AD2ECB938390B2E4B92BC53115FAA266C582B8430075AF5AF6CE4D4024582510
+// LINT_TAG E02649611D8E0C3E3A3B1F218979DC2E2454984CAD4C2DA49A6073980004E668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4535,7 +4535,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             lotTransactions.setPartDesc((String) queryResult[index]);
                             lotTransactions.setPartDesc2((String) queryResult[index++]);
                             lotTransactions.setPartRevision((String) queryResult[index++]);
-                            lotTransactions.setSubInventory((String) queryResult[index++]);
+                            lotTransactions.setSubinventory((String) queryResult[index++]);
                             BigDecimal locatorId = (BigDecimal) queryResult[index++];
                             lotTransactions.setLocatorId(isNull(locatorId) ? null : locatorId.longValue());
                             lotTransactions.setLocationDescription((String) queryResult[index++]);

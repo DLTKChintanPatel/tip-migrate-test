@@ -1,4 +1,4 @@
-// LINT_TAG F23FBFC51A8315476FF29D2542AA2F1F12F339719DD96D9F9D33359B3023DDD9
+// LINT_TAG E296ECE8C643A5C0D09C3B644C31A8CD86D2FA549B4D109070064C247302BF10
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -25,14 +25,14 @@ public class StgLotTransactions extends StgMasterBase {
     private Date expirationDate;
     private String planningGroup;
     private String transactionQuantity;
-    private String subInventory;
+    private String subinventory;
 
-    public String getSubInventory() {
-        return subInventory;
+    public String getSubinventory() {
+        return subinventory;
     }
 
-    public void setSubInventory(String subInventory) {
-        this.subInventory = subInventory;
+    public void setSubinventory(String subinventory) {
+        this.subinventory = subinventory;
     }
 
     public long getStgLotTransactionsId() {

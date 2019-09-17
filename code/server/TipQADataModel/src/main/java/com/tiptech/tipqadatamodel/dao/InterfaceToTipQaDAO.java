@@ -1,4 +1,4 @@
-// LINT_TAG 2EC0C7D8337CD8461256AAAAAC50542B6506A3F863864C3C5146BCEE03612D07
+// LINT_TAG 7C6F14E4E4AFA91B3F50FE474529CDA720868E61445D620844EC97311354247F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4272,7 +4272,7 @@ public class InterfaceToTipQaDAO {
                                 "Subinventory: %s", snTransactions.getPartNumber(), snTransactions.getTransactionQuantity(),snTransactions.getSerialnum(),
                         snTransactions.getWarehouse(), snTransactions.getSubinventory());
                 agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
-                GSnTransactions gSnTransactions = null;
+                GSnTransactions gSnTransactions = gSnTransactionsDAO.getGSnTransactionFromStg(snTransactions);
                 Boolean newRecord = !(gSnTransactions.getgSnTransactionsPk() > 0L);
                 if("A".equals(gSnTransactions.getrStatus())) {
                     if ("D".equals(snTransactions.getTransType()) && !newRecord) {
@@ -4281,8 +4281,9 @@ public class InterfaceToTipQaDAO {
                     gSnTransactions.setHostLastImportDate(snTransactions.getHostLastImportDate());
                     gSnTransactions.setHostMrpType(snTransactions.getHostMrpType());
                     gSnTransactions.setHostOrganization(snTransactions.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
                     applyOverwriteSettings(logId, agentInfo, snTransactions, gSnTransactions, newRecord,
-                            new HashMap<>(), null); // rstatus
+                            new HashMap<>(), propertiesToSkip); // rstatus
                     Boolean saveResult = false;
                     try {
                         saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord, session);
@@ -4318,10 +4319,10 @@ public class InterfaceToTipQaDAO {
                 String logMessage = String.format("LotTransaction Record Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s", lotTransactions.getPartNumber(), lotTransactions.getTransactionQuantity(),lotTransactions.getLotNumber(),
-                        String.valueOf(lotTransactions.getExpirationDate()), lotTransactions.getWarehouse(), lotTransactions.getSubInventory());
+                        String.valueOf(lotTransactions.getExpirationDate()), lotTransactions.getWarehouse(), lotTransactions.getSubinventory());
 
                 agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
-                GLotTransactions gLotTransactions = null;
+                GLotTransactions gLotTransactions = gLotTransactionsDAO.getGLotTransactionFromStg(lotTransactions);
                 Boolean newRecord = !(gLotTransactions.getgLotTransactionsPk() > 0L);
                 if("A".equals(gLotTransactions.getrStatus())) {
                     if ("D".equals(lotTransactions.getTransType()) && !newRecord) {
@@ -4330,8 +4331,9 @@ public class InterfaceToTipQaDAO {
                     gLotTransactions.setHostLastImportDate(lotTransactions.getHostLastImportDate());
                     gLotTransactions.setHostMrpType(lotTransactions.getHostMrpType());
                     gLotTransactions.setHostOrganization(lotTransactions.getHostOrganization());
+                    String[] propertiesToSkip = {"rStatus"};
                     applyOverwriteSettings(logId, agentInfo, lotTransactions, gLotTransactions, newRecord,
-                            new HashMap<>(), null);
+                            new HashMap<>(), propertiesToSkip);
                     Boolean saveResult = false;
                     try {
                         saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord, session);

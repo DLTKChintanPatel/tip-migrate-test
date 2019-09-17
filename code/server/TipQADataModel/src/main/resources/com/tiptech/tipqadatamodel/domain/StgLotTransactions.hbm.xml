@@ -87,7 +87,7 @@
         <property name="transType" type="string">
             <column name="TRANS_TYPE" length="1" not-null="true"/>
         </property>
-        <property name="errorCode" type="java.lang.Long">
+        <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
         <property name="errorMsg" type="string">
@@ -96,7 +96,7 @@
         <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="24"/>
         </property>
-        <property name="subInventory" type="string">
+        <property name="subinventory" type="string">
             <column name="SUBINVENTORY" length="20" not-null="true"/>
         </property>
     </class>

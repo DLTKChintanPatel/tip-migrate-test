@@ -1,4 +1,4 @@
-// LINT_TAG 90D7EA9C2F64A86AA5FEA14DAF83400D1CD3728C2E9B1464C410A39BF74951A4
+// LINT_TAG E5C7E13466C70D7DEBCEEBF8C0FE9A09DE501CF4E36A0C7702FB9078B1A01D5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -39,7 +39,7 @@ public class StgLotTransactionsDAO {
         String logMessage = String.format("Part Number: %s, Quantity: %s, " +
                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                 "Subinventory: %s", stgLotTransactions.getPartNumber(), stgLotTransactions.getTransactionQuantity(),stgLotTransactions.getLotNumber(),
-                String.valueOf(stgLotTransactions.getExpirationDate()), stgLotTransactions.getWarehouse(), stgLotTransactions.getSubInventory());
+                String.valueOf(stgLotTransactions.getExpirationDate()), stgLotTransactions.getWarehouse(), stgLotTransactions.getSubinventory());
 
         try {
             validateLotTransactions(stgLotTransactions, logId, agentInfo, logs);
@@ -88,7 +88,7 @@ public class StgLotTransactionsDAO {
         cr.add(Restrictions.eq("lotNumber", lotNumber));
         cr.add(Restrictions.eq("warehouse",warehouse));
         cr.add(Restrictions.eq("partNumber",partNumber));
-        cr.add(Restrictions.eq("subInventory",subInventory));
+        cr.add(Restrictions.eq("subinventory",subInventory));
         cr.add(Restrictions.eq("row",row));
         cr.add(Restrictions.eq("rack",rack));
         cr.add(Restrictions.eq("bin",bin));
@@ -123,6 +123,6 @@ public class StgLotTransactionsDAO {
         lotTransactions.setrStatus(lotTransactions.validate("R_STATUS", lotTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setTransType(lotTransactions.validate("TRANS_TYPE", lotTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setHostMrpType(lotTransactions.validate("HOST_MRP_TYPE", lotTransactions.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setSubInventory(lotTransactions.validate("SUBINVENTORY", lotTransactions.getSubInventory(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        lotTransactions.setSubinventory(lotTransactions.validate("SUBINVENTORY", lotTransactions.getSubinventory(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 }
