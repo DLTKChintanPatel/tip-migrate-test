@@ -13,6 +13,15 @@ package com.tiptech.tipqadatamodel.dto;
 public class GtTransactionOutCvsListDTO {
     private String toolNum;
     private String calDueDate;
+    private String locationCode;
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
 
     public String getToolNum() {
         return toolNum;
