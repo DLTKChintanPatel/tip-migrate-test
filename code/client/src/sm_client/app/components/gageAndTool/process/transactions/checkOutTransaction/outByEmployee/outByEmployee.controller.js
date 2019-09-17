@@ -30,6 +30,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.childList = {};
         this.visited = {};
         this.$http = $http;
+        this.$scope = $scope;
         this.restService = restService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain.header = {};
@@ -256,13 +257,15 @@ class OutByEmployeeController extends CheckOutTransactionController {
             selectedRows = this.domain.employeeCheckedOutTempList;
         }
         if (this.userData.businessUnitObj.printCsvLblFile == "F") {
-            for (var i = 0; i < selectedRows.length;i++) {
-                // setTimeout(() => {
-                let form = self.constructDownloadForm(selectedRows[i]);
+            // for (var i = 0; i < selectedRows.length;i++) {
+            // setTimeout(() => {
+            if (selectedRows.length > 0) {
+                let form = self.constructDownloadForm(selectedRows);
                 form.submit();
                 document.body.removeChild( form );
-                // }, 500);
             }
+            // }, 500);
+            //}
         } else {
             let form = this.constructDownloadCvsForm(selectedRows);
             form.submit();
@@ -282,6 +285,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.addFieldsToDownloadCvsForm( form, rows );
 
         document.body.appendChild( form );
+        this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        angular.element('#warningMess').modal('show');
         // this.warningMessage = this.vari[0].CSV_CREATED;
         // angular.element( '#warningMess' ).modal( 'show' );
 
@@ -309,8 +314,9 @@ class OutByEmployeeController extends CheckOutTransactionController {
         };
     }
 
-    constructDownloadForm (row) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+    constructDownloadForm (rows) {
+        //this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.restService.getUrl();
         var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';
@@ -318,26 +324,33 @@ class OutByEmployeeController extends CheckOutTransactionController {
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form, row );
+        this.addFieldsToDownloadForm( form, rows );
 
         document.body.appendChild( form );
 
         return form;
     }
 
-    addFieldsToDownloadForm ( form, row ) {
-        let params = this.prepParamsForReport(row);
+    addFieldsToDownloadForm ( form, rows ) {
+        let params = JSON.stringify( this.prepParamsForReportCvs(rows) );
 
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", params );
+        form.appendChild( hiddenField );
+        //let params = this.prepParamsForReportCvs(rows);
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+        // Object.keys( params ).forEach( function ( key ) {
+        //     var value = params[key];
 
-            form.appendChild( hiddenField );
-        } );
+        //     var hiddenField = document.createElement( "input" );
+        //     hiddenField.setAttribute( "type", "hidden" );
+        //     hiddenField.setAttribute( "name", key );
+        //     hiddenField.setAttribute( "value", value );
+
+        //     form.appendChild( hiddenField );
+        // } );
     }
 
     prepParamsForReport (row) {
