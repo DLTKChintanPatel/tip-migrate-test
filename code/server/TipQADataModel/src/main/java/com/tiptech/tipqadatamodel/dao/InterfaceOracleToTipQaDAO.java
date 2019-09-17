@@ -1,4 +1,4 @@
-// LINT_TAG 153F049FD6E1F1BE54222421FE7D568D664599DE909FB5C090B40805AAC48443
+// LINT_TAG BE954646EBFA1885734CC18D766A70C2C4051655ACF12E8DEF9F592C4F1AE032
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -666,7 +666,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             
             StringBuilder projectSql = new StringBuilder(1024);
             String contractViewName = "TIPQA_CONTRACT_V";
-            projectSql.append("select PROJECT, PROJECT_DESC, TASK_NAME from TIPQA_CONTRACT_V ");
+            projectSql.append("select PROJECT from TIPQA_CONTRACT_V ");
             projectSql.append("where PROJECT_ID = :projectId ");
             if (!agentOptions.organizationID.isEmpty()) {
                 projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
@@ -714,8 +714,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     
                     String project = null;
                     String contract = null;
-                    String projectDesc = null;
-                    String taskName = null;
                     
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
@@ -728,18 +726,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
                             
-                            List<Object[]> projectQueryResult = projectQuery.list();
-                            for (Object[] result : projectQueryResult)
-                            {
-                                project =  (String )result[0];
-                                projectDesc = (String) result[0];
-                                taskName = (String) result[0];
-                            }
+                            project = (String) projectQuery.getSingleResult();
                             
                         } else {
                             project = null;
-                            projectDesc = null;
-                            taskName = null;
                         }
                         
                         if (project != null) {
@@ -779,8 +769,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
-                        stgWorkOrder.setProjectDesc(projectDesc);
-                        stgWorkOrder.setTaskName(taskName);
                         
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
 
