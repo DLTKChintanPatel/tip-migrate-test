@@ -1,4 +1,4 @@
-// LINT_TAG 86718D490BFCB2656E5B3175BD05B87D5AE23F7C5CEEC3DDEE4E77B0EB9B412D
+// LINT_TAG 74797B8D8143AB10590A4DFE2CCD003F1BD6C6143C81E396E1D7D3728BADA60B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2855,8 +2855,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
                 "partNumber":    this.domain.selectedWorkOrderData.partNumber,
-                "planNumber":    selectedWorkOrderData.planNumber,
-                "planRevision":  selectedWorkOrderData.planRevision
+                "planNumber":    lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+                "planRevision":  lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
             return this.dataService.getOperationsList(params).then(data => {
                 if (data.data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG 17CB56BCB1EB9F9C1417E9BEDAC069A8622E7EF311939DEB29B311838784CD94
+// LINT_TAG D1CB9B38A051FC4C7EB71088FB6DC0299EF9272F6EC478BEC85B06DB589A4353
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -593,6 +593,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     deleteOperationCode () {
         this.operationRecord.rstatus = "I";
+        this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
         let params = {
             "isOperationCodeDetailUpdated":   true,
             "isOpCodeToSkillLevelRelUpdated": false,

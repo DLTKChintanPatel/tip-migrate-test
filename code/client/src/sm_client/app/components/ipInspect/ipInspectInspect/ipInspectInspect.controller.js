@@ -1,4 +1,4 @@
-// LINT_TAG 3FB315279EF2ED4D4B7A86040ADEB700B51E4FB15E81ADD8EA862E84C48E0386
+// LINT_TAG 9CD7BE2523E923AFF166ABF380039E79BAF4D849C7BBBAF45F125298D2ACBAD0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -81,6 +81,15 @@ class IpInspectInspectController extends IpInspectController {
             for (var i = 0; i < self.ipInspectInspectionGridData.length; i++) {
                 if (self.ipInspectInspectionGridData[i].critCode == self.selectedCriteria.critCode) {
                     rows.push(self.ipInspectInspectionGridData[i]);
+                }
+                if (self.isInAutoAcceptMode) {
+                    for (var j = 0 ; j < self.ipInspectInspectionGridData.length ; j++) {
+                        if (self.ipInspectInspectionGridData[j].machineDataChanged) {
+                            if (!rows.includes(self.ipInspectInspectionGridData[j])) {
+                                rows.push(self.ipInspectInspectionGridData[j]);
+                            }
+                        }
+                    }
                 }
             }
             self.validateCriteria(rows).then( data => {
@@ -1684,6 +1693,7 @@ class IpInspectInspectController extends IpInspectController {
             this.domain.setFlagChange( false );
             this.resetSaveChecks();
             super.ipDataWasSaved();
+            this.isInAutoAcceptMode = false;
         } );
     }
 
@@ -2653,6 +2663,8 @@ class IpInspectInspectController extends IpInspectController {
 
     machine() {
         angular.element("#ipMachineModal").modal('show');
+        this.isInPollingMode = false;
+        this.isInAutoAcceptMode = false;
         let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
         this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
         this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
@@ -2698,13 +2710,8 @@ class IpInspectInspectController extends IpInspectController {
             if ((this.isNullOrEmpty(this.ipInspectInspectionGridData[index].measue)
             && this.ipInspectInspectionGridData[index].machineDataRetrievalMethod == 'A')
             || this.autoAcceptMachineStartIndex == index) {
-                let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
-                if (dataGrid) {
-                    dataGrid.selectRows([ index ]);
-                    this.selectedRowIndex = index;
-                    params.deviceId = this.ipInspectInspectionGridData[index].machineDataDeviceId;
-                    params.testName = this.ipInspectInspectionGridData[index].critCode;
-                }
+                params.deviceId = this.ipInspectInspectionGridData[index].machineDataDeviceId;
+                params.testName = this.ipInspectInspectionGridData[index].critCode;
             } else {
                 index += 1;
                 if (index == this.ipInspectInspectionGridData.length) {
@@ -2725,6 +2732,12 @@ class IpInspectInspectController extends IpInspectController {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.ipInspectInspectionGridData[index].machineDataRetrievalMethod == 'S') {
                         this.ipInspectInspectionGridData[index].measure = data.data.value;
+                        if (this.isInAutoAcceptMode) {
+                            this.ipInspectInspectionGridData[index].machineDataChanged = true;
+                        }
+                        if (!this.isInPollingMode) {
+                            this.domain.setFlagChange(true);
+                        }
                     }
                     if (this.isInPollingMode) {
                         this.$timeout(() => {
@@ -2752,6 +2765,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     acceptPolingValueForMachineFunction() {
+        this.domain.setFlagChange(true);
         this.isInPollingMode = false;
     }
 }

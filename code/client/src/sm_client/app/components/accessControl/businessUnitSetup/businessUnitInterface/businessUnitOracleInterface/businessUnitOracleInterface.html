@@ -47,7 +47,7 @@
                                 ng-model="vm.domain.currentBuRecord.oraMaterialLotTransaction"
                                 ng-true-value="'T'"
                                 ng-false-value="'F'">
-                            {{vm.vari[0].SEND_MATERIAL_LOT_TRANSACTIONS_TO_ORACLE}}
+                            {{vm.vari[0].SEND_RECEIVER_LOT_TRANSACTIONS_TO_ORACLE}}
                         </label>                                  
                     </div>
                 </div>
@@ -82,6 +82,16 @@
                                 ng-model="vm.domain.currentBuRecord.oraRiSerialTrans" ng-true-value="'T'"
                                 ng-false-value="'F'">
                             {{vm.vari[0].SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.materialTransaction" ng-true-value="'T'"
+                                ng-false-value="'F'">
+                            {{vm.vari[0].SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_ORACLE}}
                         </label>
                     </div>
                 </div>

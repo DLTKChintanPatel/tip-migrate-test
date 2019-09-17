@@ -1,4 +1,4 @@
-// LINT_TAG FD2763754D8EEF2114DB9BEF7DEA19FDF1F01941CB3B9B646C6E18D0CCCEF207
+// LINT_TAG 9FB23A5BA6511DFED246D102F3A056A209EEBF0360593D6CC24E80FF77130357
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -197,6 +197,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             this.oldMethod = this.critRecord.planCode;
@@ -225,6 +226,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            if (this.critRecord.toleranceType == "C" ) {
+                this.isToleranceControlCustom = true;
+            }
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
@@ -879,6 +883,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         // }
         this.manageScreenAccess();
         this.dataChanged();
+        this.isToleranceControlCustom = false;
     }
 
     copyHeaderFromCurrentRecord() {
@@ -903,7 +908,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
-        this.isToleranceControlCustom = false;
         if ( this.critRecord.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -963,10 +967,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
-
-        if (!this.isDataModified && this.critRecord.toleranceType == "C" ) {
-            this.isToleranceControlCustom = true;
-        }
     }
 
     calculateToleranceFieldValues() {
