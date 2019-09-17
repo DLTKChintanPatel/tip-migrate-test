@@ -1,4 +1,4 @@
-// LINT_TAG 970E1792FFCCC5FE15B45D367A50F2EEF0DED6E5391135F1DE5E4BF8219E8CAD
+// LINT_TAG EC29B5C6B6C44AE2484817C1F8CE8B42DA759CA9CE42DEE86ECB7178565606B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,6 +582,10 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
+            case "Operation":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransOperation");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -884,6 +888,71 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostTransOperation":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("GHostTransPk");
+                        add("hostOrderNumber");
+                        add("qtyMrb");
+                        add("location");
+                        add("transId");
+                        add("inspId");
+                        add("inspBy");
+                        add("ncsn");
+                        add("partRevision");
+                        add("hostOrganization");
+                        add("errorMsg");
+                        add("hostPoKey");
+                        add("lineNumber");
+                        add("useInvtAbbrv");
+                        add("personnelId");
+                        add("locationAccept");
+                        add("locationMrb");
+                        add("locationReject");
+                        add("reasonCdReject");
+                        add("reasonCdScrap");
+                        add("qtyDestroyed");
+                        add("ardNumber");
+                        add("hostInspId");
+                        add("origLotQty");
+                        add("operationCode");
+                        add("autoReceivedMethod");
+                        add("ncSummary");
+                        add("partNumber");
+                        add("ncnumber");
+                        add("hostQtyAccepted");
+                        add("hostQtyRejected");
+                        add("hostQtyScrap");
+                        add("hostQtyMrb");
+                        add("hostQtyDestroyed");
+                        add("costpointQcInspectId");
+                        add("stepOrderSub");
+                        add("ncReferenceDoc");
+                        add("receiptLine");
+                        add("operationStatus");
+                        add("opControlInspection");
+                        add("opControlManufacturing");
+                        add("opControlOsp");
+                        add("paymentDisp");
+                        add("locationScrap");
+                        add("locationDit");
+                        add("holdStatus");
+                        add("dateModified");
+                        add("mfgCageCode");
+                        add("inspOrigin");
+                        add("locationAcceptBin");
+                        add("locationRejectBin");
+                        add("locationMrbBin");
+                        add("locationScrapBin");
+                        add("locationDitBin");
+                        add("taskId");
+                        add("projectId");
+                        add("locatorId");
+
+                    }  
+                };
+                break;
+
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1144,6 +1213,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostTransOperation":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("moduleCode");
+                        add("transtat");
+                        add("businessUnit");
+                    }
+                };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1283,6 +1361,10 @@ public class InterfaceService {
                     gridResults.setgHostTransData(gHostTransData);
                     gridResults.setgHostTransDispData(gHostTransDispData);
                     break;
+                case "Operation":
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
+                    gridResults.setgHostTransData(gHostTransData);
+                    break;
                 default:
                     break;
             }
@@ -1352,6 +1434,9 @@ public class InterfaceService {
                 case "ReceiverOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                    break;
+                case "Operation":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                     break;
                 default:
                     break;
