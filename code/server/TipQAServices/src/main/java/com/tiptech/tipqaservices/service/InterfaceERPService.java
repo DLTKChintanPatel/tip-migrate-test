@@ -1,4 +1,4 @@
-// LINT_TAG 8C64C68D79449164C2C113D6476DFB2501625B35961944FC77CFBB2333FE8FF8
+// LINT_TAG 80A66975641C0C551CEFC2D475A56AD6F89A66B5CADB522C19AA4AD61CA5CA4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,7 +247,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
         } catch (Exception e) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Failed to process Agent" + agentInfo.getAgentType());
+                    "Failed to process Agent " + agentInfo.getAgentType());
         } finally {
             if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());

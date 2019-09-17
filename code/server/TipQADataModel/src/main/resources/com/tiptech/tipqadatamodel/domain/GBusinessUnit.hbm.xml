@@ -654,5 +654,8 @@
         <property name="ipCreateOutboundOnUpdate" type="string">
             <column length="1" name="IP_CREATE_OUTBOUND_ON_UPDATE" not-null="true"/>
         </property>
+        <property name="materialTransaction" type="string">
+            <column length="1" name="MATERIAL_TRANSACTION"/>
+        </property>
     </class>
 </hibernate-mapping>

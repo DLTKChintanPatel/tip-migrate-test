@@ -1,4 +1,4 @@
-// LINT_TAG 24D0FA3D36D5FEAE135195CA49F58BF57DAAA1701B9CCBE2765129B1A5AA9CDD
+// LINT_TAG 3A494B32E269DD468C32D296651456E558025D0F27AFEFA3CE4BE94EBAAD4DD0
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -440,7 +440,10 @@ public class OperationCodeService {
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
             }
             GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(newOperationRecord);
-            operationDAO.saveOrUpdate(changeEvent);
+            if (changeEvent != null) {
+                operationDAO.saveOrUpdate(changeEvent);
+            }
+            
             //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
             GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(), businessUnitList);
             newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
@@ -450,7 +453,9 @@ public class OperationCodeService {
             customElementRequest.setModuleRev(oldOperationRecord.getRevision());
             customElementRequest.setModuleName("SN");
             CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
-            customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+            if(customElementsForOldOperation.getCustomRecordDetail() != null) {
+                customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+            }
             response.setOperationRecord(newOperationRecord);
         }
         
