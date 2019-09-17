@@ -1,4 +1,4 @@
-// LINT_TAG C0292A7E6F275DC0B98C3897AA532C088030EEB1EFF5D588B49A1DF168DF8E96
+// LINT_TAG 7166203DA36BBC47F61C7C2B463202BFD514DCD4F8D531093F8442EE9C4D64FD
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -211,8 +211,8 @@ class maintainenceController extends configurationInterface {
             } else {
                 if (data.data.columns && data.data.columns.length > 0) {
                     let agentClasses = data.data.columns;
-                    if (this.agentGrids.length ==  agentClasses.length) {
-                        for (let i = 0 ; i < agentClasses.length ; i++) {
+                    if (this.agentGrids.length == agentClasses.length) {
+                        for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
                                 let columnJson = {};
                                 columnJson.alignment = 'center';
@@ -448,6 +448,20 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 break;
+            case "MaterialTransactions":
+                agent = {
+                    "grid": "gHostTrans"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                agent = {
+                    "grid": "gHostTransDisp"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                break;
             case "Operation":
                 agent = {
                     "grid": "gHostTrans"
@@ -463,7 +477,7 @@ class maintainenceController extends configurationInterface {
     }
 
     getAgentMaintenanceGridConfigs() {
-        for (let i = 0; i < this.agentGrids.length ;  i++) {
+        for (let i = 0; i < this.agentGrids.length; i++) {
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
     }
@@ -478,14 +492,14 @@ class maintainenceController extends configurationInterface {
                 return;
             }
         }
-        for (let i = 0; i < this.agentGrids.length ; i++) {
+        for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid.getSelectedRowsData();
             if (fromResend || fromPurge) {
                 let updatedRows = [];
                 for (let j = 0; j < rows.length; j++) {
                     if (fromResend && ((rows[j].rStatus && rows[j].rStatus == 'E')
-                       || (rows[j].transtat && rows[j].transtat == 'E'))) {
+                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
                         if (rows[j].rStatus) {
                             rows[j].rStatus = 'A';
                         } else if (rows[j].transtat) {
@@ -493,7 +507,7 @@ class maintainenceController extends configurationInterface {
                         }
                         updatedRows.push(rows[j]);
                     } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'A')
-                    || (rows[j].transtat && rows[j].transtat == 'R'))) {
+                        || (rows[j].transtat && rows[j].transtat == 'R'))) {
                         if (rows[j].rStatus) {
                             rows[j].rStatus = 'C';
                         } else if (rows[j].transtat) {
@@ -595,7 +609,7 @@ class maintainenceController extends configurationInterface {
 
     disableResendSelected() {
         let disableFlag = true;
-        for (let i = 0; i < this.agentGrids.length ; i++) {
+        for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
@@ -614,7 +628,7 @@ class maintainenceController extends configurationInterface {
 
     disablePurgeSelected() {
         let disableFlag = true;
-        for (let i = 0; i < this.agentGrids.length ; i++) {
+        for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
