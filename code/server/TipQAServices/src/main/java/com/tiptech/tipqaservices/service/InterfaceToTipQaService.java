@@ -1,4 +1,4 @@
-// LINT_TAG 275E9910F0879FB227289B95A053643FF956FAE26FE2F040C856F7749B513E3E
+// LINT_TAG 9EA8B8785BD9E9422A3EDA4EEC74DB5EF0998FE56ED5B81F46406FCA14D3CD77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,7 +105,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 response = processAgentPersonnel(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
-
+            case INVENTORY:
+                response = processAgentInventory(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             default:
                 logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
                 break;
@@ -393,6 +395,22 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentPersonnel Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
+    private Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Inventory staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentInventory(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Inventory staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentInventory Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG C583BE6942DA46CE10E6A033E2F1E7D2BE9A2EF2C72258EF5C4AE2D6282CF50D
+// LINT_TAG ECAF2ECA8EBC73DF38B0251CBD72B75F2A378202D5E546A29D1144812DC5938C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,11 +34,13 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.math.BigDecimal;
+import java.sql.CallableStatement;
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
 import static java.util.Objects.isNull;
+import org.hibernate.internal.SessionImpl;
 
 /**
  * @author mob
@@ -83,11 +85,243 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         HostConnectionUtils.destroyConnectionFactories();
     }
 
+
+    long insertIntoTransactionsInterface(Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx) throws Exception {
+        
+        long success = -1;
+        
+        try{
+              
+            java.sql.Timestamp now = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
+            StringBuilder sql = new StringBuilder();
+            sql.append("BEGIN ");
+            sql.append(" INSERT INTO INV.MTL_TRANSACTIONS_INTERFACE");
+            sql.append(" (");
+            sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_HEADER_ID,SOURCE_LINE_ID,PROCESS_FLAG,");
+            sql.append(" TRANSACTION_MODE,LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
+            sql.append(" CREATED_BY,TRANSACTION_DATE,ITEM_SEGMENT1,");
+            sql.append(" ORGANIZATION_ID,TRANSACTION_QUANTITY,TRANSACTION_UOM,TRANSACTION_SOURCE_NAME,");
+            sql.append(" TRANSACTION_TYPE_ID,OPERATION_SEQ_NUM,SUBINVENTORY_CODE,PROJECT_ID,TASK_ID,LOCATOR_ID,");
+            sql.append(" REVISION");
+            sql.append(" )");
+            sql.append(" VALUES (");
+            sql.append(" INV.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
+            sql.append(" :transactionMode,:lastUpdatedBy,:lastUpdateDate,:creationDate,");
+            sql.append(" :createdBy,:transactionDate,:itemSegment1,");
+            sql.append(" :organizationId,:transactionQuantity,:transactionUom,:transactionSourceName,");
+            sql.append(" :transactionTypeId,:operationSeqNum,:subinventoryCode,:projectId,:taskId,:locatorId,");
+            sql.append(" :revision");
+            sql.append(" )");
+            sql.append(" RETURNING TRANSACTION_INTERFACE_ID into :transactionInterfaceId ;");
+            sql.append(" END;");
+
+            SessionImpl sessionImpl = (SessionImpl) sessionOra;
+            Connection conn = sessionImpl.connection();
+            CallableStatement query = conn.prepareCall(sql.toString());
+            query.setString("sourceCode","TIPQA");
+            query.setLong("sourceHeaderId",1L);
+            query.setLong("sourceLineId",1L);
+            query.setLong("processFlag",1L);
+            query.setLong("transactionMode",3L);
+            query.setLong("lastUpdatedBy",-1);
+            query.setTimestamp("lastUpdateDate", now);
+            query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
+            query.setLong("createdBy",-1L);
+            query.setTimestamp("transactionDate",(java.sql.Timestamp) now);
+            query.setString("itemSegment1",gHostTrans.getPartNumber());
+            query.setString("organizationId",gHostTrans.getWarehouse());
+            query.setBigDecimal("transactionQuantity",gHostTrans.getQtyAccepted());
+            query.setString("transactionUom",gHostTrans.getInventoryUom());
+            query.setString("transactionSourceName",gHostTrans.getQaOrderNumber());
+            query.setString("transactionTypeId",gHostTrans.getHostOrderNumber());
+            query.setString("subinventoryCode",gHostTrans.getLocationAccept());
+            if(gHostTrans.getStepOrder() != null) {
+                query.setLong("operationSeqNum",gHostTrans.getStepOrder());
+            } else {
+                query.setNull("operationSeqNum", java.sql.Types.NUMERIC);
+            }
+            if(gHostTrans.getProjectId() != null) {
+                query.setLong("projectId",gHostTrans.getProjectId());
+            } else {
+                query.setNull("projectId",java.sql.Types.NUMERIC);
+            }
+            if(gHostTrans.getTaskId() != null) {
+                query.setLong("taskId",gHostTrans.getTaskId());
+            } else {
+                query.setNull("taskId",java.sql.Types.NUMERIC);
+            }
+            if(gHostTrans.getLocatorId() != null) {
+                query.setLong("locatorId",gHostTrans.getLocatorId());
+            } else {
+                query.setNull("locatorId",java.sql.Types.NUMERIC);
+            }
+            query.setString("revision",gHostTrans.getPartRevision());
+            query.registerOutParameter("transactionInterfaceId", java.sql.Types.NUMERIC);
+            query.execute();
+            success = query.getLong("transactionInterfaceId");
+            return success;
+        } catch (Exception e){
+            Exception exception = new Exception(e);
+            throw exception;
+        } 
+    }
+    void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
+        
+        
+        try {
+            Date now = dateUtils.getDateTime();
+            StringBuilder sql = new StringBuilder();
+            sql.append(" INSERT INTO INV.MTL_TRANSACTION_LOTS_INTERFACE");
+            sql.append(" (");
+            sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_LINE_ID,PROCESS_FLAG,");
+            sql.append(" LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
+            sql.append(" CREATED_BY,TRANSACTION_QUANTITY,LOT_NUMBER,LOT_EXPIRATION_DATE");  ///Adding lot unknowningliy.
+            sql.append(" )");
+            sql.append(" VALUES (");
+            sql.append(" :transactionInterfaceId,:sourceCode,:sourceLineId,:processFlag,");
+            sql.append(" :lastUpdatedBy,:lastUpdateDate,:creationDate,");
+            sql.append(" :createdBy,:transactionQuantity,:lotNumber,:lotExpirationDate");
+            sql.append(" )");
+            
+            SQLQuery query = sessionOra.createSQLQuery(sql.toString());
+            
+            query.setParameter("transactionInterfaceId",id);
+            query.setParameter("sourceCode","TIPQA");
+            query.setParameter("sourceLineId",1L);
+            query.setParameter("processFlag",1L);
+            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdateDate",now);
+            query.setParameter("creationDate",gHostTrans.getDateCompleted());
+            query.setParameter("createdBy",-1L);
+            query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
+            query.setParameter("lotNumber",gHostTransDisp.getLotCode()); 
+            query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire());
+            query.executeUpdate();
+            
+        } catch (Exception e) {
+            
+            Exception exception = new Exception(e);
+            throw exception;
+            
+        }    
+    }
+    void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
+        
+        try {
+            Date now = dateUtils.getDateTime();
+            StringBuilder sql = new StringBuilder();
+            sql.append(" INSERT INTO INV.MTL_SERIAL_NUMBERS_INTERFACE");
+            sql.append(" (");
+            sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_LINE_ID,LAST_UPDATED_BY,");
+            sql.append(" LAST_UPDATE_DATE,CREATION_DATE,CREATED_BY,");
+            sql.append(" FM_SERIAL_NUMBER");
+            sql.append(" )");
+            sql.append(" VALUES(");
+            sql.append(" :transactionInterfaceId,:sourceCode,:sourceLineId,:lastUpdatedBy,");
+            sql.append(" :lastUpdateDate,:creationDate,:createdBy,");
+            sql.append(" :fmSerialNumber");
+            sql.append(" )");
+            sql.append(" ");
+            
+            SQLQuery query = sessionOra.createSQLQuery(sql.toString());
+            
+            query.setParameter("transactionInterfaceId",id);
+            query.setParameter("sourceCode","TIPQA");
+            query.setParameter("sourceLineId",1L);
+            query.setParameter("lastUpdatedBy",-1L);
+            query.setParameter("lastUpdateDate",now);
+            query.setParameter("creationDate",gHostTrans.getDateCompleted());
+            query.setParameter("createdBy",-1L);
+            query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
+            query.executeUpdate();
+            
+        } catch (Exception e) {
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    public Boolean processAgentMaterialTransactions (AgentInfoDTO agentInfo, long logId){
+        Boolean response = false;
+        Session sessionOra = null;
+        Session session = null;
+        Transaction tx = null;
+        
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try{
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            if(!isNull(sessionFactoryORA)){     
+                
+                session = sessionFactory.getCurrentSession();
+                sessionOra = sessionFactoryORA.openSession();     
+                
+                try {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started MaterialTransactions Agent", logs);
+                    List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransList (session,agentInfo);
+                    
+                    for( GHostTrans gHostTrans : gHostTransList){
+                        GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getTransId(), agentInfo);
+                        if(gHostTransDisp == null){
+                            continue;
+                        }
+                        long id = -1L;
+                        try{
+                           tx = sessionOra.beginTransaction();
+                           
+                           tx.setTimeout(1000);
+                           
+                           id = insertIntoTransactionsInterface (session, sessionOra,gHostTrans,gHostTransDisp,tx);
+                           
+                           if(gHostTransDisp.getLotCode() != null) {
+                           insertIntoTransactionsLotInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
+                           }
+                           if(gHostTransDisp.getSerialNum() != null) {
+                           insertIntoSerialNumbersInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
+                           }
+                           gHostTrans.setTranstat("C");
+                           gHostTransDisp.setTranstat("C");
+                           gHostTransDAO.updateGHostTrans(gHostTrans, session);
+                           gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp, session);
+                           
+                           tx.commit();
+                           agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Processed TCM Material Allocation Record: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID"
+                                    + id + "  for Work "
+                                    + "Order " + gHostTrans.getHostOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
+                                    + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: " ///Lot Code Naai...
+                                    + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(),logs);
+                        } catch (Exception e) {
+                            tx.rollback();
+                            
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
+                                        + id +" for Work Order  " + gHostTrans.getHostOrderNumber()
+                                        + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
+                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs);
+                        }
+                    } 
+                    
+                } catch(Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "Exception in MaterialTransactions : " + e.getMessage(),logs);
+                    return false;
+                } finally {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed MaterialTransactions", logs);
+                    agentLog.pushAgentLog(logs, true);
+                }
+            }     
+        } catch(Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                   "Exception in MaterialTransacations : " + e.getMessage(),logs);
+            return false;
+        } finally {
+            if (sessionOra != null) {
+                sessionOra.close();
+            }
+        }
+        return response;
+    }
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = true;
-
-
-
         QAToOracleOptions agentOptions;
 
         String aslStatusViewName = "TIPQA_ASL_STATUSES_V";
@@ -2096,10 +2330,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                                  SessionFactory sessionFactoryORA, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session sessionOra = null;
-        Session session = null;
+        
         Transaction tx = null;
         try {
-            session = sessionFactory.getCurrentSession();
             sessionOra = sessionFactoryORA.openSession();
             tx = sessionOra.beginTransaction();
             List<String> dontProcessWithHostOrdNumber = new ArrayList<>();
@@ -2175,9 +2408,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut", logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
+
             if (sessionOra != null) {
                 sessionOra.close();
             }
