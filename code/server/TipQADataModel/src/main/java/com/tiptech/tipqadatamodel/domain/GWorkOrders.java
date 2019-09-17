@@ -1,4 +1,4 @@
-// LINT_TAG 1BA8A9283B324B8CC0162BB2C4F5D6549814F6F3980E29E97792D92A503CEB41
+// LINT_TAG 11B9024F36A084EAD76026FB00494148C4628831205939DD781DED2501994730
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -86,6 +86,9 @@ public class GWorkOrders  extends DomainBase {
     private Long templateRoutingSeqIdUsed;
     private String warehouse;
     private String completionSubinventory;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
     @Getter
     @Setter
     private Long planNumber;
@@ -537,9 +540,28 @@ public class GWorkOrders  extends DomainBase {
 
     public void setCompletionSubinventory(String completionSubinventory) {
         this.completionSubinventory = completionSubinventory;
+    }    
+    public Long getProjectId() {
+        return projectId;
     }
 
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
 
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
 }
-
-

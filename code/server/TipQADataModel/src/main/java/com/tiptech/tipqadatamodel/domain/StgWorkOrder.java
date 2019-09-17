@@ -1,4 +1,4 @@
-// LINT_TAG B578C97E47A9F0BFF2A2CC6EB42BCA9EDB04DD18736222D138A367691FA36255
+// LINT_TAG 9FC94594A9755CF935D5F587F42E34766B4E90A91CCEFE1E33EDD0897DA6856D
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -38,4 +38,7 @@ public class StgWorkOrder extends StgMasterBase {
     private Date schCompleteDate;
     private Date configEffDate;
     private String completionSubinventory;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
 }
