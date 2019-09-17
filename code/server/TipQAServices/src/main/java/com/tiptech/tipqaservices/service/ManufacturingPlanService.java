@@ -1,4 +1,4 @@
-// LINT_TAG CE4B256DA4C9F3EE6ADEDF9FA85328E0420B328896256E3A6AD8DEE905B31A8A
+// LINT_TAG 485C3500753FEAB6ACF1382FC2CE021FAEAB287DD8D642C08FBB57436A3189BA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -96,6 +96,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Collections;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -619,7 +620,9 @@ public class ManufacturingPlanService {
         if (!instructionList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "S", "NEW"));
         }
-        
+
+        saveObjectList.removeAll(Collections.singleton(null));
+
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
