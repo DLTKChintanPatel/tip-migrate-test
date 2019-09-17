@@ -1,4 +1,4 @@
-// LINT_TAG 901FF6A00C6E9C7196EEB19EE3309BD07BB7DC475648516BF999200E63FDB7B1
+// LINT_TAG 403723C96E0E34E1689614643AC834367FAE465B1E8BFDAAE48C0AE44F0CE6C6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -229,7 +229,7 @@ public class TemperatureControlledMaterialService {
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
@@ -460,7 +460,7 @@ public class TemperatureControlledMaterialService {
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW");
                 }
