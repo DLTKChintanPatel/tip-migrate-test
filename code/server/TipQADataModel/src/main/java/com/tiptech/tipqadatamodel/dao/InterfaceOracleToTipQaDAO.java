@@ -10,9 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
+import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
@@ -37,13 +38,14 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -180,6 +182,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private  StgPoDistributionsDAO stgPoDistributionsDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private StgSnTransactionsDAO stgSnTransactionsDAO;
+
+    @Autowired
+    private StgLotTransactionsDAO stgLotTransactionsDAO;
 
 
     @PostConstruct
@@ -437,6 +448,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
@@ -4277,12 +4289,305 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
-        processSnTransaction(agentInfo,logId);
-        return true;
+        Boolean response = processSnTransaction(agentInfo,logId);
+        response = processLotTransaction(agentInfo,logId) && response;
+        return response;
     }
 
-    private void processSnTransaction(AgentInfoDTO agentInfo,  long logId) throws Exception {
+    private Boolean processSnTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sn Transactions");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Sn Transaction Filter 'Sub Inventory' is empty"));
+                return false;
+            }
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "SN_TRANSACTION");
+            lastRan = hostDateObj.getDateModified();
 
+            StringBuilder sql = new StringBuilder(1024);
+            String mainViewName =  "TIPQA_SN_TRANSACTIONS_V";
+            sql.append("SELECT " +
+                    "LAST_UPDATE_DATE, " +
+                    "ORGANIZATION_ID, " +
+                    "WAREHOUSE, " +
+                    "PART_NUMBER, " +
+                    "UNIT_OF_MEASURE, " +
+                    "INVENTORY_ITEM_ID, " +
+                    "PART_DESCRIPTION, " +
+                    "PART_REVISION, " +
+                    "SUBINVENTORY_CODE, " +
+                    "LOCATOR_ID, " +
+                    "LOCATION_DESCRIPTION, " +
+                    "\"ROW\", " +
+                    "RACK, " +
+                    "BIN, " +
+                    "PROJECT_ID, " +
+                    "TASK_ID, " +
+                    "DELIMITER, " +
+                    "\"LOCATOR\", " +
+                    "SERIAL_NUMBER, " +
+                    "LOT_NUMBER, " +
+                    "EXPIRATION_DATE, " +
+                    "CURRENT_STATUS, " +
+                    "CURRENT_STATUS_DESC, " +
+                    "PLANNING_GROUP, " +
+                    "TRANSACTION_QUANTITY " +
+                    "FROM ");
+            sql.append(mainViewName);
+            sql.append(" WHERE ");
+            sql.append(" SUBINVENTORY_CODE IN :SUBINVETORIES ");
+            sql.append(" AND ORGANIZATION_ID IN :ORGIDS ");
+            if (!isNull(lastRan)) {
+                sql.append(" and (LAST_UPDATE_DATE > :lastRan)");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if(!isNull(sessionFactoryORA)) {
+                Session sessionORA = sessionFactoryORA.openSession();
+                Session sessionTipWeb = sessionFactory.openSession();
+                try {
+                    boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Inventory agent Error: " + mainViewName + " not found");
+                        return false;
+                    }
+                    SQLQuery query = sessionORA.createSQLQuery(sql.toString());
+                    query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
+                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    query.setParameterList("ORGIDS",organizationIds);
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+                    List<Object[]> hostSnTransactions = query.list();
+                    for(Object[] queryResult : hostSnTransactions) {
+
+                        String logMessage = String.format("Sn Transcation Record: Part Number: %s, Quantity: %s, " +
+                                "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
+                                "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[18]),
+                                String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
+
+                        int index = 0;
+                        hostRecordDate = (Date) queryResult[index++];
+                        StgSnTransactions snTransactions = new StgSnTransactions();
+                        snTransactions.setHostLastModifiedDate(hostRecordDate);
+                        BigDecimal hostOrganization = (BigDecimal) queryResult[index++];
+                        snTransactions.setHostOrganization(hostOrganization.toString());
+                        snTransactions.setWarehouse((String) queryResult[index++]);
+                        snTransactions.setPartNumber((String) queryResult[index++]);
+                        snTransactions.setUnitOfMeasure((String) queryResult[index++]);
+                        index++;
+                        snTransactions.setPartDesc((String) queryResult[index]);
+                        snTransactions.setPartDesc2((String) queryResult[index++]);
+                        snTransactions.setPartRevision((String) queryResult[index++]);
+                        snTransactions.setSubinventory((String) queryResult[index++]);
+                        BigDecimal locatorId = (BigDecimal) queryResult[index++];
+                        snTransactions.setLocatorId(isNull(locatorId) ? null : locatorId.longValue());
+                        snTransactions.setLocationDescription((String) queryResult[index++]);
+                        snTransactions.setRow((String) queryResult[index++]);
+                        snTransactions.setRack((String) queryResult[index++]);
+                        snTransactions.setBin((String) queryResult[index++]);
+                        snTransactions.setProjectId((String) queryResult[index++]);
+                        snTransactions.setTaskId((String) queryResult[index++]);
+                        snTransactions.setDelimiter((String) queryResult[index++]);
+                        snTransactions.setLocator((String) queryResult[index++]);
+                        snTransactions.setSerialnum((String) queryResult[index++]);
+                        snTransactions.setLotNumber((String) queryResult[index++]);
+                        index++;
+                        BigDecimal currentStatus = (BigDecimal) queryResult[index++];
+                        if(!isNull(currentDate) && currentStatus.longValue() == 3) {
+                            snTransactions.setTransType("A");
+                        } else {
+                            snTransactions.setTransType("D");
+                        }
+                        index++;
+                        snTransactions.setPlanningGroup((String) queryResult[index++]);
+                        BigDecimal transactionQuantity = (BigDecimal) queryResult[index];
+                        snTransactions.setTransactionQuantity(isNull(transactionQuantity) ? null : transactionQuantity.toString());
+                        snTransactions.setBusinessUnit(agentInfo.getBusinessUnit());
+                        snTransactions.setHostLastImportDate(dateUtils.getDateTime());
+                        snTransactions.setHostMrpType(agentInfo.getMrpType());
+                        snTransactions.setrStatus("A");
+
+                        response = stgSnTransactionsDAO.saveSnTransaction(snTransactions,true,logId, agentInfo, logs, sessionTipWeb);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    sessionORA.close();
+                    sessionTipWeb.close();
+                }
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processSnTransaction Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgSnTransactions");
+        }
+        return  response;
+    }
+
+    private Boolean processLotTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Lot Transactions");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            if(isNull(agentOptions.subInventories) || agentOptions.subInventories.isEmpty() ) {
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Lot Transaction Filter 'Sub Inventory' is empty"));
+                return false;
+            }
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "LOT_TRANSACTION");
+            lastRan = hostDateObj.getDateModified();
+            StringBuilder sql = new StringBuilder(1024);
+            String mainViewName =  "TIPQA_LOT_TRANSACTIONS_V";
+            sql.append("SELECT " +
+                    "LAST_UPDATE_DATE, " +
+                    "ORGANIZATION_ID, " +
+                    "WAREHOUSE, " +
+                    "PART_NUMBER, " +
+                    "UNIT_OF_MEASURE, " +
+                    "INVENTORY_ITEM_ID, " +
+                    "PART_DESCRIPTION, " +
+                    "PART_REVISION, " +
+                    "SUBINVENTORY_CODE, " +
+                    "LOCATOR_ID, " +
+                    "LOCATION_DESCRIPTION, " +
+                    "\"ROW\", " +
+                    "RACK, " +
+                    "BIN, " +
+                    "PROJECT_ID, " +
+                    "TASK_ID, " +
+                    "DELIMITER, " +
+                    "\"LOCATOR\", " +
+                    "SERIAL_NUMBER, " +
+                    "LOT_NUMBER, " +
+                    "EXPIRATION_DATE, " +
+                    "CURRENT_STATUS, " +
+                    "CURRENT_STATUS_DESC, " +
+                    "PLANNING_GROUP, " +
+                    "TRANSACTION_QUANTITY " +
+                    "FROM ");
+            sql.append(mainViewName);
+            sql.append(" WHERE ");
+            sql.append(" SUBINVENTORY_CODE IN :SUBINVETORIES ");
+            sql.append(" AND ORGANIZATION_ID IN :ORGIDS ");
+            if (!isNull(lastRan)) {
+                sql.append(" and (LAST_UPDATE_DATE > :lastRan)");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if(!isNull(sessionFactoryORA)) {
+                Session sessionORA = sessionFactoryORA.openSession();
+                Session sessionTipWeb = sessionFactory.openSession();
+                try {
+                    boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
+                    if (!mainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Inventory agent Error: " + mainViewName + " not found");
+                        return false;
+                    }
+                    SQLQuery query = sessionORA.createSQLQuery(sql.toString());
+                    query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
+                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    query.setParameterList("ORGIDS",organizationIds);
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+                    List<Object[]> hostSnTransactions = query.list();
+                    for(Object[] queryResult : hostSnTransactions) {
+                        String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
+                                "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
+                                "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),
+                                String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage , logs);
+                        StgLotTransactions lotTransactions = stgLotTransactionsDAO.getLotTransactions(queryResult);
+                        Boolean newRecord = false;
+                        int index = 0;
+                        hostRecordDate = (Date) queryResult[index++];
+                        if(lotTransactions != null) {
+                            BigDecimal transactionQuality = (BigDecimal) queryResult[24];
+                            lotTransactions.setTransactionQuantity(transactionQuality.toString());
+                        }else {
+                            lotTransactions = new StgLotTransactions();
+                            newRecord = true;
+                            lotTransactions.setHostLastModifiedDate(hostRecordDate);
+                            lotTransactions.setHostOrganization(queryResult[index++].toString());
+                            lotTransactions.setWarehouse((String) queryResult[index++]);
+                            lotTransactions.setPartNumber((String) queryResult[index++]);
+                            lotTransactions.setUnitOfMeasure((String) queryResult[index++]);
+                            index++;
+                            lotTransactions.setPartDesc((String) queryResult[index]);
+                            lotTransactions.setPartDesc2((String) queryResult[index++]);
+                            lotTransactions.setPartRevision((String) queryResult[index++]);
+                            lotTransactions.setSubinventory((String) queryResult[index++]);
+                            BigDecimal locatorId = (BigDecimal) queryResult[index++];
+                            lotTransactions.setLocatorId(isNull(locatorId) ? null : locatorId.longValue());
+                            lotTransactions.setLocationDescription((String) queryResult[index++]);
+                            lotTransactions.setRow((String) queryResult[index++]);
+                            lotTransactions.setRack((String) queryResult[index++]);
+                            lotTransactions.setBin((String) queryResult[index++]);
+                            lotTransactions.setProjectId((String) queryResult[index++]);
+                            lotTransactions.setTaskId((String) queryResult[index++]);
+                            lotTransactions.setDelimiter((String) queryResult[index++]);
+                            lotTransactions.setLocator((String) queryResult[index++]);
+                            index++;
+                            lotTransactions.setLotNumber((String) queryResult[index++]);
+                            lotTransactions.setExpirationDate((Date) queryResult[index++]);
+                            index++;
+                            index++;
+                            lotTransactions.setPlanningGroup((String) queryResult[index++]);
+                            BigDecimal transactionQuality = (BigDecimal) queryResult[index++];
+                            lotTransactions.setTransactionQuantity(transactionQuality.toString());
+                            lotTransactions.setTransType("A");
+                            lotTransactions.setBusinessUnit(agentInfo.getBusinessUnit());
+                            lotTransactions.setHostLastImportDate(dateUtils.getDateTime());
+                            lotTransactions.setHostMrpType(agentInfo.getMrpType());
+                            lotTransactions.setrStatus("A");
+                        }
+
+                        response = stgLotTransactionsDAO.saveLotTransaction(lotTransactions,newRecord,logId,agentInfo,logs,sessionTipWeb);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    sessionORA.close();
+                    sessionTipWeb.close();
+                }
+            }
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processLotTransaction Exception: " + e.getMessage(), logs);
+
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgLotTransactions");
+        }
+        return  response;
     }
 
 }
