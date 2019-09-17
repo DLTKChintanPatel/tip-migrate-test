@@ -1,4 +1,4 @@
-// LINT_TAG EC29B5C6B6C44AE2484817C1F8CE8B42DA759CA9CE42DEE86ECB7178565606B7
+// LINT_TAG 2DFCF182CA2C23D308933F34F8F1E73D59C6B9EA66340965AD1B2DE12B2D9EDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,6 +582,12 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
+            case "MaterialTransactions":
+                columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransMaterialTransactions");
+                columnsSet2 = getAgentMaintenanceGridColumns(GHostTransDisp.class,"gHostTransDispMaterialTransactions");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
             case "Operation":
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransOperation");
                 classes.add(columnsSet1);
@@ -952,6 +958,88 @@ public class InterfaceService {
                     }  
                 };
                 break;
+            case "gHostTransMaterialTransactions":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("GHostTransPk");
+                        add("qtyRejected");
+                        add("qtyScrap");
+                        add("qtyMrb");
+                        add("location");
+                        add("transId");
+                        add("inspId");
+                        add("inspBy");
+                        add("ncsn");
+                        add("hostOrganization");
+                        add("errorMsg");
+                        add("hostPoKey");
+                        add("lineNumber");
+                        add("useInvtAbbrv");
+                        add("personnelId");
+                        add("locationMrb");
+                        add("locationReject");
+                        add("reasonCdReject");
+                        add("reasonCdScrap");
+                        add("qtyDestroyed");
+                        add("ardNumber");
+                        add("hostInspId");
+                        add("origLotQty");
+                        add("operationCode");
+                        add("autoReceivedMethod");
+                        add("ncSummary");
+                        add("ncnumber");
+                        add("hostQtyAccepted");
+                        add("hostQtyRejected");
+                        add("hostQtyScrap");
+                        add("hostQtyMrb");
+                        add("hostQtyDestroyed");
+                        add("costpointQcInspectId");
+                        add("stepOrderSub");
+                        add("ncReferenceDoc");
+                        add("receiptLine");
+                        add("operationStatus");
+                        add("opControlInspection");
+                        add("opControlManufacturing");
+                        add("opControlOsp");
+                        add("paymentDisp");
+                        add("locationScrap");
+                        add("locationDit");
+                        add("holdStatus");
+                        add("dateModified");
+                        add("mfgCageCode");
+                        add("inspOrigin");
+                        add("locationAcceptBin");
+                        add("locationRejectBin");
+                        add("locationMrbBin");
+                        add("locationScrapBin");
+                        add("locationDitBin");
+                    }
+                };
+                break;
+            case "gHostTransDispMaterialTransactions":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("gHostTransPk");
+                        add("GHostTransDispPk");
+                        add("transId");
+                        add("dateCode");
+                        add("disposition");
+                        add("hostInspId");
+                        add("hostSerialLotSubKey");
+                        add("hostTransQty");
+                        add("ncnumber");
+                        add("ardNumber");
+                        add("systemLot");
+                        add("paymentDisp");
+                        add("ncsn");
+                        add("dateModified");
+                        add("heatCode");
+                        add("inspId");
+                        add("traceCode");
+                    }
+                };
+                break;
+
 
             default:
                 ignoredColumns = new ArrayList();
@@ -1222,6 +1310,28 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "gHostTransMaterialTransactions":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("transtat");
+                        add("businessUnit");
+                        add("moduleCode");
+                        add("locatorId");
+                        add("taskId");
+                        add("projectId");
+                    }
+                };
+                break;
+            case "gHostTransDispMaterialTransactions":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("transtat");
+                        add("businessUnit");
+                        add("moduleCode");
+                    }
+                };
+                break;
+
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -1244,6 +1354,8 @@ public class InterfaceService {
         List <String> nonEditableWorkOrderFields = getNonEditableColumnForAgentMaintenance(tableType);
         for(Field field : finalFieldsSet) {
             AgnetMaintenanceGridDynamicColumnDTO column = new AgnetMaintenanceGridDynamicColumnDTO();
+            //todo remove
+            logger.debug("add(\"" + field.getName() + "\");");
             if(!removableWorkOrderFields.contains(field.getName())) {
                 column.setColumnName(field.getName());
                 String dataType = field.getType().getSimpleName();
@@ -1365,6 +1477,12 @@ public class InterfaceService {
                     gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE");
                     gridResults.setgHostTransData(gHostTransData);
                     break;
+                case "MaterialTransactions":
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "TCM");
+                    gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null, statuses, boundType, "TCM");
+                    gridResults.setgHostTransData(gHostTransData);
+                    gridResults.setgHostTransDispData(gHostTransDispData);
+                    break;
                 default:
                     break;
             }
@@ -1437,6 +1555,10 @@ public class InterfaceService {
                     break;
                 case "Operation":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    break;
+                case "MaterialTransactions":
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
                     break;
                 default:
                     break;
