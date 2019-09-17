@@ -1,4 +1,4 @@
-// LINT_TAG D54819AE359C5BBFEC8499FE8D976C57DE06476B234A1022B388B57D0177CE59
+// LINT_TAG AA379B32162C801F8AB938B020E97A1BC747C496DECD17EE746B36DF89744855
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -27,10 +28,12 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+
 import java.util.List;
 
 
@@ -58,6 +61,8 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgVendorSites> stgVendorSitesData;
     private List<StgWorkOrder> stgWorkOrderData;
     private List<StgWorkOrderOperationSteps> stgWorkOrderOperationSteps;
+    private List<StgSnTransactions> stgSnTransactionsData;
+    private List<StgLotTransactions> stgLotTransactionsData;
     
     
     //Outbound agent data
@@ -267,6 +272,20 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     public void setgHostVendorCommodityStatusData(List<GHostVendorCommodityStatus> gHostVendorCommodityStatusData) {
         this.gHostVendorCommodityStatusData = gHostVendorCommodityStatusData;
     }
-    
-    
+
+    public List<StgSnTransactions> getStgSnTransactionsData() {
+        return stgSnTransactionsData;
+    }
+
+    public void setStgSnTransactionsData(List<StgSnTransactions> stgSnTransactionsData) {
+        this.stgSnTransactionsData = stgSnTransactionsData;
+    }
+
+    public List<StgLotTransactions> getStgLotTransactionsData() {
+        return stgLotTransactionsData;
+    }
+
+    public void setStgLotTransactionsData(List<StgLotTransactions> stgLotTransactionsData) {
+        this.stgLotTransactionsData = stgLotTransactionsData;
+    }
 }

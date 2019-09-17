@@ -1,4 +1,4 @@
-// LINT_TAG 6FA4DB3D484836B72019EC2714C2AEC598B9CDBCC796FA87B571F463313C7B82
+// LINT_TAG 80A66975641C0C551CEFC2D475A56AD6F89A66B5CADB522C19AA4AD61CA5CA4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,7 +247,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
         } catch (Exception e) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Failed to process Agent" + agentInfo.getAgentType());
+                    "Failed to process Agent " + agentInfo.getAgentType());
         } finally {
             if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
@@ -331,7 +331,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
-		        case OPERATION:
+		case OPERATION:
                     response = processAgentOperation(agentInfo, logId);
                     break;
                 case WORK_CENTER:
@@ -356,6 +356,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                     break;
                 case INVENTORY:
                     response = processAgentInventory(agentInfo,logId);
+                    break;
+                case MATERIAL_TRANSACTIONS:
+                    response = processAgentMaterialTransactions(agentInfo,logId);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -468,6 +471,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentInventory(AgentInfoDTO agentInfoDTO, long logId) throws Exception {
+        return true;
+    }
+    
+    Boolean processAgentMaterialTransactions(AgentInfoDTO agentInfoDTO, long logId) throws Exception {
         return true;
     }
 }
