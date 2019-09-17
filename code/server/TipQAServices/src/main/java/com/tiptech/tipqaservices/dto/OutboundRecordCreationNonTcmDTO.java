@@ -1,4 +1,4 @@
-// LINT_TAG 60C062C17B9F3CCECABBC6249A3FB074644F211565A7FE87B1D85D18E7D6D846
+// LINT_TAG 32CE49B4D71D88DDADCA2A667DD078E2E35C36810A6790486076524C63DA451B
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
@@ -11,13 +11,15 @@ public class OutboundRecordCreationNonTcmDTO {
     private String warehouse;
     private String partNumber;
     private String businessUnit;
-    private String projectId;
-    private long taskId; // keeping same data type as GHostTrans
-    private String locatorId;
+    private Long projectId;
+    private Long taskId;
+    private Long locatorId;
     private String lotNumber;
     private String serialnum;
     private BigDecimal transactionQuantity;
     private Date shelfLifeExpirationDate;
+    private String hostOrganization; // it may be of numeric type; but G_HOST_TRANS has the field as alpha and the current G_SN_TRANSACTION has the field as alpha too
+    // but as the requirement has G_SN_TRANSACTION.HOST_ORGANIZATION as of type numeric, for safety we should send host organization as string from client side
 
     public String getSubinventory() {
         return subinventory;
@@ -67,11 +69,11 @@ public class OutboundRecordCreationNonTcmDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getProjectId() {
+    public Long getProjectId() {
         return projectId;
     }
 
-    public void setProjectId(String projectId) {
+    public void setProjectId(Long projectId) {
         this.projectId = projectId;
     }
 
@@ -83,11 +85,11 @@ public class OutboundRecordCreationNonTcmDTO {
         this.taskId = taskId;
     }
 
-    public String getLocatorId() {
+    public Long getLocatorId() {
         return locatorId;
     }
 
-    public void setLocatorId(String locatorId) {
+    public void setLocatorId(Long locatorId) {
         this.locatorId = locatorId;
     }
 
@@ -121,5 +123,13 @@ public class OutboundRecordCreationNonTcmDTO {
 
     public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
     }
 }

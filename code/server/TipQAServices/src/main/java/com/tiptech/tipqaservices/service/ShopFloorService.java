@@ -1,4 +1,4 @@
-// LINT_TAG B244C778DED9E9913779FFE60E2EF24ED07D3A464E5CE3450C3B9E7501265DF2
+// LINT_TAG 20EAC2AF1828E22EE9D8AC750FD910BEBC02B134A318FFF7CAF17FFC248D6AAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3341,21 +3341,29 @@ public class ShopFloorService {
                 GHostTrans hostTrans = new GHostTrans();
                 hostTrans.setModuleCode("TCM");
                 hostTrans.setQaOrderNumber(request.getWorkOrder());
-                hostTrans.setQtyAccepted(request.getTransactionQuantity()); // or may be from material
-                // need clarification from Matt
+                if("P".equals(request.getTransactionType()) 
+                        && request.getTransactionQuantity() != null
+                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
+                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+                } else if("N".equals(request.getTransactionType()) 
+                        && request.getTransactionQuantity() != null
+                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
+                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+                }
+                hostTrans.setQtyAccepted(request.getTransactionQuantity());
                 hostTrans.setStepOrder(request.getStepOrder());
                 hostTrans.setHostOrderNumber(request.getTransactionTypeId());
                 hostTrans.setLocationAccept(material.getSubinventory());
                 hostTrans.setInventoryUom(material.getUnitOfMeasure());
                 hostTrans.setPartRevision(material.getPartRevision());
-                hostTrans.setWarehouse(material.getWarehouse());
+                hostTrans.setWarehouse(material.getHostOrganization());
                 hostTrans.setPartNumber(material.getPartNumber());
                 hostTrans.setDateCompleted(today);
                 hostTrans.setTranstat("R");
                 hostTrans.setBusinessUnit(material.getBusinessUnit());
-//                hostTrans.setProjectId(material.getProjectId());
+                hostTrans.setProjectId(material.getProjectId());
                 hostTrans.setTransId(material.getTaskId());
-//                hostTrans.setLocatorId(material.getLocatorId());
+                hostTrans.setLocatorId(material.getLocatorId());
                 hostTrans.setDateModified(today);
                 long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
                 GHostTransDisp hostTransDisp = new GHostTransDisp();

@@ -1,4 +1,4 @@
-// LINT_TAG BE14C9BADA09F3591F682D651CD27518C607E5D7BB47DEB2EEE58CA86C99C997
+// LINT_TAG 9752A9A3244098902306022C8FA70B6D90DE944BB08E0A59730659F2322507E4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -10,6 +10,7 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
     private Long stepOrder; // shop data operation step
     private String transactionTypeId; // if the data is integer on client side, then send it as a string
     private BigDecimal transactionQuantity;
+    private String transactionType; // P = positive, N=Negative
     private List<OutboundRecordCreationNonTcmDTO> transactionMaterialList;
 
     public String getWorkOrder() {
@@ -50,6 +51,14 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
 
     public void setTransactionMaterialList(List<OutboundRecordCreationNonTcmDTO> transactionMaterialList) {
         this.transactionMaterialList = transactionMaterialList;
+    }
+
+    public String getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(String transactionType) {
+        this.transactionType = transactionType;
     }
      
     @Override
