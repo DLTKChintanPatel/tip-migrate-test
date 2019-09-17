@@ -1,4 +1,4 @@
-// LINT_TAG C640FCBF59B09563D444C0BD9C6BF78ABEFF4E2CBCDF2219069712081A5A4A8F
+// LINT_TAG CC42A3A6DF122FC61AAFD800C7A2526C7CABAB9B038CC98A4B8DD25C00359822
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -494,7 +494,10 @@ class RIInitiationController extends ReceivingInspectionController {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
-                    if (this.domain.queryCheckBoxData.completedInspection || this.smPartStatusData.usesSubTierSuppliers == 'F' ||  this.domain.riSetup.activateSubTierSupplier != 'R') {
+                    if (this.domain.queryCheckBoxData.completedInspection ||
+                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||  
+                        (this.domain.riSetup.activateSubTierSupplier == "R" && 
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         angular.element('#warningMess').modal('show');
