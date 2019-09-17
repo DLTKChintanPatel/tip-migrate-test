@@ -1,4 +1,4 @@
-// LINT_TAG AB65C7138CC33BBA4825A835CACCB64E2D229D72303890B57D7BF3CA682497C1
+// LINT_TAG B379BA0580A0610456292726460B2C6632DB99BA9125FDA772515CCDBD18644A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -178,6 +178,7 @@ public class GBusinessUnit  extends DomainBase {
      private String oraRiSerialTrans;
      private String sendOnlyCompletedReceiver;
      private String autoCreateLotConfiguration;
+     private String materialTransaction;
      //Non DB
      private String isCommentRevised;
      private String commentText;
@@ -1574,7 +1575,12 @@ public class GBusinessUnit  extends DomainBase {
     public void setAutoCreateLotConfiguration(String autoCreateLotConfiguration) {
         this.autoCreateLotConfiguration = autoCreateLotConfiguration;
     }
-    
-    
-    
+
+    public String getMaterialTransaction() {
+        return materialTransaction;
+    }
+
+    public void setMaterialTransaction(String materialTransaction) {
+        this.materialTransaction = materialTransaction;
+    }
 }
