@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -388,19 +389,22 @@ public class GtReportService {
     }
     
     public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request) throws JRException {
+        List<JasperPrint> printList = new ArrayList<>();
+        for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
+            Map parameters = new HashMap();
+            parameters.put("toolNum", csv.getToolNum());
+            parameters.put("locationCode", csv.getLocationCode());
+            parameters.put("calDueDate", csv.getCalDueDate());
 
-        Map parameters = new HashMap();
-        parameters.put("toolNum", request.getToolNum());
-        parameters.put("locationCode", request.getLocationCode());
-        parameters.put("calDueDate", request.getCalDueDate());
-        
-        JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
-        
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
+
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            printList.add(jasperPrint);
+        }
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, request.getToolNum() + "_" + "transactionOut.pdf");
+        reportService.exportToPdf(printList, response, "transactionOut.pdf");
         
         return response;
     }

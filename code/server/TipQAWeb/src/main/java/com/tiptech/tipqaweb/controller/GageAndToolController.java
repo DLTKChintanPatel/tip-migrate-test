@@ -944,11 +944,14 @@ public class GageAndToolController {
         return response;
     }
     
-    @RequestMapping(value = "/gt/downloadTransactionOutPDF", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute GtTransactionOutCvsDTO req) {
+//    @RequestMapping(value = "/gt/downloadTransactionOutPDF", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+//    public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute GtTransactionOutCvsDTO req) {
+    @RequestMapping(value = "/gt/downloadTransactionOutPDF", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
         try {
-            ReportResponseDTO attachment = gtReportService.downloadTransactionOutPdf(req);
+            GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
+            ReportResponseDTO attachment = gtReportService.downloadTransactionOutPdf(request);
 
             byte[] contents = attachment.getAttachment();
 
