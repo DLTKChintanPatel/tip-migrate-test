@@ -1,4 +1,4 @@
-// LINT_TAG 16D967C06C866C963037DE1AF03721A5D627CB305893A8B22EBC0D8427CC34A6
+// LINT_TAG 7602E5ABE0D0009DD16830F6BB3D807402B2961BD3417884682864A52A62E9DF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1860,6 +1860,9 @@ public class InspectionService {
                     if ( "S".equals( ipResult.getCritType() ) ) {
                         inspectionCriteriaDTO.setPeriodType( ipCriteria.getPeriodType() );
                     }
+                    inspectionCriteriaDTO.setMachineCapable(ipCriteria.getMachineCapable());
+                    inspectionCriteriaDTO.setMachineDataDeviceId(ipCriteria.getMachineDataDeviceId());
+                    inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCriteria.getMachineDataRetrievalMethod());
                 }
                 
             } else {  //Common Criteria. 
@@ -1892,6 +1895,9 @@ public class InspectionService {
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                    inspectionCriteriaDTO.setMachineCapable(ipCommCrit.getMachineCapable());
+                    inspectionCriteriaDTO.setMachineDataDeviceId(ipCommCrit.getMachineDataDeviceId());
+                    inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCommCrit.getMachineDataRetrievalMethod());
                 }
             }
             

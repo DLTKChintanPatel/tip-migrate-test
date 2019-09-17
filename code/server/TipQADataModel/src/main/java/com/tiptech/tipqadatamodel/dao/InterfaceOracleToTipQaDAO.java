@@ -1,4 +1,4 @@
-// LINT_TAG E02649611D8E0C3E3A3B1F218979DC2E2454984CAD4C2DA49A6073980004E668
+// LINT_TAG DB2D145D86FD2F852D9244893DE55F8DB5E5AE10D583EF9B643C7DC6D4CECB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("WHERE 1=1 ");
 
             if (!agentOptions.organizationID.isEmpty()) {
-                sql.append("AND WAREHOUSE IN (:warehouseFilters) ");
+                sql.append(" AND WAREHOUSE IN :warehouseFilters ");
             }
 
 
@@ -491,7 +491,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date currentDate = null;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
+            //List<String> warehouseFilters = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -505,7 +505,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     if (!agentOptions.organizationID.isEmpty()) {
-                        query.setParameterList("warehouseFilters", warehouseFilters);
+                        query.setParameterList("warehouseFilters", organizationID.split(";"));
                     }
 
                     if (!isNull(lastRan)) {
@@ -627,6 +627,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             String orgCode = agentOptions.organizationID;
             String[] orgCodes = orgCode.split(";");
             List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
+            if(orgIds.isEmpty()){
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                "Work Order agent Error: 'Organization Code' is invalid ");
+                        return false;
+            }
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
@@ -731,7 +736,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         
                         if (projectId != null) {
                             projectQuery.setParameter("projectId", projectId);
-                            projectQuery.setParameter("ordIds", orgIds);
+                            projectQuery.setParameter("orgIds", orgIds);
                             
                             project = (String) projectQuery.getSingleResult();
                         } else {
@@ -768,6 +773,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWorkOrderStatus((queryResult[15] != null)? queryResult[15].toString() : "REL");
                         stgWorkOrder.setAcctClassCode((String) queryResult[16]);
                         stgWorkOrder.setWarehouse((String) queryResult[17]);
+                        stgWorkOrder.setCompletionSubinventory((String) queryResult[19]);
                         
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);

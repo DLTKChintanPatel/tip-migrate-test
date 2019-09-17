@@ -1,4 +1,4 @@
-// LINT_TAG 2E5F31E28E1BD742F14032A434B9776E3FB3AF4BC4FAED7F128E29C38D5AC3EC
+// LINT_TAG CA8FDD7D77998F850ACA75F6BEA62D86E96144164F404843D24DD750AD60C7A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -562,7 +562,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
         sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
-        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
         sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
         sql.append("       ON (TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS ");
         sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
@@ -1122,6 +1123,8 @@ public class TcmInventoryDAO extends BaseDAO{
         String inventoryStatus = req.getInventoryStatus();
         String poNumber = req.getPoNumber();
         Date dateOfInventory = req.getDateOfInventory();
+        String workOrder = req.getWorkOrder();
+        String receiverNumber = req.getReceiverNumber();
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
             predicates.add(builder.like(root.get("inventoryItemNumber"), inventoryItemNumber));
@@ -1144,6 +1147,12 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(dateOfInventory)) {
             predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));
         }
+        if (!isNullOrEmpty(workOrder)) {
+            predicates.add(builder.like(root.get("workOrder"), workOrder));
+        }
+        if (!isNullOrEmpty(receiverNumber)) {
+            predicates.add(builder.like(root.get("receiverNumber"), receiverNumber));
+        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = null;
@@ -1158,6 +1167,8 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setPoNumber(item.getPoNumber());
             row.setDateOfInventory(item.getDateOfInventory());
             row.setToolNum(item.getToolNum());
+            row.setWorkOrder(item.getWorkOrder());
+            row.setReceiverNumber(item.getReceiverNumber());
             response.add(row);
         }
         return response;

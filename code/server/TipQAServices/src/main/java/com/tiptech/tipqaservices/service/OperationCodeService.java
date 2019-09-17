@@ -1,4 +1,4 @@
-// LINT_TAG 9A7AB76CE7AA4D3CC707729C052BF9D46C5098B738225942813DB3C26BDCF3E1
+// LINT_TAG F867463D8D4C2CF7567F784635DE2FF132930513E28A1BD30DC376470B6BF57E
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -178,7 +178,8 @@ public class OperationCodeService {
                                 request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                                 request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                                 request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
-                                if(isNull(request.getOperationRecord().getPlanRevision())){
+                                // If plan number is null then we do not need to add plan revision
+                                if(isNull(request.getOperationRecord().getPlanRevision()) && !isNull(request.getOperationRecord().getPlanNumber())){
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
@@ -201,7 +202,8 @@ public class OperationCodeService {
                             request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                             request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
-                            if(isNull(request.getOperationRecord().getPlanRevision())){
+                            // If plan number is null then we do not need to add plan revision
+                            if(isNull(request.getOperationRecord().getPlanRevision()) && request.getOperationRecord().getPlanNumber() != null){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                             }
                             operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null, request.getRequiredToolsList());
@@ -438,7 +440,10 @@ public class OperationCodeService {
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
             }
             GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(newOperationRecord);
-            operationDAO.saveOrUpdate(changeEvent);
+            if (changeEvent != null) {
+                operationDAO.saveOrUpdate(changeEvent);
+            }
+            
             //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
             GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(), businessUnitList);
             newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
@@ -448,7 +453,9 @@ public class OperationCodeService {
             customElementRequest.setModuleRev(oldOperationRecord.getRevision());
             customElementRequest.setModuleName("SN");
             CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
-            customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+            if(customElementsForOldOperation.getCustomRecordDetail() != null) {
+                customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+            }
             response.setOperationRecord(newOperationRecord);
         }
         

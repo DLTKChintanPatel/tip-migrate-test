@@ -241,11 +241,10 @@ public class InterfaceService {
     public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType, serviceType);
-        
         for(AgentInfoDTO agentInfoIterator  : agentsInfo){
             AgentOptions agentOptions = agentInfoIterator.getAgentOptions();
             if("CRONS".equals(agentInfoIterator.getMrpType()) && "EMAIL".equals(agentInfoIterator.getAgentType())) {
-                agentOptions.tEmailOptions.smtpPwd = "";
+                agentOptions.tEmailOptions.smtpPwd =  agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
                 ObjectMapper mapper = new ObjectMapper();
                 AgentTEmailOptions res = mapper.readValue((String)agentInfoIterator.getAgentOptionsString(), AgentTEmailOptions.class);
                 res.tEmailOptions.smtpPwd = "";
@@ -383,7 +382,7 @@ public class InterfaceService {
         
         if("CRONS".equals(response.getAgentInfo().getMrpType()) && "EMAIL".equals(response.getAgentInfo().getAgentType())) {
             AgentOptions agentOptions = response.getAgentInfo().getAgentOptions();
-            agentOptions.tEmailOptions.smtpPwd = "";
+            agentOptions.tEmailOptions.smtpPwd = agentOptions.tEmailOptions.decryptPassword(agentOptions.tEmailOptions.smtpPwd);
             ObjectMapper mapper = new ObjectMapper();
             AgentTEmailOptions res = mapper.readValue((String)response.getAgentInfo().getAgentOptionsString(), AgentTEmailOptions.class);
             res.tEmailOptions.smtpPwd = "";

@@ -1,4 +1,4 @@
-// LINT_TAG 7D234E345D54E8C2FF1F5137798E4DE609E09C0A5E06DE9B0E62ED76C2C97EAC
+// LINT_TAG 18554379DD59D0BF50F18DA1DA7C0A5A783C16B8CFBB6E9ED7E64D35A4B8585E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -95,6 +97,12 @@ public class ShopFloorDAO extends BaseDAO {
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private ItemDAO itemDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -1563,6 +1571,19 @@ public class ShopFloorDAO extends BaseDAO {
         gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
         gHostTrans.setInspBy(""); //TODO
         gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
+        
+        if(workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(operationStepsReq.getBusinessUnit());
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
+            if(!isNullorEmpty(gBusinessUnit.getParentBu())) {
+                businessUnitList.add(gBusinessUnit.getParentBu());
+            }
+            GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList);
+            if(itemMaster != null && !isNullorEmpty(itemMaster.getUnitOfMeasure())) {
+                gHostTrans.setInventoryUom(itemMaster.getUnitOfMeasure());
+            }
+        }
 
         String hostOrg = "";
         String opControlInspection = "F";

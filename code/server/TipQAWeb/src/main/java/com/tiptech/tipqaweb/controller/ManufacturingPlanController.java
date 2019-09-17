@@ -1,4 +1,4 @@
-// LINT_TAG 8E402FDFAEBD32BF55AE3642581AB62AD48DDB060E4B2A0FAA5C7A10D93931C2
+// LINT_TAG 15E613C76FCB39689FFA6FA24B6CDC6038467633E1A16F28292486D363F99466
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -491,8 +491,11 @@ public class ManufacturingPlanController {
         UpdateReadyForApprovalStatusResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
-
+                if("PLAN HEADER".equals(request.getPlanItem())) {
+                    response = manufacturingPlanService.updateReadyForApprovalStatusForPlanHeader(request);
+                } else {
+                    response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
+                }
                 if (request.getPlanItem().equals("WORK ORDER")) {
                     
                     GWorkOrders wo = response.getgWorkOrderResponse();
