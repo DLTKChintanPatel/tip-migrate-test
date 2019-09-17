@@ -1,4 +1,4 @@
-// LINT_TAG 654DEC740472B360EEF35B73C82FCAD585A408E65E67789CF97431674C77A698
+// LINT_TAG 2ACD1DEAA266E624315E150AEBBE15CB0FD1BFA98B146AF5E92EBC0171821FED
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -179,6 +179,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
@@ -204,6 +205,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            if (this.critRecord.toleranceType == "C") {
+                this.isToleranceTypeCustom = true;
+            }
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
@@ -938,6 +942,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
         this.updateButtons();
         this.dataChanged();
+        this.isToleranceTypeCustom = false;
     }
 
     getCritStatusBasedOnParams () {
@@ -958,7 +963,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     handleTolearenceTypeSelection () {
-        this.isToleranceTypeCustom = false;
         if ( this.critRecord.toleranceType == "T" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
@@ -1018,10 +1022,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
-
-        if (!this.isDataModified && this.critRecord.toleranceType == "C") {
-            this.isToleranceTypeCustom = true;
-        }
     }
 
     calculateToleranceFieldValues () {
