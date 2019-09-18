@@ -278,7 +278,9 @@ class inventoryController extends InventoryMasterController {
                             let userInfo = data.data.riLockedBy + (data.data.fname ? ", " + data.data.fname + " " + data.data.lname : "");
                             let warningMessage = self.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                                angular.element('#receiverNumberFld').focus();
+                                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                                    angular.element('#receiverNumberFld').focus();
+                                }, 300);
                             });
                         } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
                             let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
@@ -369,6 +371,9 @@ class inventoryController extends InventoryMasterController {
             } else if (!inventory.container) {
                 let warningMessage = this.vari[0].ENTER_VALID_CONTAINER;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#containerInput' });
+            } else if (!inventory.partNumber) {
+                let warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#partNumberField' });
             } else if (inventory.poLine === null || inventory.poReleaseNum === null) {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
