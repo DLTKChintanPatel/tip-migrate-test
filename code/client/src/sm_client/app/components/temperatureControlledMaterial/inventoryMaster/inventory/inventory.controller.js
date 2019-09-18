@@ -23,6 +23,8 @@ class inventoryController extends InventoryMasterController {
         this.memoEdited = false;
         this.memoText = '';
         this.findFormLoaded = {};
+        this.poNumChanged = false;
+
         const self = this;
 
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {
@@ -47,6 +49,7 @@ class inventoryController extends InventoryMasterController {
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             self.setAttachmentConfig();
+            self.poNumChanged = false;
             if (this.domain.newRecord && !this.domain.copyRecordWIP) {
                 self.record = {};
                 self.memoText = '';
@@ -349,6 +352,10 @@ class inventoryController extends InventoryMasterController {
             record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
 
+        if (typeof record.manufactureDate === 'string') {
+            record.manufactureDate = new Date(record.manufactureDate);
+        }
+
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
     }
 
@@ -451,6 +458,7 @@ class inventoryController extends InventoryMasterController {
         this.record.poLine = data[0].poLine;
         this.record.poReleaseNum = data[0].releaseNum;
         this.getAdditionalPartData();
+        this.enableDisableWoRecFld();
     }
 
     getDataByPoNumber() {
@@ -507,6 +515,8 @@ class inventoryController extends InventoryMasterController {
         this.record.revision = 1;
         this.record.commentMtsn = 0;
         this.record.tcmInventoryPk = 0;
+        this.record.containerOpened = this.record.containerOpened ? this.record.containerOpened : "F";
+        this.record.dateOfInventory = this.dateToFrmtDate(new Date());
         this.formatForUi(this.record);
         this.gernateCopyOfAttachments(this.record);
     }
@@ -598,6 +608,14 @@ class inventoryController extends InventoryMasterController {
         this.record.workOrder = selectedRow.workOrder;
         this.record.priorityRating = selectedRow.priorityRating;
         this.dataChanged();
+    }
+
+    enableDisableWoRecFld() {
+        if (this.record.poNumber && (this.domain.newRecord && !this.domain.copyRecordWIP)) {
+            this.poNumChanged = true;
+        } else {
+            this.poNumChanged = false;
+        }
     }
 }
 

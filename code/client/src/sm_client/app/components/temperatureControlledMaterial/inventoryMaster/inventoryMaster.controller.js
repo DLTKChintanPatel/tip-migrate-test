@@ -311,6 +311,10 @@ class InventoryMasterController extends ComponentController {
         if (typeof params.inventory.dateReceiverCompleted === 'object') {
             params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
         }
+
+        if (typeof params.inventory.manufactureDate === 'object') {
+            params.inventory.manufactureDate = self.dateToFrmtDate(params.inventory.manufactureDate);
+        }
     }
 
     getMemoText() {
