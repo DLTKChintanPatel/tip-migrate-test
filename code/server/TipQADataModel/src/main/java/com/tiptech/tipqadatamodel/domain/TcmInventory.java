@@ -78,6 +78,9 @@ public class TcmInventory extends DomainBase {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
+    private String contract;
+    private String project;
+    private String priorityRating;
     
     public TcmInventory() {
     }
@@ -462,4 +465,30 @@ public class TcmInventory extends DomainBase {
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+    
+    
 }

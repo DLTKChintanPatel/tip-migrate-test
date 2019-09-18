@@ -140,6 +140,15 @@
         <property name="coolerLifeWarningMinutes" type="java.lang.Long">
             <column name="COOLER_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
         </property>
+        <property name="contract" type="string">
+            <column length="130" name="CONTRACT"/>
+        </property>
+        <property name="project" type="string">
+            <column length="50" name="PROJECT"/>
+        </property>
+        <property name="priorityRating" type="string">
+            <column length="30" name="PRIORITY_RATING"/>
+        </property>
     </class>
 </hibernate-mapping>
 

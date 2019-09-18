@@ -8356,3 +8356,10 @@ ROUTING_SEQUENCE_ID = Routing Sequence Id
 
 COPY_CURRENT_RECORD_WARNING = Do you wish to copy the current record as a new record?
 COPY_RECORD = Copy Record
+
+DATE_CONTAINER_OPENED = Date Container Opened
+CONTAINER_OPENED = Container Opened
+
+THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED = The Associated Receiver is currently being edited by (%1%) and it cannot be used while in a locked state
+ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED = The Associated Receiver is currently closed and cannot be updated
+DATE_OF_MANUFACTURE = Date of Manufacture
