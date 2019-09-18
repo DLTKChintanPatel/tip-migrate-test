@@ -6112,7 +6112,7 @@ TRANSACTED_DATE=Transacted Date
 USED_ON=Used on
 OVERWRITE_FIELD=Overwrite Field
 ENTER_VALID_SUPER=Please enter a valid Work Supervisor before continuing.
-REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED=Remove FROM RI Results if flowed RI record is deleted
+REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED=Remove FROMRI Results if flowed RI record is deleted
 WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS=Warn if Open NCs on Serial Number
 INDIVIDUAL_MEASUREMENT_HISTORY=Individual Measurement History
 PLEASE_CHECK_THE_CONSOLE_AND_SERVER_LOGS_FOR_DETAILS=Please check the console and server logs for details.
@@ -8324,7 +8324,7 @@ ENTER_SUPPLER_STATUS = Please enter a Supplier Status
 DUPLICATE_SUPPLIER_STATUS = Duplicate supplier status code already exists in the database.
 SUPPLIER_STATUS_NOT_FOUND = Supplier Status not found for current unit
 SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delete it.
-ENTER_MRP_STATUS = Please enter a MRP Status before continuing
+ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
 NUMBER_REGISTERED = Number Registered
 NUMBER_SCHEDULED = Number Scheduled
@@ -8356,8 +8356,16 @@ ROUTING_SEQUENCE_ID = Routing Sequence Id
 
 COPY_CURRENT_RECORD_WARNING = Do you wish to copy the current record as a new record?
 COPY_RECORD = Copy Record
+
+DATE_CONTAINER_OPENED = Date Container Opened
+CONTAINER_OPENED = Container Opened
+
+THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED = The Associated Receiver is currently being edited by (%1%) and it cannot be used while in a locked state
+ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED = The Associated Receiver is currently closed and cannot be updated
+DATE_OF_MANUFACTURE = Date of ManufactureCOPY_RECORD = Copy Record
 ROUTING_SEQUENCE_ID = Routing Sequence Id
-COPY_RECORD = Copy Record
+
+
 REQUIRE_MANUFACTURE_DATE = Require 'Date of Manufacture' on Inventory Master Record
 DAYS_PAST_MANUFACTURE_TO_WARN = Number of Days Past the 'Date of Manufacture' for Receipt to Activate a Warning
 MANUFACTURE_DATE = Date of Manufacture

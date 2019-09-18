@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -23,6 +24,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -118,6 +120,53 @@ public class RiTransactDAO extends BaseDAO {
 
         return response;
     }
+    
+    public List<RiTransact> getRiTransactByValues(String busUnit, String receiverNum, String lotCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+
+        final List<Predicate> predicates = new ArrayList<>(8);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("lotCode"), lotCode));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    @Transactional
+    public RiTransact getRiTransactRec(String busUnit, String lotCode, String receiverNum) {
+       StringBuilder sb = new StringBuilder(1048);
+        sb.append("Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n"
+                + " AND RI_TRANSACT.R_STATUS = 'A' \n"
+                + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
+                + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
+                + " AND RI_TRANSACT_PK NOT IN \n"
+                + " (SELECT RI_TRANSACT_PK \n"
+                + " FROM RI_TRANSACT_EXT \n"
+                + " WHERE RI_TRANSACT_EXT.BUSINESS_UNIT = :busUnit) \n");
+
+
+        // Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(RiTransact.class);
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("receiverNum", receiverNum);
+
+        RiTransact result = (RiTransact)query.uniqueResult();
+        return result;
+    }
+
 
     @Transactional
     public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
@@ -239,6 +288,50 @@ public class RiTransactDAO extends BaseDAO {
     public RiTransact saveRiTransact(RiTransact riTransact) {
         Session session = sessionFactory.getCurrentSession();
         return saveRiTransact(session, riTransact);
+    }
+    
+//    @Transactional
+//    public RiTransact saveRiTransactRec(RiTransact riTransact) {
+//        Session session = sessionFactory.getCurrentSession();
+//        return saveRiTransactRec(session, riTransact);
+//    }
+    
+    @Transactional
+    public RiTransact saveRiTransactRec(RiTransact riTransact) throws IllegalAccessException, InvocationTargetException {
+        boolean isNew = false;
+        if(riTransact.getRiTransactSn() == 0) {
+            isNew = true;
+            // get ritransactSn
+            ZNextId zNext = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
+            riTransact.setRiTransactSn(zNext.getNextId());
+            riTransact.setRevision(1L);
+        } else {
+            long rev = riTransact.getRevision();
+            rev++;
+            riTransact.setRevision(rev);
+        }
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            if(isNew) {
+                session.save(riTransact);
+            } else {
+                session.update(riTransact);
+            }
+
+            RiTransactHist hist = new RiTransactHist();
+            PropertyHelper.copyProperties(riTransact, hist, PropertyHelper.getNullPropertyNames(riTransact));
+            session.save(hist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return riTransact;
     }
 
     public RiTransact saveRiTransact(Session session, RiTransact riTransact) {
