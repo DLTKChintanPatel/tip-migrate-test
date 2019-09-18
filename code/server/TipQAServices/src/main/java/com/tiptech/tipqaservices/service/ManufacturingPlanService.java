@@ -1,4 +1,4 @@
-// LINT_TAG 485C3500753FEAB6ACF1382FC2CE021FAEAB287DD8D642C08FBB57436A3189BA
+// LINT_TAG DDDDD65DFC833B1500C08BDA3DF6BF7A8B1C6BF48648ACF1A435BA998E43544B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1016,6 +1016,10 @@ public class ManufacturingPlanService {
                     objectsToSaveOrUpdate.addAll(specificInstructionToActivate);
                 }
             }
+            
+            List<GManufacturingChangeRecord> manufacturingChangeRecordToDelete = new ArrayList<>();
+            manufacturingChangeRecordToDelete.addAll(manufacturingPlanDAO.getSummaryChangeEventRecord(manufacturingPlanToCancel.getPlanNumber(), manufacturingPlanToCancel.getPlanRevision(), businessUnitList, ""));
+            objectsToDelete.addAll(manufacturingChangeRecordToDelete);
             //Specific Instruction
             
             manufacturingPlanDAO.cancelManufacturingPlanRevision(objectsToSaveOrUpdate, objectsToDelete, operationToInactive);
