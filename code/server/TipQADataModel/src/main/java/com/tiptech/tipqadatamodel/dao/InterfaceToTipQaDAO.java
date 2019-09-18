@@ -1,4 +1,4 @@
-// LINT_TAG 94C9F60ECF6B99D5DB6524EED323EF93B54028D0B9BD3A637B40B8F3CF8272EF
+// LINT_TAG EDFA751350567A33A8C2B296A313743F3EA6FC8BD3F91114F5145664BDD0D030
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1815,6 +1815,14 @@ public class InterfaceToTipQaDAO {
                             stgWoPickListDAO.saveWoPickList(stgWoPickList, false, logId, agentInfo, logs);
                         } else if (createConfig) {
                             // WIP
+                            //todo implementation and test of issue TQ-688
+                            /* if (Traceable Configuration Lower Level record has matching traceability) { //G_WORK_ORDERS_PICK_LIST.BATCH_LOT_CODE or SERIAL_NUMBER = SN_LOWER_LEVEL.LOT_CODE or LL_SERIAL_NUMBER
+
+                                skip updating the configuration lower level row
+                               }
+
+                             */
+
                         }
                     } else if ("A".equals(stgWoPickList.getrStatus()) &&
                             EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgWoPickList.getHostMrpType())) {
