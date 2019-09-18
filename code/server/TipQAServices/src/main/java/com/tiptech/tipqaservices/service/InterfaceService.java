@@ -1,4 +1,4 @@
-// LINT_TAG 2DFCF182CA2C23D308933F34F8F1E73D59C6B9EA66340965AD1B2DE12B2D9EDF
+// LINT_TAG 10D12D2D0D540BB8270D99E4E36EA3837D17AB152C0E2672FDFED373618AEB1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,7 +77,6 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -267,8 +266,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
 
-        List<AgentInfoDTO> agents = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.getType(request.getMrpType()), InetAddress.getLocalHost().getHostName(), request.getAgentStatusPk());
-        boolean missingAgentInfo = Objects.isNull(agents) || agents.isEmpty();
+        
         boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
         boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
@@ -279,9 +277,6 @@ public class InterfaceService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else if (userTriesToActivate && missingScheduleInformation) {
             response.setMessage("MISSING_SCHEDULE_INFORMATION");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } else if (userTriesToActivate && missingAgentInfo) {
-            response.setMessage("MISSING_SERVER_INFORMATION");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             Date nextStartTime = null;
