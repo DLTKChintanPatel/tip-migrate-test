@@ -4,6 +4,9 @@ import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
 import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
+import { openReceiverFindForm } from "../../../common/receiverFindForm/receiverFindForm.controller";
+import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrderFindForm.controller";
+
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -19,14 +22,16 @@ class inventoryController extends InventoryMasterController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.memoEdited = false;
         this.memoText = '';
+        this.findFormLoaded = {};
         const self = this;
 
-        if (this.domain.newRecord) {
+        if (this.domain.newRecord && !this.domain.copyRecordWIP) {
             self.record = {};
             self.memoText = '';
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
+            self.record.containerOpened = "F";
             self.record.inventoryStatus = this.domain.defaultForNewStatus;
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
@@ -48,6 +53,7 @@ class inventoryController extends InventoryMasterController {
                 self.memoEdited = false;
                 self.record.poReleaseNum = 0;
                 self.record.receivedBy = this.userData.loginId;
+                self.record.containerOpened = "F";
                 self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
                 self.record.revisedBy = this.userData.loginId;
@@ -228,6 +234,10 @@ class inventoryController extends InventoryMasterController {
         return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
 
+    disableFldBasedOnConditionForReceiver() {
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.record.tcmInventoryPk > 0 || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
+    }
+
     saveInventoryMasterAttachments(attachmentGrp) {
         this.record.attachmentGrp = attachmentGrp;
         this.dataChanged();
@@ -264,6 +274,12 @@ class inventoryController extends InventoryMasterController {
                             let warningMessage = self.vari[0].DUPLICATE_INVENTORY_EXISTS;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
+                        } else if (data.data.message === "THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED") {
+                            let userInfo = data.data.riLockedBy + (data.data.fname ? ", " + data.data.fname + " " + data.data.lname : "");
+                            let warningMessage = self.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
+                            self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                                angular.element('#receiverNumberFld').focus();
+                            });
                         } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
                             let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -515,6 +531,73 @@ class inventoryController extends InventoryMasterController {
                     this.inventoryMasterAttachSettings.attachmentGrp = record.attachmentGrp;
                 } );
         }
+    }
+
+    // Copy Code End
+
+    openRecNumberFindForm() {
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
+    }
+
+    receiverFindFormGridClickOK(selectedRow) {
+        angular.element('#receiverQuery').modal('hide');
+        this.record.receiverNumber = selectedRow.receiverNum;
+        this.record.poNumber = selectedRow.poNumber ? selectedRow.poNumber.toUpperCase() : selectedRow.poNumber;
+        this.record.poReleaseNum = selectedRow.releaseNum;
+        this.record.poLine = selectedRow.lineNumber;
+        this.record.contract = selectedRow.contract;
+        this.record.project = selectedRow.wdsProject;
+        this.record.supplier = selectedRow.supplier;
+        this.record.siteCode = selectedRow.siteCode;
+        this.dataChanged();
+    }
+
+    findReceiverOnBlur () {
+        if (this.record && this.record.receiverNumber) {
+            let params = {
+                "receiverNumber":  this.record.receiverNumber,
+                "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
+                "isNotTraceble":   false,
+                "isSerialized":    false,
+                "isLotControlled": false
+            };
+
+            this.dataService.findReceiverList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    let receiverData = data.data.receiverList ? data.data.receiverList[0] : {};
+                    this.record.receiverNumber = receiverData.receiverNum;
+                    this.record.poNumber = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
+                    this.record.poReleaseNum = receiverData.releaseNum;
+                    this.record.poLine = receiverData.lineNumber;
+                    this.record.contract = receiverData.contract;
+                    this.record.project = receiverData.wdsProject;
+                    this.record.supplier = receiverData.supplier;
+                    this.record.siteCode = receiverData.siteCode;
+                }
+            } );
+        }
+    }
+
+    openWoNumberFindForm() {
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
+    }
+
+    selectWorkOrderFind(selectedRow) {
+        angular.element('#WorkOrderFind').modal('hide');
+        this.record.workOrder = selectedRow.workOrder;
+        this.record.priorityRating = selectedRow.priorityRating;
+        this.dataChanged();
     }
 }
 

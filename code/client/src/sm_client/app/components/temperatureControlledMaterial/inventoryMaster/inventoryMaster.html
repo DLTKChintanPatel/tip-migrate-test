@@ -17,9 +17,9 @@
                 <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')">
                     {{vm.vari[0].PRINT_LABEL}}
                 </button>
-                <!-- <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableCopyRecordBtn()" ng-click="vm.copyRecordBtnClicked()">
+                <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.disableCopyRecordBtn()" ng-click="vm.copyRecordBtnClicked()">
                     {{vm.vari[0].COPY_RECORD}}
-                </button> -->
+                </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i
                     class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
