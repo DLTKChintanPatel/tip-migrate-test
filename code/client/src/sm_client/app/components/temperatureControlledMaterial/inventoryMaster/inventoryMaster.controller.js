@@ -315,6 +315,10 @@ class InventoryMasterController extends ComponentController {
         if (typeof params.inventory.manufactureDate === 'object') {
             params.inventory.manufactureDate = self.dateToFrmtDate(params.inventory.manufactureDate);
         }
+
+        if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
+            params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeWipExpirationDate);
+        }
     }
 
     getMemoText() {

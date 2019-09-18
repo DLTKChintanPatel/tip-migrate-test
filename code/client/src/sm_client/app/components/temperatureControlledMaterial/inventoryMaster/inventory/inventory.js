@@ -9,10 +9,11 @@ import assetNumberFindForm from './../../../common/assetNumberFindForm/assetNumb
 import poNumberFindForm from './../../../common/poNumberFindForm/poNumberFindForm';
 import receiverFindForm from './../../../common/receiverFindForm/receiverFindForm';
 import workOrderFindForm from './../../../common/workOrderFindForm/workOrderFindForm';
-
+import infoDrilldownForm from './../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let inventory = angular.module('inventory', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', assetNumberFindForm.name, poNumberFindForm.name, receiverFindForm.name, workOrderFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', assetNumberFindForm.name, poNumberFindForm.name, receiverFindForm.name, workOrderFindForm.name,
+    infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -142,10 +142,7 @@ class inventoryController extends InventoryMasterController {
         }
     }
 
-    viewInfoDrilldown() {
-        let caption = this.vari[0].LOGIN_ID;
-        let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
-        let value = this.record.revisedBy;
+    viewInfoDrilldown(value, caption, type) {
         if (!this.isNullOrEmpty(value) && type != null) {
             let params = {
                 "drilldownValue": value,
@@ -354,6 +351,10 @@ class inventoryController extends InventoryMasterController {
 
         if (typeof record.manufactureDate === 'string') {
             record.manufactureDate = new Date(record.manufactureDate);
+        }
+
+        if (typeof record.shelfLifeWipExpirationDate === 'string') {
+            record.shelfLifeWipExpirationDate = new Date(record.shelfLifeWipExpirationDate);
         }
 
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
@@ -616,6 +617,45 @@ class inventoryController extends InventoryMasterController {
         } else {
             this.poNumChanged = false;
         }
+    }
+
+    drilldownInfoOpen(fieldName) {
+        let caption = "";
+        let type = "";
+        let value = "";
+        switch (fieldName) {
+            case "PLANNER":
+                value = this.record.partPlanner;
+                caption = this.vari[0].PLANNER;
+                type = this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
+                break;
+            case "BUYER":
+                value = this.record.partBuyer;
+                caption = this.vari[0].BUYER;
+                type = this.enums.INFO_DRILLDOWN_TYPE.BUYER;
+                break;
+            case "RECEIVED_BY":
+                value = this.record.receivedBy;
+                caption = this.vari[0].RECEIVED_BY;
+                type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                break;
+            case "INSPECTED_BY":
+                value = this.record.inspectedBy;
+                caption = this.vari[0].INSPECTED_BY;
+                type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                break;
+            case "REVISED_BY":
+                value = this.record.revisedBy;
+                caption = this.vari[0].ASSIGNED_TO;
+                type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                break;
+            default:
+                break;
+        }
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(value, caption, type);
+        }, 0);
     }
 }
 
