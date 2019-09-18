@@ -1,4 +1,4 @@
-// LINT_TAG 9752A9A3244098902306022C8FA70B6D90DE944BB08E0A59730659F2322507E4
+// LINT_TAG 19A26E2AB29513E4468634EF8F3E0114A624B32BA5E53ECF4C97A29691B3E660
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -72,10 +72,10 @@ public class OutboundRecordCreationNonTcmReqDTO extends BaseRequestDTO {
             String message = "Request expects a value for the following : \nReceived the values :\nStep Order (stepOrder) : " + getStepOrder();
             throw new IllegalArgumentException(message);
         }
-        if (this.getTransactionTypeId()== null) {
-            String message = "Request expects a value for the following : \nReceived the values :\nTransaction Type Id (transactionTypeId) : " + getTransactionTypeId();
-            throw new IllegalArgumentException(message);
-        }
+//        if (this.getTransactionTypeId()== null) {
+//            String message = "Request expects a value for the following : \nReceived the values :\nTransaction Type Id (transactionTypeId) : " + getTransactionTypeId();
+//            throw new IllegalArgumentException(message);
+//        }
         result = true;
 
         return result;
