@@ -1,4 +1,4 @@
-// LINT_TAG 142022507D50687241BFCC99446B4CFA3C5AA69418F384A6779138851151C467
+// LINT_TAG 2082CF25FAB5C38F508D085E1994831F391BB9304531B6241B182CED55994F17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -761,7 +761,13 @@ public class TCMInventoryMasterService {
         else{
             compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "MaterialLabelReportWithExtended.jasper";
         }
-        response = this.fillMaterialLabel(compiledReportFilePath, request);
+
+        if(request.getTransactionId() != null){
+            response = this.fillMaterialLabel(compiledReportFilePath, request);
+        }else {
+            response = this.fillMaterialMultipleLabel(compiledReportFilePath, request);
+        }
+
         return response;
     }
 
@@ -853,6 +859,92 @@ public class TCMInventoryMasterService {
                 record.setComments(comment);
             }
         }
+        return response;
+    }
+
+    public ReportResponseDTO fillMaterialMultipleLabel(String compiledReportFilePath, MaterialInfoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<JasperPrint> reportList = new ArrayList();
+        List<String> transactionIdList = request.getTransactionIdList();
+        long start = System.currentTimeMillis();
+        String inventoryNumber = "";
+
+        for(String transactionId : transactionIdList) {
+            List<MaterialLabel> labelContents = new ArrayList<>();
+
+            MaterialLabel label = new MaterialLabel();
+            MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(transactionId, "A".equals(request.getrStatus()));
+            label.setLotCode(materialLabelInfo.getLotCode());
+
+            if(StringHelper.isNullorEmpty(materialLabelInfo.getSupplier())) {
+                label.setManufacturer(request.getBusinessUnit());
+            }
+            else {
+                if(StringHelper.isNullorEmpty(materialLabelInfo.getSiteCode()) || materialLabelInfo.getSiteCode().equals("N/A")){
+                    label.setManufacturer(materialLabelInfo.getSupplier());
+                }
+                else {
+                    label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
+                }
+            }
+            label.setPartNumber(materialLabelInfo.getPartNumber());
+            label.setInventoryItemNumber(materialLabelInfo.getLotCode() + "/" + materialLabelInfo.getContainerCode());
+
+            inventoryNumber = label.getInventoryItemNumber();
+
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+            if (materialLabelInfo.getExpiresAt() != null){
+                Date date = new Date(materialLabelInfo.getExpiresAt().getTime()+ 86340000);
+                String expirationDate = df.format(date);
+                label.setExpirationDate(expirationDate);
+            }
+            else {
+                label.setExpirationDate("-");
+            }
+
+            df = new SimpleDateFormat("MM/dd/yyyy");
+            if (materialLabelInfo.getInAt() != null) {
+                String dateOfInventory = df.format(materialLabelInfo.getInAt());
+                label.setDateOfInventory(dateOfInventory);
+            }
+            else {
+                label.setDateOfInventory("-");
+            }
+            label.setContainer(materialLabelInfo.getContainerCode());
+            label.setDescription(materialLabelInfo.getDescription());
+            Date printDate = dateUtils.getCurrentDBDate();
+            label.setDate(df.format(printDate));
+            String remainingRoomMinutes = "0";
+            if (materialLabelInfo.getRemainingRoomMinutes() != null){
+                remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString();
+            }
+            label.setRemainingRoomMinutes(remainingRoomMinutes + " minutes.");
+            String qrCodeString = "";
+            qrCodeString += "PN:" + label.getPartNumber() + "; ";
+            qrCodeString += "RR:" + label.getLotCode() + "; ";
+            qrCodeString += "SN:" + label.getContainer() + "; ";
+            qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
+            qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
+            qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
+            //label.setQrCode(materialLabelInfo.etQrCode());
+            label.setQrCode(qrCodeString);
+
+            //label.setRemainingRoomMinutes(materialLabelInfo.getRemainingRoomMinutes());
+
+            labelContents.add(label);
+            JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+            Map parameters = new HashMap();
+            parameters.put("labelData", materialLabelDataSource);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
+            if(jasperPrint != null) {
+                reportList.add(jasperPrint);
+            }
+        }
+
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+
+        String split[] = inventoryNumber.split("/");
+        reportService.exportToPdf(reportList, response,  split[0] + "_" + split[1] + ".pdf");
         return response;
     }
 }
