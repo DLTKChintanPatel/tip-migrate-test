@@ -1,4 +1,4 @@
-// LINT_TAG 4D9532AB62AEB9EB40EE63E1BEAD83DD91868B76C8490D0D0B56B23047AC8E60
+// LINT_TAG 3BC7D9F1067F6B50EF12F33B8569B78BBE5257DA2AF0B3945BA53ECB063824AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -166,6 +167,8 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDT
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
+import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityMissingDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
@@ -3327,5 +3330,56 @@ public class ShopFloorService {
         timeLapseExpirationElement.setElementType(currentElement.getElementType());
         timeLapseExpirationElement.setDisplayName(currentElement.getLabel());
         customDataSegmentsResponse.put(String.valueOf("timeLapseExpirationDate"), timeLapseExpirationElement);
+    }
+    
+    public BaseDTO outboundRecordCreationNonTcm(OutboundRecordCreationNonTcmReqDTO request) throws SQLException, Exception {
+        BaseDTO response = new BaseDTO();
+        Date today = dateUtils.getCurrentDBDate();
+        List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = request.getTransactionMaterialList();
+        if(transactionMaterialList != null && !transactionMaterialList.isEmpty()) {
+            for(OutboundRecordCreationNonTcmDTO material : transactionMaterialList) {
+                GHostTrans hostTrans = new GHostTrans();
+                hostTrans.setModuleCode("TCM");
+                hostTrans.setQaOrderNumber(request.getWorkOrder());
+//                if("P".equals(request.getTransactionType()) 
+//                        && request.getTransactionQuantity() != null
+//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
+//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+//                } else if("N".equals(request.getTransactionType()) 
+//                        && request.getTransactionQuantity() != null
+//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
+//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+//                }
+                hostTrans.setQtyAccepted(request.getTransactionQuantity());
+                hostTrans.setStepOrder(request.getStepOrder());
+                hostTrans.setHostOrderNumber(request.getTransactionTypeId());
+                hostTrans.setLocationAccept(material.getSubinventory());
+                hostTrans.setInventoryUom(material.getUnitOfMeasure());
+                hostTrans.setPartRevision(material.getPartRevision());
+                hostTrans.setWarehouse(material.getHostOrganization());
+                hostTrans.setPartNumber(material.getPartNumber());
+                hostTrans.setDateCompleted(today);
+                hostTrans.setTranstat("R");
+                hostTrans.setBusinessUnit(material.getBusinessUnit());
+                hostTrans.setProjectId(material.getProjectId());
+                hostTrans.setTaskId(material.getTaskId());
+                hostTrans.setLocatorId(material.getLocatorId());
+                hostTrans.setDateModified(today);
+                long GHostTransPk = inspectionDAO.saveGHostTrans(hostTrans);
+                GHostTransDisp hostTransDisp = new GHostTransDisp();
+                hostTransDisp.setgHostTransPk(GHostTransPk);
+                hostTransDisp.setTranstat("R");
+                hostTransDisp.setModuleCode("TCM");
+                hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
+                hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                hostTransDisp.setHostTransQty(request.getTransactionQuantity());
+                hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
+                hostTransDisp.setLotCode(material.getLotNumber());
+                hostTransDisp.setSerialNum(material.getSerialnum());
+                hostTransDisp.setShelfLifeExpire(material.getShelfLifeExpirationDate());
+                inspectionDAO.saveGHostTransDisp(hostTransDisp);
+            }
+        }
+        return response;
     }
 }
