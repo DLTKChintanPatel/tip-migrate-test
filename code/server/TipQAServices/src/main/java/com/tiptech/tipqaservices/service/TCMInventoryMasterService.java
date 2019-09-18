@@ -201,9 +201,11 @@ public class TCMInventoryMasterService {
             inventory.setBusinessUnit(req.getBusinessUnit());
             inventory.setDateRevised(dateUtils.getCurrentDBDate());
             inventory.setRevisedBy(userInfo.getLoginId());
+            inventory.setContainerOpened(isNullorEmpty(inventory.getContainerOpened()) ? "F" : inventory.getContainerOpened());
+            inventory.setMslLevel(isNullorEmpty(inventory.getMslLevel()) ? "1" : inventory.getMslLevel() );
             if(req.isIsNew()){
-//                inventory.setContainerOpened("F");
-                inventory.setMslLevel(isNullorEmpty(inventory.getMslLevel()) ? "1" : inventory.getMslLevel() );
+//                inventory.setContainerOpened(isNullorEmpty(inventory.getContainerOpened()) ? "F" : inventory.getContainerOpened());
+//                inventory.setMslLevel(isNullorEmpty(inventory.getMslLevel()) ? "1" : inventory.getMslLevel() );
                 this.checkRiRelatedInfo(response, inventory);
                 if(!isNullorEmpty(response.getMessage())){
                     return response;
@@ -286,6 +288,7 @@ public class TCMInventoryMasterService {
                             rTransNew.setRiTransactSn(0);
                             rTransNew.setQtySn(BigDecimal.ONE);
                             rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
+                            rTransNew.setRevision(1);
                             rTransNew = riTransactDAO.saveRiTransactRec(rTransNew);
                             RiTransactExt riTransactExt = new RiTransactExt(rTransNew.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTransNew.getBusinessUnit());
                             riTransactDAO.saveObject(riTransactExt);
