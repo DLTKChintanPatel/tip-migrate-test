@@ -8362,4 +8362,12 @@ CONTAINER_OPENED = Container Opened
 
 THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED = The Associated Receiver is currently being edited by (%1%) and it cannot be used while in a locked state
 ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED = The Associated Receiver is currently closed and cannot be updated
-DATE_OF_MANUFACTURE = Date of Manufacture
+DATE_OF_MANUFACTURE = Date of ManufactureCOPY_RECORD = Copy Record
+ROUTING_SEQUENCE_ID = Routing Sequence Id
+
+
+REQUIRE_MANUFACTURE_DATE = Require 'Date of Manufacture' on Inventory Master Record
+DAYS_PAST_MANUFACTURE_TO_WARN = Number of Days Past the 'Date of Manufacture' for Receipt to Activate a Warning
+MANUFACTURE_DATE = Date of Manufacture
+PLEASE_ENTER_MANUFACTURE_DATE = Please enter a Date of Manufacture before continuing
+WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?

@@ -1,4 +1,4 @@
-// LINT_TAG 9D5613AA3A3F0943745571851165036ED9EA0C84CEBD41A13E01377933601D62
+// LINT_TAG C9A9B9FB26147EE5D158F63322D34E87272D3E160433D8AA8DB323FECC133156
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import java.util.Date;
  * @author rafiul
  */
 public class TCMInventoryRecordDTO extends BaseDTO {
+
     private String inventoryItemNumber;
     private String lotCode;
     
@@ -75,10 +76,14 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private String cureType;
     private String statusType;
     private long shelfLifeDaysWip;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
-    
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
+    private String requireManufactureDate;
+    private Long warnDaysPastManufacture;
 
     public TCMInventoryRecordDTO() {
     }
@@ -141,8 +146,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
         this.shelfLifeWarningDays = element[i] == null ? 0 : ((Number) element[i]).longValue();
         i++;
         this.receivedBy = (String) element[i++];
-        this.dateRevised = (Date) element[i++];
-        this.shelfLifeWipExpirationDate = (Date) element[i++];
+        this.dateRevised = (Date) element[i];
     }
     
     public String getInventoryItemNumber() {
@@ -488,7 +492,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setStatusType(String statusType) {
         this.statusType = statusType;
     }
-
+    
     public long getShelfLifeDaysWip() {
         return shelfLifeDaysWip;
     }
@@ -500,9 +504,34 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public Date getShelfLifeWipExpirationDate() {
         return shelfLifeWipExpirationDate;
     }
+    
 
     public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
         this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
-    
+
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
+
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public Long getWarnDaysPastManufacture() {
+        return warnDaysPastManufacture;
+    }
+
+    public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
+        this.warnDaysPastManufacture = warnDaysPastManufacture;
+    }
+
 }

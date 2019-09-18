@@ -1,4 +1,4 @@
-// LINT_TAG 11E71A07A1944557718C5963010DD34218BEF11A7AC38C7EA03C57618E77BBD6
+// LINT_TAG 1CB54AD1E4F26BA327D5483F961A86134038350076C659182CBE58D68878C17E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2888,12 +2888,12 @@ public class AuditService {
            amResult.setCritType(critType);
            amResult.setRevisionDate(dateUtils.getCurrentDBDate());
            amResult.setSkillLevel(commonCrit.getSkillLevel());
-           amResult.setResultMtsn(new Long(0));
+           amResult.setResultMtsn(Long.valueOf(0));
 //           amResult.setPfCode(null);
            amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
 //           amResult.setCaNumber("");
-           amResult.setCritCodeOrder((commonCrit.getCritCodeOrder() != null) ? commonCrit.getCritCodeOrder(): new Long(0));
+           amResult.setCritCodeOrder((commonCrit.getCritCodeOrder() != null) ? commonCrit.getCritCodeOrder(): Long.valueOf(0));
            
            amResult.setCritGroupOrder(criteriaGroupOrd);
 //           amResult.setOperationStatus(null);
@@ -2902,7 +2902,7 @@ public class AuditService {
            amResult.setIsTextRevised("F");
            amResult.setAttachmentGrpTemplate(commonCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
-           amResult.setBlankInstMtsn(new Long(0));
+           amResult.setBlankInstMtsn(Long.valueOf(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
            amResult.setInstAttachmentGrp(commonCrit.getAttachmentGrp());
            response.add(amResult);
@@ -2923,12 +2923,12 @@ public class AuditService {
            amResult.setCritType(critType);
            amResult.setRevisionDate(dateUtils.getCurrentDBDate());
            amResult.setSkillLevel(specificCrit.getSkillLevel());
-           amResult.setResultMtsn(new Long(0));
+           amResult.setResultMtsn(Long.valueOf(0));
 //           amResult.setPfCode(null);
            amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
 //           amResult.setCaNumber("");
-           amResult.setCritCodeOrder((specificCrit.getCritCodeOrder() != null) ? specificCrit.getCritCodeOrder(): new Long(0));
+           amResult.setCritCodeOrder((specificCrit.getCritCodeOrder() != null) ? specificCrit.getCritCodeOrder(): Long.valueOf(0));
            amResult.setCritGroupOrder(criteriaGroupOrd);
 //           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 48B0CAB7559D53F8A7BC2C515D1C17FBAB6C54D412C5F385145BF5FF10B9F51D
+// LINT_TAG EB12AECD8957C647A6573815023D6F074804EE6953908C9282A202726AF04DB6
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -14,6 +14,15 @@ public class GItemMasterExt extends DomainBase {
     private String partNumber;
     private String businessUnit;
     private long gItemMasterPk;
+    private String planningApprovalType;
+    private String manufacturingPlanRequired;
+    private String traceByInventoryItemNumber;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
+    private String tcmOverConsumptionVld;
+    private String sendBuyerMatOverConsNotif;
+    private String requireManufactureDate;
+    private Long warnDaysPastManufacture;
 
     public GItemMasterExt() {
     }
@@ -106,4 +115,77 @@ public class GItemMasterExt extends DomainBase {
         this.gItemMasterPk = gItemMasterPk;
     }
 
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
+    }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+
+    public String getTcmOverConsumptionVld() {
+        return tcmOverConsumptionVld;
+    }
+
+    public void setTcmOverConsumptionVld(String tcmOverConsumptionVld) {
+        this.tcmOverConsumptionVld = tcmOverConsumptionVld;
+    }
+
+    public String getSendBuyerMatOverConsNotif() {
+        return sendBuyerMatOverConsNotif;
+    }
+
+    public void setSendBuyerMatOverConsNotif(String sendBuyerMatOverConsNotif) {
+        this.sendBuyerMatOverConsNotif = sendBuyerMatOverConsNotif;
+    }
+
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public Long getWarnDaysPastManufacture() {
+        return warnDaysPastManufacture;
+    }
+
+    public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
+        this.warnDaysPastManufacture = warnDaysPastManufacture;
+    }
+
+    
 }

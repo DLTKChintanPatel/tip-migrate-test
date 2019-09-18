@@ -1,4 +1,4 @@
-// LINT_TAG 3EE0D7C39E091BA58F00B44781C20F6B82EF2C9E50F5045495EA89CBE1B23272
+// LINT_TAG 4DDF5FC930F8D6E203505009343EF3EBE201D21A912CA3323782B5F686AE8882
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,16 +131,29 @@ public class ItemMasterService {
 
     }
     
-    
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request){
+        GetItemMasterQueryResponseDTO response = new GetItemMasterQueryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GetItemMasterQueryResponseDTO response = itemDAO.getItemMasterQueryResult(request, businessUnitList);
-        List<GetItemMasterQueryResponseObject> partNumberList = response.getItemMasterList();
-        for(Iterator<GetItemMasterQueryResponseObject> iterator = partNumberList.iterator(); iterator.hasNext(); ){
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+        List<GetItemMasterQueryResponseObject> partNumberList = itemDAO.getItemMasterQueryResult(request, businessUnitList, maxplus);
+        if (!partNumberList.isEmpty() && max > 0 && partNumberList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+        Iterator<GetItemMasterQueryResponseObject> iterator = partNumberList.iterator();
+        while( iterator.hasNext() ){
             GetItemMasterQueryResponseObject item = iterator.next();
             if( exportLicenseSvc.exportRestricted(item.getPartNumber(), "", Boolean.TRUE) ) {
                iterator.remove(); 
             }
+        }
+        while (max > 0 && partNumberList.size() > max) {
+            partNumberList.remove(max);
         }
         response.setItemMasterList(partNumberList);
         return response;

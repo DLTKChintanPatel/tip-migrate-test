@@ -1,4 +1,4 @@
-// LINT_TAG 25695C7BC26A7F3901B8437934F2ED7DE2A67CD601005D62067E3628A2150AB0
+// LINT_TAG F9436D47A52483B27150C808216D55BD87BF3CEC553FE15ACBA9ECF652396B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import java.util.Date;
  * @author rafiul
  */
 public class TcmInventory extends DomainBase {
+
     private String inventoryItemNumber;
     private String lotCode;
     private String container;
@@ -81,6 +82,9 @@ public class TcmInventory extends DomainBase {
     private String contract;
     private String project;
     private String priorityRating;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
     
     public TcmInventory() {
     }
@@ -490,5 +494,11 @@ public class TcmInventory extends DomainBase {
         this.priorityRating = priorityRating;
     }
     
-    
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
 }

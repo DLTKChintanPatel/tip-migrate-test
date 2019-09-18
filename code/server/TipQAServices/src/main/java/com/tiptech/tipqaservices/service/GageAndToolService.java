@@ -1,4 +1,4 @@
-// LINT_TAG EF44675D25F3B6A9A0B5BD16A729DE72832FD8DE7D6AD04ABBAC4268A530923A
+// LINT_TAG E4FAB2168B2AFA433BE5878B8B50D7F99576375D510D386B192449254AA8598C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,7 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -4290,23 +4291,23 @@ public class GageAndToolService {
          }
      }
     
-     public ReportResponseDTO csvTransactionOutGenerate(String fileName, GtTransactionOutCvsDTO req){
+     public ReportResponseDTO csvTransactionOutCsvGenerate(String fileName, GtTransactionOutCvsDTO req){
         ArrayList<CSVField> header = new ArrayList<>();
-        header.add(new CSVField("toolNum", "ID"));
-        header.add(new CSVField("lastCalDate", "LOC"));
-        header.add(new CSVField("calDueDate", "DUE"));
-         Map<String, String> entry = new HashMap<>();
-         if(req.getToolNum() != null) {
-            entry.put("toolNum", req.getToolNum());
-        }
-        if(req.getCalDueDate()!= null) {
-            entry.put("lastCalDate", req.getCalDueDate());
-        }
-        if(req.getLastCalDate()!= null) {
-            entry.put("calDueDate", req.getLastCalDate());
-        }
+        header.add(new CSVField("toolNum", "TOOL_NUMBER"));
+        header.add(new CSVField("calDueDate", "CAL_DUE_DATE"));
         List<Map<String, String>> entries = new ArrayList<>();
-        entries.add(entry);
+        if(req.getCvsList()!= null) {
+            for(GtTransactionOutCvsListDTO cvs : req.getCvsList()) {
+                Map<String, String> entry = new HashMap<>();
+                if(cvs.getToolNum()!= null) {
+                    entry.put("toolNum", cvs.getToolNum());
+                }
+                if(cvs.getCalDueDate()!= null) {
+                    entry.put("calDueDate", cvs.getCalDueDate());
+                }
+                entries.add(entry);
+            }
+        }
         return csvFileGenerateService.generateCSV(fileName, header, entries);
      }
 }

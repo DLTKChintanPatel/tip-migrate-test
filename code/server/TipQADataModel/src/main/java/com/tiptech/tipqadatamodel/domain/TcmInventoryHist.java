@@ -1,4 +1,4 @@
-// LINT_TAG 61FB18E8C80BFBE25C784A0E97A8DA8E1072A6CED5BA33E34D44F6D5104C2626
+// LINT_TAG CC590E13F3B5A3777F9ACBD0F85D0BFB92FC33504C82CE5A9854FD59FB105C86
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -63,6 +63,9 @@ public class TcmInventoryHist extends DomainBase {
     private String contract;
     private String project;
     private String priorityRating;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -432,5 +435,11 @@ public class TcmInventoryHist extends DomainBase {
         this.priorityRating = priorityRating;
     }
     
-    
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
 }

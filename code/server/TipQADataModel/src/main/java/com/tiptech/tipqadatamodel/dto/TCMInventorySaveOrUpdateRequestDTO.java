@@ -1,4 +1,4 @@
-// LINT_TAG 1077767CE40C5A338936C80ABD0887FA047B9F0105CB49BE51A24942DB9D04C
+// LINT_TAG 97EDDC7C313164996C2F251DCFC44066255E3DE92DCF9BD8DC49680CBB0308B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
  *
  * @author rafiul
  */
-public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO{
+public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private TcmInventory inventory;
     private boolean commentUpdated;
     private String commentText;
