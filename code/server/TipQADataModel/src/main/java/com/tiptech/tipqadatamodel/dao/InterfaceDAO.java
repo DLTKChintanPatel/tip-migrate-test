@@ -1,4 +1,4 @@
-// LINT_TAG 3EEC2ACA1FD0966159025D49D15A268CF8C091E246E46788A25C9DF995EED174
+// LINT_TAG C8CE1A112D9EB2CBCC87BF5F9399DE41178C67F947B93FFA5F90BAD405145627
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,9 @@ public class InterfaceDAO {
     @Autowired
     private UtilDAO utilDAO;
     
+    @Autowired
+    private BusinessUnitHelperDAO businessUnitHelperDAO; 
+            
     public GInterfaceProfile getInterfaceProfile(String profileName) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -311,9 +314,14 @@ public class InterfaceDAO {
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            response.add(dto);
+            if(dto.getInterfaceType().equals("ORACLETOQA") ){
+                if(businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                   response.add(dto); 
+                } 
+            }else{
+                response.add(dto);
+            }
         }    
-
         return response;
     }
     
