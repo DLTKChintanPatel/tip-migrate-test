@@ -1,4 +1,4 @@
-// LINT_TAG 43149DBA3C2D0BE2326AF8D105CFE0BE104C632C37E132A9DAAD5E4679E67833
+// LINT_TAG ADBEED49A30A4110B02CC8AC6836A6D13BD859C32F60FDEEE1FDF3263F63F9FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1937,6 +1937,20 @@ public class BusinessUnitHelperDAO {
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }   
         
+    }
+    
+    public boolean checkDefaultOracleInboundAgents(String agentType, String interfaceType)
+    {
+        String[] agentTypeList = 
+        {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory"};
+        
+        for (String agentType1 : agentTypeList) {
+            if (agentType1.equals(agentType)) {
+                return true;
+            }
+        }
+        return false;
     }
     
     public void insertDefaultOracleInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
