@@ -1,4 +1,4 @@
-// LINT_TAG 631A0668BB1F3E135736C226EDD19F20B459A8A995D88720BA4A94D778180B3F
+// LINT_TAG EBA530BCD9DD2250A4C503A7BDDD0251157E590EACB054B5879AA502193BE8FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -285,7 +285,7 @@ class TcmTransactionInController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.transactionPkList) {
-                        this.printSheetList(data.transactionPkList);
+                        this.printSheet(data.transactionPkList);
                     }
                     this.resetScreen();
                 }
@@ -577,19 +577,12 @@ class TcmTransactionInController extends ComponentController {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
 
-    printSheetList(transactionPkList, index = 0) {
-        if (index < transactionPkList.length) {
-            this.printSheet(transactionPkList[index]).then(() => {
-                this.printSheetList(transactionPkList, index + 1);
-            });
-        }
-    }
-
-    printSheet(transactionPk) {
+    printSheet(transactionPkList) {
         var params = {
-            "businessUnit":  this.userData.businessUnit,
-            "transactionId": transactionPk,
-            "rStatus":       null,
+            "businessUnit":      this.userData.businessUnit,
+            "transactionIdList": transactionPkList,
+            "transactionId":     null,
+            "rStatus":           null,
         };
         return new Promise((resolve, reject) => {
             this.dataService.printMaterialLabel(params)
