@@ -1,4 +1,4 @@
-// LINT_TAG 51F92668CC67394E25CA92CB5470BFDE8FF3DC5FC23ECA8BAB77D322872FBD6
+// LINT_TAG 6470C55E226FA4B6BC05ADEE294EADBB527720E6C0D99D758C5652DD33E2F2D1
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -155,9 +155,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': "vm.gridcanedit",
+            'editing.allowDeleting': "vm.gridcanedit",
+            'editing.allowAdding':   "vm.gridcanedit",
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);

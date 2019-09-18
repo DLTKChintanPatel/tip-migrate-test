@@ -1,4 +1,4 @@
-// LINT_TAG 719267BFD0C9FB96EC363A104D2D2EC880453F5E5702DBFB06D0FB6C4424D822
+// LINT_TAG 9F7DADF71463AB13F40698BE88A7EFE2EB9817ED526BB43340528D62398F7B16
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -167,9 +167,9 @@ class GaApprovalsController extends ComponentController {
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': "vm.gridcanedit",
+            'editing.allowDeleting': "vm.gridcanedit",
+            'editing.allowAdding':   "vm.gridcanedit",
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
