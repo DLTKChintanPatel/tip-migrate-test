@@ -739,6 +739,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("orgIds", orgIds);
                             
                             project = (String) projectQuery.getSingleResult();
+                            
                         } else {
                             project = null;
                         }
@@ -766,6 +767,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
+                        stgWorkOrder.setProjectId((queryResult[9] != null)? ((BigDecimal)queryResult[9]).longValue(): null);
+                        stgWorkOrder.setTaskId((queryResult[10] != null)? ((BigDecimal)queryResult[10]).longValue(): null);
                         stgWorkOrder.setPartNumber((String) queryResult[11]);
                         stgWorkOrder.setPlanner((String) queryResult[12]);
                         stgWorkOrder.setPartRevision((String) queryResult[13]);
@@ -773,6 +776,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWorkOrderStatus((queryResult[15] != null)? queryResult[15].toString() : "REL");
                         stgWorkOrder.setAcctClassCode((String) queryResult[16]);
                         stgWorkOrder.setWarehouse((String) queryResult[17]);
+                        stgWorkOrder.setPlanningGroup((String) queryResult[18]);
                         stgWorkOrder.setCompletionSubinventory((String) queryResult[19]);
                         
                         stgWorkOrder.setProject(project);

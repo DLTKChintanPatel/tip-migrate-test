@@ -57,4 +57,9 @@ public class InterfaceTipQaToOracleService extends InterfaceOracleService {
     Boolean processAgentMaterialTransactions(AgentInfoDTO agentInfo, long logId) throws Exception {
         return interfaceTipQaToOracleDAO.processAgentMaterialTransactions(agentInfo, logId);
     }
+
+    @Override
+    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceTipQaToOracleDAO.processAgentOperation(agentInfo, logId);
+    }
 }

@@ -9088,3 +9088,6 @@ ACCEPT = Accept
 REMOVE_ELEMENT = Remove Element
 SEND_RECEIVER_LOT_TRANSACTIONS_TO_ORACLE = Send Receiver Lot Transactions to Oracle
 SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_ORACLE = Send Work Order Material Transactions to Oracle
+
+TASK_NAME = Task Name
+PLANNING_GROUP = Planning Group

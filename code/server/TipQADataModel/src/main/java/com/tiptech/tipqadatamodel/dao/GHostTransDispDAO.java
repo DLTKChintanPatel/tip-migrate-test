@@ -1,7 +1,8 @@
-// LINT_TAG 60324FADA204B1017979F92BC9E35D2C0918DC71677AB9F7CDA0C04BBE75789B
+// LINT_TAG 4ED0CDC0D63D383F412C6AAF8B03F372879C992B71632FD2ABBEC5EB8B751A4D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -43,11 +44,12 @@ public class GHostTransDispDAO {
             throw exception;
         }
     }
-      GHostTransDisp getGHostTransDisp (Session session,long transId) {
+    GHostTransDisp getGHostTransDisp (Session session,long transId, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTransDisp.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
         cr.add(Restrictions.eq("transId",transId));
+        cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp ;
     }
