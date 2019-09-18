@@ -1,4 +1,4 @@
-// LINT_TAG 20EAC2AF1828E22EE9D8AC750FD910BEBC02B134A318FFF7CAF17FFC248D6AAF
+// LINT_TAG 2E6BD1B01B9CEEB5A074D62A0FDFAA924CA16B75EC839D28EB0305FEF26C814A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3341,15 +3341,15 @@ public class ShopFloorService {
                 GHostTrans hostTrans = new GHostTrans();
                 hostTrans.setModuleCode("TCM");
                 hostTrans.setQaOrderNumber(request.getWorkOrder());
-                if("P".equals(request.getTransactionType()) 
-                        && request.getTransactionQuantity() != null
-                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
-                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
-                } else if("N".equals(request.getTransactionType()) 
-                        && request.getTransactionQuantity() != null
-                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
-                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
-                }
+//                if("P".equals(request.getTransactionType()) 
+//                        && request.getTransactionQuantity() != null
+//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
+//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+//                } else if("N".equals(request.getTransactionType()) 
+//                        && request.getTransactionQuantity() != null
+//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
+//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+//                }
                 hostTrans.setQtyAccepted(request.getTransactionQuantity());
                 hostTrans.setStepOrder(request.getStepOrder());
                 hostTrans.setHostOrderNumber(request.getTransactionTypeId());
