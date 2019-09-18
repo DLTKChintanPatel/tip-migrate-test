@@ -1,4 +1,4 @@
-// LINT_TAG C6A51850249A94784585A5DECBA966B6300016FF73FBE93EE1E24E37F451BE06
+// LINT_TAG F786DD16A57470BCC63FDE42C2D00BD9E6B6585798AC5B4161BD0AA1ADAF4C9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
@@ -95,7 +95,6 @@ public class StgSnTransactionsDAO {
         stgSnTransactions.setLocator(stgSnTransactions.validate("LOCATOR", stgSnTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setSerialnum(stgSnTransactions.validate("SERIALNUM", stgSnTransactions.getSerialnum(), 40, true, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setLotNumber(stgSnTransactions.validate("LOT_NUMBER", stgSnTransactions.getLotNumber(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setTransactionQuantity(stgSnTransactions.validate("TRANSACTION_QUANTITY", stgSnTransactions.getTransactionQuantity(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setPlanningGroup(stgSnTransactions.validate("PLANNING_GROUP", stgSnTransactions.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setrStatus(stgSnTransactions.validate("R_STATUS", stgSnTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setTransType(stgSnTransactions.validate("TRANS_TYPE", stgSnTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));

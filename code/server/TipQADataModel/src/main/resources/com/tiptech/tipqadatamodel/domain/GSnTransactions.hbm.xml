@@ -71,8 +71,8 @@
         <property name="lotNumber" type="string">
             <column name="LOT_NUMBER" length="80"/>
         </property>
-        <property name="transactionQuantity" type="string">
-            <column name="TRANSACTION_QUANTITY" length="1"/>
+        <property name="transactionQuantity" type="big_decimal">
+            <column name="TRANSACTION_QUANTITY" precision="22" scale="12"/>
         </property>
         <property name="planningGroup" type="string">
             <column name="PLANNING_GROUP" length="30"/>

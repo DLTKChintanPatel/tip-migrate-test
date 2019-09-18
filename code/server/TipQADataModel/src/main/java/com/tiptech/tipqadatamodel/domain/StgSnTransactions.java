@@ -1,7 +1,9 @@
-// LINT_TAG 2A4E56BA6737624133901AFE6CC735CBCA665607656C76699806DABB774BB19B
+// LINT_TAG 767EB4D4A411D5C21E04629279568838A5AF3B3904C4D3B8AE0A6C5D6EDAE439
 
 package com.tiptech.tipqadatamodel.domain;
 
+
+import java.math.BigDecimal;
 
 public class StgSnTransactions extends StgMasterBase {
     private long stgSnTransactionsId;
@@ -23,7 +25,7 @@ public class StgSnTransactions extends StgMasterBase {
     private String locator;
     private String serialnum;
     private String lotNumber;
-    private String transactionQuantity;
+    private BigDecimal transactionQuantity;
     private String planningGroup;
 
     public long getStgSnTransactionsId() {
@@ -178,11 +180,11 @@ public class StgSnTransactions extends StgMasterBase {
         this.lotNumber = lotNumber;
     }
 
-    public String getTransactionQuantity() {
+    public BigDecimal getTransactionQuantity() {
         return transactionQuantity;
     }
 
-    public void setTransactionQuantity(String transactionQuantity) {
+    public void setTransactionQuantity(BigDecimal transactionQuantity) {
         this.transactionQuantity = transactionQuantity;
     }
 

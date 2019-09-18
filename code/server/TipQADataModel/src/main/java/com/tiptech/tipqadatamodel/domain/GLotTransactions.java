@@ -1,7 +1,8 @@
-// LINT_TAG 7EA4B950740DC1471387B33CE8ED70C24CF39B66A3BEE604890B3B7464AC776D
+// LINT_TAG 9A8C8E8092B7940C9CF5022F1BF6FE1E4CD1E644FD6312618BB7F830FC93C918
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class GLotTransactions {
@@ -27,7 +28,7 @@ public class GLotTransactions {
     private String lotNumber;
     private Date expirationDate;
     private String planningGroup;
-    private String transactionQuantity;
+    private BigDecimal transactionQuantity;
     private String rStatus;
     private Date hostLastImportDate;
     private String hostMrpType;
@@ -208,11 +209,11 @@ public class GLotTransactions {
         this.planningGroup = planningGroup;
     }
 
-    public String getTransactionQuantity() {
+    public BigDecimal getTransactionQuantity() {
         return transactionQuantity;
     }
 
-    public void setTransactionQuantity(String transactionQuantity) {
+    public void setTransactionQuantity(BigDecimal transactionQuantity) {
         this.transactionQuantity = transactionQuantity;
     }
 

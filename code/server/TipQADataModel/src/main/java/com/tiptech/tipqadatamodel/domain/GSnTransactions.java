@@ -1,7 +1,8 @@
-// LINT_TAG 55F00EA0E7BAF366556BD974BDFC57615509A24FC1030776293A740269B08235
+// LINT_TAG B6F3C9C6F913F643E6C5F7E3390804E3E2446597F865DA4D16B9A52F651114DB
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class GSnTransactions{
@@ -26,7 +27,7 @@ public class GSnTransactions{
     private String locator;
     private String serialnum;
     private String lotNumber;
-    private String transactionQuantity;
+    private BigDecimal transactionQuantity;
     private String planningGroup;
     private String rStatus;
     private Date hostLastImportDate;
@@ -200,11 +201,11 @@ public class GSnTransactions{
         this.lotNumber = lotNumber;
     }
 
-    public String getTransactionQuantity() {
+    public BigDecimal getTransactionQuantity() {
         return transactionQuantity;
     }
 
-    public void setTransactionQuantity(String transactionQuantity) {
+    public void setTransactionQuantity(BigDecimal transactionQuantity) {
         this.transactionQuantity = transactionQuantity;
     }
 

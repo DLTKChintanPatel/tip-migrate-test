@@ -1,4 +1,4 @@
-// LINT_TAG 5B1574F1B9D8239432D5E69FB912C98ED1E51A8B52BB2C278FE24B6A4381BCDB
+// LINT_TAG 75E5EBF37E2EA880B6EDBDBD2B534F8132358C53554AE651E59EAC3916D8E975
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -119,7 +119,6 @@ public class StgLotTransactionsDAO {
         lotTransactions.setLocator(lotTransactions.validate("LOCATOR", lotTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setLotNumber(lotTransactions.validate("LOT_NUMBER", lotTransactions.getLotNumber(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setPlanningGroup(lotTransactions.validate("PLANNING_GROUP", lotTransactions.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setTransactionQuantity(lotTransactions.validate("TRANSACTION_QUANTITY", lotTransactions.getTransactionQuantity(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setrStatus(lotTransactions.validate("R_STATUS", lotTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setTransType(lotTransactions.validate("TRANS_TYPE", lotTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setHostMrpType(lotTransactions.validate("HOST_MRP_TYPE", lotTransactions.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));

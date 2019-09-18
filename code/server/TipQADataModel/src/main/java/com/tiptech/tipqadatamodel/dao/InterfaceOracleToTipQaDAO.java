@@ -1,4 +1,4 @@
-// LINT_TAG 4E0C85D71B14FEDB2B48D3886B30072D8710907B7C7825D55E2B1E280598C3F6
+// LINT_TAG 82A6ED0FF540E2C4002745485D4A064772960B144E726CED52C4E522B0E6F239
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4418,7 +4418,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         index++;
                         snTransactions.setPlanningGroup((String) queryResult[index++]);
                         BigDecimal transactionQuantity = (BigDecimal) queryResult[index];
-                        snTransactions.setTransactionQuantity(isNull(transactionQuantity) ? null : transactionQuantity.toString());
+                        snTransactions.setTransactionQuantity(transactionQuantity);
                         snTransactions.setBusinessUnit(agentInfo.getBusinessUnit());
                         snTransactions.setHostLastImportDate(dateUtils.getDateTime());
                         snTransactions.setHostMrpType(agentInfo.getMrpType());
@@ -4519,8 +4519,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
                     currentDate = lastRan;
-                    List<Object[]> hostSnTransactions = query.list();
-                    for(Object[] queryResult : hostSnTransactions) {
+                    List<Object[]> hostLotTransactions = query.list();
+                    for(Object[] queryResult : hostLotTransactions) {
                         String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),
@@ -4532,7 +4532,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         hostRecordDate = (Date) queryResult[index++];
                         if(lotTransactions != null) {
                             BigDecimal transactionQuality = (BigDecimal) queryResult[24];
-                            lotTransactions.setTransactionQuantity(transactionQuality.toString());
+                            lotTransactions.setTransactionQuantity(transactionQuality);
                         }else {
                             lotTransactions = new StgLotTransactions();
                             newRecord = true;
@@ -4563,7 +4563,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             index++;
                             lotTransactions.setPlanningGroup((String) queryResult[index++]);
                             BigDecimal transactionQuality = (BigDecimal) queryResult[index++];
-                            lotTransactions.setTransactionQuantity(transactionQuality.toString());
+                            lotTransactions.setTransactionQuantity(transactionQuality);
                             lotTransactions.setTransType("A");
                             lotTransactions.setBusinessUnit(agentInfo.getBusinessUnit());
                             lotTransactions.setHostLastImportDate(dateUtils.getDateTime());

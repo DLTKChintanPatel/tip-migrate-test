@@ -1,7 +1,8 @@
-// LINT_TAG B81ADE4D8F5E8C6AE86F94CC438363C84E3CB92517EC23F8797927A6B835FC0
+// LINT_TAG 5ACC3A34B42BC146A6723647364492E980FDFA6767CF478DB08A90C92FBF720C
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgLotTransactions extends StgMasterBase {
@@ -24,7 +25,7 @@ public class StgLotTransactions extends StgMasterBase {
     private String lotNumber;
     private Date expirationDate;
     private String planningGroup;
-    private String transactionQuantity;
+    private BigDecimal transactionQuantity;
     private String subinventory;
 
     public String getSubinventory() {
@@ -188,11 +189,11 @@ public class StgLotTransactions extends StgMasterBase {
         this.planningGroup = planningGroup;
     }
 
-    public String getTransactionQuantity() {
+    public BigDecimal getTransactionQuantity() {
         return transactionQuantity;
     }
 
-    public void setTransactionQuantity(String transactionQuantity) {
+    public void setTransactionQuantity(BigDecimal transactionQuantity) {
         this.transactionQuantity = transactionQuantity;
     }
 
