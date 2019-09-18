@@ -34,7 +34,9 @@
 <property name="dateModified" type="timestamp">
   <column name="DATE_MODIFIED" length="8"/>
 </property>
-
+<property name="projectId" type="long">
+  <column name="PROJECT_ID" precision="10" scale="0" not-null="true"/>
+</property>
     </class>
 </hibernate-mapping>
 

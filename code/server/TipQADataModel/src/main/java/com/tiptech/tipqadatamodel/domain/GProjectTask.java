@@ -1,4 +1,4 @@
-// LINT_TAG D0C191FFE1F6E9948D7DD28F95A4830F9B0188796D0ACCA0B7F48AF26D6E7460
+// LINT_TAG 21F78FA4FE1266FEA927EC8E93741210B37F03B116F086F5154F58AA373C78B7
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -12,8 +12,10 @@ public class GProjectTask extends StgMasterBase {
     private String taskName;
     private String whoModified;
     private Date dateModified;
-    
-    public GProjectTask(long gProjectTaskPK, String project, long taskId, String taskNumber, String taskName, String whoModified, Date dateModified, String businessUnit, String rStatus) {
+    private long projectId;
+
+
+    public GProjectTask(long gProjectTaskPK, String project, long taskId, String taskNumber, String taskName, String whoModified, Date dateModified, String businessUnit, String rStatus, long projectId) {
         this.gProjectTaskPK = gProjectTaskPK;
         this.project = project;
         this.taskId = taskId;
@@ -21,6 +23,7 @@ public class GProjectTask extends StgMasterBase {
         this.taskName = taskName;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
+        this.projectId = projectId;
         
         super.setBusinessUnit(businessUnit);
         super.setrStatus(rStatus);
@@ -87,4 +90,11 @@ public class GProjectTask extends StgMasterBase {
         this.dateModified = dateModified;
     }    
     
+    public long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(long projectId) {
+        this.projectId = projectId;
+    }
 }
