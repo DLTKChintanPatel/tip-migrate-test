@@ -1,4 +1,4 @@
-// LINT_TAG 277AFC0D8DC9B6BCFEBE50D297CC8AD4766ED9287A47993D6E6A0AB29491C7E
+// LINT_TAG DFD4214D48677DBF1F20852677B1FE8EB09E377C9EB9E86FE1485CC4ACAE4CA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -290,17 +290,30 @@ public class GRouteCodeDAO extends BaseDAO{
     public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
 
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT op.WORK_CENTER, G_WORK_CENTER.WC_DESC, rc.*");
+        sql.append(" SELECT DISTINCT ");
+        sql.append(" '' EMPTY1, '' EMPTY2, ");
+        sql.append(" rc.*");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
-//        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
-        sql.append(" INNER JOIN G_ROUTE_OPERATION_STEPS op ON (op.ROUTE_CODE = rc.ROUTE_CODE) ");
-        sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
+//        if(!StringHelper.isNullorEmpty(req.getOperationCode()) 
+//                || !StringHelper.isNullorEmpty(req.getWorkCenter()) 
+//                || !StringHelper.isNullorEmpty(req.getDepartmentCode()) 
+//                || !StringHelper.isNullorEmpty(req.getProcessCode()) 
+//                || !StringHelper.isNullorEmpty(req.getToolNumber()) 
+//                || !StringHelper.isNullorEmpty(req.getWorkCenterDesc()) 
+//                || !StringHelper.isNullorEmpty(req.getSkillLevel())){
+            sql.append(" LEFT JOIN G_ROUTE_OPERATION_STEPS op ON (op.ROUTE_CODE = rc.ROUTE_CODE) AND op.BUSINESS_UNIT = rc.BUSINESS_UNIT AND op.ROUTE_REV = rc.ROUTE_REV AND op.ROUTING_SEQUENCE_ID = rc.ROUTING_SEQUENCE_ID  ");
+            sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
 //        }
 //        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))
         
-        sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
-        sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+        sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT from G_ROUTE_CODE ");
+        sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT) rd ");
+        sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE ");
+        sql.append(" AND rc.ROUTE_REV = rd.maxRev ");
+        sql.append(" AND rc.ROUTING_SEQUENCE_ID = rd.ROUTING_SEQUENCE_ID ");
+        sql.append(" AND rc.ROUTE_NUMBER = rd.ROUTE_NUMBER ");
+        sql.append(" AND rc.BUSINESS_UNIT = rd.BUSINESS_UNIT ");
         
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
         
