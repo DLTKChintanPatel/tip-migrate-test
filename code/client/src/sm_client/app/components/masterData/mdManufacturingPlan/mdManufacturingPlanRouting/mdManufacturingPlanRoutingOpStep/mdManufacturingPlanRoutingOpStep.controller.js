@@ -1,4 +1,4 @@
-// LINT_TAG A94F2D8203F12FEA419989C3F5BA81834D71EA95710927BE70513A4F1F5EA283
+// LINT_TAG 5C468C397BD2ACFAADCE5C84F9A782F0BCCF670EFD79EFF4849ACF945FEE72FC
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -56,7 +56,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     calculateGOperationPks() {
         this.opStepListGridData = this.opStepListGridData.map(row => {
             this.operationCodes.forEach(op => {
-                if (op.operationCode == row.operationCode && op.planNumber == row.planNumber && op.planRevision == row.planRevision) {
+                if (op.operationCode == row.operationCode) {
                     row.goperationPk = op.goperationPk;
                     row.commonOperation = op.commonOperation;
                 }
@@ -86,7 +86,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.dataService.getRoutingOpCodes(params)
