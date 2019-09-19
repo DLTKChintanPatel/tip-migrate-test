@@ -1,4 +1,4 @@
-// LINT_TAG CA103F89BFE18324171FC8AC1E4E4C32757DC8F7E12F97BC7B3790B0A34042BB
+// LINT_TAG 21E9B4D7A73B79A47C156D4AD4162D11A0F63119E3C6FC8031E4EE77D8086225
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1628,6 +1628,11 @@ class tcDetailService {
         this.nextId = 0;
         thisScope.tcLowerLevelList.forEach( function ( element ) {
             element.id = this.nextId++;
+            if (!element.ulSerialNumber && element.ulLotCode && thisScope.domain.selectedWorkOrderData.orderQty > 1 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty * element.llQuantity;
+            } else {
+                element.totalRequiredQuantity = element.llQuantity;
+            }
         }, this );
         for ( let row of thisScope.tcLowerLevelList ) {
             if ( row.isConfigComplete !== 'T' ) {
@@ -1727,7 +1732,8 @@ class tcDetailService {
             'traceByInventoryItemNumber',
             'shelfLifeExpiration',
             'shelfLifeWipExpiration',
-            'stepOrderSub'
+            'stepOrderSub',
+            'issuedQuantity'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;

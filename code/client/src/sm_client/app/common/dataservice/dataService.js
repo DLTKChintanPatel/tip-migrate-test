@@ -8148,6 +8148,25 @@ class DataService {
         return this.doPut('ri/getAssociatedSupplierSubtiersList', request);
     }
 
+    getLowerLevelTransactionTypeList(params) {
+        return this.doPut("sf/getTransactionTypeList", params);
+    }
+
+    getLowerLevelTransactMaterialGridData(params) {
+        return this.doPut("sf/getLowerLevelTransactMaterialGridData", params);
+    }
+
+    updateLotTransactionRecord(params) {
+        return this.doPut("sf/updateLotTransactionRecord", params);
+    }
+
+    updateSnTransactionRecord(params) {
+        return this.doPut("sf/updateSnTransactionRecord", params);
+    }
+
+    createOutboundRecordNonTcm(params) {
+        return this.doPut("sfe/outboundRecordCreationNonTcm", params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

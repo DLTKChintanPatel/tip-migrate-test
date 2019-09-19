@@ -1,4 +1,4 @@
-// LINT_TAG 232EA828DAD7489A9C656B7CB49C104F2D0F0B5DA6E23329D7249C85CB99362E
+// LINT_TAG 46E5958249BC54FEA38CE2418A6839598ABC77459CBEFDB961A4D0A1E53FE67A
 'use strict';
 
 class Enums {
@@ -131,9 +131,10 @@ class Enums {
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
         this.SFE_TIME_LAPSE_INFO_GRID_CONTAINER = 'sfetimelapseinfogridcontainer';
-        this.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname'
+        this.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname';
         this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
         this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
+        this.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER = 'sfeTransactMaterialGridContainer';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
