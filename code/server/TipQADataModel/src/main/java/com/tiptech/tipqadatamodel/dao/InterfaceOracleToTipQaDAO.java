@@ -1,4 +1,4 @@
-// LINT_TAG 82A6ED0FF540E2C4002745485D4A064772960B144E726CED52C4E522B0E6F239
+// LINT_TAG 8AEA879405187F07878428FF8389BC3E6AAEA575C000EDE08CDA881B33B92845
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4132,6 +4132,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number");
 
         Session session = sessionFactoryORA.openSession();
+        List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+        if(orgIds.isEmpty()){
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Process SubAgent Serial Number filter 'Organization Code' is invalid", logs);
+            return;
+        }
+        
         try {
             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
             if (!mainViewPresent) {
@@ -4142,11 +4148,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from ");
             sql.append(viewName);
-            sql.append(" where upper(HOST_ORDER_NUMBER) = :hostOrderNumber ");
-            sql.append("and ORGANIZATION_CODE = :hostOrganization");
+            sql.append(" where HOST_ORDER_NUMBER = :hostOrderNumber ");
+            if(isSalesOrder){
+               sql.append(" and ORGANIZATION_CODE = :hostOrganization "); 
+            }else{
+                sql.append(" AND ORGANIZATION_ID IN :orgIds ");
+            }
             SQLQuery query = session.createSQLQuery(sql.toString());
-            query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
-            query.setParameter("hostOrganization", receiver.getHostOrganization());
+            query.setParameter("hostOrderNumber", Long.valueOf(receiver.getHostOrderNumber()));
+            if(isSalesOrder){
+               query.setParameter("hostOrganization", receiver.getHostOrganization()); 
+            }else{
+                query.setParameterList("orgIds", orgIds);
+            }
+            
             List<Object[]> hostSerialNumbers = query.list();
             if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
                 for (Object[] queryResult : hostSerialNumbers) {
