@@ -1,12 +1,13 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Enosis
-       date: 09/02/2019
+    mods by: Paul
+       date: 09/16/2019
    versions: WEB
       issue: 
        desc: Update newly added columns value for existing record in TCM_INVENTORY_HIST table
  New Fields: 
+       Note: We are keeping the m190903c name inside the file since this SQL is also in an earlier GDOTS SQL file and we do not want the migration to run twice 
 */
 
 MERGE INTO TCM_INVENTORY_HIST 
@@ -42,4 +43,4 @@ WHEN MATCHED THEN
     TCM_INVENTORY_HIST.COOLER_LIFE_MINUTES = SOURCE_DATA.COOLER_LIFE_MINUTES,
     TCM_INVENTORY_HIST.COOLER_LIFE_WARNING_MINUTES = SOURCE_DATA.COOLER_LIFE_WARNING_MINUTES;
 
-Insert Into SQL_UPDATE values ('o190903d', '7.10.11', SYSDATE, SYSDATE); 
+Insert Into SQL_UPDATE values ('o190903d', '10.0.0.06', SYSDATE, SYSDATE); 
