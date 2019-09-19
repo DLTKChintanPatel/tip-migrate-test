@@ -1,4 +1,4 @@
-// LINT_TAG 75F09CC466362FAD2A6567756FBBAE0194A33F3122A37B015E5287FD43742639
+// LINT_TAG FCD0D128CE4D784A825A7E8872732933FE415A19D3468FACB8F5C20BA3042AB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     
     private String planApprovalStatus;
     private String manufacturingPlanRequired;
+    
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
+    private String task;
+    
 
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -627,4 +633,37 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
         this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
+
+    public String getTask() {
+        return task;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public Long getTaskId() {
+        return taskId;
+    }
+
+    public void setTask(String task) {
+        this.task = task;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public void setTaskId(Long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+    
 }

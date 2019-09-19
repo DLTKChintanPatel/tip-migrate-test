@@ -1,4 +1,4 @@
-// LINT_TAG 9C71B96923E4DD4ABFCDA9210B4C11D1952D1E94AF5F479BC3D8DC0CCE6F5164
+// LINT_TAG 772D1492D67BCB7A77224D49DEC8B383B7A1262542BA58129F9D33FA869913AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,12 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -23,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
@@ -31,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -174,12 +178,17 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
         sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
         sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
-        sb.append( "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED \n" );
+        sb.append( "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT_ID, \n" );
+        sb.append( "G_WORK_ORDERS.TASK_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNING_GROUP, \n" );
+        sb.append( "G_PROJECT_TASK.TASK_NAME \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -310,6 +319,14 @@ public class ShopFloorDAO extends BaseDAO {
             if(item[59]!=null){
                 dto.setPlanApprovalStatus((String)item[59]);
             }
+            if ( item[60] != null ) {
+                dto.setProjectId(( (BigDecimal) item[60] ).longValue() );
+            }
+            if ( item[61] != null ) {
+                dto.setTaskId(( (BigDecimal) item[61] ).longValue() );
+            }
+            dto.setPlanningGroup((String)item[62]);
+            dto.setTask((String)item[63]);
             response.add( dto );
         }
         return response;
@@ -1644,6 +1661,47 @@ public class ShopFloorDAO extends BaseDAO {
                 inspectionDao.saveGHostTransDisp(gHostTransDisp);
             }
         }
+    }
+    
+    public List<TCMAllocationStatusDTO> getAllocRecordsByPreventMaterial(String businessUnit, String preventMaterialUsage) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( TCMAllocationStatus.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "active", "A" ) );
+        if (preventMaterialUsage != null) {
+            cr.add( Restrictions.eq( "preventMaterialUsage", preventMaterialUsage));
+        }
+        List<TCMAllocationStatus> results = cr.list();
+        List<TCMAllocationStatusDTO> responseList = new ArrayList<>();
+        for (TCMAllocationStatus result: results) {
+            TCMAllocationStatusDTO record = new TCMAllocationStatusDTO(result);
+            responseList.add(record);
+        }
+        return responseList;
+    }
+    
+    public List<GSnTransactions> getSnTransactionRecords(String businessUnit, long projectId, long taskId, String warehouse, String planningGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GSnTransactions.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "projectId", projectId ) );
+        cr.add( Restrictions.eq( "taskId", taskId));
+        cr.add( Restrictions.eq( "warehouse", warehouse));
+        cr.add( Restrictions.eq( "planningGroup", planningGroup));
+        List<GSnTransactions> results = cr.list();
+        return results;
+    }
+    
+    public List<GLotTransactions> getLotTransactionRecords(String businessUnit, long projectId, long taskId, String warehouse, String planningGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GLotTransactions.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "projectId", projectId ) );
+        cr.add( Restrictions.eq( "taskId", taskId));
+        cr.add( Restrictions.eq( "warehouse", warehouse));
+        cr.add( Restrictions.eq( "planningGroup", planningGroup));
+        List<GLotTransactions> results = cr.list();
+        return results;
     }
 
 }

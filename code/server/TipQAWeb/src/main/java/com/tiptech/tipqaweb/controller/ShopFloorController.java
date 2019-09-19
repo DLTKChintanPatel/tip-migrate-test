@@ -1,4 +1,4 @@
-// LINT_TAG 762BB0D723E31A03544C10D1CA1F8F7441D93863F4C7EBCDC9292683944AA253
+// LINT_TAG 62C9CF910CBAE924FD7AAF81DB215391A250423BFE276568B6BC8CB62529351E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
@@ -30,6 +31,8 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
@@ -62,6 +65,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
@@ -954,6 +960,68 @@ public class ShopFloorController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getTransactionTypeList", method = RequestMethod.PUT)
+    public @ResponseBody TCMAllocationStatusListResponseDTO getTransactionTypeList(@RequestBody BaseRequestDTO request) {
+        TCMAllocationStatusListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.getTransactionTypeList(request);
+            }
+        } catch (Throwable e) {
+            response = new TCMAllocationStatusListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getLowerLevelTransactMaterialGridData", method = RequestMethod.PUT)
+    public @ResponseBody SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(@RequestBody SFELowerLevelTransactMaterialGridDataRequestDTO request) {
+        SFELowerLevelTransactMaterialGridDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.getLowerLevelTransactMaterialGridData(request);
+            }
+        } catch (Throwable e) {
+            response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/updateSnTransactionRecord", method = RequestMethod.PUT)
+    public BaseDTO updateSnTransactionRecord(@RequestBody UpdateSnTransactionRecordRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.updateSnTransactionRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/updateLotTransactionRecord", method = RequestMethod.PUT)
+    public BaseDTO updateLotTransactionRecord(@RequestBody UpdateLotTransactionRecordRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.updateLotTransactionRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

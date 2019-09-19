@@ -1,4 +1,4 @@
-// LINT_TAG 9E31BEACE221A65F0A0C9954C90019398DCB35CD279905BBBEF0F961E7E97AFE
+// LINT_TAG 982156B4D32A986B3E051811865B5C337DDE91B272ADFC9C7BA89434097194FE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -95,7 +95,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String ecpNumber;
     private Long stepOrder;
     private Long stepOrderSub;
-
+    private Long issuedQuantity;
     // from sn_trans_curr
 //    private String operationCode;
 //    private Long stepOrder;
@@ -108,6 +108,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String externallyManaged;
 
     // pick lists
+    private Long totalIssuedQuantity;
     private List<String> serialNumList;
     private List<String> lotCodeList;
     private List<String> dateCodeList;
@@ -124,6 +125,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    
+    //From gItemMasterExt
+    private String tcmOverConsumptionValid;
+    private String temperatureControlledItem;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -211,6 +216,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
 //        this.operationCode = (String) queryResult[77];
         this.stepOrder = queryResult[82] != null ? ((BigDecimal) queryResult[82]).longValue() : null;
         this.stepOrderSub = queryResult[83] != null ? ((BigDecimal) queryResult[83]).longValue() : null;
+        this.tcmOverConsumptionValid = (String) queryResult[84];
+        this.temperatureControlledItem = (String) queryResult[85];
+        this.totalIssuedQuantity = queryResult[86] != null ? ((BigDecimal) queryResult[86]).longValue() : null;
+        this.issuedQuantity = queryResult[87] != null ? ((BigDecimal) queryResult[87]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -944,4 +953,36 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.shelfLifeWipExpiration = shelfLifeWipExpiration;
     }
 
+    public Long getTotalIssuedQuantity() {
+        return totalIssuedQuantity;
+    }
+
+    public void setTotalIssuedQuantity(Long totalIssuedQuantity) {
+        this.totalIssuedQuantity = totalIssuedQuantity;
+    }
+
+    public String getTcmOverConsumptionValid() {
+        return tcmOverConsumptionValid;
+    }
+
+    public String getTemperatureControlledItem() {
+        return temperatureControlledItem;
+    }
+
+    public void setTcmOverConsumptionValid(String tcmOverConsumptionValid) {
+        this.tcmOverConsumptionValid = tcmOverConsumptionValid;
+    }
+
+    public void setTemperatureControlledItem(String temperatureControlledItem) {
+        this.temperatureControlledItem = temperatureControlledItem;
+    }
+
+    public Long getIssuedQuantity() {
+        return issuedQuantity;
+    }
+
+    public void setIssuedQuantity(Long issuedQuantity) {
+        this.issuedQuantity = issuedQuantity;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5081E9FF867915E3DE355F63BC404EEAB0D832E21947473A52DE75D03F2E6F44
+// LINT_TAG AC8C7760AFC6E44C7871EF0A25C0164605596D2DB7A34B3F60C8CBE45DAEB6FA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -89,6 +89,7 @@ public class SnLowerLevel  extends DomainBase {
      private Long stepOrder;
      private Long stepOrderSub;
      private SnLowerLevelExt snLowerLevelExt;
+     private Long issuedQuantity;
 
     public SnLowerLevel() {
         super();
@@ -641,6 +642,14 @@ public class SnLowerLevel  extends DomainBase {
         this.stepOrderSub = stepOrderSub;
     }
 
+    public Long getIssuedQuantity() {
+        return issuedQuantity;
+    }
+
+    public void setIssuedQuantity(Long issuedQuantity) {
+        this.issuedQuantity = issuedQuantity;
+    }
+    
 }
 
 

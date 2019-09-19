@@ -1,4 +1,4 @@
-// LINT_TAG F72CA6E1104DA6707D997C3ABCAE80AC21F60B650F8C2C5EB8567BB74A3709F4
+// LINT_TAG 404718CA1E4E75C029197476C25F6D42B1E4CDAB99866F0392B6A4F1175BBCE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
@@ -106,6 +107,8 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -115,7 +118,10 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
@@ -3382,4 +3388,29 @@ public class ShopFloorService {
         }
         return response;
     }
+
+    public TCMAllocationStatusListResponseDTO getTransactionTypeList(BaseRequestDTO request) {
+        TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
+        response.setAllocationStatusRecords(shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F"));
+        return response;
+    }
+
+    public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
+        SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
+        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
+        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
+        return response;
+    } 
+    
+    public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        return response;
+    } 
+    
+    public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        return response;
+    } 
 }
