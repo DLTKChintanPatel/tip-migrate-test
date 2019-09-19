@@ -1,4 +1,4 @@
-// LINT_TAG BB3D6A78688C63A4849B3A886CD4AF152E242ABF114798085AF91B1CD041C7A
+// LINT_TAG 7D43756053C060CDFCE97AAFFE1D818CD265D7A04679EFE08EA58B4AE4BBC223
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,13 +16,13 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.RouteOpCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -38,7 +38,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -236,7 +235,7 @@ public class RoutingCodeService {
         return response;
    }
    
-   public RoutingOpResponseDTO getRoutingOpCodes(RouteOpCodesRequestDTO req){
+   public RoutingOpResponseDTO getRoutingOpCodes(BaseRequestDTO req){
        RoutingOpResponseDTO response = new RoutingOpResponseDTO();
        
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
@@ -246,7 +245,7 @@ public class RoutingCodeService {
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
        operationList = operationList.stream()
-               .filter(item -> (Objects.equals(item.getPlanNumber(), req.getPlanNumber())))
+               .filter(item -> (item.getPlanNumber() == null))
                .collect(Collectors.toList());
        response.setOperationList(operationList);
        

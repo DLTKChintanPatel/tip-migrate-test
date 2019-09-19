@@ -1,4 +1,4 @@
-// LINT_TAG F6DEA40E107393B812881CC92B141CA642E8FFCA7C7ABDA525A1BFBFBFCC1DB0
+// LINT_TAG 546B16D678D221B63DA4B4679D500775ED92FAC11DEA1FE3AAE65EC2F8EA270D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,10 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.RouteOpCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -105,7 +105,7 @@ public class RoutingCodeController {
     }
     
     @RequestMapping(value = "/getRoutingOpCodes", method = RequestMethod.PUT)
-    public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody RouteOpCodesRequestDTO req){
+    public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody BaseRequestDTO req){
         RoutingOpResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
