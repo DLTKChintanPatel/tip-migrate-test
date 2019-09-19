@@ -1,4 +1,4 @@
-// LINT_TAG EDFA751350567A33A8C2B296A313743F3EA6FC8BD3F91114F5145664BDD0D030
+// LINT_TAG CEF56ED6A239477CAC658381D91EED8C96406B4ECC208BD39BFF435D6A0B9014
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,7 +124,6 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
@@ -157,7 +156,6 @@ import org.apache.commons.io.IOUtils;
  * @author mob
  */
 @Repository(value = "InterfaceToTipQaDAO")
-@Transactional
 public class InterfaceToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDAO.class);
@@ -2738,7 +2736,7 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = true;
                     try {
-                        gCustomerDAO.saveOrUpdateWithoutTransaction(gCustomer);
+                        gCustomerDAO.saveUpdateCustomerData(gCustomer);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -2779,7 +2777,7 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = true;
                     try {
-                        gCustomerDAO.saveOrUpdateWithoutTransaction(gCustomerSites);
+                        gCustomerDAO.saveAddressCustomerData(gCustomerSites);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -2820,7 +2818,7 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = true;
                     try {
-                        gCustomerDAO.saveUpdateCustomerContact(gCustomerSiteContacts);
+                        gCustomerDAO.saveOrUpdateCustomerSiteContact(gCustomerSiteContacts);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();

@@ -1,4 +1,4 @@
-// LINT_TAG AF99CB617D6285652E8CE4644D05854C03048AA044E4C1A2BACC04823C718F9E
+// LINT_TAG 34B9A3630AF41178A47F3B4CF42873C109E6539FCF78C4E198705FEA1E59C14F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -667,6 +667,24 @@ public class CustomerDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public void saveOrUpdateCustomerSiteContact(GCustomerSiteContacts customerSiteContacts)  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(customerSiteContacts);
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
 
 }
