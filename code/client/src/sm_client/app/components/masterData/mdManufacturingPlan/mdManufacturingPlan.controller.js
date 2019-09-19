@@ -1,4 +1,4 @@
-// LINT_TAG 4E0B62C55C2CB861BC6DF07359B3A42CCA840FC41BAC0DAB7A69E74ADB6557B9
+// LINT_TAG 20EECA0B015CDBDA449D426F1872BDF68CF3EFED29ABBB9FD1EC069D537A80F9
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -300,6 +300,7 @@ class MdManufacturingPlanController extends masterDataController {
                 } else {
                     this.domain.currentSelectedRecord = data.manufacturingPlan;
                     this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                    this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
                     this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                 }
             });
