@@ -8374,3 +8374,5 @@ PLEASE_ENTER_MANUFACTURE_DATE = Please enter a Date of Manufacture before contin
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?
 
 SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life - WIP Expiration Date
+
+SIMILAR_INVENTORY_RECORD_EXIST = A duplicate Inventory Master record exists with the same Lot Code / Container combination with a different Part Number. Do you wish to continue?

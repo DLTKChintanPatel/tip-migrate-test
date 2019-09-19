@@ -85,6 +85,11 @@ public class TcmInventory extends DomainBase {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
+    private String supplier;
+    
+//    non db fields
+    private String partDesc;
+    private String supplierName;
     
     public TcmInventory() {
     }
@@ -501,4 +506,30 @@ public class TcmInventory extends DomainBase {
     public void setManufactureDate(Date manufactureDate) {
         this.manufactureDate = manufactureDate;
     }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
+    
 }

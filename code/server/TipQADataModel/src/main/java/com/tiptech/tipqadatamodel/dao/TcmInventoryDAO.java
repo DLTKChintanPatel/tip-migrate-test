@@ -260,11 +260,38 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
+    public TcmInventory getTCMInventory(long tcmInventoryPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TcmInventory.class);
+        cr.add(Restrictions.eq("tcmInventoryPk", tcmInventoryPk));
+        TcmInventory inventory = (TcmInventory) cr.uniqueResult();
+        if(isNull(inventory)){
+            return null;
+        }
+        return inventory;
+    }
+    
+    @Transactional
     public TcmInventory getTCMInventoryRecord(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         if (StringUtils.isNotEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
+        return inventory;
+    }
+    
+    
+    // TO DO: Upper methods call hierachy change
+    @Transactional
+    public TcmInventory getTCMInventoryRecord(List<String> businessUnitList, String partNumber, String inventoryItemNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if (!isNullOrEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
         TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
@@ -1138,4 +1165,29 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         return response;
     }
+    
+    @Transactional
+    public List<String> getAllPartNumberForInverntoryNumber(String businessUnit, String inventoryNumber) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select PART_NUMBER \n");
+        sql.append("from TCM_INVENTORY \n");
+        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("and (BUSINESS_UNIT  = :businessUnit) \n");
+        sql.append("and (INVENTORY_ITEM_NUMBER  = :inventoryNumber) \n ");
+        sql.append("and (PART_NUMBER IS NOT NULL) \n ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("inventoryNumber", inventoryNumber);
+        
+        List<String> response = query.list();
+        if(response == null) {
+            response = new ArrayList<>();
+        }
+        return response;
+    }
+
 }

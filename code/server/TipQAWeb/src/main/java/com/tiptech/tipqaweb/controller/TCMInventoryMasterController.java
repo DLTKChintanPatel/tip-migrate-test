@@ -34,10 +34,12 @@ import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
@@ -411,4 +413,21 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "tcm/getPnListByInventoryNumber", method = RequestMethod.PUT)
+    public GetPnByTcmInventoryResponseDTO getPnListByInventoryNumber(@RequestBody TcmInventoryBaseReqDTO req) {
+        GetPnByTcmInventoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.getPartNumListByInventoryNum(req);
+            }
+        } catch (Throwable e) {
+            response = new GetPnByTcmInventoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
 }

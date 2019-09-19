@@ -123,7 +123,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;
@@ -206,7 +206,7 @@ public class TemperatureControlledMaterialService {
         for(IMInventoryTransactionRecordDTO record : records) {
             if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -269,7 +269,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;
@@ -354,7 +354,7 @@ public class TemperatureControlledMaterialService {
                 
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
                 
-                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
                 
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -431,7 +431,7 @@ public class TemperatureControlledMaterialService {
         List<Object> saveObjectList = new ArrayList<>();
         List<String> inventoryItemNumberList = new ArrayList<>();
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
+        TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getPartNumber() , req.getInventoryItemNumber(), "A");
         if(req.getSplitNumber() > 1) {
             for(long i=2;i<=req.getSplitNumber();i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
@@ -462,7 +462,7 @@ public class TemperatureControlledMaterialService {
             inventoryItemNumberList.forEach(inventoryItemNumber -> {
                 inventoryRecordList.add(
                     temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                        inventoryItemNumber, buList, withParentBuList).get(0)
+                        inventoryItemNumber, inventoryRecord.getPartNumber(), buList, withParentBuList).get(0)
                 );
             });
             response.setInventoryList(inventoryRecordList);

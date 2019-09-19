@@ -160,5 +160,8 @@ and open the template in the editor.
                 <comment>Date of Manufacture</comment>
             </column>
         </property>
+        <property name="supplier" type="string">
+            <column length="30" name="SUPPLIER"/>
+        </property>
     </class>
 </hibernate-mapping>

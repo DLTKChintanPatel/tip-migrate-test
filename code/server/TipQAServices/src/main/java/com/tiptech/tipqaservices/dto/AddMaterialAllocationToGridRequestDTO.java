@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class AddMaterialAllocationToGridRequestDTO extends BaseRequestDTO{
     private String workOrder;
     private String inventoryItemNumber;
+    private String partNumber;
 
     public String getWorkOrder() {
         return workOrder;
@@ -23,4 +24,14 @@ public class AddMaterialAllocationToGridRequestDTO extends BaseRequestDTO{
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
     }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+    
+    
 }

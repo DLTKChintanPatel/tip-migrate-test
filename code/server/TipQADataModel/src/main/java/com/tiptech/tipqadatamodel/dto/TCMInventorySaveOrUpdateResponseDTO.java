@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import java.util.List;
 
 /**
  *
@@ -17,6 +18,8 @@ public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
     private String riLockedBy;
     private String fname;
     private String lname;
+    
+    private List<TcmInventory> existingInvRecs;
 
     public TCMInventorySaveOrUpdateResponseDTO() {
     }
@@ -55,6 +58,14 @@ public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
 
     public void setLname(String lname) {
         this.lname = lname;
+    }
+
+    public List<TcmInventory> getExistingInvRecs() {
+        return existingInvRecs;
+    }
+
+    public void setExistingInvRecs(List<TcmInventory> existingInvRecs) {
+        this.existingInvRecs = existingInvRecs;
     }
     
     

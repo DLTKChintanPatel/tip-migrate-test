@@ -39,6 +39,7 @@ public class TcmInventoryRequalification extends DomainBase {
     private String rStatus;
     private String businessUnit;
     private long tcmInventoryRequalificationPk;
+    private String partNumber;
 
     public TcmInventoryRequalification() {
     }
@@ -161,4 +162,14 @@ public class TcmInventoryRequalification extends DomainBase {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+    
+    
 }
