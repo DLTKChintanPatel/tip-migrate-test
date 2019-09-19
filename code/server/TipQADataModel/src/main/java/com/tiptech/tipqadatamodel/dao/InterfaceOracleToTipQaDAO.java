@@ -2818,14 +2818,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +
                                         " Host Contract: " + stgCustomerSiteContacts.getHostContactId(), logs);
 
-                        if (viewPhoneType.equals(agentOptions.custSiteContactPhoneType)) {
+                        if (!isNull(viewPhoneType) &&  viewPhoneType.equals(agentOptions.custSiteContactPhoneType)) {
                             stgCustomerSiteContacts.setPhoneNumber((String) queryResult[11]);
-                        } else if (viewPhoneType.equals(agentOptions.custSiteContactFaxType)) {
+                        } else if ( !isNull(viewPhoneType) && viewPhoneType.equals(agentOptions.custSiteContactFaxType)) {
                             stgCustomerSiteContacts.setFaxNumber((String) queryResult[11]);
                         }
 
                         response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSiteContacts, true, logId, agentInfo, logs);
-                        if (hostRecordDate.after(currentDate)) {
+                        if (!isNull(hostRecordDate) && hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }

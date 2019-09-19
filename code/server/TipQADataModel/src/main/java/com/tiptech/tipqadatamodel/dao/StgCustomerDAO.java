@@ -266,6 +266,22 @@ public class StgCustomerDAO {
         }
         return siteId.longValue();
     }
+
+    public long getMaxSiteIdOfCustomerSiteContact(String customerNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GCustomerSiteContacts.class);
+        cr.setProjection(Projections.property("siteId"));
+        cr.add(Restrictions.eq("customerNumber", customerNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("siteId"));
+        cr.setMaxResults(1);
+        Long siteId = (Long) cr.uniqueResult();
+        if(Objects.isNull(siteId)) {
+            return 0L;
+        }
+        return siteId.longValue();
+    }
     
     
     // validation

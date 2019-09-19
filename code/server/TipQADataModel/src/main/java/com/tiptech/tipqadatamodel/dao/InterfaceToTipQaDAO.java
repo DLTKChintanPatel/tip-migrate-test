@@ -2806,8 +2806,9 @@ public class InterfaceToTipQaDAO {
 
                     String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
                     if (newRecord) {
+                        long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSiteContact(stgSiteContacts.getCustomerNumber(), businessUnit);
                         gCustomerSiteContacts.setContactId(1L);
-                        gCustomerSiteContacts.setSiteId(1L);
+                        gCustomerSiteContacts.setSiteId(maxSiteId +1);
                     }
                     else{
                         String[] defaultProperties = {"contactId", "siteId"};
