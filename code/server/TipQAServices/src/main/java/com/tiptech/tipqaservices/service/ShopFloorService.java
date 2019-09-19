@@ -1,4 +1,4 @@
-// LINT_TAG 3BC7D9F1067F6B50EF12F33B8569B78BBE5257DA2AF0B3945BA53ECB063824AF
+// LINT_TAG F72CA6E1104DA6707D997C3ABCAE80AC21F60B650F8C2C5EB8567BB74A3709F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1283,7 +1283,7 @@ public class ShopFloorService {
             // get/build SN_TRANS_CURR
             long revision = 0;
 
-            SnTransCurr transCurr = snProcDAO.getSnTranCurrRecord( asn.getPartNumber(), asn.getSerialnum(), asn.getBusinessUnit() );
+            SnTransCurr transCurr = snProcDAO.getSnTranCurrRecord( asn.getPartNumber(), asn.getSerialnum(), asn.getBusinessUnit(), session);
             if ( isNull( transCurr ) ) {
                 transCurr = new SnTransCurr();
             } else {
