@@ -1,4 +1,4 @@
-// LINT_TAG F786DD16A57470BCC63FDE42C2D00BD9E6B6585798AC5B4161BD0AA1ADAF4C9C
+// LINT_TAG 5FD4D0D4CD5358E1287D15CEE510AECC3CBCBC70A55370BB7342CBE5B78802E4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
@@ -89,8 +89,6 @@ public class StgSnTransactionsDAO {
         stgSnTransactions.setRow(stgSnTransactions.validate("ROW", stgSnTransactions.getRow(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setRack(stgSnTransactions.validate("RACK", stgSnTransactions.getRack(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setBin(stgSnTransactions.validate("BIN", stgSnTransactions.getBin(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setProjectId(stgSnTransactions.validate("PROJECT_ID", stgSnTransactions.getProjectId(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setTaskId(stgSnTransactions.validate("TASK_ID", stgSnTransactions.getTaskId(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setDelimiter(stgSnTransactions.validate("DELIMITER", stgSnTransactions.getDelimiter(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setLocator(stgSnTransactions.validate("LOCATOR", stgSnTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setSerialnum(stgSnTransactions.validate("SERIALNUM", stgSnTransactions.getSerialnum(), 40, true, logId, agentInfo, agentLog, currentTime, logs));

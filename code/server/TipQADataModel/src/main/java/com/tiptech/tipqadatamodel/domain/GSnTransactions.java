@@ -1,4 +1,4 @@
-// LINT_TAG B6F3C9C6F913F643E6C5F7E3390804E3E2446597F865DA4D16B9A52F651114DB
+// LINT_TAG 2131684C9B4DA1D653A2FD528F92CE79D89736BB5CA88A1BF66CBC2B4B600E26
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -21,8 +21,8 @@ public class GSnTransactions{
     private String row;
     private String rack;
     private String bin;
-    private String projectId;
-    private String taskId;
+    private Long projectId;
+    private Long taskId;
     private String delimiter;
     private String locator;
     private String serialnum;
@@ -153,19 +153,19 @@ public class GSnTransactions{
         this.bin = bin;
     }
 
-    public String getProjectId() {
+    public Long getProjectId() {
         return projectId;
     }
 
-    public void setProjectId(String projectId) {
+    public void setProjectId(Long projectId) {
         this.projectId = projectId;
     }
 
-    public String getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(String taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 

@@ -57,11 +57,11 @@
         <property name="bin" type="string">
             <column name="BIN" length="40"/>
         </property>
-        <property name="projectId" type="string">
-            <column name="PROJECT_ID" length="40"/>
+        <property name="projectId" type="java.lang.Long">
+            <column name="PROJECT_ID"  precision="10" scale="0"/>
         </property>
-        <property name="taskId" type="string">
-            <column name="TASK_ID" length="40"/>
+        <property name="taskId" type="java.lang.Long">
+            <column name="TASK_ID"  precision="10" scale="0"/>
         </property>
         <property name="delimiter" type="string">
             <column name="DELIMITER" length="1"/>

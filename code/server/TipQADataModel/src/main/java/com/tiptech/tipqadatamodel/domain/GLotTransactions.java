@@ -1,4 +1,4 @@
-// LINT_TAG 9A8C8E8092B7940C9CF5022F1BF6FE1E4CD1E644FD6312618BB7F830FC93C918
+// LINT_TAG 82A454B6A5F443B98787B76BB6D944BFEC237791B9D199029F4A98AD7717925B
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -21,8 +21,8 @@ public class GLotTransactions {
     private String row;
     private String rack;
     private String bin;
-    private String projectId;
-    private String taskId;
+    private Long projectId;
+    private Long taskId;
     private String delimiter;
     private String locator;
     private String lotNumber;
@@ -153,19 +153,19 @@ public class GLotTransactions {
         this.bin = bin;
     }
 
-    public String getProjectId() {
+    public Long getProjectId() {
         return projectId;
     }
 
-    public void setProjectId(String projectId) {
+    public void setProjectId(Long projectId) {
         this.projectId = projectId;
     }
 
-    public String getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(String taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 

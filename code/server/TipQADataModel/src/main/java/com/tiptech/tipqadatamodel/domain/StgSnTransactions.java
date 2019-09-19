@@ -1,4 +1,4 @@
-// LINT_TAG 767EB4D4A411D5C21E04629279568838A5AF3B3904C4D3B8AE0A6C5D6EDAE439
+// LINT_TAG 12E597BAD4CB8032108DA0B0449CE78B8D2C88C9BB3AE693B65F67BD4E355EC3
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -19,8 +19,8 @@ public class StgSnTransactions extends StgMasterBase {
     private String row;
     private String rack;
     private String bin;
-    private String projectId;
-    private String taskId;
+    private Long projectId;
+    private Long taskId;
     private String delimiter;
     private String locator;
     private String serialnum;
@@ -132,19 +132,19 @@ public class StgSnTransactions extends StgMasterBase {
         this.bin = bin;
     }
 
-    public String getProjectId() {
+    public Long getProjectId() {
         return projectId;
     }
 
-    public void setProjectId(String projectId) {
+    public void setProjectId(Long projectId) {
         this.projectId = projectId;
     }
 
-    public String getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(String taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 

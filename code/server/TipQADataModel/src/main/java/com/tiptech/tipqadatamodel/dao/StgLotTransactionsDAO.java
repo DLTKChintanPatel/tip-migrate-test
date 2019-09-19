@@ -1,4 +1,4 @@
-// LINT_TAG 75E5EBF37E2EA880B6EDBDBD2B534F8132358C53554AE651E59EAC3916D8E975
+// LINT_TAG 16F399C590788EA8957EABE38D4F4528CD1A970F32C1B550C615DE1A8E63B31E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
@@ -81,8 +82,8 @@ public class StgLotTransactionsDAO {
         String row = (String) queryResult[11];
         String rack = (String) queryResult[12];
         String bin = (String) queryResult[13];
-        String projectId = (String) queryResult[14];
-        String taskId = (String) queryResult[15];
+        Long projectId = queryResult[14] != null ? ( (BigDecimal) queryResult[14] ).longValue() : null;
+        Long taskId =  queryResult[15] != null ? ( (BigDecimal) queryResult[15] ).longValue() : null;
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgLotTransactions.class);
         cr.add(Restrictions.eq("lotNumber", lotNumber));
@@ -113,8 +114,6 @@ public class StgLotTransactionsDAO {
         lotTransactions.setRow(lotTransactions.validate("ROW", lotTransactions.getRow(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setRack(lotTransactions.validate("RACK", lotTransactions.getRack(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setBin(lotTransactions.validate("BIN", lotTransactions.getBin(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setProjectId(lotTransactions.validate("PROJECT_ID", lotTransactions.getProjectId(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setTaskId(lotTransactions.validate("TASK_ID", lotTransactions.getTaskId(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setDelimiter(lotTransactions.validate("DELIMITER", lotTransactions.getDelimiter(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setLocator(lotTransactions.validate("LOCATOR", lotTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
         lotTransactions.setLotNumber(lotTransactions.validate("LOT_NUMBER", lotTransactions.getLotNumber(), 80, false, logId, agentInfo, agentLog, currentTime, logs));

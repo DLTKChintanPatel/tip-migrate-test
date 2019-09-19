@@ -1,4 +1,4 @@
-// LINT_TAG 8AEA879405187F07878428FF8389BC3E6AAEA575C000EDE08CDA881B33B92845
+// LINT_TAG CD90B4324AF1AD3C18D6F07DBA5DF7095E0729B3690E299B9C59B2CB1C8C42AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4417,8 +4417,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         snTransactions.setRow((String) queryResult[index++]);
                         snTransactions.setRack((String) queryResult[index++]);
                         snTransactions.setBin((String) queryResult[index++]);
-                        snTransactions.setProjectId((String) queryResult[index++]);
-                        snTransactions.setTaskId((String) queryResult[index++]);
+                        snTransactions.setProjectId(isNull(queryResult[index]) ? null : ((BigDecimal) queryResult[index]).longValue());
+                        index++;
+                        snTransactions.setTaskId(isNull(queryResult[index]) ? null : ((BigDecimal) queryResult[index]).longValue());
+                        index++;
                         snTransactions.setDelimiter((String) queryResult[index++]);
                         snTransactions.setLocator((String) queryResult[index++]);
                         snTransactions.setSerialnum((String) queryResult[index++]);
@@ -4567,8 +4569,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             lotTransactions.setRow((String) queryResult[index++]);
                             lotTransactions.setRack((String) queryResult[index++]);
                             lotTransactions.setBin((String) queryResult[index++]);
-                            lotTransactions.setProjectId((String) queryResult[index++]);
-                            lotTransactions.setTaskId((String) queryResult[index++]);
+                            lotTransactions.setProjectId(isNull(queryResult[index]) ? null : ((BigDecimal) queryResult[index]).longValue());
+                            index++;
+                            lotTransactions.setTaskId(isNull(queryResult[index]) ? null : ((BigDecimal) queryResult[index]).longValue());
+                            index++;
                             lotTransactions.setDelimiter((String) queryResult[index++]);
                             lotTransactions.setLocator((String) queryResult[index++]);
                             index++;
