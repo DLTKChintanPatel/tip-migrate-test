@@ -1,4 +1,4 @@
-// LINT_TAG E7BFA0064BB698F9A4D8CFD645E01AA7E32CBDBA51D566DBB6F719BD6D40150
+// LINT_TAG D462598A43A773DB65182390DD819D0CEDE63BC1D9D3B2F8C4C4F956D95C4076
 'use strict';
 import $log from 'hlog';
 
@@ -349,6 +349,27 @@ class ShopFloorExecutionService {
                         container.css('background-color', '#3693F8');
                     }
                 },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'issuedQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.ISSUED_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRequiredQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.TOTAL_REQUIRED_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalIssuedQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.TOTAL_ISSUED_QUANTITY
             },
             {
                 "alignment":    'center',
@@ -785,6 +806,93 @@ class ShopFloorExecutionService {
         } else {
             return null;
         }
+    }
+
+    getLowerLevelTransactionMaterialGridColumns (lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESCRIPTION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'subinventory',
+                "caption":   lang.STOCKROOM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'row',
+                "caption":   lang.ROW
+            },
+            {
+                "alignment": "center",
+                "dataField": 'rack',
+                "caption":   lang.RACK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'bin',
+                "caption":   lang.BIN
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.TASK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'expirationDate',
+                "dataType":  'date',
+                "caption":   lang.EXPIRATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'transactionQuantity',
+                "caption":   lang.AVAILABLE_QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'planningGroup',
+                "caption":   lang.PLANNING_GROUP
+            }
+
+        ];
+    }
+
+    getLowerLevelTransactionTypeList(params) {
+        return this.dataService.getLowerLevelTransactionTypeList(params).then(result => result.data);
+    }
+
+    getLowerLevelTransactMaterialGridData(params) {
+        return this.dataService.getLowerLevelTransactMaterialGridData(params).then(result => result.data);
+    }
+
+    updateLotTransactionRecord(params) {
+        return this.dataService.updateLotTransactionRecord(params).then(result => result.data);
+    }
+
+    updateSnTransactionRecord(params) {
+        return this.dataService.updateSnTransactionRecord(params).then(result => result.data);
+    }
+
+    createOutboundRecordNonTcm(params) {
+        return this.dataService.createOutboundRecordNonTcm(params).then(result => result.data);
     }
 
     static factory(dataService) {

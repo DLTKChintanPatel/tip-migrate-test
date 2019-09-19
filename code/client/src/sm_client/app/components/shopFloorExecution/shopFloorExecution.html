@@ -325,7 +325,8 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 ng-if="vm.expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vm.vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
-                <h5 ng-if="!vm.expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 ng-if="!vm.expirationWarningFromMaterialAllocationLoad && !vm.overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 ng-if="vm.overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vm.vari[0].OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
             </div>
             <div class="modal-body">
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
@@ -472,17 +473,38 @@
                     </li>
                 </ul>
                 <div id="recordTraceability" class="tabcontent" style="display: none;">
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                            <!--<button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
-                            <button class="btn btn-default" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button> -->
-                            <label class="switch">
+                    <div class="row margin-btn-rows">
+                        <div class="col-xs-8 col-sm-8 col-md-8">
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <label>{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
+                                <label class="switch">
+                                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleOpenQuantityOnly()" ng-checked="vm.showOpenQuantityOnly" />
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <label>{{vm.vari[0].TCM_ITEMS_ONLY}}</label>
+                                <label class="switch">
+                                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowTcmItemsOnly()" ng-checked="vm.showTcmItemsOnly" />
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">   
+                                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}</button>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="pull-right" style='display:inline-block; margin-left:10px'>
+                                <!--<button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
+                                <button class="btn btn-default" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button> -->
+                                <label>{{vm.vari[0].CURRENT_OPERATION_ONLY}}</label>
+                                <label class="switch">
                                     <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
                                     <span class="slider round"></span>
-                                  </label>
-                                  <label>{{vm.vari[0].SHOW_CURRENT_OPERATION}}</label>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                </label>
+                                <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            </div>
                         </div>
                     </div>
                     <div class="row">
@@ -1774,5 +1796,98 @@
         </div>
     </div>
 </div>
+
+<!-- Transact Material Modal -->
+<div class="modal" id="transactMaterialModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{vm.vari[0].TRANSACT_MATERIAL}}</h5>    
+                    <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.transactMaterialModalClickTransact()">{{vm.vari[0].TRANSACT}}</button>
+                </div>
+                <div class="modal-body">
+                    <div class="margin-btn-rows">
+                        <div class="col-sm-3">
+                            <form class="form-inline">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label>{{vm.vari[0].PART_NUMBER}} : </label>
+                                        <span>{{vm.currentLowerRecord.llPartNumber}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group" style="margin-top:5px;">
+                                        <label>{{vm.vari[0].PART_DESCRIPTION}} : </label>
+                                        <span>{{vm.currentLowerRecord.partDesc}}  </span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-sm-4">
+                            <form class="form-inline">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label>{{vm.vari[0].PROJECT}} : </label>
+                                        <span>{{vm.domain.selectedWorkOrderData.project}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group" style="margin-top:5px;">
+                                        <label>{{vm.vari[0].TASK}} : </label>
+                                        <span>{{vm.domain.selectedWorkOrderData.task}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group" style="margin-top:5px;">
+                                        <label>{{vm.vari[0].TRANSACTION_TYPE}} : </label>
+                                        <select ng-model="vm.lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
+                                                ng-change="vm.transactionTypeDropDownChange()" class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-sm-5">
+                            <form class="form-inline">
+                                <div class="row">
+                                    <div class="form-group">
+                                        <label>{{vm.vari[0].REQUIRED_QUANTITY}} : </label>
+                                        <span>{{vm.currentLowerRecord.llQuantity}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group" style="margin-top:5px;">
+                                        <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].AVAILABLE_QUANTITY}} : </label>
+                                        <span ng-hide="vm.hideAvailableQuantity">{{vm.currentLowerRecord.availableQuantity}}</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group" style="margin-top:5px;">
+                                        <label>{{vm.vari[0].TRANSACTION_QUANTITY }} : </label>
+                                        <input type="number" class="form-control" style="width: 80px;" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class='col-xs-12 margin-btn-rows'>
+                            <tipgrid 
+                                gridcontainer="vm.sfeTransactMaterialGridContainer"
+                                gridconfig="vm.lowerLevelTransactMaterialGridConfig" 
+                                results="vm.lowerLevelTransactMaterialGridData"
+                                gridcanedit="false" 
+                                lang="vm.vari[0]" 
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
 
 <tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
