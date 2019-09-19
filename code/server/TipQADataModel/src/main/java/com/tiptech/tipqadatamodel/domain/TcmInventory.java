@@ -61,11 +61,11 @@ public class TcmInventory extends DomainBase {
     private Long transactionSn;
     private String workOrder;
     private String containerOpened;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    private Date dateContainerOpened;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateContainerOpened;    
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String partNumber;
     private String partBuyer;
@@ -79,6 +79,9 @@ public class TcmInventory extends DomainBase {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
+    private String contract;
+    private String project;
+    private String priorityRating;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
@@ -342,7 +345,7 @@ public class TcmInventory extends DomainBase {
     public String getWorkOrder() {
         return workOrder;
     }
-    
+
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
@@ -467,6 +470,30 @@ public class TcmInventory extends DomainBase {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+    
     public Date getManufactureDate() {
         return manufactureDate;
     }

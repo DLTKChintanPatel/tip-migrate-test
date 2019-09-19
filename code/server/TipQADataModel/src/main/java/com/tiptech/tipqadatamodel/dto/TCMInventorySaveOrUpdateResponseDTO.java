@@ -14,6 +14,9 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
  */
 public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
     private TcmInventory inventory;
+    private String riLockedBy;
+    private String fname;
+    private String lname;
 
     public TCMInventorySaveOrUpdateResponseDTO() {
     }
@@ -29,4 +32,30 @@ public class TCMInventorySaveOrUpdateResponseDTO extends BaseDTO {
     public void setInventory(TcmInventory inventory) {
         this.inventory = inventory;
     }
+
+    public String getRiLockedBy() {
+        return riLockedBy;
+    }
+
+    public void setRiLockedBy(String riLockedBy) {
+        this.riLockedBy = riLockedBy;
+    }
+
+    public String getFname() {
+        return fname;
+    }
+
+    public void setFname(String fname) {
+        this.fname = fname;
+    }
+
+    public String getLname() {
+        return lname;
+    }
+
+    public void setLname(String lname) {
+        this.lname = lname;
+    }
+    
+    
 }
