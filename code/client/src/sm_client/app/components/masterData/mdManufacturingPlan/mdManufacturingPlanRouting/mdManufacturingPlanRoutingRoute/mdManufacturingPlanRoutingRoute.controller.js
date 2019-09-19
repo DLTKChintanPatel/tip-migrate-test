@@ -1,4 +1,4 @@
-// LINT_TAG 8E8BD672CF2839A728BA42AC7900DF0315910E0AB0CD6A69D55DE6D013D345AE
+// LINT_TAG E6F9024D3C8F3CBAC022AEAF083B4CA6109C59A00805B81337D78932AD719EEC
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -15,7 +15,8 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
         }
 
         this.historyRecord = [];
-        if(this.domain.newRouteRecord) {
+        this.domain.routingList = [];
+        if (this.domain.newRouteRecord) {
             this.domain.routeRecordEdited = true;
         }
 
@@ -41,7 +42,6 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                 angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
             }
         } );
-
     }
 
     startedEditing () {
@@ -100,7 +100,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     } else if ( data.data.message == "ROUTING_HISTORY_EXISTS" ) {
                         this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
-                        this.historyRecord = data.data.gRouteCode;
+                        this.historyRecord = data.data.routeCode;
                         this.focusId = "routeCode";
                         angular.element( '#duplicateRoutingRouteWarningModal' ).modal( 'show' );
                     } else {
@@ -124,6 +124,8 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
 
     usehistory () {
         this.historyRecord.whoModified = this.userData.loginId;
+        this.historyRecord.planNumber = this.gRouteCode.planNumber;
+        this.historyRecord.planRevision = this.gRouteCode.planRevision;
 
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -136,12 +138,12 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                 } else {
-                    this.domain.routingList.push( data.data.gRouteCode );
-                    this.domain.selectedRouting = data.data.gRouteCode;
+                    this.domain.routingList.push( data.data.routeCode );
+                    this.domain.selectedRouting = data.data.routeCode;
                     this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
 
                     this.domain.routingData = data.data;
-                    this.gRouteCode = data.data.gRouteCode;
+                    this.gRouteCode = data.data.routeCode;
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
                 }
