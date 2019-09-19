@@ -1729,12 +1729,12 @@ class AppController extends ComponentController {
                                         "url":        "app.workinstruction.workinstructionquery",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
                                         "name":       lang.MASS_DATA_ENTRY,
                                         "url":        "app.traceconfigmassdataentry",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
-                                    }
+                                    }*/
                                 ]
                             }
                         ]
