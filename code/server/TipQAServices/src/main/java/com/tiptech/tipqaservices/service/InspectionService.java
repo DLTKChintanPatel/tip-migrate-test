@@ -1,4 +1,4 @@
-// LINT_TAG 3DD7EAE5AAF5CF772531EE507E29467F897F4919B2A9CF160A3E5FF1E9A0C4F8
+// LINT_TAG 4396C0C51CA8676F4EED70801077C15F4CC1E02D60C30FA5753C3D1A782CE0C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4168,7 +4168,7 @@ public class InspectionService {
         return response;
     }
 
-    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
+    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception, Throwable  {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Date now = dateUtils.getCurrentDBDate();
         IpCommCritWithText requestData = request.getCritRecord();
@@ -4329,6 +4329,22 @@ public class InspectionService {
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
             
             request.setCritRecord(requestData);
+            
+            if(request.getCustomElement() != null) {
+                CustomElementCreateResponseDTO customElementSaveResponse = customDataCaptureService.createOrUpdateCustomElement(request.getCustomElement());
+                EnableCustomDataCaptureRequestDTO customDataCaptureRequestDTO = new EnableCustomDataCaptureRequestDTO();
+                customDataCaptureRequestDTO.setEnableDataCapture(false);
+                customDataCaptureRequestDTO.setModuleFk(ipCommonCriteria.getIpCommCritPk());
+                customDataCaptureRequestDTO.setModuleRev(ipCommonCriteria.getCritRev());
+                customDataCaptureRequestDTO.setModuleName("IPC");
+                customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
+                customDataCaptureRequestDTO.setScreenName("ipCommonCriteriaDetail");
+                customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
+            }
         }
         
         return request;   
