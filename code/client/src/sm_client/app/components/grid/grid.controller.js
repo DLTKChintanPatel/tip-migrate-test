@@ -322,6 +322,7 @@ class GridController {
             },
             "grouping": {
                 "autoExpandAll": true,
+                "expandMode":    "rowClick"
             },
             "groupPanel": {
                 "visible": true
