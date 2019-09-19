@@ -47,6 +47,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
+                        ng-blur="vm.loadPn()"
                         ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
@@ -76,6 +77,17 @@
                 ng-options="type for type in vm.inventoryStatusList"
                 ng-model="vm.currentRecord.inventoryStatus"
                 ng-disabled="vm.screenReadOnly === true">
+            </select>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-offset-4 col-md-4">
+            <label class="ng-binding">{{vm.vari[0].PART_NUMBER}}</label><span>
+            </span>
+            <select class="form-control" id="partNumberFld"
+                ng-options="type for type in vm.pnList"
+                ng-model="vm.currentRecord.partNumber"
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
             </select>
         </div>
     </div>

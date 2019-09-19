@@ -1,6 +1,14 @@
 // LINT_TAG 818785E23B56CAB4908A0462B5F9B6F44D19631A67BFAD8AEEF9E2B28BFB25E8
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
+import GridController from './../../../grid/grid.controller';
+import {
+    getGridInstance,
+    initGridStateStoring,
+    getToolBarConfig,
+    gridDoubleClick,
+    gridGetSelectedRowsDataAll
+} from './../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
 import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
@@ -92,6 +100,8 @@ class inventoryController extends InventoryMasterController {
         });
 
         this.setAttachmentConfig();
+
+        this.existingInvRecGridContainer = "existingInvRecGridContainer";
     }
 
     disableField() {
@@ -180,12 +190,12 @@ class inventoryController extends InventoryMasterController {
                     self.record.shelfLifeExpirationDate = new Date();
                     self.record.shelfLifeExpirationDate.setDate(self.record.shelfLifeExpirationDate.getDate() + self.record.shelfLife);
                 } else {
-                    self.record.shelfLifeExpirationDate = "";
+                    self.record.shelfLifeExpirationDate = null;
                 }
                 if (self.record.roomLifeMinutes) {
                     self.record.remainingRoomMinutes = self.record.roomLifeMinutes;
                 } else {
-                    self.record.remainingRoomMinutes = "";
+                    self.record.remainingRoomMinutes = null;
                 }
             });
 
@@ -248,7 +258,7 @@ class inventoryController extends InventoryMasterController {
         this.dataChanged();
     }
 
-    saveData() {
+    saveData(validationSuppress) {
         const self = this;
 
         let params = {
@@ -257,10 +267,11 @@ class inventoryController extends InventoryMasterController {
                 ...this.record,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
-            "businessUnit":   this.userData.businessUnit,
-            "commentUpdated": this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
-            "commentText":    this.removeHeadAndBodyTagsFromHTML(this.memoText),
-            "isNew":          this.domain.newRecord
+            "businessUnit":       this.userData.businessUnit,
+            "commentUpdated":     this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
+            "commentText":        this.removeHeadAndBodyTagsFromHTML(this.memoText),
+            "isNew":              this.domain.newRecord,
+            "validationSuppress": validationSuppress ? true : false
         };
         params.inventory.inventoryItemNumber =  this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber;
 
@@ -274,12 +285,16 @@ class inventoryController extends InventoryMasterController {
                             let warningMessage = self.vari[0].DUPLICATE_INVENTORY_EXISTS;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
+                        } else if (data.data.message === 'SIMILAR_INVENTORY_EXIST') {
+                            this.existingInvRecData = data.data.existingInvRecs;
+                            angular.element("#similarExistingRecModal").modal("show");
+                            this.existingInvRecGridConfig = this.getExistingInvRecGridConfig();
                         } else if (data.data.message === "THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED") {
                             let userInfo = data.data.riLockedBy + (data.data.fname ? ", " + data.data.fname + " " + data.data.lname : "");
                             let warningMessage = self.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                                    angular.element('#receiverNumberFld').focus();
+                                    $('#receiverNumberFld').focus();
                                 }, 300);
                             });
                         } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
@@ -374,7 +389,7 @@ class inventoryController extends InventoryMasterController {
             } else if (!inventory.partNumber) {
                 let warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#partNumberField' });
-            } else if (inventory.poLine === null || inventory.poReleaseNum === null) {
+            } else if ( (!inventory.workOrder && !inventory.receiverNumber) && (inventory.poLine === null || inventory.poReleaseNum === null)) {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
             } else if (!inventory.toolNum) {
@@ -463,18 +478,22 @@ class inventoryController extends InventoryMasterController {
         this.record.supplier = data[0].supplier;
         this.record.poLine = data[0].poLine;
         this.record.poReleaseNum = data[0].releaseNum;
-        this.getAdditionalPartData();
         this.enableDisableWoRecFld();
+        if (this.record.partNumber) {
+            this.getAdditionalPartData();
+        }
+        this.getSupplierName(this.record.supplier);
     }
 
     getDataByPoNumber() {
-        if (!this.record.poNumber) {
-            this.record.poNumber = '';
-            this.record.partNumber = '';
-            this.record.siteCode = '';
-            this.record.supplier = '';
+        if (!this.record.poNumber || this.record.receiverNumber || this.record.workOrder) {
+            // this.record.poNumber = '';
+            // this.record.partNumber = '';
+            // this.record.siteCode = '';
+            // this.record.supplier = '';
             return;
         }
+
         let params = {
             "poNumber":      this.record.poNumber,
             "releaseNumber": this.record.poReleaseNum,
@@ -493,6 +512,10 @@ class inventoryController extends InventoryMasterController {
                     this.record.supplier = data.poLineItemList[0].supplier;
                     this.record.poLine = data.poLineItemList[0].poLine;
                     this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
+                    if (this.record.partNumber) {
+                        this.getAdditionalPartData();
+                    }
+                    this.getSupplierName(this.record.supplier);
                 } else {
                     this.record.partNumber = '';
                     this.record.siteCode = '';
@@ -569,6 +592,11 @@ class inventoryController extends InventoryMasterController {
         this.record.project = selectedRow.wdsProject;
         this.record.supplier = selectedRow.supplier;
         this.record.siteCode = selectedRow.siteCode;
+        this.record.partNumber = selectedRow.partNumber;
+        if (this.record.partNumber) {
+            this.getAdditionalPartData();
+        }
+        this.getSupplierName(this.record.supplier);
         this.dataChanged();
     }
 
@@ -596,8 +624,30 @@ class inventoryController extends InventoryMasterController {
                     this.record.project = receiverData.wdsProject;
                     this.record.supplier = receiverData.supplier;
                     this.record.siteCode = receiverData.siteCode;
+                    this.record.partNumber = receiverData.partNumber;
+                    if (this.record.partNumber) {
+                        this.getAdditionalPartData();
+                    }
+                    this.getSupplierName(this.record.supplier);
                 }
             } );
+        }
+    }
+
+    findWoOnBlur() {
+        if (this.record && this.record.workOrder) {
+            let params = {
+                "workOrder":    this.record.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.workOrder) {
+                    this.record.partNumber = data.data.workOrder.partNumber;
+                    if (this.record.partNumber) {
+                        this.getAdditionalPartData();
+                    }
+                }
+            });
         }
     }
 
@@ -613,6 +663,10 @@ class inventoryController extends InventoryMasterController {
         angular.element('#WorkOrderFind').modal('hide');
         this.record.workOrder = selectedRow.workOrder;
         this.record.priorityRating = selectedRow.priorityRating;
+        this.record.partNumber = selectedRow.partNumber;
+        if (this.record.partNumber) {
+            this.getAdditionalPartData();
+        }
         this.dataChanged();
     }
 
@@ -661,6 +715,78 @@ class inventoryController extends InventoryMasterController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(value, caption, type);
         }, 0);
+    }
+
+    getExistingInvRecGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 250;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        return gridConfig;
+    }
+
+    getColumns(lang) {
+        return [
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang.INVENTORY_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
+                "caption":   lang.INVENTORY_STATUS
+            }
+        ];
+    }
+
+    getSupplierName(supplier) {
+        if (supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     supplier
+            };
+            this.dataService.getSupplierName(params).then(data =>{
+                this.record.supplierName = data.data.supplierName;
+            });
+        }
+    }
+
+    getPartNumberInfo () {
+        if (this.record && this.record.partNumber) {
+            let params = {
+                "partNumber":   this.record.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    let itemMaster = data.data.itemMaster || {};
+                    let itemMasterExt = data.data.itemMasterExt || {};
+                    this.record.partDesc = itemMaster.partDesc;
+                    this.record.planner = itemMaster.partPlanner;
+                    this.record.buyer = itemMaster.partBuyer;
+                    this.record.shelfLife = itemMaster.shelfLife;
+                    this.record.shelfLifeDaysWip = itemMasterExt.shelfLifeDaysWip;
+                    this.record.roomLifeMinutes = itemMasterExt.roomLifeMinutes;
+                    this.record.requalificationLimit = itemMasterExt.requalificationLimit;
+                    this.record.mslLevel = itemMaster.mslLevel;
+                    this.record.msdsNumber = itemMaster.msdsNumber;
+                }
+            });
+        }
     }
 }
 

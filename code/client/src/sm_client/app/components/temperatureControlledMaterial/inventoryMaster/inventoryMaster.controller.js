@@ -514,7 +514,8 @@ class InventoryMasterController extends ComponentController {
                 "commentsMtsn":                   0,
                 "rStatus":                        'A',
                 "businessUnit":                   self.userData.businessUnit,
-                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
+                "attachmentGrp":                  self.domain.requalificationAttachmentGrp,
+                "partNumber":                     self.domain.currentSelectedIM.partNumber
             },
             "commentText":    self.requalificationCommentText,
             "commentUpdated": true,
