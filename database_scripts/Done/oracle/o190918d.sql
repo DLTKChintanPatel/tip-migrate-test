@@ -1,4 +1,12 @@
--- Bring over TCM_INVENTORY db changes from GD OTS so we can add on from here.
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Dhaivat
+       date: 09/18/2019
+    versions: WEB
+      issue: 
+       desc: Add Contract, Priority Rating, and Project to TCM_INVENTORY
+*/
 
 ALTER TABLE TCM_INVENTORY ADD CONTRACT VARCHAR2(130 CHAR);
 ALTER TABLE TCM_INVENTORY ADD PRIORITY_RATING VARCHAR2(30 CHAR);
@@ -8,4 +16,4 @@ ALTER TABLE TCM_INVENTORY_HIST ADD CONTRACT VARCHAR2(130 CHAR);
 ALTER TABLE TCM_INVENTORY_HIST ADD PRIORITY_RATING VARCHAR2(30 CHAR);
 ALTER TABLE TCM_INVENTORY_HIST ADD PROJECT VARCHAR2(50 CHAR);
 
-
+Insert Into SQL_UPDATE values ('o190918d', '10.0.0.06', SYSDATE, SYSDATE);
