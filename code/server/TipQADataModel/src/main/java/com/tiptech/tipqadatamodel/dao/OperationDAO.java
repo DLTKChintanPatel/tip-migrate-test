@@ -1,4 +1,4 @@
-// LINT_TAG 62B241F09B6345418BC017F5A93DE8475D6559CBFAA8BE14103D07560465EEE0
+// LINT_TAG 5208AEDA7E6245ADCE96F718848D7D5B8AFF5F36A6F34D27E9C87C8D05E62713
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1139,6 +1139,7 @@ public class OperationDAO extends BaseDAO {
                     BeanUtils.copyProperties(existingOp, gOp);
                     gOp.setWhoModified(whoModified);
                     gOp.setDateModified(dateUtils.getCurrentDBDate());
+                    gOp.setRStatus("A");
                     return gOp;
                 }
             }
@@ -1149,6 +1150,7 @@ public class OperationDAO extends BaseDAO {
             gOp.setWhoModified(whoModified);
             gOp.setDateModified(dateUtils.getCurrentDBDate());
             gOp.setGOperationPk(0);
+            gOp.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
             }
