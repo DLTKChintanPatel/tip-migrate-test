@@ -325,6 +325,19 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
+    public TcmInventory getTCMInventoryRecord(Session session, List<String> businessUnitList, String partNumber, String inventoryItemNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if (!isNullOrEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        TcmInventory inventory = (TcmInventory) querySingle(session, TcmInventory.class, conditions);
+        return inventory;
+    }
+    
+    @Transactional
     public boolean saveOrUpdateInventory(TcmInventory inventory, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
         return saveOrUpdateInventory(session, inventory, isNew);
