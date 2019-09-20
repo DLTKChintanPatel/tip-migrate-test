@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -418,7 +419,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER.PART_PLANNER, \n");
         sql.append("	G_ITEM_MASTER.SHELF_LIFE, \n");
         sql.append("	G_ITEM_MASTER.MSDS_NUMBER, \n");
-        sql.append("	G_VENDOR.V_NAME, \n");
+//        sql.append("	G_VENDOR.V_NAME, \n");
         sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
@@ -426,22 +427,30 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER.MSL_LEVEL \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
-        sql.append("LEFT JOIN G_VENDOR ON \n");
-        sql.append("	1 = 1 \n");
+//        if(!isNullorEmpty(req.getSupplier())){
+//            sql.append("LEFT JOIN G_VENDOR ON \n");
+//            sql.append("	1 = 1 \n");
+//        }
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("WHERE \n");
         sql.append("	G_ITEM_MASTER.PART_NUMBER = :partNumber \n");
-        sql.append("	AND G_VENDOR.V_NUMBER = :supplier \n");
-        sql.append("	AND G_VENDOR.R_STATUS = 'A' \n");
+//        if(!isNullorEmpty(req.getSupplier())){
+//            sql.append("	AND G_VENDOR.V_NUMBER = :supplier \n");
+//            sql.append("	AND G_VENDOR.R_STATUS = 'A' \n");
+//        }
         sql.append("	AND G_ITEM_MASTER.R_STATUS = 'A' \n");
-        sql.append("	AND G_VENDOR.BUSINESS_UNIT IN (:buList) \n");
+//        if(!isNullorEmpty(req.getSupplier())){
+//            sql.append("	AND G_VENDOR.BUSINESS_UNIT IN (:buList) \n");
+//        }
         sql.append("	AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("partNumber", req.getPartNumber());
-        query.setParameter("supplier", req.getSupplier());
+//        if(!isNullorEmpty(req.getSupplier())){
+//            query.setParameter("supplier", req.getSupplier());
+//        }
         query.setParameter("buList", buList);
         
         List<Object[]> queryResponse = query.list();
@@ -457,22 +466,22 @@ public class TcmInventoryDAO extends BaseDAO{
             result.setShelfLife(((BigDecimal) item[3]).longValue());
         };
         result.setMsdsNumber((String) item[4]);
-        result.setSupplierName((String) item[5]);
+//        result.setSupplierName((String) item[5]);
+        if(item[5] != null) {
+            result.setShelfLifeWarningDays(((BigDecimal) item[5]).longValue());
+        };
         if(item[6] != null) {
-            result.setShelfLifeWarningDays(((BigDecimal) item[6]).longValue());
+            result.setRoomLifeMinutes(((BigDecimal) item[6]).longValue());
         };
         if(item[7] != null) {
-            result.setRoomLifeMinutes(((BigDecimal) item[7]).longValue());
+            result.setRoomLifeWarningMinutes(((BigDecimal) item[7]).longValue());
         };
         if(item[8] != null) {
-            result.setRoomLifeWarningMinutes(((BigDecimal) item[8]).longValue());
-        };
-        if(item[9] != null) {
-            result.setRequalificationLimit(((BigDecimal) item[9]).longValue());
+            result.setRequalificationLimit(((BigDecimal) item[8]).longValue());
         };
 
-        if (!isNull(item[10])) {
-            result.setMslLevel((String) item[10]);
+        if (!isNull(item[9])) {
+            result.setMslLevel((String) item[9]);
         }
 
         return result;

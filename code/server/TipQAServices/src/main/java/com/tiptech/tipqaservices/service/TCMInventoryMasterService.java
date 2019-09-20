@@ -198,7 +198,6 @@ public class TCMInventoryMasterService {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         TcmInventory inventory = null;
-        
         if(req.isIsNew()) {
            inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, req.getInventory().getPartNumber(), req.getInventory().getInventoryItemNumber(), null);
            if(inventory != null){
@@ -248,6 +247,7 @@ public class TCMInventoryMasterService {
                 TcmInventory addedInventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, req.getInventory().getPartNumber(), req.getInventory().getInventoryItemNumber(), null);
                 inventoryHist.setTcmInventoryPk(addedInventory.getTcmInventoryPk());
                 this.performRiRelatedUpdates(response, addedInventory);
+                inventory.setReceiverDisposition(addedInventory.getReceiverDisposition());
             } else {
                 inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
             }
