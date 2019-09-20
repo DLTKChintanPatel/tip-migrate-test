@@ -1,4 +1,4 @@
-// LINT_TAG D0133B1A46F08127A7091F2934DE053FE2726A66893B94F609E819F249802C24
+// LINT_TAG 8C5726C9696D3C66F83BABA919802658D1E231EFF95529774BD05DE75EAEF0B2
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -785,14 +785,13 @@ class inventoryController extends InventoryMasterController {
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
                     let itemMaster = data.data.itemMaster || {};
-                    let itemMasterExt = data.data.itemMasterExt || {};
                     this.record.partDesc = itemMaster.partDesc;
                     this.record.planner = itemMaster.partPlanner;
                     this.record.buyer = itemMaster.partBuyer;
                     this.record.shelfLife = itemMaster.shelfLife;
-                    this.record.shelfLifeDaysWip = itemMasterExt.shelfLifeDaysWip;
-                    this.record.roomLifeMinutes = itemMasterExt.roomLifeMinutes;
-                    this.record.requalificationLimit = itemMasterExt.requalificationLimit;
+                    this.record.shelfLifeDaysWip = itemMaster.shelfLifeDaysWip;
+                    this.record.roomLifeMinutes = itemMaster.roomLifeMinutes;
+                    this.record.requalificationLimit = itemMaster.requalificationLimit;
                     this.record.mslLevel = itemMaster.mslLevel;
                     this.record.msdsNumber = itemMaster.msdsNumber;
                 }

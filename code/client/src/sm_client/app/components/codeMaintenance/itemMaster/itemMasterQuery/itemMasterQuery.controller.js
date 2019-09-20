@@ -1,4 +1,4 @@
-// LINT_TAG E625B48B3C2116D66E9598FE3810802FEECDCCAF3C1DC5C51F752706D99F875E
+// LINT_TAG 6F69F381DF754C1FCBAD8C6049D1E112F18F3F9CA24D39A490F3D4D6BB33F6CE
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -14,8 +14,8 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

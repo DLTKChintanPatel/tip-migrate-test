@@ -1,4 +1,4 @@
-// LINT_TAG 8522B67F26111D898BE413C6B39C95F0A5F1A72C22FD745E984C1349A17507B2
+// LINT_TAG 6F852C4E89BA52D0A7C7EA3E65772732C1C2DD3607C5ADF25F229861EF616073
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4468,10 +4468,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
-                    this.partNumberRecordWithExtention = {
-                        ...data.itemMaster,
-                        ...data.itemMasterExt
-                    };
+                    this.partNumberRecordWithExtention = data.itemMaster;
                 }
             });
     }

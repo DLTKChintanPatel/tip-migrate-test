@@ -1,4 +1,4 @@
-// LINT_TAG 2AB8E952619F4446B2B739474B3E7FFB0F2A9D956712E0606BD5B509235FDD1A
+// LINT_TAG B22BE22E753E1022C1AC3D40B97C2EAB995D750AF6D60EA8EAE5F03AE16E852B
 
 'use strict';
 import $log from 'hlog';
@@ -12,13 +12,14 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 // import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 
 class ItemMasterController extends ComponentController {
-    constructor ( name, dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = itemmasterdomain;
         this.Scope = $scope.vm;
         this.itemMasterScope = $scope;
         this.$state = $state;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.itemMasterService = itemMasterService;
         this.vari = this.dataService.returnLanguage();
@@ -221,48 +222,47 @@ class ItemMasterController extends ComponentController {
         let error = false;
         let showError = false;
         if (!record || !record.partNumber) {
-            this.warningMessage = this.vari[0].PART_NUMBER_CANNOT_BE_EMPTY;
+            this.messageDialogBoxService.show("PART_NUMBER_CANNOT_BE_EMPTY", this.enums.MESSAGE_DIALOG_BOX.OK);
             error = true;
-            showError = true;
         } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
-            this.warningMessage = this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO;
-            error = true;
-            showError = true;
-            this.preventWarningMessageClickOk = function() {
+            this.messageDialogBoxService.show("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 setTimeout( function () {
                     $("#routeNumber").focus();
-                }, 300 );
-            };
-        } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
-            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
+                }, 0);
+            });
             error = true;
-            showError = false;
+        } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
+            this.messageDialogBoxService.show("ENTER_PART_FAMILY", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
+            });
+            error = true;
         } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F") {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
             for (let i = 0;i < specialCharArray.length && !error ;i++) {
                 if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    showError = false;
-                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
+                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
+                    });
                 } else if (this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed", specialCharArray[i], record)) {
                     error = true;
-                    showError = false;
-                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
+                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
+                    });
                 } else if (this.checkSpecialCharsInSerialNumber("endingSerialNumber", specialCharArray[i], record)) {
                     error = true;
-                    showError = false;
-                    this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
+                    this.messageDialogBoxService.show("SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
+                    });
                 }
             }
         } else if (record.autoGenSerialNumber != "O" && !record.startingSerialNumber) {
             error = true;
-            showError = false;
-            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
+            this.messageDialogBoxService.show("ENTER_VALID_SERIAL_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
+            });
         }
 
-        if (error && showError) {
-            angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
-        }
         return error;
     }
 
