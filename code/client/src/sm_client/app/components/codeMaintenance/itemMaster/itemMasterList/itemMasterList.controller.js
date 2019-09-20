@@ -1,4 +1,4 @@
-// LINT_TAG DE671021314B42740264933D89A9F506C052515CCD87C9D7420F2C8CDB119493
+// LINT_TAG F5430A269CCFF9F960101A757D2CBAED97DFA3FEB8036786FD516AF9138CE141
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -10,8 +10,8 @@ import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/cou
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
-    constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterList', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('itemMasterList', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -20,18 +20,18 @@ class ItemMasterListController extends ItemMasterController {
         this.itemMasterListService = itemMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.itemMasterListGridContainer = this.enums.ITEM_MASTER_LIST_GRID_CONTAINER
-        this.itemMasterListGenericName = this.enums.ITEM_MASTER_LIST_GENERIC_NAME
-        this.itemMasterList = []
+        this.itemMasterListGridContainer = this.enums.ITEM_MASTER_LIST_GRID_CONTAINER;
+        this.itemMasterListGenericName = this.enums.ITEM_MASTER_LIST_GENERIC_NAME;
+        this.itemMasterList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
-        this.cotsItemArray = ["","T","F"];
+        this.cotsItemArray = [ "", "T", "F" ];
 
         var self = this;
 
@@ -58,51 +58,44 @@ class ItemMasterListController extends ItemMasterController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
-
+        });
 
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.itemMasterList = this.itemmasterdomain.itemMasterGridData? this.itemmasterdomain.itemMasterGridData: [];
+    loadListData() {
+        this.itemMasterList = this.itemmasterdomain.itemMasterGridData ? this.itemmasterdomain.itemMasterGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.itemMasterList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.itemMasterList,
             "paginate": false
         } );
-        if(this.itemmasterdomain.newQueryExecuted){
+        if (this.itemmasterdomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.itemmasterdomain.newQueryExecuted = false
+            this.itemmasterdomain.newQueryExecuted = false;
             this.itemmasterdomain.currentRecordIndex = 0;
-            if(this.itemmasterdomain.accessType != 'E'){
+            if (this.itemmasterdomain.accessType != 'E') {
                 this.itemmasterdomain.createNewDisable = true;
                 this.itemmasterdomain.deleteDisable = true;
+            } else if (this.itemMasterList && this.itemMasterList.length > 0) {
+                this.itemmasterdomain.createNewDisable = false;
+                this.itemmasterdomain.deleteDisable = false;
             }
-            else if(this.itemMasterList && this.itemMasterList.length > 0){
+        } else {
+            if (this.itemmasterdomain.accessType != 'E') {
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
+            } else if (this.itemMasterList && this.itemMasterList.length > 0) {
                 this.itemmasterdomain.createNewDisable = false;
                 this.itemmasterdomain.deleteDisable = false;
             }
         }
-        else{
-            if(this.itemmasterdomain.accessType != 'E'){
-                this.itemmasterdomain.createNewDisable = true;
-                this.itemmasterdomain.deleteDisable = true;
-            }
-            else if(this.itemMasterList && this.itemMasterList.length > 0){
-                this.itemmasterdomain.createNewDisable = false;
-                this.itemmasterdomain.deleteDisable = false;
-            }
-        }
-        
     }
 
     listGetGridConfig ( self ) {
@@ -119,7 +112,7 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.scrolling = {
             "mode": "infinite"
         };
-        gridConfig.selection = { mode: 'multiple' },
+        gridConfig.selection = { "mode": 'multiple' },
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -131,7 +124,7 @@ class ItemMasterListController extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.itemmasterdomain.itemMasterGridData && this.itemmasterdomain.itemMasterGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -155,7 +148,6 @@ class ItemMasterListController extends ItemMasterController {
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
-                
 
                 // let self_ = this;
                 // if ( filter || sortOptions ) {
@@ -168,12 +160,12 @@ class ItemMasterListController extends ItemMasterController {
                 //                 // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
                 //                 self_.changeSelectedRow();
                 //                 self_.itemmasterdomain.createNewDisable = true
-                //             } 
+                //             }
                 //             // else {
                 //             //     self_.firstLoad = false;
                 //             // }
                 //         } );
-                // } 
+                // }
                 // else {
                 //     self_.firstLoad = false;
                 // }
@@ -216,15 +208,14 @@ class ItemMasterListController extends ItemMasterController {
         return gridConfig;
     }
 
-    loadClickedRowData(e, isNavigate){
+    loadClickedRowData(e, isNavigate) {
         this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
         this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
-        this.changeSelectedRow()
-        if(isNavigate){
+        this.changeSelectedRow();
+        if (isNavigate) {
             this.navigateToDetailPage();
         }
     }
-
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
@@ -244,179 +235,170 @@ class ItemMasterListController extends ItemMasterController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.itemmaster.itemmasterpartnumber' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.itemmaster.itemmasterpartnumber' );
     }
 
-    storeCurrentBuDataInDomain(record){
-        if(record && record.businessUnit){
+    storeCurrentBuDataInDomain(record) {
+        if (record && record.businessUnit) {
             let params = {
-                businessUnit: record.businessUnit
-            }
+                "businessUnit": record.businessUnit
+            };
             this.itemMasterListService.getBUObject(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#itemMasterListWarningModal").modal("show");
-                }
-                else{
-                    this.itemmasterdomain.buObject = data
+                } else {
+                    this.itemmasterdomain.buObject = data;
                 }
             });
         }
-
     }
 
-
     //Mass Update Code
-    massUpdateButtonClicked(){
-        if(this.itemmasterdomain.selectedListRow && this.itemmasterdomain.selectedListRow.RStatus == 'A'){
+    massUpdateButtonClicked() {
+        if (this.itemmasterdomain.selectedListRow && this.itemmasterdomain.selectedListRow.RStatus == 'A') {
             let dataGrid = getGridInstance( this.itemMasterListGridContainer );
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys && keys.length > 1){
+            if (keys && keys.length > 1) {
                 this.initializeMassUpdatePrompt();
-                angular.element("#massUpdateModal").modal("show")
-            }
-            else{
-                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS
-                angular.element("#itemMasterListWarningModal").modal("show")
+                angular.element("#massUpdateModal").modal("show");
+            } else {
+                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+                angular.element("#itemMasterListWarningModal").modal("show");
             }
         }
     }
 
-    initializeMassUpdatePrompt(){
-        this.partFamily ="";
+    initializeMassUpdatePrompt() {
+        this.partFamily = "";
         this.serialPattern = "";
         this.partGroup = "";
         this.routeCode = "";
         this.routeNumber = null;
-        this.countryCode ="";
-        this.cotsItem ="";
+        this.countryCode = "";
+        this.cotsItem = "";
         this.clearPartFamily = "F";
         this.clearRouteCode = "F";
         this.clearPartGroup = "F";
         this.clearCountryCode = "F";
     }
 
-    massUpdateClickOk(){
+    massUpdateClickOk() {
         //check for rputeNumber prompt
-        if(this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))){
+        if (this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))) {
             angular.element("#routeNumberModal").modal("show");
-        }
-        else{
+        } else {
             this.performMassUpdate();
-        } 
+        }
     }
 
-    routeNumberClickOk(){
+    routeNumberClickOk() {
         angular.element("#massUpdateModal").modal("show");
     }
 
-    performMassUpdate(){
+    performMassUpdate() {
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys && keys.length >0){
-            let params ={
-                partFamily:         this.partFamily,
-                serialPattern:      this.serialPattern,
-                partGroup :         this.partGroup,
-                routeCode :         this.routeCode,
-                routeNumber:        this.routeNumber,
-                countryCode:        this.countryCode,
-                cotsItem:           this.cotsItem,
-                clearPartFamily :   this.clearPartFamily,
-                clearRouteCode :    this.clearRouteCode,
-                clearPartGroup :    this.clearPartGroup,
-                clearCountryCode :  this.clearCountryCode,
-                itemMasterList:     keys
+        if (keys && keys.length > 0) {
+            let params = {
+                "partFamily":       this.partFamily,
+                "serialPattern":    this.serialPattern,
+                "partGroup":        this.partGroup,
+                "routeCode":        this.routeCode,
+                "routeNumber":      this.routeNumber,
+                "countryCode":      this.countryCode,
+                "cotsItem":         this.cotsItem,
+                "clearPartFamily":  this.clearPartFamily,
+                "clearRouteCode":   this.clearRouteCode,
+                "clearPartGroup":   this.clearPartGroup,
+                "clearCountryCode": this.clearCountryCode,
+                "itemMasterList":   keys
 
-            }
+            };
             this.itemMasterListService.massUpdateItemMaster(params).then(data =>{
-                if(data.message){
-                    if(data.message.includes("_")){
+                if (data.message) {
+                    if (data.message.includes("_")) {
                         this.warningMessage = this.vari[0][data.message];
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element("#itemMasterListWarningModal").modal("show");
-                }
-                else{
-                    if(data.itemMasterList && data.itemMasterList.length > 0){
+                } else {
+                    if (data.itemMasterList && data.itemMasterList.length > 0) {
                         this.firstLoad = true;
-                        for(let i=0;i<data.itemMasterList.length;i++){
+                        for (let i = 0;i < data.itemMasterList.length;i++) {
                             this.domain.currentGridResults[gridGetRowIndexByKey(this.itemMasterListGridContainer, keys[i])] = data.itemMasterList[i];
                         }
-                        this.itemmasterdomain.selectedListRow =  this.domain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex]
+                        this.itemmasterdomain.selectedListRow =  this.domain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
                     }
                 }
-
             });
         }
     }
 
     //Find Forms
     openPartFind () {
-        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F"){
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F") {
             openPartNumberFindForm( this, true );
         }
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.partFamily = rowData[0].partNumber;
             this.serialPattern = rowData[0].snPatternNumber;
         }
     }
 
-    partNumberFindFormClickCancel(){
+    partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
-    openPartGroupForm(){
-        if(this.clearPartGroup == "F"){
+    openPartGroupForm() {
+        if (this.clearPartGroup == "F") {
             angular.element( '#partGroupQuery' ).modal( 'show' );
             openPartGroupFindForm( this );
         }
     }
 
-    partGroupFindFormGridClickOK( selectedRow ){
+    partGroupFindFormGridClickOK( selectedRow ) {
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].partGroup){
+        if (selectedRow && selectedRow[0].partGroup) {
             this.partGroup = selectedRow[0].partGroup;
         }
     }
 
-    openRouteFindForm(){
-        if(this.clearRouteCode == "F"){
+    openRouteFindForm() {
+        if (this.clearRouteCode == "F") {
             angular.element( '#routeCodeQuery' ).modal( 'show' );
             openRouteCodeFindForm( this );
         }
     }
 
-    routeCodeFindFormGridClickOK( selectedRow ){
+    routeCodeFindFormGridClickOK( selectedRow ) {
         angular.element( '#routeCodeQuery' ).modal( 'hide' );
-        if(selectedRow){
+        if (selectedRow) {
             this.routeCode = selectedRow.routeCode;
             this.routeNumber = selectedRow.routeNumber;
         }
     }
 
-    openCountryCodeFind(){
-        if(this.clearCountryCode == "F"){
+    openCountryCodeFind() {
+        if (this.clearCountryCode == "F") {
             angular.element('#countryCodeQuery').modal('show');
             openCountryCodeFindForm( this );
         }
     }
-    
+
     countryCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#countryCodeQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].countryCode){
+        if (selectedRow && selectedRow[0].countryCode) {
             this.countryCode = selectedRow[0].countryCode;
         }
     }
-  
 }
 
 export default ItemMasterListController;

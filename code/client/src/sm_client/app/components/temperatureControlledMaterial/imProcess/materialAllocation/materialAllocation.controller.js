@@ -46,6 +46,7 @@ class MaterialAllocationController extends ComponentController {
     }
     selectInventoryItemNumberFind(data) {
         this.submitData.invItemNumber = data.inventoryItemNumber;
+        this.getPnListByInventoryNumber(this.submitData.invItemNumber);
     }
 
     setAccess() {
@@ -68,6 +69,8 @@ class MaterialAllocationController extends ComponentController {
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
         this.domain.canSubmit = false;
+        this.pnList = [];
+        this.submitData.partNumber = "";
     }
 
     getListUpperGridConfig(self) {
@@ -202,6 +205,8 @@ class MaterialAllocationController extends ComponentController {
 
     clearInventoryItemNumber() {
         this.submitData.invItemNumber = '';
+        this.submitData.partNumber = "";
+        this.pnList = [];
     }
 
     focusId(id) {
@@ -282,61 +287,74 @@ class MaterialAllocationController extends ComponentController {
             });
             return;
         }
-
-        if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '') {
-            let params = {
-                "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
-                "inventoryItemNumber": this.submitData.invItemNumber,
-                "businessUnit":        this.userData.businessUnit
-            };
-            this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
-                if (result.message || this.objectIsEmpty(result.materialAllocation)) {
-                    let msg = result.message;
-                    if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
-                        warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
-                        this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
-                            this.focusId('invItemNumberMaterialAllocation');
-                        });
+        if (!this.submitData.invItemNumber) {
+            return;
+        }
+        this.getPnListByInventoryNumber(this.submitData.invItemNumber).then(data =>{
+            if (this.submitData.invItemNumber != null && this.submitData.invItemNumber != '' && this.submitData.partNumber) {
+                let params = {
+                    "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
+                    "inventoryItemNumber": this.submitData.invItemNumber,
+                    "businessUnit":        this.userData.businessUnit,
+                    "partNumber":          this.submitData.partNumber
+                };
+                this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
+                    if (result.message || this.objectIsEmpty(result.materialAllocation)) {
+                        let msg = result.message;
+                        if (msg == 'PLEASE_ENTER_OUT_STATUS_INVENTORY') {
+                            let warningMessage = this.vari[0].PLEASE_ENTER_OUT_STATUS_INVENTORY;
+                            warningMessage = warningMessage.replace('%1%', this.submitData.invItemNumber);
+                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
+                                this.focusId('invItemNumberMaterialAllocation');
+                            });
+                        } else {
+                            let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
+                            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
+                                this.focusId('invItemNumberMaterialAllocation');
+                                if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
+                                    this.submitData.invItemNumber = "";
+                                }
+                            });
+                        }
                     } else {
-                        let warningMessage = this.vari[0][msg] ? this.vari[0][msg] : msg;
-                        this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
-                            this.focusId('invItemNumberMaterialAllocation');
-                            if (msg == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
-                                this.submitData.invItemNumber = "";
+                        this.dataService.getCurrentDBTime().then(data => {
+                            if (data.data.message) {
+                                this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
+                                    let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE;
+                                    this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            result.materialAllocation.isNew = true;
+                                            result.materialAllocation.key = this.domain.allocCount++;
+                                            this.domain.lowerGridData.push(result.materialAllocation);
+                                            this.domain.canSubmit = true;
+                                        }
+                                        this.focusId('invItemNumberMaterialAllocation');
+                                    });
+                                } else {
+                                    result.materialAllocation.isNew = true;
+                                    result.materialAllocation.key = this.domain.allocCount++;
+                                    this.domain.lowerGridData.push(result.materialAllocation);
+                                    this.domain.canSubmit = true;
+                                    this.focusId('invItemNumberMaterialAllocation');
+                                }
                             }
                         });
                     }
-                } else {
-                    this.dataService.getCurrentDBTime().then(data => {
-                        if (data.data.message) {
-                            this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
-                                let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE;
-                                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        result.materialAllocation.isNew = true;
-                                        result.materialAllocation.key = this.domain.allocCount++;
-                                        this.domain.lowerGridData.push(result.materialAllocation);
-                                        this.domain.canSubmit = true;
-                                    }
-                                    this.focusId('invItemNumberMaterialAllocation');
-                                });
-                            } else {
-                                result.materialAllocation.isNew = true;
-                                result.materialAllocation.key = this.domain.allocCount++;
-                                this.domain.lowerGridData.push(result.materialAllocation);
-                                this.domain.canSubmit = true;
-                                this.focusId('invItemNumberMaterialAllocation');
-                            }
-                        }
+                    this.clearInventoryItemNumber();
+                    this.focusId('invItemNumberMaterialAllocation');
+                });
+            } else {
+                if (!this.submitData.partNumber) {
+                    this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(res =>{
+                        setTimeout(() => {
+                            $('#partNumberFld').focus();
+                        }, 300);
                     });
                 }
-                this.clearInventoryItemNumber();
-                this.focusId('invItemNumberMaterialAllocation');
-            });
-        }
+            }
+        });
     }
 
     deleteInventoryList(flag) {
@@ -597,6 +615,31 @@ class MaterialAllocationController extends ComponentController {
                             resolve();
                         }
                     });
+            }
+        });
+    }
+
+    loadPn() {
+        if (this.submitData.invItemNumber) {
+            this.getPnListByInventoryNumber(this.submitData.invItemNumber);
+        }
+    }
+
+    getPnListByInventoryNumber(inventoryNumber) {
+        let params = {
+            "inventory":    inventoryNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.materialAllocationService.getPnListByInventoryNumber(params).then(data =>{
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.pnList = data.pnList || [];
+                if (this.pnList.length == 1) {
+                    this.submitData.partNumber = this.pnList[0];
+                } else if (this.pnList.length == 0) {
+                    this.submitData.partNumber = "";
+                }
             }
         });
     }

@@ -108,7 +108,7 @@
                     ng-disabled="vm.domain.isScreenReadOnly"
                     capitalize = "true"
                     class="form-control"
-                    ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
+                    ng-keydown="vm.keypressOnInvItemNumber($event)"  ng-blur="vm.loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off">
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openInventoryItemNumberFindForm()" 
@@ -134,6 +134,15 @@
                     </i>
                 </span>
             </div>
+        </div>
+        <div class="col-md-offset-1 col-md-4">
+            <label class="ng-binding">{{vm.vari[0].PART_NUMBER}}</label><span>
+            </span>
+            <select class="form-control" id="partNumberFld"
+                ng-options="type for type in vm.pnList"
+                ng-model="vm.submitData.partNumber"
+                ng-disabled="vm.domain.isScreenReadOnly">
+            </select>
         </div>
     </div>
     <div class="row margin-btn-rows">

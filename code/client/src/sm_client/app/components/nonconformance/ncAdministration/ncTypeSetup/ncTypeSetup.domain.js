@@ -1,4 +1,4 @@
-// LINT_TAG 1979805051B8F99CD32221397CAF68DBB29B3A9812DEB40BC184B2183F19B32F
+// LINT_TAG 3E5C7F89E1B3745E4134ED94AC253B21327A98ACED80766C0CDA4FFC63DDFB40
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -453,9 +453,9 @@ class ncTypeSetupDomain {
         ncTypeReq.typeRev = this.ncType.typeRev;
         ncTypeReq.businessUnit = this.ncType.businessUnit;
         for (var prop in this.ncType) {
-            if (this.ncType[prop] != this.originalNcType[prop] ) {
-                ncTypeReq[prop] = this.ncType[prop];
-            }
+            // if (this.ncType[prop] != this.originalNcType[prop] ) {
+            ncTypeReq[prop] = this.ncType[prop];
+            // }
         }
         let params = {
             "ncType":    ncTypeReq,

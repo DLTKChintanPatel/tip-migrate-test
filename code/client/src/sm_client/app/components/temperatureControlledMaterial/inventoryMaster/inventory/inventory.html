@@ -58,6 +58,7 @@
                 <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged" id="woInput"
                         ng-change="vm.dataChanged()" class="form-control" type="text"
                         ng-model="vm.record.workOrder"
+                        ng-blur="vm.findWoOnBlur()"
                         style="width:80%" name="woInput" autocomplete="off"><span
                 ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged"
                 ng-click="vm.openWoNumberFindForm()"
@@ -226,8 +227,8 @@
                     <span class="required">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" ng-disabled="true" type="text" id="partNumberField" ng-model="vm.record.partNumber"
-                        style="width:80%" name="none" autocomplete="off">
+                    <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partNumber"
+                        id="partNumberInput" style="width:80%" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="col-xs-4">
@@ -246,7 +247,6 @@
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partBuyer"
                         style="width:80%" name="none" autocomplete="off">
-                        <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                         <span
                             ng-click="vm.drilldownInfoOpen('BUYER')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -517,6 +517,34 @@
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revision"
                        style="width:80%" name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- purchasingDetailModal Modal -->
+<div class="modal" id="similarExistingRecModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <label>{{vm.vari[0].SIMILAR_INVENTORY_RECORD_EXIST}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                            <tipgrid 
+                            gridcontainer="vm.existingInvRecGridContainer" 
+                            gridconfig="vm.existingInvRecGridConfig" 
+                            results="vm.existingInvRecData">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.clickNoOnSoftWarningForCreate()" ng-attr-title="{{vm.vari[0].NO }}" >
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
+                </button>
+                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.saveData(true,false)" ng-attr-title="{{vm.vari[0].YES }}" >
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
+                </button>
             </div>
         </div>
     </div>
