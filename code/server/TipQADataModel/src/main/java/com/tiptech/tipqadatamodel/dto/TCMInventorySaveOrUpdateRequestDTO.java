@@ -1,4 +1,4 @@
-// LINT_TAG 97EDDC7C313164996C2F251DCFC44066255E3DE92DCF9BD8DC49680CBB0308B5
+// LINT_TAG 6081AEB22D21E7A55577041F0F9068D40B9219C4BA9056606A0AB0F73DD75EC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import java.util.List;
 
 /**
  *
@@ -20,6 +19,7 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     
     private boolean isNew;
     private boolean validationSuppress;
+    private boolean acceptedWarn;
 
 
     public TCMInventorySaveOrUpdateRequestDTO() {
@@ -70,6 +70,14 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setValidationSuppress(boolean validationSuppress) {
         this.validationSuppress = validationSuppress;
+    }
+
+    public boolean isAcceptedWarn() {
+        return acceptedWarn;
+    }
+
+    public void setAcceptedWarn(boolean acceptedWarn) {
+        this.acceptedWarn = acceptedWarn;
     }
 
 

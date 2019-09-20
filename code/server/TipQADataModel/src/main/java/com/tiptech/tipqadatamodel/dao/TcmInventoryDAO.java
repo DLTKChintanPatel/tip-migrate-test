@@ -1,4 +1,4 @@
-// LINT_TAG 7F971522E4AC499BE86CE881D91E0FE8B5FFB5258A937BD97399796CC700AC9D
+// LINT_TAG BAAE0B6721DDA52E96D87CC5162F4658AF1C961D12F3F070C7C78A867783CCEF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -282,6 +282,18 @@ public class TcmInventoryDAO extends BaseDAO{
         if(isNull(inventory)){
             return null;
         }
+        return inventory;
+    }
+    
+    @Transactional
+    public TcmInventory getTCMInventoryRecord(Session session, List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        if (StringUtils.isNotEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        TcmInventory inventory = (TcmInventory) querySingle(session, TcmInventory.class, conditions);
         return inventory;
     }
     
@@ -1091,6 +1103,11 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getAssociatedInventoryForTransact(session, inventoryNumber, businessUnitList);
+    }
+    
+    @Transactional
+    public List<TcmInventory> getAssociatedInventoryForTransact(Session session, String inventoryNumber, List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
         Root<TcmInventory> root = criteria.from(TcmInventory.class);
@@ -1098,8 +1115,7 @@ public class TcmInventoryDAO extends BaseDAO{
         predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryNumber));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<TcmInventory> queryResult = null;
-        queryResult = session.createQuery(criteria).getResultList();
+        List<TcmInventory> queryResult = session.createQuery(criteria).getResultList();
         return queryResult;
     }
 

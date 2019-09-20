@@ -1,4 +1,4 @@
-// LINT_TAG 9D4D0D3DFD6161CDE071297EDFFE02128E0198B018083F0A97EB369EFABAEA8A
+// LINT_TAG 1E9A057BB28B101D0F43F704DBF4BD9984D85F890AC3AE077CB60F5EEB26D36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,10 +214,16 @@ public class TCMInventoryMasterService {
         
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, req.getBusinessUnit());
         
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(session, buList, reqInventory.getInventoryItemNumber());
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(session, buList, reqInventory.getPartNumber(), reqInventory.getInventoryItemNumber());
         
         if(inventory != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_INVENTORY");
+        } else if (inventory == null && req.isIsNew() && !req.isValidationSuppress()) {
+            List<TcmInventory> inventoryListExist = tcmInventoryDAO.getAssociatedInventoryForTransact(session, reqInventory.getInventoryItemNumber(), buList);
+            if(inventoryListExist != null && !inventoryListExist.isEmpty()){
+                response.setMessage("SIMILAR_INVENTORY_EXIST");
+                response.setExistingInvRecs(inventoryListExist);
+            }
         } else if (inventory == null && !req.isIsNew()) {
             response.setMessage("RECORD_NOT_FOUND");
         }
@@ -246,10 +252,6 @@ public class TCMInventoryMasterService {
                 inventory.setInventoryItemNumber(reqInventory.getInventoryItemNumber());
                 inventory.setCommentMtsn(0);
                 inventory.setRevision(0);
-                this.checkRiRelatedInfo(session, response, inventory);
-                if(!isNullorEmpty(response.getMessage())){
-                    return response;
-                }
             }
             
             String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
@@ -283,7 +285,7 @@ public class TCMInventoryMasterService {
             }
             
             Long warndays = partObj.getWarnDaysPastManufacture();
-            if (inventory.getManufactureDate() != null && warndays != null && warndays > 0 && !req.isValidationSuppress()) {
+            if (inventory.getManufactureDate() != null && warndays != null && warndays > 0 && !req.isAcceptedWarn()) {
                 Date manDate = inventory.getManufactureDate();
                 Date invDate = inventory.getDateOfInventory();
                 long milli = invDate.getTime() - manDate.getTime();
