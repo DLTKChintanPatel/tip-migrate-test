@@ -1,4 +1,4 @@
-// LINT_TAG 7B86A02DED868C67817BE0C29ECF2ABED8BE9B78E0E532853EB5175D86602593
+// LINT_TAG 1BEC84CE693E53171FBC37B24943B5BA41913D6A3951F52A96C967B53AE163BF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class DataService {
         this.woListState = {};
         this.ncData = {};
         this.uiLayoutCache = {};
+        this.gridLayoutConfigCache = {};
         this.customElementIdCache = {};
         this.caReturning = false;
         this.hasLangObj = false;
@@ -33,6 +34,7 @@ class DataService {
         this.systemDelimiter = '';
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
+        this.startMs = null;
     }
 
     isUndefinedOrNull(obj) {
@@ -135,6 +137,14 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    initStartMs() {
+        this.startMs = new Date().getTime();
+    }
+
+    getStartMs() {
+        return this.startMs;
     }
 
     getListDelimiters() {
@@ -337,10 +347,12 @@ class DataService {
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
         //this.updateLoggedInUsers(api);
+        let ms = new Date().getTime();
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
         return HTTP.get(this).put(url, queryJson).then(data => {
+            $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
             return data;
         }, response => {
@@ -1122,6 +1134,8 @@ class DataService {
                 "ldata":      settings
             };
 
+            this.gridLayoutConfigCache = {};
+
             return this.doPut('setGridLayout', params, true).then(result => result.data);
         } else {
             return new Promise((resolve, reject) => {
@@ -1164,9 +1178,15 @@ class DataService {
             "screenName":   gridName,
             "businessUnit": user.getUserData().businessUnit
         };
-        this.doPut('getGridConfigList', params, true).then(result => {
-            d.resolve(result.data.gridConfigs);
-        });
+        let key = JSON.stringify(params);
+        if (this.gridLayoutConfigCache[key]) {
+            d.resolve(this.gridLayoutConfigCache[key]);
+        } else {
+            this.doPut('getGridConfigList', params, true).then(result => {
+                this.gridLayoutConfigCache[key] = result.data.gridConfigs;
+                d.resolve(result.data.gridConfigs);
+            });
+        }
         return d.promise();
     }
 
@@ -1174,6 +1194,7 @@ class DataService {
         const params = {
             "gUserSettingsPk": gUserSettingsPk
         };
+        this.gridLayoutConfigCache = {};
         return this.doPut('deleteGridConfig', params, true);
     }
 
@@ -1192,6 +1213,7 @@ class DataService {
             "isPublic":        isPublic,
             "securityGroups":  securityGroups
         };
+        this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
     }
 
@@ -7851,7 +7873,7 @@ class DataService {
     getPnListByInventoryNumber(params) {
         return this.doPut("tcm/getPnListByInventoryNumber", params);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

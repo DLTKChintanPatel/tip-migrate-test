@@ -1,4 +1,4 @@
-// LINT_TAG 66B9C1682D4CE0976F5C95B4A59D1A52B885147E45290D5F0CE407CE39B22B10
+// LINT_TAG 4E2386BAE4AD9BBCD900153AEE9D485305A857D16A6B2839BDD7CD06BFD714E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1565,6 +1565,7 @@ class AppController extends ComponentController {
 
     updateOpenItems(clickedItem) {
         console.log('Clicked on ' + clickedItem.url);
+        this.dataService.initStartMs();
         let recentlyUsed = {
             "id":         clickedItem.url, //Unchangeable
             "url":        clickedItem.url, //It changes when we go to different tab in same screen

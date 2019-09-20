@@ -1,4 +1,4 @@
-// LINT_TAG D697C6C15BAB7D8121DCFA607F487C33548CDFA468CA55ECF168819116BAA45C
+// LINT_TAG D291BEFE629A1AA5A00FF9CA5B1FA7D9F04DF4BEF220F8325DB368DAD66E228A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,9 @@ class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
         this.ncscope = $scope;
