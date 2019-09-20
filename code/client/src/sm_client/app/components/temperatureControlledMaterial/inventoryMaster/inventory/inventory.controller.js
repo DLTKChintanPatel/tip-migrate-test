@@ -79,6 +79,7 @@ class inventoryController extends InventoryMasterController {
                 if (self.inventoryMasterAttachSettings) {
                     self.inventoryMasterAttachSettings.attachmentGrp = self.record.attachmentGrp;
                 }
+                self.loadSideData();
             }
         });
 
@@ -99,8 +100,15 @@ class inventoryController extends InventoryMasterController {
         });
 
         this.setAttachmentConfig();
-
         this.existingInvRecGridContainer = "existingInvRecGridContainer";
+        this.loadSideData();
+    }
+
+    loadSideData() {
+        this.getPartNumberInfo();
+        if (this.record) {
+            this.getSupplierName(this.record.supplier);
+        }
     }
 
     disableField() {
@@ -341,7 +349,7 @@ class inventoryController extends InventoryMasterController {
                 } else {
                     if (validationData.warningMessage) {
                         self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        
+
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element(validationData.focusElement).focus();
                         }, 0);
@@ -411,25 +419,52 @@ class inventoryController extends InventoryMasterController {
             } else if (inventory.requireManufactureDate == 'T' && !inventory.manufactureDate) {
                 resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_DATE", "data": false, "focusElement": '#manufactureDate' });
             } else {
-                const poValidationParam = {
-                    "poLine":     inventory.poLine,
-                    "releaseNum": inventory.poReleaseNum,
-                    "poNumber":   inventory.poNumber
-                };
+                if (!inventory.workOrder && !inventory.receiverNumber) {
+                    const poValidationParam = {
+                        "poLine":     inventory.poLine,
+                        "releaseNum": inventory.poReleaseNum,
+                        "poNumber":   inventory.poNumber
+                    };
 
-                this.dataService.validatePoData(poValidationParam)
-                    .then(data => {
-                        if (data.data.validData === true) {
-                            return self.dataService.toolNumLookUp({
-                                "toolNum":      inventory.toolNum,
-                                "businessUnit": self.userData.businessUnit
-                            });
-                        } else {
-                            let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                            resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
-                        }
-                    })
-                    .then(data => {
+                    this.dataService.validatePoData(poValidationParam)
+                        .then(data => {
+                            if (data.data.validData === true) {
+                                return self.dataService.toolNumLookUp({
+                                    "toolNum":      inventory.toolNum,
+                                    "businessUnit": self.userData.businessUnit
+                                });
+                            } else {
+                                let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
+                            }
+                        })
+                        .then(data => {
+                            if (data.data.valid === false) {
+                                if (self.domain.imSetup.toolNumValidate === 'V') {
+                                    let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
+                                    resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
+                                } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                                    resolve({ "data": true });
+                                } else {
+                                    let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                                    return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                        .then(response => {
+                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                resolve({ "data": true });
+                                            } else {
+                                                resolve({ "data": false, "focusElement": '#toolNumInput' });
+                                            }
+                                        });
+                                }
+                            } else {
+                                resolve({ "data": true });
+                            }
+                        });
+                } else {
+                    this.dataService.toolNumLookUp({
+                        "toolNum":      inventory.toolNum,
+                        "businessUnit": this.userData.businessUnit
+                    }).then(data =>{
                         if (data.data.valid === false) {
                             if (self.domain.imSetup.toolNumValidate === 'V') {
                                 let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
@@ -451,6 +486,8 @@ class inventoryController extends InventoryMasterController {
                             resolve({ "data": true });
                         }
                     });
+                    // resolve({ "data": true });
+                }
             }
         });
     }
@@ -785,16 +822,16 @@ class inventoryController extends InventoryMasterController {
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
                     let itemMaster = data.data.itemMaster || {};
-                    let itemMasterExt = data.data.itemMasterExt || {};
+                    // let itemMasterExt = data.data.itemMasterExt || {};
                     this.record.partDesc = itemMaster.partDesc;
-                    this.record.planner = itemMaster.partPlanner;
-                    this.record.buyer = itemMaster.partBuyer;
-                    this.record.shelfLife = itemMaster.shelfLife;
-                    this.record.shelfLifeDaysWip = itemMasterExt.shelfLifeDaysWip;
-                    this.record.roomLifeMinutes = itemMasterExt.roomLifeMinutes;
-                    this.record.requalificationLimit = itemMasterExt.requalificationLimit;
-                    this.record.mslLevel = itemMaster.mslLevel;
-                    this.record.msdsNumber = itemMaster.msdsNumber;
+                    // this.record.planner = itemMaster.partPlanner;
+                    // this.record.buyer = itemMaster.partBuyer;
+                    // this.record.shelfLife = itemMaster.shelfLife;
+                    // this.record.shelfLifeDaysWip = itemMasterExt.shelfLifeDaysWip;
+                    // this.record.roomLifeMinutes = itemMasterExt.roomLifeMinutes;
+                    // this.record.requalificationLimit = itemMasterExt.requalificationLimit;
+                    // this.record.mslLevel = itemMaster.mslLevel;
+                    // this.record.msdsNumber = itemMaster.msdsNumber;
                 }
             });
         }
