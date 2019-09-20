@@ -227,8 +227,8 @@
                     <span class="required">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" ng-disabled="true" type="text" id="partNumberField" ng-model="vm.record.partNumber"
-                        style="width:80%" name="none" autocomplete="off">
+                    <input class="form-control" ng-disabled="!vm.domain.newRecord" type="text" ng-model="vm.record.partNumber"
+                        id="partNumberInput" style="width:80%" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="col-xs-4">

@@ -1,4 +1,4 @@
-// LINT_TAG 9A3D7EF58D8F1445AA2773598917F3245F9508F8815BA1F59DA63B7EA44EA179
+// LINT_TAG 6091318958DE3B641EFFEC9628A2C5F9ED3BC2957D68B7295616BC7F74F8A888
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -18,14 +18,12 @@ class InventoryMasterListController extends InventoryMasterController {
 
         let self = this;
 
-        this.domain = inventoryMasterDomain;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.inventoryMasterListService = inventoryMasterListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;

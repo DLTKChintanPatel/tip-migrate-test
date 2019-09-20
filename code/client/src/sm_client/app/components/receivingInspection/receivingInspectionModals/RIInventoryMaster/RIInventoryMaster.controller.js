@@ -1,7 +1,7 @@
-// LINT_TAG C9A57A89B1BD6B486E91CD9331D1EC641956626AA67ECC12322C3D005E7E36C8
+// LINT_TAG 35CD5F57D3972FED04211E419A3AFA411F53D4C081858BD7155CB9F4457CC892
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import GridController, {getGridInstance} from '../../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../../grid/grid.controller';
 
 let childscope;
 
@@ -22,11 +22,11 @@ class RIInventoryMasterController extends ReceivingInspectionController {
     getAssociatedInventory() {
         const self = this;
         const params = {
-            businessUnit: this.userData.businessUnit,
-            poNumber: this.domain.currentSelectedRI.poNumber,
-            poLine: this.domain.currentSelectedRI.lineNumber,
-            poReleaseNum: this.domain.currentSelectedRI.releaseNum,
-            partNumber: this.domain.currentSelectedRI.partNumber
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     this.domain.currentSelectedRI.poNumber,
+            "poLine":       this.domain.currentSelectedRI.lineNumber,
+            "poReleaseNum": this.domain.currentSelectedRI.releaseNum,
+            "partNumber":   this.domain.currentSelectedRI.partNumber
         };
 
         params.lotCodeList = self.domain.riIdentRec.transactList.map(transact => transact.lotCode);
@@ -51,10 +51,10 @@ class RIInventoryMasterController extends ReceivingInspectionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.selection.mode = 'multiple';
@@ -63,7 +63,7 @@ class RIInventoryMasterController extends ReceivingInspectionController {
 
     clickOK() {
         let dataGrid = getGridInstance(this.riInventoryListGridContainer);
-        this.parentscope[this.okfunction](dataGrid.getSelectedRowsData());
+        this.parentscope.riInventoryMasterClickOk(dataGrid.getSelectedRowsData());
     }
 
     clickCancel() {
@@ -71,8 +71,9 @@ class RIInventoryMasterController extends ReceivingInspectionController {
     }
 }
 
-export function openRIInventoryMasterModal() {
+export function openRIInventoryMasterModal(parent) {
     angular.element('#riinventorymastermodal').modal('show');
+    childscope.parentscope = parent;
     childscope.getAssociatedInventory();
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D8B24CF605EFFA798C11C08D4F685048EB1B52507F264DA7AB13CFB667110F63
+// LINT_TAG 1106464DF44CA02384760C352EE39CDD4655CC29243BC57BB480C78DA6DA7AA3
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -239,6 +239,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.gitemMasterPk = 0;
         this.itemMasterRecord.cureType = 'N/A';
         this.itemMasterRecord.requalificationLimit = 0;
+        this.itemMasterRecord.requireManufactureDate = "F";
+        this.itemMasterRecord.warnDaysPastManufacture = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

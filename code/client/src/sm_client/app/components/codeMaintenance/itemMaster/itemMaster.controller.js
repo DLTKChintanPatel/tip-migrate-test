@@ -1,4 +1,4 @@
-// LINT_TAG 56079B914B4833924D0101BCB02C595A68B20DD093DADE1278643A32CE97C482
+// LINT_TAG 2AB8E952619F4446B2B739474B3E7FFB0F2A9D956712E0606BD5B509235FDD1A
 
 'use strict';
 import $log from 'hlog';
@@ -88,7 +88,7 @@ class ItemMasterController extends ComponentController {
     setRecord ( record ) {
         this.domain.modifiedItemMasterRecord = null;
         this.domain.selectedListRow = record;
-        Object.assign(this.domain.selectedListRow, record.gItemMasterExt);
+        //Object.assign(this.domain.selectedListRow, record.gItemMasterExt);
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
@@ -170,20 +170,10 @@ class ItemMasterController extends ComponentController {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
             let params = {
-                "gItemMaster":    this.domain.modifiedItemMasterRecord,
-                "isCreating":     ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":     this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-                "isActivate":     false,
-                "gItemMasterExt": {
-                    "shelfLifeWarningDays":      this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
-                    "shelfLifeDaysWip":          this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
-                    "temperatureControlledItem": this.domain.modifiedItemMasterRecord.temperatureControlledItem,
-                    "roomLifeMinutes":           this.domain.modifiedItemMasterRecord.roomLifeMinutes,
-                    "roomLifeWarningMinutes":    this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    "minimumWarmupDays":         this.domain.modifiedItemMasterRecord.minimumWarmupDays,
-                    "requalificationLimit":      this.domain.modifiedItemMasterRecord.requalificationLimit,
-                    "cureType":                  this.domain.modifiedItemMasterRecord.cureType
-                }
+                "gItemMaster": this.domain.modifiedItemMasterRecord,
+                "isCreating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? false : true,
+                "isUpdating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":  false
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
@@ -220,7 +210,7 @@ class ItemMasterController extends ComponentController {
                     //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
                     //     this.domain.criteriaGridData.push(data.data.critRecord);
                     // }
-                    data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
+                    // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
                     this.setRecord( data.data.gItemMaster, this.Scope );
                 }
             } );
