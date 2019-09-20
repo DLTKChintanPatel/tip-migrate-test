@@ -7282,7 +7282,7 @@ ALLOW_TO_WD=ALLOW RPT WD
 GT_SPECIFIC_INFO=GT Specific Info
 ALLOW_TO_WA=ALLOW RPT WA
 STATUS_NOT_BE_REVERSED=Status cannot be reversed
-DUPLICATE_INVENTORY_EXISTS=A duplicate Inventory Master record exists with the same Lot Code / Container combination
+DUPLICATE_INVENTORY_EXISTS=A duplicate Inventory Master record exists with the same Lot Code / Container / PartNumber combination
 V_TO_TURN_VALIDATION_ON=V to turn (V)alidations on,
 ENGINEERING_INSPECTION=Engineering Inspection
 YES_NO_RECEIVER_TRACE_CODE=This Trace Code is not on file. Would you like to continue?
@@ -8375,4 +8375,4 @@ WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the 
 
 SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life - WIP Expiration Date
 
-SIMILAR_INVENTORY_RECORD_EXIST = A duplicate Inventory Master record exists with the same Lot Code / Container combination with a different Part Number. Do you wish to continue?
+SIMILAR_INVENTORY_RECORD_EXIST = A duplicate Inventory Master record exists with the same Lot Code / Container Combination with a different Part Number combination. Do you wish to continue?
