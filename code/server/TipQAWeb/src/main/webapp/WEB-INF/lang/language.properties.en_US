@@ -8324,7 +8324,7 @@ ENTER_SUPPLER_STATUS = Please enter a Supplier Status
 DUPLICATE_SUPPLIER_STATUS = Duplicate supplier status code already exists in the database.
 SUPPLIER_STATUS_NOT_FOUND = Supplier Status not found for current unit
 SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delete it.
-ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
+ENTER_MRP_STATUS = Please enter a MRP Status before continuing
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
 NUMBER_REGISTERED = Number Registered
 NUMBER_SCHEDULED = Number Scheduled
@@ -8369,3 +8369,4 @@ MORE_THAN_ONE_UNIQUE_MASTER_WARN = Linked Documents can only have a single Maste
 SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life - WIP Expiration Date
 
 SIMILAR_INVENTORY_RECORD_EXIST = A duplicate Inventory Master record exists with the same Lot Code / Container Combination with a different Part Number combination. Do you wish to continue?
+ENTER_PART_FAMILY = Please enter a Part Family
