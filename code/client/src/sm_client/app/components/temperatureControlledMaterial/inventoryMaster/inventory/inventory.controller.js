@@ -297,7 +297,7 @@ class inventoryController extends InventoryMasterController {
                                     $('#receiverNumberFld').focus();
                                 }, 300);
                             });
-                        } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
+                        } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message != "ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED" && data.data.message !== null) {
                             let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
@@ -327,6 +327,10 @@ class inventoryController extends InventoryMasterController {
                             });
                             self.record = angular.copy(self.domain.currentSelectedIM);
                             self.formatForUi(self.record);
+                            if (data.data.message == "ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED") {
+                                let warningMessage = self.vari[0].ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED;
+                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
                         }
                     });
                 } else {
