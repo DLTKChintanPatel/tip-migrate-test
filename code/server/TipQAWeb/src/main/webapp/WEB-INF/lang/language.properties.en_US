@@ -8372,5 +8372,5 @@ DAYS_PAST_MANUFACTURE_TO_WARN = Number of Days Past the 'Date of Manufacture' fo
 MANUFACTURE_DATE = Date of Manufacture
 PLEASE_ENTER_MANUFACTURE_DATE = Please enter a Date of Manufacture before continuing
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?
-
+MORE_THAN_ONE_UNIQUE_MASTER_WARN = Linked Documents can only have a single Master Document. Please uncheck the current Master Document before making this Document the new master.
 SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life - WIP Expiration Date

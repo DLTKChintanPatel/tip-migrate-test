@@ -284,6 +284,8 @@ public class LoginController {
             applicationId = userInfo.getApplicationId().toString();
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
                 requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
+            } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
+                requestDTO.setBusinessUnit(userInfo.getBusinessUnit());
             }
         }       
         try {
