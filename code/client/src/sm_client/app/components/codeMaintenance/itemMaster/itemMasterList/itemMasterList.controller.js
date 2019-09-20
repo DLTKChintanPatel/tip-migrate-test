@@ -1,4 +1,4 @@
-// LINT_TAG 1A3DB31E011D75F6518360071AE081400777F05CC897BA357684A987FBCD0828
+// LINT_TAG F5430A269CCFF9F960101A757D2CBAED97DFA3FEB8036786FD516AF9138CE141
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -10,8 +10,8 @@ import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/cou
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
-    constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterList', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('itemMasterList', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

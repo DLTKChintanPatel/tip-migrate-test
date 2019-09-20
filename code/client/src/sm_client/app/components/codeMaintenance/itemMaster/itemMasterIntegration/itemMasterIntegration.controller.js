@@ -1,4 +1,4 @@
-// LINT_TAG 1BB20671859CA605724DD11D74AB2620C7E4EE2FE0ACE858078651EA4B3BC5FC
+// LINT_TAG F813F523D1D72B8F53BB14F81762E5F932BC6742F30ACFA2B3232A3367738F2F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -9,8 +9,8 @@ import { openDesignAuthorityFindForm } from '../../../common/designAuthorityFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterIntegration extends ItemMasterController {
-    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -19,11 +19,9 @@ class ItemMasterIntegration extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
 
         var self = this;
-
-
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "itemMasterIntegration tip:logout" );
@@ -56,14 +54,13 @@ class ItemMasterIntegration extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
-
-        this.itemmasterdomain.createNewDisable = false
-        this.itemmasterdomain.deleteDisable = false
+        this.itemmasterdomain.createNewDisable = false;
+        this.itemmasterdomain.deleteDisable = false;
 
         // this.isDataModified = false
-        this.kDefectLimitArray = [0,1,2,3,4,5,6,7,8,9];
-        this.reworkLimitArray = [0,1,2,3,4,5,6,7,8,9];
-        this.dellidingLimitArray = [0,1,2,3,4,5,6,7,8,9];
+        this.kDefectLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
+        this.reworkLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
+        this.dellidingLimitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.loadDataOnScreen();
     }
 
@@ -82,15 +79,14 @@ class ItemMasterIntegration extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
-            if(this.itemmasterdomain.accessType != "E"){
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
+            if (this.itemmasterdomain.accessType != "E") {
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
             }
-        }
-        else if(this.itemmasterdomain.modifiedItemMasterRecord){
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
+        } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+            this.itemmasterdomain.createNewDisable = true;
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
@@ -106,9 +102,8 @@ class ItemMasterIntegration extends ItemMasterController {
         if ( this.itemMasterRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
-            }
-            else{
-                this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord? this.itemmasterdomain.modifiedItemMasterRecord: null;
+            } else {
+                this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord ? this.itemmasterdomain.modifiedItemMasterRecord : null;
             }
         }
     }
@@ -118,37 +113,35 @@ class ItemMasterIntegration extends ItemMasterController {
             this.isDataModified = true;
             this.itemmasterdomain.saveDataDisable = false;
             this.itemmasterdomain.createNewDisable = true;
-            this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
-    openCountryCodeFind(){
+    openCountryCodeFind() {
         angular.element('#countryCodeQuery').modal('show');
         openCountryCodeFindForm( this );
     }
-    
+
     countryCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#countryCodeQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].countryCode){
+        if (selectedRow && selectedRow[0].countryCode) {
             this.itemMasterRecord.countryCode = selectedRow[0].countryCode;
             this.dataChanged();
         }
     }
 
-    openDesignAuthFindForm(){
+    openDesignAuthFindForm() {
         angular.element('#designAuthorityQuery').modal('show');
         openDesignAuthorityFindForm( this );
     }
-    
+
     designAuthorityFindFormGridClickOK ( selectedRow ) {
         angular.element( '#designAuthorityQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].designAuthority){
+        if (selectedRow && selectedRow[0].designAuthority) {
             this.itemMasterRecord.designAuthority = selectedRow[0].designAuthority;
             this.dataChanged();
         }
-
     }
-    
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -183,12 +176,12 @@ class ItemMasterIntegration extends ItemMasterController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
-
 }
 
 export default ItemMasterIntegration;

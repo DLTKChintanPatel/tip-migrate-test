@@ -1,4 +1,4 @@
-// LINT_TAG BDC787AAA1AED0037EF5C0B250309B08E269CE9BBB565EF3E5026EA8F17CB6DA
+// LINT_TAG 803DC4A9FFB39D18D147724DE2C2B1087F228F872E2CAF5AC0DC997AD15874A1
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterAlternateParts extends ItemMasterController {
-    constructor ( itemMasterAlternatePartsService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterAlternateParts', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterAlternatePartsService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'itemMasterAlternateParts', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -17,11 +17,9 @@ class ItemMasterAlternateParts extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
 
         var self = this;
-
-
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "itemMasterAlternateParts tip:logout" );
@@ -54,9 +52,9 @@ class ItemMasterAlternateParts extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
-        this.alternatePartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER
-        this.alternatePartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME
-        this.alternatePartsList = []
+        this.alternatePartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.alternatePartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.alternatePartsList = [];
 
         if ( this.vari ) {
             this.alternatePartsListGridConfig = this.listGetGridConfig( this );
@@ -87,18 +85,17 @@ class ItemMasterAlternateParts extends ItemMasterController {
         }, 300 );
     }
 
-    loadAlternatePartsData(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            partNumber: this.itemMasterRecord.partNumber
-        }
+    loadAlternatePartsData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.itemMasterRecord.partNumber
+        };
         this.itemMasterAlternatePartsService.getAlternatePartListForItemMaster(params).then( data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                angular.element("#alternatePartsListWarningModal").modal("show")
-            }
-            else{
-                this.alternatePartsList = data.gAltnatePartList? data.gAltnatePartList : [];
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#alternatePartsListWarningModal").modal("show");
+            } else {
+                this.alternatePartsList = data.gAltnatePartList ? data.gAltnatePartList : [];
             }
         });
     }
@@ -128,14 +125,13 @@ class ItemMasterAlternateParts extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.firstLoad = false;
             var dataGrid = getGridInstance( self.alternatePartsListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
-            } 
-        
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -159,73 +155,73 @@ class ItemMasterAlternateParts extends ItemMasterController {
         return gridConfig;
     }
 
-    getAlternatePartsListGridColumns(lang){
+    getAlternatePartsListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'altPartSeqNo',
-                caption: lang.SEQUENCE_NUMBER
+                "alignment": 'center',
+                "dataField": 'altPartSeqNo',
+                "caption":   lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'preferredPart',
-                caption: lang.PREFERRED_PART,
-                dataType: 'boolean',
+                "alignment":          'center',
+                "dataField":          'preferredPart',
+                "caption":            lang.PREFERRED_PART,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                     let cellvalue = ( data.preferredPart == 'T' || data.preferredPart == true ) ? true : false;
-                     return cellvalue;
-                 },
+                    let cellvalue = ( data.preferredPart == 'T' || data.preferredPart == true ) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'supplierPartNumber',
-                caption: lang.SUPPLIER_PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'supplierPartNumber',
+                "caption":   lang.SUPPLIER_PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplierPartRev',
-                caption: lang.SUPPLIER_PART_REVISION
+                "alignment": 'center',
+                "dataField": 'supplierPartRev',
+                "caption":   lang.SUPPLIER_PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER
             },
             {
-                alignment: 'center',
-                dataField: 'mfgPartNumber',
-                caption: lang.MANUFACTURER_PART_NUMBER
-            },
-            {            
-                alignment: 'center',
-                dataField: 'mfgPartRev',
-                caption: lang.MANUFACTURER_PART_REVISION,
+                "alignment": 'center',
+                "dataField": 'mfgPartNumber',
+                "caption":   lang.MANUFACTURER_PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORGANIZATION
+                "alignment": 'center',
+                "dataField": 'mfgPartRev',
+                "caption":   lang.MANUFACTURER_PART_REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'hostLastImportDate',
-                caption: lang.HOST_LAST_IMPORT_DATE
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption":   lang.HOST_LAST_IMPORT_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType: "date"
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  "date"
             },
         ];
         return columns;
@@ -236,15 +232,14 @@ class ItemMasterAlternateParts extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
-            if(this.itemmasterdomain.accessType != "E"){
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
+            if (this.itemmasterdomain.accessType != "E") {
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
             }
-        }
-        else if(this.itemmasterdomain.modifiedItemMasterRecord){
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
+        } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+            this.itemmasterdomain.createNewDisable = true;
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
@@ -253,7 +248,7 @@ class ItemMasterAlternateParts extends ItemMasterController {
             this.isDataModified = true;
             this.itemmasterdomain.saveDataDisable = false;
             this.itemmasterdomain.createNewDisable = true;
-            this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
         }
     }
 
@@ -288,12 +283,12 @@ class ItemMasterAlternateParts extends ItemMasterController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
-
 }
 
 export default ItemMasterAlternateParts;
