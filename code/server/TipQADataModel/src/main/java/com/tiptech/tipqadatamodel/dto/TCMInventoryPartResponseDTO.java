@@ -26,6 +26,7 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     String requireManufactureDate;
     @JsonProperty
     private String mslLevel;
+    private Long shelfLifeDaysWip;
 
     public TCMInventoryPartResponseDTO() {
     }
@@ -138,4 +139,16 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     public void setMslLevel(String mslLevel) {
         this.mslLevel = mslLevel;
     }
+
+    public Long getShelfLifeDaysWip() {
+        return shelfLifeDaysWip;
+    }
+
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
+        this.shelfLifeDaysWip = shelfLifeDaysWip;
+    }
+
+
+    
+    
 }

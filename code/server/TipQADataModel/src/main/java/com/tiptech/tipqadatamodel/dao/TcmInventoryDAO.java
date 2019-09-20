@@ -462,7 +462,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
         sql.append("	G_ITEM_MASTER.MSL_LEVEL, \n");
-        sql.append("	G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE \n");
+        sql.append("	G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
+        sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -522,6 +523,9 @@ public class TcmInventoryDAO extends BaseDAO{
             result.setMslLevel((String) item[9]);
         }
         result.setRequireManufactureDate((String) item[10]);
+        if(item[11] != null) {
+            result.setShelfLifeDaysWip(((Number)item[11]).longValue()) ;
+        };
 
         return result;
     }
