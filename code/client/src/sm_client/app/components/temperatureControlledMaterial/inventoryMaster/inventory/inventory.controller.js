@@ -1,4 +1,4 @@
-// LINT_TAG 1B4CF591A646CA508C3A524871CD594E8F4ADE8791D6F812E0EC447047256C4
+// LINT_TAG D0133B1A46F08127A7091F2934DE053FE2726A66893B94F609E819F249802C24
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -258,7 +258,7 @@ class inventoryController extends InventoryMasterController {
         this.dataChanged();
     }
 
-    saveData(validationSuppress) {
+    saveData(validationSuppress, acceptedWarn) {
         const self = this;
 
         let params = {
@@ -270,7 +270,8 @@ class inventoryController extends InventoryMasterController {
             "commentUpdated":     this.prevMemoText == this.memoText  && !this.domain.copyRecordWIP ? false : true,
             "commentText":        this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":              this.domain.newRecord,
-            "validationSuppress": validationSuppress ? true : false
+            "validationSuppress": validationSuppress ? true : false,
+            "acceptedWarn":       acceptedWarn ? true : false
         };
         params.inventory.inventoryItemNumber =  this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber;
 
@@ -298,7 +299,7 @@ class inventoryController extends InventoryMasterController {
                         } else if (data.data.message === "WARN_DAYS_PAST_MANUFACTURE_EXCEEDED") {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    this.saveData(true);
+                                    this.saveData(true, true);
                                 } else {
                                     angular.element('#manufactureDate').focus();
                                 }
@@ -340,7 +341,10 @@ class inventoryController extends InventoryMasterController {
                 } else {
                     if (validationData.warningMessage) {
                         self.messageDialogBoxService.show(validationData.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        angular.element(validationData.focusElement).focus();
+                        
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            angular.element(validationData.focusElement).focus();
+                        }, 0);
                     }
                 }
             });
