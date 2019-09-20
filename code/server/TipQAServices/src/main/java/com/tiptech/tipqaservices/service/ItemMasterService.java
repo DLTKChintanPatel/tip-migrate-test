@@ -1,4 +1,4 @@
-// LINT_TAG 5C948D64CD9C53A6149FC09BA251BED8B5852940E87B063D3462A863E23E92CE
+// LINT_TAG B25598C6F2A31D85D483845B83F8B10F41C30FB20508367735218578016F2EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,11 +106,18 @@ public class ItemMasterService {
 
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
 
+        ItemMasterDTO dto = null;
         GItemMaster item = itemDAO.getItemMaster( req.getPartNumber(), buList );
         if(item!=null) {
-            response.setItemMasterExt(itemDAO.getItemMasterExt( req.getPartNumber(), buList ));
+            dto = new ItemMasterDTO();
+            PropertyHelper.copyProperties(item, dto);
+            GItemMasterExt ext = itemDAO.getItemMasterExt( req.getPartNumber(), item.getBusinessUnit() );
+            if(ext != null) {
+                String[] exclude = { "partNumber", "businessUnit", "gItemMasterPk" };
+                PropertyHelper.copyProperties(ext, dto, exclude);
+            }
         }
-        response.setItemMaster( item );
+        response.setItemMaster( dto );
 
         return response;
     }
