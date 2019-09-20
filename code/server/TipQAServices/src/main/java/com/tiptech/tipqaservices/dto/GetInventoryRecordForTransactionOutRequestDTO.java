@@ -7,6 +7,7 @@ public class GetInventoryRecordForTransactionOutRequestDTO extends BaseRequestDT
     private String inventoryItemNumber;
     private String workOrder;
     private String transactionType;
+    private String partNumber;
 
     public GetInventoryRecordForTransactionOutRequestDTO() {
     }
@@ -34,5 +35,14 @@ public class GetInventoryRecordForTransactionOutRequestDTO extends BaseRequestDT
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
     }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+    
     
 }

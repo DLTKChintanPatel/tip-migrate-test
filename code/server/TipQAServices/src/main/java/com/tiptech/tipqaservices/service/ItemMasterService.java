@@ -1,4 +1,4 @@
-// LINT_TAG 4DDF5FC930F8D6E203505009343EF3EBE201D21A912CA3323782B5F686AE8882
+// LINT_TAG 5C948D64CD9C53A6149FC09BA251BED8B5852940E87B063D3462A863E23E92CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -48,10 +49,13 @@ import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service( value = "ItemMasterService" )
 @Scope( "singleton" )
@@ -83,6 +87,9 @@ public class ItemMasterService {
     
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -161,7 +168,7 @@ public class ItemMasterService {
     
     public SaveItemMasterRequestDTO createOrUpdateItemMaster(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
-        GItemMaster request = req.getgItemMaster();
+        ItemMasterDTO request = req.getgItemMaster();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 //        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
         if(!isNullorEmpty(request.getBusinessUnit())){
@@ -188,45 +195,41 @@ public class ItemMasterService {
                         itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
-                        itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(),businessUnitList);
+                        
                         GItemMasterPkTemp = itemMasterRecord.getGItemMasterPk();
-                        GItemMasterExt itemMasterExt = req.getgItemMasterExt();
+                        request.setGItemMasterPk(GItemMasterPkTemp);
+                        
+                        GItemMasterExt itemMasterExt = new GItemMasterExt();
+                        PropertyHelper.copyProperties(request, itemMasterExt);
+                        
                         itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
-                        itemMasterExt.setBusinessUnit(req.getgItemMaster().getBusinessUnit());
-                        itemMasterExt.setPartNumber(req.getgItemMaster().getPartNumber());
                         itemDAO.saveOrUpdate(itemMasterExt);
-                        response.setgItemMasterExt(itemMasterExt);
                     }
                     else{
-                     return response;                   
+                        return response;                   
                     }
                 }
                 else if(req.isIsUpdating()){
-                    if(GItemMasterPkTemp != 0){
-                        itemMasterRecord.setGItemMasterPk(GItemMasterPkTemp);
+                    if(hasValidSnBasedOnSNpattern(request, response)){
+                        BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterRecord.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
+                        
+                        //GItemMasterExt itemMasterExt = req.getgItemMasterExt();
+                        GItemMasterExt itemMasterExt = new GItemMasterExt();
+                        PropertyHelper.copyProperties(request, itemMasterExt);
+                        
+                        itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
+                        itemDAO.saveOrUpdate(itemMasterExt);
+                        
+                        this.performItemMasterSynchronization(itemMasterRecord);
                     }
-                    String[] excludedProperties = {"dateModified","itemMakeBoolean","itemBuyBoolean","inspRequiredBoolean","riPlanningRequiredBoolean","itemTypeFullName","isUpdating","isCreating"};
-                    boolean canSave = (PropertyHelper.isModified(itemMasterRecord, request, false, excludedProperties));
-                    if(canSave){
-                        if(hasValidSnBasedOnSNpattern(request, response)){
-                            BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                            itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
-                            itemMasterRecord.setWhoModified(userInfo.getLoginId());
-                            itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
-                            GItemMasterExt itemMasterExt = req.getgItemMasterExt();
-                            itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
-                            itemMasterExt.setBusinessUnit(req.getgItemMaster().getBusinessUnit());
-                            itemMasterExt.setPartNumber(req.getgItemMaster().getPartNumber());
-                            itemDAO.saveOrUpdate(itemMasterExt);
-                            response.setgItemMasterExt(itemMasterExt);
-                            this.performItemMasterSynchronization(itemMasterRecord);
-                        }
-                        else{
-                            return response;                   
-                        }
+                    else{
+                        return response;                   
                     }
                 }
-                response.setgItemMaster(itemMasterRecord);
+                response.setgItemMaster(request);
             }
         }else{
             response.setMessage("BUSINESS_UNIT_BLANK");
@@ -252,18 +255,27 @@ public class ItemMasterService {
         }
     }
     
-    public SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+    @Transactional
+    public SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(SaveItemMasterRequestDTO req) throws Exception {
         SaveItemMasterRequestDTO response = new SaveItemMasterRequestDTO();
-        GItemMaster request = req.getgItemMaster();
-        request.setDateModified(dateUtils.getCurrentDBDate());
-        request.setWhoModified(userInfo.getLoginId());
+        
+        ItemMasterDTO request = req.getgItemMaster();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, request.getBusinessUnit());
+        
+        GItemMaster im = itemDAO.getItemMaster(request.getPartNumber(), businessUnitList, session);
+        
+        im.setDateModified(dateUtils.getCurrentDBDate());
+        im.setWhoModified(userInfo.getLoginId());
         if(req.isIsActivate()){
-            request.setRStatus("A");
+            im.setRStatus("A");
         }
         else{
-            request.setRStatus("I");
+            im.setRStatus("I");
         }
-        itemDAO.saveOrUpdateItemMaster(request, false);
+        
         return response;
     }
     
@@ -375,7 +387,7 @@ public class ItemMasterService {
         
     }
     
-    private boolean hasValidSnBasedOnSNpattern(GItemMaster gItemMaster, SaveItemMasterRequestDTO response){
+    private boolean hasValidSnBasedOnSNpattern(ItemMasterDTO gItemMaster, SaveItemMasterRequestDTO response){
         boolean isValid = true;
         if(!isNullorEmpty(gItemMaster.getPatternNumber())){
             if(!isNullorEmpty(gItemMaster.getStartingSerialNumber())){

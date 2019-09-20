@@ -1,4 +1,4 @@
-// LINT_TAG 3191A7555665A7C57BDE1017970B20D54F8AE667F4E319DA6BE66BE67420619
+// LINT_TAG 767F2A3C0023EE9E0C99EDD24C17E482719105F9437D0D6BF87AC0EE8F7F78AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
@@ -25,8 +23,7 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     long roomLifeMinutes;
     long roomLifeWarningMinutes;
     long requalificationLimit;
-    @Getter
-    @Setter
+    String requireManufactureDate;
     @JsonProperty
     private String mslLevel;
 
@@ -124,5 +121,21 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
 
     public void setRequalificationLimit(long requalificationLimit) {
         this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
     }
 }

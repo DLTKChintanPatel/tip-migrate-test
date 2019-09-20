@@ -7282,7 +7282,7 @@ ALLOW_TO_WD=ALLOW RPT WD
 GT_SPECIFIC_INFO=GT Specific Info
 ALLOW_TO_WA=ALLOW RPT WA
 STATUS_NOT_BE_REVERSED=Status cannot be reversed
-DUPLICATE_INVENTORY_EXISTS=A duplicate Inventory Master record exists with the same Lot Code / Container combination
+DUPLICATE_INVENTORY_EXISTS=A duplicate Inventory Master record exists with the same Lot Code / Container / PartNumber combination
 V_TO_TURN_VALIDATION_ON=V to turn (V)alidations on,
 ENGINEERING_INSPECTION=Engineering Inspection
 YES_NO_RECEIVER_TRACE_CODE=This Trace Code is not on file. Would you like to continue?
@@ -8351,26 +8351,21 @@ DEFECT_LOCATION_RELATIONS=Defect Location Relations
 FACTORY_CODE_RELATIONS=Factory Code Relations
 PROCESS_CODE_RELATIONS=Process Code Relations
 STANDARD_TEXT_RELATIONS=Standard Text Relations
-
 ROUTING_SEQUENCE_ID = Routing Sequence Id
-
 COPY_CURRENT_RECORD_WARNING = Do you wish to copy the current record as a new record?
 COPY_RECORD = Copy Record
-
 DATE_CONTAINER_OPENED = Date Container Opened
 CONTAINER_OPENED = Container Opened
-
 THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED = The Associated Receiver is currently being edited by (%1%) and it cannot be used while in a locked state
 ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED = The Associated Receiver is currently closed and cannot be updated
 DATE_OF_MANUFACTURE = Date of Manufacture
 COPY_RECORD = Copy Record
 ROUTING_SEQUENCE_ID = Routing Sequence Id
-
-
 REQUIRE_MANUFACTURE_DATE = Require 'Date of Manufacture' on Inventory Master Record
 DAYS_PAST_MANUFACTURE_TO_WARN = Number of Days Past the 'Date of Manufacture' for Receipt to Activate a Warning
-MANUFACTURE_DATE = Date of Manufacture
 PLEASE_ENTER_MANUFACTURE_DATE = Please enter a Date of Manufacture before continuing
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?
 MORE_THAN_ONE_UNIQUE_MASTER_WARN = Linked Documents can only have a single Master Document. Please uncheck the current Master Document before making this Document the new master.
 SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life - WIP Expiration Date
+
+SIMILAR_INVENTORY_RECORD_EXIST = A duplicate Inventory Master record exists with the same Lot Code / Container Combination with a different Part Number combination. Do you wish to continue?

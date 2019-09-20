@@ -1,4 +1,4 @@
-// LINT_TAG 78130D1B381E92A36960F39BE1DB6F847FDC5BA6F70F46BC4021F21FA9131313
+// LINT_TAG 2D2811F3F474AD5AE33551D7F6CC944044522FCB7FAEC2BD0E046253197AB390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,13 +34,16 @@ import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TCMInventoryMassUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryBaseReqDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -102,6 +105,10 @@ public class TCMInventoryMasterController {
         try {
             if(req != null && req.validate()) {
                 response = tcmInventoryMasterService.saveOrUpdateInventory(req);
+                
+                if(response.getInventory() != null && StringUtils.isNotEmpty(response.getInventory().getReceiverNumber()) ) {
+                    tcmInventoryMasterService.performRiRelatedUpdates(response, response.getInventory());
+                }
             }
         } catch (Throwable e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();
@@ -411,4 +418,21 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "tcm/getPnListByInventoryNumber", method = RequestMethod.PUT)
+    public GetPnByTcmInventoryResponseDTO getPnListByInventoryNumber(@RequestBody TcmInventoryBaseReqDTO req) {
+        GetPnByTcmInventoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.getPartNumListByInventoryNum(req);
+            }
+        } catch (Throwable e) {
+            response = new GetPnByTcmInventoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
 }

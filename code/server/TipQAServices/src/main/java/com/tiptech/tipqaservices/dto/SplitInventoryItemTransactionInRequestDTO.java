@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class SplitInventoryItemTransactionInRequestDTO extends BaseRequestDTO{
     private String inventoryItemNumber;
     private long splitNumber;
+    private String partNumber;
 
     public SplitInventoryItemTransactionInRequestDTO() {
     }
@@ -25,5 +26,17 @@ public class SplitInventoryItemTransactionInRequestDTO extends BaseRequestDTO{
     public void setSplitNumber(long splitNumber) {
         this.splitNumber = splitNumber;
     }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+
+    
+    
     
 }

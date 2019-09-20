@@ -66,6 +66,7 @@ public class TcmInventoryHist extends DomainBase {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
+    private String supplier;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -442,4 +443,14 @@ public class TcmInventoryHist extends DomainBase {
     public void setManufactureDate(Date manufactureDate) {
         this.manufactureDate = manufactureDate;
     }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
+    
 }

@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import java.util.List;
 
 /**
  *
@@ -18,6 +19,8 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     private String commentText;
     
     private boolean isNew;
+    private boolean validationSuppress;
+
 
     public TCMInventorySaveOrUpdateRequestDTO() {
     }
@@ -60,4 +63,16 @@ public class TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public boolean isValidationSuppress() {
+        return validationSuppress;
+    }
+
+    public void setValidationSuppress(boolean validationSuppress) {
+        this.validationSuppress = validationSuppress;
+    }
+
+
+    
+    
 }

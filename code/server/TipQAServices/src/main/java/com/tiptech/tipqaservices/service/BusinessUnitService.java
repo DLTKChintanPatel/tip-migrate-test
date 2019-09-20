@@ -1,4 +1,4 @@
-// LINT_TAG 848E3AE5CCC4186881F81908903331E98CA83784D22D6842595B7BA0495B9067
+// LINT_TAG 8F231392CF28292CCF4CC1E14841F346C7C43B66532357E727ABDF24BE20370E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -295,6 +295,11 @@ public class BusinessUnitService {
         response.addAll(bus);
         
         return response;
+    }
+    
+    public List<String> getChildBusinessUnits(Session session, String businessUnit){
+        List<String> childBuList = businessUnitDao.getChildBusinessUnits(session, businessUnit);
+        return childBuList;
     }
     
     public List<String> getChildBusinessUnits(String businessUnit){
