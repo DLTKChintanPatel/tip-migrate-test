@@ -792,6 +792,12 @@ class inventoryController extends InventoryMasterController {
             });
         }
     }
+
+    clickNoOnSoftWarningForCreate() {
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            $('#containerInput').focus();
+        }, 300);
+    }
 }
 
 export default inventoryController;
