@@ -1,4 +1,4 @@
-// LINT_TAG 7660E0807E88A6C2CAC9234321C4BD893DF2E80D62783DAFA3472DBEC369A5C1
+// LINT_TAG 5BD95E9AB75E15E15C1FB08371C1AA03498DE631F3902641C85F048649DFAADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class SupplierPerformanceService {
         /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU */
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(request.getBusinessUnit());
+        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
 
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
@@ -259,13 +259,13 @@ public class SupplierPerformanceService {
             Boolean firstResultPopulated = false; 
             
             for (SpSupplierSearch spSupplierSearch : suppliers) {
-                GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
+                GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), businessUnitMBUList);
                 logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
 
                 /* Filter to fetch the desired srSetup */
                 SrSetup srSetup = srSetupList.stream().filter(setup ->
                                         setup.getSrCategory().equals(gVendor.getSrCategory())
-                                            && (setup.getBusinessUnit().equals(request.getBusinessUnit()))
+                                            && (businessUnitMBUList.indexOf(setup.getBusinessUnit()) >= 0)
                                             && ("A".equals(setup.getRStatus())))
                                        .findFirst()
                                        .orElse(null);
