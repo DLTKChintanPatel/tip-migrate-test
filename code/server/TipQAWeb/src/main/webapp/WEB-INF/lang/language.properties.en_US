@@ -8324,7 +8324,7 @@ ENTER_SUPPLER_STATUS = Please enter a Supplier Status
 DUPLICATE_SUPPLIER_STATUS = Duplicate supplier status code already exists in the database.
 SUPPLIER_STATUS_NOT_FOUND = Supplier Status not found for current unit
 SUPPLIER_STATUS_IS_BEING_USED = Supplier Status is being used. You can not delete it.
-ENTER_MRP_STATUS = Please enter a MRP Status before continuing 
+ENTER_MRP_STATUS = Please enter a MRP Status before continuing
 DUPLICATE_LOGIN_ID_EXIST=A duplicate Login ID already exists for this module. Please re-enter.
 NUMBER_REGISTERED = Number Registered
 NUMBER_SCHEDULED = Number Scheduled
@@ -8351,25 +8351,18 @@ DEFECT_LOCATION_RELATIONS=Defect Location Relations
 FACTORY_CODE_RELATIONS=Factory Code Relations
 PROCESS_CODE_RELATIONS=Process Code Relations
 STANDARD_TEXT_RELATIONS=Standard Text Relations
-
 ROUTING_SEQUENCE_ID = Routing Sequence Id
-
 COPY_CURRENT_RECORD_WARNING = Do you wish to copy the current record as a new record?
 COPY_RECORD = Copy Record
-
 DATE_CONTAINER_OPENED = Date Container Opened
 CONTAINER_OPENED = Container Opened
-
 THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED = The Associated Receiver is currently being edited by (%1%) and it cannot be used while in a locked state
 ASSOCIATED_CURRENTLY_CLOSED_AND_CANNOT_BE_UPDATED = The Associated Receiver is currently closed and cannot be updated
 DATE_OF_MANUFACTURE = Date of Manufacture
 COPY_RECORD = Copy Record
 ROUTING_SEQUENCE_ID = Routing Sequence Id
-
-
 REQUIRE_MANUFACTURE_DATE = Require 'Date of Manufacture' on Inventory Master Record
 DAYS_PAST_MANUFACTURE_TO_WARN = Number of Days Past the 'Date of Manufacture' for Receipt to Activate a Warning
-MANUFACTURE_DATE = Date of Manufacture
 PLEASE_ENTER_MANUFACTURE_DATE = Please enter a Date of Manufacture before continuing
 WARN_DAYS_PAST_MANUFACTURE_EXCEEDED = The Material Date of Manufacture plus the Item Master Warning number of days allowed has been exceeded. Continue Save?
 

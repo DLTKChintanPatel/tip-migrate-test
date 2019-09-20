@@ -1,4 +1,4 @@
-// LINT_TAG 7270A2FA7E191BDB8131AF9D77C75F1448C78EB5EAC9E7757E774CAA2C5C836C
+// LINT_TAG A5851B19D96BE70510F8F1F7A9994D9018E5431C8B0A1E07B0729848FE827252
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -79,20 +79,26 @@ public class BusinessUnitDAO extends BaseDAO {
     @Transactional
     public AcIds getAcIds(String loginId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        AcIds acIds = (AcIds) cr.uniqueResult();
-        return acIds;
-
+        return getAcIds(session, loginId);
     }
     
     public AcIds getAcIds(Session session, String loginId) {
-//        session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        AcIds acIds = (AcIds) cr.uniqueResult();
-        return acIds;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIds> criteria = builder.createQuery(AcIds.class);
+        Root<AcIds> root = criteria.from(AcIds.class);
 
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("loginid"), loginId));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<AcIds> rlist = session.createQuery(criteria).getResultList();
+
+        if (rlist.isEmpty()) {
+            return null;
+        }
+        return rlist.get(0);
     }
     
     @Transactional

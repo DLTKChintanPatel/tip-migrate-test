@@ -1,10 +1,11 @@
-// LINT_TAG 495823D47A2514A98B5F5F2AB4FBD2FC587A2052B3A6B05746D1C0D0237557E7
+// LINT_TAG 7F971522E4AC499BE86CE881D91E0FE8B5FFB5258A937BD97399796CC700AC9D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,12 +24,10 @@ import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +47,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import org.springframework.beans.BeanUtils;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -250,14 +250,27 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public TcmInventory getTCMInventory(List<String> businessUnitList, String inventoryItemNumber) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TcmInventory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("inventoryItemNumber", inventoryItemNumber));
-        TcmInventory inventory = (TcmInventory) cr.uniqueResult();
-        if(isNull(inventory)){
+        return getTCMInventory(session, businessUnitList, inventoryItemNumber);
+    }
+    
+    public TcmInventory getTCMInventory(Session session, List<String> buList, String inventoryItemNumber) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryItemNumber));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<TcmInventory> rlist = session.createQuery(criteria).getResultList();
+        
+        if(rlist.isEmpty()) {
             return null;
         }
-        return inventory;
+        return rlist.get(0);
     }
     
     @Transactional
@@ -300,23 +313,22 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public boolean saveOrUpdateInventory(TcmInventory inventory, boolean isNew) throws Throwable{
-        Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if(isNew) {
-                session.persist(inventory);
-            } else {
-                session.update(inventory);
-            }
-            tx.commit();
-        } catch (Throwable e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw (e);
+    public boolean saveOrUpdateInventory(TcmInventory inventory, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateInventory(session, inventory, isNew);
+    }
+    
+    public boolean saveOrUpdateInventory(Session session, TcmInventory inventory, boolean isNew) {
+        if(isNew) {
+            session.persist(inventory);
+        } else {
+            session.update(inventory);
         }
+        
+        TcmInventoryHist inventoryHist = new TcmInventoryHist();
+        BeanUtils.copyProperties(inventory, inventoryHist);
+        session.save(inventoryHist);
+            
         return true;
     }
     
@@ -424,7 +436,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
-        sql.append("	G_ITEM_MASTER.MSL_LEVEL \n");
+        sql.append("	G_ITEM_MASTER.MSL_LEVEL, \n");
+        sql.append("	G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -483,6 +496,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNull(item[9])) {
             result.setMslLevel((String) item[9]);
         }
+        result.setRequireManufactureDate((String) item[11]);
 
         return result;
     }

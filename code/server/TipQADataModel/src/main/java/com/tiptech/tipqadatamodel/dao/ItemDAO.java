@@ -1,4 +1,4 @@
-// LINT_TAG 54E204A72323FF481E7857BE6E43E7214FE30B03D9EC9E6FB79ACE4529622C31
+// LINT_TAG 9AC818C2F43E3FE4A08102BB16949973C77EAC46CC918FE2A64416665F8BCC4C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1743,6 +1743,36 @@ public class ItemDAO extends BaseDAO {
         sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT");
         cnt++;
         return cnt;
+    }
+    
+    public GetItemMasterQueryResponseObject getItemMasterComplete(Session session, String partNumber, List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT \n");
+        int cnt = getGItemMasterFields(sql);
+        logger.debug(cnt + " GItemMasterFields.");
+        sql.append(", \n");
+        int cnt2 = getGItemMasterExtFields(sql);
+        logger.debug(cnt2 + " GItemMasterExtFields.");
+        sql.append(" \n");
+            
+        sql.append("FROM G_ITEM_MASTER ");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append("  AND G_ITEM_MASTER.PART_NUMBER = :partNumber ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameterList("businessUnitList", buList);
+
+        List<Object[]> resultList = query.list();
+        
+        if(resultList.isEmpty()) {
+            return null;
+        }
+        GetItemMasterQueryResponseObject record = new GetItemMasterQueryResponseObject(resultList.get(0));
+
+        return record;
     }
     
     @Transactional
