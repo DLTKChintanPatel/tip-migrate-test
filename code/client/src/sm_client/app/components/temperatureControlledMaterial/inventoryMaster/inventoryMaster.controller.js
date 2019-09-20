@@ -1,5 +1,6 @@
-// LINT_TAG AFA9AE83FC58CEEF06B016E8111870B8D484429BD93F5E5B0898D943F7202D76
+// LINT_TAG 907D30E457591E64F40EF68A256D2EEF4C3AF1378244270301E03B8592671B0B
 'use strict';
+import $log from 'hlog';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
 import moment from 'moment';
@@ -514,7 +515,8 @@ class InventoryMasterController extends ComponentController {
                 "commentsMtsn":                   0,
                 "rStatus":                        'A',
                 "businessUnit":                   self.userData.businessUnit,
-                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
+                "attachmentGrp":                  self.domain.requalificationAttachmentGrp,
+                "partNumber":                     self.domain.currentSelectedIM.partNumber
             },
             "commentText":    self.requalificationCommentText,
             "commentUpdated": true,

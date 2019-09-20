@@ -7847,6 +7847,10 @@ class DataService {
     getPersonnelIdWithExpiredSkill(params) {
         return this.doPut("tm/getPersonnelIdWithExpiredSkill", params);
     }
+
+    getPnListByInventoryNumber(params) {
+        return this.doPut("tcm/getPnListByInventoryNumber", params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

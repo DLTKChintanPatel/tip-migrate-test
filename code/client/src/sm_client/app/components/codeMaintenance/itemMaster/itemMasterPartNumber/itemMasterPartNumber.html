@@ -237,6 +237,29 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
+                                <span>
+                                    <input type="checkbox"
+                                           ng-disabled="vm.isScreenReadOnly"
+                                           ng-change="vm.dataChanged()"
+                                           ng-model="vm.itemMasterRecord.requireManufactureDate"
+                                           ng-true-value="'T'"
+                                           ng-false-value="'F'">
+                                </span>
+                                <label>{{vm.vari[0].REQUIRE_MANUFACTURE_DATE}}</label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-10">
+                                <label>{{vm.vari[0].DAYS_PAST_MANUFACTURE_TO_WARN }} </label><br>
+                                <input type="number"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       class="form-control"
+                                       ng-model="vm.itemMasterRecord.warnDaysPastManufacture">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-md-12">
                                 <label>{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}</label>
                                 <span>
                                     <input type="checkbox"

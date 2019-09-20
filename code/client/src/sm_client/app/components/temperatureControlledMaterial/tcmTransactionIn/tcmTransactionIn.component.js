@@ -3,15 +3,15 @@
 import template from './tcmTransactionIn.html!text';
 import controller from './tcmTransactionIn.controller';
 
-let tcmTransactionInComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let tcmTransactionInComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default tcmTransactionInComponent;
