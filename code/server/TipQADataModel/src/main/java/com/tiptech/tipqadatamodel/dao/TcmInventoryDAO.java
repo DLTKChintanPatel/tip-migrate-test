@@ -508,7 +508,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNull(item[9])) {
             result.setMslLevel((String) item[9]);
         }
-        result.setRequireManufactureDate((String) item[11]);
+        result.setRequireManufactureDate((String) item[10]);
 
         return result;
     }
