@@ -1,4 +1,4 @@
-// LINT_TAG 1E9A057BB28B101D0F43F704DBF4BD9984D85F890AC3AE077CB60F5EEB26D36
+// LINT_TAG D90CDDEF94F8530084645D3535F3AF177CECF3329D68ECFCE10B88D82632C595
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -421,15 +421,6 @@ public class TCMInventoryMasterService {
     private void updateTcmInventoryRecDis(TcmInventory tcmInventory, RiTransact riTransact) throws Throwable{
         tcmInventory.setReceiverDisposition(riTransact.getAction());
         tcmInventoryDAO.saveOrUpdateInventory(tcmInventory, false);
-        TcmInventoryHist inventoryHist = new TcmInventoryHist();
-        BeanUtils.copyProperties(tcmInventory, inventoryHist);
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(tcmInventory.getBusinessUnit());
-        TcmInventory addedInventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, tcmInventory.getPartNumber(), tcmInventory.getInventoryItemNumber(), null);
-        inventoryHist.setTcmInventoryPk(addedInventory.getTcmInventoryPk());
-        List<Object> saveObjectList = new ArrayList<>();
-        saveObjectList.add(inventoryHist);
-        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
     }
 
     public long getMaxContainerVal(String lotCode) {
