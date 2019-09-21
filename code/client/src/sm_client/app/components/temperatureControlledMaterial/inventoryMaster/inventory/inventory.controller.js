@@ -189,6 +189,7 @@ class inventoryController extends InventoryMasterController {
             self.record.roomLifeMinutes = data.data.roomLifeMinutes;
             self.record.requalificationLimit = data.data.requalificationLimit;
             self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
+            self.record.shelfLifeDaysWip = data.data.shelfLifeDaysWip;
             self.record.mslLevel = data.data.mslLevel;
             self.record.requireManufactureDate = data.data.requireManufactureDate;
             if (self.record.shelfLifeWarningDays) {
