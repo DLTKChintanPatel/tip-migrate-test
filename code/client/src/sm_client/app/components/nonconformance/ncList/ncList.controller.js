@@ -1,4 +1,4 @@
-// LINT_TAG 479AD630D3F1BF24804E459D6A4890BB7A60CC68154F4FBD0023609864C6FE67
+// LINT_TAG A98BA71F7250D78790C8F82132D2655ADEA962183CCDD025E10695C045CF709F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -311,10 +311,7 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": false // true
-        };
-        gridConfig.columnChooser = {
-            "enabled": false
+            "enabled": true
         };
         gridConfig.paging = {
             "enabled":  false,
@@ -452,7 +449,7 @@ class NcListController extends NonconformanceController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
-        // gridConfig.stateStoring = self.ourInitGridStateStoring(self.ncListGridContainer, self.ncListGenericName);
+        gridConfig.stateStoring = self.ourInitGridStateStoring(self.ncListGridContainer, self.ncListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.ncListGridContainer, self.ncListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
