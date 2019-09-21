@@ -1,4 +1,4 @@
-// LINT_TAG 1D518E939C026427BD1C2033C4FD438BD6E9EB6453C6744E46C3A7172E482622
+// LINT_TAG 48CA1B625095CEC31DF6863FFC803D6EB024A8D73EC1ED6ADBEE90C514EBAB87
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
@@ -201,10 +202,13 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
@@ -218,6 +222,7 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.time.Instant;
@@ -258,6 +263,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GAutoLevelDAO gAutoLevelDAO;
+    
+    @Autowired
+    private ItemMasterService itemMasterService;
 
     @Autowired
     private DefectCodesDAO defectCodesDAO;
@@ -5226,7 +5234,7 @@ public class ReceivingInspectionService {
         
         int currentInventoryIndex = 0;
         List<Object> saveObjectList = new ArrayList<>();
-        while(currentQtySn.compareTo(BigDecimal.ONE) == 1 & remainingRequired > 0) {
+        while(currentQtySn.compareTo(BigDecimal.ONE) > 0 && remainingRequired > 0) {
             RiTransact newTransact = new RiTransact();
 
             copyProperties(sourceTransact, newTransact, ignore);
@@ -5784,4 +5792,47 @@ public class ReceivingInspectionService {
                   
          return response;         
      }
+     
+    @Transactional
+    public TcmInventoryListResponseDTO getTcmInventoryListForRiTransacts(RITransactInventoryRequestDTO req) throws Exception {
+        TcmInventoryListResponseDTO response = new TcmInventoryListResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+
+        ItemMasterRequestDTO imReq = new ItemMasterRequestDTO();
+        imReq.setBusinessUnit(req.getBusinessUnit());
+        imReq.setPartNumber(req.getPartNumber());
+        ItemMasterResponseDTO imResp = itemMasterService.getItemMaster(imReq);
+        ItemMasterDTO itemMaster = imResp.getItemMaster();
+        
+        List<TcmInventory> result = new ArrayList<>();
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), 0, req.getReceiverNum());
+
+        if(itemMaster.getWarnDaysPastManufacture() > 0 && riRecord.getDateRec() != null) {
+            List<RiTransactDTO> transList = riTransactDAO.getRiTransactList(session, req.getBusinessUnit(), req.getReceiverNum());
+
+            List<String> invNameList = transList.stream().filter(trans -> StringUtils.isNotEmpty(trans.getInventoryItemNumber()))
+                    .map(trans -> trans.getInventoryItemNumber()).collect(Collectors.toList());
+
+            if(!invNameList.isEmpty()) {
+                
+                List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+                long recTime = riRecord.getDateRec().getTime();
+                long diffMax = itemMaster.getWarnDaysPastManufacture() * 1000 * 60 * 60 * 24;
+                List<TcmInventory> invList = tcmInventoryDAO.getTcmInventoryList(session, buList, req.getPartNumber(), invNameList);
+                for ( TcmInventory inv : invList ) {
+                    if ( inv.getManufactureDate() != null ) {
+                        long manTime = inv.getManufactureDate().getTime();
+                        long diff = recTime - manTime;
+                        if ( diff > diffMax) {
+                            result.add(inv);
+                        }
+                    }
+                }
+            }
+        }
+
+        response.setInventoryList(result);
+        return response;
+    }
 }

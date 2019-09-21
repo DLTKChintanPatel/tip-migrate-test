@@ -1,4 +1,4 @@
-// LINT_TAG BDFCDDDA91CE1841485D95EBAAA1DD58B8E7A17571B8AC2F7F3DD312F224A579
+// LINT_TAG DD84EC734C9C66B8F821957A184F8F9AB0FD9F315F85D7B7FDD7640A94BBC60D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -80,6 +80,8 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1003,6 +1005,19 @@ public class ReceivingInspectionController {
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new BaseDTO();
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getTcmInventoryListForRiTransacts", method = RequestMethod.PUT)
+    public TcmInventoryListResponseDTO getTcmInventoryListForRiTransacts(@RequestBody RITransactInventoryRequestDTO req) {
+        TcmInventoryListResponseDTO response = null;
+        try {
+            response = receivingInspectionService.getTcmInventoryListForRiTransacts(req);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new TcmInventoryListResponseDTO();
             response.setMessage(th.getMessage());
         }
         return response;

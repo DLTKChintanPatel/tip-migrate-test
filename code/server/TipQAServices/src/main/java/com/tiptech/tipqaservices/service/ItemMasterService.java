@@ -1,4 +1,4 @@
-// LINT_TAG B25598C6F2A31D85D483845B83F8B10F41C30FB20508367735218578016F2EB
+// LINT_TAG 28BF996C40A70281AF17F2AD112FAC4EA3EC829CAFED607F2BCA360D152D2244
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,13 @@ public class ItemMasterService {
 
     final static Logger logger = LogManager.getLogger( ItemMasterService.class );
 
+    @Transactional
     public ItemMasterResponseDTO getItemMaster ( ItemMasterRequestDTO req ) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        
+        return getItemMaster(session, req);
+    }
+    public ItemMasterResponseDTO getItemMaster ( Session session, ItemMasterRequestDTO req ) throws Exception {
         ItemMasterResponseDTO response = new ItemMasterResponseDTO();
 
         String bu = req.getBusinessUnit();
@@ -104,14 +110,14 @@ public class ItemMasterService {
             bu = userInfo.getBusinessUnit();
         }
 
-        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        List<String> buList = businessUnitService.getBusinessUnitList( session, req.getBusinessUnit() );
 
         ItemMasterDTO dto = null;
-        GItemMaster item = itemDAO.getItemMaster( req.getPartNumber(), buList );
+        GItemMaster item = itemDAO.getItemMaster( req.getPartNumber(), buList, session );
         if(item!=null) {
             dto = new ItemMasterDTO();
             PropertyHelper.copyProperties(item, dto);
-            GItemMasterExt ext = itemDAO.getItemMasterExt( req.getPartNumber(), item.getBusinessUnit() );
+            GItemMasterExt ext = itemDAO.getItemMasterExt( req.getPartNumber(), item.getBusinessUnit(), session );
             if(ext != null) {
                 String[] exclude = { "partNumber", "businessUnit", "gItemMasterPk" };
                 PropertyHelper.copyProperties(ext, dto, exclude);

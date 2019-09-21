@@ -1,4 +1,4 @@
-// LINT_TAG D90CDDEF94F8530084645D3535F3AF177CECF3329D68ECFCE10B88D82632C595
+// LINT_TAG AA5130567527CB883482504AD030E260B6205F0320324D6EE5DFBE67FD683EE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,6 +407,7 @@ public class TCMInventoryMasterService {
         riTransact.setLotCode(tcmInventory.getLotCode());
         riTransact.setQtySn(BigDecimal.ONE);
         riTransact.setDateTransact(dateUtils.getCurrentDBDate());
+        riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
         RiTransactExt riTransactExt = new RiTransactExt(riTransact.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), riTransact.getBusinessUnit());
         riTransactDAO.saveObject(riTransactExt);

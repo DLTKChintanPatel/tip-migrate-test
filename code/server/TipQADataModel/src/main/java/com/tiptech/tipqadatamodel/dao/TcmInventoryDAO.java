@@ -1,4 +1,4 @@
-// LINT_TAG BAAE0B6721DDA52E96D87CC5162F4658AF1C961D12F3F070C7C78A867783CCEF
+// LINT_TAG B9881BDB8FCA99E33AFF2DD2FD2621AB753141D820611FA6D8F93FAC344E520D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -443,6 +443,25 @@ public class TcmInventoryDAO extends BaseDAO{
             return false;
         }
         return true;
+    }
+    
+    @Transactional
+    public List<TcmInventory> getTcmInventoryList(List<String> buList, String partNumber, List<String> invNameList ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getTcmInventoryList(session, buList, partNumber, invNameList);
+    }
+    
+    public List<TcmInventory> getTcmInventoryList(Session session, List<String> buList, String partNumber, List<String> invNameList ) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.in(root.get("inventoryItemNumber")).value(invNameList));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
     }
 
     @Transactional
