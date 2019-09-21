@@ -1,4 +1,4 @@
-// LINT_TAG 1BEC84CE693E53171FBC37B24943B5BA41913D6A3951F52A96C967B53AE163BF
+// LINT_TAG 264FA4277ED22BA3AA7FD70C56F2E644419D836D071E63E99EA78C3B958D3972
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5481,6 +5481,10 @@ class DataService {
 
     getRiSampleLevelHistoryList(params) {
         return this.doPut("/ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getTcmInventoryListForRiTransacts(params) {
+        return this.doPut("ri/getTcmInventoryListForRiTransacts", params);
     }
 
     //AC Business Unit Setup

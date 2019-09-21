@@ -1,4 +1,4 @@
-// LINT_TAG 35CD5F57D3972FED04211E419A3AFA411F53D4C081858BD7155CB9F4457CC892
+// LINT_TAG B4DFB7BD9AA252318444A235853E34A56C95C3739007114E7BE02ED847A700A0
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -71,9 +71,8 @@ class RIInventoryMasterController extends ReceivingInspectionController {
     }
 }
 
-export function openRIInventoryMasterModal(parent) {
+export function openRIInventoryMasterModal() {
     angular.element('#riinventorymastermodal').modal('show');
-    childscope.parentscope = parent;
     childscope.getAssociatedInventory();
 }
 
