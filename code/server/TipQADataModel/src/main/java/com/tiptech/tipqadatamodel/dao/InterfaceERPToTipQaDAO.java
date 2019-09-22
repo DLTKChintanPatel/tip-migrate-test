@@ -1,4 +1,4 @@
-// LINT_TAG 3E846540732A51921BB5482B721351EF167DD7D941C1170178AFCD0D9392FCC
+// LINT_TAG 6396AF63F2236F92853155B1FA5F7D49F884BB16EC4AD92B7F789FE7B30C99F1
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -78,57 +78,46 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     }
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
-//        if (!isNull(organizationIds)) {
-//            return organizationIds;
-//        }
 
-        Session s;
-        SQLQuery q;
-
-        try {
-            getEBSConnection(EnumTypes.MRP_TYPE.ORACLE);
-        } catch (Exception e) {
-        }
-//        if (isNull(sessionFactoryORA)) {
-//            s = sessionFactoryORA.getCurrentSession();
-//        } else {
-        s = sessionFactoryORA.openSession();
-//        }
+        Session session;
+        SQLQuery query;
+        session = sessionFactoryORA.openSession();
 
         try{
-            StringJoiner b = new StringJoiner(" ");
 
-            b.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
-            q = s.createSQLQuery(b.toString());
-            q.setParameterList("orgCodes", orgCodes);
+            StringJoiner sql = new StringJoiner(" ");
 
-            organizationIds = (List<String>) q.list();
+            sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            query = session.createSQLQuery(sql.toString());
+            query.setParameterList("orgCodes", orgCodes);
+
+            organizationIds = (List<String>) query.list();
         } finally {
-            s.close();
+            session.close();
         }
         return organizationIds;
     }
 
     public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
-//        if (!isNull(operatingUnits)) {
-//            return operatingUnits;
-//        }
  
-        Session s;
-        SQLQuery q;
-//        if (isNull(sessionFactoryORA)) {
-//            s = sessionFactoryORA.getCurrentSession();
-//        } else {
-        s = sessionFactoryORA.openSession();
-//        }
+        Session session;
+        SQLQuery query;
+        session = sessionFactoryORA.openSession();
 
-        StringJoiner b = new StringJoiner(" ");
+        try {
+            StringJoiner sql = new StringJoiner(" ");
 
-        b.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
-        q = s.createSQLQuery(b.toString());
-        q.setParameterList("orgCodes", orgCodes);
+            sql.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
+            query = session.createSQLQuery(sql.toString());
+            query.setParameterList("orgCodes", orgCodes);
 
-        operatingUnits = (List<String>) q.list();
+            operatingUnits = (List<String>) query.list();
+
+        } finally {
+            session.close();
+        }
+
+
         return operatingUnits;
     }
 }

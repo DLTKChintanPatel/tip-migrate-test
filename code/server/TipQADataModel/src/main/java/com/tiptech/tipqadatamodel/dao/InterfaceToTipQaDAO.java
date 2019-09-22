@@ -1,4 +1,4 @@
-// LINT_TAG CEF56ED6A239477CAC658381D91EED8C96406B4ECC208BD39BFF435D6A0B9014
+// LINT_TAG 38EBA4AA2F5E5BA23D74F2A23787AFA5F8AC7C4F4DDD6C0E556BB17F906F6B76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,7 +122,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
@@ -206,8 +205,7 @@ public class InterfaceToTipQaDAO {
     private AgentLog agentLog;
 
     @Autowired
-    @Qualifier(value = "StgAslDAO")
-    private StgDao<StgAsl, SrPartNumberStatus> stgAslDAO;
+    private StgAslDAO stgAslDAO;
 
 
     @Autowired
@@ -2550,62 +2548,71 @@ public class InterfaceToTipQaDAO {
         }
     }
 
-    public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-//        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-//                "Started ASL");
-        List<StgAsl> stgASL = stgAslDAO.getList(businessUnit);
+    public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<StgAsl> stgASL = stgAslDAO.getAslList(businessUnit);
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        Boolean saveResult = false;
         try {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent ASL", logs);
             for (StgAsl asl : stgASL) {
-
+                String errorMessage = null;
                 try {
                     if (!Objects.isNull(asl.getCommodityCode())) {
-                        SrCommodityStatus b = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode(), agentInfo.getBusinessUnit());
+                        SrCommodityStatus srCommodityStatus = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode(), agentInfo.getBusinessUnit());
 
-                        SrCommodityStatus b1 = new SrCommodityStatus();
-                        if (null == b) {
-                            // new
-                            copyProperties(asl, b1);
-                            b1.setCommRefNum(asl.getCommodityCode());
-                            b1.setSupplierStatus("A");
-                            b1.setWhoModified("SYSTEM");
-                            b1.setDateModified(new Date());
-                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
-                        } else {
-                            //old
-                            copyProperties(asl, b);
-                            b.setCommRefNum(asl.getCommodityCode());
-                            b.setSupplierStatus("U");
-                            b.setWhoModified("SYSTEM");
-                            b.setDateModified(new Date());
-
-                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
+                        if (srCommodityStatus == null) {
+                            srCommodityStatus = new SrCommodityStatus();
                         }
+
+                        srCommodityStatus.setSupplierNumber(asl.getSupplierNumber());
+                        srCommodityStatus.setCommRefNum(asl.getCommodityCode());
+                        srCommodityStatus.setSupplierStatus(asl.getStatus());
+                        srCommodityStatus.setSiteCode(asl.getSiteCode());
+
+                        srCommodityStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        srCommodityStatus.setDateModified(dateUtils.getDateTime());
+                        srCommodityStatus.setBusinessUnit(agentInfo.getBusinessUnit());
+                        srCommodityStatus.setHostMrpType(agentInfo.getMrpType());
+                        srCommodityStatus.setHostOrganization(asl.getHostOrganization());
+                        srCommodityStatus.setHostLastImportDate(asl.getHostImportedAt());
+
+                        try {
+                            saveResult = srCommodityStatusDAO.saveOrUpdateSingleObject(srCommodityStatus);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
+
+
                     } else {
-                        SrPartNumberStatus b = srPartNumberStatusDAO.getPartStatusRecord(asl.getPartNumber(), asl.getBusinessUnit());
-                        SrPartNumberStatus b1 = new SrPartNumberStatus();
-                        if (null == b) {
-                            // new
-                            copyProperties(asl, b1);
-                            b1.setSupplierStatus("A");
-                            b1.setWhoModified("SYSTEM");
-                            b1.setDateModified(new Date());
-                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
-                        } else {
-                            //old
-                            applyOverwriteSettings(logId, agentInfo, asl, b, false,
-                                    new HashMap<>(), null);
-                            b.setSupplierStatus("U");
-                            b.setWhoModified("SYSTEM");
-                            b.setDateModified(new Date());
-                            srCommodityStatusDAO.saveOrUpdateSingleObject(b);
+                        SrPartNumberStatus srPartNumberStatus = srPartNumberStatusDAO.getPartStatusRecord(asl.getPartNumber(), asl.getBusinessUnit());
+
+                        Boolean isNewSrPartNumber = false;
+                        if (srPartNumberStatus == null) {
+                            srPartNumberStatus = new SrPartNumberStatus();
+                            isNewSrPartNumber = true;
+                        }
+
+                        applyOverwriteSettings(logId, agentInfo, asl, srPartNumberStatus, isNewSrPartNumber,
+                                new HashMap<>(), null);
+
+
+                        srPartNumberStatus.setHostLastImportDate(asl.getHostImportedAt());
+                        srPartNumberStatus.setSupplierStatus(asl.getStatus());
+                        srPartNumberStatus.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        srPartNumberStatus.setDateModified(dateUtils.getDateTime());
+
+                        try {
+                            saveResult = srCommodityStatusDAO.saveOrUpdateSingleObject(srPartNumberStatus);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
                         }
                     }
-                    asl.setrStatus("C");
+
+                    asl.setrStatus(saveResult ? "C": "E");
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
-                    ErrorHandler.handleError(ErrorHandler.getStat(true), null, asl);
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, asl);
                 } catch (Exception ex) {
                     asl.setrStatus("E");
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
@@ -2622,7 +2629,10 @@ public class InterfaceToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage(), logs);
         } finally {
-//            processAgentASLStatus(businessUnit, agentInfo, logId, logs);
+            if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                processAgentASLStatus(businessUnit, agentInfo, logId, logs);
+            }
+
             agentLog.addAgentLogDetails(logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL", logs);
             agentLog.pushAgentLog(logs, true);
@@ -2636,16 +2646,13 @@ public class InterfaceToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status", logs);
 
             List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
+            Session session = sessionFactory.getCurrentSession();
+
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record: " + stgAslStatus.getSupplierStatus()));
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
                 Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
                 if ("A".equals(validStatus.getRStatus())) {
-                    /** transType -
-                     A=Add
-                     U=Update - If the record does not exist, then it will act as an "A" (add).
-                     D=Delete
-                     */
                     if ("D".equals(stgAslStatus.getTransType()) && !newRecord) {
                         validStatus.setRStatus("I");  //Inactivate the valid status in main table
                     }
@@ -2660,9 +2667,10 @@ public class InterfaceToTipQaDAO {
                     validStatus.setBusinessUnit(stgAslStatus.getBusinessUnit());
                     validStatus.setDateRevised(dateUtils.getCurrentDBDate());
                     validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    validStatus.setInterfaceType(agentInfo.getInterfaceType());
 
                     try {
-                        workOrderDAO.saveObject(validStatus);
+                        session.saveOrUpdate(validStatus);
                         stgAslStatus.setrStatus("C");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.SUCCESS, null, stgAslStatus);
                     } catch (Exception e) {
