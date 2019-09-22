@@ -1,4 +1,4 @@
-// LINT_TAG 4BDB413CA20DB9EC9CD87C7317BC97D5181B009B91ECF9BA945881B08CE1DB48
+// LINT_TAG 6BFDE18CED19FD46FABD642226E515446FB3D8B1DC0FF904A44386CF69ECA6B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -379,6 +379,33 @@ class DataService {
             },
             //data: queryJson,
             "success": () => {
+                this.updateReponses(hideLoadPanel);
+                return data;
+            },
+            "error": (xhr, status, error) => {
+                $log.error('Server Request Error: ', error);
+                this.updateReponses(hideLoadPanel);
+                return error;
+            }
+        });
+    }
+
+    doGetFromExternalUrl(api, queryData, hideLoadPanel) {
+        const url = api;
+        $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
+        this.updateRequests(hideLoadPanel);
+
+        return $.ajax({
+            "type":     'GET',
+            "async":    true,
+            "url":      url,
+            "dataType": 'json',
+            "params":   queryData,
+            "headers":  {
+                'Accept':       'application/json',
+                'Content-Type': 'application/json'
+            },
+            "success": (data) => {
                 this.updateReponses(hideLoadPanel);
                 return data;
             },
@@ -8141,7 +8168,7 @@ class DataService {
     }
 
     getInspectMachineFuncResponse(url, params) {
-        return this.doPut(url, params, true);
+        return this.doGetFromExternalUrl(url, params, true);
     }
 
     getAssociatedSupplierSubtiersList(request) {

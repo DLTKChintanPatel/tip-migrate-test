@@ -12,7 +12,7 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T' || !vm.inspectionData.ipPwadmin.allowIpResultsImport == 'T'" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
-               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton()" ng-click="vm.machine()" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
+               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('inspCriteria')" ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
             </div>
         </div>
@@ -306,7 +306,7 @@
                     <div class = "col-md-3">
                         <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
-                    <div class = "col-md-3">
+                    <div class = "col-md-2">
                         <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
@@ -314,7 +314,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class = "col-md-1"></div>
+                    <div class = "col-md-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+                    </div>
                     <div class = "col-mid-5">
                         <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goFirstCustom()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -355,9 +358,7 @@
         <div class="modal-content" >
             <div class="modal-header">
                 <div class="row">
-                    <div class = "col-md-3">
-                        <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
-                    </div>
+                    <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
                 </div>
 
             </div>
