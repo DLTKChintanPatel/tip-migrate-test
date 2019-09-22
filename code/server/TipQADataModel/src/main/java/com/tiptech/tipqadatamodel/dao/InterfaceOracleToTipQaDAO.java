@@ -1,4 +1,4 @@
-// LINT_TAG CD90B4324AF1AD3C18D6F07DBA5DF7095E0729B3690E299B9C59B2CB1C8C42AA
+// LINT_TAG B5F81BB670FD7BED0BA6E11B753468A0BFCD1CC6ED104693260EAD10849CCD89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -87,7 +86,7 @@ import org.hibernate.query.NativeQuery;
  * @author mob
  */
 @Repository(value = "InterfaceOracleToTipQaDAO")
-@Transactional
+
 public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaDAO.class);
