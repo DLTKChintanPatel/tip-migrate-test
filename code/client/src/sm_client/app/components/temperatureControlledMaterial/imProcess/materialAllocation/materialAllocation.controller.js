@@ -1,4 +1,4 @@
-// LINT_TAG D512EE840F2364D8A83CAAF36184FFE9F05C2AAFD0EBEFB11EFAB203ED65857B
+// LINT_TAG C6D8B1C2202C38C63921800D2AD0F04C97B74283BBEE19DB4C04D1E0D14D7BD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -307,6 +307,11 @@ class MaterialAllocationController extends ComponentController {
             } else {
                 this.domain.lowerGridData = result.materialAllocationList ? result.materialAllocationList : [];
                 this.domain.currentUpperSelectedRecord.lowerGridData = angular.copy(this.domain.lowerGridData);
+                if (!this.isNullOrEmpty(result.materialAllocation)) {
+                    let currentUpperRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+                    this.domain.upperGridData[currentUpperRecordIndex].lowerGridData.push(result.materialAllocation);
+                }
+
                 this.domain.canSubmit = false;
             }
         });
@@ -364,6 +369,8 @@ class MaterialAllocationController extends ComponentController {
                                 result.materialAllocation.key = this.domain.allocCount++;
                                 this.domain.lowerGridData.push(result.materialAllocation);
                                 this.domain.currentUpperSelectedRecord.lowerGridData.push(result.materialAllocation);
+                                let currentUpperRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+                                this.domain.upperGridData[currentUpperRecordIndex].lowerGridData.push(result.materialAllocation);
                                 this.domain.canSubmit = true;
                                 this.focusId('invItemNumberMaterialAllocation');
                             }
@@ -447,11 +454,17 @@ class MaterialAllocationController extends ComponentController {
 
     saveData() {
         if (this.checkAllocationStatus()) {
-            let list = this.domain.lowerGridData;
+            let list = [];
+            let workOrders = [];
+
+            this.domain.upperGridData.forEach(element => {
+                list.push(element.lowerGridData);
+                workOrders.push(element.workOrder);
+            });
+
+            list = list.flat();
             let newAllocList = [];
-            let workOrder;
             list.forEach(element => {
-                workOrder = element.workOrder;
                 if (element.isNew === true) {
                     element.allocationStatus = this.submitData.allocationStatus;
                     element.businessUnit = this.userData.businessUnit;
@@ -472,11 +485,11 @@ class MaterialAllocationController extends ComponentController {
                     this.init();
                     this.focusId('workOrderMetarialAllocation');
                     this.domain.canSubmit = false;
-                    if (workOrder) {
+                    workOrders.forEach(workOrder => {
                         this.printLabel({
                             workOrder
                         });
-                    }
+                    });
                 }
             });
         } else {
