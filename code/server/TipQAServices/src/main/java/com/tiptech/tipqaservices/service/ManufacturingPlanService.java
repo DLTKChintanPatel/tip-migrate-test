@@ -1,4 +1,4 @@
-// LINT_TAG DDDDD65DFC833B1500C08BDA3DF6BF7A8B1C6BF48648ACF1A435BA998E43544B
+// LINT_TAG C9953A10F93BE1DCD86ABF2A9D98322447AC63515486980FFF9CDAEBAAEF9540
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -428,6 +428,7 @@ public class ManufacturingPlanService {
 //            return response;
 //        }
 
+        List<SnSpecInstructions> instructionList = new ArrayList<>();
         List<GOperation> oldOperationList = new ArrayList<>();
         List<GOperation> operationList = new ArrayList<>();
         List<List<GUiCustomRecords> > captureList = new ArrayList<>();
@@ -470,6 +471,23 @@ public class ManufacturingPlanService {
                 oldOperation.setPlanRevision(step.getPlanRevision());
                 oldOperation.setRevision(gOp.getRevision());
                 oldOperationList.add(oldOperation);
+                
+                List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstructionsForOperationCode(step.getOperationCode(),
+                            plan.getPartNumber(), plan.getPartRevision(), businessUnitList);
+                    for(SnSpecInstructions instruction:instructions) {
+                        instruction.setOperationCode(gOp.getOperationCode());
+                        
+                        ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+                        instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+                        instruction.setSnSpecInstructionsPk(0);
+                        instruction.setSpecInstRev(1);
+                        instruction.setPlanNumber(req.getPlanNumber());
+                        instruction.setPlanRevision(req.getPlanRevision());
+                        instruction.setPlanApprovalStatus("NEW");
+                        instruction.setWhoModified(userInfo.getLoginId());
+                        instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instructionList.add(instruction);
+                    }
 
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
@@ -500,7 +518,11 @@ public class ManufacturingPlanService {
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
         }
-        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList);
+        if (!instructionList.isEmpty()) {
+            saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "S", "NEW"));
+        }
+        
+        operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList, instructionList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber()));
