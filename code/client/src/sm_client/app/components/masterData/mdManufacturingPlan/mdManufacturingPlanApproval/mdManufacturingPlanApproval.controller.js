@@ -1,4 +1,4 @@
-// LINT_TAG 6470C55E226FA4B6BC05ADEE294EADBB527720E6C0D99D758C5652DD33E2F2D1
+// LINT_TAG AA867F807B090CE177D29168AE5CF8EFA14D54FC4F0EF4808E46007F0F2F5D86
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -162,13 +162,13 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
-            let deselectRows = [];
-            this.selectedRowDataList.forEach(row => {
-                if (row.planItem != this.planItem || row.planApprovalStatus) {
-                    deselectRows.push(row);
-                }
-            });
-            e.component.deselectRows(deselectRows);
+            // let deselectRows = [];
+            // this.selectedRowDataList.forEach(row => {
+            //     if (row.planItem != this.planItem || row.planApprovalStatus) {
+            //         deselectRows.push(row);
+            //     }
+            // });
+            // e.component.deselectRows(deselectRows);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
