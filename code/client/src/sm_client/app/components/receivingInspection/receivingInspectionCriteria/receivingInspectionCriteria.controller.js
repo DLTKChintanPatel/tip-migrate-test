@@ -1,4 +1,4 @@
-// LINT_TAG 855D63CBEEEE78F82ED57E1DB7D627A1AD56CCA7194F7ABCB3A9F9BBE609E29B
+// LINT_TAG 639E03258C4B8CFCA681D202CD0EAC7011121DC30779189C4A50F3E82C726926
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2914,27 +2914,67 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         reader.readAsText(file);
     }
 
-    disableMachineButton() {
-        let dataGrid = getGridInstance( this.RICriteriaGridContainer );
-        if (dataGrid) {
-            let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
-            if (row && row.length > 0 && this.domain.currentSelectedRI) {
-                return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
+    disableMachineButton(whereFrom) {
+        if (whereFrom == 'inspCriteria') {
+            let dataGrid = getGridInstance( this.RICriteriaGridContainer );
+            if (dataGrid && (this.domain.currentSelectedRICriteria.toleranceType != 'C' || this.domain.currentSelectedRICriteria.measurementType != 'V')) {
+                let row = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+                if (row && row.length > 0 && this.domain.currentSelectedRI) {
+                    return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
+                } else {
+                    return true;
+                }
             } else {
                 return true;
             }
-        } else {
-            return true;
+        } else if (whereFrom == 'customDataCalc') {
+            let dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            if (dataGrid) {
+                let rows = gridGetSelectedRowsDataAll(this.customDataCalcGridContainer);
+                if (rows && rows.length > 0) {
+                    return (rows[0].retrievalMethod == 'Formula' || rows[0].retrievalMethod == 'Entry');
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
         }
     }
 
-    machine() {
+    machine(whereFrom) {
         angular.element("#riMachineModal").modal('show');
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
-        let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
-        this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
-        this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
+        this.customDataMachineFunctioning = false;
+        if (whereFrom == 'inspCriteria') {
+            let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+            this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
+            this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
+        } else if (whereFrom == 'customDataCalc') {
+            this.customDataMachineFunctioning = true;
+            let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
+            if (rows) {
+                switch (rows[0].retrievalMethod) {
+                    case "Formula":
+                        this.currentCritCodeMachineDataRetrievalMethod = 'F';
+                        break;
+                    case "Static":
+                        this.currentCritCodeMachineDataRetrievalMethod = 'S';
+                        break;
+                    case "Polling":
+                        this.currentCritCodeMachineDataRetrievalMethod = 'P';
+                        break;
+                    case "Entry":
+                        this.currentCritCodeMachineDataRetrievalMethod = 'E';
+                        break;
+                    default:
+                        this.currentCritCodeMachineDataRetrievalMethod = '';
+                        break;
+                }
+                this.currentCritCodeDeviceId = rows[0].deviceId ? rows[0].deviceId : "";
+            }
+        }
     }
 
     disableMachineDataPromptOk() {
@@ -2952,20 +2992,22 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     "testName":    rows[0].critCode,
                     "orderNumber": this.domain.currentSelectedRI.receiverNum
                 };
+                var index;
+                if (this.customDataMachineFunctioning) {
+                    let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
+                    index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
+                } else {
+                    index = this.domain.currentRICriteriaIndex;
+                }
                 if (this.currentCritCodeMachineDataRetrievalMethod == 'S') {
-                    this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
+                    this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'P') {
                     this.isInPollingMode = true;
-                    if (this.isInPollingMode) {
-                        this.pollingCount = 0;
-                        this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
-                    }
+                    this.machineFunction(url, params, index);
                 } else if (this.currentCritCodeMachineDataRetrievalMethod == 'A') {
                     this.isInAutoAcceptMode = true;
-                    if (this.isInAutoAcceptMode) {
-                        this.autoAcceptMachineStartIndex = this.domain.currentRICriteriaIndex;
-                        this.machineFunction(url, params, this.domain.currentRICriteriaIndex);
-                    }
+                    this.autoAcceptMachineStartIndex = this.domain.currentRICriteriaIndex;
+                    this.machineFunction(url, params, index);
                 }
             }
         } else {
@@ -2998,13 +3040,24 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             } else {
                 if (data.data.value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
-                        || this.domain.RICriteriaListData[index].machineDataRetrievalMethod == 'S') {
-                        this.domain.RICriteriaListData[index].measure = data.data.value;
+                        || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
+                        if (this.customDataMachineFunctioning) {
+                            this.customDataCalcGridData[customIndex].measure = data.data.value;
+                            getGridInstance(this.customDataCalcGridContainer).saveEditData().then(() => {
+                                this.evaluateFormula();
+                            });
+                        } else {
+                            this.domain.RICriteriaListData[index].measure = data.data.value;
+                        }
                         if (this.isInAutoAcceptMode) {
                             this.domain.RICriteriaListData[index].machineDataChanged = true;
                         }
                         if (!this.isInPollingMode) {
-                            this.domain.setFlagChange(true);
+                            if (this.customDataMachineFunctioning) {
+                                this.editCustomDataRow = true;
+                            } else {
+                                this.domain.setFlagChange(true);
+                            }
                         }
                     }
                     if (this.isInPollingMode) {
@@ -3034,7 +3087,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     acceptPolingValueForMachineFunction() {
         this.isInPollingMode = false;
-        this.domain.setFlagChange(true);
+        if (this.customDataMachineFunctioning) {
+            this.editCustomDataRow = true;
+        } else {
+            this.domain.setFlagChange(true);
+        }
     }
 }
 
