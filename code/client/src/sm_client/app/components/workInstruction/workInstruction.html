@@ -87,6 +87,20 @@
                 </div>
             </div>
         </div>
+        <div class="row" ng-hide="vm.domain.workInstructions.queryType != 'workOrder'">
+            <div class="col-sm-6  has-feedback">
+                <label>{{vm.vari[0].PLAN_NUMBER}}</label>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="number" class="form-control input" ng-model="vm.domain.workInstructions.header.planNumber" ng-disabled="true"  />
+                </div>
+            </div>
+            <div class="col-sm-6  has-feedback">
+                <label>{{vm.vari[0].PLAN_REVISION}}</label>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="number" class="form-control input" ng-model="vm.domain.workInstructions.header.planRevision" ng-disabled="true" />
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <div class="Header-drawable-wrapper">
