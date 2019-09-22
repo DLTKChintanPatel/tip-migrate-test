@@ -610,7 +610,11 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class = "col-sm-3">
+                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine() || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
+                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
+                                        </div>
+                                        <div class="col-sm-3">
                                             <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
                                                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
                                             </button>
@@ -777,6 +781,60 @@
                                                     lang="vm.vari[0]" 
                                                     pagescope="vm">
                                                 </tipgrid>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Machine Data Modal -->
+                            <div class="modal fade" id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+                                <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+                                    <div class="modal-content" >
+                                        <div class="modal-header">
+                                            <div class="row">
+                                                <div class = "col-md-3">
+                                                    <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="modal-body">
+                                            <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                                            <div class="tipitem margin-betn-divs">
+                                                <div class="col-sm-4" >
+                                                    <label class="fixed-length">
+                                                        <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="S" > {{ vm.vari[0].STATIC }}
+                                                    </label>                
+                                                </div>
+                                                <div class="col-sm-4" >
+                                                    <label class="fixed-length">
+                                                        <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
+                                                    </label>                
+                                                </div>
+                                                <div class="col-sm-4" >
+                                                    <label class="fixed-length">
+                                                        <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="A"> {{ vm.vari[0].AUTO_ACCEPT }}
+                                                    </label>                
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                                                <input type="text" ng-model="vm.deviceId" ng-disabled="" class="form-control"/>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <div class = "row">
+                                                <div class = "col-md-3">
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk(element)" ng-disabled = "vm.disableMachineDataPromptOk(vm.deviceId)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                                                </div>
+                                                <div class="col-md-2"></div>
+                                                <div class ="col-md-2">
+                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                                                </div>
+                                                <div class = "col-md-3">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

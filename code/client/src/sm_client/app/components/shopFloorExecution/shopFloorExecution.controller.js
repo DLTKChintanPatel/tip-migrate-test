@@ -1,4 +1,4 @@
-// LINT_TAG 38E6B493A25BFAB1FDAB1D762978AB1A31E88FAB78D83BAFBC9DBB4D0BCE15F0
+// LINT_TAG 2E900B98FE722E45B5B73D51C97391492BAEA6FAEACF0B47515A2AB3393966A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -242,6 +242,13 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
+        };
+        this.machineRetrievalMethods = {
+            'Static':      'S',
+            'Polling':     'P',
+            'Auto-Accept': 'A',
+            'Formula':     'F',
+            'Entry':       'E'
         };
         this.setupAttachBars(this.workOrderAttachSettings);
         this.setupAttachBars(this.operationAttachSettings);
@@ -7512,6 +7519,19 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    setMachineData(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let rows = dataGrid.getVisibleRows();
+        this.selectedRowIndex = rows.findIndex(row => row.identifier == selectedRow.identifier);
+        this.machineDataRetrievalMethod = '';
+        this.deviceId = !!selectedRow.deviceId ? selectedRow.deviceId : (!!customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
+
+        if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
+            this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
+        }
+    }
+
     disableForwardCustom(customCalcElement) {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
         if (dataGrid) {
@@ -7880,6 +7900,95 @@ class ShopFloorExecutionController extends ComponentController {
                 this.calculateTransaction();
             }
         }
+    }
+
+    machine(customCalcElement) {
+        this.setMachineData(customCalcElement);
+        angular.element("#sfeMachineModal").modal('show');
+    }
+
+    hideMachineModal() {
+        angular.element("#sfeMachineModal").modal("hide");
+    }
+
+    isMachineDisabled(element) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + element.id);
+        if (dataGrid) {
+            let selectedRow = dataGrid.getSelectedRowsData();
+            if (selectedRow && selectedRow.length > 0) {
+                return element.machineCapable == 'F'
+                || selectedRow[0].retrievalMethod == 'Formula'
+                || selectedRow[0].retrievalMethod == 'Entry'
+                || this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    acceptPolingValueForMachineFunction(element) {
+        this.editCustomDataRow[element.id] = true;
+        this.isInPollingMode = false;
+    }
+
+    hideAcceptForMachine() {
+        return !(this.isInPollingMode);
+    }
+
+    disableMachineDataPromptOk(deviceId) {
+        return !(deviceId != null && deviceId.length > 0);
+    }
+
+    machineDataPromptClickOk(element) {
+        angular.element("#sfeMachineModal").modal('hide');
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.deviceId,
+                "testName":      element.label,
+                "orderNumber":   this.domain.selectedWorkOrderData.workOrder,
+                "operationCode": element.label,
+            };
+            if (this.machineDataRetrievalMethod == 'S') {
+                this.machineFunction(element, url, params, this.selectedRowIndex);
+            } else if (this.machineDataRetrievalMethod == 'P') {
+                this.isInPollingMode = true;
+                if (this.isInPollingMode) {
+                    this.machineFunction(element, url, params, this.selectedRowIndex);
+                }
+            }
+        } else {
+            return;
+        }
+    }
+    machineFunction(element, url, params, index) {
+        this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            if (data.message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.value) {
+                    if (this.isInPollingMode
+                        || this.machineDataRetrievalMethod == 'S') {
+                        this.customDataCalcGridData[element.id][index].measure = data.value;
+                        getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
+                            this.evaluateFormula(element.id);
+                        });
+                        if (!this.isInPollingMode)  {
+                            this.editCustomDataRow[element.id] = true;
+                        }
+                    }
+                    if (this.isInPollingMode) {
+                        this.timeout(() => {
+                            if (this.isInPollingMode) {
+                                this.machineFunction(element, url, params, index);
+                            }
+                        }, 500);
+                    }
+                }
+            }
+        });
     }
 }
 
