@@ -1,4 +1,4 @@
-// LINT_TAG C166FEC04E30D7857D97CC3F4467314771BAF10EFB3E516694135F23CFDD88DE
+// LINT_TAG BC39E7D02CAB8B3093B432F2711DF89F9666800D4D4FA0F03353B5656596392C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,11 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -232,7 +233,7 @@ public class RoutingCodeService {
         return response;
    }
    
-   public RoutingOpResponseDTO getRoutingOpCodes(BaseRequestDTO req){
+   public RoutingOpResponseDTO getRoutingOpCodes(RoutingOpRequestDTO req){
        RoutingOpResponseDTO response = new RoutingOpResponseDTO();
        
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
@@ -241,9 +242,18 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
-       operationList = operationList.stream()
-               .filter(item -> (item.getPlanNumber() == null))
-               .collect(Collectors.toList());
+
+       if(req.getPlanNumber() != null && req.getPlanRevision() != null) {
+           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == null)) ||
+                   (item.getPlanNumber().equals(req.getPlanNumber()) &&
+                           item.getPlanRevision().equals(req.getPlanRevision()))).collect(Collectors.toList());
+
+       }else {
+           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == null)).collect(Collectors.toList());
+       }
+
+       operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
+
        response.setOperationList(operationList);
        
        return response;
