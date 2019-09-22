@@ -1,4 +1,4 @@
-// LINT_TAG 6BFDE18CED19FD46FABD642226E515446FB3D8B1DC0FF904A44386CF69ECA6B1
+// LINT_TAG 693CCBA833FDCDFC08F22B1166B40E93F29FECF05F3188A9510BB6C624F4CCED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8105,30 +8105,6 @@ class DataService {
 
     saveCustomDataCalcRunTimeDataForSn(params) {
         return this.doPut('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
-    }
-
-    getLoggedInUsersList(params) {
-        return this.doPut('/getLoggedInUsersList', params);
-    }
-
-    getNotificationTemplates(params) {
-        return this.doPut("notificationTemplate/getNotificationTemplates", params);
-    }
-
-    saveNotificationTemplate(params) {
-        return this.doPut("notificationTemplate/saveNotificationTemplate", params);
-    }
-
-    deleteNotificationTemplate(params) {
-        return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
-    }
-
-    getEmailMsg(params) {
-        return this.doPut("interface/getEmailMsg", params);
-    }
-
-    getMotdQueryResult(params) {
-        return this.doPut('/getMotdQueryResult', params);
     }
 
     saveOperationTimeLapseData(params) {
