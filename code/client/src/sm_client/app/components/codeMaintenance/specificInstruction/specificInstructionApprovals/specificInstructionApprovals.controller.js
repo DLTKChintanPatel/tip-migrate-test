@@ -1,4 +1,4 @@
-// LINT_TAG 8E9005045179FECD6B96107A671B26DA52A2C76B2391C69AD8C90C4E143CAC5
+// LINT_TAG 2D790306F39D1CF6927C71543851F85B872329FDDF33C8395FF82A4DC2D7DEBC
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -14,9 +14,12 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
         this.domain = specificInstructionDomain;
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
+        let self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event, arg) {
-            $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
-            this.viewOnlyCheck();
+            setTimeout(()=>{
+                $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+            }, 0);
+            self.viewOnlyCheck();
         });
         this.viewOnlyCheck();
     }

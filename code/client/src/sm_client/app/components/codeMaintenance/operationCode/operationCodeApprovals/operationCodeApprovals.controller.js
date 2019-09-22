@@ -1,4 +1,4 @@
-// LINT_TAG 8B1DA8ABBA6E53398F1B711C4D6A3FC6F8C23996ACCADE15DE5010B03CED018
+// LINT_TAG 1D3759EF51C880BAC946789A877CBCC4A7302AAC0C4A18634BDC65F34D0A79A7
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -15,7 +15,9 @@ class OperationCodeApprovalsController extends OperationCodeController {
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
         $scope.$on('OPERATION_RECORD_CHANGED', (event, arg) => {
-            $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+            setTimeout(()=>{
+                $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+            }, 0);
             this.viewOnlyCheck();
         });
         this.viewOnlyCheck();
