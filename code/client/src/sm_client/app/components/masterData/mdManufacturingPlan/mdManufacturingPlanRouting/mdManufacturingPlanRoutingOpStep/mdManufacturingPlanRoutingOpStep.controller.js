@@ -1,4 +1,4 @@
-// LINT_TAG 1D9D4B4CCD8D467D2A33AD32042B9A512C4134793CBBA9D5EEAEB86B1BA02DD4
+// LINT_TAG 3427C06A53950A91E45B33D9C21AEED16CE4CBF480A091C625A019E4D85A8BE2
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -86,6 +86,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     getOperationCodes() {
         let params = {
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
 
