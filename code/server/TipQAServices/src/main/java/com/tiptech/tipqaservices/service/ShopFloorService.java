@@ -1,4 +1,4 @@
-// LINT_TAG 404718CA1E4E75C029197476C25F6D42B1E4CDAB99866F0392B6A4F1175BBCE5
+// LINT_TAG 355AD225CF3B3E9AC3C7E008B925E1BAA9C0794A96B277A6C4454540ED2D40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -742,6 +742,11 @@ public class ShopFloorService {
                 }
                 if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
                         && specificInstructionToSave.getRouteNumber() == null) {
+                    if(!isNull(specificInstructionToSave.getPlanNumber()) && !isNull(specificInstructionToSave.getPlanRevision())){
+                        GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits);
+                        specificInstructionToSave.setRouteCode(routeCode.getRouteCode());    
+                        specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());  
+                    }
                     invlaidRouteCombination = false;
                 }
                 
