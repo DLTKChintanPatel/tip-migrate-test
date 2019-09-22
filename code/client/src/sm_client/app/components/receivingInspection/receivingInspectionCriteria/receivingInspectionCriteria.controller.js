@@ -1,4 +1,4 @@
-// LINT_TAG 639E03258C4B8CFCA681D202CD0EAC7011121DC30779189C4A50F3E82C726926
+// LINT_TAG BE7666BF1633098336DDCB4ECE430EA8B5CFA6CF32819D0DD3FF5ED46DB2B7C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2947,10 +2947,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         this.customDataMachineFunctioning = false;
+        var inspRows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
         if (whereFrom == 'inspCriteria') {
-            let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
-            this.currentCritCodeMachineDataRetrievalMethod = rows ? rows[0].machineDataRetrievalMethod : 'S';
-            this.currentCritCodeDeviceId = rows ? rows[0].machineDataDeviceId : "";
+            this.currentCritCodeMachineDataRetrievalMethod = inspRows ? inspRows[0].machineDataRetrievalMethod : 'S';
+            this.currentCritCodeDeviceId = inspRows ? inspRows[0].machineDataDeviceId : "";
         } else if (whereFrom == 'customDataCalc') {
             this.customDataMachineFunctioning = true;
             let rows = gridGetSelectedRowsDataAll( this.customDataCalcGridContainer );
@@ -2972,7 +2972,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.currentCritCodeMachineDataRetrievalMethod = '';
                         break;
                 }
-                this.currentCritCodeDeviceId = rows[0].deviceId ? rows[0].deviceId : "";
+                this.currentCritCodeDeviceId = rows[0].deviceId ? rows[0].deviceId : (inspRows[0].machineDataDeviceId ?
+                    inspRows[0].machineDataDeviceId : "");
             }
         }
     }
