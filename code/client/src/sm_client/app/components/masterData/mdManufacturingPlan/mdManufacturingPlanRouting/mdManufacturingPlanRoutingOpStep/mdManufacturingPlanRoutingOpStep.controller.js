@@ -1,4 +1,4 @@
-// LINT_TAG 5C468C397BD2ACFAADCE5C84F9A782F0BCCF670EFD79EFF4849ACF945FEE72FC
+// LINT_TAG 1D9D4B4CCD8D467D2A33AD32042B9A512C4134793CBBA9D5EEAEB86B1BA02DD4
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -269,7 +269,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         this.domain.routingData.gRouteCode = data.data.routeCode;
                         this.domain.routingData.operationSteps = data.data.operationSteps;
                         this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
-                        this.getOperationCodeDetailsListForMfg();
+                        // this.getOperationCodeDetailsListForMfg();
                         this.opStepListGridData = data.data.operationSteps;
                         this.domain.newRouteRecord = false;
                         this.domain.routeRecordEdited = false;
