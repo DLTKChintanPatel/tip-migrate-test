@@ -70,11 +70,13 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.isNull("planNumber"));
+        cr.add(Restrictions.isNull("planRevision"));
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
-            GOperationExt ext = getOperationCodeExtension(gOp);
+            GOperationExt ext = getOperationCodeExtensionForPlanNumber(gOp);
             if(ext != null) {
                 BeanUtils.copyProperties(ext, gOp, "GOperationPk");
             }
