@@ -1,4 +1,4 @@
-// LINT_TAG 15065CC948E5290362B593D67820B561219BF8F169A25066C964BF66199812FB
+// LINT_TAG 5C2D94D59A3793524CB06050854D3D98FC3DB1A21BD1F33B1851AD7F9C56B07B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1126,7 +1126,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.ALTERNATE, \n ");
         sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n ");
         sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n ");
-        sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE \n ");
+        sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n ");
+        sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE \n");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1134,6 +1135,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER_EXT ON(G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER \n");
+        sb.append(" 	 AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION \n");
+        sb.append(" 	 AND G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1533,6 +1537,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setManufacturingPlanRequired((String)element[58]);
             record.setPlanApprovalStatus((String)element[59]);
             record.setPartCriticalityCode((String) element[60]);
+            record.setPlanningApprovalType((String) element[61]);
             response.add(record);
 
         }
