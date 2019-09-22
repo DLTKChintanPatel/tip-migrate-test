@@ -1,4 +1,4 @@
-// LINT_TAG AA867F807B090CE177D29168AE5CF8EFA14D54FC4F0EF4808E46007F0F2F5D86
+// LINT_TAG 3E96CD86430CAE7F84C95C757DB423B08D6608236126857148CE60A9A8404F1F
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -74,6 +74,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
             this.viewOnly = this.domain.isScreenReadOnly;
             this.dateCompleted = angular.copy(this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
+            this.whoModified = this.parentObject.whoModified;
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
                 "moduleType":          'G',
@@ -501,6 +502,16 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     self.loadGAApprovalsGrid();
                 }
             });
+    }
+
+    isReadyForApprovalDisabled() {
+        if ( this.mdSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+            return true;
+        } else {
+            this.dateCompleted = '';
+            this.whoModified = '';
+            return false;
+        }
     }
 }
 
