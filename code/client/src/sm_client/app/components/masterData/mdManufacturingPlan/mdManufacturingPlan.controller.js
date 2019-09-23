@@ -1,4 +1,4 @@
-// LINT_TAG 20EECA0B015CDBDA449D426F1872BDF68CF3EFED29ABBB9FD1EC069D537A80F9
+// LINT_TAG 18F4A79FFAB86CE818558D36C79C38761A101A29245EA838578F9A74684F51DB
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -252,7 +252,7 @@ class MdManufacturingPlanController extends masterDataController {
     disabledCancelPlanRivision() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
-        || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwEditMfgPlan == 'F';
+        || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
     }
 
     disabledPriorReleasedPlan() {
