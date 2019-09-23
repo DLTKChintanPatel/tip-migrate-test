@@ -1,4 +1,4 @@
-// LINT_TAG 427301D4EF5B250DAF9FFC298D3D8E2BAD9F415F13729E99E349BA6D72268C70
+// LINT_TAG D7ED0E97F2D2D9B63C8521814AF4337D23B82F97C50385B495DD419618ADFDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,7 +102,6 @@ public class StgCommCodeDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
 
         } finally {
