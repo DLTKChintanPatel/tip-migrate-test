@@ -1,4 +1,4 @@
-// LINT_TAG 546B16D678D221B63DA4B4679D500775ED92FAC11DEA1FE3AAE65EC2F8EA270D
+// LINT_TAG 55B40CC17F810EC3426C160E55BC5920BC811726C950ECD1E6088139C42A237E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -18,6 +17,7 @@ import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.service.RoutingCodeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -105,7 +105,7 @@ public class RoutingCodeController {
     }
     
     @RequestMapping(value = "/getRoutingOpCodes", method = RequestMethod.PUT)
-    public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody BaseRequestDTO req){
+    public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody RoutingOpRequestDTO req){
         RoutingOpResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
