@@ -1,4 +1,4 @@
-// LINT_TAG B9881BDB8FCA99E33AFF2DD2FD2621AB753141D820611FA6D8F93FAC344E520D
+// LINT_TAG 5E382DCDC5A9A4BC6DD5984CF0D89CA7D9131CC868DD3E495FF655121285E45D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1406,24 +1406,39 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         return response;
     }
-
+    
+    @Transactional
     public List<String> getAllPartNumberForInverntoryNumber(String businessUnit, String inventoryNumber) {
-        
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        
-        sql.append("select PART_NUMBER \n");
-        sql.append("from TCM_INVENTORY \n");
-        sql.append("where (R_STATUS = 'A') \n");
-        sql.append("and (BUSINESS_UNIT  = :businessUnit) \n");
-        sql.append("and (INVENTORY_ITEM_NUMBER  = :inventoryNumber) \n ");
-        sql.append("and (PART_NUMBER IS NOT NULL) \n ");
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("inventoryNumber", inventoryNumber);
-        
-        List<String> response = query.list();
+        List<String> response = null;
+
+        Transaction tx = null;
+        try( Session session = sessionFactory.openSession()) {
+
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
+            StringBuilder sql = new StringBuilder(2048);
+
+            sql.append("select PART_NUMBER \n");
+            sql.append("from TCM_INVENTORY \n");
+            sql.append("where (R_STATUS = 'A') \n");
+            sql.append("and (BUSINESS_UNIT  = :businessUnit) \n");
+            sql.append("and (INVENTORY_ITEM_NUMBER  = :inventoryNumber) \n ");
+            sql.append("and (PART_NUMBER IS NOT NULL) \n ");
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("inventoryNumber", inventoryNumber);
+
+            response = query.list();
+
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
+
         if(response == null) {
             response = new ArrayList<>();
         }
