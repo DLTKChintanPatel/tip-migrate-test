@@ -1,4 +1,4 @@
-// LINT_TAG D5556691A966F9EAE54F205FFD7EEE902D485C227C926BEE2E13C552DB709F45
+// LINT_TAG B0FCBB0FD85AED586695FE56F07079F10411EE38A46EC5722A8D7439DCD19A7
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -481,6 +481,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         datagrid.editRow(this.currentRecordIndex);
                     });
             }
+            that.formMode = that.enums.FROM_MODE_BROWSE;
         });
     }
 
