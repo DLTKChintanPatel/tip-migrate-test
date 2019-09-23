@@ -12,6 +12,8 @@ package com.tiptech.tipqadatamodel.dto;
 public class OperationSkillAndDefectRelationRequestDTO {
     private String operationCode;
     private String businessUnit;
+    private Long planNumber;
+    private Long planRevision;
 
     public String getOperationCode() {
         return operationCode;
@@ -28,5 +30,21 @@ public class OperationSkillAndDefectRelationRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }    
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
     
 }

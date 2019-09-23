@@ -107,14 +107,14 @@ public class OperationCodeService {
     public OperationSkillRelationListResponseDTO getOperationSkillRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
         OperationSkillRelationListResponseDTO response = null;
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = operationDAO.getOperationSkillRelationList(request.getOperationCode(), businessUnits);
+        response = operationDAO.getOperationSkillRelationList(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         return response;
     }
     
     public OperationDefectRelationListResponseDTO getOperationDefectRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
         OperationDefectRelationListResponseDTO response = null;
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = operationDAO.getOperationDefectRelationList(request.getOperationCode(), businessUnits);
+        response = operationDAO.getOperationDefectRelationList(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         return response;
     }
     
@@ -221,13 +221,17 @@ public class OperationCodeService {
             if(request.isIsOpCodeToSkillLevelRelUpdated() && !isNull(request.getOpeartionCodeToSkillLevelList())){
                 saveOpCodeToSkillLevelRel(request, businessUnits);
                 OperationSkillRelationListResponseDTO skillRelationList = null;
-                skillRelationList = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+                skillRelationList = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(),
+                        request.getOperationRecord().getPlanNumber(),
+                        request.getOperationRecord().getPlanRevision(), businessUnits);
                 response.setOpSkillRelationList(skillRelationList.getOpSkillRelationList());
             }
             if(request.isIsOpCodeToDefectCodeRelUpdated() && !isNull(request.getOperationCodeToDefectCodeList())){
                 saveOpCodeToDefectCodeRel(request, businessUnits);
                 OperationDefectRelationListResponseDTO defectRelationList = null;
-                defectRelationList = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+                defectRelationList = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(),
+                        request.getOperationRecord().getPlanNumber(),
+                        request.getOperationRecord().getPlanRevision(), businessUnits);
                 response.setOpDefectRelationList(defectRelationList.getDefectRelationList());
             }
         }   
@@ -260,7 +264,8 @@ public class OperationCodeService {
     }
     
     private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
-        OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+        OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(),
+                request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), businessUnits);
         List<OperationSkillRelationDTO> opCodeSkillRelationListFormDb = opCodeToSkillFromDb.getOpSkillRelationList();
         if(!isNull(opCodeSkillRelationListFormDb)){
             opCodeSkillRelationListFormDb.forEach((opCodeSkillRelRecordFromDb) -> {
@@ -307,6 +312,8 @@ public class OperationCodeService {
             }
 
             if (isNew) {
+                opCodeSkillRelationUpdate.getgOperationToSkill().setPlanNumber(request.getOperationRecord().getPlanNumber());
+                opCodeSkillRelationUpdate.getgOperationToSkill().setPlanRevision(request.getOperationRecord().getPlanRevision());
                 operationDAO.saveOrUpdateOpCodeToSkill(opCodeSkillRelationUpdate.getgOperationToSkill(), true);
             } else {
                 GOperationToSkill modifiedObject = new GOperationToSkill();
@@ -314,6 +321,8 @@ public class OperationCodeService {
                 modifiedObject.setGOperationToSkillPk(updatesOpCodeSkillRelation.getgOperationToSkill().getGOperationToSkillPk());
                 modifiedObject.setOperationCode(updatesOpCodeSkillRelation.getgOperationToSkill().getOperationCode());
                 modifiedObject.setSkillLevel(updatesOpCodeSkillRelation.getgOperationToSkill().getSkillLevel());
+                modifiedObject.setPlanNumber(request.getOperationRecord().getPlanNumber());
+                modifiedObject.setPlanRevision(request.getOperationRecord().getPlanRevision());
                 operationDAO.saveOrUpdateOpCodeToSkill(modifiedObject, false);
             }
         }
@@ -321,7 +330,8 @@ public class OperationCodeService {
     
     
     private void saveOpCodeToDefectCodeRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
-        OperationDefectRelationListResponseDTO opCodeToDefectFromDb = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+        OperationDefectRelationListResponseDTO opCodeToDefectFromDb = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(),
+                request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), businessUnits);
         List<OperationDefectRelationDTO> opCodeDefectRelationListFormDb = opCodeToDefectFromDb.getDefectRelationList();
         if(!isNull(opCodeDefectRelationListFormDb)){
             opCodeDefectRelationListFormDb.forEach((opCodeDefectRelRecordFromDb) -> {
@@ -368,6 +378,8 @@ public class OperationCodeService {
             }
 
             if (isNew) {
+                opCodeDefectRelationUpdate.getgOperationDefect().setPlanNumber(request.getOperationRecord().getPlanNumber());
+                opCodeDefectRelationUpdate.getgOperationDefect().setPlanRevision(request.getOperationRecord().getPlanRevision());
                 operationDAO.saveOrUpdateOpCodeToDefect(opCodeDefectRelationUpdate.getgOperationDefect(), true);
             } else {
                 GOperationToSnDefect modifiedObject = new GOperationToSnDefect();
@@ -375,6 +387,8 @@ public class OperationCodeService {
                 modifiedObject.setGOperationToSnDefectPk(updatesOpCodeDefectRelation.getgOperationDefect().getGOperationToSnDefectPk());
                 modifiedObject.setOperationCode(updatesOpCodeDefectRelation.getgOperationDefect().getOperationCode());
                 modifiedObject.setDefectCode(updatesOpCodeDefectRelation.getgOperationDefect().getDefectCode());
+                modifiedObject.setPlanNumber(request.getOperationRecord().getPlanNumber());
+                modifiedObject.setPlanRevision(request.getOperationRecord().getPlanRevision());
                 operationDAO.saveOrUpdateOpCodeToDefect(modifiedObject, false);
             }
         }
@@ -414,7 +428,7 @@ public class OperationCodeService {
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
             operationRelationDataRequest.setOperationRecord(newOperationRecord);
 
-            OperationSkillRelationListResponseDTO skillLevelRelation = operationDAO.getOperationSkillRelationList(request.getOldOperationCode(), businessUnitList);
+            OperationSkillRelationListResponseDTO skillLevelRelation = operationDAO.getOperationSkillRelationList(request.getOldOperationCode(),request.getOldPlanNumber(), request.getOldPlanRevision(), businessUnitList);
             if(!isNull(skillLevelRelation) && !skillLevelRelation.getOpSkillRelationList().isEmpty()){
                 for(OperationSkillRelationDTO record : skillLevelRelation.getOpSkillRelationList()){
                     record.getgOperationToSkill().setBusinessUnit(userInfo.getBusinessUnit());
@@ -427,7 +441,7 @@ public class OperationCodeService {
                 saveOpCodeToSkillLevelRel(operationRelationDataRequest, businessUnitList);
             }
 
-            OperationDefectRelationListResponseDTO defectCodeRelation = operationDAO.getOperationDefectRelationList(request.getOldOperationCode(), businessUnitList);
+            OperationDefectRelationListResponseDTO defectCodeRelation = operationDAO.getOperationDefectRelationList(request.getOldOperationCode(),request.getOldPlanNumber(), request.getOldPlanRevision(), businessUnitList);
             if(!isNull(defectCodeRelation) && !defectCodeRelation.getDefectRelationList().isEmpty()){
                 for(OperationDefectRelationDTO record : defectCodeRelation.getDefectRelationList()){
                     record.getgOperationDefect().setBusinessUnit(userInfo.getBusinessUnit());

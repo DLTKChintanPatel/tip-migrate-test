@@ -732,6 +732,9 @@ public class OperationDAO extends BaseDAO {
     }
     
     public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String> businessUnitList){
+        return getOperationSkillRelationList(operationCode, null, null, businessUnitList);
+    }
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList){
         
         OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
         List<OperationSkillRelationDTO> gOpRelList = new ArrayList();
@@ -748,11 +751,27 @@ public class OperationDAO extends BaseDAO {
         sb.append("AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
         sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if(planNumber == null) {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
+        }
+        if(planRevision == null) {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
+        }
         sb.append("ORDER BY OPERATION_CODE\n");
                 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
+        if(planNumber != null) {
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null) {
+            query.setParameter("planRevision", planRevision);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){            
@@ -811,7 +830,11 @@ public class OperationDAO extends BaseDAO {
 //        return response;    
 //    }
     
-    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode,List<String>businessUnitList)
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode, List<String>businessUnitList) {
+        return getOperationDefectRelationList(operationCode, null, null, businessUnitList);
+    }
+    
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode, Long planNumber, Long planRevision, List<String>businessUnitList)
     {
         OperationDefectRelationListResponseDTO  response = new OperationDefectRelationListResponseDTO();
         List<OperationDefectRelationDTO> gOpRelList = new ArrayList();
@@ -827,12 +850,30 @@ public class OperationDAO extends BaseDAO {
         sb.append("ON G_OPERATION_TO_SN_DEFECT.DEFECTCODE = G_DEFECT_CODES.DEFECT_CODE\n");
         sb.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN (:businessUnitList)\n");
         sb.append("WHERE G_OPERATION_TO_SN_DEFECT.OPERATION_CODE = :operationCode \n");
+        
+        if(planNumber == null) {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
+        }
+        if(planRevision == null) {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
+        }
+        
         sb.append("AND G_OPERATION_TO_SN_DEFECT.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("ORDER BY OPERATION_CODE\n");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
+        if(planNumber != null) {
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null) {
+            query.setParameter("planRevision", planRevision);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){        
