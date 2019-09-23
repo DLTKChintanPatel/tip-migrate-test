@@ -21,8 +21,8 @@ del /Q .\product\*
 
 echo %time%
 call node-sass --output-style compressed ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css
-call npm run start --node-flags --max-old-space-size=10240
-call .\\node_modules\\.bin\\gulp js --max_old_space_size=10240
+call npm run start --node-flags --max-old-space-size=20480
+call .\\node_modules\\.bin\\gulp js --max_old_space_size=20480
 echo %time%
 
 REM Copy artifacts to product folder.
