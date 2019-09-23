@@ -1,4 +1,4 @@
-// LINT_TAG 855D63CBEEEE78F82ED57E1DB7D627A1AD56CCA7194F7ABCB3A9F9BBE609E29B
+// LINT_TAG 3490CAC97CC0F09B8A84187C04CA4E360E0C8002DA59F2055D3FF649203C7213
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -730,6 +730,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 e.cancel = true;
             } else if (e.column.dataField === 'measure') {
                 if (e.data.measurementType === 'A') {
+                    e.cancel = true;
+                }
+                if (e.data.measurementType === 'V' && e.data.toleranceType === 'C') {
                     e.cancel = true;
                 }
             } else if (e.column.dataField === 'attribute') {
@@ -2771,6 +2774,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
             if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
+                this.calculatePassFailQty(rows[0]);
             }
             angular.element('#riCustomModal').modal('hide');
         }

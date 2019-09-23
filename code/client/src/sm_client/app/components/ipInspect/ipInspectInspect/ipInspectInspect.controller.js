@@ -1,4 +1,4 @@
-// LINT_TAG 9CD7BE2523E923AFF166ABF380039E79BAF4D849C7BBBAF45F125298D2ACBAD0
+// LINT_TAG C5F7E38B2FA7E6F155274A45F831FEC6862A9E43289DCC2EE79F48A3FBA3F978
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -476,6 +476,9 @@ class IpInspectInspectController extends IpInspectController {
                 if ( e.data.measurementType === 'A' ) {
                     e.cancel = true;
                 }
+                if (e.data.measurementType === 'V' && e.data.toleranceType === 'C') {
+                    e.cancel = true;
+                }
             } else if ( e.column.dataField == "attribute" ) {
                 if ( e.data.measurementType === 'V' ) {
                     e.cancel = true;
@@ -665,6 +668,16 @@ class IpInspectInspectController extends IpInspectController {
         } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
             //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
             rowData.row.data.operationStatus = "";
+        }
+    }
+
+    criteriaStatusUpdateForCustomData ( rowData ) {
+        if ( rowData.failQty > 0 ) {
+            rowData.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+        } else if ( rowData.failQty < 1 && rowData.passQty > 0 ) {
+            rowData.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+        } else if ( rowData.failQty == 0 && rowData.passQty == 0 ) {
+            rowData.operationStatus = "";
         }
     }
 
@@ -2547,6 +2560,8 @@ class IpInspectInspectController extends IpInspectController {
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
             if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
+                this.calculatePassFailQty(rows[0]);
+                this.criteriaStatusUpdateForCustomData(rows[0]);
             }
             angular.element('#ipCustomModal').modal('hide');
         }
