@@ -1,4 +1,4 @@
-// LINT_TAG 70312F2CEFBFC1A96BBE8BFA805A646F0641F0E0B55844592C7DFBEA268E234C
+// LINT_TAG 9EB4890E5CC9F4DFA785E75E7C7E96B17D3235BE470261B71EFF4C404ADED0F9
 'use strict';
 
 class TcmTransactionInService {
@@ -26,11 +26,13 @@ class TcmTransactionInService {
         return this.dataService.splitInventoryItemTransactionIn(params).then(result => result.data);
     }
 
+    getPnListByInventoryNumber(params) {
+        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
+    }
     static factory(dataService) {
         return new TcmTransactionInService(dataService);
     }
-
 }
 
-TcmTransactionInService.factory.$inject = ['dataService'];
+TcmTransactionInService.factory.$inject = [ 'dataService' ];
 export default TcmTransactionInService;

@@ -1,8 +1,9 @@
-// LINT_TAG EBA530BCD9DD2250A4C503A7BDDD0251157E590EACB054B5879AA502193BE8FC
+// LINT_TAG 5854793814AA0CBD9FB412A0A1A0A0088B16FDB4FBAAA993FE2E142ECBB27EF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
+import JsBarcode from 'jsbarcode';
 import {
     getGridInstance
 } from './../../grid/grid.controller';
@@ -137,9 +138,11 @@ class TcmTransactionInController extends ComponentController {
             "workOrder":           '',
             "allocationStatus":    '',
             "storageType":         '',
+            "partNumber":          ''
         };
         this.setFocusToMainField();
         this.currentSelectedRecord = {};
+        this.pnList = [];
     }
 
     getListGridConfig() {
@@ -334,6 +337,7 @@ class TcmTransactionInController extends ComponentController {
 
     selectInventoryItemNumberFind(data) {
         this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
+        this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
     }
 
     clearInventoryItemNumber() {
@@ -356,12 +360,21 @@ class TcmTransactionInController extends ComponentController {
     }
 
     reloadForInventoryItemNumber() {
-        let params = {
-            "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
-            "businessUnit":        this.userData.businessUnit,
-            "transactionType":     this.currentRecord.transactionType
-        };
-        this.fetchTransactionList(params);
+        this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber).then(data =>{
+            if (this.currentRecord.partNumber) {
+                let params = {
+                    "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
+                    "businessUnit":        this.userData.businessUnit,
+                    "transactionType":     this.currentRecord.transactionType,
+                    "partNumber":          this.currentRecord.partNumber
+                };
+                this.fetchTransactionList(params);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
+                    this.setFocus('partNumberFld');
+                });
+            }
+        });
     }
 
     reloadForWorkOrder() {
@@ -377,7 +390,7 @@ class TcmTransactionInController extends ComponentController {
         return this.tcmTransactionInService.getInventoryRecordForTransactionIn(params)
             .then(data => {
                 if (data.message && !data.takeConfirmation) {
-                    this.showWarningMessage(data.message, data.errorValue).then(res => {
+                    this.showWarningMessage(data.message, data.errorValue).then( () => {
                         this.setFocusToMainField();
                         if (data.message == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
                             this.currentRecord.inventoryItemNumber = "";
@@ -407,7 +420,7 @@ class TcmTransactionInController extends ComponentController {
                         warningMessage = warningMessage.replace("%1%", '(' + data.remainingCoolerMinutes + ')');
                         warningMessage = warningMessage.replace("%2%", '(' + data.coolerLifeWarningMinutes + ')');
 
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.appendGridData(data.inventoryList);
                         });
                     } else {
@@ -428,9 +441,11 @@ class TcmTransactionInController extends ComponentController {
     appendGridData(data) {
         if (this.currentRecord.transactionType == 'Inventory') {
             this.currentRecord.inventoryItemNumber = '';
+            this.currentRecord.partNumber = "";
+            this.pnList = [];
             data.forEach(row => {
                 row.id = this.nextId++;
-                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
                 }
@@ -712,6 +727,31 @@ class TcmTransactionInController extends ComponentController {
             let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
             this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    loadPn() {
+        if (this.currentRecord.inventoryItemNumber) {
+            this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
+        }
+    }
+
+    getPnListByInventoryNumber(inventoryNumber) {
+        let params = {
+            "inventory":    inventoryNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.tcmTransactionInService.getPnListByInventoryNumber(params).then(data =>{
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.pnList = data.pnList || [];
+                if (this.pnList.length == 1) {
+                    this.currentRecord.partNumber = this.pnList[0];
+                } else if (this.pnList.length == 0) {
+                    this.currentRecord.partNumber = "";
+                }
+            }
+        });
     }
 }
 

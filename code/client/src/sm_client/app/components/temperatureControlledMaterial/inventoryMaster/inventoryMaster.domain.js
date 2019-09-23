@@ -1,4 +1,4 @@
-// LINT_TAG F1B53E06A0A946B311213ADCF450B407B87D19B39111729A1D3C07BB3BF27AD2
+// LINT_TAG 339A0F00C50BA6687A6248302E26F76B4248327B519659E39285BFEDF68F4C35
 'use strict';
 
 const AP = new WeakMap();
@@ -13,6 +13,7 @@ class InventoryMasterDomain {
         // General
         this.recordEdited = false;
         this.newRecord = false;
+        this.copyRecordWIP = false;
         this.isScreenReadOnly = false;
         this.pwAdmin = {};
         this.imSetup = {};
@@ -59,6 +60,7 @@ class InventoryMasterDomain {
 
     cancelChanges() {
         this.recordEdited = false;
+        this.copyRecordWIP = false;
         this.clearIdentificationTab();
     }
 

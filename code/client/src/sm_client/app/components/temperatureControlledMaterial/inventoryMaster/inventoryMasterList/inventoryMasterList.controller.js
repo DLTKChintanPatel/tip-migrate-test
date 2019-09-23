@@ -1,4 +1,4 @@
-// LINT_TAG CE629EB813B6499A64A608183B412187660C2DADD9F5B3EA37FAB8850B3A23F1
+// LINT_TAG CC18CE29B79E41A133B8F6B8DFA0BF6FD6524284B3A5EE9997237B1A3E1F889
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -312,7 +312,7 @@ class InventoryMasterListController extends InventoryMasterController {
             let params = {
                 "newInvnStatus":   this.newInvnStatus,
                 "massComments":    this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-                "inverntoryList":  this.selectedRowsDataForMassUpdate.map(row=> row.inventoryItemNumber),
+                "inverntoryList":  this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk),
                 "businessUnit":    this.userData.businessUnit,
                 "attachmentGroup": this.massAttachmentGrp
             };
@@ -334,7 +334,7 @@ class InventoryMasterListController extends InventoryMasterController {
         if (this.domain.currentInventoryMasterListGridResults && updatedInfo) {
             var self = this;
             updatedInfo.forEach(function(element) {
-                let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == element.inventoryItemNumber);
+                let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
                     self.domain.currentInventoryMasterListGridResults[index].inventoryStatus = element.inventoryStatus;
                     self.domain.currentInventoryMasterListGridResults[index].commentMtsn = element.commentMtsn;
@@ -344,7 +344,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     self.domain.currentInventoryMasterListGridResults[index].revision = element.revision;
                 }
 
-                index = self.domain.inventoryMasterListGridData.findIndex(item => item.inventoryItemNumber == element.inventoryItemNumber);
+                index = self.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
                     self.domain.inventoryMasterListGridData[index].inventoryStatus = element.inventoryStatus;
                     self.domain.inventoryMasterListGridData[index].commentMtsn = element.commentMtsn;
@@ -352,7 +352,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     self.domain.inventoryMasterListGridData[index].dateRevised = element.dateRevised;
                     self.domain.inventoryMasterListGridData[index].revisedBy = element.revisedBy;
                     self.domain.inventoryMasterListGridData[index].revision = element.revision;
-                    if (self.domain.currentSelectedIM.inventoryItemNumber ==  self.domain.inventoryMasterListGridData[index].inventoryItemNumber) {
+                    if (self.domain.currentSelectedIM.tcmInventoryPk ==  self.domain.inventoryMasterListGridData[index].tcmInventoryPk) {
                         self.domain.currentSelectedIM = self.domain.inventoryMasterListGridData[index];
                     }
                 }

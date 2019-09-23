@@ -1,4 +1,4 @@
-// LINT_TAG 54A3A26ECE89944A55EBE44B88B0962A9DE1371B5A9D22706B9754D7CCF0F984
+// LINT_TAG CD1DDE0B2EFB436C7C5DDEC1D2CF4D4694169D5E05315998E906EB2CEA168DB4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -319,9 +319,11 @@ class TcmTransactionOutController extends ComponentController {
             "locationCode":        '',
             "workOrder":           '',
             "allocationStatus":    '',
+            "partNumber":          ''
         };
         this.setFocusToMainField();
         this.currentSelectedRecord = {};
+        this.pnList = [];
     }
 
     updateFocusedRow(row) {
@@ -542,6 +544,7 @@ class TcmTransactionOutController extends ComponentController {
 
     selectInventoryItemNumberFind(data) {
         this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
+        this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
     }
 
     clearInventoryItemNumber() {
@@ -564,12 +567,21 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     reloadForInventoryItemNumber() {
-        let params = {
-            "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
-            "businessUnit":        this.userData.businessUnit,
-            "transactionType":     this.currentRecord.transactionType
-        };
-        this.fetchTransactionList(params);
+        this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber).then(data =>{
+            if (this.currentRecord.partNumber) {
+                let params = {
+                    "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
+                    "businessUnit":        this.userData.businessUnit,
+                    "transactionType":     this.currentRecord.transactionType,
+                    "partNumber":          this.currentRecord.partNumber
+                };
+                this.fetchTransactionList(params);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_PART_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then( () =>{
+                    this.setFocus('partNumberFld');
+                });
+            }
+        });
     }
 
     reloadForWorkOrder() {
@@ -615,7 +627,7 @@ class TcmTransactionOutController extends ComponentController {
                         warningMessage = warningMessage.replace("%1%", '(' + data.remainingRoomMinutes + ')');
                         warningMessage = warningMessage.replace("%2%", '(' + data.roomLifeWarningMinutes + ')');
 
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.appendGridData(data.inventoryList);
                         });
                     } else {
@@ -636,9 +648,11 @@ class TcmTransactionOutController extends ComponentController {
     appendGridData(data) {
         if (this.currentRecord.transactionType == 'Inventory') {
             this.currentRecord.inventoryItemNumber = '';
+            this.currentRecord.partNumber = "";
+            this.pnList = [];
             data.forEach(row => {
                 row.id = this.nextId++;
-                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber);
+                let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
                 }
@@ -888,6 +902,31 @@ class TcmTransactionOutController extends ComponentController {
             let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
             this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    loadPn() {
+        if (this.currentRecord.inventoryItemNumber) {
+            this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
+        }
+    }
+
+    getPnListByInventoryNumber(inventoryNumber) {
+        let params = {
+            "inventory":    inventoryNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.tcmTransactionOutService.getPnListByInventoryNumber(params).then(data =>{
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.pnList = data.pnList || [];
+                if (this.pnList.length == 1) {
+                    this.currentRecord.partNumber = this.pnList[0];
+                } else if (this.pnList.length == 0) {
+                    this.currentRecord.partNumber = "";
+                }
+            }
+        });
     }
 }
 

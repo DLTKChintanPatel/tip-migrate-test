@@ -1,4 +1,4 @@
-// LINT_TAG EA0973C3A2C3F65A0B2D1CB87E789D17CAE6054E6D189A5600D6ACC87CE1595C
+// LINT_TAG CB73BDC02E61F286D6DA40FBE42939A4D6D20629D5AF45B634212B299F42ADD2
 'use strict';
 
 class MaterialAllocationService {
@@ -146,6 +146,10 @@ class MaterialAllocationService {
 
     saveData(params) {
         return this.dataService.saveMaterialAllocations(params).then(result => result.data);
+    }
+    
+    getPnListByInventoryNumber(params) {
+        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
     }
 
     static factory(dataService) {

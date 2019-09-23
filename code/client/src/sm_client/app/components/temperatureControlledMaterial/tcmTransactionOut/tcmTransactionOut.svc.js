@@ -1,4 +1,4 @@
-// LINT_TAG F01BD1E46E60CFAAD8C231CAC8653099D595C68511401E33F92B68255FD92592
+// LINT_TAG A9870E9D41E5B2CF6F4F3E6E8A5575A42AE211A97631EEC8E977CF2F67851D
 'use strict';
 
 class TcmTransactionOutService {
@@ -20,6 +20,10 @@ class TcmTransactionOutService {
 
     saveTcmTransactionOutRecord(params) {
         return this.dataService.saveTcmTransactionOutRecord(params).then(result => result.data);
+    }
+
+    getPnListByInventoryNumber(params) {
+        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
     }
 
     static factory(dataService) {
