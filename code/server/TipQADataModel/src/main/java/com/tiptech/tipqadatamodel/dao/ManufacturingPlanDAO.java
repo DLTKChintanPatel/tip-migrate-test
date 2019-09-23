@@ -1,4 +1,4 @@
-// LINT_TAG F101FA5CF7BD5583227D337289711393CA16AF418F3DAC39D3A81CD25E26CA51
+// LINT_TAG 72D0CEC9C916DEF12CB7AD46EF2CD4F188E7E977E474A1C685E7C817098D26DF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -615,7 +616,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         item.getSpecInstSn(),
                         session);
                 if(count1 != null && count2 != null && count1.size() == count2.size()) {
-                    processToApproved(item, session, now, whoModified);
+                    processToApproved(item, session, now, whoModified, businessUnitList);
                 }
             }
             tx.commit();
@@ -632,7 +633,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified) {
+    public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified, List <String> businessUnitsList) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -671,7 +672,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
             ext.setGOperationPk(operation.getGOperationPk());
             session.save(ext);
             session.save(hist);
-            
+            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
+                    item.getPlanNumber(),
+                    item.getPlanRevision(),
+                    businessUnitsList, 
+                    "O");
+            GManufacturingChangeRecord changeRecord = null;
+            if(changeRecordList != null && changeRecordList.size() > 0) {
+                try {
+                    changeRecord = changeRecordList.get(0);
+                    changeRecord.setApprovalStatus("APPROVED");
+                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    changeRecord.setWhoModified(whoModified);
+                    changeRecord.setChanged("T");
+                    session.update(changeRecord);
+                } catch (SQLException ex) {
+                }
+            }
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
             SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                     item.getSpecInstSn(),
@@ -700,6 +717,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
             );
             ext.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
             session.save(ext);
+            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
+                    item.getPlanNumber(),
+                    item.getPlanRevision(),
+                    businessUnitsList, 
+                    "S");
+            GManufacturingChangeRecord changeRecord = null;
+            if(changeRecordList != null && changeRecordList.size() > 0) {
+                try {
+                    changeRecord = changeRecordList.get(0);
+                    changeRecord.setApprovalStatus("APPROVED");
+                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    changeRecord.setWhoModified(whoModified);
+                    changeRecord.setChanged("T");
+                    session.update(changeRecord);
+                } catch (SQLException ex) {
+                }
+            }
         } else if ("ROUTING".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
@@ -708,6 +742,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
             routeCode.setWhoModified(whoModified);
             routeCode.setDateModified(now);
             session.update(routeCode);
+            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
+                    item.getPlanNumber(),
+                    item.getPlanRevision(),
+                    businessUnitsList, 
+                    "R");
+            GManufacturingChangeRecord changeRecord = null;
+            if(changeRecordList != null && changeRecordList.size() > 0) {
+                try {
+                    changeRecord = changeRecordList.get(0);
+                    changeRecord.setApprovalStatus("APPROVED");
+                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    changeRecord.setWhoModified(whoModified);
+                    changeRecord.setChanged("T");
+                    session.update(changeRecord);
+                } catch (SQLException ex) {
+                }
+            }
         } else if ("PLAN HEADER".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());

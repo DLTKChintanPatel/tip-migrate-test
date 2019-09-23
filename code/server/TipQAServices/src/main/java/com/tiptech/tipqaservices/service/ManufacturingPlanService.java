@@ -1,4 +1,4 @@
-// LINT_TAG DDDDD65DFC833B1500C08BDA3DF6BF7A8B1C6BF48648ACF1A435BA998E43544B
+// LINT_TAG 5A92C42C8B676BB6D6FFBBFF8D663DE5B3B0C30C90F9365D658826333139E0C1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1490,6 +1490,7 @@ public class ManufacturingPlanService {
             //Transaction is here
              String rivision = null;
              if (request.planItem != null) {
+                 GManufacturingChangeRecord changeRecord = null;
                  switch (request.planItem) {
                      case "ROUTING":
                          GRouteCode gRouteCodeResponse = manufacturingPlanDAO.UpdateGRouteCode(request.planNumber,
@@ -1502,6 +1503,13 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setItemValue(gRouteCodeResponse.getRouteCode());
                          response.setgRouteCodeResponse(gRouteCodeResponse);
+                         changeRecord = updateChangeEventForAll(request.planNumber,
+                                 request.planRivision,
+                                 businessUnitList,
+                                 "R", "WAITING");
+                         if (!isNull(changeRecord)) {
+                            session.update(changeRecord);
+                         }
                          break;
                      case "OPERATION CODE":
                          GOperation gOperationResponse = manufacturingPlanDAO.UpdateGOperation(request.planNumber,
@@ -1516,6 +1524,13 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gOperationResponse.getWhoModified());
                          gPlanAppr.setItemValue(gOperationResponse.getOperationCode());
                          response.setgOperationResponse(gOperationResponse);
+                         changeRecord = updateChangeEventForAll(request.planNumber,
+                                 request.planRivision,
+                                 businessUnitList,
+                                 "O", "WAITING");
+                         if (!isNull(changeRecord)) {
+                            session.update(changeRecord);
+                         }
                          break;
                      case "INSTRUCTIONS":
                          SnSpecInstructions snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
@@ -1529,6 +1544,13 @@ public class ManufacturingPlanService {
                          gPlanAppr.setSpecInstSn(snSpecInstructionsResponse.getSpecInstSn());
                          gPlanAppr.setItemValue(snSpecInstructionsResponse.getOperationCode());
                          response.setSnSpecInstructionsResponse(snSpecInstructionsResponse);
+                         changeRecord = updateChangeEventForAll(request.planNumber,
+                                 request.planRivision,
+                                 businessUnitList,
+                                 "S", "WAITING");
+                         if (!isNull(changeRecord)) {
+                            session.update(changeRecord);
+                         }
                          break;
                      case "WORK ORDER":
                          GWorkOrders gWorkOrderResponse
@@ -1578,7 +1600,7 @@ public class ManufacturingPlanService {
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
                 
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
@@ -1809,7 +1831,7 @@ public class ManufacturingPlanService {
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
                 
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
