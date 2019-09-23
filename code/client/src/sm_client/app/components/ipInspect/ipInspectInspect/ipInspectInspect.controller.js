@@ -1,4 +1,4 @@
-// LINT_TAG DFAB2A8D9B08DB336724BB89A7276EF56269271FA4D6B58FFA85D60A89626449
+// LINT_TAG 6D1CCDE7755D708009E8DE3809F2D5106C7E11774DC52A6DA4C6AF5777F6402E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1059,6 +1059,12 @@ class IpInspectInspectController extends IpInspectController {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    if (data.commonCritRequiredTools && data.commonCritRequiredTools.length > 0) {
+                        data.commonCritRequiredTools.forEach(item => {
+                            this.domain.inspectDetails.critRequiredTools.push(item);
+                        });
+                    }
+                    this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
                     data.ipCrit.forEach( row =>{
                         row.passQty = 0;
                         row.failQty = 0;

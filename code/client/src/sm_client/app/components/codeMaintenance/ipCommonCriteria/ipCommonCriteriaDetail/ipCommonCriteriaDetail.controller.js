@@ -1,4 +1,4 @@
-// LINT_TAG 2ACD1DEAA266E624315E150AEBBE15CB0FD1BFA98B146AF5E92EBC0171821FED
+// LINT_TAG BD9A2836D83972ADA7071B333A4036D1C2B19E59603AEDA4CA444DC07B947252
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -406,6 +406,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     deleteRequiredTool() {
         this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        if (this.critRecord.minimumNumberToolsRequired > 0) {
+            this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
+        }
+        this.dataChanged();
     }
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
@@ -424,6 +428,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
         }
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {
@@ -922,6 +927,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        this.requiredToolsList = [];
         //$( "#instructionsMemo" ).html( "" );
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
