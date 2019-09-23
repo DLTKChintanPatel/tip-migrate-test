@@ -1,4 +1,4 @@
-// LINT_TAG 2E900B98FE722E45B5B73D51C97391492BAEA6FAEACF0B47515A2AB3393966A0
+// LINT_TAG B9DB83DACF7D6AB2F8B313C0D144EAE3F720C1D660E99F6AB34065E33F5030CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7793,8 +7793,14 @@ class ShopFloorExecutionController extends ComponentController {
         delete transactionRecord.project;
         delete transactionRecord.task;
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "transactionRecord": transactionRecord
+            "businessUnit":                  this.userData.businessUnit,
+            "transactionRecord":             transactionRecord,
+            "sendEmailNotification":         this.sendTransactionEmailNotification,
+            "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+            "totalRequiredQuantity":         this.currentLowerRecord.totalRequiredQuantity,
+            "issuedQuantity":                this.currentLowerRecord.issuedQuantity,
+            "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+            "project":                       transactionRecord.project
         };
         if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
             this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
@@ -7869,6 +7875,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickTransact() {
+        this.sendTransactionEmailNotification = false;
         if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
             let message = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
             this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -7894,11 +7901,13 @@ class ShopFloorExecutionController extends ComponentController {
                     warningMessage = warningMessage.replace('%2%', this.transactMaterialModalTransactionQuantity);
                     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.sendTransactionEmailNotification = true;
                             angular.element("#transactMaterialModal").modal("hide");
                             this.calculateTransaction();
                         }
                     });
                 } else if (this.currentLowerRecord.tcmOverConsumptionValid === 'P') {
+                    this.sendTransactionEmailNotification = true;
                     this.overConsumptionAuthorizationFromTransactionModal = true;
                     angular.element("#supervisorOverride").modal("show");
                     return;
