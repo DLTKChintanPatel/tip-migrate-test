@@ -1,4 +1,4 @@
-// LINT_TAG 5ADD0283F9E199D035D21F74FCF8F861A3D3A52AFE496991469480072C1E0314
+// LINT_TAG 39275C88AAC10372C1F78D93B737CE0BFBB7C56CD67D3AA025C6BF1D70F12148
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ package com.tiptech.tipqadatamodel.domain;
  * @author aef
  */
 public class GOperationExt extends DomainBase{
+    private long operationExtId;
     private String operationCode;
     private String businessUnit;
     private long revision; //links to gOperation or gOperationHist
@@ -121,6 +122,14 @@ public class GOperationExt extends DomainBase{
 
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
+    }
+
+    public long getOperationExtId() {
+        return operationExtId;
+    }
+
+    public void setOperationExtId(long operationExtId) {
+        this.operationExtId = operationExtId;
     }
     
 }

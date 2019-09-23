@@ -4,29 +4,35 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GOperationExt" optimistic-lock="version" table="G_OPERATION_EXT">
         <comment>G_OPERATION EXTENSION TABLE FOR NEW WEB CRITEIA</comment>
-        <composite-id>
-          <key-property name="operationCode" type="string">
+        <id name="operationExtId" type="long">
+            <column length="10" scale="0" name="OPERATION_EXT_ID" not-null="true">
+                <comment>Operation Ext ID</comment>
+            </column>
+            <generator class="native">
+                <param name="sequence">G_OPERATION_EXT_SEQ</param>
+            </generator>
+        </id>
+        <property name="operationCode" type="string">
             <column length="15" name="OPERATION_CODE" not-null="true">
-              <comment>The Operation that was witnessed</comment>
+                <comment>The Operation that was witnessed</comment>
             </column>
-          </key-property>
-          <key-property name="businessUnit" type="string">
+        </property>
+        <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit the Work Order is Part of</comment>
+                <comment>Business Unit the Work Order is Part of</comment>
             </column>
-          </key-property>
-          <key-property name="revision" type="long">
+        </property>
+        <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true">
-              <comment>Revision: Numerical revision of the operation.</comment>
+                <comment>Revision: Numerical revision of the operation.</comment>
             </column>
-          </key-property>
-          <key-property name="planNumber" type="java.lang.Long">
+        </property>
+        <property name="planNumber" type="java.lang.Long">
             <column name="PLAN_NUMBER" precision="10" scale="0"/>
-          </key-property>
-          <key-property name="planRevision" type="java.lang.Long">
+        </property>
+        <property name="planRevision" type="java.lang.Long">
             <column name="PLAN_REVISION" precision="10" scale="0"/>
-          </key-property>
-        </composite-id>
+        </property>
         <property name="reqSfeWitness" type="string">
           <column length="1" name="REQ_SFE_WITNESS" not-null="true">
             <comment>NMP: Does the operation require an SFE Witness on completion. N:no. M:give Message warning, P:prevent completion</comment>
