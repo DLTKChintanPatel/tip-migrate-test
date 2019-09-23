@@ -1,4 +1,4 @@
-// LINT_TAG EEA94C67BB1323CF10E87DF109C3993BC9E43B3D1D3CE9A607BB018775B47C22
+// LINT_TAG FB9E9AA6EBF8AF811252A12C387DAEF69EADD9132B099556830F09EA11CBCBE0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3061,6 +3061,11 @@ public class InspectionService {
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
         
         IpCommCrit crit = commCritList.get(0);
+        
+        List<IpCritRequiredTools> ipCommomCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(crit.getCritCode(), crit.getCritRev(), 0, crit.getBusinessUnit());
+        if(ipCommomCritRequiredTools.size() > 0){
+            response.setCommonCritRequiredTools(ipCommomCritRequiredTools);
+        }
         
         // figure sample size
         IpMaster ipMaster = inspectionDAO.getIpMasterRecord(session, ipRec.getPartNumber(), ipRec.getOperationCode(), ipRec.getBusinessUnit());

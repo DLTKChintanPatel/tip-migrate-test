@@ -1,4 +1,4 @@
-// LINT_TAG 96809AABBFD91C0631B95C9D69B60E05BAB95A4AC931682EB62EBC8ECB1CD3F3
+// LINT_TAG 9B05A41609D4E065C9E45E38A208A4336C44ECB1F12078249F62CD8306F4E634
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1392,6 +1392,22 @@ public class CorrectiveActionController {
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.updateSaveCaLinkedDocument(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/linkedDocument/validateCaLinkedDocument", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO validateCaLinkedDocument(@RequestBody CaLinkedDocumentUpdateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.validateCaLinkedDocument(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();
