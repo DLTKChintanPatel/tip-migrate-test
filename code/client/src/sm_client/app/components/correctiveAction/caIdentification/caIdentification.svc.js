@@ -49,6 +49,10 @@ class caIdentificationService {
         return this.dataService.updateSaveCaLinkedDocument( params ).then( result => result.data );
     }
 
+    validateCaLinkedDocument ( params ) {
+        return this.dataService.validateCaLinkedDocument( params ).then( result => result.data );
+    }
+
     deleteCaLinkedDocument ( params ) {
         return this.dataService.deleteCaLinkedDocument( params ).then( result => result.data );
     }

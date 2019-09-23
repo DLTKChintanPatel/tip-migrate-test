@@ -31,7 +31,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].CA_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="caNumberMRUList" ng-model="vm.findForm.caNumber" name="none" autocomplete="off"/>
                             <datalist id="caNumberMRUList">
                                 <option ng-repeat="mruData in vm.caNumberMRUValues" value="{{mruData}}"></option>
@@ -42,7 +42,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" name="none" autocomplete="off"><span ng-click="vm.queryPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
@@ -53,7 +53,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.findForm.receiverNumber" name="none" autocomplete="off"><span ng-click="vm.queryReceiverNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="receiverNumberMRUList">
                                 <option ng-repeat="mruData in vm.receiverNumberMRUValues" value="{{mruData}}"></option>
@@ -64,7 +64,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].WORK_ORDER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="workOrderMRUList" ng-model="vm.findForm.workOrder" name="none" autocomplete="off"><span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="workOrderMRUList">
                                 <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
@@ -75,7 +75,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" name="none" autocomplete="off"><span ng-click="vm.querySupplier()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
@@ -86,7 +86,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].SUMMARY}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.summary"  name="none" autocomplete="off"/>
                         </div>
                     </div>
@@ -94,7 +94,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="commodityCodeMRUList" ng-model="vm.findForm.commodityCode" name="none" autocomplete="off"><span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="commodityCodeMRUList">
                                 <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}"></option>
@@ -105,7 +105,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode" name="none" autocomplete="off"><span ng-click="vm.queryFactoryCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
@@ -113,7 +113,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode" name="none" autocomplete="off"><span ng-click="vm.queryLocationCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
@@ -121,7 +121,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " list="customerMRUList" ng-model="vm.findForm.customer" name="none" autocomplete="off"><span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="customerMRUList">
                                 <option ng-repeat="mruData in vm.customerMRUValues" value="{{mruData}}"></option>
@@ -132,7 +132,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].DATE_CREATED}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " capitalize="true" ng-model="vm.findForm.dateCreated" />
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].DATE_CLOSED}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " capitalize="true" ng-model="vm.findForm.dateClosed" />
                         </div>
                     </div>
@@ -148,7 +148,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].DATE_MODIFIED}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " capitalize="true" ng-model="vm.findForm.dateModified" />
                         </div>
                     </div>
@@ -156,7 +156,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].PROJECT}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" name="none" autocomplete="off"><span ng-click="vm.queryProject()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
@@ -164,7 +164,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode" name="none" autocomplete="off"><span ng-click="vm.queryProgramCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
@@ -172,7 +172,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode" name="none" autocomplete="off"><span ng-click="vm.queryPartCriticalityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
@@ -180,7 +180,7 @@
                         <div class="col-sm-3">
                             <label for="CorrectiveAction">{{vm.vari[0].PRODUCT_GROUP}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.productGroup" name="none" autocomplete="off"><span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>

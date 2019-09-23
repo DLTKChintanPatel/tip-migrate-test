@@ -2271,6 +2271,10 @@ class DataService {
         return this.doPut('linkedDocument/updateSaveCaLinkedDocument', params);
     }
 
+    validateCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/validateCaLinkedDocument', params);
+    }
+
     deleteCaLinkedDocument(params) {
         return this.doPut('linkedDocument/deleteCaLinkedDocument', params);
     }
