@@ -1,4 +1,4 @@
-// LINT_TAG E1C66DE472A2313FCECF81711E94D2941F09083C6B787BD316C7889CC22FF15D
+// LINT_TAG A3BD912D68E96526CB83A13A9005B3CD9D309A998AA38845B754370F5F71F49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -569,9 +569,6 @@ public class WorkOrderService {
                         workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
                         AddWoOpStepRelation(workOrderNew);
                     }
-                }
-                if(workOrderNew.getPlanNumber() != null) {
-                    workOrderNew.setPlanApprovalStatus("NEW");
                 }
                 workOrderDAO.saveGWorkOrders(workOrderNew);
                 response.setWorkOrder(workOrderNew);

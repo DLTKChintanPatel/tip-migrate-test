@@ -1,3 +1,4 @@
+// LINT_TAG EA59491164CEAFA9851F0A574D3D29CA74DC4236CC636544F188EA07A60D23A6
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -25,6 +26,9 @@ public class TestInspectValidationRequestDTO {
     private BigDecimal inspectionQty;
     private Boolean skipPartValidation;
     private Boolean skipSupplierValidation;
+    
+    private Long planNumber;
+    private Long planRevision;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -168,6 +172,22 @@ public class TestInspectValidationRequestDTO {
 
     public void setSkipSupplierValidation(Boolean skipSupplierValidation) {
         this.skipSupplierValidation = skipSupplierValidation;
+    }
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
 
     public boolean validate() throws Exception {

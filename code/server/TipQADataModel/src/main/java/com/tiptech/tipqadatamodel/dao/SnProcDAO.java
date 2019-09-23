@@ -1,4 +1,4 @@
-// LINT_TAG 11B64A54A1D5C8CD5FD7C77E4919B2E68895D7A1F6CB2B400149084D711A6FED
+// LINT_TAG 9A4FBEC62814510CE3E322D0479650ADFFF10E28A70D8028A96744C7724D5669
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -864,12 +864,16 @@ public class SnProcDAO extends BaseDAO {
         }
     }
 
+    // this function is being used by assignSerialNumbersToWO which is never being used
     public GOperation getOperation ( String operationCode, List<String> businessUnits ) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria( GOperation.class );
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        // could not test since there is no way to invoke this function
+        cr.add(Restrictions.isNull("planNumber"));
+        cr.add(Restrictions.isNull("planRevision"));
         cr.add( Restrictions.eq( "RStatus", "A" ) );
 
         return (GOperation) cr.uniqueResult();

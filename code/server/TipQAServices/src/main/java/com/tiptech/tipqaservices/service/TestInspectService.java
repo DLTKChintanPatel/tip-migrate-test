@@ -1,4 +1,4 @@
-// LINT_TAG 603B73F2433F73A014E0A1657610306D60A7CF85375969FFC78694BAE3D112E7
+// LINT_TAG 4820095C6834469BCB1B271A029260981CF0AC0477B0044D8C3B0D3505CDD10F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -210,13 +210,26 @@ public class TestInspectService {
         responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
 
-        responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits));
         responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
+        if(responseDTO.getgWorkOrders() != null) {
+            responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(),responseDTO.getgWorkOrders().getPlanNumber(), responseDTO.getgWorkOrders().getPlanRevision(),  businessUnits));
+        } else {
+            responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(),  businessUnits));
+        }
+        
+        if(responseDTO.getOperation() == null) { // then it should be common operation
+            responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(),  businessUnits));
+        }
 
         if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())) {
             throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
         }
-        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(), requestDTO.getMasterBusinessUnit()));
+        if(responseDTO.getOperation() != null) {
+            responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(),
+                    responseDTO.getOperation().getPlanNumber(), responseDTO.getOperation().getPlanRevision(), requestDTO.getMasterBusinessUnit()));
+        } else {
+            responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(), requestDTO.getMasterBusinessUnit()));
+        }
 
         if(responseDTO.getgWorkOrders().getPartNumber() != null) {
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), businessUnits);

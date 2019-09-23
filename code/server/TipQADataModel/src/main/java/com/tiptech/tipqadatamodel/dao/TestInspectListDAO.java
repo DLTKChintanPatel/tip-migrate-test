@@ -1,3 +1,4 @@
+// LINT_TAG D06DB76645E7961E2809A8256E695BBF2DCA0C669616E9C3B723CBB245A87A9E
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
@@ -71,6 +72,9 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
     }
   
     public List<GOperationToSkill> getGOperationToSkillList(String operation, String businessUnit, String masterBusinessUnit){
+        return getGOperationToSkillList(operation, null, null, businessUnit, masterBusinessUnit);
+    }
+    public List<GOperationToSkill> getGOperationToSkillList(String operation, Long planNumber, Long planRevision, String businessUnit, String masterBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
         
         List<String> businessUnitList = new ArrayList();
@@ -79,6 +83,16 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         
         Criteria cr = session.createCriteria(GOperationToSkill.class);
         cr.add(Restrictions.eq("operationCode", operation));
+        if(planNumber == null) {
+            cr.add(Restrictions.isNull("planNumber"));
+        } else {
+            cr.add(Restrictions.eq("planNumber", planNumber));
+        }
+        if(planNumber == null) {
+            cr.add(Restrictions.isNull("planRevision"));
+        } else {
+            cr.add(Restrictions.eq("planRevision", planRevision));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GOperationToSkill> queryResponse = cr.list();
     

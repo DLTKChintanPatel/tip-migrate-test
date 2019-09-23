@@ -1,4 +1,4 @@
-// LINT_TAG 772D1492D67BCB7A77224D49DEC8B383B7A1262542BA58129F9D33FA869913AF
+// LINT_TAG A1D50A6EFF7C16C92F0F77BFA6E240F1704745ACED07C3EECD39C90A4F769036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -857,7 +857,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append(" AND SIEXT.PLAN_NUMBER IS NULL \n" );
         }
         else {
-            sql.append(" SIEXT.PLAN_NUMBER = :planNumber \n");
+            sql.append(" AND SIEXT.PLAN_NUMBER = :planNumber \n");
         }
         if (Objects.isNull(planRevision)) {
             sql.append(" AND SIEXT.PLAN_REVISION IS NULL \n" );

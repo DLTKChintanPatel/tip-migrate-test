@@ -1,3 +1,4 @@
+// LINT_TAG DB9FC647243D14170CCC4BECEB6E4B5EA419E0331E7267F13BF4471B43A480D6
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -70,7 +71,7 @@ public class TestInspectListService {
         
     public boolean doesUserHaveSkillLevel(TestInspectListRequestDTO req) {
         boolean userHasSkills = true;
-        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), req.getBusinessUnit(), req.getMasterBusinessUnit());
         if (gOperationToSkillList != null && !gOperationToSkillList.isEmpty()) {
             List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(req.getLoginid(), req.getBusinessUnit());
             int numberOfOperationToSkillRecords = gOperationToSkillList.size();

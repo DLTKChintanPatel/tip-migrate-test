@@ -8521,7 +8521,6 @@ AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND = An 
 THE_MANUFACTURING_PLAN_ASSOCIATED_TO_THIS_PART_NUMBER_IS_UNDER_REVISION_AND_NO_ROUTING_CAN_BE_APPLIED = The Manufacturing Plan associated to this Part Number is under revision and no Routing can be applied
 WORK_ORDER_APPROVAL = Work Order Approval
 THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST = The Routing Associated to this Manufacturing Plan has been applied to the following released work orders %1%
-HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING = Warning. The Operation Code is currently associated to one or more active Routing (DATA) and cannot be deleted
 PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING = Please enter a Plan Approval Type before continuing
 
 THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB = The Currently Logged in user is not assigned to the Project to Approval Relation for the Project entered on the Identification Tab
@@ -9157,3 +9156,4 @@ OVER_CONSUMPTION_AUTHORIZATION_REQUIRED = Over-Consumption Authorization Require
 PLEASE_ENTER_A_TRANSACTION_QUANTITY = Please enter a Transaction Quantity
 CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED = Cannot De-Allocate more Material than has been Issued. Please enter another Transaction Quantity 
 THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ = The Required Quantity for this item is %1%, and you are transacting %2%. Do you wish to continue?
+HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING = Warning. The Operation Code is currently associated to one or more active Routing (%1%) and cannot be deleted
