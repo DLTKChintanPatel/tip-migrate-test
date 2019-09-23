@@ -1,4 +1,4 @@
-// LINT_TAG E66E6795E2423224318AB97EF22931096C2B4E56DA0653F9DC4ABE63984CF8DD
+// LINT_TAG FCCDC2312AD020859AC02E524BB580885B6A899C2D4DF30F73CF650D6B00CBCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,15 +329,15 @@ public class AgentUtil {
     public static String getErrorLog (AgentInfoDTO agent) {
         String message = "";
         if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue())) {
-            message =  "Error " + agent.getMrpType() + " ToTipQaService.processAgent " +agent.getAgentType() + " " ;
+            message =  "Error " + agent.getMrpType().toLowerCase() + "ToTipQaService.processAgent " +agent.getAgentType() + " " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
-            message =  "Error " + agent.getMrpType() + " ToTipQaService.processAgent " +agent.getAgentType() + " " ;       
+            message =  "Error " + agent.getMrpType().toLowerCase() + "ToTipQaService.processAgent " +agent.getAgentType() + " " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
-            message =  "Error " + agent.getMrpType() + " TipQa to Interface.processAgenet " +agent.getAgentType() + " " ;
+            message =  "Error " + agent.getMrpType().toLowerCase() + "TipQa to Interface.processAgenet " +agent.getAgentType() + " " ;
         } else if(EnumTypes.MRP_TYPE.CRONS.getValue().equals(agent.getMrpType())) {
-            message = "Error " + agent.getAgentType() + " processAgent ";
+            message = "Error " + agent.getAgentType().toLowerCase() + " processAgent ";
         } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
-            message = "Errot " + agent.getAgentType() + " processAgent " ;
+            message = "Errot " + agent.getAgentType().toLowerCase() + " processAgent " ;
         }
        
         return message ;

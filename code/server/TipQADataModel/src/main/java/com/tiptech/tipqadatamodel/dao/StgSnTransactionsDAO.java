@@ -1,4 +1,4 @@
-// LINT_TAG 5FD4D0D4CD5358E1287D15CEE510AECC3CBCBC70A55370BB7342CBE5B78802E4
+// LINT_TAG 8FC06B42445A426EBC31518546ACE5DC2084D1820A4CFF640CEEB53C178DC393
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
@@ -11,10 +11,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -22,6 +24,7 @@ import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgSnTransactionsDAO")
+@Transactional
 public class StgSnTransactionsDAO {
     final static Logger logger = LogManager.getLogger(StgSnTransactionsDAO.class);
 
@@ -31,10 +34,14 @@ public class StgSnTransactionsDAO {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
     public  Boolean saveSnTransaction(StgSnTransactions stgSnTransactions, Boolean isNewRecord, Long logId,
-                                       AgentInfoDTO agentInfo, List<AgentLogDTO> logs, Session session) throws Exception {
+                                       AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
+        Session session = sessionFactory.openSession();
         String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
                         "Lot Code: %s, Warehouse: %s, " +
                         "Subinventory: %s", stgSnTransactions.getPartNumber(), stgSnTransactions.getTransactionQuantity(),
@@ -56,15 +63,22 @@ public class StgSnTransactionsDAO {
             response = true;
         } catch (Exception e) {
             stgSnTransactions.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Sn Transaction"
                     + logMessage +  "; Exception: " + e.getMessage(), logs);
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
 
 
-    public List<StgSnTransactions> getSnTransactions(String businessUnit, Session session) {
+    public List<StgSnTransactions> getSnTransactions(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgSnTransactions.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));

@@ -1,4 +1,4 @@
-// LINT_TAG CD90B4324AF1AD3C18D6F07DBA5DF7095E0729B3690E299B9C59B2CB1C8C42AA
+// LINT_TAG D3A9AA56DC96980FAA7388CD5964A663CE9D9720F27041F641DF5A8CAB58D457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -87,7 +86,7 @@ import org.hibernate.query.NativeQuery;
  * @author mob
  */
 @Repository(value = "InterfaceOracleToTipQaDAO")
-@Transactional
+
 public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaDAO.class);
@@ -182,10 +181,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private  StgPoDistributionsDAO stgPoDistributionsDAO;
-
-    @Autowired
-    private SessionFactory sessionFactory;
-
+    
     @Autowired
     private StgSnTransactionsDAO stgSnTransactionsDAO;
 
@@ -1917,7 +1913,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         OracleToQAOptions agentOptions;
         GHostTableDates hostDate;
-        GBusinessUnit businessUnit1;
 
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
@@ -1927,29 +1922,27 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             getHostOrganizationAslEnabled()
             );
 
-            StringJoiner b = new StringJoiner(" ");
+            StringJoiner aslSql = new StringJoiner(" ");
+            aslSql.add("SELECT ASL_ID, OPERATING_UNIT, OWNING_ORGANIZATION_ID, USING_ORGANIZATION_ID, LAST_UPDATE_DATE, VENDOR_ID, ");
+            aslSql.add("VENDOR_SITE_ID, CATEGORY_ID, ITEM_ID, ASL_STATUS_ID, STATUS, VENDOR_NUMBER, SITE_CODE, PART_NUMBER, ITEM_ORGANIZATION_ID, COMMODITY");
+            aslSql.add("FROM TIPQA_APPROVED_SUPPLIER_LIST_V");
             if (isHostASLEnabled) {
-                // orgIds
-                b.add("SELECT *")
-                        .add("FROM TIPQA_APPROVED_SUPPLIER_LIST_V ASL")
-                        .add("WHERE (OWNING_ORGANIZATION_ID IN :orgIds)")
-                        .add("AND ((ITEM_ID IS NOT NULL) OR (CATEGORY_ID IS NOT NULL))");
+                aslSql.add("WHERE (OWNING_ORGANIZATION_ID IN :orgIds)");
+                aslSql.add("AND ((ITEM_ID IS NOT NULL) OR (CATEGORY_ID IS NOT NULL))");
             } else {
-                // orgIds, operatingIds
-                b.add("SELECT *")
-                        .add("FROM TIPQA_APPROVED_SUPPLIER_LIST_V")
-                        .add("WHERE (((ITEM_ORGANIZATION_ID IN :orgIds) AND (USING_ORGANIZATION_ID = -1) AND (ITEM_ID IS NOT NULL))")
-                        .add("OR ((OPERATING_UNIT IN :operatingIds AND (USING_ORGANIZATION_ID = -1) AND (CATEGORY_ID IS NOT NULL))")
-                        .add("OR (USING_ORGANIZATION_ID IN :orgIds)))");
+                aslSql.add("WHERE (((ITEM_ORGANIZATION_ID IN :orgIds) AND (USING_ORGANIZATION_ID = -1) AND (ITEM_ID IS NOT NULL))");
+                aslSql.add("OR ((OPERATING_UNIT IN :operatingIds AND (USING_ORGANIZATION_ID = -1) AND (CATEGORY_ID IS NOT NULL))");
+                aslSql.add("OR (USING_ORGANIZATION_ID IN :orgIds)))");
             }
             String mainViewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
             lastRan = hostDate.getDateModified();
             if (!isNull(lastRan)) {
-                b.add("AND (LAST_UPDATE_DATE > :lastRan)");
+                aslSql.add("AND (LAST_UPDATE_DATE > :lastRan)");
             }
 
-            b.add("ORDER BY USING_ORGANIZATION_ID DESC");
+
+            aslSql.add("ORDER BY USING_ORGANIZATION_ID DESC");
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -1960,8 +1953,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: 'Organization Code' is invalid", logs);
                 return false;
             }
-
-            businessUnit1 = businessUnitDAO.getMaxRevBusinessUnit(agentInfo.getBusinessUnit());
 
             if (!isNull(sessionFactoryORA)) {
 
@@ -1977,112 +1968,102 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 boolean childViewPresent = isViewPresent(sessionFactoryORA, childViewName, agentInfo);
                 
                 
-                SQLQuery q = session.createSQLQuery(b.toString());
+                SQLQuery aslQuery = session.createSQLQuery(aslSql.toString());
 
-                    // orgIds
                     if (!isHostASLEnabled) {
-                        q.setParameterList("operatingIds", opUnits);
+                        aslQuery.setParameterList("operatingIds", opUnits);
                     }
 
-                    q.setParameterList("orgIds", orgIds);
+                    aslQuery.setParameterList("orgIds", orgIds);
 
                     if (!isNull(lastRan)) {
-                        q.setParameter("lastRan", lastRan);
+                        aslQuery.setParameter("lastRan", lastRan);
                     } else {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
 
                     currentDate = lastRan;
 
-                    List<Object[]> host = q.list();
+                    List<Object[]> host = aslQuery.list();
 
                     try {
 
-//                    Transaction transaction =
-//                            session1.beginTransaction();
-                        if (host.size() < 1) {
-                            session.close();
-                            return true;
-                        }
-                        for (Object[] queryResult : host) {
-                            StringJoiner b1 = new StringJoiner(" ");
-                            // CATEGORY_ID
-                            if (isNull(queryResult[7])) {
-                                continue;
-                            }
+                        for (Object[] aslQueryResult : host) {
+                            StringJoiner categorySql = new StringJoiner(" ");
+                            BigDecimal owingOrganizationId = (BigDecimal) aslQueryResult[2];
+                            BigDecimal aslCategoryId = (BigDecimal) aslQueryResult[7];
+                            String partNumber = (String) aslQueryResult[13];
+
                             if (!childViewPresent) {
                                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                     "ASL agent Error: " + childViewName + " not found");
                                 continue;
                             }
 
-                            b1.add("SELECT CATEGORY FROM TIPQA_CATEGORIES_V")
-                                    .add("WHERE CATEGORY_ID = :aslCategoryId")
-                                    .add("AND")
-                                    .add("UPPER(CATEGORY_SET_NAME) = :categorySetName");
-
-                            SQLQuery q1 = session.createSQLQuery(b1.toString());
-                            q1.setParameter("aslCategoryId", queryResult[7]);
-                            q1.setParameter("categorySetName", agentOptions.asl);
-                            String category = null;
-                            try {
-                                category = (String) q1.uniqueResult();
-                            } catch (Exception e) {
-                                agentLog.addAgentLogDetails(
-                                        logId,
-                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        String.format("Error in ASL Agent: (%s, %s, %s); %s",
-                                                 String.valueOf(queryResult[12]),
-                                                 String.valueOf(queryResult[13]),
-                                                 String.valueOf(queryResult[11]),
-                                                 e.getMessage()),
-                                        logs);
+                            if (agentOptions.commCode.isEmpty()) {
+                                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Commodity filter 'Commodity Category Set' is empty"));
+                                return false;
                             }
+
+                            String commCode = null;
+
+                            if (!isNull(aslCategoryId)) {
+                                categorySql.add("SELECT CATEGORY FROM TIPQA_CATEGORIES_V")
+                                        .add("WHERE CATEGORY_ID = :aslCategoryId")
+                                        .add("AND")
+                                        .add("UPPER(CATEGORY_SET_NAME) = UPPER(:categorySetName)");
+
+                                SQLQuery categoryQuery = session.createSQLQuery(categorySql.toString());
+                                categoryQuery.setParameter("aslCategoryId", aslCategoryId == null ? null: aslCategoryId.longValue());
+                                categoryQuery.setParameter("categorySetName", agentOptions.commCode);
+
+                                try {
+                                    commCode = (String) categoryQuery.uniqueResult();
+                                } catch (Exception e) {
+                                    agentLog.addAgentLogDetails(
+                                            logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            String.format("Error in ASL Agent: (%s, %s, %s); %s",
+                                                    String.valueOf(aslQueryResult[12]),
+                                                    String.valueOf(aslQueryResult[13]),
+                                                    String.valueOf(aslQueryResult[11]),
+                                                    e.getMessage()),
+                                            logs);
+                                }
+
+                            }
+
 
                             String targetOrgId = null;
-                            //if BusinessUnitSettings.HostOrgASLEnabled
-                            //			TargetOrgId = OWNING_ORGANIZATION_ID
-                            if ("T".equals(businessUnit1.getHostOrganizationAslEnabled())) {
-//                            OWNING_ORGANIZATION_ID
-                                targetOrgId = (String) queryResult[2];
-                            } else {
-                                //if PART_NUMBER is not null
-                                //				TargetOrgId = OWNING_ORGANIZATION_ID
-                                if (!isNull(queryResult[13])) {
-//                                OWNING_ORGANIZATION_ID
-                                    targetOrgId = String.valueOf(queryResult[2]);
-                                } else {
-                                    //else if COMM_REF_NUM is not null
-                                    //				TargetOrgId = OPERATING_UNIT
 
-//                            Get the COMMODITY = CATEGORY from the view below:
-                                    if (!isNull(category)) {
-//                                    OPERATING_UNIT
-                                        targetOrgId = String.valueOf(queryResult[1]);
-                                    }
+                            if (isHostASLEnabled || !isNull(partNumber)) {
+                                targetOrgId = owingOrganizationId == null ? null: owingOrganizationId.toString();
+                            } else {
+                                if (!isNull(commCode)) {
+                                    targetOrgId = String.valueOf(aslQueryResult[1]);
                                 }
+
                             }
 
-//                        LAST_UPDATE_DATE
-                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
+                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(aslQueryResult[4]));
 
                             StgAsl asl = new StgAsl();
-                            asl.setId(Long.parseLong(String.valueOf(queryResult[0])));
-                            asl.setHostOrganization(targetOrgId);
-                            asl.setBusinessUnit(agentInfo.getBusinessUnit());
-                            asl.setHostImportedAt(new Date());
-                            asl.setHostMrpType(agentInfo.getMrpType());
+
+                            asl.setPartNumber(partNumber);
+                            asl.setCommodityCode(commCode);
+                            asl.setStatus((String) aslQueryResult[10]);
+                            asl.setSupplierNumber((String) aslQueryResult[11]);
+                            asl.setSiteCode((String) aslQueryResult[12]);
+
+                            asl.setTransType("A");
                             asl.setrStatus("A");
-                            asl.setTransactionType("A");
-//                        asl.setSupplierStatus((String) queryResult[10]);
-//                        VENDOR_NUMBER
-                            asl.setSupplierNumber(String.valueOf(queryResult[11]));
-//                        SITE_CODE
-                            asl.setSiteCode(String.valueOf(queryResult[12]));
-//                        PART_NUMBER
-                            asl.setPartNumber((String.valueOf(queryResult[13])));
-//                    Get the COMMODITY = CATEGORY from the view below:
-                            asl.setCommodityCode(category);
+                            asl.setBusinessUnit(agentInfo.getBusinessUnit());
+                            asl.setHostImportedAt(dateUtils.getDateTime());
+                            asl.setHostModifiedAt(hostRecordDate);
+                            asl.setHostMrpType(agentInfo.getMrpType());
+                            asl.setHostOrganization(targetOrgId);
+
+
                             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(),
                                     String.format("ASL Record: (%s, %s, %s, %s)",
                                             asl.getSiteCode(),
@@ -2135,7 +2116,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             "       STATUS_DESC, \n" +
             "       LAST_UPDATE_DATE, \n" +
             "       R_STATUS \n" +
-            " FROM   TIPWEB.TIPQA_ASL_STATUSES_V ");
+            " FROM   TIPQA_ASL_STATUSES_V ");
         if (!isNull(lastRan)) {
             sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
         }
@@ -2254,7 +2235,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2331,7 +2317,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2415,7 +2406,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
                     if (!isNull(lastRan)) {
@@ -4370,7 +4366,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if(!isNull(sessionFactoryORA)) {
                 Session sessionORA = sessionFactoryORA.openSession();
-                Session sessionTipWeb = sessionFactory.openSession();
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
@@ -4441,7 +4436,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         snTransactions.setHostMrpType(agentInfo.getMrpType());
                         snTransactions.setrStatus("A");
 
-                        response = stgSnTransactionsDAO.saveSnTransaction(snTransactions,true,logId, agentInfo, logs, sessionTipWeb);
+                        response = stgSnTransactionsDAO.saveSnTransaction(snTransactions,true,logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -4449,7 +4444,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     sessionORA.close();
-                    sessionTipWeb.close();
                 }
             }
         } catch (Exception e) {
@@ -4518,7 +4512,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if(!isNull(sessionFactoryORA)) {
                 Session sessionORA = sessionFactoryORA.openSession();
-                Session sessionTipWeb = sessionFactory.openSession();
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
@@ -4590,7 +4583,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             lotTransactions.setrStatus("A");
                         }
 
-                        response = stgLotTransactionsDAO.saveLotTransaction(lotTransactions,newRecord,logId,agentInfo,logs,sessionTipWeb);
+                        response = stgLotTransactionsDAO.saveLotTransaction(lotTransactions,newRecord,logId,agentInfo,logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -4598,7 +4591,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     sessionORA.close();
-                    sessionTipWeb.close();
                 }
             }
 

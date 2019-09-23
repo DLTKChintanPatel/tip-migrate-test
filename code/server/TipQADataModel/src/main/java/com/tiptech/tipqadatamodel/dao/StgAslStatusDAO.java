@@ -1,4 +1,4 @@
-// LINT_TAG 15BDFCBD52B76658CF139C88F5D62CD0BE45FA2F1BC61316BEA2BA4A4153B0DF
+// LINT_TAG 93DFCEB5466681E5DEFF156D656090C6C82B87869D8E2BDC08697FD413E0DE6D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -54,7 +54,6 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
         Criteria cr = session.createCriteria(StgAslStatus.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transactionType", "A"));
         return (List<StgAslStatus>) cr.list();
     }
 

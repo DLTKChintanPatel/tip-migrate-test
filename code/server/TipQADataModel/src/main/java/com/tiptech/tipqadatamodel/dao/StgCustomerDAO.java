@@ -1,4 +1,4 @@
-// LINT_TAG EEA3983E8EE826FA86AACBE03147FD34649D38FAF21ED880584C07F01CD873D2
+// LINT_TAG 6C34A44EB595DCC4F9B4D9F590DBF56DCC33F0A4E96C0A601F262025453B3E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,6 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -144,7 +143,6 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber(), logs);
             }
@@ -157,8 +155,9 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
@@ -226,7 +225,6 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber(), logs);
             }
@@ -239,8 +237,9 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }

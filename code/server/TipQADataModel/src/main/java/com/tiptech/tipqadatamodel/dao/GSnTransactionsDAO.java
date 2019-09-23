@@ -1,4 +1,4 @@
-// LINT_TAG 9234002196E8A372D0A567C4C392586F100E35DE9CC9639D1AEA06D3C306721F
+// LINT_TAG D6DF4CA70934AE330576FABB592623D815311FE4750DFBB359CBCBE30953FC1C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
@@ -39,8 +39,9 @@ public class GSnTransactionsDAO {
         return  gSnTransactions;
     }
 
-    public Boolean saveGSnTransaction(GSnTransactions gSnTransactions, Boolean isNewRecord, Session session) {
+    public Boolean saveGSnTransaction(GSnTransactions gSnTransactions, Boolean isNewRecord) {
         Boolean response = false;
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
@@ -53,7 +54,12 @@ public class GSnTransactionsDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG ECAF2ECA8EBC73DF38B0251CBD72B75F2A378202D5E546A29D1144812DC5938C
+// LINT_TAG 67F59AE923DD29CC92C1BDCD9A870F489278B3300EB25FD2D018810581AE7718
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("sourceLineId",1L);
             query.setLong("processFlag",1L);
             query.setLong("transactionMode",3L);
-            query.setLong("lastUpdatedBy",-1);
+            query.setLong("lastUpdatedBy",-1L);
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("createdBy",-1L);

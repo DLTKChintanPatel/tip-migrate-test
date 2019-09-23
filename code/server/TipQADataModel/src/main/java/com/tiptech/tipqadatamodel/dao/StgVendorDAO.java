@@ -1,4 +1,4 @@
-// LINT_TAG E31A80DA9AA7FE66B1A92936962B62A0285655FB42FD5668B84FACDF81964D54
+// LINT_TAG 61CA097D9BFF2805784436EA5F035800C768BB1E14E2954B1DD5B40491C6A0FA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -23,8 +23,11 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgVendorDAO")
+@Transactional
 public class StgVendorDAO {
     final static Logger logger = LogManager.getLogger(StgVendor.class);
     @Autowired
@@ -50,13 +53,13 @@ public class StgVendorDAO {
     public Boolean saveVendor(StgVendor stgVendor, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo,
                               List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
-        //Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validateVendor(stgVendor, logId, agentInfo, logs);
             if (stgVendor.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgVendor);
@@ -64,7 +67,7 @@ public class StgVendorDAO {
                 else{
                     session.update(stgVendor);
                 }
-          //      tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Vendor: " + stgVendor.getvNumber(),logs);
             }
@@ -74,9 +77,9 @@ public class StgVendorDAO {
             stgVendor.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Vendor: " + stgVendor.getvNumber() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();
@@ -127,13 +130,13 @@ public class StgVendorDAO {
 
     public Boolean saveVendorSites(StgVendorSites stgVendorSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validateVendorSites(stgVendorSites, logId, agentInfo, logs);
             if (stgVendorSites.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgVendorSites);
@@ -141,7 +144,7 @@ public class StgVendorDAO {
                 else{
                     session.update(stgVendorSites);
                 }
-//                tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: "
                                 + stgVendorSites.getSiteCode(),logs);
@@ -153,9 +156,9 @@ public class StgVendorDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " +
                             stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();

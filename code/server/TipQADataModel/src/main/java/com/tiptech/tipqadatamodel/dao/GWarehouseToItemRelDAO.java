@@ -1,4 +1,4 @@
-// LINT_TAG F19128DE4BC5BEC854A0DAAD5EDF7FA2DE34F755487B6458070FF55A4BAA872E
+// LINT_TAG 8138DF2824773A1F1F5A71CE4B7B11CB7D373F191145FC3D8437565B63FCA9CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
@@ -8,6 +8,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 
 import java.util.Objects;
+import org.hibernate.Transaction;
 
 
 @Repository(value = "GWarehouseToItemRelDAO")
@@ -19,6 +20,29 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
             warehouseToItemRel.setrStatus("A");
         }
         return saveOrUpdate(warehouseToItemRel);
+    }
+    public Boolean saveOrUpdateWarehouseItemRel(GWarehouseToItemRel warehouseToItemRel,boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = true;
+        Transaction tx = null ; 
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNewRecord){
+                warehouseToItemRel.setrStatus("A");
+            }
+            saveOrUpdate(warehouseToItemRel);
+            tx.commit();          
+        } catch (Exception e) {
+            isSuccess = false;
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally{
+            session.close();
+        }
+        return isSuccess ;
     }
 
     public GWarehouseToItemRel getWarehouseToItemRel(String businessUnit, String partNumber, String warehouse){

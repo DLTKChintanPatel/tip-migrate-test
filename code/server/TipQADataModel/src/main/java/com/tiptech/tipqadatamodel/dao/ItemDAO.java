@@ -1,4 +1,4 @@
-// LINT_TAG 488B5543D1B1C0474561ECA679841542DEDE0331AD4F800929A24E38629BFB6F
+// LINT_TAG 1D606BE4E4130BD72DF03B223B563F1FAED37AF9788B1DABB4359992EC9FFB25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -447,11 +447,13 @@ public class ItemDAO extends BaseDAO {
                 session.update(gItemMaster);
             }
             tx.commit();
-            session.close();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
     }
     

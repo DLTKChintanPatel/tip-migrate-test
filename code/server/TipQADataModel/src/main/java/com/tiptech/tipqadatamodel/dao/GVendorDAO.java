@@ -1,4 +1,4 @@
-// LINT_TAG FB8B4F9F3DC4B5B99D0C5504D961036FEBC525F19651A76FE4471630FED1A3C8
+// LINT_TAG ADC241190BD09CE769F7DF703B3BDA5E4CCE4E3B42766477B4E5F0662CF7CB69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -766,5 +766,25 @@ public class GVendorDAO {
         }
         return isSuccess;
     }
-
+    
+    public Boolean saveOrUpdateGVendor(GVendor gVendor)  {
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gVendor);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 }
