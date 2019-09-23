@@ -89,7 +89,6 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -144,7 +143,6 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber(), logs);
             }
@@ -157,8 +155,9 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
@@ -226,7 +225,6 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber(), logs);
             }
@@ -239,8 +237,9 @@ public class StgCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }

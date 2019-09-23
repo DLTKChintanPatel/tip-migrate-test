@@ -10,9 +10,11 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Repository(value = "GLotTransactionsDAO")
+@Transactional
 public class GLotTransactionsDAO {
 
     @Autowired
@@ -38,9 +40,10 @@ public class GLotTransactionsDAO {
         return  gLotTransactions;
     }
 
-    public Boolean saveGLotTransaction(GLotTransactions gLotTransactions, Boolean isNewRecord, Session session) {
+    public Boolean saveGLotTransaction(GLotTransactions gLotTransactions, Boolean isNewRecord) {
         Boolean response = false;
         Transaction tx = null;
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -52,7 +55,12 @@ public class GLotTransactionsDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }

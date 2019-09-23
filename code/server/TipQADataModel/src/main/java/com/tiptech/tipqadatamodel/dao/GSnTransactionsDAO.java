@@ -39,8 +39,9 @@ public class GSnTransactionsDAO {
         return  gSnTransactions;
     }
 
-    public Boolean saveGSnTransaction(GSnTransactions gSnTransactions, Boolean isNewRecord, Session session) {
+    public Boolean saveGSnTransaction(GSnTransactions gSnTransactions, Boolean isNewRecord) {
         Boolean response = false;
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
@@ -53,7 +54,12 @@ public class GSnTransactionsDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
