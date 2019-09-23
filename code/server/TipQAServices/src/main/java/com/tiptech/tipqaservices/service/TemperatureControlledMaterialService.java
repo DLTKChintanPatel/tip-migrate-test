@@ -1,4 +1,4 @@
-// LINT_TAG 403723C96E0E34E1689614643AC834367FAE465B1E8BFDAAE48C0AE44F0CE6C6
+// LINT_TAG 6E0846492A422774510FD786F579B61AACE5D8EFA073DDE29914676428F4AEA9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -53,6 +53,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import javax.servlet.ServletContext;
@@ -752,10 +753,13 @@ public class TemperatureControlledMaterialService {
                 label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
             }
         }
-        label.setPartNumber(bondingMaterialInfo.getPartNumber());
-        label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
+        label.setPartNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
+        label.setInventoryItemNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+        String dateOfInventory = "-";
+        if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
+            dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+        }
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         label.setRoomTemperatureExpirationDate("-");
@@ -765,18 +769,18 @@ public class TemperatureControlledMaterialService {
         }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
-        label.setContainer(bondingMaterialInfo.getContainer());
-        label.setDescription(bondingMaterialInfo.getPartDesc());
+        label.setContainer(StringHelper.isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
+        label.setDescription(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-        label.setPreReleaseNumber(bondingMaterialInfo.getPreReleaseNumber());
-        label.setReceiverDisposition(bondingMaterialInfo.getReceiverDisposition());
+        label.setPreReleaseNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
+        label.setReceiverDisposition(StringHelper.isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
         if(bondingMaterialInfo.getDateReceiverCompleted() != null){
             dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
         }
         label.setDateReceiverCompleted(dateReceiverComplete);
-        label.setInspectedBy(bondingMaterialInfo.getInspectedBy());
+        label.setInspectedBy(StringHelper.isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
         String inTransactionDate = "-";
         if(bondingMaterialInfo.getInDate() != null){
             inTransactionDate = df.format(bondingMaterialInfo.getInDate());
@@ -793,7 +797,7 @@ public class TemperatureControlledMaterialService {
             shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
-        label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
+        label.setCertificateNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getCertificateNumber()) ? "-" : bondingMaterialInfo.getCertificateNumber());
         Double minimumWarmUpMinutues = 0.0;
         if (bondingMaterialInfo.getMinimumWarmUpMinutes() != null) {
             minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();
