@@ -1,10 +1,10 @@
-// LINT_TAG 14D91840909A976061D34F10E7E4455DB05354CAAD0BD67A7BAC6C0B549E92B4
+// LINT_TAG 54A3A26ECE89944A55EBE44B88B0962A9DE1371B5A9D22706B9754D7CCF0F984
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
 import {
-    getGridInstance
+    getGridInstance, gridDoubleClick
 } from './../../grid/grid.controller';
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
@@ -57,6 +57,189 @@ class TcmTransactionOutController extends ComponentController {
         this.initAttachmentBars();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
+
+        this.tcmFilteredWorkOrderBomGridContainer = this.enums.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
+        this.tcmFilteredWorkOrderBomGridConfig = this.getTcmFilteredWorkOrderBomGridConfig(self);
+        this.currentSelectedTcmBomRecord = {};
+        this.tcmFilteredWorkOrderBomList = [];
+        this.tcmBomRecordAvailableQty = 0;
+
+        this.availableMaterialGridContainer = this.enums.AVAILABLE_MATERIAL_GRID_CONTAINER;
+        this.availableMaterialGridConfig = this.getAvailableMaterialGridConfig(self);
+        this.currentSelectedAvailableMaterialRecord = {};
+        this.availableMaterialList = [];
+        this.availableMaterialAvailableQty = 0;
+    }
+
+    showLocateMaterialModal() {
+        if (this.objectIsEmpty(this.currentRecord) || this.isNullOrEmpty(this.currentRecord.inventoryItemNumber)) {
+            this.showWarningMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER');
+        } else {
+            let params = {
+                "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
+                "businessUnit":        this.userData.businessUnit
+            };
+            return this.dataService.findInventoryItemNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                } else {
+                    if (data.data.inventoryList && data.data.inventoryList.length > 0) {
+                        this.getTcmFilteredWorkOrderBomList();
+                        angular.element("#tcmFilteredWorkOrderBomModal").modal("show");
+                    } else {
+                        this.showWarningMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER');
+                    }
+                }
+            });
+        }
+    }
+
+    hideLocateMaterialModal() {
+        angular.element("#tcmFilteredWorkOrderBomModal").modal("hide");
+    }
+
+    showAvailableMaterialModal() {
+        this.getAvailableMaterialList();
+        angular.element("#availableMaterialModal").modal("show");
+    }
+
+    hideAvailableMaterialModal() {
+        angular.element("#availableMaterialModal").modal("hide");
+    }
+
+    getTcmFilteredWorkOrderBomList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTcmFilteredWorkOrderBomList(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                if (data.data.tcmFilteredWorkOrderBomList) {
+                    if (data.data.tcmFilteredWorkOrderBomList.length > 0) {
+                        this.currentSelectedTcmBomRecord = {};
+                    } else {
+                        this.currentSelectedTcmBomRecord = data.data.tcmFilteredWorkOrderBomList[0];
+                    }
+                    this.tcmBomRecordAvailableQty = data.data.tcmFilteredWorkOrderBomList.reduce((total, elem) => total + elem.requiredQty, 0);
+                    this.tcmFilteredWorkOrderBomList = angular.copy(data.data.tcmFilteredWorkOrderBomList);
+                } else {
+                    this.tcmBomRecordAvailableQty = 0;
+                    this.tcmFilteredWorkOrderBomList = [];
+                }
+            }
+        });
+    }
+
+    getAvailableMaterialList() {
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "projectId":     this.currentSelectedTcmBomRecord.projectId,
+            'taskId':        this.currentSelectedTcmBomRecord.taskId,
+            'wareHouse':     this.currentSelectedTcmBomRecord.wareHouse,
+            'planningGroup': this.currentSelectedTcmBomRecord.planningGroup
+        };
+        this.dataService.getAvailableMaterialList(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                if (data.data.availableMaterialList) {
+                    if (data.data.availableMaterialList.length > 0) {
+                        this.currentSelectedAvailableMaterialRecord = {};
+                    } else {
+                        this.currentSelectedAvailableMaterialRecord = data.data.availableMaterialList[0];
+                    }
+                    this.availableMaterialAvailableQty = data.data.availableMaterialList.reduce((total, elem) => total + Number(elem.transactionQty), 0);
+                    this.availableMaterialList = angular.copy(data.data.availableMaterialList);
+                } else {
+                    this.availableMaterialAvailableQty = 0;
+                    this.availableMaterialList = [];
+                }
+            }
+        });
+    }
+
+    getTcmFilteredWorkOrderBomGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.tcmTransactionOutService.getTcmFilteredWorkOrderBomGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 400;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let grid = getGridInstance(this.tcmFilteredWorkOrderBomGridContainer);
+            self.tcmFilteredWorkOrderBomList = grid.getDataSource().items();
+            if (!self.tcmFilteredWorkOrderBomList) {
+                self.tcmFilteredWorkOrderBomList = [];
+            }
+            if (this.objectIsEmpty(this.currentSelectedTcmBomRecord)) {
+                grid.selectRowsByIndexes(0);
+                this.currentSelectedTcmBomRecord = self.tcmFilteredWorkOrderBomList[0];
+                if (!this.currentSelectedTcmBomRecord) {
+                    this.currentSelectedTcmBomRecord = {};
+                }
+            } else {
+                grid.selectRows([ this.currentSelectedTcmBomRecord ]);
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            let currentSelectedTcmBomIndex = self.tcmFilteredWorkOrderBomList.indexOf(e.selectedRowsData[0]);
+            self.currentSelectedTcmBomRecord = self.tcmFilteredWorkOrderBomList[currentSelectedTcmBomIndex];
+        };
+
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                this.showAvailableMaterialModal();
+            } else {
+                let currentSelectedTcmBomIndex = self.tcmFilteredWorkOrderBomList.indexOf(e.data);
+                self.currentSelectedTcmBomRecord = self.tcmFilteredWorkOrderBomList[currentSelectedTcmBomIndex];
+            }
+        };
+
+        return gridConfig;
+    }
+
+    getAvailableMaterialGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.tcmTransactionOutService.getAvailableMaterialGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 400;
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            let grid = getGridInstance(this.availableMaterialGridContainer);
+            self.availableMaterialList = grid.getDataSource().items();
+            if (!self.availableMaterialList) {
+                self.availableMaterialList = [];
+            }
+            if (this.objectIsEmpty(this.currentSelectedAvailableMaterialRecord)) {
+                grid.selectRowsByIndexes(0);
+                this.currentSelectedAvailableMaterialRecord = self.availableMaterialList[0];
+                if (!this.currentSelectedAvailableMaterialRecord) {
+                    this.currentSelectedAvailableMaterialRecord = {};
+                }
+            } else {
+                grid.selectRows([ this.currentSelectedAvailableMaterialRecord ]);
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            let currentSelectedAvailableMaterialIndex = self.availableMaterialList.indexOf(e.selectedRowsData[0]);
+            self.currentSelectedAvailableMaterialRecord = self.availableMaterialList[currentSelectedAvailableMaterialIndex];
+        };
+
+        return gridConfig;
     }
 
     initAttachmentBars() {

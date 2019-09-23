@@ -1,4 +1,4 @@
-// LINT_TAG 264FA4277ED22BA3AA7FD70C56F2E644419D836D071E63E99EA78C3B958D3972
+// LINT_TAG EC884927417A21BF39F7C7354472D8772749B853EA98841F83B35F5C334F4888
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7753,6 +7753,14 @@ class DataService {
 
     getInvAndInInventoryStatuses(params) {
         return this.doPut("tcm/getInvAndInInventoryStatuses", params);
+    }
+
+    getTcmFilteredWorkOrderBomList(params) {
+        return this.doPut("tcm/getTcmFilteredWorkOrderBomList", params);
+    }
+
+    getAvailableMaterialList(params) {
+        return this.doPut("tcm/getAvailableMaterialList", params);
     }
 
     getAssociatedInventories(params) {

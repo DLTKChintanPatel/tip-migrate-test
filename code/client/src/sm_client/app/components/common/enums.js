@@ -1,4 +1,4 @@
-// LINT_TAG 46E5958249BC54FEA38CE2418A6839598ABC77459CBEFDB961A4D0A1E53FE67A
+// LINT_TAG 1462F0B29BFE6C33ED3087ED41DA771B89B7E8FAC366AE624CF759F32DF496CE
 'use strict';
 
 class Enums {
@@ -1199,6 +1199,10 @@ class Enums {
 
         //Interface Configuration Maintenance container
         this.GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer';
+
+        // TCM Filtered Work Order Grid Container
+        this.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER = "tcmFilteredWordOrderBomGridContainer";
+        this.AVAILABLE_MATERIAL_GRID_CONTAINER = "availableMaterialGridContainer";
     }
 }
 
