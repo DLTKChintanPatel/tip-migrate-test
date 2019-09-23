@@ -1,4 +1,4 @@
-// LINT_TAG 253BFE9BBD81C77D3D0688025F85E8BCE9123D74A95933585566A7A086665B60
+// LINT_TAG 53405E9F042D4762A3645B78DCA13A665E56D9E2CF0FC1EE610540E85EB1DBDB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,6 +11,7 @@ class RouteCodeFindFormController {
         this.name = 'routeCodeFindForm';
         this.dataService = dataService;
         this.routeCodeListGridContainer = 'routeCodeListGridContainer';
+        this.routeCodeStepListGridContainer = 'routeCodeStepListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.$state = $state;
@@ -21,7 +22,10 @@ class RouteCodeFindFormController {
     initialize() {
         this.routeCodeListGridConfig = this.getRouteCodeListGridConfig();
         this.routeCodeListGridData = [];
+        this.routeCodeStepListGridConfig = this.getRouteCodeStepListGridConfig();
+        this.routeCodeStepListGridData = [];
         this.findForm = {};
+        this.routeCodeRowData = {};
     }
 
     isNullOrEmpty(field) {
@@ -66,6 +70,42 @@ class RouteCodeFindFormController {
         });
     }
 
+    prevRecord() {
+        this.navigateNcRecord(-1);
+    }
+
+    nextRecord() {
+        this.navigateNcRecord(1);
+    }
+
+    firstRecord() {
+        this.navigateNcRecord(0);
+    }
+
+    lastRecord() {
+        this.navigateNcRecord(this.routeCodeListGridData.length);
+    }
+
+    navigateNcRecord(indexMove) {
+        if (this.routeCodeListGridData) {
+            if (indexMove == 0) {
+                this.selectNcGridRow(0);
+            } else if (indexMove >= this.routeCodeListGridData.length - 1) {
+                this.selectNcGridRow(this.routeCodeListGridData.length - 1);
+            } else {
+                this.selectNcGridRow(this.routeCodeListGridData.indexOf(this.routeCodeRowData) + indexMove);
+            }
+        }
+    }
+
+    selectNcGridRow(index) {
+        if (index > -1) {
+            this.routeCodeRowData = this.routeCodeListGridData[index];
+            this.changeSelectedRow();
+            this.loadRouteCodeStepOperations();
+        }
+    }
+
     getRouteCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getRouteCodeListGridColumns(this.vari[0]);
@@ -85,17 +125,46 @@ class RouteCodeFindFormController {
                 getGridInstance(this.routeCodeListGridContainer).option('selection.mode', 'single');
             }
             var dataGrid = getGridInstance(this.routeCodeListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
+            // var keys = dataGrid.getSelectedRowKeys();
+            // if (keys.length == 0) {
+            //     e.component.selectRowsByIndexes(0);
+            //     this.routeCodeRowData = e.component.getSelectedRowsData(0)[0];
+            // }
+
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && this.routeCodeRowData == null) {
                 e.component.selectRowsByIndexes(0);
                 this.routeCodeRowData = e.component.getSelectedRowsData(0)[0];
+                this.loadRouteCodeStepOperations();
+            } else if (this.routeCodeRowData) {
+                this.changeSelectedRow();
             }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.routeCodeRowData = e.data;
+            this.loadRouteCodeStepOperations();
         };
         return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.routeCodeListGridContainer);
+        if ( dataGrid ) {
+            dataGrid.selectRows(this.routeCodeRowData, false);
+            this.scrollToSelectedListRow(dataGrid, this.routeCodeListGridData.indexOf(this.routeCodeRowData));
+        }
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     getRouteCodeListGridColumns(lang) {
@@ -164,6 +233,126 @@ class RouteCodeFindFormController {
                 "alignment": 'center',
                 "dataField": 'planRevision',
                 "caption":   lang.PLAN_REVISION,
+            },
+           
+        ]
+
+        return this.columns;
+    }
+
+    loadRouteCodeStepOperations() {
+        if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
+            let params = {
+                "routeCode":         this.routeCodeRowData.routeCode,
+                "routeRev":          this.routeCodeRowData.routeRev,
+                "routeNumber":       this.routeCodeRowData.routeNumber,
+                "routingSequenceId": this.routeCodeRowData.routingSequenceId,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    } else if (data.routeOperationStepList) {
+                        this.routeCodeStepListGridData = data.routeOperationStepList || [];
+                    }
+                });
+        }
+    }
+
+    routeCodeStepTabClick() {
+        getGridInstance(this.routeCodeStepListGridContainer).refresh();
+    }
+
+    getRouteCodeStepListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getRouteCodeStepListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.routeCodeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        return gridConfig;
+    }
+
+    getRouteCodeStepListGridColumns(lang) {
+        this.columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.ROUTING_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTING_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   lang.ALTERNATE_OPERATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'fromHost',
+                "caption":            lang.FROM_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTING_SEQUENCE_ID,
             },
 
         ];

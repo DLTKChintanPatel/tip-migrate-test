@@ -1,4 +1,4 @@
-// LINT_TAG 9BA8F47506DA5135A81470756B45409882763B3375719D9AB0069B7911EE3ACB
+// LINT_TAG 5B7B3E1BFDB9F933095E0EB818C8B72408B78AE0112B82686D6DEC684341B836
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -172,19 +172,15 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     }
 
     convertFile(file) {
-        var reader = new FileReader();
-        var self = this;
+        let reader = new FileReader();
+        let self = this;
         reader.onload = (function(evt) {
-            var binary = '';
-            var bytes = new Uint8Array(evt.target.result);
-            var len = bytes.byteLength;
-            for (var i = 0; i < len; i++) {
-                binary += String.fromCharCode( bytes[ i ] );
-            }
-
-            self.buHeaderImage = window.btoa( binary );
-            self.domain.currentBuRecord.reportHeaderImage = window.btoa( binary );
+            self.buHeaderImage = window.btoa( evt.target.result );
+            self.domain.currentBuRecord.reportHeaderImage = self.buHeaderImage;
             self.dataModified();
+            self.timeout( () => {
+                // just a sync
+            }, 0);
         });
 
         let filenameSplit = file.name.split(".");
@@ -194,7 +190,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             angular.element('#warningMess').modal('show');
         } else {
             this.domain.currentBuRecord.reportImageFilename = file.name;
-            reader.readAsArrayBuffer(file);
+            reader.readAsBinaryString(file);
         }
     }
 }

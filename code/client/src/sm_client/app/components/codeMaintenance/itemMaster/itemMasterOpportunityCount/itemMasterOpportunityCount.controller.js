@@ -1,4 +1,4 @@
-// LINT_TAG 8ADC2978761EA1B8FDE835D941E233FED4FF293712803F315B2562AB260EBB80
+// LINT_TAG F5D9CF124D26F86D33B61B27E33EFFB182131C8239E2E1B6B11F697B26E0FD78
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -10,8 +10,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class ItemMasterOpportunityCount extends ItemMasterController {
-    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, $compile ) {
-        super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService ) {
+        super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -20,11 +20,9 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
         this.$compile = $compile;
         var self = this;
-
-
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "itemMasterOpportunityCount tip:logout" );
@@ -59,11 +57,10 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             self.loadDataOnScreen();
         } );
 
-        this.opportunityCountListGridContainer = this.enums.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER
-        this.opportunityCountListGenericName = this.enums.OPPORTUNITY_COUNT_LIST_GENERIC_NAME
-        this.opportunityCountList = []
+        this.opportunityCountListGridContainer = this.enums.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER;
+        this.opportunityCountListGenericName = this.enums.OPPORTUNITY_COUNT_LIST_GENERIC_NAME;
+        this.opportunityCountList = [];
         this.newRecIndex = 0;
-
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -81,8 +78,6 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         $( '#warningMess' ).on( 'hidden.bs.modal', function () {
             self.focusCell(self.focusId);
         } );
-
-
     }
 
     loadDataOnScreen () {
@@ -107,32 +102,30 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if ( this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
-            if(this.itemmasterdomain.accessType != "E"){
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
+            this.itemmasterdomain.deleteDisable = true;
+            if (this.itemmasterdomain.accessType != "E") {
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
             }
             this.gridCanEdit = false;
-        }
-        else if(this.itemmasterdomain.modifiedItemMasterRecord){
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
+        } else if (this.itemmasterdomain.modifiedItemMasterRecord) {
+            this.itemmasterdomain.createNewDisable = true;
+            this.itemmasterdomain.deleteDisable = true;
             this.gridCanEdit = false;
         }
     }
 
-    loadOpportunityCountData(){
-        let params ={
-            businessUnit: this.itemMasterRecord.businessUnit,
-            partNumber: this.itemMasterRecord.partNumber
-        }
+    loadOpportunityCountData() {
+        let params = {
+            "businessUnit": this.itemMasterRecord.businessUnit,
+            "partNumber":   this.itemMasterRecord.partNumber
+        };
         this.itemMasterOpportunityCountService.getOpportunityCountDataForItemMaster(params).then( data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                angular.element("#opportunityCountListWarningModal").modal("show")
-            }
-            else{
-                this.opportunityCountList = data.pnToOperationList? data.pnToOperationList : [];
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#opportunityCountListWarningModal").modal("show");
+            } else {
+                this.opportunityCountList = data.pnToOperationList ? data.pnToOperationList : [];
                 this.orignalGridData = angular.copy(this.opportunityCountList);
             }
         });
@@ -155,10 +148,10 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
+            "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -166,7 +159,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.firstLoad = false;
             var dataGrid = getGridInstance( self.opportunityCountListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
@@ -177,7 +170,6 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             } else {
                 e.component.selectRowsByIndexes(this.newRecIndex);
             }
-        
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -186,7 +178,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'processCode'){
+                if (col.dataField === 'processCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.processCode) {
                             container.append(`${options.data.processCode} `);
@@ -198,7 +190,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         }
                     };
                 }
-                if(col.dataField === 'operationCode'){
+                if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.operationCode) {
                             container.append(`${options.data.operationCode} `);
@@ -210,7 +202,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         }
                     };
                 }
-                if(col.dataField === 'emailTo'){
+                if (col.dataField === 'emailTo') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.emailTo) {
                             container.append(`${options.data.emailTo} `);
@@ -247,37 +239,37 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'operationCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 15;
-                    self.columnValueChanged(e, "operationCode");
-                }
-                if ( e.dataField == 'processCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 20;
-                    self.columnValueChanged(e, "processCode");
-                }
-                if ( e.dataField == 'opportunityCount' ) {
-                    self.columnValueChanged(e, "opportunityCount");
-                }
-                if ( e.dataField == 'applyToDpm' ) {
-                    self.columnValueChanged(e, "applyToDpm");
-                }
-                if ( e.dataField == 'processDefault' ) {
-                    self.columnValueChanged(e, "processDefault");
-                }
-                if ( e.dataField == 'groupSize' ) {
-                    self.columnValueChanged(e, "groupSize");
-                }
-                if ( e.dataField == 'calcFrequency' ) {
-                    self.columnValueChanged(e, "calcFrequency");
-                }
-                if ( e.dataField == 'cpv' ) {
-                    self.columnValueChanged(e, "cpv");
-                }
-                if ( e.dataField == 'emailTo' ) {
-                    self.columnValueChanged(e, "emailTo");
-                }
+            if ( e.dataField == 'operationCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 15;
+                self.columnValueChanged(e, "operationCode");
+            }
+            if ( e.dataField == 'processCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 20;
+                self.columnValueChanged(e, "processCode");
+            }
+            if ( e.dataField == 'opportunityCount' ) {
+                self.columnValueChanged(e, "opportunityCount");
+            }
+            if ( e.dataField == 'applyToDpm' ) {
+                self.columnValueChanged(e, "applyToDpm");
+            }
+            if ( e.dataField == 'processDefault' ) {
+                self.columnValueChanged(e, "processDefault");
+            }
+            if ( e.dataField == 'groupSize' ) {
+                self.columnValueChanged(e, "groupSize");
+            }
+            if ( e.dataField == 'calcFrequency' ) {
+                self.columnValueChanged(e, "calcFrequency");
+            }
+            if ( e.dataField == 'cpv' ) {
+                self.columnValueChanged(e, "cpv");
+            }
+            if ( e.dataField == 'emailTo' ) {
+                self.columnValueChanged(e, "emailTo");
+            }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -306,17 +298,15 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isDataModified == false) {
-                let data = e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.opportunityCountList.indexOf(data);
-                }
-                else{
-                    self.selectedRelationIndex = self.opportunityCountList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.opportunityCountList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -371,16 +361,16 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         //         e.component.columnOption( "processCode", "allowEditing", true );
         //         e.component.columnOption( "operationCode", "allowEditing", true );
         //     }
-            
+
         // };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.opportunityCountListGridContainer, self.opportunityCountListGenericName );
@@ -392,95 +382,95 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         return gridConfig;
     }
 
-    getOpportunityCountListGridColumns(lang){
+    getOpportunityCountListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'operationCode',
+                "alignment":    'center',
+                "dataField":    'operationCode',
                 "allowEditing": false,
-                caption: lang.OPERATION_CODE
+                "caption":      lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'processCode',
+                "alignment":    'center',
+                "dataField":    'processCode',
                 "allowEditing": false,
-                caption: lang.PROCESS_CODE
+                "caption":      lang.PROCESS_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'opportunityCount',
+                "alignment":    'center',
+                "dataField":    'opportunityCount',
                 "allowEditing": true,
-                caption: lang.OPPORTUNITY_COUNT,
-                dataType: 'number',
+                "caption":      lang.OPPORTUNITY_COUNT,
+                "dataType":     'number',
             },
             {
-                alignment: 'center',
-                dataField: 'applyToDpm',
+                "alignment":    'center',
+                "dataField":    'applyToDpm',
                 "allowEditing": true,
-                caption: lang.USE_FOR_DPM_OPERATION_CALCULATION,
-                width: 190
+                "caption":      lang.USE_FOR_DPM_OPERATION_CALCULATION,
+                "width":        190
             },
             {
-                alignment: 'center',
-                dataField: 'processDefault',
+                "alignment":    'center',
+                "dataField":    'processDefault',
                 "allowEditing": true,
-                caption: lang.AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION,
-                width: 220
+                "caption":      lang.AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION,
+                "width":        220
             },
             {
-                alignment: 'center',
-                dataField: 'groupSize',
+                "alignment":    'center',
+                "dataField":    'groupSize',
                 "allowEditing": true,
-                caption: lang.CALCULATION_GROUP_SIZE,
-                dataType: 'number',
-            },
-            {            
-                alignment: 'center',
-                dataField: 'calcFrequency',
-                "allowEditing": true,
-                caption: lang.CALCULATION_FREQUENCY,
-                dataType: 'number',
+                "caption":      lang.CALCULATION_GROUP_SIZE,
+                "dataType":     'number',
             },
             {
-                alignment: 'center',
-                dataField: 'cpv',
+                "alignment":    'center',
+                "dataField":    'calcFrequency',
                 "allowEditing": true,
-                caption: lang.CONTROL_POINT_VALUE,
-                dataType: 'number',
+                "caption":      lang.CALCULATION_FREQUENCY,
+                "dataType":     'number',
             },
             {
-                alignment: 'center',
-                dataField: 'emailTo',
+                "alignment":    'center',
+                "dataField":    'cpv',
                 "allowEditing": true,
-                caption: lang.NOTIFICATION
+                "caption":      lang.CONTROL_POINT_VALUE,
+                "dataType":     'number',
             },
             {
-                alignment: 'center',
-                dataField: 'lastCalcDate',
+                "alignment":    'center',
+                "dataField":    'emailTo',
+                "allowEditing": true,
+                "caption":      lang.NOTIFICATION
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastCalcDate',
                 "allowEditing": false,
-                caption: lang.LAST_CALCULATION,
-                cssClass: 'readonly'
+                "caption":      lang.LAST_CALCULATION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
+                "alignment":    'center',
+                "dataField":    'loginid',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly'
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: "date",
-                cssClass: 'readonly'
+                "caption":      lang.DATE_REVISED,
+                "dataType":     "date",
+                "cssClass":     'readonly'
             },
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -496,38 +486,35 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         }
     }
 
-
-
-    cancelChange(){
+    cancelChange() {
         this.opportunityCountList = angular.copy(this.orignalGridData);
         getGridInstance(this.opportunityCountListGridContainer).refresh();
         this.isDataModified = false;
     }
 
-    addRow(){
-        let row ={            
-            "GPnToOperationPk":     0,
-            "processCode":          "",
-            "operationCode":        "",
-            "partNumber":           this.itemMasterRecord.partNumber,
-            "opportunityCount":     null,
-            "businessUnit":         this.itemMasterRecord.businessUnit,
-            "loginid":              this.userData.loginId,
-            "groupSize":            null,
-            "emailTo":              "",
-            "cpv":                  null,
-            "calcFrequency":        null,
-            "processDefault":       "F",
-            "applyToDpm":           "F",
-            "isNew":                true
-        }
+    addRow() {
+        let row = {
+            "GPnToOperationPk": 0,
+            "processCode":      "",
+            "operationCode":    "",
+            "partNumber":       this.itemMasterRecord.partNumber,
+            "opportunityCount": null,
+            "businessUnit":     this.itemMasterRecord.businessUnit,
+            "loginid":          this.userData.loginId,
+            "groupSize":        null,
+            "emailTo":          "",
+            "cpv":              null,
+            "calcFrequency":    null,
+            "processDefault":   "F",
+            "applyToDpm":       "F",
+            "isNew":            true
+        };
         this.opportunityCountList.push(row);
         this.selectedRelationIndex = this.opportunityCountList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.opportunityCountListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChanged();
-
     }
 
     deleteData () {
@@ -546,19 +533,19 @@ class ItemMasterOpportunityCount extends ItemMasterController {
 
     saveData () {
         let error = false;
-        for(let i = 0;i<this.opportunityCountList.length;i++){
-            if(!this.opportunityCountList[i].operationCode){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION
+        for (let i = 0;i < this.opportunityCountList.length;i++) {
+            if (!this.opportunityCountList[i].operationCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                 angular.element( "#warningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<this.opportunityCountList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && this.opportunityCountList[i].isNew && !error;j++){
-                    if( this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode){
-                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST
+        if (!error) {
+            for (let i = 0;i < this.opportunityCountList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error;j++) {
+                    if ( this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode) {
+                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
                         angular.element( "#warningMess" ).modal( "show" );
                         error = true;
                         break;
@@ -566,11 +553,11 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                 }
             }
         }
-        if(!error){
+        if (!error) {
             let params = {
-                gPnToOperationList: this.opportunityCountList,
-                businessUnit: this.itemMasterRecord.businessUnit,
-                partNumber: this.itemMasterRecord.partNumber
+                "gPnToOperationList": this.opportunityCountList,
+                "businessUnit":       this.itemMasterRecord.businessUnit,
+                "partNumber":         this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -586,8 +573,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                     } else if ( data.message == "INVALID_LOGINID" ) {
                         this.focusId = 'emailTo';
                         this.warningMessage = this.vari[0].INVALID_LOGINID;
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element( "#warningMess" ).modal( "show" );
@@ -613,10 +599,10 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     deleteRow ( row, defer, e) {
         if ( row ) {
             let params = {
-                "partNumber":           this.itemMasterRecord.partNumber,
-                "operationCode":        row.operationCode,
-                "processCode":          row.processCode,
-                "businessUnit":         row.businessUnit,
+                "partNumber":    this.itemMasterRecord.partNumber,
+                "operationCode": row.operationCode,
+                "processCode":   row.processCode,
+                "businessUnit":  row.businessUnit,
             };
             this.itemMasterOpportunityCountService.deleteOpportunityCount( params ).then( data =>{
                 if ( data.message ) {
@@ -639,50 +625,50 @@ class ItemMasterOpportunityCount extends ItemMasterController {
     openGridProcessCodeFindForm(index) {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        if(this.gridDataKey.isNew){
+        if (this.gridDataKey.isNew) {
             angular.element('#processCodeQuery').modal('show');
-            openProcessCodeFindForm(this);  
+            openProcessCodeFindForm(this);
         }
     }
 
     processCodeFindFormGridClickOK(data) {
         angular.element('#processCodeQuery').modal('hide');
-        if(data && data[0].processCode){
+        if (data && data[0].processCode) {
             this.gridDataKey.processCode = data[0].processCode;
-            this.dataChanged()
+            this.dataChanged();
         }
     }
 
     openGridOperationCodeFindForm(index) {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        if(this.gridDataKey.isNew){
-            let params = {}
-            params.appliesTo = ["APPLIES_TO_NC"]
+        if (this.gridDataKey.isNew) {
+            let params = {};
+            params.appliesTo = [ "APPLIES_TO_NC" ];
             openOperationFindForm(this, params);
         }
     }
 
     selectOperationFind(data) {
-        if(data && data[0] && data[0].operationCode){
+        if (data && data[0] && data[0].operationCode) {
             this.gridDataKey.operationCode = data[0].operationCode;
-            this.dataChanged()
+            this.dataChanged();
         }
     }
 
-    openLoginIdForm(index){
+    openLoginIdForm(index) {
         let datagrid = getGridInstance(this.opportunityCountListGridContainer);
         this.gridDataKey = datagrid.getKeyByRowIndex(index);
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(data){
+    loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if(data && data[0].loginId){
+        if (data && data[0].loginId) {
             this.gridDataKey.emailTo = data[0].loginId;
             this.gridDataKey.isModified = true;
-            this.dataChanged()
+            this.dataChanged();
         }
     }
 
@@ -717,12 +703,12 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
-
 }
 
 export default ItemMasterOpportunityCount;

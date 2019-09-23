@@ -220,7 +220,7 @@ class TmPersonnelMasterController extends ComponentController {
     setRecord(record) {
         record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        record.dateModified = this.frmtDateToDate( record.dateModified );
+        // record.dateModified = this.frmtDateToDate( record.dateModified );
         this.domain.currentSelectedRecord = record;
         this.segmentScope.$broadcast('RECORD_CHANGED');
     }

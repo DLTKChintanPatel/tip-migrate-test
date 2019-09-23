@@ -1,11 +1,11 @@
-// LINT_TAG 72BF8BA5216E937BC6E329D051225A9A66E8C3CDBC1857F13D97643D5CD6F91D
+// LINT_TAG 6C107F63DA42F643A762B3307E06AF369BC7476505933F68BEDA35A9986CD0D5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class ReceivingInspectionController extends ComponentController {
-    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true) {
         super(name, dataService, $state, $q, $scope, receivingInspectionDomain);
         this.domain = receivingInspectionDomain;
         this.Scope = $scope.vm;
@@ -44,7 +44,9 @@ class ReceivingInspectionController extends ComponentController {
         }
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
-            this.riSetupData();
+            if (loadRiSetupData) {
+                this.riSetupData();
+            }
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 46D4428C66918E682FE1A6AE913FC0CA9683A6E9CB011FA8774909F6548DAAA0
+// LINT_TAG B4DFB7BD9AA252318444A235853E34A56C95C3739007114E7BE02ED847A700A0
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -63,7 +63,7 @@ class RIInventoryMasterController extends ReceivingInspectionController {
 
     clickOK() {
         let dataGrid = getGridInstance(this.riInventoryListGridContainer);
-        this.parentscope[this.okfunction](dataGrid.getSelectedRowsData());
+        this.parentscope.riInventoryMasterClickOk(dataGrid.getSelectedRowsData());
     }
 
     clickCancel() {

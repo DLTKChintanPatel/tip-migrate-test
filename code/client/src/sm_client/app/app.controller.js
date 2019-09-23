@@ -1,4 +1,4 @@
-// LINT_TAG 7CF20E65A55CEDADCD03AA9521B7D3ED81936CC44D22DDF2FA9055755E7B7F83
+// LINT_TAG 4E2386BAE4AD9BBCD900153AEE9D485305A857D16A6B2839BDD7CD06BFD714E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1565,6 +1565,7 @@ class AppController extends ComponentController {
 
     updateOpenItems(clickedItem) {
         console.log('Clicked on ' + clickedItem.url);
+        this.dataService.initStartMs();
         let recentlyUsed = {
             "id":         clickedItem.url, //Unchangeable
             "url":        clickedItem.url, //It changes when we go to different tab in same screen
@@ -1729,12 +1730,12 @@ class AppController extends ComponentController {
                                         "url":        "app.workinstruction.workinstructionquery",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 ? this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType : "N"
                                     },
-                                    /*{
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.MASS_DATA_ENTRY,
                                         "url":        "app.traceconfigmassdataentry",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
-                                    }*/
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
+                                    }
                                 ]
                             }
                         ]
@@ -1827,10 +1828,10 @@ class AppController extends ComponentController {
 
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEtsWOPriority834'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmGWorkOrders822'),
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
-                                        "accessType": this.userData.menuAccessMap.SFEtsWOPriority834 ? this.userData.menuAccessMap.SFEtsWOPriority834.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SFEfrmGWorkOrders822 ? this.userData.menuAccessMap.SFEfrmGWorkOrders822.accessType : "N"
                                     }
                                 ]
                             }
@@ -1870,10 +1871,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.TRACEABLE_CONFIGURATION,
                                         "url":        "app.traceableconfiguration.tclist",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5'),
@@ -1882,10 +1883,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM20 ? this.userData.menuAccessMap.SNfrmSnBOM20.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM5 ? this.userData.menuAccessMap.SNfrmSnBOM5.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5'),
@@ -1906,10 +1907,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SNfrmSNInternal5 ? this.userData.menuAccessMap.SNfrmSNInternal5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration20'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
                                         "name":       lang.MASS_DATA_ENTRY,
                                         "url":        "app.traceconfigmassdataentry",
-                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration20 ? this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType : "N",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     }
                                 ]
                             }
@@ -2121,10 +2122,10 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
                                 "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
                                 "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
+                                "accessType": this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmProjectToProgram70'),
@@ -2659,7 +2660,7 @@ class AppController extends ComponentController {
                                 "li":   [
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMJobCode575'),
-                                        "name":       lang.JOB_TYPE,
+                                        "name":       lang.JOB_CODE,
                                         "url":        "app.trainingmanagement.tmjobtype.tmjobtypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
                                     },
@@ -2797,7 +2798,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.SRfrmSrPCodeStatus467 ? this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType : "N"
                                     },
                                     {
-                                        "isVisible": true, //(!this.userData.restrictSupplier), //TODO: need to update
+                                        "isVisible": this.userCanViewPage('SRfrmQualitativeIndicator467'),
                                         "name":      lang.QUALITATIVE_INDICATOR,
                                         "url":       "app.codemaintenance.qualitativeindicator.qualitativeindicatorquery",
                                     },
@@ -2810,7 +2811,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmSrStatus467'),
                                         "name":       lang.SM_SUPPLIER_STATUS,
-                                        "url":        "app.codemaintenance.supplierstatus",
+                                        "url":        "app.codemaintenance.supplierstatus.supplierstatusquery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrStatus467 ? this.userData.menuAccessMap.SRfrmSrStatus467.accessType : "N"
                                     },
                                     {
@@ -3465,8 +3466,8 @@ class AppController extends ComponentController {
                                 "li": [ {
                                     "name":       lang.CLONE_DATA,
                                     "url":        "app.accesscontrol.clonedata.exportdata",
-                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T", //TODO - Need to create menu item access
-                                    "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
+                                    "isVisible":  this.userCanViewPage('ACfrmCloneData326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmCloneData326 ? this.userData.menuAccessMap.ACfrmCloneData326.accessType : "N"
                                 }, {
                                     "name":       lang.RECORD_LOCK,
                                     "url":        "app.codemaintenance.recordlock.recordlockquery",
@@ -3544,7 +3545,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMJobCode575'),
-                                        "name":       lang.JOB_TYPE,
+                                        "name":       lang.JOB_CODE,
                                         "url":        "app.trainingmanagement.tmjobtype.tmjobtypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMJobCode575 ? this.userData.menuAccessMap.TMfrmTMJobCode575.accessType : "N"
                                     },
@@ -3773,13 +3774,7 @@ class AppController extends ComponentController {
                                         "name":       lang.AUDIT_MANAGEMENT,
                                         "url":        "app.auditprocess.auditlist",
                                         "accessType": (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
-                                    },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
-                                    //     "name":       lang.AUDIT_SCHEDULING,
-                                    //     "url":        "app.auditscheduling.auditschedulinglist",
-                                    //     "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
-                                    // }
+                                    }
                                 ]
                             }
                         ]
@@ -4002,10 +3997,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmLocation953 ? this.userData.menuAccessMap.MDfrmLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SPCfrmSpcMachine454'),
+                                        "isVisible":  this.userCanViewPage('MDfrmMachineCode953'),
                                         "name":       lang.MACHINE_CODE,
                                         "url":        "app.codemaintenance.machinecode.machinecodequery",
-                                        "accessType": this.userData.menuAccessMap.SPCfrmSpcMachine454 ? this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmMachineCode953 ? this.userData.menuAccessMap.MDfrmMachineCode953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmPartCriticalityCode953'),
@@ -4081,16 +4076,16 @@ class AppController extends ComponentController {
                                         "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('CHfrmGProductGroup509'),
+                                        "isVisible":  this.userCanViewPage('MDfrmProductGroup953'),
                                         "name":       lang.PRODUCT_GROUP,
                                         "url":        "app.codemaintenance.productgroup.productgroupquery",
-                                        "accessType": this.userData.menuAccessMap.CHfrmGProductGroup509 ? this.userData.menuAccessMap.CHfrmGProductGroup509.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProductGroup953 ? this.userData.menuAccessMap.MDfrmProductGroup953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('CHfrmGProductSubGroup509'),
+                                        "isVisible":  this.userCanViewPage('MDfrmProductSubGroup953'),
                                         "name":       lang.PRODUCT_SUBGROUP,
                                         "url":        "app.codemaintenance.productsubgroup.productsubgroupquery",
-                                        "accessType": this.userData.menuAccessMap.CHfrmGProductSubGroup509 ? this.userData.menuAccessMap.CHfrmGProductSubGroup509.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProductSubGroup953 ? this.userData.menuAccessMap.MDfrmProductSubGroup953.accessType : "N"
                                     }
                                 ]
                             }
@@ -4102,64 +4097,64 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmContractToLocation199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmContractToLocation953'),
                                         "name":       lang.CONTRACT_TO_LOCATION_REL,
                                         "url":        "app.contracttolocationrelation.contracttolocationrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmContractToLocation199 ? this.userData.menuAccessMap.NCfrmContractToLocation199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmContractToLocation953 ? this.userData.menuAccessMap.MDfrmContractToLocation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmContractToProgram199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmContractToProgram953'),
                                         "name":       lang.CONTRACT_TO_PROGRAM_REL,
                                         "url":        "app.contracttoprogramrelation.contracttoprogramrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmContractToProgram199 ? this.userData.menuAccessMap.NCfrmContractToProgram199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmContractToProgram953 ? this.userData.menuAccessMap.MDfrmContractToProgram953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGAgeHours199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmDayOfWeek953'),
                                         "name":       lang.DAY_OF_WEEK,
                                         "url":        "app.dayofweek",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGAgeHours199 ? this.userData.menuAccessMap.NCfrmGAgeHours199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmDayOfWeek953 ? this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGDefectLocToDefect199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmDefectLocToDefect953'),
                                         "name":       lang.DEFECT_LOCATION_TO_DEFECT_REL,
                                         "url":        "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGDefectLocToDefect199 ? this.userData.menuAccessMap.NCfrmGDefectLocToDefect199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmDefectLocToDefect953 ? this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmDefectToFactory199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmDefectToFactory953'),
                                         "name":       lang.DEFECT_TO_FACTORY_REL,
                                         "url":        "app.defecttofactoryrelation.defecttofactoryrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmDefectToFactory199 ? this.userData.menuAccessMap.NCfrmDefectToFactory199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmDefectToFactory953 ? this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmFactoryToDefect199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmFactoryToDefect953'),
                                         "name":       lang.FACTORY_TO_DEFECT_RELATION,
                                         "url":        "app.factorytodefectrelation.factorytodefectrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmFactoryToDefect199 ? this.userData.menuAccessMap.NCfrmFactoryToDefect199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmFactoryToDefect953 ? this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGFactoryToOperation199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmFactoryToOperation953'),
                                         "name":       lang.FACTORY_TO_OPERATION_RELATION,
                                         "url":        "app.factorytooperationrelation.factorytooperationrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGFactoryToOperation199 ? this.userData.menuAccessMap.NCfrmGFactoryToOperation199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmFactoryToOperation953 ? this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcProcessToDefect199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmProcessToDefect953'),
                                         "name":       lang.PROCESS_TO_DEFECT_RELATION,
                                         "url":        "app.processtodefectrelation.processtodefectrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmNcProcessToDefect199 ? this.userData.menuAccessMap.NCfrmNcProcessToDefect199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProcessToDefect953 ? this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmProgramToProject199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmProgramToProject953'),
                                         "name":       lang.PROGRAM_TO_PROJECT_RELATION,
                                         "url":        "app.programtoprojectrelation.programtoprojectrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmProgramToProject199 ? this.userData.menuAccessMap.NCfrmProgramToProject199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProgramToProject953 ? this.userData.menuAccessMap.MDfrmProgramToProject953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmProjectToProgram199'),
+                                        "isVisible":  this.userCanViewPage('MDfrmProjectToProgram953'),
                                         "name":       lang.PROJECT_TO_PROGRAM_RELATION,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProgramToPlanAprovalRelation953'),
@@ -4243,16 +4238,22 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     },
                                     {
-                                        "name":       lang.WAREHOUSE,
-                                        "url":        "app.codemaintenance.warehouse.warehousequery",
-                                        "isVisible":  this.userCanViewPage('RIfrmGWarehouse92'),
-                                        "accessType": this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
+                                        "name":       lang.TRACEABLE_BOM,
+                                        "url":        "app.traceablebom.traceablebomquery",
+                                        "accessType": this.userData.menuAccessMap.SNfrmSnBOM5 ? this.userData.menuAccessMap.SNfrmSnBOM5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkCenter188'),
+                                        "name":       lang.WAREHOUSE,
+                                        "url":        "app.codemaintenance.warehouse.warehousequery",
+                                        "isVisible":  this.userCanViewPage('MDfrmWarehouse953'),
+                                        "accessType": this.userData.menuAccessMap.MDfrmWarehouse953 ? this.userData.menuAccessMap.MDfrmWarehouse953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
                                         "name":       lang.WORK_CENTER,
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGWorkCenter188 ? this.userData.menuAccessMap.NCfrmGWorkCenter188.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
@@ -4267,10 +4268,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmWorkOrder953 ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmGWorkOrderType188'),
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrderType953'),
                                         "name":       lang.WORK_ORDER_TYPE,
                                         "url":        "app.codemaintenance.workordertype.workordertypequery",
-                                        "accessType": this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmWorkOrderType953 ? this.userData.menuAccessMap.MDfrmWorkOrderType953.accessType : "N"
                                     }
 
                                 ]
@@ -4284,28 +4285,28 @@ class AppController extends ComponentController {
                                 "name": lang.SAMPLE_SETUP,
                                 "li":   [
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmGSampleLevels99'),
+                                        "isVisible":  this.userCanViewPage('MDfrmInspectionLevel953'),
                                         "name":       lang.INSPECTION_LEVEL,
                                         "url":        "app.codemaintenance.inspectionlevel.inspectionlevellist",
-                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmInspectionLevel953 ? this.userData.menuAccessMap.MDfrmInspectionLevel953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                        "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
                                         "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
                                         "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                        "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmGSamplePlans99'),
+                                        "isVisible":  this.userCanViewPage('MDfrmSampleMethod953'),
                                         "name":       lang.SAMPLE_METHOD,
                                         "url":        "app.codemaintenance.samplemethod.samplemethodlist",
-                                        "accessType": this.userData.menuAccessMap.RIfrmGSamplePlans99 ? this.userData.menuAccessMap.RIfrmGSamplePlans99.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmSampleMethod953 ? this.userData.menuAccessMap.MDfrmSampleMethod953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('RIfrmGSampleMthdToAql99'),
+                                        "isVisible":  this.userCanViewPage('MDfrmSampleMethodToSize953'),
                                         "name":       lang.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION,
                                         "url":        "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery",
-                                        "accessType": this.userData.menuAccessMap.RIfrmGSampleMthdToAql99 ? this.userData.menuAccessMap.RIfrmGSampleMthdToAql99.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmSampleMethodToSize953 ? this.userData.menuAccessMap.MDfrmSampleMethodToSize953.accessType : "N"
                                     }
 
                                 ]
@@ -4448,106 +4449,111 @@ class AppController extends ComponentController {
         //get Message of the day total list
         let modList = [];
         if (this.userData == undefined) {
-            //modList = this.dataService.getUser().getUserData().motdList;
+            if (this.dataService.getUser().getUserData()) {
+                modList = this.dataService.getUser().getUserData().motdList;
+                //this.submitLANG();
+                //this.vari = this.dataService.returnLanguage();
+            } else {
             //transefer state return because no data is setup yet
-            return;
+                return;
+            }
         } else {
             modList = this.userData.motdList;
         }
 
         // extract list of going to state
-        if (toState.name == "app.dashboard") {
+        if (toState.name == "app.dashboard" || fromState.name == "app.transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
                 modList = modList.filter(row => row.readEveryLogin === "T");
                 this.openedModules.push("DASH");
             } else {
                 modList = [];
             }
-        } else if (toState.name == "app.documentviewer.documentviewerquery") {
+        } else if (this.userData != undefined && toState.name == "app.documentviewer.documentviewerquery") {
             if ((this.openedModules.filter(row => row === "DM_VIEWER")).length == 0) {
                 modList = modList.filter(row => row.appliesToDmv === "T");
                 this.openedModules.push("DM_VIEWER");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getAccessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "AC")).length == 0) {
                 modList = modList.filter(row => row.appliesToAc === "T");
                 this.openedModules.push("AC");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getAuditManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "AM")).length == 0) {
                 modList = modList.filter(row => row.appliesToAm === "T");
                 this.openedModules.push("AM");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "CA")).length == 0) {
                 modList = modList.filter(row => row.appliesToCa === "T");
                 this.openedModules.push("CA");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getComplaintHandling(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "CH")).length == 0) {
                 modList = modList.filter(row => row.appliesToCh === "T");
                 this.openedModules.push("CH");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getDocumentManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "DM")).length == 0) {
                 modList = modList.filter(row => row.appliesToDm === "T");
                 this.openedModules.push("DM");
             } else {
                 modList = [];
             }
-        } else if (this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "GT")).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T");
                 this.openedModules.push("GT");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getInProcessInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "IP")).length == 0) {
                 modList = modList.filter(row => row.appliesToIp === "T");
                 this.openedModules.push("IP");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getNonconformance(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "NC")).length == 0) {
                 modList = modList.filter(row => row.appliesToNc === "T");
                 this.openedModules.push("NC");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getReceivingInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");
                 this.openedModules.push("SFE");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SN")).length == 0) {
                 modList = modList.filter(row => row.appliesToSn === "T");
                 this.openedModules.push("SN");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SPC")).length == 0) {
                 modList = modList.filter(row => row.appliesToSpc === "T");
                 this.openedModules.push("SPC");

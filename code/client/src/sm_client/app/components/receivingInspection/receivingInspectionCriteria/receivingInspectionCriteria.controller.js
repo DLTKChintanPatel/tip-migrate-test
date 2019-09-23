@@ -1,4 +1,4 @@
-// LINT_TAG BE7666BF1633098336DDCB4ECE430EA8B5CFA6CF32819D0DD3FF5ED46DB2B7C6
+// LINT_TAG D34C030ED2F52E776029BCCCB7443542927BCD0695D5B010A131F531AA57AF33
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -485,15 +485,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
+                    let defectCodes = angular.copy(self.inspectionData.defectCodes);
+                    defectCodes.push({ "defectCode": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.defectCodes,
+                        "dataSource":  defectCodes,
                         "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode'
                     };
                 }
                 if (col.dataField === 'serialNum') {
+                    let transactList = angular.copy(self.inspectionData.transactList);
+                    transactList.push({ "beginningSn": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.transactList,
+                        "dataSource":  transactList,
                         "valueExpr":   'beginningSn',
                         "displayExpr": 'beginningSn'
                     };
@@ -518,8 +522,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     };
                 }
                 if (col.dataField === 'operationStatus') {
+                    let operationStati = angular.copy(self.inspectionData.operationStati);
+                    operationStati.push({ "statusCode": '' });
                     col.lookup = {
-                        "dataSource":  self.inspectionData.operationStati,
+                        "dataSource":  operationStati,
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
                     };
@@ -665,23 +671,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
                         if (e.dataField == "passQty") {
                             $log.info('onValueChanged', args);
-                            if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1))) {
-                                e.cancel = true;
-                            } else {
-                                e.row.data.passQty = args.value;
-                                self.domain.setFlagChange(true);
-                                self.processRIResultFields('passQty', args.value, e);
-                            }
+                            e.row.data.passQty = args.value;
+                            self.domain.setFlagChange(true);
+                            self.processRIResultFields('passQty', args.value, e);
                         }
                         if (e.dataField == "failQty") {
                             $log.info('onValueChanged', args);
-                            if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1))) {
-                                e.cancel = true;
-                            } else {
-                                e.row.data.failQty = args.value;
-                                self.domain.setFlagChange(true);
-                                self.processRIResultFields('failQty', args.value, e);
-                            }
+                            e.row.data.failQty = args.value;
+                            self.domain.setFlagChange(true);
+                            self.processRIResultFields('failQty', args.value, e);
                         }
                         if (e.dataField == "operationStatus") {
                             $log.info('onValueChanged', args);
@@ -736,12 +734,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (e.data.measurementType === 'V') {
                     e.cancel = true;
                 }
-            } else if (e.column.dataField === 'passQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1))) {
-                    e.cancel = true;
+            } else if (e.column.dataField === 'passQty' || e.column.dataField === 'failQty') {
+                let overrideNoEdit = false;
+                if (self.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
+                    let statusCode = e.data.operationStatus;
+                    let opStatus = self.inspectionData.operationStati.find( item => {
+                        return item.statusCode == statusCode;
+                    });
+                    if ( opStatus.suppressCriteriaMeasureRi == 'T') {
+                        overrideNoEdit = true;
+                    }
                 }
-            } else if (e.column.dataField === 'failQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1))) {
+                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1)))
+                            && !overrideNoEdit) {
                     e.cancel = true;
                 }
             }

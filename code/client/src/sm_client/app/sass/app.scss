@@ -2694,6 +2694,10 @@ legend.scheduler-border {
 }
 
 //DevExpressGrid css
+.dx-button .dx-icon {
+  color: #307abb !important;
+}
+
 .dx-datagrid-rowsview td[role=gridcell].readonly {
   background-color: $tipweb-bg-clr-gray;
   border-bottom: 1px solid $tipweb-bg-clr-gray;
@@ -4607,6 +4611,10 @@ div.camera-modal > div.modal-dialog {
     background-color: skyblue;
 }
 
+.filterApplied {
+  background-color: lemonchiffon;
+}
+
 .agent-sidenav li .row {
     /* border-top: 2px solid #ebebe0; */
     cursor: pointer;
@@ -4634,4 +4642,16 @@ div.camera-modal > div.modal-dialog {
 
 .zindex-for-attachment-warning-modal{
   z-index: 1080 !important;
+}
+
+.cell-findform-edit {
+  margin: -0.5em -0.5em -0.5em -0.5em;
+  padding: 12px 17px 10px 10px;
+  display: inline-block;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cell-findform-editbox {
+  display: inline-block;
 }

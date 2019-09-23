@@ -1,4 +1,4 @@
-// LINT_TAG 28D0285AC350C225D9C43B12D6EBEC9FA53813A6F1AAC68BDFF4AF13C0329400
+// LINT_TAG A86A5247B14D92D5BF62C80FF75DFD3F610952C103C828F9BBE80B28E454EB8F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -736,7 +736,7 @@ class ComplaintHandlingController extends ComponentController {
                 "businessUnit":  chRecord.businessUnit,
                 "chSupplier":    chRecord.chSupplier,
                 "siteCode":      chRecord.siteCode,
-                "chNumber":      chRecord.chnumber,
+                "chnumber":      chRecord.chnumber,
                 "chType":        chRecord.chType,
                 "chStatus":      chRecord.chStatus,
                 "chPartNumber":  chRecord.chPn,
@@ -746,12 +746,16 @@ class ComplaintHandlingController extends ComponentController {
                 "chPo":          chRecord.chPo,
                 "chLn":          chRecord.chLn,
                 "releaseNum":    chRecord.releaseNum,
+                "chRev":         chRecord.chRev,
                 "isChViewOnly":  false
             };
             let chList = this.domain.getChList();
-            chList[this.domain.currentChRecordIndex] = row;
+            let index = chList.indexOf(this.domain.getSelectedListRow());
+            if (index != -1) {
+                chList[index] = row;
+            }
             this.domain.setChList(chList);
-            this.domain.currentGridResults[this.domain.currentChRecordIndex] = row;
+            // this.domain.currentGridResults[this.domain.currentChRecordIndex] = row;
             this.domain.setSelectedListRow(row);
         }
     }
@@ -764,7 +768,7 @@ class ComplaintHandlingController extends ComponentController {
                 "businessUnit":  chRecord.businessUnit,
                 "chSupplier":    chRecord.chSupplier,
                 "siteCode":      chRecord.siteCode,
-                "chNumber":      chRecord.chnumber,
+                "chnumber":      chRecord.chnumber,
                 "chType":        chRecord.chType,
                 "chStatus":      chRecord.chStatus,
                 "chPartNumber":  chRecord.chPn,
@@ -774,6 +778,7 @@ class ComplaintHandlingController extends ComponentController {
                 "chPo":          chRecord.chPo,
                 "chLn":          chRecord.chLn,
                 "releaseNum":    chRecord.releaseNum,
+                "chRev":         chRecord.chRev,
                 "isChViewOnly":  false
             };
             let chList = this.domain.getChList();

@@ -1,6 +1,9 @@
 <div class="white-bk">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-8 col-sm-6">
+                <h4>{{ vm.vari[0].AUDIT_SCHEDULE_CALENDAR}}</h4>
+            </div>
+            <div class="col-md-4">
                 <div class="pull-right">
                     <button type="button" class="btn" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
                     <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>

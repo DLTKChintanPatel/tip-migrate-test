@@ -1,4 +1,4 @@
-// LINT_TAG 40DF9955FBEFCA0B751245AFE7FF9E5B1A015729636C760EB1E40E5CDF5CD63A
+// LINT_TAG 7AC7BB7FCD0E82E3AB8459B7DD3A0B6EDE066933A4B3CF861363F96AC7C6EF6B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -544,11 +544,11 @@ class LoginIdController extends ComponentController {
                 "businessUnit": self.userData.businessUnit
             };
 
-            self.loginIdService.getMemoText( loginIdCommentTextParams )
+            self.dataService.getMemo( loginIdCommentTextParams )
                 .then( data => {
                     self.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
-                    self.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
-                    self.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
+                    self.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
+                    self.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.data.text;
                 } );
         }
     }
@@ -562,11 +562,11 @@ class LoginIdController extends ComponentController {
                 "businessUnit": self.userData.businessUnit
             };
 
-            self.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
+            self.dataService.getMemo(currentBusinessUnitCommentTextParams)
                 .then( data => {
                     self.domain.currentBusinessUnitDetail.commentTextUpdated = false;
-                    self.domain.currentBusinessUnitDetail.commentText = data.text;
-                    self.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
+                    self.domain.currentBusinessUnitDetail.commentText = data.data.text;
+                    self.domain.preserveCurrentBusinessUnitDetail.commentText = data.data.text;
                 } );
         }
     }

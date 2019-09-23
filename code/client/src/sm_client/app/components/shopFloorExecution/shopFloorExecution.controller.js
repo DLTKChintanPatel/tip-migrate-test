@@ -1,4 +1,4 @@
-// LINT_TAG 38E6B493A25BFAB1FDAB1D762978AB1A31E88FAB78D83BAFBC9DBB4D0BCE15F0
+// LINT_TAG 6F852C4E89BA52D0A7C7EA3E65772732C1C2DD3607C5ADF25F229861EF616073
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -94,7 +94,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
-        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration20);
+        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -4016,6 +4016,9 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-12 col-md-12";
                             }
+                            if (this.customDataCaptureView[i].elementType === 'datetime') {
+                                this.customDataCaptureView[i].showStampUnStampButton = true;
+                            }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
@@ -4461,7 +4464,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture) {  //validate required field if completing partially/all
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
+                if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader' && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                     this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
                     isValid = false;
                 }
@@ -4806,10 +4809,15 @@ class ShopFloorExecutionController extends ComponentController {
                     row.duration = duration;
                 });
             });
-        } else if (!element.dataSource[element.bindValue2]) {
+        } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
-                element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                if (element.elementType == "timeControlled") {
+                    element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                } else if ( element.elementType == "datetime") {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                }
+
                 this.startOperationIfNotStarted();
                 if (this.checkForOvenAutoclave(element)) {
                     this.initiateInventoryGrid(element, true);
@@ -4817,8 +4825,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             //Un-Stemp
-            element.dataSource[element.bindValue2] = "";
-            this.updateTimeDurationFields(element);
+            if (element.elementType == "timeControlled") {
+                element.dataSource[element.bindValue2] = "";
+                this.updateTimeDurationFields(element);
+            } else if (element.elementType == "datetime") {
+                element.dataSource[element.bindValue] = "";
+            }
         }
         this.customeElementDataUpdated();
     }
@@ -5191,10 +5203,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
-                    this.partNumberRecordWithExtention = {
-                        ...data.itemMaster,
-                        ...data.itemMasterExt
-                    };
+                    this.partNumberRecordWithExtention = data.itemMaster;
                 }
             });
     }
@@ -5828,9 +5837,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshTcGrid() {
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulSerialNumber", "visible", this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulLotCode", "visible", !this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).refresh();
+        let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
+        tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
+        tcllGrid.refresh();
     }
 
     clickApplyChanges() {

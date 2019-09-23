@@ -1,4 +1,4 @@
-// LINT_TAG A94DCE9BFCE81D2C080F737A2D839147258EBF18C8442B882BAA7F1F15C26DDC
+// LINT_TAG EEB107C654878A5FC66F49F4834407B66951219334415D97A392DEE5C4B49F3C
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -229,9 +229,8 @@ class GtProcessListController extends GtProcessController {
             'editing.allowAdding':   false,
         };
         gridConfig.paginate = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

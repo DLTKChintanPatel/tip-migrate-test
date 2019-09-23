@@ -1,4 +1,4 @@
-// LINT_TAG C55059247934BB22E881CD247499BE52DB6797C1D205F14F28DFC9750144F71C
+// LINT_TAG 2E46642F8774230A5979BD8C875D3DCFAFAFC22AD08108A0FFE6618A5A6AB43B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,27 +15,26 @@ class ProgramToProjectRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmProgramToProject199.accessType == "V" || !this.userData.menuAccessMap.NCfrmProgramToProject199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmProgramToProject953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProgramToProject953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getProgramData(programData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: programData.programCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "programCode":  programData.programCode
+        };
         this.dataService.getProgramProjectData(params)
             .then(data => {
                 $log.info('programProjectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramProjectWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.programProjectData){
+                } else {
+                    if (data.data.programProjectData) {
                         this.domain.programProjectData = data.data.programProjectData;
-                    }else{
+                    } else {
                         this.domain.programProjectData = [];
                     }
                     
@@ -44,7 +43,6 @@ class ProgramToProjectRelationController extends ComponentController {
                     } else {
                         this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +59,32 @@ class ProgramToProjectRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.programList && this.domain.programList.length > 1 && this.domain.selectedProgramIndex > 0) {
             this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     nextRecord() {
         if (this.domain.programList && this.domain.programList.length > 1 && this.domain.selectedProgramIndex < this.domain.programList.length - 1) {
             this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
-
     }
 
     firstRecord() {
         if (this.domain.programList && this.domain.programList.length > 1) {
             this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
-
     }
 
     lastRecord() {
         if (this.domain.programList && this.domain.programList.length > 1) {
             this.domain.selectedProgramIndex = this.domain.programList.length - 1;
-            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
     }
 

@@ -2,6 +2,23 @@
     <div role="tabpanel" class="tab-pane active">
         <div class="white-bk" id="panelTest">
             <div class="row margin-btn-rows">
+                <div class="col-md-8 col-sm-6">
+                    <h4>{{ vm.vari[0].TRACEABLE_ELEMENT_TRANSACTIONS}}</h4>
+                </div>
+                <div class="col-md-4">
+                    <div class="pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-click="vm.deleteWarning()" ng-hide="vm.isFromSFE()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.selectedGridRow.rstatus == 'I' || vm.domain.accessType !='E' || !vm.domain.selectedGridRow || vm.domain.selectedGridRow.snsn == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-click="vm.saveDataToDb(false, false)" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                        <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedGridRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
                 <div class="col-md-8">
                     <!-- <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView"
                         style="border:none !important;margin-top:0px !important">
@@ -36,18 +53,6 @@
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.partNumber" readonly name="none" autocomplete="off">
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-click="vm.deleteWarning()" ng-hide="vm.isFromSFE()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.selectedGridRow.rstatus == 'I' || vm.domain.accessType !='E' || !vm.domain.selectedGridRow || vm.domain.selectedGridRow.snsn == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button class="btn" title="Save" ng-click="vm.saveDataToDb(false, false)" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-hide="vm.isFromSFE()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                        <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedGridRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                      
                     </div>
                 </div>
             </div>

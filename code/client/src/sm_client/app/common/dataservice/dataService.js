@@ -1,4 +1,4 @@
-// LINT_TAG 693CCBA833FDCDFC08F22B1166B40E93F29FECF05F3188A9510BB6C624F4CCED
+// LINT_TAG 264FA4277ED22BA3AA7FD70C56F2E644419D836D071E63E99EA78C3B958D3972
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class DataService {
         this.woListState = {};
         this.ncData = {};
         this.uiLayoutCache = {};
+        this.gridLayoutConfigCache = {};
         this.customElementIdCache = {};
         this.caReturning = false;
         this.hasLangObj = false;
@@ -33,6 +34,7 @@ class DataService {
         this.systemDelimiter = '';
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
+        this.startMs = null;
     }
 
     isUndefinedOrNull(obj) {
@@ -135,6 +137,14 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    initStartMs() {
+        this.startMs = new Date().getTime();
+    }
+
+    getStartMs() {
+        return this.startMs;
     }
 
     getListDelimiters() {
@@ -337,11 +347,13 @@ class DataService {
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
         //this.updateLoggedInUsers(api);
+        let ms = new Date().getTime();
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
         if (!customHeader) customHeader = {};
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
+            $log.info('DataService::doPut Url and ms: ', [ url, new Date().getTime() - ms ]);
             this.updateReponses(hideLoadPanel);
             return data;
         }, response => {
@@ -1047,6 +1059,10 @@ class DataService {
         return this.doPut('IPInspection/insertcommoncriteria', qryParms);
     }
 
+    addIpCommonCriteria(params) {
+        return this.doPut('ipInspection/addCommonCriteria', params);
+    }
+
     applyChangesToTcConfiguration(saveRequest, sync) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('traceableConfiguration/cleanup', saveRequest); //cleanup performs apply changes, unlock and logout.
@@ -1150,6 +1166,8 @@ class DataService {
                 "ldata":      settings
             };
 
+            this.gridLayoutConfigCache = {};
+
             return this.doPut('setGridLayout', params, true).then(result => result.data);
         } else {
             return new Promise((resolve, reject) => {
@@ -1192,9 +1210,15 @@ class DataService {
             "screenName":   gridName,
             "businessUnit": user.getUserData().businessUnit
         };
-        this.doPut('getGridConfigList', params, true).then(result => {
-            d.resolve(result.data.gridConfigs);
-        });
+        let key = JSON.stringify(params);
+        if (this.gridLayoutConfigCache[key]) {
+            d.resolve(this.gridLayoutConfigCache[key]);
+        } else {
+            this.doPut('getGridConfigList', params, true).then(result => {
+                this.gridLayoutConfigCache[key] = result.data.gridConfigs;
+                d.resolve(result.data.gridConfigs);
+            });
+        }
         return d.promise();
     }
 
@@ -1202,6 +1226,7 @@ class DataService {
         const params = {
             "gUserSettingsPk": gUserSettingsPk
         };
+        this.gridLayoutConfigCache = {};
         return this.doPut('deleteGridConfig', params, true);
     }
 
@@ -1220,6 +1245,7 @@ class DataService {
             "isPublic":        isPublic,
             "securityGroups":  securityGroups
         };
+        this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
     }
 
@@ -1917,6 +1943,10 @@ class DataService {
 
     getSrCategoryData(params) {
         return this.doPut('configuration/suppliercategory/get', params);
+    }
+
+    previewSrQICRanks(params) {
+        return this.doPut('sm/previewSrQICRanks', params);
     }
 
     getSrSetup(params) {
@@ -2836,6 +2866,10 @@ class DataService {
 
     getNcTaskPlanTemplate(params) {
         return this.doPut('nc/getNcTaskPlanTemplate', params);
+    }
+
+    getNcTaskPlanTemplateList(params) {
+        return this.doPut('nc/getNcTaskPlanTemplateList', params);
     }
 
     saveNcDisposition(params) {
@@ -4356,6 +4390,15 @@ class DataService {
         return this.doPut('/nc/getNonconformList', params);
     }
 
+    clearCustomElementIdCache() {
+        this.customElementIdCache = {};
+    }
+
+    clearCustomElementIdCacheEntry(params) {
+        let key = JSON.stringify(params);
+        delete this.customElementIdCache[key];
+    }
+
     getAllCustomElements(params) {
         let key = JSON.stringify(params);
         if (this.customElementIdCache[key]) {
@@ -5521,6 +5564,10 @@ class DataService {
 
     getRiSampleLevelHistoryList(params) {
         return this.doPut("/ri/getRiSampleLevelHistoryList", params);
+    }
+
+    getTcmInventoryListForRiTransacts(params) {
+        return this.doPut("ri/getTcmInventoryListForRiTransacts", params);
     }
 
     //AC Business Unit Setup
@@ -8025,6 +8072,14 @@ class DataService {
 
     savePopupCodeSetupData(params) {
         return this.doPut("cm/savePopupCodeSetupData", params);
+    }
+
+    getPersonnelIdWithExpiredSkill(params) {
+        return this.doPut("tm/getPersonnelIdWithExpiredSkill", params);
+    }
+
+    getPnListByInventoryNumber(params) {
+        return this.doPut("tcm/getPnListByInventoryNumber", params);
     }
 
     getIpCriteriaReqToolList(params) {

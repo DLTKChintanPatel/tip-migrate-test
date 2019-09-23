@@ -1,4 +1,4 @@
-// LINT_TAG 6E10297C9B0AE6564BFC638D551D9E86322C41277779DD02B893FF1764161D79
+// LINT_TAG 40DCC0FD52DE65C69DC94577301145E234AFF554F5B5734B7EDFD0ACA238E50B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class ItemMasterControl extends ItemMasterController {
-    constructor ( itemMasterControlService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterControlService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'itemMasterControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

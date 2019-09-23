@@ -1,5 +1,5 @@
 
-// LINT_TAG DBB1E12D3A3E1E6B962EA2C994C2B3A25EFE95520F1C79690AF0CC8397E3E67E
+// LINT_TAG 8991ADA901C47CC7F6A01396207154E0FA1AF994185F50245AAD5F528C66ECE2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,10 +90,11 @@ class AssetNumberFindFormController {
         this.isOKDisabled = false;
         this.toggleBtn = 1;
         this.selectedRows = [];
+        this.statusCodeList = [];
         this.clearFields();
         this.getMRUItems();
-        this.getAssetStatusList();
         this.statusCodeGridConfig = this.getStatusCodeGridConfig();
+        this.getAssetStatusList();
     }
 
     generateTree() {
@@ -120,6 +121,8 @@ class AssetNumberFindFormController {
                         });
                     }
                 }
+                getGridInstance(this.statusCodeGridContainer).refresh();
+                getGridInstance(this.statusCodeGridContainer).repaint();
             }
         });
     }

@@ -6,6 +6,20 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].FIND_ROUTE_CODE}}</h5>
             </div>
             <div class="modal-body">
+                <div class="row margin-btn-rows" style="margin-bottom: 5px">
+                    <div class="col-md-3">
+                        <label>{{ vm.vari[0].ROUTE_CODE }}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" ng-model="vm.routeCodeRowData.routeCode" readonly>
+                    </div>
+                </div>
+                <div class="pull-right">
+                    <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back"  ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward"  ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+               </div>
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findRouteCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findRouteCodeQuery')">
                         <a id="routeCodeQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
@@ -15,6 +29,11 @@
                     <li id="findRouteCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findRouteCodeQueryResult')">
                         <a id="routeCodeListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                    <li id="findRouteCodeRelationTab" role="presentation" class="tablinks" onclick="openTab(event, 'findRouteCodeRelation')" ng-click="vm.routeCodeStepTabClick()">
+                        <a id="routeCodeStepListTab" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].OPERATION_STEP_RELATION}}
                         </a>
                     </li>
                 </ul>
@@ -139,6 +158,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tipgrid gridcontainer="vm.routeCodeListGridContainer" gridconfig="vm.routeCodeListGridConfig" results="vm.routeCodeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div id="findRouteCodeRelation" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.routeCodeStepListGridContainer" gridconfig="vm.routeCodeStepListGridConfig" results="vm.routeCodeStepListGridData"></tipgrid>
                         </div>
                     </div>
                 </div>

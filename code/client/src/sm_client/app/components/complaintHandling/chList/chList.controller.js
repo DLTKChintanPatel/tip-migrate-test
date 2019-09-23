@@ -1,4 +1,4 @@
-// LINT_TAG A90DF0627B6E16A6932386CA3981A743ACBFA963A3E12D716D71E35E5589F37B
+// LINT_TAG F0BE4340BC99BA049533805EE14F135BEC23EFF5B5F19CA8CEEBFC7A8C097F7E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -35,12 +35,12 @@ class ChListController extends ComplaintHandlingController {
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of CH list when we switch back to CH from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
-            this.domain.setChList([]);
-            this.domain.query = '';
-            this.domain.sfeWorkOrder = {};
-            this.domain.sfeOperation = {};
-        }
+        // if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
+        //     this.domain.setChList([]);
+        //     this.domain.query = '';
+        //     this.domain.sfeWorkOrder = {};
+        //     this.domain.sfeOperation = {};
+        // }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
         if (this.domain.isShopFloorCh) {
@@ -287,9 +287,8 @@ class ChListController extends ComplaintHandlingController {
         gridConfig.paging = {
             "enabled": false
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {

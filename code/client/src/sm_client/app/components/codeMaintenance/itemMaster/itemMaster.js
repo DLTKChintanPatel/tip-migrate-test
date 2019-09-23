@@ -1,4 +1,4 @@
-// LINT_TAG EE728F32CACFFA13F8CF34976E5B47D4257BD9EAEC0C9B83A0805C91DB680C1A
+// LINT_TAG B75BFCBE8C3545D57B392D6B9D7C7B35C71003A4AFA3E83BFD86DE9C4966DFF6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,14 +22,15 @@ import operationFindForm from '../../common/operationFindForm/operationFindForm'
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 
 let itemMaster = angular.module('app.itemmaster', [
     'ui.router',
     'ui.bootstrap',
-    'operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform',
+    'operationfindform', 'processcodefindform',
+    'partnumberfindform', 'customerfindform',
     itemMasterQuery.name,
     itemMasterList.name,
     itemMasterPartNumber.name,
@@ -37,19 +38,20 @@ let itemMaster = angular.module('app.itemmaster', [
     itemMasterIntegration.name,
     itemMasterOpportunityCount.name,
     itemMasterAlternateParts.name,
-    itemMasterControl.name
+    itemMasterControl.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.itemmaster', {
-                abstract: true,
-                url: '/itemmaster',
-                template: '<itemmaster></itemmaster>'
+                "abstract": true,
+                "url":      '/itemmaster',
+                "template": '<itemmaster></itemmaster>'
             });
     })
-.directive('itemmaster', itemMasterComponent)
-.factory('itemmasterdomain', itemMasterDomain.factory)
-.factory('itemMasterService', itemMasterService.factory);
+    .directive('itemmaster', itemMasterComponent)
+    .factory('itemmasterdomain', itemMasterDomain.factory)
+    .factory('itemMasterService', itemMasterService.factory);
 export default itemMaster;

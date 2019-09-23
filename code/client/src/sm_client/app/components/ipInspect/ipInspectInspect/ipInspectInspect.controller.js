@@ -1,4 +1,4 @@
-// LINT_TAG 7A227898A2D9FEF5309CB2C1E4A39C92CCBA1E650C62E45B302D73DA3D9D4D46
+// LINT_TAG 9865206AFF051AB353B50E37F8F81F2FA0F7CCF14568DBBD80B95217E6616B00
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -265,22 +265,26 @@ class IpInspectInspectController extends IpInspectController {
             }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'defectCode' ) {
+                    let defectCodeList = angular.copy(self.inspectionData.defectCodeList);
+                    defectCodeList.push({ "defectCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.defectCodeList
+                                "store": defectCodeList
                             };
                             return dataSourceConfiguration;
                         },
                         "valueExpr":   'defectCode',
-                        "displayExpr": 'defectCode'
+                        "displayExpr": 'defectCode',
                     };
                 }
                 if ( col.dataField === 'serialNumber' ) {
+                    let serialList = angular.copy(self.inspectionData.serialList);
+                    serialList.push({ "serialNum": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.serialList
+                                "store": serialList
                             };
                             return dataSourceConfiguration;
                         },
@@ -299,10 +303,12 @@ class IpInspectInspectController extends IpInspectController {
                     };
                 }
                 if ( col.dataField === 'operationStatus' ) {
+                    let gOperationStatusList = angular.copy(self.inspectionData.gOperationStatusList);
+                    gOperationStatusList.push({ "statusCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.inspectionData.gOperationStatusList
+                                "store": gOperationStatusList
                             };
                             return dataSourceConfiguration;
                         },
@@ -442,6 +448,11 @@ class IpInspectInspectController extends IpInspectController {
                         e.row.data.operationStatus = args.value;
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
+                        for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                                self.ipInspectInspectionGridData[i].operationStatus = args.value;
+                            }
+                        }
                     }
                     if ( e.dataField == "defectCode" ) {
                         $log.info( 'onValueChanged', args );
@@ -480,12 +491,22 @@ class IpInspectInspectController extends IpInspectController {
                 if ( e.data.measurementType === 'V' ) {
                     e.cancel = true;
                 }
-            } else if (e.column.dataField === 'passQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1))) {
+            } else if (e.column.dataField === 'passQty' || e.column.dataField === 'failQty') {
+                let overrideNoEdit = false;
+                if (self.userData.consolidatedSecurityGroup.allowIpUseCriteriaStatus == 'T') {
+                    let statusCode = e.data.operationStatus;
+                    let opStatus = self.inspectionData.gOperationStatusList.find( item => {
+                        return item.statusCode == statusCode;
+                    });
+                    if ( opStatus.suppressCriteriaMeasureIp == 'T') {
+                        overrideNoEdit = true;
+                    }
+                }
+                if (self.inspectionData.ipRec.isSerialized == 'T' && !overrideNoEdit) {
                     e.cancel = true;
                 }
-            } else if (e.column.dataField === 'failQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1))) {
+                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1 || e.data.sampleSize == 1)))
+                            && !overrideNoEdit) {
                     e.cancel = true;
                 }
             }
@@ -658,14 +679,14 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     criteriaStatusUpdate ( rowData ) {
-        if ( rowData.row.data.failQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
-        } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
-        } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-            //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
-            rowData.row.data.operationStatus = "";
-        }
+        // if ( rowData.row.data.failQty > 0 ) {
+        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+        // } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
+        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+        // } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
+        //     //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
+        //     rowData.row.data.operationStatus = "";
+        // }
     }
 
     reqSerialMeasurement () {
@@ -1013,53 +1034,23 @@ class IpInspectInspectController extends IpInspectController {
             //this.insertCriteriaObj.commonCriteria.isNewCriteriaRow = true;
             //this.inspectionData.specificCriteriaDTOList.push(this.insertCriteriaObj.commonCriteria);
             let params = {
-                "critCode":     this.insertCriteriaObj.commonCriteria,
-                "businessUnit": this.userData.businessUnit,
+                "ipsn":          this.inspectionData.ipRec.ipsn,
+                "critCode":      this.insertCriteriaObj.commonCriteria,
+                "businessUnit":  this.userData.businessUnit,
+                "serialNumbers": this.inspectionData.serialList
             };
-            let newCrit = [];
             let self = this;
-            this.ipInspectService.findCommonCriteriaIpList( params ).then( data =>{
+            this.ipInspectService.addIpCommonCriteria( params ).then( data =>{
+                $log.info("addIpCommonCriteria result: ", data);
                 if ( data.message ) {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if ( data.commonCriteriaList.length == 1 ) {
-                        let qry = {
-                            "critCode":     this.insertCriteriaObj.commonCriteria,
-                            "critRev":      data.commonCriteriaList[0].critRev,
-                            "lotQty":       this.inspectionData.ipRec.lotQty,
-                            "businessUnit": this.userData.businessUnit,
-                        };
-                        newCrit = data.commonCriteriaList[0];
-                        this.ipInspectService.getSingleCommonCriteriaLookup( qry ).then( data1 =>{
-                            if ( data1.message ) {
-                                let warningMessage = self.getVariMessage(data1.message);
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                angular.merge( newCrit, data1 );
-                                newCrit.critType = "I";
-                                let insert = {
-                                    "ipsn":                      this.inspectionData.ipRec.ipsn,
-                                    "ipCrit":                    newCrit,
-                                    "serialNumbers":             this.inspectionData.serialList,
-                                    "lotQty":                    this.inspectionData.ipRec.lotQty,
-                                    "requireSerialMeasurements": this.inspectionData.ipTypeObj.requireSerialMeasurements,
-                                };
-                                this.ipInspectService.setInsertCommonCriteria( insert ).then( data2 =>{
-                                    if ( data2.message ) {
-                                        let warningMessage = self.getVariMessage(data2.message);
-                                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else {
-                                        data2.ipCrit.forEach( row =>{
-                                            row.passQty = 0;
-                                            row.failQty = 0;
-                                            this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
-                                        } );
-                                    }
-                                } );
-                            }
-                        } );
-                    }
+                    data.ipCrit.forEach( row =>{
+                        row.passQty = 0;
+                        row.failQty = 0;
+                        this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
+                    } );
                 }
             } );
         } else if ( this.insertCriteriaObj.blankCriteria != null ) {

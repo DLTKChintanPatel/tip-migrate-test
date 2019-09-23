@@ -1,4 +1,4 @@
-// LINT_TAG E1C38DF79128A6C05EA51F7CE970B9252C9348156992B5DBD1D8594B84C3BFB0
+// LINT_TAG 876A7BD16E0F819FF5994E2D38B46D0C00F31234A9656A7E635B9EA64735C286
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -345,6 +345,9 @@ class TraceableBOMController extends ComponentController {
 
     createNew() {
         $('#ulCommentsMemo').attr('contenteditable', true);
+        $('#ulCommentsMemo').html('');
+        this.domain.memoText = '';
+        this.domain.memoTextEdited = false;
         const newUpperLevelRecord = {
             "snBomUpperPk":        0,
             "ulPartRev":           null,

@@ -1,4 +1,4 @@
-// LINT_TAG 432185A89AEAB415E908F0BE9A5D894DB056B218CAE73584932D3113A83821B3
+// LINT_TAG 7276B959249F2D1CEA70388DF9538F3C0CCB5515C810A79E53D2863559BD50B0
 'use strict';
 import $log from 'hlog';
 
@@ -480,7 +480,7 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'passQty',
                 "caption":      lang.PASS_QUANTITY,
-                "allowEditing": ipRec.isSerialized == 'T' ? true : false,
+                "allowEditing": true,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.passQty;
                     // if (options.data.passQty > 0) {
@@ -491,7 +491,7 @@ class ipInspectInspectService {
             {
                 "alignment":    "center",
                 "dataField":    'failQty',
-                "allowEditing": ipRec.isSerialized == 'T' ? true : false,
+                "allowEditing": true,
                 "caption":      lang.FAIL_QUANTITY,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.failQty;
@@ -555,6 +555,10 @@ class ipInspectInspectService {
 
     setInsertCommonCriteria(params) {
         return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
+    addIpCommonCriteria(params) {
+        return this.dataService.addIpCommonCriteria(params).then(result => result.data);
     }
 
     findCommonCriteriaIpList(params) {

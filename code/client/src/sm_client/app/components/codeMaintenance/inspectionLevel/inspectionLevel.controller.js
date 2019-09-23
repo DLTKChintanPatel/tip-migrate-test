@@ -1,4 +1,4 @@
-// LINT_TAG 6B02686654A894A8117D8575C274E997CE097205E8A3A623B0996726A25D6C07
+// LINT_TAG 8314878BD3304EABC231CDD68F111B7D4EFF12B4116B226A9C6FB06E64B9E144
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,10 +40,9 @@ class InspectionLevelController extends ComponentController {
         }
 
         this.domain.screenReadOnly = true;
-        if (this.userData.menuAccessMap["RIfrmGSampleLevels99"].accessType == 'E') {
+        if (this.userData.menuAccessMap["MDfrmInspectionLevel953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -113,18 +112,18 @@ class InspectionLevelController extends ComponentController {
     }
 
     deleteSelectedRecord() {
-        if(this.domain.currentSelectedRecord.tipDefault == 'T'){
+        if (this.domain.currentSelectedRecord.tipDefault == 'T') {
             this.warningMessage = this.getVariMessage('CANNOT_DELETE_A_TIP_DEFAULT_INSPECTION_LEVEL');
             angular.element('#warningInspectionLevel').modal("show");
             return;
         }
         let params = {
-            inspectionLevel: {
+            "inspectionLevel": {
                 ...this.domain.currentSelectedRecord,
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false,
-            isDeleting: true
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false,
+            "isDeleting":   true
         };
 
         this.inspectionLevelService.saveOrUpdateRecord(params).then(data => {
@@ -217,7 +216,6 @@ class InspectionLevelController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default InspectionLevelController;

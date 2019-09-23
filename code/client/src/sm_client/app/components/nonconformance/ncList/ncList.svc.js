@@ -1,4 +1,4 @@
-// LINT_TAG 3FBDABEFE068D366D91F63BD69B980BF5FB115A05323D805598EC9523CF739A6
+// LINT_TAG 10F2CC016A5BE2C436962F8F95D6483A77185DA231BD8DC112F19E730347D225
 'use strict';
 import $log from 'hlog';
 
@@ -49,66 +49,79 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
+                "dataType":  'string',
                 "caption":   lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
+                "dataType":  'number',
                 "caption":   lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
+                "dataType":  'number',
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
+                "dataType":  'string',
                 "caption":   lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenterDesc',
+                "dataType":  'string',
                 "caption":   lang.WORK_CENTER_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncSupplier',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
+                "dataType":  'string',
                 "caption":   lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncNumber',
+                "dataType":  'string',
                 "caption":   lang.NC_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplierName',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncType',
+                "dataType":  'string',
                 "caption":   lang.TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
+                "dataType":  'string',
                 "caption":   lang.STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPartNumber',
+                "dataType":  'string',
                 "caption":   lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDescription',
+                "dataType":  'string',
                 "caption":   lang.PART_DESCRIPTION
             },
             {
@@ -120,6 +133,7 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'delayMin',
+                "dataType":  'number',
                 "caption":   lang.DELAY_HOURS,
                 "format":    {
                     "formatter": function (value) {
@@ -132,6 +146,7 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'delayMin',
+                "dataType":  'number',
                 "caption":   lang.DELAY_DAYS,
                 "format":    {
                     "formatter": function (value) {
@@ -151,21 +166,25 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncSummary',
+                "dataType":  'string',
                 "caption":   lang.NC_SUMMARY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPo',
+                "dataType":  'string',
                 "caption":   lang.NC_PO
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLn',
+                "dataType":  'number',
                 "caption":   lang.NC_PO_LN
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
+                "dataType":  'number',
                 "caption":   lang.RELEASE_NUM
             },
 
@@ -180,6 +199,7 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'checkedOutBy',
                 "caption":   lang.CHECKED_OUT_BY,
+                "dataType":  'string',
                 "visible":   false,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.checkedOutBy) {
@@ -198,6 +218,7 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'checkedInBy',
+                "dataType":  'string',
                 "caption":   lang.CHECKED_IN_BY,
                 "visible":   false,
                 // cellTemplate: (container, options) => {
@@ -217,6 +238,7 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'releasedBy',
+                "dataType":  'string',
                 "caption":   lang.RELEASED_BY,
                 "visible":   false,
                 // cellTemplate: (container, options) => {
@@ -229,28 +251,33 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'checkedStatus',
+                "dataType":  'string',
                 "caption":   lang.PHYSICAL_ACCOUNTABILITY_STATUS,
                 "visible":   false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'physicalAccountability',
+                "dataType":  'string',
                 "caption":   lang.PHYSICAL_ACCOUNTABILITY,
                 "visible":   false,
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLotQty',
+                "dataType":  'number',
                 "caption":   lang.LOT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncQtyNc',
+                "dataType":  'number',
                 "caption":   lang.QUANTITY_NC
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncWhoResp',
+                "dataType":  'string',
                 "caption":   lang.ASSIGNED_TO,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.ncWhoResp) {
@@ -262,11 +289,13 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'assignedToName',
+                "dataType":  'string',
                 "caption":   lang.ASSIGNED_TO_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncInspector',
+                "dataType":  'string',
                 "caption":   lang.AUTHOR,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.ncInspector) {
@@ -278,91 +307,109 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'authorName',
+                "dataType":  'string',
                 "caption":   lang.AUTHOR_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPnRev',
+                "dataType":  'string',
                 "caption":   lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncBuyer',
+                "dataType":  'string',
                 "caption":   lang.Buyer
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncRecNum',
+                "dataType":  'string',
                 "caption":   lang.RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
+                "dataType":  'string',
                 "caption":   lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncCommodity',
+                "dataType":  'string',
                 "caption":   lang.COMMODITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncFactoryCode',
+                "dataType":  'string',
                 "caption":   lang.FACTORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLocation',
+                "dataType":  'string',
                 "caption":   lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncContract',
+                "dataType":  'string',
                 "caption":   lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPnCost',
+                "dataType":  'number',
                 "caption":   lang.PART_COST
             },
             {
                 "alignment": 'center',
                 "dataField": 'partExtendedCost',
+                "dataType":  'number',
                 "caption":   lang.PART_EXTENDED_COST
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProject',
+                "dataType":  'string',
                 "caption":   lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPriority',
+                "dataType":  'string',
                 "caption":   lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProgramcode',
+                "dataType":  'string',
                 "caption":   lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncRev',
+                "dataType":  'string',
                 "caption":   lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
+                "dataType":  'string',
                 "caption":   lang.PLANNER
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
+                "dataType":  'string',
                 "caption":   lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastEscLoginid',
+                "dataType":  'string',
                 "caption":   lang.LAST_ESC_ID
             },
             {
@@ -374,11 +421,13 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
+                "dataType":  'string',
                 "caption":   lang.CUSTOMER_NUM
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
+                "dataType":  'string',
                 "caption":   lang.CUSTOMER_NAME
             },
             {
@@ -414,21 +463,25 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDocumentPriority',
+                "dataType":  'string',
                 "caption":   lang.NC_DOCUMENT_PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNcnumber',
+                "dataType":  'string',
                 "caption":   lang.CUSTOMER_NC_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncFailChain',
+                "dataType":  'string',
                 "caption":   lang.FAIL_CHAIN
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncFailChainLvl',
+                "dataType":  'number',
                 "caption":   lang.FAIL_CHAIN_LEVEL
             }
         ];
@@ -440,16 +493,19 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
+                "dataType":  'string',
                 "caption":   lang.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
+                "dataType":  'string',
                 "caption":   lang.NC_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
+                "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
             }
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG 35CA079C49CE51FCAFB01E3785C91C0B6B358057D17EE1CE304601443501EC6D
+// LINT_TAG 84013B80B960E8B371C6DAB209C84F845998395AE0E117B604AF1E156305D753
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -12,6 +12,7 @@ class LinkedCaCreationPromptController {
         this.$timeout = $timeout;
         this.dataService = dataService;
         this.$state = $state;
+        this.$scope = $scope;
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -53,6 +54,10 @@ class LinkedCaCreationPromptController {
             if (this.lettersForCreateCAListData.length > 0) {
                 //view Multi select letter modal
                 angular.element('#letterSelectForCa').modal('show');
+                setTimeout(() => {
+                    this.$scope.$apply();
+                    getGridInstance(this.letterDataGridContainer).refresh();
+                }, 100);
             }
         } else {
             let selectedLetter = [];
@@ -219,77 +224,89 @@ class LinkedCaCreationPromptController {
             "dateExtendedComments": '',
             "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : "")
         };
-        this.dataService.saveCaIdentification(params).then(data => {
-            data = data.data;
-            if (data.isSuccess) {
-                this.handleCreatedCaRecord(data.caRecord, caType);
-            } else {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (this.warningMessage) {
-                    angular.element('#warningMessLinedCaCreate').modal('show');
-                }
-            }
-        });
+
+        let caDataInfo = {
+            "caRecordParams":  params,
+            "parentLines":     this.parentLines,
+            "selectedLetters": this.selectedLetters,
+            "letterFieldName": this.letterFieldName,
+            "parentRecord":    this.parentRecord
+        };
+
+        this.$timeout(() => {
+            this.$state.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.$state.current.name, "fromModule": this.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true  });
+        }, 0);
+        // this.dataService.saveCaIdentification(params).then(data => {
+        //     data = data.data;
+        //     if (data.isSuccess) {
+        //         this.handleCreatedCaRecord(data.caRecord, caType);
+        //     } else {
+        //         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+        //         if (this.warningMessage) {
+        //             angular.element('#warningMessLinedCaCreate').modal('show');
+        //         }
+        //     }
+        // });
     }
 
-    handleCreatedCaRecord(caRecord, caType) {
-        let self = this;
-        let param_A = {
-            "casn":         caRecord.casn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "isCaViewOnly": false
-        };
-        this.dataService.getCaRecord(param_A).then(data => {
-            data = data.data;
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessLinedCaCreate').modal('show');
-                // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                $log.info('getCaRecord', data);
-                this.caLineDList = [];
-                for (let j = 0; j < this.parentLines.length; j++) {
-                    for (let i = 0; i < this.selectedLetters.length; i++) {
-                        if (this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]) {
-                            // this.parentLines[j].canumber = data.caResults.canumber;
-                            let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, this.parentLines[j].processCode, this.parentLines[j].defectLocation, caType);
-                            if ( this.parentLines[j].nclineMtsn && this.parentLines[j].nclineMtsn > 0) {
-                                calineD.discrepSourceMtsn = this.parentLines[j].nclineMtsn;
-                                calineD.discrepSourceBU = this.parentLines[j].businessUnit;
-                                calineD.discrepSourceModule = this.parentModule;
-                            }
-                            this.caLineDList.push(calineD);
-                        }
-                    }
-                }
-                this.updateDataBasedOnCaType(caType).then(() => {
-                    let param_B = {
-                        "caLineDList":  this.caLineDList,
-                        "casn":         caRecord.casn,
-                        "businessUnit": this.userData.businessUnit,
-                        "loginId":      this.userData.loginId
-                    };
-                    return this.dataService.saveCaDiscrepancy(param_B)
-                        .then(data1 => {
-                            data1 = data1.data;
-                            $log.info('Received: ', data1);
-                            let message = data1.message;
-                            if (message) {
-                                if (message.indexOf("exception") >= 0) {
-                                    self.warningMessage = message;
-                                } else {
-                                    self.warningMessage = self.vari[0][message];
-                                }
-                                angular.element('#warningMessLinedCaCreate').modal('show');
-                            } else {
-                                parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
-                            }
-                        });
-                });
-            }
-        });
-    }
+    // handleCreatedCaRecord(caRecord, caType) {
+    //     let self = this;
+    //     let param_A = {
+    //         "casn":         caRecord.casn,
+    //         "businessUnit": this.userData.businessUnit,
+    //         "loginId":      this.userData.loginId,
+    //         "isCaViewOnly": false
+    //     };
+    //     this.dataService.getCaRecord(param_A).then(data => {
+    //         data = data.data;
+    //         if (data.message) {
+    //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //             angular.element('#warningMessLinedCaCreate').modal('show');
+    //             // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             $log.info('getCaRecord', data);
+    //             this.caLineDList = [];
+    //             for (let j = 0; j < this.parentLines.length; j++) {
+    //                 for (let i = 0; i < this.selectedLetters.length; i++) {
+    //                     if (this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]) {
+    //                         // this.parentLines[j].canumber = data.caResults.canumber;
+    //                         let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, this.parentLines[j].processCode, this.parentLines[j].defectLocation, caType);
+    //                         if ( this.parentLines[j].nclineMtsn && this.parentLines[j].nclineMtsn > 0) {
+    //                             calineD.discrepSourceMtsn = this.parentLines[j].nclineMtsn;
+    //                             calineD.discrepSourceBU = this.parentLines[j].businessUnit;
+    //                             calineD.discrepSourceModule = this.parentModule;
+    //                         }
+    //                         this.caLineDList.push(calineD);
+    //                     }
+    //                 }
+    //             }
+    //             this.updateDataBasedOnCaType(caType).then(() => {
+    //                 let param_B = {
+    //                     "caLineDList":  this.caLineDList,
+    //                     "casn":         caRecord.casn,
+    //                     "businessUnit": this.userData.businessUnit,
+    //                     "loginId":      this.userData.loginId
+    //                 };
+    //                 return this.dataService.saveCaDiscrepancy(param_B)
+    //                     .then(data1 => {
+    //                         data1 = data1.data;
+    //                         $log.info('Received: ', data1);
+    //                         let message = data1.message;
+    //                         if (message) {
+    //                             if (message.indexOf("exception") >= 0) {
+    //                                 self.warningMessage = message;
+    //                             } else {
+    //                                 self.warningMessage = self.vari[0][message];
+    //                             }
+    //                             angular.element('#warningMessLinedCaCreate').modal('show');
+    //                         } else {
+    //                             parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
+    //                         }
+    //                     });
+    //             });
+    //         }
+    //     });
+    // }
 
     getCaTypeListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -338,88 +355,88 @@ class LinkedCaCreationPromptController {
         return columns;
     }
 
-    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation, caType) {
-        let caLineItem =
-        {
-            "casn":                       casn,
-            "caLetter":                   this.getLetterFromNumber(currentNumber),
-            "discrepMtsn":                0,
-            "revisedBy":                  null,
-            "revisedDate":                null,
-            "popupComplete":              'F',
-            "attachmentGrp":              0,
-            "caCategory":                 '',
-            "businessUnit":               businessUnit,
-            "revision":                   1,
-            "isTextRevised":              'F',
-            "processCode":                processCode ? processCode : '',
-            "caLetterOrd":                0,
-            "isPopupRevised":             'F',
-            "isAttachmentRevised":        'F',
-            "eraImplemented":             'F',
-            "eraPerformedBy":             '',
-            "dateEraComplete":            null,
-            "eraMtsn":                    0,
-            "eraAttachmentGrp":           0,
-            "isEraTextRevised":           'F',
-            "isEraAttachmentRevised":     'F',
-            "containImplemented":         'F',
-            "containPerformedBy":         '',
-            "dateContainComplete":        null,
-            "containMtsn":                0,
-            "containAttachmentGrp":       0,
-            "isContainTextRevised":       'F',
-            "isContainAttachmentRevised": 'F',
-            "d2ProblemDefined":           'F',
-            "dateContainmentDue":         null,
-            "isLetterDeleted":            'F',
-            "defectLocation":             defectLocation ? defectLocation : '',
-            "riskCompleted":              'F',
-            "riskCompletedBy":            '',
-            "dateRiskCompleted":          null,
-            "riskMtsn":                   0,
-            "riskAttachmentGrp":          0,
-            "isRiskTextRevised":          'F',
-            "isRiskAttachmentRevised":    'F',
-            "riskAssessmentLevel":        ''
-        };
-        return caLineItem;
-    }
+    // getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation, caType) {
+    //     let caLineItem =
+    //     {
+    //         "casn":                       casn,
+    //         "caLetter":                   this.getLetterFromNumber(currentNumber),
+    //         "discrepMtsn":                0,
+    //         "revisedBy":                  null,
+    //         "revisedDate":                null,
+    //         "popupComplete":              'F',
+    //         "attachmentGrp":              0,
+    //         "caCategory":                 '',
+    //         "businessUnit":               businessUnit,
+    //         "revision":                   1,
+    //         "isTextRevised":              'F',
+    //         "processCode":                processCode ? processCode : '',
+    //         "caLetterOrd":                0,
+    //         "isPopupRevised":             'F',
+    //         "isAttachmentRevised":        'F',
+    //         "eraImplemented":             'F',
+    //         "eraPerformedBy":             '',
+    //         "dateEraComplete":            null,
+    //         "eraMtsn":                    0,
+    //         "eraAttachmentGrp":           0,
+    //         "isEraTextRevised":           'F',
+    //         "isEraAttachmentRevised":     'F',
+    //         "containImplemented":         'F',
+    //         "containPerformedBy":         '',
+    //         "dateContainComplete":        null,
+    //         "containMtsn":                0,
+    //         "containAttachmentGrp":       0,
+    //         "isContainTextRevised":       'F',
+    //         "isContainAttachmentRevised": 'F',
+    //         "d2ProblemDefined":           'F',
+    //         "dateContainmentDue":         null,
+    //         "isLetterDeleted":            'F',
+    //         "defectLocation":             defectLocation ? defectLocation : '',
+    //         "riskCompleted":              'F',
+    //         "riskCompletedBy":            '',
+    //         "dateRiskCompleted":          null,
+    //         "riskMtsn":                   0,
+    //         "riskAttachmentGrp":          0,
+    //         "isRiskTextRevised":          'F',
+    //         "isRiskAttachmentRevised":    'F',
+    //         "riskAssessmentLevel":        ''
+    //     };
+    //     return caLineItem;
+    // }
 
-    updateDataBasedOnCaType(caType) {
-        let defer = $.Deferred();
+    // updateDataBasedOnCaType(caType) {
+    //     let defer = $.Deferred();
 
-        this.dataService.getCurrentDBTime().then(data => {
-            data = data.data;
-            if (data.currentDate) {
-                if (caType.defaultContainDays) {
-                    let params = {
-                        "businessUnit": this.userData.businessUnit,
-                        "indexDate":    data.currentDate,
-                        "offset":       caType.defaultContainDays
-                    };
-                    this.dataService.getNextDateInRange( params )
-                        .then( data => {
-                            data = data.data;
-                            this.updateContainementDate(data.nextDateInRange);
-                            defer.resolve();
-                        } );
-                } else {
-                    this.updateContainementDate(data.currentDate);
-                    defer.resolve();
-                }
-            } else {
-                defer.resolve();
-            }
-        });
-        return defer.promise();
-    }
+    //     this.dataService.getCurrentDBTime().then(data => {
+    //         data = data.data;
+    //         if (data.currentDate) {
+    //             if (caType.defaultContainDays) {
+    //                 let params = {
+    //                     "businessUnit": this.userData.businessUnit,
+    //                     "indexDate":    data.currentDate,
+    //                     "offset":       caType.defaultContainDays
+    //                 };
+    //                 this.dataService.getNextDateInRange( params )
+    //                     .then( data => {
+    //                         data = data.data;
+    //                         this.updateContainementDate(data.nextDateInRange);
+    //                         defer.resolve();
+    //                     } );
+    //             } else {
+    //                 this.updateContainementDate(data.currentDate);
+    //                 defer.resolve();
+    //             }
+    //         } else {
+    //             defer.resolve();
+    //         }
+    //     });
+    //     return defer.promise();
+    // }
 
-    updateContainementDate(dateContainmentDue) {
-        for (let i = 0; i < this.caLineDList.length; i++) {
-            this.caLineDList[i].dateContainmentDue = dateContainmentDue;
-        }
-    }
+    // updateContainementDate(dateContainmentDue) {
+    //     for (let i = 0; i < this.caLineDList.length; i++) {
+    //         this.caLineDList[i].dateContainmentDue = dateContainmentDue;
+    //     }
+    // }
 
     getLetterDataGridColumns ( lang, letterFieldName ) {
         let columns = [
@@ -447,20 +464,20 @@ class LinkedCaCreationPromptController {
         return columns;
     }
 
-    getLetterFromNumber(currentNumber) {
-        if (currentNumber < 0) {
-            return '';
-        }
-        let firstLetter = '';
-        let secondLetter = '';
-        if (currentNumber / 26 < 1) {
-            firstLetter = '';
-        } else {
-            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
-        }
-        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
-        return firstLetter + secondLetter;
-    }
+    // getLetterFromNumber(currentNumber) {
+    //     if (currentNumber < 0) {
+    //         return '';
+    //     }
+    //     let firstLetter = '';
+    //     let secondLetter = '';
+    //     if (currentNumber / 26 < 1) {
+    //         firstLetter = '';
+    //     } else {
+    //         firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+    //     }
+    //     secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+    //     return firstLetter + secondLetter;
+    // }
 }
 
 export function openLinkedCaCreationPrompt( pageScope, params ) {

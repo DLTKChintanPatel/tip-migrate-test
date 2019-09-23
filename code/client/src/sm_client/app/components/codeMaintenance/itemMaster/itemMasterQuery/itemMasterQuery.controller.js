@@ -1,4 +1,4 @@
-// LINT_TAG 377DFA80B4F8E2787EF8C81F90FC54079C5064B5E5319722EE26FCFBD5AC930B
+// LINT_TAG 6F69F381DF754C1FCBAD8C6049D1E112F18F3F9CA24D39A490F3D4D6BB33F6CE
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -14,8 +14,8 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -180,10 +180,14 @@ class ItemMasterQueryController extends ItemMasterController {
         params.itemMasterQueryObj.maxRecordCount = this.userData.setupObj.maxRecordCount;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
+            if (data.message && data.messageType != "INFO") {
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningMess").modal("show");
             } else {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element("#warningMess").modal("show");
+                }
                 this.itemmasterdomain.clear();
                 this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
                 this.itemmasterdomain.newQueryExecuted = true;

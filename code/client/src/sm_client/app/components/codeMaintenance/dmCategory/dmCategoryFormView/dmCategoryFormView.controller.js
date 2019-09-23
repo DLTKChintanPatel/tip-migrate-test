@@ -1,4 +1,4 @@
-// LINT_TAG DDB6746746270DE8F4184CE88152E05F7E7A34D0520E05308521A7FAE8EEED67
+// LINT_TAG 5E1299921D4A5AD86A3E6BB285915ACC3976BA24BB96BFEBD74DEE7FC21226E0
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -52,7 +52,7 @@ class DMCategoryFormViewController extends DMCategoryController {
             "dmCategory":        '',
             "dmCategoryDesc":    '',
             "businessUnit":      '',
-            "appliesToDmViewer": false
+            "appliesToDmViewer": 'F'
         };
 
         this.disabledState = {
@@ -168,7 +168,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         this.disabledState.dmCategory = false;
         this.disabledState.dmCategoryDesc = false;
         this.disabledState.businessUnit = true;
-        his.disabledState.appliesToDmViewer = false;
+        this.disabledState.appliesToDmViewer = false;
 
         //Update model
         this.timeout(() => {
@@ -176,7 +176,7 @@ class DMCategoryFormViewController extends DMCategoryController {
                 "dmCategory":        '',
                 "dmCategoryDesc":    '',
                 "businessUnit":      this.userData.businessUnit,
-                "appliesToDmViewer": false
+                "appliesToDmViewer": 'F'
             };
 
             //Disable/Clear the grid.

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
 import GridController from './../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
-// import { openBinLocationFindForm } from '../../../../common/binLocationFindForm/binLocationFindForm.controller';
+import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
 
 class TmSchedulingController extends TmClassSchedulingController {
     constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -271,13 +271,16 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     loadClassSchedulingList () {
         this.screenIsViewOnly = false;
-        this.tmClassSchedulingListData = angular.copy( this.domain.currentSelectedRecord.tmSchedulingDTO );
+        if (this.domain.currentSelectedRecord) {
+            this.tmClassSchedulingListData = angular.copy( this.domain.currentSelectedRecord.tmSchedulingDTO );
+        }
         this.originalClassSchedulingData = angular.copy( this.tmClassSchedulingListData );
         if ( !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == "I" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||  this.domain.viewOnly ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
         }
+        this.updateHeaderData();
     }
 
     openBinLocationFindForm(rowIndex) {
@@ -299,13 +302,13 @@ class TmSchedulingController extends TmClassSchedulingController {
         }
     }
 
-    createNewRelation () {
+    createNewRelation (record) {
         let entry = {
             "businessUnit":    this.userData.businessUnit,
             "dateAdded":       new Date(),
-            "personnelId":     "",
-            "lastname":        "",
-            "firstname":       "",
+            "personnelId":     record ? record.personnelId : "",
+            "lastname":        record ? record.lastname : "",
+            "firstname":       record ? record.firstname : "",
             "trainingClassSn": this.domain.currentSelectedRecord.trainingClassSn,
             "scheduled":       "F",
             "confirmed":       "F",
@@ -352,13 +355,14 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.tmClassSchedulingListData = this.originalClassSchedulingData;
                         } else {
                             if (this.newRelation) {
-                                this.tmClassSchedulingListData.push(data.tmClassScheduleDTO[0].tmSchedulingDTO);
+                                this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
                             }
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.selectedRelationKey = null;
                             this.newRelation = false;
+                            this.updateHeaderData();
                         }
                     });
                 } else {
@@ -406,6 +410,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     this.domain.saveDataDisable = true;
                     this.selectedRelationKey = null;
                     this.newRelation = false;
+                    this.updateHeaderData();
                 }
             });
         }
@@ -545,6 +550,33 @@ class TmSchedulingController extends TmClassSchedulingController {
             }
         ];
         return columns;
+    }
+
+    updateHeaderData() {
+        this.numRegisted = 0;
+        this.numScheduled = 0;
+
+        if (this.tmClassSchedulingListData) {
+            this.numRegisted = this.tmClassSchedulingListData.length;
+            this.numScheduled = this.tmClassSchedulingListData.filter(row => row.scheduled == 'T').length;
+        }
+    }
+
+    openExpiredSkillSearchFormModal() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.skillLevel) {
+            angular.element("#expiredSkillSearchQuery").modal("show");
+            openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, false);
+        } else {
+            this.warningMessage = this.vari[0].SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB;
+            angular.element("#tmClassSchedulingWarningModal").modal("show");
+        }
+    }
+
+    expiredSkillSearchFormGridClickOK(selectedListRow) {
+        if (selectedListRow && selectedListRow[0]) {
+            this.createNewRelation(selectedListRow[0]);
+        }
+        angular.element("#expiredSkillSearchQuery").modal("hide");
     }
 }
 

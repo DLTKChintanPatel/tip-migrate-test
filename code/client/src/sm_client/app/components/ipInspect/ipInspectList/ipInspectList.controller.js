@@ -1,4 +1,4 @@
-// LINT_TAG 39413E8744C62E91937EB7DE93898B4197A09F015259A3F3A59FB7E36EB1BE08
+// LINT_TAG D26C4E359EE664C4D212814D49801707EB520B0B9FC25DB820FAB8B7F2595C7B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -178,9 +178,8 @@ class IpInspectListController extends IpInspectController {
             'editing.allowAdding':   false,
         };
         gridConfig.paginate = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 4A5B1FBDBECBF6497BD1E19EC226B2EF4FB8CC38FF4AA42B00A780FDDEE43E04
+// LINT_TAG 9A863522CA721FFD235B3AC68FAC0B2EE2340BF547DA6AB1D5C59B5898EC5EB2
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -35,14 +35,14 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         } else {
             this.loadGridData();
         }
-        this.myModule = "DM_DEPT_TO_APPROVAL"
+        this.myModule = "DM_DEPT_TO_APPROVAL";
         this.oldData = {};
     }
 
     loadData() {
         let params = {
-            deptNumber: this.domain.currentSelectedRecord.deptNumber,
-            businessUnit: this.userData.businessUnit
+            "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmDepartmentToApprovalRelationFormViewService.getDmDeptToApprovalGroupRelationList(params).then(data => {
             if (data.message) {
@@ -63,8 +63,8 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             this.gridListData = angular.copy(this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber]);
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         let index = this.gridListData.findIndex(row => row.approvalGroup == this.domain.currentSelectedRelation.approvalGroup);
         this.domain.currentSelectedRelation = index > -1 ? this.gridListData[index] : this.gridListData[0];
@@ -75,7 +75,9 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRelation, false);
+        if (dataGrid) {
+            dataGrid.selectRows(this.domain.currentSelectedRelation, false);
+        }
     }
 
     getDmDeptToLoginRelGridConfig(self) {
@@ -84,18 +86,18 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !self.domain.screenReadOnly,
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -104,22 +106,21 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             let dataGrid = getGridInstance(self.gridContainer);
 
             if (this.gridListData.length > 0) {
-                
                 let lastSelectedRow = self.domain.currentSelectedRelation;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.rowData = e.component.getSelectedRowsData(0)[0];
                     if (self.rowData) {
-                        this.domain.currentSelectedRelation = self.rowData
+                        this.domain.currentSelectedRelation = self.rowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
-                
+
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = (dataGrid.getDataSource()) ? dataGrid.getDataSource().sort(): null;
+                let sortOptions = (dataGrid.getDataSource()) ? dataGrid.getDataSource().sort() : null;
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -169,11 +170,11 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                 row.cancel = true;
             } else {
                 this.domain.currentSelectedRelation = row.data;
-                    this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(relation => {
-                        if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
-                            this.oldData = angular.copy(relation);
-                        }
-                    });
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber].forEach(relation => {
+                    if (relation.gdepartmentToAprovalsPk == this.domain.currentSelectedRelation.gdepartmentToAprovalsPk) {
+                        this.oldData = angular.copy(relation);
+                    }
+                });
                 this.changeSelectedRow();
                 row.cancel = false;
             }
@@ -192,15 +193,18 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                     this.domain.recordEdited = true;
                     this.refreshDataGrid();
                 };
-            } 
-            else if (e.dataField == "approvals") {
+            } else if (e.dataField == "approvals") {
                 e.editorOptions.onValueChanged = (args) => {
                     let row = e.row;
                     if (row.data.approvalGroup != this.domain.currentSelectedRelation.approvalGroup && this.domain.recordEdited) {
-                        this.timeout(() => {e.row.data.approvals = args.value ? 'F' : 'T'; }, 0);
+                        this.timeout(() => {
+                            e.row.data.approvals = args.value ? 'F' : 'T';
+                        }, 0);
                         return;
                     } else if (row.data.businessUnit != this.userData.businessUnit) {
-                        this.timeout(() => {e.row.data.approvals = args.value ? 'F' : 'T';}, 0);
+                        this.timeout(() => {
+                            e.row.data.approvals = args.value ? 'F' : 'T';
+                        }, 0);
                         return;
                     } else {
                         this.domain.currentSelectedRelation = row.data;
@@ -336,10 +340,10 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             return row;
         });
         let params = {
-            relationList: approvalGroupList,
-            deptNumber: this.domain.currentSelectedRecord.deptNumber,
-            isNew: true,
-            businessUnit: this.userData.businessUnit
+            "relationList": approvalGroupList,
+            "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
+            "isNew":        true,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmDepartmentToApprovalRelationFormViewService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -356,8 +360,8 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.deptNumber] = angular.copy(this.gridListData);
                 }
                 this.mapSource = new DevExpress.data.DataSource({
-                    store: this.gridListData.slice(),
-                    paginate: false
+                    "store":    this.gridListData.slice(),
+                    "paginate": false
                 });
                 this.clearDomainFlags();
                 this.changeSelectedRow();
@@ -379,16 +383,16 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
 
     createNewRelation() {
         let newRecord = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            approvals: 'T',
-            notification: 'T',
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
+            "approvals":        'T',
+            "notification":     'T',
         };
         this.gridListData.push(newRecord);
         this.domain.currentRelationGridResults.push(newRecord);
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.gridListData.slice(),
-            paginate: false
+            "store":    this.gridListData.slice(),
+            "paginate": false
         });
         this.domain.currentSelectedRelation = newRecord;
         this.changeSelectedRow();
@@ -401,13 +405,13 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
-        })
+        });
     }
 
     deleteRelation() {
         let params = {
-            gdepartmentToAprovalsPk: this.domain.currentSelectedRelation.gdepartmentToAprovalsPk,
-            businessUnit: this.userData.businessUnit
+            "gdepartmentToAprovalsPk": this.domain.currentSelectedRelation.gdepartmentToAprovalsPk,
+            "businessUnit":            this.userData.businessUnit
         };
         let gdepartmentToAprovalsPk = this.domain.currentSelectedRelation.gdepartmentToAprovalsPk;
         this.dmDepartmentToApprovalRelationFormViewService.deleteGDeptToApprovalRecord(params).then(data => {
@@ -444,10 +448,10 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
 
     saveChanges() {
         let params = {
-            relationList: [this.domain.currentSelectedRelation],
-            deptNumber: this.domain.currentSelectedRecord.deptNumber,
-            isNew: this.domain.newRecord ? true : false,
-            businessUnit: this.userData.businessUnit
+            "relationList": [ this.domain.currentSelectedRelation ],
+            "deptNumber":   this.domain.currentSelectedRecord.deptNumber,
+            "isNew":        this.domain.newRecord ? true : false,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.dmDepartmentToApprovalRelationFormViewService.saveOrUpdateRecord(params).then(data => {
@@ -478,8 +482,8 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                         });
                     }
                     this.mapSource = new DevExpress.data.DataSource({
-                        store: this.gridListData.slice(),
-                        paginate: false
+                        "store":    this.gridListData.slice(),
+                        "paginate": false
                     });
                     this.clearDomainFlags();
                     this.changeSelectedRow();
@@ -487,7 +491,6 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
             }
         });
     }
-
 }
 
 export default dmDepartmentToApprovalRelationFormViewController;

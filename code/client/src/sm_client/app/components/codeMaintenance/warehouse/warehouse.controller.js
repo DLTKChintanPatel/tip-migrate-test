@@ -1,4 +1,4 @@
-// LINT_TAG 3DB1D704FB61751745A024F3F3CB8893B88DD7245A90A9D1DAAB29365916CB98
+// LINT_TAG 95A4A785E92F3E5D71C1D5B363AD1276DB21D9AC0A8F8B2A342D939F4E9CF21B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -34,20 +34,20 @@ class WarehouseController extends ComponentController {
                 this.springlogout();
             }
         });
-        if(!this.$state.previousState.name.includes("app.codemaintenance.warehouse")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.warehouse")) {
             this.domain.clear();
         }
 
-        this.readOnly = this.userData.menuAccessMap.RIfrmGWarehouse92.accessType == 'E' ? false : true;
+        this.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
         this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
     }
 
     shouldHideItem(groupName) {
-        const {interfaceType, secInterfaceType} = this.userData.businessUnitObj;
+        const { interfaceType, secInterfaceType } = this.userData.businessUnitObj;
         const itemInterfaceTypeMap = {
-            costpointQCInspection: 'DELTEK',
-            binLocation: 'ORACLE',
-            locationCodeDIT: 'ORACLE',
+            "costpointQCInspection": 'DELTEK',
+            "binLocation":           'ORACLE',
+            "locationCodeDIT":       'ORACLE',
         };
 
         return !(interfaceType === itemInterfaceTypeMap[groupName] || secInterfaceType === itemInterfaceTypeMap[groupName]);
@@ -102,14 +102,14 @@ class WarehouseController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            warehouseRecord: {
+            "warehouseRecord": {
                 ...this.domain.currentSelectedRecord,
-                costpointLeftpadRisn: this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                reqBaanAutomation: this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
-                autoCompleteReceiver: this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                rstatus: 'A'
+                "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
+                "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
+                "rstatus":              'A'
             },
-            isNew: false
+            "isNew": false
         };
 
         this.warehouseService.deleteOrReactivateWarehouseRecord(params).then(data => {
@@ -125,14 +125,14 @@ class WarehouseController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            warehouseRecord: {
+            "warehouseRecord": {
                 ...this.domain.currentSelectedRecord,
-                costpointLeftpadRisn: this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                reqBaanAutomation: this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
-                autoCompleteReceiver: this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                rstatus: 'I'
+                "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
+                "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
+                "rstatus":              'I'
             },
-            isNew: false
+            "isNew": false
         };
 
         this.warehouseService.deleteOrReactivateWarehouseRecord(params).then(data => {
@@ -225,7 +225,6 @@ class WarehouseController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default WarehouseController;

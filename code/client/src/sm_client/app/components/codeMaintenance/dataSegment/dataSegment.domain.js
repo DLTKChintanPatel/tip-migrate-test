@@ -1,4 +1,4 @@
-// LINT_TAG A032AAC013F4CFAC4BC1B3BD95085DD299F03C10212843F8E74FB10ACB636F64
+// LINT_TAG 5238F33702AF6A14CF5CF15E7A4F9CFBA7004F86AD96F6747F6CD20565688923
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,7 @@ class DataSegmentDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.dataSegmentGridData = [];
         this.retrievalMethods = [
             {
                 "method": "Entry"
@@ -31,7 +32,7 @@ class DataSegmentDomain {
 
     dumpToLog () {
         $log.info( 'dataSegmentDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new DataSegmentDomain();

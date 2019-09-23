@@ -1,4 +1,4 @@
-// LINT_TAG D77B89F22062573EFB9D044486116DBC616E163E905A74ACCFD91A90EEF3BB9C
+// LINT_TAG F38C04F06A9EBC04C847162AAA57F362CB6A5C81B6CCFD879CE72EBA407770D5
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -28,6 +28,8 @@ class DataSegmentQueryController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+
+        this.domain.originalGridData = this.domain.dataSegmentGridData;
     }
 
     setUserAccess() {
