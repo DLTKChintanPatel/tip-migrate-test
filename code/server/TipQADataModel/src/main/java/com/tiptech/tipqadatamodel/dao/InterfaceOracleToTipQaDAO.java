@@ -1,4 +1,4 @@
-// LINT_TAG 3973BB332CD38BC3FFC023DD3FF12289DCA8C22038FB72677DEE70C5EB31892
+// LINT_TAG 66BF2BEADA914AD12FEFCC585B0BEA4DEF735ABA7A56074E6C9FA60735DD6A10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2235,7 +2235,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2312,7 +2317,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     if(operatingUnits.isEmpty()) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Organization Code' is invalid");
@@ -2396,7 +2406,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    if(isNull(agentOptions.organizationID)){
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor agent Error: 'Agent Organization ID ' is null");
+                        return false;
+                    }
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
                     if (!isNull(lastRan)) {

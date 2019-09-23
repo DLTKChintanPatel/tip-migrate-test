@@ -1,4 +1,4 @@
-// LINT_TAG F5FD472EC31F257C108C27E87808E93340E2842D92065420C76C6AC12DE44A2A
+// LINT_TAG 43DD9D47D66FE6A22D161D6821F302DBB781488799F9D4F67355E2CFFAA8C3C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -629,6 +629,7 @@ public class InterfaceToTipQaDAO {
             qicRanks.setSrCategory(srCategory);
             qicRanks.setSupplierNumber(vNumber);
             qicRanks.setRank(100);
+            qicRanks.setAttachmentGrp(0);
 
             List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory,businessUnit);
             if(qicWeights.size() == 0) {
@@ -2383,7 +2384,11 @@ public class InterfaceToTipQaDAO {
                         stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                     }
                 }
-            } finally {
+            }catch (Exception e) {
+                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+            }
+            finally {
                 agentLog.pushAgentLog(logs, true);
             }
             logs.clear();
