@@ -1,4 +1,4 @@
-// LINT_TAG 4EF23D1AEAA02E63D6A76532C1570D5A3B411D6B5A72E7F6A579D955F729BDE2
+// LINT_TAG 87685E2286145BCEBA9FD94896AE5CD13E156624D50AC46139719E3F0DF7BE62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1292,7 +1292,7 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), null);
                     Boolean saveResult = false;
                     try {
-                        saveResult = gCommCodeDAO.saveOrUpdateWithoutTransaction(commodity);
+                        saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
