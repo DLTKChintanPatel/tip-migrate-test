@@ -41,8 +41,8 @@
                     ng-attr-title="{{vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}">{{vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" name="none" autocomplete="off">
+                <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                    ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" ng-change="vm.valueChanged()" name="none" autocomplete="off">
             </div>
         </div>
         <br>
