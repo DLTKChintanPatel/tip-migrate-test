@@ -1,5 +1,5 @@
 
-// LINT_TAG 305738920C2C75F972908C3170ABBFB400ED01A07340C755740497CF07424110
+// LINT_TAG 279413579160BBD937731EF44EAB1C71984A75D3C492ED10D1199285C7F67318
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -23,9 +23,15 @@ import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
@@ -36,6 +42,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Properties;
+import javax.mail.Authenticator;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -953,4 +963,201 @@ public class NotificationTemplateService {
         }
         return response;
     }
+    
+    public void sendEmailNotificationForTransactedComponent(GItemMaster itemMaster, String templateDescription, AcIds buyer,
+            UpdateLotTransactionRecordRequestDTO lotTransactionDetails, UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(userInfo.getBusinessUnit());
+            GNotificationTemplate notificationTemplate = null;
+            if(!StringHelper.isNullorEmpty(templateDescription)) {
+                notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "TCM", businessUnitList);
+            }
+            notificationTemplate = notificationTemplate != null ? populateTemplateFieldsForTcmNotification(notificationTemplate, lotTransactionDetails, snTransactionDetails) : null;
+            List<String> toEmails = new ArrayList();
+            toEmails.add(buyer.getEmail());
+            GEmailMsgWeb emailMsg = new GEmailMsgWeb();
+            if(notificationTemplate == null) {
+                //Forming email log message
+                emailMsg.setRecipientCode(buyer.getLoginid());
+                emailMsg.setRecipientType("U");
+                emailMsg.setRecipntEmailAddr(String.join(";", toEmails));
+                String messageType = "";
+                messageType = messageType + "TCM";
+                emailMsg.setMessageType(messageType);
+                emailMsg.setMessageText("");
+                emailMsg.setComments("");
+                emailMsg.setEnteredDate(dateUtils.getCurrentDBDate());
+                emailMsg.setSentDate(null);
+                emailMsg.setrStatus("A");
+                emailMsg.setBusinessUnit(userInfo.getBusinessUnit());
+                emailMsg.setMessageText2(null);
+                emailMsg.setReportType(null);
+                emailMsg.setPrimaryLogins(buyer.getLoginid());
+                emailMsg.setCcLogins(null);
+                emailMsg.setCcEmailAddr(null);
+                emailMsg.setMessageMtsn(0);
+                emailMsg.setRecipntEmailAddr2(null);
+                emailMsg.setCcEmailAddr2(null);
+                emailMsg.setDocumentSn(null);
+                emailMsg.setSiteCode(null);
+                String errorMessage = "No TCM 'Material Over Consumption Notification Template' exists in IM Setup. Unable to send Over-Consumption Notification";
+                emailMsg.setrStatus("E");
+                emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                emailMsg.setBothMessageText(errorMessage);  
+                
+            } else  {
+                emailMsg = createEmailMsgWeb(notificationTemplate, buyer, toEmails, dateUtils.getCurrentDBDate(), false);
+                try {
+                    sendEmailNotificationUsingTemplate(notificationTemplate, buyer);
+                    //Forming success message
+                    EmailNotificationSuccessOrErrorMessageDTO successMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
+                    successMsgDTO.setSuccessMsg("Successfully Sent TCM Material Over Consumption Notification for Work Order: <WO>, Component: <CMP>, Buyer: Buyer <LOGIN>");
+                    successMsgDTO.setWorkOrder(lotTransactionDetails != null ?
+                            lotTransactionDetails.getWorkOrder() : 
+                            (snTransactionDetails != null ? 
+                                    snTransactionDetails.getWorkOrder() : null));
+                    successMsgDTO.setPartNumber(lotTransactionDetails != null ?
+                            (lotTransactionDetails.getTransactionRecord() != null ?
+                                    lotTransactionDetails.getTransactionRecord().getPartNumber() : null) : 
+                            (snTransactionDetails != null ? 
+                                    (snTransactionDetails.getTransactionRecord() != null ?
+                                    snTransactionDetails.getTransactionRecord().getPartNumber() : null)
+                                    : null));
+                    successMsgDTO.setLoginId(buyer.getLoginid());
+                    String successMessage = formEmailNotificationSuccessOrErrorMsg(successMsgDTO, true);
+                    emailMsg.setrStatus("D");
+                    emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                    emailMsg.setBothMessageText(successMessage);
+                } catch (Exception e) {
+                    if(e.getMessage().equals("HAS_NO_EMAIL_ADDRESS")) {
+                        EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
+                        errorMsgDTO.setErrorMsg("Buyer <LOGIN> does not have an associated Email Address");
+                        errorMsgDTO.setLoginId(buyer.getLoginid());
+                        String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
+                        emailMsg.setrStatus("E");
+                        emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                        emailMsg.setBothMessageText(errorMessage);
+                    } else {
+                        logger.error("Email not sent",e);
+                    }
+                }
+            }
+            //Inserting Log
+            try {
+                emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+            } catch (Exception e) {
+                System.err.println(e.getMessage());
+            }
+    }
+    
+    public void sendEmailNotificationUsingTemplate(GNotificationTemplate notificationTemplate, AcIds loginId) throws Exception {
+        String email = loginId.getEmail();
+        if(!StringHelper.isNullorEmpty(email)) {
+            try {
+                String smtpHost = PropertyUtil.getSystemPropertiesValue("SMTP_HOST");
+                String smtpPort = PropertyUtil.getSystemPropertiesValue("SMTP_PORT");
+                String smtpUserName = notificationTemplate.getFromEmail().equals("SMTP_USERNAME") ?
+                        PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME") : notificationTemplate.getFromEmail();
+                String smtpPassword = PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD");
+                Properties props = new Properties();
+                props.put("mail.smtp.host", smtpHost); //SMTP Host
+                props.put("mail.smtp.port", smtpPort); //SMTP Port
+
+                //create Authenticator object to pass in Session.getInstance argument
+                Authenticator auth = new Authenticator() {
+                    //override the getPasswordAuthentication method
+                    protected PasswordAuthentication getPasswordAuthentication() {
+                        return new PasswordAuthentication(smtpUserName, smtpPassword);
+                            }
+                    };
+                Session session = Session.getInstance(props, auth);
+                NotificationService.sendHTMLEmail(session, smtpUserName, smtpUserName, email, notificationTemplate.getSubject(), notificationTemplate.getContentText(), dateUtils.getCurrentDBDate());
+            } catch (Exception e) {
+                throw e;
+            }
+        } else {
+            Exception e = new Exception("HAS_NO_EMAIL_ADDRESS");
+            throw e;
+        }
+    }
+    
+    public GNotificationTemplate populateTemplateFieldsForTcmNotification(GNotificationTemplate notificationTemplate,
+            UpdateLotTransactionRecordRequestDTO lotTransactionDetails, UpdateSnTransactionRecordRequestDTO snTransactionDetails) {
+        String text = notificationTemplate.getContentText();
+        String planningGroup = "";
+        String workOrder = "";
+        String project = "";
+        String subinventory = "";
+        String lotCode = "";
+        String totalRequiredQuantity = "";
+        String issuedQuantity = "";
+        if(lotTransactionDetails != null) {
+            planningGroup = lotTransactionDetails.getTransactionRecord().getPlanningGroup() != null ?
+                    lotTransactionDetails.getTransactionRecord().getPlanningGroup() : planningGroup;
+            project = lotTransactionDetails.getProject() != null ?
+                    lotTransactionDetails.getProject() : project;
+            workOrder = lotTransactionDetails.getWorkOrder() != null ?
+                    lotTransactionDetails.getWorkOrder() : workOrder;
+            subinventory = lotTransactionDetails.getTransactionRecord().getSubinventory() != null ?
+                    lotTransactionDetails.getTransactionRecord().getSubinventory() : subinventory;
+            lotCode = lotTransactionDetails.getTransactionRecord().getLotNumber() != null ?
+                    lotTransactionDetails.getTransactionRecord().getLotNumber() : lotCode;
+            totalRequiredQuantity = lotTransactionDetails.getTotalRequiredQuantity() != null ?
+                    lotTransactionDetails.getTotalRequiredQuantity().toString() : totalRequiredQuantity;
+            issuedQuantity = lotTransactionDetails.getIssuedQuantity() != null ?
+                    lotTransactionDetails.getIssuedQuantity().toString() : issuedQuantity;
+        } else if(snTransactionDetails != null) {
+            planningGroup = snTransactionDetails.getTransactionRecord().getPlanningGroup() != null ?
+                    snTransactionDetails.getTransactionRecord().getPlanningGroup() : planningGroup;
+            workOrder = snTransactionDetails.getWorkOrder() != null ? snTransactionDetails.getWorkOrder() : workOrder;
+            project = snTransactionDetails.getProject() != null ?
+                    snTransactionDetails.getProject() : project;
+            subinventory = snTransactionDetails.getTransactionRecord().getSubinventory() != null ?
+                    snTransactionDetails.getTransactionRecord().getSubinventory() : subinventory;
+            lotCode = snTransactionDetails.getTransactionRecord().getLotNumber() != null ?
+                    snTransactionDetails.getTransactionRecord().getLotNumber() : lotCode;
+            totalRequiredQuantity = snTransactionDetails.getTotalRequiredQuantity() != null ?
+                    snTransactionDetails.getTotalRequiredQuantity().toString() : totalRequiredQuantity;
+            issuedQuantity = snTransactionDetails.getIssuedQuantity() != null ?
+                    snTransactionDetails.getIssuedQuantity().toString() : issuedQuantity;
+        }
+        if(text.contains(generateKeyForFields("Planning Group"))) {
+            text = text.replace(generateKeyForFields("Planning Group"), planningGroup);
+        }
+        if(text.contains(generateKeyForFields("Work Order"))) {
+            text = text.replace(generateKeyForFields("Work Order"), workOrder);
+        }
+        if(text.contains(generateKeyForFields("Project"))) {
+            text = text.replace(generateKeyForFields("Project"), project);
+        }
+        if(text.contains(generateKeyForFields("Lot Code"))) {
+            text = text.replace(generateKeyForFields("Lot Code"), lotCode);
+        }
+        if(text.contains(generateKeyForFields("Subinventory"))) {
+            text = text.replace(generateKeyForFields("Subinventory"), subinventory);
+        } 
+        if(text.contains(generateKeyForFields("Total Required Quantity"))) {
+            text = text.replace(generateKeyForFields("Total Required Quantity"), totalRequiredQuantity);
+        }
+        if(text.contains(generateKeyForFields("Issued Quantity"))) {
+            text = text.replace(generateKeyForFields("Issued Quantity"), issuedQuantity);
+        }
+        notificationTemplate.setContentText(text);
+        return notificationTemplate;
+    }
+    
+    public String formEmailNotificationSuccessOrErrorMsg(EmailNotificationSuccessOrErrorMessageDTO successOrErrorMsgDTO, boolean isSuccess) {
+        String message = isSuccess ?  successOrErrorMsgDTO.getSuccessMsg() : successOrErrorMsgDTO.getErrorMsg();
+        if(successOrErrorMsgDTO.getWorkOrder() != null) {
+            message = message.replace("<WO>", successOrErrorMsgDTO.getWorkOrder());
+        }
+        if(successOrErrorMsgDTO.getPartNumber() != null) {
+            message = message.replace("<CMP>", successOrErrorMsgDTO.getPartNumber());
+        }
+        if(successOrErrorMsgDTO.getLoginId() != null) {
+            message = message.replace("<LOGIN>", successOrErrorMsgDTO.getLoginId());
+        }
+        return message;  
+    }
+    
 }

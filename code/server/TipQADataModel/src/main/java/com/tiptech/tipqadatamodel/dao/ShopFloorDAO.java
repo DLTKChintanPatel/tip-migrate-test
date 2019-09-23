@@ -1,4 +1,4 @@
-// LINT_TAG A1D50A6EFF7C16C92F0F77BFA6E240F1704745ACED07C3EECD39C90A4F769036
+// LINT_TAG 5FA20D4007F827B119B66A28F5CCE08D75D3ECA64192D8670AF12CAD541DD03F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1680,7 +1680,7 @@ public class ShopFloorDAO extends BaseDAO {
         return responseList;
     }
     
-    public List<GSnTransactions> getSnTransactionRecords(String businessUnit, long projectId, long taskId, String warehouse, String planningGroup) {
+    public List<GSnTransactions> getSnTransactionRecords(String businessUnit, Long projectId, Long taskId, String warehouse, String planningGroup) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GSnTransactions.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -1692,7 +1692,7 @@ public class ShopFloorDAO extends BaseDAO {
         return results;
     }
     
-    public List<GLotTransactions> getLotTransactionRecords(String businessUnit, long projectId, long taskId, String warehouse, String planningGroup) {
+    public List<GLotTransactions> getLotTransactionRecords(String businessUnit, Long projectId, Long taskId, String warehouse, String planningGroup) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GLotTransactions.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
