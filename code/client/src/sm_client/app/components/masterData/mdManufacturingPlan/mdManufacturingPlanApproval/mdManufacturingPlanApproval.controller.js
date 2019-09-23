@@ -1,4 +1,4 @@
-// LINT_TAG 6470C55E226FA4B6BC05ADEE294EADBB527720E6C0D99D758C5652DD33E2F2D1
+// LINT_TAG E4C13A1978A5F4C4F29AE996A517251C332959B5DF02DAD69B1BEC6107A68617
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -74,6 +74,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
             this.viewOnly = this.domain.isScreenReadOnly;
             this.dateCompleted = angular.copy(this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
+            this.whoModified = this.parentObject.whoModified;
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
                 "moduleType":          'G',
@@ -162,13 +163,13 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
-            let deselectRows = [];
-            this.selectedRowDataList.forEach(row => {
-                if (row.planItem != this.planItem || row.planApprovalStatus) {
-                    deselectRows.push(row);
-                }
-            });
-            e.component.deselectRows(deselectRows);
+            // let deselectRows = [];
+            // this.selectedRowDataList.forEach(row => {
+            //     if (row.planItem != this.planItem || row.planApprovalStatus) {
+            //         deselectRows.push(row);
+            //     }
+            // });
+            // e.component.deselectRows(deselectRows);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -501,6 +502,16 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     self.loadGAApprovalsGrid();
                 }
             });
+    }
+
+    isReadyForApprovalDisabled() {
+        if ( this.mdSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+            return true;
+        } else {
+            this.dateCompleted = '';
+            this.whoModified = '';
+            return false;
+        }
     }
 }
 

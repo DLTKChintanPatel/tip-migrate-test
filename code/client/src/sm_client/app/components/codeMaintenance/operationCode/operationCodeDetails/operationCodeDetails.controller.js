@@ -1,4 +1,4 @@
-// LINT_TAG D1CB9B38A051FC4C7EB71088FB6DC0299EF9272F6EC478BEC85B06DB589A4353
+// LINT_TAG 5C38F415E664EBA15B8B544D9780B35187B4014BA89BF4FF99D8329D52626E75
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -606,8 +606,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else if ( data.message ) {
+            } else if ( data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
                 this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage = this.warningMessage.replace("%1%",  this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode );
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG D5EC76C8B814EB777A5D24F018ACBE26F7B676E7E4BDEDE439F123BD62254D23
+// LINT_TAG A617EFC23D3896B485C86C9D889CA3E5C23A3657B2A17132DA4F21412CC04476
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -631,7 +631,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     launchTcDetail() {
         if (this.isMultiple) {
-            getGridInstance(this.multiDefectGridContainer).saveEditData(); 
+            getGridInstance(this.multiDefectGridContainer).saveEditData();
         }
         let params = {
             "fromState": 'app.testinspect.testinspectcreate',
@@ -793,7 +793,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     createNCButtonClick() {
         $log.info("createNCButtonClick");
         if (this.isMultiple) {
-            getGridInstance(this.multiDefectGridContainer).saveEditData(); 
+            getGridInstance(this.multiDefectGridContainer).saveEditData();
         }
         this.createNC();
     }
@@ -874,7 +874,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "operationCustomPopupDTO": customPopupData,
             "inspectionQty":           this.dataObject.inspQty,
             "skipPartValidation":      this.skipPartValidation ? this.skipPartValidation : false,
-            "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false
+            "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
+            "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+            "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
         };
     }
     isNeedsFailChain() {
@@ -1601,7 +1603,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                                     + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
                                     && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
-                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF; 
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
                                 } else if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection) {
                                     opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
                                 } else if (serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
@@ -1632,10 +1634,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     sortSerialNum(snOpList) {
         snOpList.sort(function (a, b) {
             if (a.serialNum < b.serialNum) {
-                return -1; 
+                return -1;
             }
             if (a.serialNum > b.serialNum) {
-                return 1; 
+                return 1;
             }
         });
         return snOpList;

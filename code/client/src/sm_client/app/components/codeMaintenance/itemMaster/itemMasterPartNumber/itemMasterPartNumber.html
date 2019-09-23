@@ -177,10 +177,11 @@
                         <div class="col-md-12 col-sm-12">
                             <label >{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}</label>
                             <span>
-                                <select ng-model="vm.domain.headerData.manufacturingPlanRequired" ng-change="vm.manufacturingPlanRequiredChanged()" style="text-transform: capitalize" class="form-control">
-                                    <option value="yes">{{vm.vari[0].YES}}</option>
-                                    <option value="no">{{vm.vari[0].NO}}</option>
-                                </select>
+                                <input type="checkbox"
+                                    ng-change="vm.manufacturingPlanRequiredChanged()"
+                                    ng-model="vm.domain.headerData.manufacturingPlanRequired"
+                                    ng-true-value="'yes'" 
+                                    ng-false-value="'no'">
                             </span>
                         </div>
                     </div>

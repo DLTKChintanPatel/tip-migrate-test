@@ -1,4 +1,4 @@
-// LINT_TAG 13839A2F20C1BEC4293F9CD5BB9DA3F65CAD5FAA7823590B49910DB6C3B76F60
+// LINT_TAG 16C18AF6B0FA36905AE2AB4CE29DD649E34AC1F97914ED59E330563E1C728A1C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -110,6 +110,8 @@ class OperationCodeDefectController extends OperationCodeController {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                 "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+                "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
+                "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
             };
             this.operationCodeDefectRelationService.getOperationDefectRelationList( params ).then( data =>{
                 if ( data.message ) {
