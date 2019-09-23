@@ -1,4 +1,4 @@
-// LINT_TAG 20C0205FB11A129D37851F7BE227691BF9538EF6844DFC63E010686FA3241B69
+// LINT_TAG 5641EA9014EC86DE5A34F703B36E705614B661399F02A549503C6D2DB924FDCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -55,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -353,6 +356,12 @@ public class ShopFloorService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -3408,15 +3417,60 @@ public class ShopFloorService {
         return response;
     } 
     
-    public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) {
+    public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        if(request.isSendEmailNotification()) {
+            try {
+                initiateTransactionEmailNotification(request, null);
+            } catch(Exception e) {
+                logger.error(e.getMessage(),e);
+            }
+        }
         return response;
     } 
     
-    public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) {
+    public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        if(request.isSendEmailNotification()) {
+            try {
+                initiateTransactionEmailNotification(null, request);
+            } catch(Exception e) {
+                logger.error(e.getMessage(),e);
+            }
+        }
         return response;
-    } 
+    }
+    
+    private void initiateTransactionEmailNotification(UpdateLotTransactionRecordRequestDTO lotTransactionDetails, 
+        UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
+        String upperLevelWorkOrderPartNumber = "";
+        String businessUnit = userInfo.getBusinessUnit();
+        if(lotTransactionDetails != null) {
+            upperLevelWorkOrderPartNumber = lotTransactionDetails.getUpperLevelWorkOrderPartNumber();
+        } else if(snTransactionDetails != null) {
+            upperLevelWorkOrderPartNumber = snTransactionDetails.getUpperLevelWorkOrderPartNumber();
+        }
+        List<String> buList = new ArrayList();
+        buList.add(businessUnit);
+        GItemMasterExt itemExt = itemDAO.getItemMasterExt(upperLevelWorkOrderPartNumber, businessUnit);
+        if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
+            GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
+                    businessUnit);
+            if(partDetails != null && partDetails.getPartBuyer() != null) {
+                AcIds buyer = accessControlDAO.getLoginId(partDetails.getPartBuyer());
+                if(buyer != null){
+                    List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);
+                    if(imSetup != null && imSetup.size() > 0) {
+                        String notificationTemplate = imSetup.get(0).getMatlOverConsNotifTemplate();
+                        notificationTemplateService.sendEmailNotificationForTransactedComponent(partDetails, notificationTemplate,
+                                buyer, lotTransactionDetails , snTransactionDetails);
+                    }
+                } else {
+                    throw new Exception("NO_SUCH_LOGINID");
+                }
+            }
+        }
+    }
 }
