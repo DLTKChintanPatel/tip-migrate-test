@@ -1,4 +1,4 @@
-// LINT_TAG CD7D44EC5273BD6306E2E1A3ACA5EDB3B091BA747126AC4BAD94E5D253939ED6
+// LINT_TAG 2691640499D5629BEA838A7E55246CC42D81AC9ABF73BAF70BBB6886CAF09966
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2504,7 +2504,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Long insertIntoWipMoveTransInterface(Session sessionOra, GHostTrans record,
                                                    long logId, List<AgentLogDTO> logs) throws Exception {
         Long response = null;
+        Transaction tx = null;
         try {
+            tx = sessionOra.beginTransaction();
             Long nextSequence = getNextSequenceFromWipInterface(sessionOra, logId, logs);
 
             boolean notNullFlag = false;
@@ -2512,7 +2514,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if (notNull(record.getQtyAccepted())) {transQty += record.getQtyAccepted().longValue(); notNullFlag = true;}
             if (notNull(record.getQtyRejected())) {transQty += record.getQtyRejected().longValue(); notNullFlag = true;}
             if (notNull(record.getQtyScrap())) {transQty += record.getQtyScrap().longValue(); notNullFlag = true;}
-            if (notNullFlag == false) {transQty = null;}
+            if (!notNullFlag) {transQty = null;}
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" INSERT INTO WIP.WIP_MOVE_TXN_INTERFACE ( ");
@@ -2536,9 +2538,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             sqlQuery.executeUpdate();
-
+            tx.commit();
             response = nextSequence;
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in operationOut: " + e.getMessage(), logs);
         }
@@ -2551,13 +2556,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = null;
         Session session = null;
-        Transaction txOra = null;
-        Transaction tx = null;
         try {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
-            txOra = sessionOra.beginTransaction();
-            tx = session.beginTransaction();
             List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
             for (GHostTrans record: gHostTrans) {
                 Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs);
@@ -2592,12 +2593,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed operationOut");
 
-            if (txOra != null) {
-                txOra.commit();
-            }
-            if (tx != null) {
-                tx.commit();
-            }
             if (session != null) {
                 session.close();
             }
