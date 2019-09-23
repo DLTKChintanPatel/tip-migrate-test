@@ -1,4 +1,4 @@
-// LINT_TAG ECAF2ECA8EBC73DF38B0251CBD72B75F2A378202D5E546A29D1144812DC5938C
+// LINT_TAG 8C8EB0D8B6BD11B4FDADD858FF77CFFB518BAA9D732F99D2306E4081DE7FB814
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -169,6 +169,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw exception;
         } 
     }
+
     void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
         
         
@@ -209,6 +210,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             
         }    
     }
+
     void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
         
         try {
@@ -244,6 +246,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw exception;
         }
     }
+
     public Boolean processAgentMaterialTransactions (AgentInfoDTO agentInfo, long logId){
         Boolean response = false;
         Session sessionOra = null;
@@ -324,6 +327,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
+
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = true;
         QAToOracleOptions agentOptions;

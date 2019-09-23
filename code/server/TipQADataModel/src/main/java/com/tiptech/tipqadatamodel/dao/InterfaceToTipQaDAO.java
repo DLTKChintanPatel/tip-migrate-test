@@ -1,4 +1,4 @@
-// LINT_TAG 38EBA4AA2F5E5BA23D74F2A23787AFA5F8AC7C4F4DDD6C0E556BB17F906F6B76
+// LINT_TAG 868B771CEE35B458BC4FC1D6738C4D83DF797711904C8DCD59FD71B20A7A3D3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4263,23 +4263,18 @@ public class InterfaceToTipQaDAO {
     }
 
     public Boolean processAgentInventory(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
-        Session session = sessionFactory.openSession();
-        try {
-            Boolean response = processSnTransaction(businessUnit, agentInfo, logId, session);
-            response = processLotTransaction(businessUnit, agentInfo, logId, session) && response;
-            return response;
-        } finally {
-            session.close();
-        }
+        Boolean response = processSnTransaction(businessUnit, agentInfo, logId);
+        response = processLotTransaction(businessUnit, agentInfo, logId) && response;
+        return response;
     }
 
-    private Boolean processSnTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId, Session session) throws Exception {
+    private Boolean processSnTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SnTransaction");
-            List<StgSnTransactions> stgSnTransactionsList = stgSnTransactionsDAO.getSnTransactions(businessUnit, session);
+            List<StgSnTransactions> stgSnTransactionsList = stgSnTransactionsDAO.getSnTransactions(businessUnit);
             for(StgSnTransactions snTransactions : stgSnTransactionsList) {
                 String errorMessage = null;
                 String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
@@ -4301,14 +4296,14 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), propertiesToSkip); // rstatus
                     Boolean saveResult = false;
                     try {
-                        saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord, session);
+                        saveResult = gSnTransactionsDAO.saveGSnTransaction(gSnTransactions, newRecord);
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
                     }
                     snTransactions.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, snTransactions);
-                    stgSnTransactionsDAO.saveSnTransaction(snTransactions, false, logId, agentInfo, logs, session);
+                    stgSnTransactionsDAO.saveSnTransaction(snTransactions, false, logId, agentInfo, logs);
                 }
             }
             response = true;
@@ -4322,13 +4317,13 @@ public class InterfaceToTipQaDAO {
         return  response;
     }
 
-    private Boolean processLotTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId, Session session) throws Exception {
+    private Boolean processLotTransaction(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started LotTransaction");
-            List<StgLotTransactions> stgLotTransactionsList = stgLotTransactionsDAO.getLotTransactions(businessUnit, session);
+            List<StgLotTransactions> stgLotTransactionsList = stgLotTransactionsDAO.getLotTransactions(businessUnit);
             for(StgLotTransactions lotTransactions : stgLotTransactionsList) {
                 String errorMessage = null;
                 String logMessage = String.format("LotTransaction Record Part Number: %s, Quantity: %s, " +
@@ -4351,14 +4346,14 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), propertiesToSkip);
                     Boolean saveResult = false;
                     try {
-                        saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord, session);
+                        saveResult = gLotTransactionsDAO.saveGLotTransaction(gLotTransactions, newRecord);
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
                     }
                     lotTransactions.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
-                    stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs, session);
+                    stgLotTransactionsDAO.saveLotTransaction(lotTransactions, false, logId, agentInfo, logs);
                 }
             }
             response = true;

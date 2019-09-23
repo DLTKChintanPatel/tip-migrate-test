@@ -1,4 +1,4 @@
-// LINT_TAG 14B01EF02129AFC77E8C92FA7E98C85C65EB0BB8BCAFE8CA33D5F952A6735836
+// LINT_TAG 3973BB332CD38BC3FFC023DD3FF12289DCA8C22038FB72677DEE70C5EB31892
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,10 +181,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private  StgPoDistributionsDAO stgPoDistributionsDAO;
-
-    @Autowired
-    private SessionFactory sessionFactory;
-
+    
     @Autowired
     private StgSnTransactionsDAO stgSnTransactionsDAO;
 
@@ -4354,7 +4351,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if(!isNull(sessionFactoryORA)) {
                 Session sessionORA = sessionFactoryORA.openSession();
-                Session sessionTipWeb = sessionFactory.openSession();
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
@@ -4425,7 +4421,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         snTransactions.setHostMrpType(agentInfo.getMrpType());
                         snTransactions.setrStatus("A");
 
-                        response = stgSnTransactionsDAO.saveSnTransaction(snTransactions,true,logId, agentInfo, logs, sessionTipWeb);
+                        response = stgSnTransactionsDAO.saveSnTransaction(snTransactions,true,logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -4433,7 +4429,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     sessionORA.close();
-                    sessionTipWeb.close();
                 }
             }
         } catch (Exception e) {
@@ -4502,7 +4497,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             if(!isNull(sessionFactoryORA)) {
                 Session sessionORA = sessionFactoryORA.openSession();
-                Session sessionTipWeb = sessionFactory.openSession();
                 try {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
@@ -4574,7 +4568,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             lotTransactions.setrStatus("A");
                         }
 
-                        response = stgLotTransactionsDAO.saveLotTransaction(lotTransactions,newRecord,logId,agentInfo,logs,sessionTipWeb);
+                        response = stgLotTransactionsDAO.saveLotTransaction(lotTransactions,newRecord,logId,agentInfo,logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -4582,7 +4576,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     sessionORA.close();
-                    sessionTipWeb.close();
                 }
             }
 
