@@ -1,4 +1,4 @@
-// LINT_TAG 60F725569D8CB396E087B808D2C9E8D3F6FD09BD9A2DBB29D8C29D197ADE5D4E
+// LINT_TAG F5FD472EC31F257C108C27E87808E93340E2842D92065420C76C6AC12DE44A2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2362,7 +2362,7 @@ public class InterfaceToTipQaDAO {
                         Boolean saveResult = false;
                         String errorMessage = null;
                         try {
-                            saveResult = gVendorDAO.saveOrUpdateWithoutTransaction(gVendor);
+                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
@@ -2374,7 +2374,7 @@ public class InterfaceToTipQaDAO {
                                 gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                                 gVendorSites.setBusinessUnit(businessUnit);
                                 gVendorSites.setVNumber(stgVendor.getvNumber());
-                                gVendorSitesDAO.saveOrUpdateWithoutTransaction(gVendorSites);
+                                gVendorSitesDAO.saveOrUpdateGVendorSites(gVendorSites);
                             }
                             updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                         }
@@ -2414,7 +2414,7 @@ public class InterfaceToTipQaDAO {
                     if (!Objects.equals(supStatus, origStatus)) {
                         if ("F".equals(ASBSC)) {
                             gVendor.setVStatus("U");
-                            gVendorDAO.saveOrUpdateWithoutTransaction(gVendor);
+                            gVendorDAO.saveOrUpdateGVendor(gVendor);
                         }
                         String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
                         updateSrStateChange(stgSites, newRecord, siteCode);
@@ -2459,7 +2459,7 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgSites, vendorSites, propertiesToSkip);
                         Boolean saveResult = false;
                         try {
-                            saveResult = gVendorSitesDAO.saveOrUpdateWithoutTransaction(vendorSites);
+                            saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
