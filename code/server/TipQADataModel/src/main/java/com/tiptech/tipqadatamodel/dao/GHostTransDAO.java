@@ -1,4 +1,4 @@
-// LINT_TAG E56236DC5F93BA689407E5CBC1397690DC3B8214FC939D262B18C64EC3048938
+// LINT_TAG 63001A970AC5996E5BB290420B18571B168711C159E253C73CE234E240DF352
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -11,24 +11,33 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "gHostTransDAO")
 public class GHostTransDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    @Transactional
     public void saveOrUpdateGHostTrans(GHostTrans gHostTrans, boolean isNew) {
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if(isNew) {
                 session.save(gHostTrans);
             } else {
                 session.update(gHostTrans);
             }
+            tx.commit();
         } catch (Exception e) {
-            e.printStackTrace();
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
-
+            session.close();
         }
     }
     public void updateGHostTrans(GHostTrans gHostTrans, Session session) throws Exception{
