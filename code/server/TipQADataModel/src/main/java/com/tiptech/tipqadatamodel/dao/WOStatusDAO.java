@@ -56,6 +56,8 @@ public class WOStatusDAO extends BaseDAO {
             sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
             sql.append("    FROM G_OPERATION \n");
             sql.append("    WHERE OPERATION_CODE = IP.OPERATION_CODE \n");
+            sql.append("    AND PLAN_NUMBER IS NULL \n");
+            sql.append("    AND PLAN_REVISION IS NULL \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD, \n");
             sql.append("    IP.WORK_ORDER \n");
             sql.append("FROM IP_RECORD IP \n");
@@ -322,6 +324,8 @@ public class WOStatusDAO extends BaseDAO {
             sql.append(" \n");
         }
         sql.append("AND (G.OPERATION_CODE = S.OPERATION) \n");
+        sql.append("AND (G.PLAN_NUMBER IS NULL) \n");
+        sql.append("AND (G.PLAN_REVISION IS NULL) \n");
         sql.append("AND G.BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit) \n");
         sql.append("AND G.LAUNCH_EXTERNAL_TYPE = 'S' \n"); //Only view Operation Method "S" records in WO Status Test / Inspection grid view.
         if (operation != null) {

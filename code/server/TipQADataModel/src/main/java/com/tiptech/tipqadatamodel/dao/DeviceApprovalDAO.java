@@ -757,7 +757,7 @@ public class DeviceApprovalDAO {
     
     public List<GWorkOrderStepRoutingDTO> getWoOperationRoutingSteps(String businessUnit, String workOrder, SnSetupDTO snSteup){
         List<GWorkOrderStepRoutingDTO> response = new ArrayList<>();
-        StringBuilder sb = new StringBuilder(200);
+        StringBuilder sb = new StringBuilder(2048);
         sb.append(" select \n" +
                     "      gwo.WORK_ORDER \n" +
                     "    , gwo.STEP_ORDER \n" +
@@ -768,7 +768,9 @@ public class DeviceApprovalDAO {
                     "    , gwo.OPERATION_CODE \n" +
                     " from \n" +
                     "      g_work_order_operation_steps gwo \n" +
-                    "    , g_operation o\n" +
+                    "    , g_operation o left join g_operation_ext \n" +
+                    "   on o.G_OPERATION_PK = g_operation_ext.G_OPERATION_PK  and  o.REVISION = g_operation_ext.REVISION \n" +
+                    "    , g_work_orders \n" +
                     "    , (select \n" +
                     "            max(route_rev) route_rev\n" +
                     "          , business_unit\n" +
@@ -790,7 +792,19 @@ public class DeviceApprovalDAO {
                     "  and gwo.step_order        = mrr.step_order\n" +
                     "  and gwo.step_order_sub    = mrr.step_order_sub  \n" +
                     "  and gwo.route_rev         = mrr.route_rev\n" +
+                    "  and  gwo.work_order = g_work_orders.work_order\n" +
+                    "  and  gwo.business_unit = g_work_orders.business_unit\n" +
                     "  and o.use_as_devhist_rec = 'T' \n");
+                    sb.append(" and ( ");
+                    sb.append(" (g_work_orders.plan_number is NULL and o.plan_number is NULL ) ");
+                    sb.append("  or (g_work_orders.plan_number is not NULL and o.plan_number = g_work_orders.plan_number and o.plan_revision = g_work_orders.plan_revision )");
+                    sb.append("  or (g_work_orders.plan_number is not NULL and g_operation_ext.common_operation = 'T' and (");
+                    sb.append("  select count(*) from g_operation op2 ");
+                    sb.append("    where op2.operation_code = gwo.operation_code ");
+                    sb.append("      and op2.plan_number = g_work_orders.plan_number ");
+                    sb.append("      and op2.plan_revision = g_work_orders.plan_revision ");
+                    sb.append("      and op2.business_unit = :businessUnit ) = 0 ) ");
+                    sb.append(" ) ");
                     if(!isNullorEmpty(snSteup.getUseAltOpDeviceApproval()) && snSteup.getUseAltOpDeviceApproval().equals("T")){
                         sb.append("  and gwo.alt_operation = 'N' \n");
                     }
