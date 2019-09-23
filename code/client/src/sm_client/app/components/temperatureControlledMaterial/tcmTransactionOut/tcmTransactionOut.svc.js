@@ -22,10 +22,6 @@ class TcmTransactionOutService {
         return this.dataService.saveTcmTransactionOutRecord(params).then(result => result.data);
     }
 
-    getPnListByInventoryNumber(params) {
-        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
-    }
-    
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new TcmTransactionOutService(dataService);

@@ -26,14 +26,11 @@ class TcmTransactionInService {
         return this.dataService.splitInventoryItemTransactionIn(params).then(result => result.data);
     }
 
-    getPnListByInventoryNumber(params) {
-        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
-    }
-
     static factory(dataService) {
         return new TcmTransactionInService(dataService);
     }
+
 }
 
-TcmTransactionInService.factory.$inject = [ 'dataService' ];
+TcmTransactionInService.factory.$inject = ['dataService'];
 export default TcmTransactionInService;

@@ -148,10 +148,6 @@ class MaterialAllocationService {
         return this.dataService.saveMaterialAllocations(params).then(result => result.data);
     }
 
-    getPnListByInventoryNumber(params) {
-        return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
-    }
-
     static factory(dataService) {
         return new MaterialAllocationService(dataService);
     }
