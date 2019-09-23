@@ -1,4 +1,4 @@
-// LINT_TAG 5208AEDA7E6245ADCE96F718848D7D5B8AFF5F36A6F34D27E9C87C8D05E62713
+// LINT_TAG 6690D0F1D01D8C03CE984F7A4BF405FDD81E96A9C65D175797CB56CAF23098D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -165,6 +165,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.isNull("planNumber"));
+        cr.add(Restrictions.isNull("planRevision"));
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
@@ -459,20 +461,7 @@ public class OperationDAO extends BaseDAO {
     }
     
     private GOperationExt getOperationCodeExtension(GOperation operation){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationExt.class);
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        maxRevisionQuery.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        maxRevisionQuery.setProjection(proj);
-
-        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GOperationExt result = (GOperationExt) cr.uniqueResult();
-        return result;
+        return getOperationCodeExtensionForPlanNumber(operation);
     }
     
     public GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation){

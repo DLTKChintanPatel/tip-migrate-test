@@ -1,4 +1,4 @@
-// LINT_TAG 3A494B32E269DD468C32D296651456E558025D0F27AFEFA3CE4BE94EBAAD4DD0
+// LINT_TAG 4AC7F62C44D6C778F759819ACC51E4CB32428B37E76396A3764CC6F18795D47B
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -459,7 +459,8 @@ public class OperationCodeService {
             }
             
             //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
-            GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(), businessUnitList);
+            GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(),
+                    newOperationRecord.getPlanNumber(), newOperationRecord.getPlanRevision(), businessUnitList);
             newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
             //Copy custom elements
             CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
