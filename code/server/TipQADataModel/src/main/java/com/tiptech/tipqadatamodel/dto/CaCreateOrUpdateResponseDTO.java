@@ -1,4 +1,4 @@
-// LINT_TAG 3751569187DBDB2FEA3EEF8687CF3D79D9F1EE267F3F54BAF64996AE5D607148
+// LINT_TAG D53973CDF9FE5B667941D9CB71B1A553E0E54FB1E39359F01D942B9E9CE5F4BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -29,6 +30,7 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
     private List<GCauseCodes> caCauseCodes;
     private List<GRiskAssessmentLevel> riskAssessmentLevels;
     private List<String> subtierSuppliers;
+    private List<CaLinkedDocuments> caLinkedDocuments;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -108,6 +110,14 @@ public class CaCreateOrUpdateResponseDTO extends BaseDTO{
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public List<CaLinkedDocuments> getCaLinkedDocuments() {
+        return caLinkedDocuments;
+    }
+
+    public void setCaLinkedDocuments(List<CaLinkedDocuments> caLinkedDocuments) {
+        this.caLinkedDocuments = caLinkedDocuments;
     }
 
     @Override
