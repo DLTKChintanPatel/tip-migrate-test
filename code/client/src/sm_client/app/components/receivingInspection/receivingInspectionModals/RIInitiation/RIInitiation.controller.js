@@ -1,4 +1,4 @@
-// LINT_TAG 81FAA213D499C00BE0B96479828E35D8A05E08FD0D8D2DEC9AD2DCD1896FFBAC
+// LINT_TAG CC42A3A6DF122FC61AAFD800C7A2526C7CABAB9B038CC98A4B8DD25C00359822
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -438,6 +438,11 @@ class RIInitiationController extends ReceivingInspectionController {
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
+
+        let prevAssociatedSubtiersRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
+        };
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
@@ -445,10 +450,31 @@ class RIInitiationController extends ReceivingInspectionController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                    this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
+                        .then(associatedData => {
+                            $log.info('Received: ', associatedData);
+                            if (associatedData.message) {
+                                this.$state.go('error', { "data": associatedData.message });
+                            } else {
+                                this.domain.associatedSubtiers = associatedData.data.subtiers;
+                                this.domain.associatedSubtiersIndices = [];
+                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                                    let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
+                                        return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
+                                    });
+                                    if (findIndex == -1) {
+                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = false;
+                                    } else {
+                                        this.domain.associatedSubtiersIndices.push(i);
+                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
+                                    }
+                                }
+                            }
+                            angular.element('#riinitiationmodal').modal('hide');
+                            openRIAssociatedSubTierSuppliersListingModal();
+                        });
                 }
             });
-        angular.element('#riinitiationmodal').modal('hide');
-        openRIAssociatedSubTierSuppliersListingModal();
     }
 
     validateAssociatedSubTierSuppliers() {
@@ -468,7 +494,10 @@ class RIInitiationController extends ReceivingInspectionController {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
-                    if (this.domain.queryCheckBoxData.completedInspection || this.smPartStatusData.usesSubTierSuppliers == 'F' ||  this.domain.riSetup.activateSubTierSupplier != 'R') {
+                    if (this.domain.queryCheckBoxData.completedInspection ||
+                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||  
+                        (this.domain.riSetup.activateSubTierSupplier == "R" && 
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         angular.element('#warningMess').modal('show');
@@ -488,6 +517,10 @@ class RIInitiationController extends ReceivingInspectionController {
                 var i = 0;
                 for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
                     let associatedSubTier = {};
+                    let index = riSubTierAssociations.findIndex(row => row.subTierNumber === this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber);
+                    if (index != -1) {
+                        continue;
+                    }
                     associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
                     associatedSubTier.businessUnit = this.userData.businessUnit;
                     associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
@@ -495,6 +528,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     riSubTierAssociations.push(associatedSubTier);
                 }
                 let params = {
+                    "riRecordPk":            this.domain.currentSelectedRI.riRecordPk,
                     "riSubTierAssociations": riSubTierAssociations,
                     "businessUnit":          this.userData.businessUnit
                 };

@@ -293,7 +293,7 @@
                             <span class="title">{{vm.vari[0].IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu" ng-if="vm.hasModuleAccess('NC') && vm.userData.licenseInfo.nc && vm.isNCEnabled" id="ncMenu">
+                    <li class="start nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('NC') && vm.userData.licenseInfo.nc && vm.isNCEnabled" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('NC', 'images/icons/nonconformance.png')">
                         <!-- <a ui-sref="app.nonconformance.nclist"> -->

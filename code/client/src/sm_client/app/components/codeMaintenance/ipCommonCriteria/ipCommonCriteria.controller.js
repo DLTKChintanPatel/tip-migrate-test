@@ -1,10 +1,10 @@
-// LINT_TAG 4D43CDFB92901B682089DB09D24A8B75DB69E54757F4510B9B8CFA46D7BB594C
+// LINT_TAG F030921213A70102DEFB61C198C9453A2180E0AA62F5F342C84681FFD2370B5C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class IpCommonCriteriaController extends ComponentController {
-    constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout) {
         super( name, dataService, $state, $q, $scope );
         this.domain = ipcommoncriteriadomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -309,7 +309,8 @@ class IpCommonCriteriaController extends ComponentController {
             "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "requiredToolsList":    this.domain.modifiedCritRecord.requiredToolsList
+            "requiredToolsList":    this.domain.modifiedCritRecord.requiredToolsList,
+            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );

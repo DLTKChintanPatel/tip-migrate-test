@@ -1,19 +1,17 @@
-// LINT_TAG F8DC5502D78421FA71D91B2E997C5B1191CE0C27A958F69966F08EDD57EC0468
+// LINT_TAG 62A51997A1BAB483A8628D8FCF97B34F702D2CFF26905ACCC49420E6C302030
 'use strict';
 import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class ncEscalationDomain{
-    constructor(){
+class ncEscalationDomain {
+    constructor() {
         AP.set( this, {} );
         this.EscalationList = {};
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

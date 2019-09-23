@@ -46,7 +46,19 @@
                 </div>
                 <div class="tipitem margin-betn-divs" ng-model="vm.queryView">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.queryView">
-                        <tipqaui element="element" lang="vm.lang"></tipqaui>
+                        <div class="row" ng-if="vm.isCriteriaElement(element)">
+                            <div class="col-md-11">
+                                <tipqaui element="element" lang="vm.lang"></tipqaui>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-1 col-sm-2">
+                                <button type="button" class="btn btn-default"
+                                    ng-attr-title="{{vm.vari[0].REMOVE_ELEMENT}}" style="margin-top: 24px"
+                                    ng-click="vm.removeElement(element)" ng-disabled="vm.isQueryViewOnly">
+                                    <i class="fa fa-minus"></i> </button>
+                            </div>
+                        </div>
+                        <tipqaui ng-if="!vm.isCriteriaElement(element)" element="element" lang="vm.lang"></tipqaui>
+                        
                     </div>
                     <div style="clear: both;"></div>
                 </div>

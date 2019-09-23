@@ -1,4 +1,4 @@
-// LINT_TAG C99ABC1C615ED008035CF8C5D6550CD3305F51DCCFEB125B5B8D312DFBB74823
+// LINT_TAG DDA48C8FEF6E4CD42E33D95D50B9800648A57B809B187E895F298310895DA278
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -8,8 +8,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterSnControl extends ItemMasterController {
-    constructor ( itemMasterSnControlService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterSnControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterSnControlService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'itemMasterSnControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -164,32 +164,22 @@ class ItemMasterSnControl extends ItemMasterController {
 
     handleSavingErrors(arg) {
         if (arg) {
-            this.warningMessage = this.vari[0][arg];
-            angular.element( '#warningMess' ).modal( 'show' );
             if (arg.includes("PART_FAMILY")) {
-                this.clickOk = function () {
-                    setTimeout( function () {
-                        $("#partFamily").focus();
-                    }, 300 );
-                };
+                setTimeout( function () {
+                    $("#partFamily").focus();
+                }, 300 );
             } else if (arg.includes("PATTERN_FIRST_SN") || arg.includes("START_SN") || arg == "ENTER_VALID_SERIAL_NUMBER") {
-                this.clickOk = function () {
-                    setTimeout( function () {
-                        $("#startSn").focus();
-                    }, 300 );
-                };
+                setTimeout( function () {
+                    $("#startSn").focus();
+                }, 300 );
             } else if (arg.includes("PATTERN_LAST_SN") || arg.includes("LAST_SN")) {
-                this.clickOk = function () {
-                    setTimeout( function () {
-                        $("#lastSn").focus();
-                    }, 300 );
-                };
+                setTimeout( function () {
+                    $("#lastSn").focus();
+                }, 300 );
             } else if (arg.includes("PATTERN_END_SN") || arg.includes("END_SN")) {
-                this.clickOk = function () {
-                    setTimeout( function () {
-                        $("#endSn").focus();
-                    }, 300 );
-                };
+                setTimeout( function () {
+                    $("#endSn").focus();
+                }, 300 );
             }
         }
     }

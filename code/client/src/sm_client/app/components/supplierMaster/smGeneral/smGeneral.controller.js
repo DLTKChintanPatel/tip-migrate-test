@@ -1,4 +1,4 @@
-// LINT_TAG F0C1684BE60B863EE1DA261435E09B345580F1C332F714E929A07DA6017FC33A
+// LINT_TAG D6146B6C7AA2D1B203746B699409C5DE382B12484A8AFE65C8E6C4695AAF4255
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -47,6 +47,10 @@ class SmGeneralController extends SupplierMasterController {
             this.loadSMGeneralData();
             this.subtierTypeTransform();
         }
+
+        this.previewQicIndex = 0;
+        this.previewQicData = {};
+        this.previewQicList = [];
 
         //this.onSupplierTypeChange(null,null);
         //this.onSrCategoryChange(null,null);
@@ -806,8 +810,133 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     onSrCategoryChange(bindValue, id) {
-        this.smRecord.srCategory = this.smLineItem.srCategory ;
+        if (!this.domain.isCreating) {
+            this.loadCategoryPreview(this.smLineItem.srCategory);
+        } else {
+            this.smRecord.srCategory = this.smLineItem.srCategory;
+            this.dataModified();
+        }
+    }
+
+    loadCategoryPreview(category) {
+        let request = {
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "srCategory":     category,
+            "businessUnit":   this.domain.supplierBusinessUnit
+        };
+        this.dataService.previewSrQICRanks(request)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.previewQicIndex = 0;
+                    this.previewQicData = {};
+                    this.previewQicList = [];
+                    if (data.data.newPreview) {
+                        this.previewQicList = data.data.srQICRanksList;
+                    }
+                    if (this.previewQicList.length > 0) {
+                        this.previewQicData = this.previewQicList[0];
+                        this.smQAContainer = 'smQAContainer';
+                        this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+                        this.smQAGridConfig = this.getPreviewListGridConfig(this.vari);
+                        this.calculateTotalScore();
+                        angular.element('#srCategoryPreview').modal('show');
+                    }
+                }
+            });
+    }
+
+    getPreviewListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.smGeneralService.getListGridColumns(this.vari[0]);
+        // gridConfig['editing'] =  {
+        //     "mode": 'cell'
+        // };
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+        };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        };
+        // gridConfig['bindingOptions'] =  {
+        //     "dataSource":            'vm.previewQicData.srQicRanks',
+        //     'editing.allowUpdating': false,
+        //     'editing.allowAdding':   false,
+        // };
+        gridConfig['onRowUpdated'] = (e) =>{
+            $log.info('onRowUpdated', e);
+        };
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);
+
+        return gridConfig;
+    }
+
+    canQicSitePrev() {
+        return !(this.previewQicIndex > 0);
+    }
+
+    canQicSiteNext() {
+        return !(this.previewQicIndex < this.previewQicList.length - 1);
+    }
+
+    firstQicSite() {
+        this.previewQicIndex = 0;
+        this.previewQicData = this.previewQicList[0];
+        this.calculateTotalScore();
+    }
+
+    prevQicSite() {
+        this.previewQicIndex--;
+        this.previewQicData = this.previewQicList[this.previewQicIndex];
+        this.calculateTotalScore();
+    }
+
+    nextQicSite() {
+        this.previewQicIndex++;
+        this.previewQicData = this.previewQicList[this.previewQicIndex];
+        this.calculateTotalScore();
+    }
+
+    lastQicSite() {
+        this.previewQicIndex = this.previewQicList.length - 1;
+        this.previewQicData = this.previewQicList[this.previewQicIndex];
+        this.calculateTotalScore();
+    }
+
+    calculateTotalScore() {
+        let totalScore = 0;
+        if (this.previewQicData.srQicRanks) {
+            for (let i = 0;i < this.previewQicData.srQicRanks.length;i++) {
+                totalScore = totalScore + this.previewQicData.srQicRanks[i].score;
+            }
+        }
+        this.previewTotalScore = totalScore;
+
+        let totalWeight = 0;
+        if (this.previewQicData.srQicRanks) {
+            for (let i = 0;i < this.previewQicData.srQicRanks.length;i++) {
+                // this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
+                totalWeight = totalWeight + this.previewQicData.srQicRanks[i].qicWeight;
+            }
+        }
+        this.previewTotalWeight = totalWeight;
+    }
+
+    updateSrCategory() {
+        this.smRecord.srCategory = this.smLineItem.srCategory;
         this.dataModified();
+    }
+
+    updateSrCategoryCancel() {
+        this.smLineItem.srCategory = this.smRecord.srCategory;
     }
 
     onSubtierTypeChange(bindValue, id) {
@@ -969,6 +1098,8 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.isSmUpdating = "T";
         this.smRecord.isSmCreating = "F";
         this.smRecord.isCommentsRevised = "F";
+        this.smRecord.srCategory = data.data.srCategory;
+        this.smLineItem.srCategory = data.data.srCategory;
 
         this.subtierTypeTransform(data.data.subtierType);
         this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;

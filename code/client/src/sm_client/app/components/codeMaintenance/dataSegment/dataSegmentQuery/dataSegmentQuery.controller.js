@@ -1,4 +1,4 @@
-// LINT_TAG 5B052241AFD43474E1D8BDBF726D5587F61CD139C6539B00A8E777F97DBF4E79
+// LINT_TAG F38C04F06A9EBC04C847162AAA57F362CB6A5C81B6CCFD879CE72EBA407770D5
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -28,6 +28,8 @@ class DataSegmentQueryController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+
+        this.domain.originalGridData = this.domain.dataSegmentGridData;
     }
 
     setUserAccess() {
@@ -83,7 +85,8 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToRI":        this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
             "appliesToIP":        this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
             "appliesToCH":        this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
-            "dataCaptureLevel":   this.dataCaptureLevel
+            "dataCaptureLevel":   this.dataCaptureLevel,
+            "isFromDataSegmentQuery": true
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if (data.message) {

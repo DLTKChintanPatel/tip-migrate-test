@@ -1,4 +1,4 @@
-// LINT_TAG BA59972B970F1B76DF12163C42B031133A5593DDF35C3DB2FA53EFC0709DC26B
+// LINT_TAG D462598A43A773DB65182390DD819D0CEDE63BC1D9D3B2F8C4C4F956D95C4076
 'use strict';
 import $log from 'hlog';
 
@@ -352,6 +352,27 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
+                "dataField":    'issuedQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.ISSUED_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRequiredQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.TOTAL_REQUIRED_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalIssuedQuantity',
+                "dataType":     'number',
+                "allowEditing": false,
+                "caption":      lang.TOTAL_ISSUED_QUANTITY
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.DATE_CODE,
@@ -427,13 +448,7 @@ class ShopFloorExecutionService {
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang.SHELF_LIFE_EXPIRATION,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeExpiration;
-                    if (options.data.traceByShelfLife === 'T') {
-                        container.css('background-color', '#3693F8');
-                    }
-                }
+                "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
@@ -529,7 +544,7 @@ class ShopFloorExecutionService {
             "alignment": 'center',
             "dataField": 'shelfLifeExpirationDate',
             "dataType":  'date',
-            "caption":   lang.EXPIRATION_DATE
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
         },
         {
             "alignment": 'center',
@@ -541,6 +556,12 @@ class ShopFloorExecutionService {
             "dataField": 'dateModified',
             "dataType":  'date',
             "caption":   lang.DATE_REVISED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'shelfLifeWipExpirationDate',
+            "dataType":  'date',
+            "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
         }
         ];
         return columns;
@@ -760,6 +781,118 @@ class ShopFloorExecutionService {
 
     checkForTimeLapseWarning(params) {
         return this.dataService.getTimeLapseWarningData(params).then(result => result.data);
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+    dateToFrmtDateDetailedWithoutAmPm(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    getLowerLevelTransactionMaterialGridColumns (lang) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESCRIPTION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'subinventory',
+                "caption":   lang.STOCKROOM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'row',
+                "caption":   lang.ROW
+            },
+            {
+                "alignment": "center",
+                "dataField": 'rack',
+                "caption":   lang.RACK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'bin',
+                "caption":   lang.BIN
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.TASK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'expirationDate',
+                "dataType":  'date',
+                "caption":   lang.EXPIRATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'transactionQuantity',
+                "caption":   lang.AVAILABLE_QUANTITY
+            },
+            {
+                "alignment": "center",
+                "dataField": 'planningGroup',
+                "caption":   lang.PLANNING_GROUP
+            }
+
+        ];
+    }
+
+    getLowerLevelTransactionTypeList(params) {
+        return this.dataService.getLowerLevelTransactionTypeList(params).then(result => result.data);
+    }
+
+    getLowerLevelTransactMaterialGridData(params) {
+        return this.dataService.getLowerLevelTransactMaterialGridData(params).then(result => result.data);
+    }
+
+    updateLotTransactionRecord(params) {
+        return this.dataService.updateLotTransactionRecord(params).then(result => result.data);
+    }
+
+    updateSnTransactionRecord(params) {
+        return this.dataService.updateSnTransactionRecord(params).then(result => result.data);
+    }
+
+    createOutboundRecordNonTcm(params) {
+        return this.dataService.createOutboundRecordNonTcm(params).then(result => result.data);
     }
 
     static factory(dataService) {

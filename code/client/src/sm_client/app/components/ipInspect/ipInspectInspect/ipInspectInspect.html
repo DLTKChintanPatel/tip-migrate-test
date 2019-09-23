@@ -12,6 +12,8 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T' || !vm.inspectionData.ipPwadmin.allowIpResultsImport == 'T'" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
+               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('inspCriteria')" ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
+               <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
             </div>
         </div>
         <div class="row">
@@ -304,7 +306,7 @@
                     <div class = "col-md-3">
                         <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
-                    <div class = "col-md-3">
+                    <div class = "col-md-2">
                         <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
@@ -312,7 +314,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class = "col-md-1"></div>
+                    <div class = "col-md-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('customDataCalc')" ng-click="vm.machine('customDataCalc')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+                    </div>
                     <div class = "col-mid-5">
                         <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom()" ng-click="vm.goFirstCustom()">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -342,6 +347,59 @@
                 pagescope= "vm"></tipgrid>
             </div>
             <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Machine Data Modal -->
+<div class="modal fade" id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content" >
+            <div class="modal-header">
+                <div class="row">
+                    <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="S" > {{ vm.vari[0].STATIC }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input type="radio" ng-disabled="true" ng-model="vm.currentCritCodeMachineDataRetrievalMethod" value="A"> {{ vm.vari[0].AUTO_ACCEPT }}
+                        </label>                
+                    </div>
+                </div>
+                <div>
+                    <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
+                    <input type="text" ng-model="vm.currentCritCodeDeviceId" ng-change="vm.dataChanged()" class="form-control" capitalize = "true"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class = "row">
+                    <div class = "col-md-3">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk()" ng-disabled = "vm.disableMachineDataPromptOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class ="col-md-2">
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "" data-dismiss="modal"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                    </div>
+                    <div class = "col-md-3">
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG B715D1BA7FB49805460B992E5BB23C9E8C3EF4FD5984275446AC6C0FC3736309
+// LINT_TAG FCCA4FC2DD6227A355F2846873C307D386A18F94A53AD3ED34B9049322CF6573
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -264,27 +264,67 @@ class RIResultController extends ReceivingInspectionController {
         });
     }
 
+    getTcmInventoryListForRiTransacts(params) {
+        return this.dataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
+    }
+
     inspectionComplete(ignoreRequiredToolValidation) {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
         }
-        if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
-            "T" == this.domain.riSetup.activateFirstArticle) {
-            // TODO:
-            this.openFaiCompletion();
-        } else {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum
+        };
+        this.getTcmInventoryListForRiTransacts(params).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let tcmInvList = data.inventoryList;
+                if ( tcmInvList && tcmInvList.length > 0) {
+                    let msgInsert = tcmInvList.reduce( (acc, rec) => {
+                        let single = rec.inventoryItemNumber + "," + rec.partNumber + "," + rec.inventoryStatus;
+                        acc = acc ? (acc + " : " + single) : single;
+                    }, "");
+                    let message = this.vari[0].WARN_DAYS_PAST_MANUFACTURE_EXCEEDED_DATA.replace("%1%", msgInsert);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
+                                "T" == this.domain.riSetup.activateFirstArticle) {
+                                // TODO:
+                                this.openFaiCompletion();
+                            } else {
+                                this.submitSpcData().then(() => {
+                                    this.isInspectionComplete = true;
+                                    this.saveRiResult();
+                                }).catch((err) => {
+                                    this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                });
+                            }
+                        }
+                    });
+                } else {
+                    if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
+                        "T" == this.domain.riSetup.activateFirstArticle) {
+                        // TODO:
+                        this.openFaiCompletion();
+                    } else {
             if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
-                this.submitSpcData().then(() => {
-                    this.isInspectionComplete = true;
-                    this.saveRiResult();
-                }).catch((err) => {
-                    let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                });
+                        this.submitSpcData().then(() => {
+                            this.isInspectionComplete = true;
+                            this.saveRiResult();
+                        }).catch((err) => {
+                            let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        });
+                    }
+                }
             }
         }
+        });
     }
 
     //Validate required tools usage

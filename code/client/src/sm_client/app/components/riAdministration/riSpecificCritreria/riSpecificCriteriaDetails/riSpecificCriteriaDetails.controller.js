@@ -1,4 +1,4 @@
-// LINT_TAG BAF635E388313640FD201B5985283F9288D64B98CE1054CDA0EEB46DEAA0A239
+// LINT_TAG 9FB23A5BA6511DFED246D102F3A056A209EEBF0360593D6CC24E80FF77130357
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -197,6 +197,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             this.oldMethod = this.critRecord.planCode;
@@ -225,6 +226,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            if (this.critRecord.toleranceType == "C" ) {
+                this.isToleranceControlCustom = true;
+            }
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
@@ -879,6 +883,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         // }
         this.manageScreenAccess();
         this.dataChanged();
+        this.isToleranceControlCustom = false;
     }
 
     copyHeaderFromCurrentRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG C4766193D4C141EDAAD2EA741FB23DDEF58F8BD52B701CA575FE3474260184E2
+// LINT_TAG 102399A49197D56B658972B119D3E106D4A85EEE42911E1ACF9688E7BC6A5267
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -15,8 +15,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterPartNumber extends ItemMasterController {
-    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterPartNumberService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('itemMasterPartNumber', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -242,6 +242,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.requalificationLimit = 0;
         this.itemMasterRecord.tcmOverConsumptionVld = "N";
         this.itemMasterRecord.sendBuyerMatOverConsNotif = "F";
+        this.itemMasterRecord.requireManufactureDate = "F";
+        this.itemMasterRecord.warnDaysPastManufacture = 0;
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

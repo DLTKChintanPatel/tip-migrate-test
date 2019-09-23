@@ -453,7 +453,11 @@ class CaTaskPlanController extends CorrectiveActionController {
                             }
 
                             this.resetRevisionFlag();
-                            this.updateViews();
+                            let self = this;
+                            setTimeout(() =>{
+                                self.updateViews();
+                                self.fillMemoText();
+                            }, 400);
                             this.isModified = false;
                         }
                     } );
@@ -635,7 +639,8 @@ class CaTaskPlanController extends CorrectiveActionController {
         $log.info( 'insertTask' );
         angular.element( '#TaskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
-        this.insertTask( this.taskPlanTemplateLower, lastSequence );
+        let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
+        this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
 
     insertTask ( selectedRows, lastSequence ) {
@@ -654,8 +659,8 @@ class CaTaskPlanController extends CorrectiveActionController {
                 "correctCode":           selectedRows[i].correctCode,
                 "correctLongDesc":       selectedRows[i].correctLongDesc,
                 "taskPlanMtsn":          0,
-                "attachGrpTaskPlan":     0,
-                "isTaskPlanTextRevised": "F",
+                "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
+                "isTaskPlanTextRevised": selectedRows[i].caTaskCodeText ? "T" : "F",
                 "correctOrPrevent":      "C",
                 "assignTo":              null,
                 "daysRequired":          0,
@@ -678,12 +683,61 @@ class CaTaskPlanController extends CorrectiveActionController {
                 "escsn":                 1,
                 "taskSequence":          ++lastSequence,
                 "followupText":          null,
-                "taskPlanText":          null
+                "taskPlanText":          selectedRows[i].caTaskCodeText
             };
             this.caTaskPlanGridData.push( taskObject );
         }
         this.isModified = true;
         this.saveTaskPlans( true );
+        this.isModified = false;
+    }
+
+    updateAttachmentAndMemoText( selectedRows, lastSequence ) {
+        var promiseList = [];
+        let self = this;
+        selectedRows.forEach( function ( rowData ) {
+            if (rowData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'CA';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'CA';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
+                    .then( result => {
+                        rowData.attachGrpTaskPlan = result.data;
+                    } );
+                promiseList.push(promise);
+            }
+        } );
+        selectedRows.forEach( function ( rowData ) {
+            if (rowData.taskPlanMtsn) {
+                let caTaskCodeTextReqDto = {
+                    "moduleType":   "CA",
+                    "rStatus":      "A",
+                    "mtsn":         rowData.taskPlanMtsn,
+                    "businessUnit": rowData.businessUnit
+                };
+                if ( caTaskCodeTextReqDto.mtsn != null && caTaskCodeTextReqDto.mtsn != 0 ) {
+                    let promise = self.caTaskPlanService.getMemoText( caTaskCodeTextReqDto )
+                        .then( data => {
+                            rowData.caTaskCodeText = data.text;
+                        } );
+                    promiseList.push(promise);
+                } else {
+                    rowData.caTaskCodeText = '';
+                }
+            }
+        } );
+        Promise.all( promiseList ).then( function () {
+            self.insertTask( selectedRows, lastSequence );
+        } );
     }
 
     openCorrectiveActionCodeGrid () {

@@ -1,4 +1,4 @@
-// LINT_TAG 26E2E75FAA3DD1B598AB0752552687FC85B3A8770874D433FB7B294939BC8498
+// LINT_TAG 692FD4B6FCD3991E1722F6CA684E970D21BFC80A9619DCACB4B4CC3B4D22932E
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -257,20 +257,22 @@ class dmReleaseController extends dmProcessController {
     }
 
     openTaskPlanning() {
-        this.validateNclinesData().then(() => {
-            let savePromise = this.saveData();
-            savePromise.then(() => {
-                let params = {
-                    "currentLetter":    this.ncLineItem.ncLetter,
-                    "fromState":        this.$state.current.name,
-                    "recordIsViewOnly": this.getIsStatusViewOnly(),
-                    "lineNumber":       1
-                };
-                // this.$state.go('app.nonconformance.nctaskplan', params);
-                super.navigateToPage('nctaskplan', params);
-            });
-        }, () => {
-        });
+        // this.validateNclinesData().then(() => {
+        //     let savePromise = this.saveData();
+        //     savePromise.then(() => {
+        //         let params = {
+        //             "currentLetter":    this.ncLineItem.ncLetter,
+        //             "fromState":        this.$state.current.name,
+        //             "recordIsViewOnly": this.getIsStatusViewOnly(),
+        //             "lineNumber":       1
+        //         };
+        //         // this.$state.go('app.nonconformance.nctaskplan', params);
+        //         super.navigateToPage('nctaskplan', params);
+        //     });
+        // }, () => {
+        // });
+        this.saveData();
+        this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
     }
 
     process() {

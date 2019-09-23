@@ -1,4 +1,4 @@
-// LINT_TAG 100F928811370EE79196C4208173188B429CD23C15CFB07382CEB67F4CB57D55
+// LINT_TAG D1CB9B38A051FC4C7EB71088FB6DC0299EF9272F6EC478BEC85B06DB589A4353
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -54,13 +54,20 @@ class OperationCodeDetailsController extends OperationCodeController {
             self1.cancelChanges();
         } );
         $scope.$on( 'CREATE_OPERATION_CODE', function ( event, arg ) {
+            // self1.domain.isNewOperationCodeMode = false;
             self1.createNewOperationCode();
         } );
         $scope.$on( 'DELETE_OPERATION_CODE', function ( event, arg ) {
             self1.deleteOperationCode();
         } );
+
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
+
+        // if ( this.domain.isNewOperationCodeMode ) {
+        //     this.domain.isNewOperationCodeMode = false;
+        //     self1.createNewOperationCode();
+        // }
     }
 
     initializeVariables () {
@@ -586,6 +593,7 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     deleteOperationCode () {
         this.operationRecord.rstatus = "I";
+        this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";
         let params = {
             "isOperationCodeDetailUpdated":   true,
             "isOpCodeToSkillLevelRelUpdated": false,

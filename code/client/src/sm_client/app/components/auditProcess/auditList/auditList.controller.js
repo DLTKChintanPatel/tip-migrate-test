@@ -1,4 +1,4 @@
-// LINT_TAG 496D1614DF21B69D75FE4563664D1B5180855171DDF28EDB10BBA827C5A26C1C
+// LINT_TAG 6919FDD14160C1FA55A55071EF6D286811A66BA2158DBF401AAC644EFAB7AA7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -204,6 +204,8 @@ class AuditListController extends AuditProcessController {
             "pageSize": 10
         };
         this.gridConfig.height = 500;
+        this.gridConfig.scrolling.columnRenderingMode = 'virtual';
+        this.gridConfig.scrolling.rowRenderingMode = 'virtual';
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
 

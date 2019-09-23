@@ -1,4 +1,4 @@
-// LINT_TAG 9FA8FA3F629A2EAFD7720FCBAE317D84A7E4033537B8D7E055C275726F6C53E4
+// LINT_TAG 9F7DADF71463AB13F40698BE88A7EFE2EB9817ED526BB43340528D62398F7B16
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -119,14 +119,17 @@ class GaApprovalsController extends ComponentController {
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
-        } 
+        }
 
-        if (this.planApprovalStatus != "NEW") {
-            this.dateCompleted = new Date(this.parentObject.dateModified);
-            this.whoCompleted = this.parentObject.whoModified;
-        } else {
-            this.dateCompleted = null;
-            this.whoCompleted = null;
+        this.dateCompleted = null;
+        this.whoCompleted = null;
+        if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
+            if (this.parentObject.dateModified) {
+                this.dateCompleted = new Date(this.parentObject.dateModified);
+            }
+            if (this.parentObject.whoModified) {
+                this.whoCompleted = this.parentObject.whoModified;
+            }
         }
     }
 
@@ -164,9 +167,9 @@ class GaApprovalsController extends ComponentController {
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': "vm.gridcanedit",
+            'editing.allowDeleting': "vm.gridcanedit",
+            'editing.allowAdding':   "vm.gridcanedit",
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

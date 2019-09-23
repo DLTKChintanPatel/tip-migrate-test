@@ -1,4 +1,4 @@
-// LINT_TAG AF7446C5C17510598B5EEE8764F362AD39BA4183ED2E8B5CDB271205C4CD48B7
+// LINT_TAG A98BA71F7250D78790C8F82132D2655ADEA962183CCDD025E10695C045CF709F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -256,13 +256,14 @@ class NcListController extends NonconformanceController {
         }
 
         if (!addon) {
-            addon = [];
+            return;
+            // addon = [];
         }
 
         let columns = self.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
         let state = dataGrid.state();
 
-        dataGrid.beginUpdate();
+        // dataGrid.beginUpdate();
 
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
@@ -298,7 +299,7 @@ class NcListController extends NonconformanceController {
                 dataGrid.columnOption(index, 'dataField', field);
             }
         }
-        dataGrid.endUpdate();
+        // dataGrid.endUpdate();
     }
 
     listGetGridConfig(self) {
@@ -310,15 +311,14 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T'
+            "enabled": true
         };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 8
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
 
         gridConfig.bindingOptions = {
@@ -333,6 +333,7 @@ class NcListController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('ncList onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e, true);
 
             if (self.domain.getNcList() && self.domain.getNcList().length > 0 && self.firstLoad) {
@@ -412,6 +413,8 @@ class NcListController extends NonconformanceController {
                     }
                 }
             }
+            e.component.endUpdate();
+            $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -493,12 +496,16 @@ class NcListController extends NonconformanceController {
         this.domain.lastQuery = params;
         var self = this;
         if (params) {
+            $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);
             this.ncListGridData = this.dataService.queryNcList(params)
                 .then(data => {
+                    $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadNcListGrid Received: ', data);
                     if (data.data.message) {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
+                        let datagrid = getGridInstance(this.ncListGridContainer);
+                        datagrid.beginUpdate();
                         self.ncListGridData = data.data.ncList ? data.data.ncList : [];
 
                         self.buildAdditionalGridColumns(self);
@@ -516,11 +523,12 @@ class NcListController extends NonconformanceController {
                         self.domain.setNcList(self.ncListGridData);
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
-                        self.repaintGrid = true;
+                        self.repaintGrid = false;
                         if (self.ncListGridData && self.ncListGridData.length == 1) {
                             self.autoSelectFirst = true;
                             // self.listGridSelect(self.ncListGridData[0], true);
                         }
+                        datagrid.endUpdate();
                     }
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.ncListGridContainer);

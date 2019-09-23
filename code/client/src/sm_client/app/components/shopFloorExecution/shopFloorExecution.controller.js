@@ -1,4 +1,4 @@
-// LINT_TAG 17704B786BDD675A4055371AAE29E8BDD603C643B7DBF94FA7D69CC5BC87030F
+// LINT_TAG 6F852C4E89BA52D0A7C7EA3E65772732C1C2DD3607C5ADF25F229861EF616073
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -73,6 +73,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.sfeTimeLapseCommencementGridContainer = this.enums.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER;
         this.sfeTimeLapseCompletionGridContainer = this.enums.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER;
+        this.sfeTransactMaterialGridContainer = this.enums.SFE_TRANSACTION_MATERIAL_GRID_CONTAINER;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -93,7 +94,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
-        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration20);
+        this.snTcAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnConfiguration5);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -134,6 +135,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrides = [];
         this.expirationWarningFromMaterialAllocationLoad = false;
+        this.overConsumptionAuthorizationFromTransactionModal = false;
 
         let self = this;
         this.sfeOperationQuickGridConfig = {};
@@ -1105,7 +1107,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "routeRev":      selectedWorkOrderData.routeRev,
                 "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
-                "partNumber":    selectedWorkOrderData.partNumber
+                "partNumber":    selectedWorkOrderData.partNumber,
+                "planNumber":    selectedWorkOrderData.planNumber,
+                "planRevision":  selectedWorkOrderData.planRevision
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
@@ -1250,6 +1254,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
             "stepSn":                selectedRow.stepSn,
+            "gOperationPk":          selectedRow.goperationPk,
             "operationCodeRevision": selectedRow.opcodeRevision,
             "planNumber":            lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":          lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
@@ -1401,6 +1406,9 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.materialExpirSupOverrideFlag === true) {
             this.currentElement.disableStartTime = true;
         }
+        if (this.overConsumptionAuthorizationFromTransactionModal) {
+            this.overConsumptionAuthorizationFromTransactionModal = false;
+        }
     }
 
     cancelClickedFromWarnModal() {
@@ -1487,7 +1495,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     performOverride() {
         let self = this;
-        if (this.overrideComments && this.materialExpirSupOverrideFlag === false) {
+        if (this.overrideComments && (!this.materialExpirSupOverrideFlag || this.materialExpirSupOverrideFlag === false)) {
             let params = {
                 "modLinkFrom":           "SN",
                 "modLinkPk":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
@@ -1502,19 +1510,26 @@ class ShopFloorExecutionController extends ComponentController {
                     self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element("#warningModalParent").modal("show");
                 } else {
-                    self.domain.currentOperationInfo.isOperationEditable = true;
-                    self.domain.currentOperationInfo.isOperationReadOnly = false;
-                    self.domain.currentOperationInfo.hasBeenOverridden = true;
-                    self.domain.currentOperationInfo.overrideComments = self.overrideComments;
-                    self.domain.currentOperationInfo.overrideAttachmentGrp = self.resultsAttachSettings.attachmentGrp;
-                    self.domain.userHasSkill = true;
-                    self.drawRedBorder = false;
-                    self.enableCompletion(self, true);
-                    self.enableShopData(self, true);
-                    self.enableClockOn(self, true);
-                    angular.element("#supervisorOverride").modal("hide");
-                    this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-                    angular.element('#warningModalParent').modal('show');
+                    if (this.overConsumptionAuthorizationFromTransactionModal) {
+                        angular.element("#transactMaterialModal").modal("hide");
+                        angular.element("#supervisorOverride").modal("hide");
+                        this.overConsumptionAuthorizationFromTransactionModal = false;
+                        this.calculateTransaction();
+                    } else {
+                        self.domain.currentOperationInfo.isOperationEditable = true;
+                        self.domain.currentOperationInfo.isOperationReadOnly = false;
+                        self.domain.currentOperationInfo.hasBeenOverridden = true;
+                        self.domain.currentOperationInfo.overrideComments = self.overrideComments;
+                        self.domain.currentOperationInfo.overrideAttachmentGrp = self.resultsAttachSettings.attachmentGrp;
+                        self.domain.userHasSkill = true;
+                        self.drawRedBorder = false;
+                        self.enableCompletion(self, true);
+                        self.enableShopData(self, true);
+                        self.enableClockOn(self, true);
+                        angular.element("#supervisorOverride").modal("hide");
+                        this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+                        angular.element('#warningModalParent').modal('show');
+                    }
                 }
             });
         } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
@@ -1950,6 +1965,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.lowerLevelTransactionTypeList = [];
+        this.lowerLevelTransactMaterialGridData = [];
         //Load operation notes data
         this.getOperationNotesData();
 
@@ -1959,6 +1976,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.getSnSetup();
         }
         this.showCurrentOperationSelected = true;
+        this.showOpenQuantityOnly = false;
+        this.showTcmItemsOnly = false;
         this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
@@ -2851,7 +2870,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "routeRev":      this.domain.selectedWorkOrderData.routeRev,
                 "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
-                "partNumber":    this.domain.selectedWorkOrderData.partNumber
+                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+                "planNumber":    lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+                "planRevision":  lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
             return this.dataService.getOperationsList(params).then(data => {
                 if (data.data.message) {
@@ -3995,6 +4016,9 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-12 col-md-12";
                             }
+                            if (this.customDataCaptureView[i].elementType === 'datetime') {
+                                this.customDataCaptureView[i].showStampUnStampButton = true;
+                            }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
@@ -4440,7 +4464,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.enableCustomDataCapture) {  //validate required field if completing partially/all
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                if (this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
+                if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader' && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                     this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label);
                     isValid = false;
                 }
@@ -4785,10 +4809,15 @@ class ShopFloorExecutionController extends ComponentController {
                     row.duration = duration;
                 });
             });
-        } else if (!element.dataSource[element.bindValue2]) {
+        } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
-                element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                if (element.elementType == "timeControlled") {
+                    element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
+                } else if ( element.elementType == "datetime") {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                }
+
                 this.startOperationIfNotStarted();
                 if (this.checkForOvenAutoclave(element)) {
                     this.initiateInventoryGrid(element, true);
@@ -4796,8 +4825,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             //Un-Stemp
-            element.dataSource[element.bindValue2] = "";
-            this.updateTimeDurationFields(element);
+            if (element.elementType == "timeControlled") {
+                element.dataSource[element.bindValue2] = "";
+                this.updateTimeDurationFields(element);
+            } else if (element.elementType == "datetime") {
+                element.dataSource[element.bindValue] = "";
+            }
         }
         this.customeElementDataUpdated();
     }
@@ -4865,17 +4898,17 @@ class ShopFloorExecutionController extends ComponentController {
                     if (dataCollectionClicked) {
                         this.dataService.getCurrentDBTime().then(result => {
                             for ( let i = 0; i < data.materialAllocationList.length; i++ ) {
-                                if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
+                                if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
+                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].shelfLifeWipExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     openMaterialExpirationWarningMessages(this, warningMessage, [ data.materialAllocationList[i] ]);
-                                } else if (new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
+                                } else if (!this.isNullOrEmpty(data.materialAllocationList[i].roomTemperatureExpirationDate) && new Date(result.data.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
                                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
                                     warningMessage = warningMessage.replace("%1%", '(' + data.materialAllocationList[i].inventoryItemNumber + ')');
@@ -4938,13 +4971,14 @@ class ShopFloorExecutionController extends ComponentController {
                         if (materialRecord.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
                             let warningMessage = "";
                             let flag = false;
-                            if (new Date(curDate) > new Date(row.shelfLifeWipExpirationDate)) {
-                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                                flag = true;
-                            } else if (new Date(curDate) > new Date(row.shelfLifeExpirationDate)) {
+
+                            if (!this.isNullOrEmpty(row.shelfLifeExpirationDate) && new Date(curDate) > new Date(row.shelfLifeExpirationDate)) {
                                 warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
-                            } else if (new Date(curDate) > new Date(row.roomTemperatureExpirationDate)) {
+                            } else if (!this.isNullOrEmpty(row.shelfLifeWipExpirationDate) && new Date(curDate) > new Date(row.shelfLifeWipExpirationDate)) {
+                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                flag = true;
+                            } else if (!this.isNullOrEmpty(row.roomTemperatureExpirationDate) && new Date(curDate) > new Date(row.roomTemperatureExpirationDate)) {
                                 warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
                             }
@@ -5169,10 +5203,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
-                    this.partNumberRecordWithExtention = {
-                        ...data.itemMaster,
-                        ...data.itemMasterExt
-                    };
+                    this.partNumberRecordWithExtention = data.itemMaster;
                 }
             });
     }
@@ -5781,6 +5812,14 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         };
+
+        gridConfig.onCellPrepared = (options) => {
+            if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
+                if (options.row.data.traceByShelfLife == 'T') {
+                    options.cellElement.css('background-color', '#3693F8');
+                }
+            }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.tcDetailService.onRowClick(e);
@@ -5798,9 +5837,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshTcGrid() {
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulSerialNumber", "visible", this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).columnOption("ulLotCode", "visible", !this.isSerialized);
-        getGridInstance(this.tcLowerLevelGridContainer).refresh();
+        let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
+        tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
+        tcllGrid.refresh();
     }
 
     clickApplyChanges() {
@@ -5832,9 +5872,13 @@ class ShopFloorExecutionController extends ComponentController {
         for (let row of this.tcModifiedLowerLevelList) {
             if (row.isConfigComplete !== 'T') {
                 rows.push(row);
-                if ( row.isModified ) {
-                    row.isModified = false;
-                    row.isInserted = true;
+                if ( row.isModified) {
+                    if (!this.transactCompleted) {
+                        row.isModified = false;
+                        row.isInserted = true;
+                    } else {
+                        this.transactCompleted = false;
+                    }
                 }
             }
         }
@@ -5942,7 +5986,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let opFilter = null;
-        let comboFilter = null;
+        let comboFilter = [];
 
         if (self.showCurrentOperationSelected) {
             if (self.domain.currentOperationInfo.woOperationStepRecord) {
@@ -5955,19 +5999,28 @@ class ShopFloorExecutionController extends ComponentController {
                     [ "stepOrderSub", "=", currentOp.stepOrderSub ]
                     // ]
                 ];
-            }
-        }
-
-        if (opFilter) {
-            comboFilter = [];
-            if (opFilter) {
                 comboFilter.push(opFilter);
             }
         }
+
+        if (self.showTcmItemsOnly) {
+            opFilter = [
+                [ "temperatureControlledItem", "=", "T" ]
+            ];
+            comboFilter.push(opFilter);
+        }
+
+        if (self.showOpenQuantityOnly) {
+            opFilter = [
+                [ "totalIssuedQuantity", "<", this.currentLowerRecord.totalRequiredQuantity ]
+            ];
+            comboFilter.push(opFilter);
+        }
+
         let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
-        if (dataGrid && comboFilter) {
+        if (dataGrid && comboFilter.length > 0) {
             dataGrid.filter(comboFilter);
-        } else if (dataGrid && !comboFilter) {
+        } else if (dataGrid && comboFilter.length == 0) {
             dataGrid.clearFilter();
         }
     }
@@ -7580,6 +7633,261 @@ class ShopFloorExecutionController extends ComponentController {
             let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
             if (keyValuePair['INV']) {
                 this.submitData.invItemNumber = keyValuePair['INV'];
+            }
+        }
+    }
+
+    getLowerLevelTransactMaterialGridData() {
+        let params = {
+            "projectId":     this.domain.selectedWorkOrderData.projectId,
+            "taskId":        this.domain.selectedWorkOrderData.taskId,
+            "planningGroup": this.domain.selectedWorkOrderData.planningGroup,
+            "warehouse":     this.domain.selectedWorkOrderData.warehouse,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
+            if (result.message) {
+                this.domain.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.lowerLevelTransactMaterialGridData = [];
+                this.currentLowerRecord.availableQuantity = 0;
+                if (result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
+                    result.snTransactMaterialList.forEach(element => {
+                        element.isLotTransaction = false;
+                        element.project = this.domain.selectedWorkOrderData.project;
+                        element.task = this.domain.selectedWorkOrderData.task;
+                        this.lowerLevelTransactMaterialGridData.push(element);
+                        this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                    });
+                }
+                if (result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
+                    result.lotTransactMaterialList.forEach(element => {
+                        element.isLotTransaction = true;
+                        element.project = this.domain.selectedWorkOrderData.project;
+                        element.task = this.domain.selectedWorkOrderData.task;
+                        this.lowerLevelTransactMaterialGridData.push(element);
+                        this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                    });
+                }
+            }
+        });
+    }
+
+    getLowerLevelTransactionTypeList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.shopFloorExecutionService.getLowerLevelTransactionTypeList(params).then(result => {
+            if (result.message) {
+                this.domain.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.lowerLevelTransactionTypeList = [];
+                if (result.allocationStatusRecords) {
+                    result.allocationStatusRecords.forEach(element => {
+                        this.lowerLevelTransactionTypeList.push(element);
+                        if (element.defaultForNewAlloc === 'T') {
+                            this.lowerLevelTransactionType = element.allocStatus;
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    getLowerLevelTransactionMaterialGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelTransactionMaterialGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.currentSelectedTransactionModalRecord = e.selectedRowsData[0];
+        };
+        return gridConfig;
+    }
+
+    openTransactMaterialModal() {
+        this.hideAvailableQuantity = false;
+        this.lowerLevelTransactMaterialGridConfig = this.getLowerLevelTransactionMaterialGridConfig();
+        this.lowerLevelTransactionTypeList = this.getLowerLevelTransactionTypeList();
+        this.lowerLevelTransactMaterialGridData = this.getLowerLevelTransactMaterialGridData();
+        angular.element("#transactMaterialModal").modal("show");
+    }
+
+    transactMaterialModalClickCancel() {
+        angular.element("#transactMaterialModal").modal("hide");
+    }
+
+    toggleOpenQuantityOnly() {
+        this.showOpenQuantityOnly = !this.showOpenQuantityOnly;
+        this.filterChange(this);
+    }
+
+    toggleShowTcmItemsOnly() {
+        this.showTcmItemsOnly = !this.showTcmItemsOnly;
+        this.filterChange(this);
+    }
+
+    transactionTypeDropDownChange() {
+        if (this.lowerLevelTransactionTypeList) {
+            this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+                return row.allocStatus === this.lowerLevelTransactionType;
+            });
+            let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
+            if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+                this.hideAvailableQuantity = true;
+                let opFiler = [];
+                if (this.currentLowerRecord.lotCode) {
+                    opFiler.push;
+                }
+                let opFilter = [
+                    [ [ "lotNumber", "<>", null ],
+                        "and",
+                        [ "lotNumber", "=", this.currentLowerRecord.lotCode ] ],
+                    'or',
+                    [ [ "serialnum", "<>", null ],
+                        "and",
+                        [ "serialnum", "=", this.currentLowerRecord.llSerialNumber ] ]
+                ];
+                dataGrid.filter(opFilter);
+            } else {
+                this.hideAvailableQuantity = false;
+                dataGrid.clearFilter();
+            }
+        }
+    }
+
+    updateTransaction() {
+        let transactionRecord = angular.copy(this.currentSelectedTransactionModalRecord);
+        delete transactionRecord.isLotTransaction;
+        delete transactionRecord.project;
+        delete transactionRecord.task;
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "transactionRecord": transactionRecord
+        };
+        if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
+            this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.shopFloorExecutionService.updateSnTransactionRecord(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
+    }
+
+    createTransactOutBoundRecord() {
+        let transactionMaterialList = [];
+        transactionMaterialList.push(this.currentSelectedTransactionModalRecord);
+        let params = {
+            "businessUnit":            this.userData.businessUnit,
+            "workOrder":               this.domain.selectedWorkOrderData.workOrder,
+            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "transactionTypeId":       this.currentLowerLevelTransactionType.id,
+            "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
+            "transactionType":         this.currentLowerLevelTransactionType.transactionType,
+            "transactionMaterialList": transactionMaterialList
+        };
+        this.shopFloorExecutionService.createOutboundRecordNonTcm(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message && data.messageType == 'ERROR') {
+                this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    calculateTransaction() {
+        if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+            this.currentLowerRecord.issuedQuantity = this.currentLowerRecord.issuedQuantity - this.transactMaterialModalTransactionQuantity;
+            if (this.currentLowerRecord.issuedQuantity === 0) {
+                this.currentLowerRecord.lotCode = null;
+                this.currentLowerRecord.llSerialNumber = null;
+            }
+            this.transactCompleted = true;
+            this.currentLowerRecord.isModified = true;
+            this.traceabilityEdited = true;
+            this.clickApplyChanges();
+            this.createTransactOutBoundRecord();
+        } else {
+            if (this.transactMaterialModalTransactionQuantity < this.currentLowerRecord.totalRequiredQuantity) {
+                let newRecord = angular.copy(this.currentLowerRecord);
+                newRecord.isInserted = true;
+                newRecord.lotCode = null;
+                newRecord.llSerialNumber = null;
+                newRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
+                this.tcLowerLevelList.push(newRecord);
+            }
+            this.currentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
+            this.currentLowerRecord.lotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : this.currentLowerRecord.lotCode;
+            this.currentLowerRecord.llSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : this.currentLowerRecord.llSerialNumber;
+            this.currentLowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : this.currentLowerRecord.shelfLifeExpiration;
+            this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity - this.transactMaterialModalTransactionQuantity;
+            this.transactCompleted = true;
+            this.currentLowerRecord.isModified = true;
+            this.traceabilityEdited = true;
+            this.clickApplyChanges();
+            this.updateTransaction();
+            this.createTransactOutBoundRecord();
+        }
+    }
+
+    transactMaterialModalClickTransact() {
+        if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
+            let message = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
+            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
+            return row.allocStatus === this.lowerLevelTransactionType;
+        });
+        if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+            if (this.transactMaterialModalTransactionQuantity > this.currentLowerRecord.totalRequiredQuantity) {
+                let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
+                this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            } else {
+                angular.element("#transactMaterialModal").modal("hide");
+                this.calculateTransaction();
+            }
+        } else {
+            if (this.transactMaterialModalTransactionQuantity > this.currentLowerRecord.totalRequiredQuantity) {
+                if (this.currentLowerRecord.tcmOverConsumptionValid === 'M') {
+                    var warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
+                    warningMessage = warningMessage.replace('%1%', this.currentLowerRecord.totalRequiredQuantity);
+                    warningMessage = warningMessage.replace('%2%', this.transactMaterialModalTransactionQuantity);
+                    this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            angular.element("#transactMaterialModal").modal("hide");
+                            this.calculateTransaction();
+                        }
+                    });
+                } else if (this.currentLowerRecord.tcmOverConsumptionValid === 'P') {
+                    this.overConsumptionAuthorizationFromTransactionModal = true;
+                    angular.element("#supervisorOverride").modal("show");
+                    return;
+                } else {
+                    this.calculateTransaction();
+                }
+            } else {
+                angular.element("#transactMaterialModal").modal("hide");
+                this.calculateTransaction();
             }
         }
     }

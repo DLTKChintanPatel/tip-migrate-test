@@ -1,4 +1,4 @@
-// LINT_TAG 7CDBFAD96382BC1EA8DE5A4690669F8C38A7285295E089E97276C90BC20DBF45
+// LINT_TAG 4CD5574E379D0A112EB4FF7C4D57E80CF3AA7A51ED8FC3241806892C09A712EE
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -9,11 +9,13 @@ import { openContractFindForm } from '../../../../../common/contractFindForm/con
 import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
+import GridController from './../../../../../grid/grid.controller';
 
 class OutByEmployeeController extends CheckOutTransactionController {
     constructor(checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
         $stateParams, $q, $scope, $timeout, messageDialogBoxService,
-        gtOutByEmployeeService) {
+        gtOutByEmployeeService, restService, $http) {
         super("OutByEmployee", checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
             $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
@@ -27,12 +29,17 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
+        this.$http = $http;
+        this.$scope = $scope;
+        this.restService = restService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain.header = {};
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
+        this.domain.employeeCheckedOutTempList = [];
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
@@ -41,6 +48,10 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
         $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
             self.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
+
+        $scope.$on('GT_TRANSACTION_PRINT_LABELS', () => {
+            self.togglePrintOutLabels();
         });
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
@@ -175,6 +186,234 @@ class OutByEmployeeController extends CheckOutTransactionController {
     //     let params ={
 
     //     }
+    // }
+
+    togglePrintOutLabels() {
+        this.domain.employeeCheckedOutTempList = this.domain.originalTreeListData.concat(this.domain.employeeCheckedOutList);
+        this.printSelection = "A";
+        this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
+        this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1(this);
+        for (var i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
+            if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
+                this.domain.employeeCheckedOutTempList[i].lastCalDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].lastCalDate);
+            }
+            if (this.domain.employeeCheckedOutTempList[i].calDueDate) {
+                this.domain.employeeCheckedOutTempList[i].calDueDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
+            }
+        }
+        angular.element('#employeeCheckedOutModal').modal('show');
+    }
+
+    employeeCheckedOutGridConfig1(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getEmployeeCheckedOutColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        return gridConfig;
+    }
+
+    getEmployeeCheckedOutColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastCalDate',
+                "caption":   lang.DATE_LAST_CALIBRATED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'calDueDate',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE
+            }
+        ];
+        return columns;
+    }
+
+    fetchLabels() {
+        var self = this;
+        let selectedRows = [];
+        if (this.printSelection == "S") {
+            let dataGrid = getGridInstance(this.employeeCheckedOutGridContainer);
+            selectedRows = dataGrid.getSelectedRowsData();
+        } else {
+            selectedRows = this.domain.employeeCheckedOutTempList;
+        }
+        if (this.userData.businessUnitObj.printCsvLblFile == "F") {
+            // for (var i = 0; i < selectedRows.length;i++) {
+            // setTimeout(() => {
+            if (selectedRows.length > 0) {
+                let form = self.constructDownloadForm(selectedRows);
+                form.submit();
+                document.body.removeChild( form );
+            }
+            // }, 500);
+            //}
+        } else {
+            let form = this.constructDownloadCvsForm(selectedRows);
+            form.submit();
+            document.body.removeChild( form );
+        }
+    }
+
+    constructDownloadCvsForm (rows) {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/gt/downloadTransactionOutCSV';
+        var form = document.createElement( "form" );
+        form.target = '_blank';
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadCvsForm( form, rows );
+
+        document.body.appendChild( form );
+        this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        angular.element('#warningMess').modal('show');
+        // this.warningMessage = this.vari[0].CSV_CREATED;
+        // angular.element( '#warningMess' ).modal( 'show' );
+
+        return form;
+    }
+
+    addFieldsToDownloadCvsForm ( form, rows ) {
+        let data = JSON.stringify( this.prepParamsForReportCvs(rows) );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
+    }
+
+    prepParamsForReportCvs (rows) {
+        return {
+            "toolNum": rows[0].toolNum,
+            "cvsList": rows.map( entry => {
+                return {
+                    "toolNum":    entry.toolNum,
+                    "calDueDate": entry.calDueDate,
+                };
+            } )
+        };
+    }
+
+    constructDownloadForm (rows) {
+        //this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
+        var form = document.createElement( "form" );
+        form.target = '_blank';
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form, rows );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+
+    addFieldsToDownloadForm ( form, rows ) {
+        let params = JSON.stringify( this.prepParamsForReportCvs(rows) );
+
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", params );
+        form.appendChild( hiddenField );
+        //let params = this.prepParamsForReportCvs(rows);
+
+        // Object.keys( params ).forEach( function ( key ) {
+        //     var value = params[key];
+
+        //     var hiddenField = document.createElement( "input" );
+        //     hiddenField.setAttribute( "type", "hidden" );
+        //     hiddenField.setAttribute( "name", key );
+        //     hiddenField.setAttribute( "value", value );
+
+        //     form.appendChild( hiddenField );
+        // } );
+    }
+
+    prepParamsForReport (row) {
+        return {
+            "toolNum":      row.toolNum,
+            "locationCode": row.locationCode,
+            "calDueDate":   row.calDueDate,
+        };
+    }
+
+    // downloadFile(data) {
+    //     let self = this;
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
+    //     let downloadFileParams = {};
+    //     downloadFileParams.toolNum = data.toolNum;
+    //     downloadFileParams.locationCode = data.locationCode;
+    //     downloadFileParams.calDueDate = data.calDueDate;
+    //     //downloadFileParams.businessUnit = data.businessUnit;
+    //     downloadFileParams._csrf = this.xsrf;
+    //     this.dataService.updateRequests(false); //Show load panel
+    //     return this.$http({
+    //         "method":  'POST',
+    //         "url":     url,
+    //         "data":    'toolNum=' + data.toolNum + '&locationCode=' + data.locationCode + '&calDueDate=' + data.calDueDate + '&_csrf=' + data._csrf,
+    //         "headers": {
+    //             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    //             'Accept':       'text/html, */*'
+    //         },
+    //         "responseType": 'arraybuffer'
+    //     }).then(function (resp, status) {
+    //         self.dataService.updateReponses(false); //Hide load panel
+    //         let respData = resp.data;
+    //         console.log('success');
+    //         let headers = new Headers();
+
+    //         var filename = headers['x-filename'];
+    //         var contentType = headers['content-type'];
+
+    //         var linkElement = document.createElement('a');
+    //         try {
+    //             var blob = new Blob([ respData ], { "type": contentType });
+    //             var downloadUrl = window.URL.createObjectURL(blob);
+
+    //             linkElement.setAttribute('href', downloadUrl);
+    //             linkElement.setAttribute("download", data.filename);
+
+    //             var clickEvent = new MouseEvent("click", {
+    //                 "view":       window,
+    //                 "bubbles":    true,
+    //                 "cancelable": false
+    //             });
+    //             linkElement.dispatchEvent(clickEvent);
+    //         } catch (ex) {
+    //             console.log(ex);
+    //         }
+    //         return true;
+    //     },
+    //     function (response) {
+    //         self.dataService.updateReponses(false);
+    //         console.log('error');
+    //         return false;
+    //     });
     // }
 }
 

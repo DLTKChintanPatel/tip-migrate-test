@@ -1,4 +1,4 @@
-// LINT_TAG 3DCDB6375959C3E3983C54DFFA1A368B2096293FBE92B9A23A6F2FAC4ACBED65
+// LINT_TAG 67FA9A371214EB9C6ED80A2D2C29CD14E047BB027E6BB11A108FE2627830B0C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -168,7 +168,7 @@ class MotdController extends ComponentController {
                 ...this.domain.selectedRow
             }
         };
-
+        params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdService.deleteMotd(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
@@ -191,7 +191,7 @@ class MotdController extends ComponentController {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
             //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
         } else {
-            this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
+            //this.setRecord(this.domain.currentMotdGridResults[this.domain.currentRecordIndex]);
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
         this.$state.go( this.stateName, {}, { "reload": this.stateName } );

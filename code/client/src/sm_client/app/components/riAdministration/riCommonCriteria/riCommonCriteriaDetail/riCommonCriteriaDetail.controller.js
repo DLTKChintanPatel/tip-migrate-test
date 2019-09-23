@@ -1,4 +1,4 @@
-// LINT_TAG 8F2AEECE8D57B82BECBDCE6D779BFE039208F508919839297822D0D07481EF4A
+// LINT_TAG EA60D483684C461ADED56C89F40F03963F387D8BA2CD773A0D80040DC067B258
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -127,6 +127,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolsList = [];
         this.domain.requiredToolsList = [];
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.isToleranceTypeCustom = false;
     }
 
     initAttachmentBars () {
@@ -179,6 +180,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isToleranceTypeCustom = false;
         this.accountabilityValues = [
             { "label": "", "value": "" },
             { "label": "C - Characteristic", "value": "C" },
@@ -203,6 +205,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
+            if (this.domain.selectedListRow.toleranceType == "C") {
+                this.isToleranceTypeCustom = true;
+            }
             this.methodChanged();
             if (!this.domain.recordCreationInProcess) {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
@@ -776,6 +781,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         this.manageScreenAccess();
         this.dataChanged();
+        this.isToleranceTypeCustom = false;
     }
 
     getCritStatusBasedOnParams () {
@@ -1479,7 +1485,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "moduleName":         "RIC",
             "loginId":            this.userData.loginId,
             "elementType":        "customDataCalculation",
-            "label":              this.domain.selectedListRow.critCode + " - " + this.domain.selectedListRow.critSn,
+            "label":              'RI - ' + this.domain.selectedListRow.critCode,
             "isVisible":          true,
             "canDelete":          true,
             "mruCapable":         'F',
@@ -1529,7 +1535,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            this.messageDialogBoxService(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#customDataCalcModal').modal('hide');
         }

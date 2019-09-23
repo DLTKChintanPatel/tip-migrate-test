@@ -1,4 +1,4 @@
-// LINT_TAG A55A6516E6C14DEE933DDEFA387BDFB6398D6A2A4A1814B8BEC40B923FEA0C65
+// LINT_TAG CA4F298D64FAE3B8D0189A48CFBC9960609986217CF9DEF9A5E4A8AC54F29F0
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -444,9 +444,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             var index = self.templateTaskCodeGridData.indexOf(e.data);
             if (self.taskCodeDataEdited == true && index != self.selectedTaskCodeIndex) {
                 e.cancel = true;
-            }
-            if (e.data.ncTaskPlanTemplateLowPk) {
-                self.oldRecord.ncTaskPlanTemplateLowPk = e.data.ncTaskPlanTemplateLowPk;
+            } else {
+                if (e.data.ncTaskPlanTemplateLowPk) {
+                    self.oldRecord.ncTaskPlanTemplateLowPk = e.data.ncTaskPlanTemplateLowPk;
+                }
             }
             // self.gridDataCopyBeforeInserting = angular.copy(self.templateTaskCodeGridData);
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 61F55C7B751A8F0114C1E5FCE2C0EE3BBB08B74DEE001294D32F49B222D815E1
+// LINT_TAG B3357F43F6793B4D47B6C059CD4B5FCE5ED6543ED83CDDE5428F8B394648B2EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,27 +15,26 @@ class DefectToFactoryRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmDefectToFactory199.accessType == "V" || !this.userData.menuAccessMap.NCfrmDefectToFactory199.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType == "V" || !this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getDefectData(defectData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            defectCode: defectData.defectCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "defectCode":   defectData.defectCode
+        };
         this.dataService.getDefectFactoryData(params)
             .then(data => {
                 $log.info('defectFactoryData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalDefectFactoryWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.defectFactoryData){
+                } else {
+                    if (data.data.defectFactoryData) {
                         this.domain.defectFactoryData = data.data.defectFactoryData;                               
-                    }else{
+                    } else {
                         this.domain.defectFactoryData = [];
                     }
                     
@@ -44,7 +43,6 @@ class DefectToFactoryRelationController extends ComponentController {
                     } else {
                         this.Scope.$broadcast('DEFECT_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -61,34 +59,32 @@ class DefectToFactoryRelationController extends ComponentController {
     prevRecord() {
         if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex > 0) {
             this.domain.selectedDefectIndex--;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex]
-            this.getDefectData(this.domain.selectedDefect)
+            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
+            this.getDefectData(this.domain.selectedDefect);
         }
     }
 
     nextRecord() {
         if (this.domain.defectList && this.domain.defectList.length > 1 && this.domain.selectedDefectIndex < this.domain.defectList.length - 1) {
             this.domain.selectedDefectIndex++;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex]
-            this.getDefectData(this.domain.selectedDefect)
+            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
+            this.getDefectData(this.domain.selectedDefect);
         }
-
     }
 
     firstRecord() {
         if (this.domain.defectList && this.domain.defectList.length > 1) {
             this.domain.selectedDefectIndex = 0;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex]
-            this.getDefectData(this.domain.selectedDefect)
+            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
+            this.getDefectData(this.domain.selectedDefect);
         }
-
     }
 
     lastRecord() {
         if (this.domain.defectList && this.domain.defectList.length > 1) {
             this.domain.selectedDefectIndex = this.domain.defectList.length - 1;
-            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex]
-            this.getDefectData(this.domain.selectedDefect)
+            this.domain.selectedDefect = this.domain.defectList[this.domain.selectedDefectIndex];
+            this.getDefectData(this.domain.selectedDefect);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A8E587CCB2FBEA99FC71F6D08448AEE2512A60027D8A8CF6ED1D7E3703896948
+// LINT_TAG CB2F1F48D2AC057AC1275F81EB60D620131EC8D2BDC7D2CAB77F42358CFD813E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -275,7 +275,7 @@ class IpInspectController extends ComponentController {
 
     noSaveCancel () {
         let result = this.canEditIP() && this.domain.getFlagChange() ? false : true;
-        $log.info( "noSaveCancel: ", result, this.canEditIP(), this.domain.getFlagChange() );
+        // $log.info( "noSaveCancel: ", result, this.canEditIP(), this.domain.getFlagChange() );
         return result;
     }
 

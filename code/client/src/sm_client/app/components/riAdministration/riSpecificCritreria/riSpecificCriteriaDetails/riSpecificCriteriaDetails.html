@@ -181,20 +181,20 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
-                            <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType" value="A"> {{ vm.vari[0].ATTRIBUTE }}
+                            <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly  || vm.isToleranceControlCustom" ng-model="vm.critRecord.measurementType" value="A"> {{ vm.vari[0].ATTRIBUTE }}
                         </label>              
                     </div>
                     <div class="col-sm-6" >
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.measurementReq" ></div> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.critRecord.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
+                            <label><input type="checkbox" ng-model="vm.critRecord.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable || vm.isToleranceControlCustom" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
                         </div>                 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" >
                         <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
-                            <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
+                            <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly  || vm.isToleranceControlCustom" ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
                         </label>                
                     </div>
                     <div class="col-sm-6" >
@@ -332,47 +332,47 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
                         </label>                      
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
                         </label> 
 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
                         </label>                   
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
                         </label> 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX }}
                         </label>                   
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
                         </label> 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
                         </label>                   
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label ng-attr-title="{{vm.vari[0].CUSTOM }}" >
-                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="C"> {{ vm.vari[0].CUSTOM }}
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceControlCustom" ng-model="vm.critRecord.toleranceType" value="C"> {{ vm.vari[0].CUSTOM }}
                         </label>                   
                     </div>
                 </div>        

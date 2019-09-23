@@ -1,4 +1,4 @@
-// LINT_TAG 972967A342A8CC8CB51CC0734FE07522C66F2AB05ED6A3043908A76AEB75AE17
+// LINT_TAG 3EBC40725D4F4D6ADAE45E740ACBA6E6F5B87CEA26D73F4ADB121CD3106CC505
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -560,6 +560,9 @@ class CheckOutTransactionController extends ComponentController {
     }
 
     removeTransactionFromCheckOut() {
+        if (this.domain.screenName == 'OutByEmployee') {
+            this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
+        }
         let toolList = this.domain.selectedRows.map(row => row.toolNum);
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
         this.domain.selectedRows = [];
@@ -811,7 +814,7 @@ class CheckOutTransactionController extends ComponentController {
     validateCustomerScreenInfo() {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } 
+        }
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
         this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateSentForUI);
         this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToCustomerInfo.shipperAuthDateForUI);
@@ -1139,6 +1142,10 @@ class CheckOutTransactionController extends ComponentController {
         }
 
         return message;
+    }
+
+    printLabel() {
+        this.$scope.$broadcast('GT_TRANSACTION_PRINT_LABELS');
     }
 }
 

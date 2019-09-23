@@ -1,4 +1,4 @@
-// LINT_TAG 5DED7B5A8E6B75FF0FAA8053FA346B377B6DAFA26841F0ABFBD65DE044F51522
+// LINT_TAG 5D325B3E6CCCFA6C2DB69B38DD936DC2D61A3643A789B61A6B6FEB969466F3BD
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,11 +10,11 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-import {openCaStdTextsFindForm} from '../../../../../../common/caStdTextsFindForm/caStdTextsFindForm.controller';
+import { openCaStdTextsFindForm } from '../../../../../../common/caStdTextsFindForm/caStdTextsFindForm.controller';
 
 class CaTypeRelStandardTextController extends CaTypeController {
     constructor(caTypeRelStandardTextService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("caTypeRelStandardText", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeRelStandardText", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,12 +29,12 @@ class CaTypeRelStandardTextController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelStandardText";
-        if(this.userData.menuAccessMap.CAfrmCaTypeToStdLines160 && this.userData.menuAccessMap.CAfrmCaTypeToStdLines160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAtsStandardTextRelations182 && this.userData.menuAccessMap.CAtsStandardTextRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -42,24 +42,24 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.caTypeRelStandardTextService.getCaTypeStdLnRelList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeStdLnRelList != null) {
+                    if (data.caTypeStdLnRelList != null) {
                         this.gridData = data.caTypeStdLnRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -70,17 +70,17 @@ class CaTypeRelStandardTextController extends CaTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
-            "allowUpdating": true,
+            "mode":          'cell',
+            "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -118,7 +118,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
                 e.component.columnOption("messagenum", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -126,7 +126,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -138,7 +138,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -156,8 +156,8 @@ class CaTypeRelStandardTextController extends CaTypeController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_STANDARD_TEXT
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_STANDARD_TEXT
                         },
                     ];
                 }
@@ -181,7 +181,7 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
     openGridStandardTextFindForm(index) {
         this.selectMultipleRelation = false;
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             openCaStdTextsFindForm(this, this.selectMultipleRelation);
         }
     }
@@ -192,27 +192,27 @@ class CaTypeRelStandardTextController extends CaTypeController {
     }
 
     caStdTextsFindFormGridMutipleClickOK(selectedRows) {
-        if(selectedRows && selectedRows.length > 0) {
+        if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.messagenum == item.messagenum));
-            if(exist) {
+            if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_STD_LN_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;
-                selectedRows.forEach(function(element){
-                    if(element.messagenum) {
+                selectedRows.forEach(function(element) {
+                    if (element.messagenum) {
                         let params = {
-                            caTypeStdLnRelRecord: {
-                                caType: self.domain.currentSelectedRecord.type,
-                                messagenum: element.messagenum,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: self.userData.businessUnit
+                            "caTypeStdLnRelRecord": {
+                                "caType":           self.domain.currentSelectedRecord.type,
+                                "messagenum":       element.messagenum,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     self.userData.businessUnit
                             },
-                            isNew: true
-                        }
+                            "isNew": true
+                        };
 
                         self.caTypeRelStandardTextService.updateSaveCaTypeStdLnRelRecord(params).then(data => {
-                            if(data.message) {
+                            if (data.message) {
                                 let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
@@ -226,9 +226,9 @@ class CaTypeRelStandardTextController extends CaTypeController {
     }
 
     caStdTextsFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.messagenum) {
+        if (selectedRow && selectedRow.messagenum) {
             this.selectedRelation.messagenum = selectedRow.messagenum;
-            this.selectedRelation.origBusinessUni= selectedRow.businessUnit,
+            this.selectedRelation.origBusinessUni = selectedRow.businessUnit,
             this.domain.relationDataEdited = true;
         }
     }
@@ -237,11 +237,11 @@ class CaTypeRelStandardTextController extends CaTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            messagenum: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "caType":           this.domain.currentSelectedRecord.type,
+            "messagenum":       null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -251,9 +251,9 @@ class CaTypeRelStandardTextController extends CaTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -269,24 +269,24 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
     saveRelationChanges() {
         let params = {
-            caTypeStdLnRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
+            "caTypeStdLnRelRecord": this.selectedRelation,
+            "isNew":                this.isCreatingNewRelation
         };
 
-        if(params.caTypeStdLnRelRecord.messagenum) {
+        if (params.caTypeStdLnRelRecord.messagenum) {
             this.caTypeRelStandardTextService.updateSaveCaTypeStdLnRelRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
+                    if (index != -1) {
                         this.gridData[index] = data.caTypeStdLnRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_STANDARD_TEXT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -295,38 +295,37 @@ class CaTypeRelStandardTextController extends CaTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            messagenum: this.selectedRelation.messagenum,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "caType":       this.selectedRelation.caType,
+            "messagenum":   this.selectedRelation.messagenum,
+            "businessUnit": this.selectedRelation.businessUnit
+        };
 
         this.caTypeRelStandardTextService.deleteCaTypeStdLnRelRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);

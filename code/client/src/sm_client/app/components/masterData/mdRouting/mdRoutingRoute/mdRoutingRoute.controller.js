@@ -1,4 +1,4 @@
-// LINT_TAG 87B0984D35B6B0FAE049AA1488A94D9DD0C2633304CFC177121E82B99AB19CFA
+// LINT_TAG E27FA488F76B92FEFE51E8A016ADDAFD1FAF29E9417DD650D8122DE8C8C01C8F
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -56,13 +56,13 @@ class mdRoutingRouteController extends mdRoutingController {
     }
 
     appyMenuAccess() {
-        // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+        // if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         //     // this.domain.deleteDisable = true;
-        //     if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+        //     if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
         //         this.$state.go( 'error', { "data": this.warningMessage } );
-        //     } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+        //     } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
         //         // this.domain.createNewDisable = true;
         //     }
         // }

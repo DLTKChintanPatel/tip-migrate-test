@@ -1,4 +1,4 @@
-// LINT_TAG 19CF68DE1600D0503559340992CA21B6CBF396034C6DFAD2AD19E067D6AA4158
+// LINT_TAG 84ED21D59BEFFB552FFDB7F20134E053FB7C406C75D3620078E52F4B9EC0C5C6
 'use strict';
 import $log from 'hlog';
 
@@ -194,7 +194,10 @@ class NonconformanceDomain {
 
     isCreateCAEnabled () {
         return (
-            (this.getProcessEnabled() &&
+            (!this.isNCOnHold() &&
+            this.getNcData() &&
+            this.getNcData().ncRecord &&
+            (this.getNcData().ncRecord.ncStatus != 'CLS' || (this.pwAdmin && this.pwAdmin.alwEditWoRevCls == 'T' && this.getNcData().ncRecord.ncStatus == 'CLS')) &&
             this.caPwadmin &&
             this.caPwadmin.allowDocumentCreation == 'T' &&
             this.ncData && this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T' &&

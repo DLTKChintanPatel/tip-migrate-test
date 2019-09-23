@@ -1,4 +1,4 @@
-// LINT_TAG 3C3DAF5AC97357004E0AF43494EE9D53FA6BDF40A16B8AD081F0F2489B18E005
+// LINT_TAG 2389381F9284E6B665D8C7D91CA3615314E11C3357617E1BE30502DC179E5B6C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -23,6 +23,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
+        this.viewPieceGrid = false;
         this.customRecordRev = "";
         this.originalTimeLapseEvents = [];
         this.invItemNumberGridData = [];
@@ -34,6 +35,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.screenIsViewOnly = false;
             self.initializeVariables();
+            self.viewPieceGrid = false;
             self.loadElements();
         } );
         $scope.$on( 'SAVE_DATA', function () {
@@ -42,6 +44,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'CANCEL_DATA', function () {
             self.cancelChanges();
         } );
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (!self.domain.saveDataDisable) {
+                event.preventDefault();
+                this.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+            }
+        });
         super.activate();
         this.initializeVariables();
         this.screenIsViewOnly = false;
@@ -165,6 +174,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.domain.currentOperationCodeGridResults[i] = angular.copy(operationRecord);
             }
         }
+        let kparams = {
+            "moduleFk":   this.operationRecord.goperationPk,
+            "moduleRev":  this.operationRecord.revision,
+            "moduleName": "SN",
+        };
+        this.dataService.clearCustomElementIdCacheEntry(kparams);
     }
 
     openModalForPieceLevelElements(elementId) {
@@ -178,10 +193,16 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "moduleRev":  this.operationRecord.revision,
             "moduleName": "SN",
         };
+        this.dateModified = null;
+        this.whoModified = null;
+        this.customRecordRev = null;
+        //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            $log.info("params: ", params);
             this.operationCustomDataCaptureService.getAllCustomElements(params).then(data => {
+                $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -218,8 +239,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                         this.loadUILayout();
-                        this.loadPieceLevelDataCaptureGrid();
                     }
+                    this.loadPieceLevelDataCaptureGrid();
                     this.applyUserAccess();
                     let self = this;
                     setTimeout(function () {
@@ -229,6 +250,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }, 250);
                 }
             });
+        } else {
+            this.viewPieceGrid = false;
         }
         this.initUISortingOptions();
     }
@@ -281,6 +304,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 columns.push(column);
             }
         }
+        this.viewPieceGrid = columns.length > 1 ? true : false;
         return columns;
     }
 
@@ -371,7 +395,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED },
             { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
         ],
-        this.selectedElementType = { "id": 'input', "name": 'Text Field' }; //This sets the default value of the select in the ui
+        this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
     }
 
     clickPlus () {
@@ -436,8 +460,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
-    dataSegmentFindFormGridClickOK (selectedRow) {
-        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+    dataSegmentFindFormGridClickOK (selectedRows) {
+        let selectedElements = selectedRows.length > 0 ? selectedRows : null;
         if ( selectedElements ) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
@@ -469,10 +493,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 this.customDataCalcGridData[newElementToAdd.elementId] = [];
                             }
                         }
-                        //Update the Piece Level grid
-                        let updatedColumns = this.generateColumnsFromElements();
-                        let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                        dataGrid.option("columns", updatedColumns);
+            //Update the Piece Level grid
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+            // let updatedColumns = this.generateColumnsFromElements();
+            // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            // if (!dataGrid) {
+            //     // TODO
+            //     this.loadPieceLevelDataCaptureGrid();
+            //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            // }
+            // dataGrid.option("columns", updatedColumns);
                         this.dataModified();
                     }
                 }
@@ -678,6 +709,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }
                 }
             }
+            this.$timeout( () => { }, 0); // sync only
         } );
     }
 

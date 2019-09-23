@@ -1,4 +1,4 @@
-// LINT_TAG CA103F89BFE18324171FC8AC1E4E4C32757DC8F7E12F97BC7B3790B0A34042BB
+// LINT_TAG 5DB3BB5F50B4EE8EB338ECE9CCCDDEDCBDA7558F8B1DCB6777BEEFC911B7B8AA
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -815,10 +815,11 @@ class tcDetailService {
                 "caption":      lang.INVENTORY_ITEM_NUMBER
             },
             {
-                "type":    "buttons",
-                "buttons": [ ],
+                "type":    'buttons',
+                "buttons": [ 'edit', 'save', 'cancel' ],
+                "name":    'myButtons',
                 "visible": false,
-                "name":    'buttons'
+                "caption": lang.BUTTONS
             }
         ];
         return columns;
@@ -1628,6 +1629,11 @@ class tcDetailService {
         this.nextId = 0;
         thisScope.tcLowerLevelList.forEach( function ( element ) {
             element.id = this.nextId++;
+            if (!element.ulSerialNumber && element.ulLotCode && thisScope.domain.selectedWorkOrderData.orderQty > 1 && element.llQtyType === 'I') {
+                element.totalRequiredQuantity = thisScope.domain.selectedWorkOrderData.orderQty * element.llQuantity;
+            } else {
+                element.totalRequiredQuantity = element.llQuantity;
+            }
         }, this );
         for ( let row of thisScope.tcLowerLevelList ) {
             if ( row.isConfigComplete !== 'T' ) {
@@ -1727,7 +1733,8 @@ class tcDetailService {
             'traceByInventoryItemNumber',
             'shelfLifeExpiration',
             'shelfLifeWipExpiration',
-            'stepOrderSub'
+            'stepOrderSub',
+            'issuedQuantity'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -2137,37 +2144,37 @@ class tcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-            // if ( !thisScope.skipLowerLevelValidation ) {
-            //     thisScope.currentLowerRecord = e.oldData;
-            //     let d = $.Deferred();
-            //     e.cancel = d.promise();
-            //     this.validateLowerLevelRowInputs( e )
-            //         .then( data => {
-            //             if ( data.isValid ) {
-            //                 e.newData.traceBySerialNumber = data.traceBySerialNumber;
-            //                 e.newData.traceByLotCode = data.traceByLotCode;
-            //                 e.newData.traceByHeatCode = data.traceByHeatCode;
-            //                 e.newData.partDesc = data.partDesc;
-            //                 d.resolve();
-            //             } else {
-            //                 let errors = JSON.parse( data.invalidFieldMessage );
-            //                 let warnings = JSON.parse( data.notFoundFieldMessage );
-            //                 let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
-            //                 if ( errors || inValidSnPnCombination ) {
-            //                     d.reject();
-            //                 } else {
-            //                     d.resolve();
-            //                 }
-            //                 this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
-            //             //    this.successCheck = "F";
-            //             //    angular.element('#warningMessageTcDetail').modal('show');
-            //             //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
-            //             //    dataGrid.selectRows(e.oldData.id, false);
-            //             //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
-            //             //    dataGrid.editCell(row, 'llPartNumber');
-            //             }
-            //         } );
-            // }
+            if ( !thisScope.skipLowerLevelValidation ) {
+                thisScope.currentLowerRecord = e.oldData;
+                let d = $.Deferred();
+                e.cancel = d.promise();
+                this.validateLowerLevelRowInputs( e )
+                    .then( data => {
+                        if ( data.isValid ) {
+                            // e.newData.traceBySerialNumber = data.traceBySerialNumber;
+                            // e.newData.traceByLotCode = data.traceByLotCode;
+                            // e.newData.traceByHeatCode = data.traceByHeatCode;
+                            e.newData.partDesc = data.partDesc;
+                            d.resolve();
+                        } else {
+                            let errors = JSON.parse( data.invalidFieldMessage );
+                            let warnings = JSON.parse( data.notFoundFieldMessage );
+                            let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
+                            if ( errors || inValidSnPnCombination ) {
+                                d.reject();
+                            } else {
+                                d.resolve();
+                            }
+                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
+                        //    this.successCheck = "F";
+                        //    angular.element('#warningMessageTcDetail').modal('show');
+                        //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+                        //    dataGrid.selectRows(e.oldData.id, false);
+                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
+                        //    dataGrid.editCell(row, 'llPartNumber');
+                        }
+                    } );
+            }
         }
         if ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) {
             e.newData.llRefDesignator = angular.uppercase( e.newData.llRefDesignator );

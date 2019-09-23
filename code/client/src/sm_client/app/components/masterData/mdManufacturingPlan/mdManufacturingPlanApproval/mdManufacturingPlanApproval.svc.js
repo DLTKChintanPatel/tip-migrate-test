@@ -1,4 +1,4 @@
-// LINT_TAG FD41EC6D27B356978B2C8D8F5697979AC06725503B0BE3A78BE62A0C4189E288
+// LINT_TAG 1F4291CECF2B8C462CA05A21806971CC33936D207044E1A348621B67BE6F8B90
 'use strict';
 
 class MdManufacturingPlanApprovalService {
@@ -73,8 +73,8 @@ class MdManufacturingPlanApprovalService {
             "alignment": 'center',
             "dataField": 'transactionCompleted',
             "dataType":  'date',
-            "format":    'MM/dd/yyyy hh:mm',
-            "caption":   lang.TRANSACT_COMPLETED,
+            "format":    'MM/dd/yyyy HH:mm',
+            "caption":   lang.TRANSACT_COMPLETE,
             ...defaultColumnConfig
         },
         {

@@ -193,6 +193,18 @@
                 <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
             </div>
         </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="taskName">{{vm.vari[0].TASK_NAME}}</label>
+                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.taskName">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
+                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
+            </div>
+        </div>
+
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">

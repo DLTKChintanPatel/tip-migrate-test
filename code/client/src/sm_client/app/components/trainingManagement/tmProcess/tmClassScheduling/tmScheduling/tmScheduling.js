@@ -11,20 +11,21 @@ import * as dx from 'DevExpress';
 import tmSchedulingService from './tmScheduling.svc';
 import 'angular-ui-sortable';
 import Grid from './../../../../grid/grid';
+import expiredSkillSearchForm from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm';
 
 let tmScheduling = angular.module('tmscheduling', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', expiredSkillSearchForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.trainingmanagement.tmclassscheduling.tmscheduling', {
-                url: '/tmscheduling',
-                template: '<tmscheduling></tmscheduling>'
+                "url":      '/tmscheduling',
+                "template": '<tmscheduling></tmscheduling>'
             });
     })
-.directive('tmscheduling', tmClassSchedulingComponent)
-.factory('tmSchedulingService', tmSchedulingService.factory);
+    .directive('tmscheduling', tmClassSchedulingComponent)
+    .factory('tmSchedulingService', tmSchedulingService.factory);
 
 export default tmScheduling;

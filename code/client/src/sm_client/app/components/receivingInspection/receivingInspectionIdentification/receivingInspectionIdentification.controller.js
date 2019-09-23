@@ -1,4 +1,4 @@
-// LINT_TAG 257183B01C84BC209346EE5AC27F8603C5428CE15BCD5EE12C444F5CB8FAE7A6
+// LINT_TAG 276D462AB3C738A87E0CBC1C0062EAF79C592EA2753773BD8B150429330B762
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -41,7 +41,7 @@ import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceabi
 import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain) {
-        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, !$state.current.name.includes('uiconfiguration'));
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -88,6 +88,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.initializeUILayout();
         });
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.initializeUILayout();
         });
         this.initializeUILayout();

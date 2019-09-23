@@ -1,4 +1,4 @@
-// LINT_TAG DAA0DBA73CBBAE3843106F548141D7575C826DE5FA3D85AE34155CEF6DBB1953
+// LINT_TAG B8E095818989E79265F9E382239E5F0060F1A8B130190A47184AA0DA114F91CD
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -225,6 +225,16 @@ class DataSegmentDetailController extends DataSegmentController {
             this.customDataCaptureView = [];
             this.previewElement = angular.copy(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
+
+            if (this.selectedElementType.id == "customDataCalculation") {
+                this.isCustomDataCalculation = true;
+            } else {
+                this.isCustomDataCalculation = false;
+            }
+
+            if (this.newRecord == true) {
+                this.initializeAppliesTo();
+            }
             this.previewElement.isReadOnly = true;
             this.previewElement.isVisible = true;
             this.previewElement.canDelete = false;
@@ -247,6 +257,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.label = "";
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
+        this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
@@ -274,12 +285,32 @@ class DataSegmentDetailController extends DataSegmentController {
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
         this.dataModified();
+        this.initializeAppliesTo();
+    }
+
+    initializeAppliesTo() {
+        if (this.selectedElementType.id == "customDataCalculation") {
+            this.segmentRecord.appliesToOperation = true;
+        } else {
+            this.segmentRecord.appliesToOperation = false;
+            this.segmentRecord.appliesToAM = false;
+            this.segmentRecord.appliesToDM = false;
+            this.segmentRecord.appliesToGT = false;
+            this.segmentRecord.appliesToSN = false;
+            this.segmentRecord.appliesToCA = false;
+            this.segmentRecord.appliesToNC = false;
+            this.segmentRecord.appliesToCH = false;
+            this.segmentRecord.appliesToRI = false;
+            this.segmentRecord.appliesToIP = false;
+        }
     }
 
     dataModified() {
         this.domain.saveDataDisable = false;
         this.segmentRecord.dataCaptureLevel =
         (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
     }
 
     cancelChanges() {
@@ -414,6 +445,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.whoModified = data.element.whoModified;
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
+                        this.segmentRecord.elementType = data.element.elementType;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                         let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
                         let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
@@ -423,7 +455,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
                     }
-                    this.domain.saveDataDisable = true;
+                    this.setUserAccess();
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
                         this.$state.go(this.redirectToState);
@@ -593,6 +625,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.elementId = data.element.elementId;
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
+                    this.segmentRecord.elementType = data.element.elementType;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                     let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
                     let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
@@ -854,10 +887,11 @@ class DataSegmentDetailController extends DataSegmentController {
 
     loadTimeLapseEventListGrid() {
         let params = {
-            "label":            "",
-            "elementType":      "",
-            "businessUnit":     this.userData.businessUnit,
-            "dataCaptureLevel": ""
+            "label":                  "",
+            "elementType":            "",
+            "businessUnit":           this.userData.businessUnit,
+            "dataCaptureLevel":       "",
+            "isFromDataSegmentQuery": true
         };
         return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
             if (data.message) {

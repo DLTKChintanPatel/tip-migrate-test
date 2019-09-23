@@ -1,4 +1,4 @@
-// LINT_TAG DD9677FA0D17C16E38ED4217290273F0D7B99190A6C3333372326A88DA759676
+// LINT_TAG F813F523D1D72B8F53BB14F81762E5F932BC6742F30ACFA2B3232A3367738F2F
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -9,8 +9,8 @@ import { openDesignAuthorityFindForm } from '../../../common/designAuthorityFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterIntegration extends ItemMasterController {
-    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

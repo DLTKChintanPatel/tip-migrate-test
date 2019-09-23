@@ -1,4 +1,4 @@
-// LINT_TAG 99A346E3BCE8F3B52448A0AE356B00D3B42CFF623ADEB3AD3834244A9515DA7
+// LINT_TAG 800487A4B85A1F51C84A3E62002202B080CC1D9E3F6865C3804E6D9ED26287AC
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -273,10 +273,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         let self = this;
         let xucl = this.xucl;
         let xlcl = this.xlcl;
-        let zoneBUpper = this.xbarBar + ((this.xucl - this.xbarBar) * (2 / 3));
-        let zoneBLower = this.xbarBar + ((this.xlcl - this.xbarBar) * (2 / 3));
-        let zoneCUpper = this.xbarBar + ((this.xucl - this.xbarBar) * (1 / 3));
-        let zoneCLower = this.xbarBar + ((this.xlcl - this.xbarBar) * (1 / 3));
+        let zoneBUpper = (this.xbarBar + ((this.xucl - this.xbarBar) * (2 / 3))).toPrecision(5);
+        let zoneBLower = (this.xbarBar + ((this.xlcl - this.xbarBar) * (2 / 3))).toPrecision(5);
+        let zoneCUpper = (this.xbarBar + ((this.xucl - this.xbarBar) * (1 / 3))).toPrecision(5);
+        let zoneCLower = (this.xbarBar + ((this.xlcl - this.xbarBar) * (1 / 3))).toPrecision(5);
         let constantLines;
         if (this.xbarData && this.xbarData.length > 0) {
             if (!this.showingXbarSigmaZones) {
@@ -575,10 +575,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         let self = this;
         let rucl = this.rucl;
         let rlcl = this.rlcl;
-        let zoneBUpper = this.rbar + ((this.rucl - this.rbar) * (2 / 3));
-        let zoneBLower = this.rbar + ((this.rlcl - this.rbar) * (2 / 3));
-        let zoneCUpper = this.rbar + ((this.rucl - this.rbar) * (1 / 3));
-        let zoneCLower = this.rbar + ((this.rlcl - this.rbar) * (1 / 3));
+        let zoneBUpper = (this.rbar + ((this.rucl - this.rbar) * (2 / 3))).toPrecision(5);
+        let zoneBLower = (this.rbar + ((this.rlcl - this.rbar) * (2 / 3))).toPrecision(5);
+        let zoneCUpper = (this.rbar + ((this.rucl - this.rbar) * (1 / 3))).toPrecision(5);
+        let zoneCLower = (this.rbar + ((this.rlcl - this.rbar) * (1 / 3))).toPrecision(5);
         let constantLines;
         if (this.rangeData && this.rangeData.length > 0) {
             if (!this.showingRangeSigmaZones) {

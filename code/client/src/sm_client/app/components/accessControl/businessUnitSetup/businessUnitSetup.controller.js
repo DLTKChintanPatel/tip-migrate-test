@@ -1,4 +1,4 @@
-// LINT_TAG D7852C9A25083E5DBE35C91063B03894FC8CC0A211330196D410718D0E76DC30
+// LINT_TAG 304574332172DA4219D1E76BA3E5C737A072F4ECEF7BD9304292B23355AC5342
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,6 +16,7 @@ class BusinessUnitSetupController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.state = $state;
         this.buscope = $scope;
+        this.timeout = $timeout;
         if (!this.vari) {
             this.initLanguage($timeout);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D5D6D2B3393BBCE91B16909126C71ABD6F151B3E37C06A9D3B5735E9956F535
+// LINT_TAG 193C7B1582C3035E0CD9898010D9E526A66A009DF7C4585C7945BA792BCDE3AA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -118,6 +118,8 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'

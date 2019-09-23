@@ -1,4 +1,4 @@
-// LINT_TAG 7C250BE1BDFF44CC9C9031903A045585432A456F9764FE0A1CAA527CB1B8DAAC
+// LINT_TAG 314C05070AF62B76BDD0D74CA0E6665E2A6F2F5EF6914E8CA59B7DB2E0245742
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,7 @@ class CheckOutTransactionDomain {
         this.selectedRows = [];
         this.header = {};
         this.treeListContainer = '';
+        this.employeeCheckedOutList = [];
     }
 
     clearTab() {

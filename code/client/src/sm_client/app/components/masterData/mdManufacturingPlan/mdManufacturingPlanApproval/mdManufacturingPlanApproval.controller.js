@@ -1,4 +1,4 @@
-// LINT_TAG EEB0D96EA500412064750E7A7D6CD356A319896EC1FA917A616AD6FA099A92E2
+// LINT_TAG 6470C55E226FA4B6BC05ADEE294EADBB527720E6C0D99D758C5652DD33E2F2D1
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -155,9 +155,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'editing.allowUpdating': "vm.gridcanedit",
+            'editing.allowDeleting': "vm.gridcanedit",
+            'editing.allowAdding':   "vm.gridcanedit",
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -202,27 +202,32 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     readyForApproval() {
-        if (this.doOtherApprovalsHasStatus()) {
-            let params = {
-                "specInstSn":            this.specInstSn,
-                "planItem":              this.planItem,
-                "planNumber":            this.planNumber,
-                "planRivision":          this.planRevision,
-                "businessUnit":          this.businessUnit,
-                "itemValue":             this.itemValue,
-                "gPlanningApprovalType": this.planApprovalType,
-                "planRevision":          this.planRevision,
-            };
-            this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
+        let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.doOtherApprovalsHasStatus()) {
+                    let params = {
+                        "specInstSn":            this.specInstSn,
+                        "planItem":              this.planItem,
+                        "planNumber":            this.planNumber,
+                        "planRivision":          this.planRevision,
+                        "businessUnit":          this.businessUnit,
+                        "itemValue":             this.itemValue,
+                        "gPlanningApprovalType": this.planApprovalType,
+                        "planRevision":          this.planRevision,
+                    };
+                    this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            this.refreshParentData();
+                        }
+                    });
                 } else {
-                    this.refreshParentData();
+                    this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
                 }
-            });
-        } else {
-            this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
-        }
+            }
+        });
     }
 
     addRequirement() {

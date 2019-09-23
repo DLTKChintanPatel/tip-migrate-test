@@ -533,7 +533,7 @@ class SFEQueryPopupController extends ComponentController {
             var element = this.lookUpUIElementById[id + 1];
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
-                element.bindValue = "";
+                element.dataSource[element.bindValue] = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
@@ -628,6 +628,25 @@ class SFEQueryPopupController extends ComponentController {
         //this.assignUILayoutDataSources(this.queryView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
         $log.info('addCondition:counter: ', this.counter);
+    }
+
+    isCriteriaElement(element) {
+        return element && element.bindValue && element.bindValue.startsWith("criteria");
+    }
+
+    removeElement(element) {
+        let bindCount = element.bindValue.split("criteria")[1];
+        bindCount = Number.parseInt(bindCount);
+        if ( !Number.isNaN(bindCount)) {
+            const probableElement = [
+                "column" + bindCount,
+                "operation" + bindCount,
+                "criteria" + bindCount,
+            ];
+            this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue));
+            this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
+            $log.info('removeCondition: bind index: ', bindCount);
+        }
     }
 
     prepareUIFields() {

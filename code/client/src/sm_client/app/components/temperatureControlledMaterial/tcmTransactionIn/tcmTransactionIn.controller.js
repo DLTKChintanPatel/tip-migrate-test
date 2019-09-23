@@ -1,4 +1,4 @@
-// LINT_TAG 3FFA4B11E9AF402BA971FD5487D2E02C7CD5BA346D82B6F5B2C2D4C92109AC0F
+// LINT_TAG EBA530BCD9DD2250A4C503A7BDDD0251157E590EACB054B5879AA502193BE8FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -285,7 +285,7 @@ class TcmTransactionInController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.transactionPkList) {
-                        this.printSheetList(data.transactionPkList);
+                        this.printSheet(data.transactionPkList);
                     }
                     this.resetScreen();
                 }
@@ -557,9 +557,9 @@ class TcmTransactionInController extends ComponentController {
     splitItemOk() {
         if (this.splitQuantity > 1) {
             let params = {
-                "inventoryItemNumber": this.currentSelectedRecord.inventoryItemNumber,
-                "splitNumber":         this.splitQuantity,
-                "businessUnit":        this.userData.businessUnit
+                "inventory":    this.currentSelectedRecord,
+                "splitNumber":  this.splitQuantity,
+                "businessUnit": this.userData.businessUnit
             };
             this.tcmTransactionInService.splitInventoryItemTransactionIn(params).then(data => {
                 if (data.message) {
@@ -568,9 +568,6 @@ class TcmTransactionInController extends ComponentController {
                     this.deleteRecord();
                     this.appendGridData(data.inventoryList);
                     angular.element('#splitModal').modal('hide');
-                    if (data.transactionSnList) {
-                        this.printSheetList(data.transactionPkList);
-                    }
                 }
             });
         }
@@ -580,19 +577,12 @@ class TcmTransactionInController extends ComponentController {
         return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) && this.transactionGridData.length;
     }
 
-    printSheetList(transactionPkList, index = 0) {
-        if (index < transactionPkList.length) {
-            this.printSheet(transactionPkList[index]).then(() => {
-                this.printSheetList(transactionPkList, index + 1);
-            });
-        }
-    }
-
-    printSheet(transactionPk) {
+    printSheet(transactionPkList) {
         var params = {
-            "businessUnit":  this.userData.businessUnit,
-            "transactionId": transactionPk,
-            "rStatus":       null,
+            "businessUnit":      this.userData.businessUnit,
+            "transactionIdList": transactionPkList,
+            "transactionId":     null,
+            "rStatus":           null,
         };
         return new Promise((resolve, reject) => {
             this.dataService.printMaterialLabel(params)
@@ -611,8 +601,8 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openAssetNumberFindForm() {
-        openAssetNumberFindForm(this);
         angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this);
     }
 
     assetNumberFindFormGridClickOK(rows) {

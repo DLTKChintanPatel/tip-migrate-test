@@ -1,4 +1,4 @@
-// LINT_TAG BE4CE0283D8B6CF3A49128E44CFBEB9C4C176619589EFD51A48C3ABA70D5DF4C
+// LINT_TAG 20C3019FBABD7307D24085E9E8061AB084408535D93A51C22F92A7C4027F869A
 'use strict';
 import $log from 'hlog';
 import ncEscalationController from '../ncEscalation.controller';
@@ -81,7 +81,7 @@ class ncEscalationResultController extends ncEscalationController {
         this.validateEscalationId(deffered);
         deffered.then(() => {
             this.domain.selectedEscalation.whoModified = this.userData.loginId;
-            this.domain.selectedEscalation.dateModified = this.getCurrentDate();
+            this.domain.selectedEscalation.dateModified = this.dateToFrmtDateDetailed(this.getCurrentDate());
             this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
             this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
@@ -121,6 +121,7 @@ class ncEscalationResultController extends ncEscalationController {
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
         this.lastEscLoginid = data[0].loginId;
+        this.escalationUpdated();
     }
     //Find Form End
 

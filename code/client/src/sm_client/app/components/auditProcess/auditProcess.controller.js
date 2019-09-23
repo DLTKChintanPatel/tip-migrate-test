@@ -1,4 +1,4 @@
-// LINT_TAG B790FB2AEDD29C6F8E7B7BA174D179A7014B65F289CF3458422A27F6E954EA1B
+// LINT_TAG 16FC001AD6FDD6E589F26556D477991F665CA220CC5B0DF62642109E64C32761
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -38,12 +38,6 @@ class AuditProcessController extends ComponentController {
             }
         });
 
-        this.isAmSchedulingDisabled = true;
-        if (this.userData.menuAccessMap.AMfrmAmAuditMaint384) {
-            if (this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
-                this.isAmSchedulingDisabled = false;
-            }
-        }
         this.domain.isAuditReadOnly = true;
         this.domain.hasEdit = false;
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
@@ -54,6 +48,11 @@ class AuditProcessController extends ComponentController {
         }
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
+
+        this.isAmSchedulingDisabled = true;
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+            this.isAmSchedulingDisabled = false;
+        }
 
         $log.info("this.$state: ", this.$state);
     }
@@ -161,7 +160,7 @@ class AuditProcessController extends ComponentController {
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
                 if (this.$state.current.name == 'app.auditprocess.auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
