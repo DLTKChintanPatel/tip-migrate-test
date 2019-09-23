@@ -1,4 +1,4 @@
-// LINT_TAG 8C8EB0D8B6BD11B4FDADD858FF77CFFB518BAA9D732F99D2306E4081DE7FB814
+// LINT_TAG CD7D44EC5273BD6306E2E1A3ACA5EDB3B091BA747126AC4BAD94E5D253939ED6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("sourceLineId",1L);
             query.setLong("processFlag",1L);
             query.setLong("transactionMode",3L);
-            query.setLong("lastUpdatedBy",-1);
+            query.setLong("lastUpdatedBy",-1L);
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("createdBy",-1L);
@@ -169,7 +169,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw exception;
         } 
     }
-
     void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
         
         
@@ -210,7 +209,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             
         }    
     }
-
     void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id) throws Exception {
         
         try {
@@ -246,7 +244,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw exception;
         }
     }
-
     public Boolean processAgentMaterialTransactions (AgentInfoDTO agentInfo, long logId){
         Boolean response = false;
         Session sessionOra = null;
@@ -327,7 +324,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
-
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = true;
         QAToOracleOptions agentOptions;
