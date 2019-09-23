@@ -1,4 +1,4 @@
-// LINT_TAG 6336F877D93A8BE88A9779802DB3A1D1895D26A6FC32EC413359AFC5F4558DDE
+// LINT_TAG 48CA1B625095CEC31DF6863FFC803D6EB024A8D73EC1ED6ADBEE90C514EBAB87
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -97,6 +97,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
@@ -215,10 +216,13 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
+import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
+import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
@@ -236,6 +240,7 @@ import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import java.sql.Clob;
+import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.time.Instant;
@@ -276,6 +281,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GAutoLevelDAO gAutoLevelDAO;
+    
+    @Autowired
+    private ItemMasterService itemMasterService;
 
     @Autowired
     private DefectCodesDAO defectCodesDAO;
@@ -1284,7 +1292,7 @@ public class ReceivingInspectionService {
 
     private void setMasterKeyDefault(RiSetup riSetup, MasterKeySelectIF dto) {
         dto.setPartNumber(riSetup.getDfltKeyRelVal());
-        dto.setPartRevision(riSetup.getSubstPartRev());
+        dto.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"");
         dto.setSupplier(riSetup.getDfltKeyRelVal());
         dto.setSiteCode(riSetup.getDfltKeyRelVal());
         dto.setManufacturer(riSetup.getDfltKeyRelVal());
@@ -1480,9 +1488,13 @@ public class ReceivingInspectionService {
 
     private String getVendorMrpErrorMessage(RiSetup riSetup) {
         StringBuilder sb = new StringBuilder(121);
-        sb.append(riSetup.getDfltContact1());
+        if(riSetup.getDfltContact1() != null) {
+            sb.append(riSetup.getDfltContact1());
+        }
         sb.append((sb.length() > 0 ? " " : ""));
-        sb.append(riSetup.getDfltContact2());
+        if(riSetup.getDfltContact2() != null) {
+            sb.append(riSetup.getDfltContact2());
+        }
         return sb.toString();
     }
 
@@ -2480,32 +2492,26 @@ public class ReceivingInspectionService {
                         resultUpdated = true;
                     }
                 }
-                if(StringUtils.isNotEmpty(first.getFaiComplete())) {
-                    if(StringUtils.isEmpty(riResult.getFaiComplete())) {
-                        riResult.setFaiComplete(first.getFaiComplete());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getFaiComplete(), first.getFaiComplete())) {
-                        riResult.setFaiComplete(first.getFaiComplete());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getFaiComplete())) {
+                    riResult.setFaiComplete(first.getFaiComplete());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getFaiComplete(), first.getFaiComplete())) {
+                    riResult.setFaiComplete(first.getFaiComplete());
+                    resultUpdated = true;
                 }
-                if(StringUtils.isNotEmpty(first.getOperationStatus())) {
-                    if(StringUtils.isEmpty(riResult.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getOperationStatus(), first.getOperationStatus())) {
-                        riResult.setOperationStatus(first.getOperationStatus());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getOperationStatus())) {
+                    riResult.setOperationStatus(first.getOperationStatus());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getOperationStatus(), first.getOperationStatus())) {
+                    riResult.setOperationStatus(first.getOperationStatus());
+                    resultUpdated = true;
                 }
-                if(StringUtils.isNotEmpty(first.getDefectCode())) {
-                    if(StringUtils.isEmpty(riResult.getDefectCode())) {
-                        riResult.setDefectCode(first.getDefectCode());
-                        resultUpdated = true;
-                    } else if(!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
-                        riResult.setDefectCode(first.getDefectCode());
-                        resultUpdated = true;
-                    }
+                if (StringUtils.isEmpty(riResult.getDefectCode())) {
+                    riResult.setDefectCode(first.getDefectCode());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(riResult.getDefectCode(), first.getDefectCode())) {
+                    riResult.setDefectCode(first.getDefectCode());
+                    resultUpdated = true;
                 }
                 if(first.getResultAttachmentGrp() > 0) {
                     if(riResult.getResultAttachmentGrp() == 0) {
@@ -2601,14 +2607,12 @@ public class ReceivingInspectionService {
                             riNumResult = riResultDAO.getRiNumResult(riNumResultPk);
                         }
 
-                        if (StringUtils.isNotEmpty(rec.getAttribute())) {
-                            if (StringUtils.isEmpty(riNumResult.getAttribute())) {
-                                riNumResult.setAttribute(rec.getAttribute());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getAttribute(), rec.getAttribute())) {
-                                riNumResult.setAttribute(rec.getAttribute());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getAttribute())) {
+                            riNumResult.setAttribute(rec.getAttribute());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getAttribute(), rec.getAttribute())) {
+                            riNumResult.setAttribute(rec.getAttribute());
+                            numResChanged = true;
                         }
                         if (rec.getMeasure() != null) {
                             if (riNumResult.getMeasure() == null) {
@@ -2619,32 +2623,26 @@ public class ReceivingInspectionService {
                                 numResChanged = true;
                             }
                         }
-                        if (StringUtils.isNotEmpty(rec.getSerialNum())) {
-                            if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
-                                riNumResult.setSerialNum(rec.getSerialNum());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getSerialNum(), rec.getSerialNum())) {
-                                riNumResult.setSerialNum(rec.getSerialNum());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
+                            riNumResult.setSerialNum(rec.getSerialNum());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getSerialNum(), rec.getSerialNum())) {
+                            riNumResult.setSerialNum(rec.getSerialNum());
+                            numResChanged = true;
                         }
-                        if (StringUtils.isNotEmpty(rec.getActionCode())) {
-                            if (StringUtils.isEmpty(riNumResult.getActionCode())) {
-                                riNumResult.setActionCode(rec.getActionCode());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getActionCode(), rec.getActionCode())) {
-                                riNumResult.setActionCode(rec.getActionCode());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getActionCode())) {
+                            riNumResult.setActionCode(rec.getActionCode());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getActionCode(), rec.getActionCode())) {
+                            riNumResult.setActionCode(rec.getActionCode());
+                            numResChanged = true;
                         }
-                        if (StringUtils.isNotEmpty(rec.getFindingCode())) {
-                            if (StringUtils.isEmpty(riNumResult.getFindingCode())) {
-                                riNumResult.setFindingCode(rec.getFindingCode());
-                                numResChanged = true;
-                            } else if (!StringUtils.equals(riNumResult.getFindingCode(), rec.getFindingCode())) {
-                                riNumResult.setFindingCode(rec.getFindingCode());
-                                numResChanged = true;
-                            }
+                        if (StringUtils.isEmpty(riNumResult.getFindingCode())) {
+                            riNumResult.setFindingCode(rec.getFindingCode());
+                            numResChanged = true;
+                        } else if (!StringUtils.equals(riNumResult.getFindingCode(), rec.getFindingCode())) {
+                            riNumResult.setFindingCode(rec.getFindingCode());
+                            numResChanged = true;
                         }
                         if (numResChanged) {
                             riNumResult.setWhoModified(who);
@@ -5288,7 +5286,7 @@ public class ReceivingInspectionService {
         
         int currentInventoryIndex = 0;
         List<Object> saveObjectList = new ArrayList<>();
-        while(currentQtySn.compareTo(BigDecimal.ONE) == 1 & remainingRequired > 0) {
+        while(currentQtySn.compareTo(BigDecimal.ONE) > 0 && remainingRequired > 0) {
             RiTransact newTransact = new RiTransact();
 
             copyProperties(sourceTransact, newTransact, ignore);
@@ -6018,4 +6016,47 @@ public class ReceivingInspectionService {
          AssociatedSubTierListResponseDTO response = new AssociatedSubTierListResponseDTO(riSubTierAssociationRecords);
          return response;         
      }
+     
+    @Transactional
+    public TcmInventoryListResponseDTO getTcmInventoryListForRiTransacts(RITransactInventoryRequestDTO req) throws Exception {
+        TcmInventoryListResponseDTO response = new TcmInventoryListResponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+
+        ItemMasterRequestDTO imReq = new ItemMasterRequestDTO();
+        imReq.setBusinessUnit(req.getBusinessUnit());
+        imReq.setPartNumber(req.getPartNumber());
+        ItemMasterResponseDTO imResp = itemMasterService.getItemMaster(imReq);
+        ItemMasterDTO itemMaster = imResp.getItemMaster();
+        
+        List<TcmInventory> result = new ArrayList<>();
+        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), 0, req.getReceiverNum());
+
+        if(itemMaster.getWarnDaysPastManufacture() > 0 && riRecord.getDateRec() != null) {
+            List<RiTransactDTO> transList = riTransactDAO.getRiTransactList(session, req.getBusinessUnit(), req.getReceiverNum());
+
+            List<String> invNameList = transList.stream().filter(trans -> StringUtils.isNotEmpty(trans.getInventoryItemNumber()))
+                    .map(trans -> trans.getInventoryItemNumber()).collect(Collectors.toList());
+
+            if(!invNameList.isEmpty()) {
+                
+                List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+                long recTime = riRecord.getDateRec().getTime();
+                long diffMax = itemMaster.getWarnDaysPastManufacture() * 1000 * 60 * 60 * 24;
+                List<TcmInventory> invList = tcmInventoryDAO.getTcmInventoryList(session, buList, req.getPartNumber(), invNameList);
+                for ( TcmInventory inv : invList ) {
+                    if ( inv.getManufactureDate() != null ) {
+                        long manTime = inv.getManufactureDate().getTime();
+                        long diff = recTime - manTime;
+                        if ( diff > diffMax) {
+                            result.add(inv);
+                        }
+                    }
+                }
+            }
+        }
+
+        response.setInventoryList(result);
+        return response;
+    }
 }

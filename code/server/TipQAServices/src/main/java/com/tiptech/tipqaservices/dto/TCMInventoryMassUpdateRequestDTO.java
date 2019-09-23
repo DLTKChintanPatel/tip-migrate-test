@@ -17,8 +17,9 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private String massComments;
     private Long attachmentGroup;
     private List<String> inverntoryList;
+    private List<Long> inverntoryPkList;
 
-    public String getNewInvnStatus() {
+    public String getNewInvnStatus(){
         return newInvnStatus;
     }
 
@@ -48,6 +49,14 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setAttachmentGroup(Long attachmentGroup) {
         this.attachmentGroup = attachmentGroup;
+    }
+
+    public List<Long> getInverntoryPkList() {
+        return inverntoryPkList;
+    }
+
+    public void setInverntoryPkList(List<Long> inverntoryPkList) {
+        this.inverntoryPkList = inverntoryPkList;
     }
     
     

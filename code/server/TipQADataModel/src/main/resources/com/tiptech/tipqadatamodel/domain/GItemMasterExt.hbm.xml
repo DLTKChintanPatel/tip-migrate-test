@@ -5,10 +5,12 @@
     <class name="com.tiptech.tipqadatamodel.domain.GItemMasterExt" optimistic-lock="version" table="G_ITEM_MASTER_EXT">
         <comment></comment>
         <composite-id>
-            <key-property name="gItemMasterPk" type="long">
-                <column name="G_ITEM_MASTER_PK" precision="10" scale="0"/>
-            </key-property>
+            <key-property name="partNumber" type="string" column="PART_NUMBER" length="50"/>
+            <key-property name="businessUnit" type="string" column="BUSINESS_UNIT" length="3"/>
         </composite-id>
+        <property name="gItemMasterPk" type="long">
+            <column name="G_ITEM_MASTER_PK" precision="10" scale="0"/>
+        </property>
         <property name="shelfLifeWarningDays" type="java.lang.Long">
             <column name="SHELF_LIFE_WARNING_DAYS" precision="10" scale="0"/>
         </property>
@@ -33,12 +35,6 @@
         <property name="cureType" type="string">
             <column name="CURE_TYPE" length="20"/>
         </property>
-        <property name="partNumber" type="string">
-            <column name="PART_NUMBER" length="50"/>
-        </property>
-        <property name="businessUnit" type="string">
-            <column name="BUSINESS_UNIT" length="3"/>
-        </property>
         <property name="planningApprovalType" type="string">
             <column name="PLANNING_APPROVAL_TYPE" length="50"/>
         </property>
@@ -59,6 +55,12 @@
         </property>
         <property name="sendBuyerMatOverConsNotif" type="string">
             <column name="SEND_BUYER_MAT_OVER_CONS_NOTIF" length="1"/>
+        </property>
+        <property name="requireManufactureDate" type="string">
+            <column name="REQUIRE_MANUFACTURE_DATE" length="1"/>
+        </property>
+        <property name="warnDaysPastManufacture" type="java.lang.Long">
+            <column name="WARN_DAYS_PAST_MANUFACTURE" precision="10" scale="0"/>
         </property>
     </class>
 </hibernate-mapping>

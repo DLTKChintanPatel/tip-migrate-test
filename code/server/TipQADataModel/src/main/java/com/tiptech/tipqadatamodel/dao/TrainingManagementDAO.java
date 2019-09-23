@@ -336,10 +336,10 @@ public class TrainingManagementDAO extends BaseDAO {
             sb.append(" (T.R_STATUS = :rStatus) AND \n");
         }
         if (!isNull(req.getPlannedStartDate())) {
-            sb.append(" (T.PLANNED_START_DATE = :plannedStartDate) AND \n");
+            sb.append(" (T.PLANNED_START_DATE > :plannedStartDate) AND \n");
         }
         if (!isNull(req.getPlannedEndDate())) {
-            sb.append(" (T.PLANNED_END_DATE = :plannedEndDate) AND \n");
+            sb.append(" (T.PLANNED_END_DATE < :plannedEndDate) AND \n");
         }
         sb.append(" (T.BUSINESS_UNIT IN (:businessUnitList))\n"
                 + "ORDER BY T.TRAINING_CLASS_SN ASC");
@@ -396,10 +396,10 @@ public class TrainingManagementDAO extends BaseDAO {
             query.setParameter("rStatus", req.getRStatus());
         }
         if (!isNull(req.getPlannedEndDate())) {
-            query.setParameter("plannedEndDate", req.getPlannedEndDate());
+            query.setParameter("plannedEndDate",  dateUtils.addDay(req.getPlannedEndDate(), 1));
         }
         if (!isNull(req.getPlannedStartDate())) {
-            query.setParameter("plannedStartDate", req.getPlannedStartDate());
+            query.setParameter("plannedStartDate",  dateUtils.addDay(req.getPlannedStartDate(), -1) );
         }
         List<TmClassScheduleDTO> response = new ArrayList<>();
 
@@ -1363,4 +1363,21 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmPersonnelAudit> response = (List<TmPersonnelAudit>) cr.list();
         return response;
     }
+    
+        
+    public List<TmClassScheduleHist> getTmClassScheduleHist(String businessUnit, long trainingClassSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmClassScheduleHist> criteria = builder.createQuery(TmClassScheduleHist.class);
+        Root<TmClassScheduleHist> root = criteria.from(TmClassScheduleHist.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmClassScheduleHist> resultList = session.createQuery(criteria).getResultList();
+        return resultList;
+    }
+    
 }

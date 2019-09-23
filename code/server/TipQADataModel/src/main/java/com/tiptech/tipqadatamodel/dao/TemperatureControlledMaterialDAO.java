@@ -61,7 +61,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return max == null ? 0L : max;
     }
     
-    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOut(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
+    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOut(String inventoryItemNumber, String partNumber, List<String> buList, List<String> withParentBuList) {
         List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
@@ -121,12 +121,14 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ) ");
         sql.append(" WHERE  TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND  TCM_INVENTORY.PART_NUMBER = :partNumber ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList) ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
         query.setParameterList("buList", buList);
         query.setParameterList("withParentBuList", withParentBuList);
         List<Object[]> records = query.list();

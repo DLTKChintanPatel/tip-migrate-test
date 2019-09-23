@@ -1,4 +1,4 @@
-// LINT_TAG 7A3E55530348E884F973C970F894EA6C7148F4F095C6E4644BFBBBFDA9D1AF4
+// LINT_TAG E8E3AAE985063B71639C54BFD2CED689A843240E8AD0C894974A6DEA39343D09
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,16 +10,17 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.IOException;
 import java.io.StringReader;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +67,7 @@ public class SchedulerService {
 
     @Autowired
     ApplicationContext context;
-
+    
     @Autowired
     UserDAO userDAO;
 
@@ -145,14 +146,16 @@ private void scheduleOverdueJobs() {
             GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
 
             try {
+                QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
+                
                 if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
-                    String query = formatValueQuery(q);
+                    String query = formatValueQuery(q, qOptions);
                     LOGGER.debug("Value Query formed :: \n" + query);
-                    Long value = gDashboardConfigWebDAO.getAggregateValue(query);
+                    Long value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
 
-                    query = formatQuery(q);
+                    query = formatQuery(q, qOptions);
                     LOGGER.debug("Query formed :: \n" + query);
-                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query, qOptions);
 
                     gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
                 }
@@ -174,31 +177,83 @@ private void scheduleOverdueJobs() {
 //                    LOGGER.warn("Exception parsing and executing query", e);
 //                }
 //            }
-        } catch (IOException e) {
+        } catch (Throwable e) {
             LOGGER.warn("Exception parsing and executing query", e);
         }
     }
 
-    private String formatValueQuery(GDashboardConfigWebQuery q) throws JsonProcessingException {
+    private String formatValueQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
         String dbField;
         String tableName = "";
-        String column;
-        QueryOptionsDTO queryOptions = dashboardService.processQuery(q.getQueryType(), new ObjectMapper().writeValueAsString(q));
-
-        if (!StringHelper.isNullorEmpty(q.getAggregateFunction())) {
+        String column = "";
+        boolean hasCol = false;
+            
+        String agFunc = q.getAggregateFunction();
+        if (StringUtils.isNotEmpty(agFunc)) {
             query.append("SELECT "); // add subselect for aggregate
             String aggregate = "";
-            dbField = queryDAO.getFieldById(Long.parseLong(q.getAggregateColumn())).getDbField();
+            
+            String agCol = q.getAggregateColumn();
+            Long fieldId = null;
+            if (StringUtils.isNotEmpty(agCol) && !"0".equals(agCol)) {
+                fieldId = Long.parseLong(agCol);
+                
+            } else {
+                List<Long> clist = q.getColumnList();
+                fieldId = clist.get(0);               
+            }
+            if (fieldId == null) {
+                throw new IllegalArgumentException("No field provided");
+            }
+            QField field = queryDAO.getFieldById(fieldId);
+            if (field == null) {
+                throw new IllegalArgumentException("No field found: " + fieldId.toString());
+            }
+            dbField = field.getDbField();
+            if (dbField == null) {
+                throw new IllegalArgumentException("No dbfield found");
+            }
             tableName = dbField.split("[.]")[0];
             column = dbField.split("[.]")[1];
-
-            switch (q.getAggregateFunction()) {
+            if (StringUtils.isNotEmpty(column)) {
+                hasCol = true;
+            }
+            if(StringUtils.isEmpty(tableName)) {
+                switch(q.getQueryType()) {
+                     case "NC":
+                        tableName = "NONCONFORM";
+                        break;
+                    case "CA":
+                        tableName = "CORRECT";
+                        break;
+                    case "AM":
+                        tableName = "AM_RECORD";
+                        break;
+                    case "SI":
+                        tableName = "RI_RECORD";
+                        break;
+                    case "SM":
+                        tableName = "G_VENDOR";
+                        break;
+                    default:
+                        throw new IllegalArgumentException("No tableName found");
+                }
+            }
+            switch (agFunc) {
                 case "sum":
-                    aggregate = " sum(" + column + ") ";
+                    if (hasCol) {
+                        aggregate = " sum(" + column + ") ";
+                    } else {
+                        throw new IllegalArgumentException("Aggregate column not found: Contact you administrator");
+                    }
                     break;
                 case "avg":
-                    aggregate = " avg(" + column + ") ";
+                    if (hasCol) {
+                        aggregate = " avg(" + column + ") ";
+                    } else {
+                        throw new IllegalArgumentException("Aggregate column not found: Contact you administrator");
+                    }
                     break;
                 case "count":
                 default:
@@ -225,14 +280,13 @@ private void scheduleOverdueJobs() {
         return query.toString();
     }
 
-    private String formatQuery(GDashboardConfigWebQuery q) throws JsonProcessingException {
+    private String formatQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
         String delim = " ";
         String dbField;
         String tableName = "";
         String column;
 
-        QueryOptionsDTO queryOptions = dashboardService.processQuery(q.getQueryType(), new ObjectMapper().writeValueAsString(q));
         q.setColumns(q.getColumnList());
 
         query.append("SELECT");

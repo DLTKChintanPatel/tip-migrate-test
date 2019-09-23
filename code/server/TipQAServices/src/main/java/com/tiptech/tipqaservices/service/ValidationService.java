@@ -1,4 +1,4 @@
-// LINT_TAG 8F8A1AF711F6214FFAF4E637A1324C2941B79D5798BF3636A1EEAB9EFF2B489
+// LINT_TAG E4C9C6F8BC0F9AC34DDC0AD549DE9DA2B8080BDB9234AA7A4AAAFAF872360831
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -347,6 +347,38 @@ public class ValidationService {
         return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
     }
 
+    private ResultAndMessage validateLLPartNumber(String aPartNumber, String businessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(!aValidationType.equals(ValidationType.Off)) {
+            if(isNull(aPartNumber) && !aValidationType.equals(ValidationType.NullAllow)) {
+                resultPair.setMessage("NOT_VALID_VALUE");
+                resultPair.setIsSuccessful(false);
+            } else {
+                GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnit);
+                boolean isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
+                if(!isSuccessful) {
+                    resultPair.setIsSuccessful(false);
+                    switch(aValidationType) {
+                        case NullAllow:
+                        case Validation:
+                            resultPair.message = "NOT_VALID_VALUE";
+                            break;
+                        case Lookup:
+                            resultPair.message = "NOT_FOUND";
+                            break;
+                        default:
+                            break;
+                    }
+                } else {
+                    resultPair.setIsSuccessful(true);
+                }
+            }
+        } else {
+            resultPair.setIsSuccessful(true);
+        }
+        return resultPair;
+    }
+    
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
@@ -2089,7 +2121,7 @@ public class ValidationService {
             }
             
             if(isValidatePartNumber && !(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
-                ResultAndMessage pnResultAndMessage = validatePart(partNumber, businessUnit, snSetUpPartNumberValidationType);
+                ResultAndMessage pnResultAndMessage = validateLLPartNumber(partNumber, businessUnit, snSetUpPartNumberValidationType);
                 isPartNumberValid = pnResultAndMessage.isIsSuccessful();
                 if(!isPartNumberValid) {
                     if(pnResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {

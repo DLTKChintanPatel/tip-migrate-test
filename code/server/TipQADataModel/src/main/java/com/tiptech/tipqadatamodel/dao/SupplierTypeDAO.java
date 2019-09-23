@@ -51,11 +51,19 @@ public class SupplierTypeDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         if(!StringHelper.isNullorEmpty(code)){
-            cr.add(Restrictions.eq("vendorType", code));
+            if(code.contains("%") || code.contains("_")){
+                cr.add(Restrictions.like("vendorType", code));
+            }else{
+                cr.add(Restrictions.eq("vendorType", code));
+            }
         }
         if(!StringHelper.isNullorEmpty(desc)){
-            cr.add(Restrictions.eq("vendorTypeDesc", desc));
-        }
+            if(desc.contains("%") || desc.contains("_")){
+                cr.add(Restrictions.like("vendorTypeDesc", desc));
+            }else{
+                cr.add(Restrictions.eq("vendorTypeDesc", desc));
+            }
+        }        
         return (List<SrVendorType>) cr.list();
     }
         

@@ -157,7 +157,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;
@@ -277,6 +277,7 @@ public class TemperatureControlledMaterialService {
             
             if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
                 
                 if("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                     inventoryRecord.setContainerOpened("T");
@@ -296,7 +297,6 @@ public class TemperatureControlledMaterialService {
                     Date newShelfLifeWipExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
                     inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                 }
-
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -381,7 +381,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;

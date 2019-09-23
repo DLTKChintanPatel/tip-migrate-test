@@ -1,4 +1,4 @@
-// LINT_TAG 5208AEDA7E6245ADCE96F718848D7D5B8AFF5F36A6F34D27E9C87C8D05E62713
+// LINT_TAG 966183E4687F788B3479B4E55AE653C40147D62C0329A1FB14D65F2554CA71C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -190,7 +190,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        GOperation gOp = querySingle(GOperation.class, conditions, session);
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtensionForPlanNumber(gOp);
@@ -219,7 +219,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        GOperation gOp = querySingle(GOperation.class, conditions, session);
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         return gOp;
     }
     
@@ -232,7 +232,7 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        return querySingle(GOperation.class, conditions, session);
+        return querySingle(session, GOperation.class, conditions);
     }
     
     public List<GOperation> getOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {

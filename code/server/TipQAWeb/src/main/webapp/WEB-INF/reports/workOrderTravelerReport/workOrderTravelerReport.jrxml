@@ -44,7 +44,7 @@
 	<title>
 		<band height="206" splitType="Stretch">
 			<staticText>
-				<reportElement x="228" y="53" width="92" height="15" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
+				<reportElement x="210" y="53" width="110" height="15" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -58,14 +58,14 @@
 				<text><![CDATA[Priority:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="466" y="54" width="47" height="13" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
+				<reportElement x="450" y="54" width="63" height="13" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[WO Type:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="247" y="20" width="73" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
+				<reportElement x="228" y="20" width="92" height="16" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -85,24 +85,24 @@
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Added: ]]></text>
+				<text><![CDATA[Added]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="350" y="110" width="68" height="16" uuid="c8f3abac-6c3a-40e5-8330-a6431d028dbe"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Released:]]></text>
+				<text><![CDATA[Released]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="420" y="110" width="127" height="16" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
+				<reportElement x="420" y="110" width="135" height="16" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Completion Scheduled:]]></text>
+				<text><![CDATA[Completion Scheduled]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="110" width="83" height="15" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6">
+				<reportElement x="-10" y="110" width="93" height="15" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -118,7 +118,7 @@
 				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="90" y="53" width="138" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
+				<reportElement x="90" y="53" width="120" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
@@ -141,7 +141,7 @@
 				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="328" y="53" width="138" height="14" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
+				<reportElement x="328" y="53" width="122" height="14" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
@@ -176,7 +176,7 @@
 				<textFieldExpression><![CDATA[$P{jobdate}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="420" y="126" width="127" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
+				<reportElement x="420" y="126" width="135" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
 				<textElement textAlignment="Center">
 					<font isBold="false"/>
 				</textElement>
@@ -241,7 +241,7 @@
 				</jr:list>
 			</componentElement>
 			<staticText>
-				<reportElement x="0" y="160" width="83" height="15" uuid="ed83c1d9-611c-4321-85fa-91c0d3e08a57">
+				<reportElement x="-10" y="160" width="93" height="15" uuid="ed83c1d9-611c-4321-85fa-91c0d3e08a57">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">

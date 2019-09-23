@@ -1,4 +1,4 @@
-// LINT_TAG 91BCD3DCB1392224704F0A00C01FB51CDC7989B984A00E8A8012A4E9BEE789C0
+// LINT_TAG 5BD95E9AB75E15E15C1FB08371C1AA03498DE631F3902641C85F048649DFAADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -252,7 +252,7 @@ public class SupplierPerformanceService {
         /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU */
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(request.getBusinessUnit());
+        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
 
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));

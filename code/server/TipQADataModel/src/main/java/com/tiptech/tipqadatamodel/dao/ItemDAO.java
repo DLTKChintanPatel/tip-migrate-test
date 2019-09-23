@@ -1,4 +1,4 @@
-// LINT_TAG 626FB4E3637D7A7A795D86BE97769B7E0D55AE6540BF3000BF58FD619DA75394
+// LINT_TAG 488B5543D1B1C0474561ECA679841542DEDE0331AD4F800929A24E38629BFB6F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -20,14 +20,12 @@ import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -480,12 +478,26 @@ public class ItemDAO extends BaseDAO {
     }
 
     public GItemMasterExt getItemMasterExt(String partNumber, List<String> businessUnits, Session session) {
-        
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         GItemMasterExt gItemMasterExt = (GItemMasterExt) querySingle(GItemMasterExt.class, conditions);
         return gItemMasterExt;
+    }
+    
+    @Transactional
+    public GItemMasterExt getItemMasterExt(String partNumber, String bu) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterExt( partNumber, bu, session);
+    }
+
+    public GItemMasterExt getItemMasterExt(String partNumber, String bu, Session session) {
+        Criteria cr = session.createCriteria(GItemMasterExt.class);
+        cr.add(Restrictions.eq("businessUnit", bu));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        GItemMasterExt res = (GItemMasterExt) cr.uniqueResult();
+        return res;
     }
     
     @Transactional
@@ -1541,62 +1553,274 @@ public class ItemDAO extends BaseDAO {
         return (List<GWarehouse>)  cr.list();
     }
     
-    @Transactional
-    public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList){
-        StringBuilder sql = new StringBuilder(200);
+    public int getGItemMasterExtFields(StringBuilder sql) {
+        int cnt = 0;    
+        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.CURE_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.TCM_OVER_CONSUMPTION_VLD, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.SEND_BUYER_MAT_OVER_CONS_NOTIF, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE");
+        cnt++;
         
-        if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT \n");
-            if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
-                sql.append(" TOP(:maxRecordCount) \n");
-            }
-            sql.append(" G_ITEM_MASTER.*,"
-                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
-                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES,"
-                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
-                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
-                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
-                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
-                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
-                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
-                    + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID,"
-                    + "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,"
-                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE, \n"
-                    + "G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER, \n"
-                    + "G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n"
-                    + "G_ITEM_MASTER_EXT.TCM_OVER_CONSUMPTION_VLD, \n"
-                    + "G_ITEM_MASTER_EXT.SEND_BUYER_MAT_OVER_CONS_NOTIF, \n"
-                    + "G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES \n" +
-                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
-                    + " WHERE \n");
-        } else {
-             if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
-                sql.append(" SELECT * FROM ( \n");
-            }
-            sql.append("SELECT \n"); 
-            sql.append(" G_ITEM_MASTER.*,"
-                    + "G_ITEM_MASTER_EXT.CURE_TYPE,"
-                    + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_MINUTES,"
-                    + "G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, "
-                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, "
-                    + "G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, "
-                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_DAYS_WIP,"
-                    + "G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,"
-                    + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
-                    + "CAST ('xxx' AS VARCHAR2(9)) AS MODEL_LOGINID,"
-                    + "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,"
-                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE, \n" 
-                    + "G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER, \n"
-                    + "G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n"
-                    + "G_ITEM_MASTER_EXT.TCM_OVER_CONSUMPTION_VLD, \n"
-                    + "G_ITEM_MASTER_EXT.SEND_BUYER_MAT_OVER_CONS_NOTIF, \n"
-                    + "G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES \n" +
-                                " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
-                    + " WHERE \n");
-        }
+        return cnt;
+    }
+    
+    public int getGItemMasterFields(StringBuilder sql) {
+        int cnt = 0;
+        sql.append("G_ITEM_MASTER.PART_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.COMM_REF_NUM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_DESC2, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_STD_COST, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.CLASS_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.INV_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_BUYER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_PLANNER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.R_STATUS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PROD_GROUP, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ROUTE_CODE_SN, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.SHELF_LIFE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PATTERN_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TARIFF_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_GROUP, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRIMARY_LOCATION, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.FACTORY_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_REVISION, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.BUSINESS_UNIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_LOT_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_DATE_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_RECEIVER_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.WHO_MODIFIED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.DATE_MODIFIED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.MODEL_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ITEM_MAKE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ITEM_BUY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.INSP_REQUIRED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.RI_PLANNING_REQUIRED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.DESIGN_AUTHORITY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.APPLIES_TO_FRACAS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_HEAT_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_TRACE_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.AUTO_GEN_SERIAL_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.STARTING_SERIAL_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.LAST_SERIAL_NUMBER_USED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.SERIAL_NUMBER_UNIQUENESS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_FAMILY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ITEM_CFE_GFE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.CLASS_K_DEFECT_LIMIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_UID, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.DRAWING_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_WORK_ORDER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.CONFIGURATION_REQUIRED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.EXCESSIVE_REWORK_LIMIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.EXCESSIVE_DELIDDING_LIMIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_OPEN_IP, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_OPEN_NC, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_MISSING_CONFIG, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_INCOMP_CONFIG, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_DEVICE_CONFIG, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRVNT_WO_CLOSE_ROUTED_QTY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ENDING_SERIAL_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TRACE_BY_SHELF_LIFE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.LIFE_CYCLE_DURATION, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.TIME_CONTROLLED_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.SOFTWARE_REQUIRED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.HAZMAT_CONTROLLED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.MSDS_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.NATIONAL_STOCK_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PART_IS_ON_HOLD, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ITEM_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.SOFTWARE_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.HOST_MRP_TYPE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.HOST_ORGANIZATION, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.HOST_LAST_IMPORT_DATE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.LINE_REPLACEABLE_UNIT, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.MSL_LEVEL, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PRODUCT_SUBGROUP, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.RELEASED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.COTS_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.PROMPT_CUST_SN_INFO, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.MANAGE_BY_ASSET_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.CUSTOMER_REPORTABLE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.EXTERNALLY_MANAGED, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ALLOW_QTY_GREATER_THAN_ONE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ROUTE_NUMBER, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ROUTING_SEQUENCE_ID, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.G_ITEM_MASTER_PK, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ALLOW_SN_SPECIAL_CHARS, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ALLOW_DUP_LL_FOR_A_QTY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.ALLOW_DUP_LL_FOR_QTY, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER.RECEIVING_OPPORTUNITY_COUNT");
+        cnt++;
+        return cnt;
+    }
+    
+    public GetItemMasterQueryResponseObject getItemMasterComplete(Session session, String partNumber, List<String> buList) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT \n");
+        int cnt = getGItemMasterFields(sql);
+        logger.debug(cnt + " GItemMasterFields.");
+        sql.append(", \n");
+        int cnt2 = getGItemMasterExtFields(sql);
+        logger.debug(cnt2 + " GItemMasterExtFields.");
+        sql.append(" \n");
+            
+        sql.append("FROM G_ITEM_MASTER ");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append("  AND G_ITEM_MASTER.PART_NUMBER = :partNumber ");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameterList("businessUnitList", buList);
 
-        sql.append(" (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
-        sql.append(" AND (R_STATUS = :RStatus) ");
+        List<Object[]> resultList = query.list();
+        
+        if(resultList.isEmpty()) {
+            return null;
+        }
+        GetItemMasterQueryResponseObject record = new GetItemMasterQueryResponseObject(resultList.get(0));
+
+        return record;
+    }
+    
+    @Transactional
+    public List<GetItemMasterQueryResponseObject> getItemMasterQueryResult(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, int limit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n");
+        int cnt = getGItemMasterFields(sql);
+        logger.debug(cnt + " GItemMasterFields.");
+        sql.append(", \n");
+        int cnt2 = getGItemMasterExtFields(sql);
+        logger.debug(cnt2 + " GItemMasterExtFields.");
+        sql.append(" \n");
+            
+        sql.append("FROM G_ITEM_MASTER ");
+        sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK \n");
+        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append("  AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
                 sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
@@ -2142,16 +2366,11 @@ public class ItemDAO extends BaseDAO {
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
-                && request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
-            sql.append(" ) WHERE ROWNUM <= :maxRecordCount ");
-        }
-        
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
-            query.setParameter("maxRecordCount", request.getMaxRecordCount());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        if(limit > 0L) {
+            query.setMaxResults(limit);
         }
 
         if(!isNullorEmpty(request.getRStatus())){
@@ -2418,15 +2637,13 @@ public class ItemDAO extends BaseDAO {
         
         List<Object[]> resultList = query.list();
         
-        GetItemMasterQueryResponseDTO response = new GetItemMasterQueryResponseDTO();
         List<GetItemMasterQueryResponseObject> itemMasterList = new ArrayList<>();
         for(Object[] element: resultList){
             GetItemMasterQueryResponseObject record = new GetItemMasterQueryResponseObject(element);
             itemMasterList.add(record);
         }
         
-        response.setItemMasterList(itemMasterList);
-        return response;
+        return itemMasterList;
     }
 
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {

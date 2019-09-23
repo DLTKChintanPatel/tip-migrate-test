@@ -1,4 +1,4 @@
-// LINT_TAG DFD4214D48677DBF1F20852677B1FE8EB09E377C9EB9E86FE1485CC4ACAE4CA7
+// LINT_TAG 5A5B287EA60116DE3ED2F0E1A8FE4FCD9C7277AD6CCFC49524F80BD093A52533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -700,7 +700,13 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_OSP, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, ");
-        sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_STEP ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_STEP, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ALT_OPERATION, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.FROM_HOST, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_HOURS, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
         sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE"
                 + " AND ( "
@@ -755,7 +761,7 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        return querySingle(GRouteCode.class, conditions, session);
+        return querySingle(session, GRouteCode.class, conditions);
     }
     
     public List<GRouteCode> getRouteCodeListByManufacturingPlan(String routeCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
@@ -812,7 +818,7 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
-        return querySingle(SnSpecInstructions.class, conditions, session);
+        return querySingle(session, SnSpecInstructions.class, conditions);
     }
     
     public List<SnSpecInstructions> getSnSpecInstructionByPlan(List<String> businessUnitList, Long planNumber, Long planRevision){

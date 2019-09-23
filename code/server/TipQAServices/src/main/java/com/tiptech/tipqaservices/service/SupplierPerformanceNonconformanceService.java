@@ -1,4 +1,4 @@
-// LINT_TAG FBD3D45DA0E35F12EEC7E20E5759AFA52CBD396E2FF89DF3108D5B9FAA4D7C79
+// LINT_TAG 1D56D5A88DC0A68AFFA4342FD8F271E31583BEAF7B88203430A64A543BAEAFED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,8 +186,8 @@ public class SupplierPerformanceNonconformanceService {
             
         BigDecimal ncPcsEval = BigDecimal.ZERO;
         BigDecimal ncLotsEval = BigDecimal.ZERO;
-        BigDecimal trueRating = BigDecimal.ZERO;
-        BigDecimal finalRating = BigDecimal.ZERO;  
+        BigDecimal trueRating = BigDecimal.valueOf(100);  //default tp 100 for no activity or dormant
+        BigDecimal finalRating = trueRating;  
             
         for (SupplierNCLineRecords ncRecord : nonconformances) {
             

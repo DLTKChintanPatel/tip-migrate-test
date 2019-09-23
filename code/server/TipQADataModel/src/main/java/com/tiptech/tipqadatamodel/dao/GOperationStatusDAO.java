@@ -1,4 +1,4 @@
-// LINT_TAG 73D590B8C710E1ADCFB3C9DE52C75DD4C22A3651046294C3D0171C98CF8F4938
+// LINT_TAG 8B4D19028182BFA1CB835FEC98305025E1924E85493E01939571AECFB3244D20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static java.util.Objects.isNull;
 
 /**
@@ -226,17 +227,25 @@ public class GOperationStatusDAO extends BaseDAO {
     @Transactional
     public GOperationStatus getCriteriaStatus(String criteriaStatus, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getCriteriaStatus(session, criteriaStatus, businessUnitList);
+    }
 
+    public GOperationStatus getCriteriaStatus(Session session, String criteriaStatus, List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
         Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
 
-        List<Predicate> predicates = new ArrayList<>(3);
+        List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("statusCode"), criteriaStatus));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        GOperationStatus response = (GOperationStatus) session.createQuery(criteria).uniqueResult();
+        
+        List<GOperationStatus> list = session.createQuery(criteria).getResultList();
+        GOperationStatus response = null;
+        if (!list.isEmpty()) {
+            response = list.get(0);
+        }
 
         return response;
     }
@@ -256,5 +265,16 @@ public class GOperationStatusDAO extends BaseDAO {
         List<GOperationStatusHist> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+    
+    public void saveCriteriaStatus(Session session, GOperationStatus os) {
+        if (os.getgOperationStatusPk() < 1) {
+            session.save(os);
+        } else {
+            session.update(os);
+        }
+        GOperationStatusHist statusHist = new GOperationStatusHist();
+        PropertyHelper.copyProperties(os, statusHist);
+        session.save(statusHist);
     }
 }

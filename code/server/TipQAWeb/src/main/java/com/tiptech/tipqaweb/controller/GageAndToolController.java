@@ -1,4 +1,4 @@
-// LINT_TAG 4966C41F24621402330D9AE3CA035777159138D4F88ACC6832821565DA905AD2
+// LINT_TAG 915B21C948A15CD0A1F61597F8B7444BB58351174CB9D16FEDF5BCCD5306E0F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -58,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
@@ -921,6 +923,62 @@ public class GageAndToolController {
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/downloadTransactionOutCSV", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> csvTransactionOutCsvGenerate(@ModelAttribute("data") byte[] data) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
+            String fileName = System.getProperty("user.home")+ request.getToolNum() +".csv";
+            ReportResponseDTO attachment = gageAndToolService.csvTransactionOutCsvGenerate(fileName,request);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+//    @RequestMapping(value = "/gt/downloadTransactionOutPDF", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+//    public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute GtTransactionOutCvsDTO req) {
+    @RequestMapping(value = "/gt/downloadTransactionOutPDF", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute("data") byte[] data) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
+            ReportResponseDTO attachment = gtReportService.downloadTransactionOutPdf(request);
+
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

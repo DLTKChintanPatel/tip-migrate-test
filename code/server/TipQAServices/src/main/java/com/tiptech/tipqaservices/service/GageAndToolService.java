@@ -1,4 +1,4 @@
-// LINT_TAG DFBE9B1508D3682C56EAE18F89A181B78FB8B544461A557850CF1A6A41439C36
+// LINT_TAG E4FAB2168B2AFA433BE5878B8B50D7F99576375D510D386B192449254AA8598C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,8 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInTransferInDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -162,6 +164,7 @@ import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestObj;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -175,6 +178,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CSVField;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -357,6 +361,9 @@ public class GageAndToolService {
     
     @Autowired 
     private CustomerDAO customerDAO;
+    
+    @Autowired
+    CSVFileGenerateService csvFileGenerateService;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -4329,6 +4336,26 @@ public class GageAndToolService {
              gtCalStdUsed.setDateUsed(null);
              gstCalStdUsedDAO.updateGtCalStdUsedRecord(gtCalStdUsed, true);
          }
+     }
+    
+     public ReportResponseDTO csvTransactionOutCsvGenerate(String fileName, GtTransactionOutCvsDTO req){
+        ArrayList<CSVField> header = new ArrayList<>();
+        header.add(new CSVField("toolNum", "TOOL_NUMBER"));
+        header.add(new CSVField("calDueDate", "CAL_DUE_DATE"));
+        List<Map<String, String>> entries = new ArrayList<>();
+        if(req.getCvsList()!= null) {
+            for(GtTransactionOutCvsListDTO cvs : req.getCvsList()) {
+                Map<String, String> entry = new HashMap<>();
+                if(cvs.getToolNum()!= null) {
+                    entry.put("toolNum", cvs.getToolNum());
+                }
+                if(cvs.getCalDueDate()!= null) {
+                    entry.put("calDueDate", cvs.getCalDueDate());
+                }
+                entries.add(entry);
+            }
+        }
+        return csvFileGenerateService.generateCSV(fileName, header, entries);
      }
     
     public GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(GtCriteriaReqToolListRequestDTO req){

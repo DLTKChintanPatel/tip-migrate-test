@@ -1,4 +1,4 @@
-// LINT_TAG 1FE66A68FC2EB1F5484E317F2CE6AE648181D7743C31F76619FD6D4C6F86F88F
+// LINT_TAG 854EB091F55051FDD6C553C8956B72D4A133A5080130AC0BA88855CB55D4D356
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -10,6 +10,7 @@ import java.util.Date;
  */
 public class RiTransactDTO {
 
+    // riTransact fields
     private long riTransactPk;
     private String receiverNum;
     private String partNumber;
@@ -42,10 +43,15 @@ public class RiTransactDTO {
     private String siteCode;
     private String ardNumber;
     private String manufacturer;
-    private String manufacturerDesc;
     private String systemLot;
     private String hostOrderNumber;
     private Date shelfLifeExpire;
+    
+    // riTransactExt fields
+    private String inventoryItemNumber;
+    
+    // non-riTransact fields
+    private String manufacturerDesc;
     private String configCreated;
 
     public RiTransactDTO() {
@@ -343,6 +349,14 @@ public class RiTransactDTO {
         return configCreated;
     }
 
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+    
     public void setConfigCreated(String configCreated) {
         this.configCreated = configCreated;
     }

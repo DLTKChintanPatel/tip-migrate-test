@@ -75,7 +75,7 @@ public class SnSpecInstDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
-        return querySingle(SnSpecInstructionsExt.class, conditions, session);
+        return querySingle(session, SnSpecInstructionsExt.class, conditions);
     }
     public SnSpecInstructions getSpecificInstructionDetails(long specInstSn, String businessUnit, Session session) {
         if(session == null) {
@@ -85,7 +85,7 @@ public class SnSpecInstDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        SnSpecInstructions response = querySingle(SnSpecInstructions.class, conditions, session);
+        SnSpecInstructions response = querySingle(session, SnSpecInstructions.class, conditions);
         if(response != null) {
             SnSpecInstructionsExt ext = getSpecificInstructionExt(response.getSpecInstSn(), response.getSpecInstRev(), response.getBusinessUnit(), session);
             if(ext != null) {

@@ -1,3 +1,4 @@
+// LINT_TAG B27A5A2834A37A1370CA0A884D502DB0AA7F1BBA756DECCAEB41EC9148A7455F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,9 +60,13 @@ public class SpPoRate {
     public static BigDecimal calculateResult(BigDecimal qtyOnTime, BigDecimal qtyOrdered) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            if ((qtyOnTime.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) ) {
+            if ((qtyOnTime.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0)) {
                 result = (qtyOnTime.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
             }
+            
+            //if (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) {
+            //    result = ((qtyOrdered.subtract(qtyOnTime)).divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+            // }
         }    
         catch (ArithmeticException e) {
             e.printStackTrace();

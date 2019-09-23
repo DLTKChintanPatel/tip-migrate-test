@@ -1,4 +1,4 @@
-// LINT_TAG 404718CA1E4E75C029197476C25F6D42B1E4CDAB99866F0392B6A4F1175BBCE5
+// LINT_TAG 142B19D71DCDEF94EACF3604C63122CD45C8FB8715B1FF8E639210DDBE851462
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -996,15 +995,15 @@ public class ShopFloorService {
 
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
-        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+//        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+//        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
         
         // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
-        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
-        } else {
-            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
-        }
+//        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+            response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+//        } else {
+//            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
+//        }
         return;
     }
 
@@ -2519,6 +2518,7 @@ public class ShopFloorService {
             routeCodeRequest.setRouteRev(record.getRouteRev());
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
+            routeCodeRequest.setHostOrganization(record.getHostOrganization());
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeFindForm(routeCodeRequest, businessUnitList);
@@ -2543,7 +2543,8 @@ public class ShopFloorService {
                     record.getRouteCode(), 
                     record.getRouteNumber(), 
                     record.getRouteRev(),
-                    record.getBusinessUnit());
+                    record.getBusinessUnit(),
+                    record.getHostOrganization());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();

@@ -1,4 +1,4 @@
-// LINT_TAG 6A517F0744973B6933A8A2770A0D8F185A1D1FFAED76DB980B4EC46C2019B0B4
+// LINT_TAG 2099CE6D9392692AC3E9364740AF2CB50DEC70556B1B6654A78FF473F82732DF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -116,6 +116,10 @@ public class RecordLockingDAO extends BaseDAO{
     
     public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getRecordLocks(session, lockSn, lockBy, lockDateFrom, lockDateTo, moduleCode, recordLocked, lockedForOffline, businessUnitList);
+    }
+    
+    public List<GLockFile> getRecordLocks(Session session, Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
         Criteria cr = session.createCriteria(GLockFile.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         

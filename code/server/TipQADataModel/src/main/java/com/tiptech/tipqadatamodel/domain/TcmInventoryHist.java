@@ -1,4 +1,4 @@
-// LINT_TAG 7B866F011E8F4FA2DE6ABF6C0B9EFC661F87EB6A73CE5F61DC7D5DCC4D0C72E3
+// LINT_TAG CC590E13F3B5A3777F9ACBD0F85D0BFB92FC33504C82CE5A9854FD59FB105C86
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -60,6 +60,13 @@ public class TcmInventoryHist extends DomainBase {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
+    private String contract;
+    private String project;
+    private String priorityRating;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date manufactureDate;
+    private String supplier;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -310,7 +317,7 @@ public class TcmInventoryHist extends DomainBase {
     }
 
     public String getPartNumber() {
-        return this.partNumber;
+        return partNumber;
     }
 
     public void setPartNumber(String partNumber) {
@@ -318,7 +325,7 @@ public class TcmInventoryHist extends DomainBase {
     }
 
     public String getPartBuyer() {
-        return this.partBuyer;
+        return partBuyer;
     }
 
     public void setPartBuyer(String partBuyer) {
@@ -326,7 +333,7 @@ public class TcmInventoryHist extends DomainBase {
     }
 
     public String getPartPlanner() {
-        return this.partPlanner;
+        return partPlanner;
     }
 
     public void setPartPlanner(String partPlanner) {
@@ -350,7 +357,7 @@ public class TcmInventoryHist extends DomainBase {
     }
 
     public String getMslLevel() {
-        return this.mslLevel;
+        return mslLevel;
     }
 
     public void setMslLevel(String mslLevel) {
@@ -358,7 +365,7 @@ public class TcmInventoryHist extends DomainBase {
     }
 
     public String getMsdsNumber() {
-        return this.msdsNumber;
+        return msdsNumber;
     }
 
     public void setMsdsNumber(String msdsNumber) {
@@ -404,4 +411,46 @@ public class TcmInventoryHist extends DomainBase {
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+    
+    public Date getManufactureDate() {
+        return manufactureDate;
+    }
+
+    public void setManufactureDate(Date manufactureDate) {
+        this.manufactureDate = manufactureDate;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
+    
 }

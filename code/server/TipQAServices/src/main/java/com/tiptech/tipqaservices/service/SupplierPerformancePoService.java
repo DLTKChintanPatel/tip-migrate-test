@@ -1,4 +1,4 @@
-// LINT_TAG C589C661ABC16437AB1D567428434C17972BB311087E84BFEF603BAC66D152E8
+// LINT_TAG DFA31D0728997D91F2780DEEB2B0FC394B0E2AD06210645E52B59D4BF7FF3B80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -184,6 +184,7 @@ public class SupplierPerformancePoService {
 
         if (poDeliveries.size() > 0) {
             poDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryPieces.getQtyOrdered());
+
             //poDeliveryRating.setWeightPieces(srSetup.getPoLineDeliveryWeight());
             //poDeliveryRating.calculate(deliveryPieces.getResultOutstanding());
             ////poDeliveryRating.calculate(deliveryPieces.getResultOnTime());
@@ -335,18 +336,19 @@ public class SupplierPerformancePoService {
 
                 /* if daysEarlyLate = 0 then no late or early */
                 if (poDelivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
-                    poDelivery.setQtyLate(po.getSrLotQty().multiply(scaleFactor));
+                    poDelivery.setQtyLate(po.getShipmentQty().multiply(scaleFactor));  //for late/early it should be shipment quantity and not receiver qty
                 }
                 else {
                     poDelivery.setQtyLate(BigDecimal.ZERO);
                 }
-
+                
                 if (poDelivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
-                    poDelivery.setQtyEarly(po.getSrLotQty().multiply(scaleFactor));
+                    poDelivery.setQtyEarly(po.getShipmentQty().multiply(scaleFactor));  //for late/early it should be shipment quantity and not receiver qty
                 }
                 else {
                     poDelivery.setQtyEarly(BigDecimal.ZERO);
                 }
+                
                 po.setQtyEarly(poDelivery.getQtyEarly());
                 po.setQtyLate(poDelivery.getQtyLate());
                 po.setDaysEarly(poDelivery.getDaysEarly());

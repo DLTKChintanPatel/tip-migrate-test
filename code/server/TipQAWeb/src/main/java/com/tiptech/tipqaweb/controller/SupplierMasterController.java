@@ -1,4 +1,4 @@
-// LINT_TAG FDCBE196D2DE11BE6015C089C519794F507C2E711FFC86788C7EEDC50FE2A970
+// LINT_TAG EFB570F0D4810F6E706F4F1682EE94A8AE40D62B8DD150E3CCFFF23953746C54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,8 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -759,6 +761,21 @@ public class SupplierMasterController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SrQICRanksSaveResponseDTO();
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "/sm/previewSrQICRanks", method = RequestMethod.PUT )
+    public @ResponseBody SrQICRanksPreviewResponseDTO previewSrQICRanks ( @RequestBody SrQICRanksPreviewRequestDTO req ) {
+        SrQICRanksPreviewResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.previewSrQICRanks( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SrQICRanksPreviewResponseDTO();
             response.setMessage( e.getMessage() );
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 530C64B888CE5DBB53A53E0C69B91634E95B581036BDD8F21021333DE858E124
+// LINT_TAG DFA29DA89F0ACC07BB31E04F51256642B3AF17EB740BC64318746D754C3E75ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,5 +142,32 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("siteCode", siteCode);
         query.executeUpdate();
         return true;
+    }
+    
+    public void deleteQicPerSupplier(Session session, String supplierNumber, String srCategory, String businessUnit){
+        String sql = "delete from SR_QIC_RANKS \n"
+                +" where BUSINESS_UNIT = :businessUnit \n"
+                +" and SR_CATEGORY = :srCategory \n"
+                +" and SUPPLIER_NUMBER = :supplierNumber "; 
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("srCategory", srCategory);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.executeUpdate();
+    }
+    
+    public void addQicOnCategoryUpdate(Session session, String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode, long rank){
+        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE) \n"+
+                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode \n" +
+                    ")";
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("srCategory", srCategory);
+        query.setParameter("qicCode", qicCode);
+        query.setParameter("qicRank", rank);
+        query.setParameter("qicWeight", qicWeight);
+        query.setParameter("siteCode", siteCode);
+        query.executeUpdate();
     }
 }

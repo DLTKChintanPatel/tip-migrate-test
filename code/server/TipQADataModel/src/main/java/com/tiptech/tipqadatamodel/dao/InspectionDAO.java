@@ -1,4 +1,4 @@
-// LINT_TAG 3744D7A07E8A9DF212F840274AD6751D2A465E6182714A9CEFB5F63AC4F12CF3
+// LINT_TAG 5DFF9F8E103FB7B4590AC9614E6D731C46A2F047E99EFE382828A5DAC1842103
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -179,28 +179,37 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-
-    public void saveIpResult ( IpResult ipResult ) throws Exception {
+    
+    public void saveIpResult ( IpResult ipResult ) {
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
+        
+        try (Session session = sessionFactory.openSession();) {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
-            IpResultAudit ipResultAudit = new IpResultAudit();
-            PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
-            session.saveOrUpdate( ipResult );
-            session.save( ipResultAudit );
+            saveIpResult(session, ipResult);
+            
             tx.commit();
-            session.close();
-
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         }
+    }
+
+    public void saveIpResult ( Session session, IpResult ipResult ) {
+        
+        if (ipResult.getIpResultPk() < 1) {
+            session.save( ipResult );
+        } else {
+            session.update( ipResult );
+        }
+        
+        IpResultAudit ipResultAudit = new IpResultAudit();
+        PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
+        
+        session.save( ipResultAudit );
     }
     
     public IpFirstReceipt getIpFirstReceipt( long ipFirstReceiptPk ) {
@@ -557,9 +566,13 @@ public class InspectionDAO extends BaseDAO {
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp;
     }
-
+    
     public IpRecord getIpRecord ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
+        return getIpRecord(session, businessUnit, ipsn);
+    }
+
+    public IpRecord getIpRecord ( Session session, String businessUnit, long ipsn ) {
         Criteria cr = session.createCriteria( IpRecord.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -1295,20 +1308,31 @@ public class InspectionDAO extends BaseDAO {
         return ipSetup;
     }
 
-    public List<GOperationStatus> getGOperationStatus ( List<String> businessUnits, String allowIpUseCriteriaStatus ) {
+    public List<GOperationStatus> getGOperationStatus ( List<String> buList, String allowIpUseCriteriaStatus ) {
         Session session = sessionFactory.getCurrentSession();
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GOperationStatus> criteria = builder.createQuery(GOperationStatus.class);
+        Root<GOperationStatus> root = criteria.from(GOperationStatus.class);
 
-        Criteria cr = session.createCriteria( GOperationStatus.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "appliesToIp", "T" ) );
+        final List<Predicate> predicates = new ArrayList<>(5);
+        
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("appliesToIp"), "T"));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
 
         if ( "F".equals( allowIpUseCriteriaStatus ) ) {
-            cr.add( Restrictions.eq( "excludeCriteriaReportsIp", "F" ) );
-            cr.add( Restrictions.eq( "suppressCriteriaMeasureIp", "F" ) );
+            predicates.add(builder.equal(root.get("excludeCriteriaReportsIp"), "F"));
+            predicates.add(builder.equal(root.get("suppressCriteriaMeasureIp"), "F"));
         }
-        cr.addOrder( Property.forName( "statusCode" ).asc() );
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        criteria.select(root).orderBy(
+            builder.asc(root.get("statusCode"))
+        );
+
+        List<GOperationStatus> gOperationStatusList = session.createQuery(criteria).getResultList();
         return gOperationStatusList;
     }
 

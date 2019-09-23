@@ -45,6 +45,7 @@ public class TcmInventoryRequalification extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date newShelfLifeWipExpirationDate;
+    private String partNumber;
 
     public TcmInventoryRequalification() {
     }
@@ -182,5 +183,13 @@ public class TcmInventoryRequalification extends DomainBase {
 
     public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
         this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 }

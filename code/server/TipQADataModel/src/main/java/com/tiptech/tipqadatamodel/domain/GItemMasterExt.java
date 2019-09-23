@@ -1,4 +1,4 @@
-// LINT_TAG E30A3A8FA9CABBCB71FD59E5D7E2B3EFE41C0A4A26D120AAD02676E9B8333D6D
+// LINT_TAG EB12AECD8957C647A6573815023D6F074804EE6953908C9282A202726AF04DB6
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -21,6 +21,8 @@ public class GItemMasterExt extends DomainBase {
     private Long coolerLifeWarningMinutes;
     private String tcmOverConsumptionVld;
     private String sendBuyerMatOverConsNotif;
+    private String requireManufactureDate;
+    private Long warnDaysPastManufacture;
 
     public GItemMasterExt() {
         
@@ -78,8 +80,8 @@ public class GItemMasterExt extends DomainBase {
         return minimumWarmupMinutes;
     }
 
-    public void setMinimumWarmupMinutes(Long minimumWarmupDays) {
-        this.minimumWarmupMinutes = minimumWarmupDays;
+    public void setMinimumWarmupMinutes(Long minimumWarmupMinutes) {
+        this.minimumWarmupMinutes = minimumWarmupMinutes;
     }
 
     public Long getRequalificationLimit() {
@@ -122,22 +124,22 @@ public class GItemMasterExt extends DomainBase {
         this.gItemMasterPk = gItemMasterPk;
     }
 
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
     public void setPlanningApprovalType(String planningApprovalType) {
         this.planningApprovalType = planningApprovalType;
     }
 
-    public String getPlanningApprovalType() {
-        return planningApprovalType;
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
     }
 
     public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
         this.manufacturingPlanRequired = manufacturingPlanRequired;
     }
 
-    public String getManufacturingPlanRequired() {
-        return manufacturingPlanRequired;
-    }
-    
     public Long getCoolerLifeMinutes() {
         return coolerLifeMinutes;
     }
@@ -153,7 +155,7 @@ public class GItemMasterExt extends DomainBase {
     public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
         this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
-    
+
     public String getTcmOverConsumptionVld() {
         return tcmOverConsumptionVld;
     }
@@ -162,11 +164,27 @@ public class GItemMasterExt extends DomainBase {
         this.tcmOverConsumptionVld = tcmOverConsumptionVld;
     }
 
+    public String getSendBuyerMatOverConsNotif() {
+        return sendBuyerMatOverConsNotif;
+    }
+
     public void setSendBuyerMatOverConsNotif(String sendBuyerMatOverConsNotif) {
         this.sendBuyerMatOverConsNotif = sendBuyerMatOverConsNotif;
     }
 
-    public String getSendBuyerMatOverConsNotif() {
-        return sendBuyerMatOverConsNotif;
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public Long getWarnDaysPastManufacture() {
+        return warnDaysPastManufacture;
+    }
+
+    public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
+        this.warnDaysPastManufacture = warnDaysPastManufacture;
     }
 }

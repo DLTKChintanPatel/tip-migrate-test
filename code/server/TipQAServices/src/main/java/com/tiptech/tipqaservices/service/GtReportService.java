@@ -1,4 +1,4 @@
-// LINT_TAG D5E75FD412165A7B81063DAA9C62BDF2230328A48A41A105D551B2D540E784B1
+// LINT_TAG 1FA84448717370D7AAAE26071199EDBD9FF20422749D2FE0895FC138B57E8080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,8 +12,10 @@ import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
+import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
@@ -27,8 +29,11 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
@@ -177,6 +182,7 @@ public class GtReportService {
     
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);      
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Certificate Of Calibration");
@@ -192,7 +198,7 @@ public class GtReportService {
         parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("certNumber", gtsnRecord.getGtsn());
-        parameters.put("gType", gtsnRecord.getCategory());
+        parameters.put("gType", gtsnRecord.getgType());
         parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
         parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
         parameters.put("temperature", gtsnRecord.getTempature());
@@ -210,6 +216,16 @@ public class GtReportService {
                 //get Common or Specific Criteria
                 if(("C").equals(crit.getCritType())){
                     GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                    if(isNull(calHist)){
+                        //If history doesn't have criteria then return the latest crit record from regular table
+                        GtCommCrit commCrit = gtCommCritDAO.getCommonCalibration(crit.getCritCode(), simpleBuList);
+                        //if regular table don't have crit than skip the criteria
+                        if(commCrit == null) {
+                            continue;
+                        }
+                        calHist = new GtCommCritHist();
+                        PropertyHelper.copyProperties(commCrit, calHist);
+                    }
                     crit.setCritDesc(calHist.getCritDesc());
                     crit.setInstructionMtsn(calHist.getInstMtsn());
                     crit.setSpecMin(calHist.getSpecMin());
@@ -227,6 +243,15 @@ public class GtReportService {
 
                 } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                     GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                    if(isNull(calHist)){
+                        GtCalCriteria specCrit = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(simpleBuList, crit.getCritSn());
+                        //if regular table don't have crit than skip the criteria
+                        if(specCrit == null) {
+                            continue;
+                        }
+                        calHist = new GtCalCriteriahst();
+                        PropertyHelper.copyProperties(specCrit, calHist);
+                    }
                     crit.setCritDesc(calHist.getCritDesc());
                     crit.setInstructionMtsn(calHist.getInstMtsn());
                     crit.setSpecMin(calHist.getSpecMin());
@@ -242,6 +267,7 @@ public class GtReportService {
                     crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
                     crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                     crit.setPassFailRequired(calHist.getPassFailRequired());
+
                 } else {
                     //blank criteria 
                     //crit.setCritDesc("INFO");
@@ -351,6 +377,35 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, gtCalRecord.getToolNum() + "_" + "GT Label.pdf");
 
+        return response;
+    }
+    
+    public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        response = this.fillTransactionOutPdf(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request) throws JRException {
+        List<JasperPrint> printList = new ArrayList<>();
+        for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
+            Map parameters = new HashMap();
+            parameters.put("toolNum", csv.getToolNum());
+            parameters.put("locationCode", csv.getLocationCode());
+            parameters.put("calDueDate", csv.getCalDueDate());
+
+            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
+
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            printList.add(jasperPrint);
+        }
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(printList, response, "transactionOut.pdf");
+        
         return response;
     }
 }
