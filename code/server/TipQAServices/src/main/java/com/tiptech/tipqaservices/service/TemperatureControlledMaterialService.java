@@ -1,4 +1,4 @@
-// LINT_TAG A9F1F73588DDE5F247A803319F50BCC7391267D227B060E851724F0F6D6E102F
+// LINT_TAG A5B18738B8FA59470C2F88DF8EC216DDA391615668F250194AA4D0A26385A130
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
@@ -360,6 +363,20 @@ public class TemperatureControlledMaterialService {
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TcmInventoryStatusByStatusTypeResponseDTO response = new TcmInventoryStatusByStatusTypeResponseDTO();
         response.setInventoryStatusList(tcmInventoryStatusDAO.getInventoryStatusByStatusType(request.getStatusType(), withParentBuList));
+        return response;
+    }
+    
+    public TcmFilteredWorkOrderBomResponseDTO getTcmFilteredWorkOrderBomList(TcmFilteredWorkOrderBomRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        TcmFilteredWorkOrderBomResponseDTO response = new TcmFilteredWorkOrderBomResponseDTO();
+        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList));
+        return response;
+    }
+    
+    public AvailableMaterialResponseDTO getAvailableMaterialList(TcmFilteredWorkOrderBomRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        AvailableMaterialResponseDTO response = new AvailableMaterialResponseDTO();
+        response.setAvailableMaterialList(temperatureControlledMaterialDAO.getAvailableMaterialList(request.getWareHouse(), request.getPlanningGroup(), request.getTaskId(), request.getProjectId(), businessUnitList));
         return response;
     }
     

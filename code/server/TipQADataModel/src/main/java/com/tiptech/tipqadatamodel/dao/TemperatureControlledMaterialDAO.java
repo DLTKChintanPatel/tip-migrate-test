@@ -1,4 +1,4 @@
-// LINT_TAG 79C5F7028390FD43D4511EDE826C0CEEABACD5239A816D0D8EECFF61ED833155
+// LINT_TAG 8CB9A0156DBC4EF49CCA754BA80B6BA27F9645B1971D77C1FB890CC290D31B56
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -6,10 +6,12 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
+import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
@@ -155,6 +157,107 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             });
         }
         return result;
+    }
+    
+    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT          SN_BOM_LOWER.TRACE_BY_LOT_CODE, ");
+        sql.append("                SN_BOM_LOWER.TRACE_BY_SERIAL_NUMBER, ");
+        sql.append("                SN_BOM_LOWER.TRACE_BY_SHELF_LIFE, ");
+        sql.append("                SN_BOM_LOWER.STEP_ORDER, ");
+        sql.append("                SN_BOM_LOWER.WORK_ORDER, ");
+        sql.append("                G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("                G_ITEM_MASTER.PART_DESC, ");
+        sql.append("                G_WORK_ORDERS.PROJECT, ");
+        sql.append("                G_PROJECT_TASK.TASK_NAME, ");
+        sql.append("                SN_BOM_LOWER.LL_QUANTITY, ");
+        sql.append("                SN_BOM_LOWER.LL_PN_REV, ");
+        sql.append("                SN_BOM_LOWER.LL_COMPONENT_FIND_NUMBER, ");
+        sql.append("                G_WORK_ORDERS.PLANNING_GROUP, ");
+        sql.append("                SN_BOM_LOWER.LLSN, ");
+        sql.append("                G_WORK_ORDERS.TASK_ID, ");
+        sql.append("                G_WORK_ORDERS.PROJECT_ID, ");
+        sql.append("                G_WORK_ORDERS.WAREHOUSE ");
+        sql.append("FROM            SN_BOM_LOWER ");
+        sql.append("                LEFT JOIN G_ITEM_MASTER ");
+        sql.append("	   		ON (SN_BOM_LOWER.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("                LEFT JOIN G_ITEM_MASTER_EXT ");
+        sql.append("	   		ON (SN_BOM_LOWER.LL_PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("                LEFT JOIN G_WORK_ORDERS ");
+        sql.append("	   		ON (SN_BOM_LOWER.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
+        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("                LEFT JOIN G_PROJECT_TASK ");
+        sql.append("	   		ON (G_WORK_ORDERS.TASK_ID = G_PROJECT_TASK.TASK_ID ");
+        sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("WHERE          G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM = 'T' ");
+        sql.append("               AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> records = query.list();
+        
+        List<TcmFilteredWorkOrderBomDTO> response = new ArrayList<>();
+        for(Object[] record: records) {
+            response.add(new TcmFilteredWorkOrderBomDTO(record));
+        }
+        return response;
+    }
+    
+    public List<AvailableMaterialRecordDTO> getAvailableMaterialList(String wareHouse, String planningGroup, Long taskId, Long projectId, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT          G_SN_TRANSACTIONS.G_SN_TRANSACTIONS_PK, ");
+        sql.append("                G_SN_TRANSACTIONS.WAREHOUSE, ");
+        sql.append("                G_SN_TRANSACTIONS.PART_NUMBER, ");
+        sql.append("                G_SN_TRANSACTIONS.PART_DESC, ");
+        sql.append("                G_SN_TRANSACTIONS.SUBINVENTORY, ");
+        sql.append("                G_SN_TRANSACTIONS.ROW, ");
+        sql.append("                G_SN_TRANSACTIONS.RACK, ");
+        sql.append("                G_SN_TRANSACTIONS.BIN, ");
+        sql.append("                G_SN_TRANSACTIONS.LOT_NUMBER, ");
+        sql.append("                G_SN_TRANSACTIONS.SERIALNUM, ");
+        sql.append("                G_SN_TRANSACTIONS.PLANNING_GROUP, ");
+        sql.append("                G_SN_TRANSACTIONS.TRANSACTION_QUANTITY, ");
+        sql.append("                G_LOT_TRANSACTIONS.EXPIRATION_DATE, ");
+        sql.append("                G_PROJECT_TASK.TASK_NAME, ");
+        sql.append("                G_WORK_ORDERS.PROJECT ");
+        sql.append("FROM            G_SN_TRANSACTIONS ");
+        sql.append("                LEFT JOIN G_PROJECT_TASK ");
+        sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = :taskId ");
+        sql.append("	   			 AND G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("                LEFT JOIN G_WORK_ORDERS ");
+        sql.append("	   		ON (G_WORK_ORDERS.PROJECT_ID = :projectId ");
+        sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("                LEFT JOIN G_LOT_TRANSACTIONS ");
+        sql.append("	   		ON (G_LOT_TRANSACTIONS.TASK_ID = G_SN_TRANSACTIONS.TASK_ID ");
+        sql.append("	   			 AND G_LOT_TRANSACTIONS.PROJECT_ID = G_SN_TRANSACTIONS.PROJECT_ID ");
+        sql.append("	   			 AND G_LOT_TRANSACTIONS.WAREHOUSE = G_SN_TRANSACTIONS.WAREHOUSE ");
+        sql.append("	   			 AND G_LOT_TRANSACTIONS.PLANNING_GROUP = G_SN_TRANSACTIONS.PLANNING_GROUP ");
+        sql.append("	   			 AND G_LOT_TRANSACTIONS.BUSINESS_UNIT = G_SN_TRANSACTIONS.BUSINESS_UNIT) ");
+        sql.append("WHERE          G_SN_TRANSACTIONS.WAREHOUSE = :wareHouse ");
+        sql.append("               AND G_SN_TRANSACTIONS.PLANNING_GROUP = :planningGroup ");
+        sql.append("               AND G_SN_TRANSACTIONS.TASK_ID = :taskId ");
+        sql.append("               AND G_SN_TRANSACTIONS.PROJECT_ID = :projectId ");
+        sql.append("               AND G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("wareHouse", wareHouse);
+        query.setParameter("planningGroup", planningGroup);
+        query.setParameter("taskId", taskId);
+        query.setParameter("projectId", projectId);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> records = query.list();
+        
+        List<AvailableMaterialRecordDTO> response = new ArrayList<>();
+        for(Object[] record: records) {
+            response.add(new AvailableMaterialRecordDTO(record));
+        }
+        return response;
     }
     
     public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin, String statusType) {
