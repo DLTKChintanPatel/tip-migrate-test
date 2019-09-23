@@ -1,4 +1,4 @@
-// LINT_TAG 58D76E8B96A0B0ADE84EB95ACEAD9CA97A69BDB88F4801C99F471FE588F42C90
+// LINT_TAG 120CC74ADEA36ABFC945614E7AFD21BFDDD85EA43DD1C312A7CEDD9FB8752FB0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1086,7 +1086,9 @@ public class UserService {
             List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
             hasSkill = !skillOverrides.isEmpty();
             if(!hasSkill) {
-                List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+                List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(
+                        req.getOperationCode(), req.getBusinessUnit(), req.getLoginid(),
+                        req.getPlanNumber(), req.getPlanRevision());
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
