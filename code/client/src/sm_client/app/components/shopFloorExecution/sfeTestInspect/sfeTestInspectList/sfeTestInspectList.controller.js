@@ -1,4 +1,4 @@
-// LINT_TAG 15D1F488545D2C9F646B79FFC335A0AA9C984576086E512EB4A423138904527D
+// LINT_TAG E2F761154D9E172450748E0156164B7BE824E857F897AA4C5CE1B2881C02B02
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { checkItemMasterControl } from '../../../common/itemMasterControlForm/itemMasterControlForm.controller';
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import lodash from 'lodash';
 
 class SfeTestInspectListController extends SfeTestInspectController {
     constructor(sfeTestInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -120,7 +121,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 "businessUnit":       super.getUser().getUserData().businessUnit,
                 "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
                 "serials":            null,
-                "loginid":            super.getUser().getUserData().loginId
+                "loginid":            super.getUser().getUserData().loginId,
+                "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
+                "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
             return this.tiService.getTestInspectionListing(parms)
                 .then(data => {

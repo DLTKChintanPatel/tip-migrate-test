@@ -1,4 +1,4 @@
-// LINT_TAG 6A97C7439D9F1FB8E33F8BFB75D170522054A1F68DD8B86D8A9A30A534DFC6D8
+// LINT_TAG 8BB91EF8224E780C0D98B5A0EA6FD1324F9A81C38EBFB49724C5895FEE29992E
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -114,6 +114,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                 "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+                "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
+                "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
             };
             this.operationCodeSkillLevelRelationService.getOperationSkillRelationList( params ).then( data =>{
                 if ( data.message ) {
