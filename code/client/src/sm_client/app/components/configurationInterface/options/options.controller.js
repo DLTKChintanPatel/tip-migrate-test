@@ -1,4 +1,4 @@
-// LINT_TAG C217C951152C531344EF3C592D1F0CD102ABC3F758FB12122EF082249CF784D9
+// LINT_TAG 1FDA08BCD39A71E959D09B0E627202856E907CBC902B2415FCD895D76BF030F4
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -24,14 +24,18 @@ class optionsController extends configurationInterface {
             this.currentBuRecord = angular.copy(this.mutateCurrentBuRecord);
             this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
             this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+            this.isOra = false;
+            this.isDeltek = false;
             switch (this.queryData.mrpType) {
                 case 'ORACLE':
                     this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
                     this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+                    this.isOra = true;
                     break;
                 case 'DELTEK':
                     this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
                     this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
+                    this.isDeltek = true;
                     break;
                 default:
                     break;
@@ -61,18 +65,36 @@ class optionsController extends configurationInterface {
     }
 
     formatPropertiesForUI() {
-        if (this.interfaceAgentOptionsData.StartDate) {
-            this.StartDateForDeltek = this.frmtDateToDate(this.interfaceAgentOptionsData.StartDate);
-        } else {
-            this.StartDateForDeltek = null;
+        if (this.isOra) {
+            if (this.interfaceAgentOptionsData.StartDate) {
+                this.StartDateForOra =  new Date(this.interfaceAgentOptionsData.StartDate);
+            } else {
+                this.StartDateForOra = null;
+            }
+        }
+        if (this.isDeltek) {
+            if (this.interfaceAgentOptionsData.StartDate) {
+                this.StartDateForDeltek =  new Date(this.interfaceAgentOptionsData.StartDate);
+            } else {
+                this.StartDateForDeltek = null;
+            }
         }
     }
 
     formatPropertiesForAPI() {
-        if (this.StartDateForDeltek) {
-            this.interfaceAgentOptionsData.StartDate = this.dateToFrmtDate(this.StartDateForDeltek);
-        } else {
-            this.interfaceAgentOptionsData.StartDate = '';
+        if (this.isOra) {
+            if (this.StartDateForOra) {
+                this.interfaceAgentOptionsData.StartDate =  this.dateToFrmtDate(this.StartDateForOra);
+            } else {
+                this.interfaceAgentOptionsData.StartDate = '';
+            }
+        }
+        if (this.isDeltek) {
+            if (this.StartDateForDeltek) {
+                this.interfaceAgentOptionsData.StartDate = this.dateToFrmtDate(this.StartDateForDeltek);
+            } else {
+                this.interfaceAgentOptionsData.StartDate = '';
+            }
         }
     }
 
@@ -144,6 +166,12 @@ class optionsController extends configurationInterface {
                 } else {
                     this.domain.recordEdited = false;
                     lodash.merge(this.queryData, data.agentInfo);
+                    let index = this.domain.originalGridData.findIndex(row => row.agentStatusPk == this.queryData.agentStatusPk);
+
+                    if (index != -1) {
+                        this.domain.originalGridData[index] = data.agentInfo;
+                    }
+
                     if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
                         this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
