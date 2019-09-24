@@ -1,4 +1,4 @@
-// LINT_TAG 4755785D3ECE0B0D84FD37638C7491C599C15AE69C6DD6E706F224414A9A3AA3
+// LINT_TAG 4E59C77A089FFB6DDF8A61C06F9F0CF322936026F615ECFCF401988A6F01483D
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -385,13 +385,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             };
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster, data.data.itemMasterExt);
+                    this.partInfoFromItemMaster(data.data.itemMaster);
                 }
             });
         }
     }
 
-    partInfoFromItemMaster(rec, recExt) {
+    partInfoFromItemMaster(rec) {
         this.domain.currentSelectedRecord.partDesc = rec.partDesc;
         this.domain.currentSelectedRecord.partRevision = rec.partRevision;
         this.domain.currentSelectedRecord.partPlanner = rec.partPlanner;
@@ -400,7 +400,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.domain.currentSelectedRecord.modelNumber = rec.modelNumber;
         this.domain.currentSelectedRecord.commRefNum = rec.commRefNum;
         this.domain.currentSelectedRecord.msdsNumber = rec.msdsNumber;
-        this.domain.currentSelectedRecord.planningApprovalType = recExt.planningApprovalType;
+        this.domain.currentSelectedRecord.planningApprovalType = rec.planningApprovalType;
     }
 }
 
