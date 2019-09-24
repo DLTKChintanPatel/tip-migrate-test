@@ -1,4 +1,4 @@
-// LINT_TAG 89B445AEC10813EB24078B989F17C1653F06B60C8F489F97D70B24E0D6AF97DC
+// LINT_TAG BDB78F90B050B2618A76AE981A9020D746401149BA9D0554BC8BCC5A3C59C30A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -149,7 +149,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "attachmentGrpViewable": ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             "businessUnit":          this.userData.businessUnit,
             "snSpecInstructionsPk":  0,
-            "RStatus":               "A"
+            "RStatus":               "A",
+            "planNumber":            this.domain.workInstructions.header.planNumber ? this.domain.workInstructions.header.planNumber : null,
+            "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null
         };
         this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
         if (this.domain.workInstructions.queryType == 'routing') {
@@ -282,6 +284,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    }
+                    if (data.data.planApprovalStatus) {
+                        this.setWorkOrderApprovalStatus(data.data.planApprovalStatus);
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;

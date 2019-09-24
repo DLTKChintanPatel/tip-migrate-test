@@ -76,6 +76,20 @@
             <label>{{ vm.vari[0].ROUTING_NUMBER}}</label>
             <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control">
         </div>
+        <div class="col-md-4 col-sm-4  has-feedback">
+            <label>{{vm.vari[0].PLAN_NUMBER}}</label>
+            <div class="input-group add-on" style="width: 100%;">
+                <input type="number" class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planNumber" ng-disabled="true"  />
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4  has-feedback">
+            <label>{{vm.vari[0].PLAN_REVISION}}</label>
+            <div class="input-group add-on" style="width: 100%;">
+                <input type="number" class="form-control input" ng-model="vm.domain.workInstructions.specificInstructionsHeader.planRevision" ng-disabled="true" />
+            </div>
+        </div>
     </div>
 </div>
 <div class="Header-drawable-wrapper">

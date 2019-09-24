@@ -1,4 +1,4 @@
-// LINT_TAG C7001B008C27247D888AC1E1C5BE82E9D2DF787F8798EE42C0CCD4E9E16B53A0
+// LINT_TAG BF0DB019A7B0B3C473FD9382E23E57470957F5DE45CA902161EE0C1CA66E452D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -385,6 +385,34 @@ class WorkInstructionController extends ComponentController {
             }
         }
         return flag;
+    }
+
+    setWorkOrderApprovalStatus(status) {
+        this.domain.workInstructions.header.approvalStatus = status;
+        if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
+            this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
+        }
+    }
+
+    getWorkOrderSpecificInstructionList(selectedRecord) {
+        this.clearSpecificInstructionDomain();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
+            "planRevision": selectedRecord ? selectedRecord.planRevision : null,
+            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
+        };
+        this.dataService.getWorkinstructionListForWorkOrder( params )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                }
+            } );
     }
 }
 

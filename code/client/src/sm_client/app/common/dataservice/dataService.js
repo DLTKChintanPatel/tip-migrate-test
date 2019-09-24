@@ -1,4 +1,4 @@
-// LINT_TAG EC884927417A21BF39F7C7354472D8772749B853EA98841F83B35F5C334F4888
+// LINT_TAG E9CAB29B4F39C90A268B9DD6ED555F44DBB83A833594AE9EBB0A7E5C49DB9330
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8236,6 +8236,10 @@ class DataService {
 
     createOutboundRecordNonTcm(params) {
         return this.doPut("sfe/outboundRecordCreationNonTcm", params);
+    }
+
+    getWorkinstructionListForWorkOrder(params) {
+        return this.doPut("getWorkinstructionListForWorkOrder", params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
