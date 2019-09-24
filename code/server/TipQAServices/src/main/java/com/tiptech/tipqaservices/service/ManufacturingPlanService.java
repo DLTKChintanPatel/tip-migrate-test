@@ -811,7 +811,7 @@ public class ManufacturingPlanService {
                             PropertyHelper.copyProperties(itemMaster, itemMasterExt);
                         }
                     }
-                    if(!isNullorEmpty(request.getPlanningApprovalType()) || itemMasterExt == null || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
+                    if(!isNullorEmpty(request.getPlanningApprovalType()) || isNullorEmpty(itemMasterExt.getManufacturingPlanRequired()) || itemMasterExt.getManufacturingPlanRequired().equals("F") || isNullorEmpty(itemMasterExt.getPlanningApprovalType())) {
                         itemMasterExt.setManufacturingPlanRequired("T");
                         itemMasterExt.setPlanningApprovalType(request.getPlanningApprovalType());
                         additionalObjectsToSave.add(itemMasterExt);

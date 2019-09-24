@@ -88,4 +88,11 @@ public class GManufacturingChangeRecord extends DomainBase {
     public String getApprovalStatus() {
         return approvalStatus;
     }
+
+    @Override
+    public String toString() {
+        return "GManufacturingChangeRecord{" + "manufacturingChangeRecordPk=" + manufacturingChangeRecordPk + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", changeEvent=" + changeEvent + ", changed=" + changed + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", approvalStatus=" + approvalStatus + '}';
+    }
+    
+    
 }
