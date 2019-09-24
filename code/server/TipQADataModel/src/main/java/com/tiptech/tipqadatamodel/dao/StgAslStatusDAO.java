@@ -1,4 +1,4 @@
-// LINT_TAG 93DFCEB5466681E5DEFF156D656090C6C82B87869D8E2BDC08697FD413E0DE6D
+// LINT_TAG 92EFDBD4FB5A83CB21A75517636AEB63796F5FADA997E67769429DCBA566C13
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -14,9 +14,11 @@ import java.util.Date;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -24,21 +26,18 @@ import java.util.List;
  * @author touhid
  */
 @Repository(value = "StgAslStatusDAO")
-public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
-    private final SessionFactory factory;
-    
+@Transactional
+public class StgAslStatusDAO {
+
     @Autowired
     private AgentLog agentLog;
     
     @Autowired
     private DateUtils dateUtils;
 
-    @Autowired
-    public StgAslStatusDAO(SessionFactory factory) {
-        this.factory = factory;
-    }
+   @Autowired
+   private SessionFactory factory;
 
-    @Override
     public SrValidStatus getById(long id, String businessUnit) {
         Session session = factory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
@@ -48,7 +47,6 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
 
     }
 
-    @Override
     public List<StgAslStatus> getList(String businessUnit) {
         Session session = factory.getCurrentSession();
         Criteria cr = session.createCriteria(StgAslStatus.class);
@@ -57,19 +55,16 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
         return (List<StgAslStatus>) cr.list();
     }
 
-    @Override
     public void save(SrValidStatus b) throws Exception {
         Session session = factory.getCurrentSession();
         session.save(b);
     }
 
-    @Override
     public void create(StgAslStatus e) throws Exception {
         Session session = factory.getCurrentSession();
         session.save(e);
     }
 
-    @Override
     public void update(StgAslStatus e) throws Exception {
         Session session = factory.getCurrentSession();
         session.update(e);
@@ -79,19 +74,27 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
         Boolean response = false;
 
         Session session = factory.openSession();
+        Transaction tx = null;
         try {
             validateAslStatus(asl, logId, agentInfo, logs);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(asl);
                 } else {
                     session.update(asl);
                 }
+                tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved asl status: " + asl.getSupplierStatus()));
             }
             response = true;
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     String.format("Save stg asl status: (%s, %s); Exception: %s",

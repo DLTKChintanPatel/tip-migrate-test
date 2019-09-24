@@ -1,4 +1,4 @@
-// LINT_TAG 2EB5D6CE00C237A1A5686400E6CC40F129DEC5AF1269ECBF141CE25C389BC571
+// LINT_TAG A955A93B7F59A49DBC440CC404F0CEBBC7DA67A4FE91B60CA721185EF78676A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -11,9 +11,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -25,8 +27,8 @@ import java.util.List;
  * @author touhid
  */
 @Repository(value = "StgAslDAO")
-public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
-    private final SessionFactory factory;
+@Transactional
+public class StgAslDAO  {
 
     @Autowired
     private AgentLog agentLog;
@@ -35,11 +37,8 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
     private DateUtils dateUtils;
 
     @Autowired
-    public StgAslDAO(SessionFactory factory) {
-        this.factory = factory;
-    }
+    private SessionFactory factory;
 
-    @Override
     public SrPartNumberStatus getById(long id, String businessUnit) {
         Session session = factory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
@@ -48,7 +47,6 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         return (SrPartNumberStatus) cr.uniqueResult();
     }
 
-    @Override
     public List<StgAsl> getList(String businessUnit) {
         Session session = factory.getCurrentSession();
         Criteria cr = session.createCriteria(StgAsl.class);
@@ -60,19 +58,16 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         return (List<StgAsl>) cr.list();
     }
 
-    @Override
     public void save(SrPartNumberStatus b) throws Exception {
         Session session = factory.getCurrentSession();
         session.save(b);
     }
 
-    @Override
     public void create(StgAsl e) {
         Session session = factory.getCurrentSession();
         session.save(e);
     }
 
-    @Override
     public void update(StgAsl e) {
         Session session = factory.getCurrentSession();
         session.update(e);
@@ -81,20 +76,27 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
     public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         
-        Session session = factory.getCurrentSession();
+        Session session = factory.openSession();
+        Transaction tx = null;
         try {
             validateAsl(asl, logId, agentInfo, logs);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(asl);
                 } else {
                     session.update(asl);
                 }
+                tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved asl: " + asl.getId()));
                 response = true;
             }
         } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(),
                                     String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
@@ -104,6 +106,8 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
                                             asl.getSupplierNumber(),
                                             e.getMessage()
                                     )));
+        } finally {
+            session.close();
         }
 
         return response;
@@ -132,6 +136,28 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         List<StgAsl> response = (List<StgAsl>) cr.list();
         return response;
     }
+
+    public Boolean saveOrUpdateAslObjects(Object object) {
+        Boolean response = false;
+        Session session = factory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(object);
+            tx.commit();
+            response = true;
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+
 }
 
 
