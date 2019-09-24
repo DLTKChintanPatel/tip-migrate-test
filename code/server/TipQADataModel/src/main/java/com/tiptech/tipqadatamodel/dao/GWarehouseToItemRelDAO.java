@@ -1,4 +1,4 @@
-// LINT_TAG 8138DF2824773A1F1F5A71CE4B7B11CB7D373F191145FC3D8437565B63FCA9CD
+// LINT_TAG FEEC22CF75F2B88A3AD52CD1BDED7700DB80EA0C6469B11F9B905406969FCE39
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
@@ -31,7 +31,7 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
             if(isNewRecord){
                 warehouseToItemRel.setrStatus("A");
             }
-            saveOrUpdate(warehouseToItemRel);
+            session.saveOrUpdate(warehouseToItemRel);
             tx.commit();          
         } catch (Exception e) {
             isSuccess = false;
