@@ -1,4 +1,4 @@
-// LINT_TAG B27A5A2834A37A1370CA0A884D502DB0AA7F1BBA756DECCAEB41EC9148A7455F
+// LINT_TAG DF1E1DBA1A69C9D63DC50142A58DDA49134E97861A7C71ED829534186C4DED46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,13 +60,13 @@ public class SpPoRate {
     public static BigDecimal calculateResult(BigDecimal qtyOnTime, BigDecimal qtyOrdered) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            if ((qtyOnTime.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0)) {
-                result = (qtyOnTime.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
-            }
+            //if ((qtyOnTime.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0)) {
+            //    result = (qtyOnTime.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+            //}
             
-            //if (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) {
-            //    result = ((qtyOrdered.subtract(qtyOnTime)).divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
-            // }
+            if (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) {
+                result = ((qtyOrdered.subtract(qtyOnTime)).divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+            }
         }    
         catch (ArithmeticException e) {
             e.printStackTrace();
