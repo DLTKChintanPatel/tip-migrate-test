@@ -1,4 +1,4 @@
-// LINT_TAG 58DBA9D672701628A3C02964B46A944AB99D32B9F32313CCCE6DE0E6073EAE1B
+// LINT_TAG CEA58462B732216F11757942977E13A69EA8A4902CDF74D33F328334F46FB3C5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1824,7 +1824,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
         sql.append("  AND (R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
-            if(request.getPartNumber().contains("_") || request.getPartNumber().contains("%")){
+            if(request.getPartNumber().contains("%")){
                 sql.append(" AND (G_ITEM_MASTER.PART_NUMBER like :partNumber) ");
             }
             else{
