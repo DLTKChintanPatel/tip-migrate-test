@@ -1,4 +1,4 @@
-// LINT_TAG 7C4D1B41D9D40429820433588A69F3E8F55C72FF2FA01904B8085F9F3E68672C
+// LINT_TAG C1862A1B103BDEA2059CCB24EEC6FB69D9F3702C57892D8E25022E005EAB1564
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -196,6 +196,22 @@ class SpecificInstructionListController extends SpecificInstructionController {
                         });
                 }
             }
+            if (self.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep) {
+                self.domain.currentRecordIndex = self.domain.currentSpecificInstructionGridResults.findIndex(row => {
+                    return row.operationCode === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.operationCode
+                        && row.stepOrder === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrder
+                        && row.stepOrderSub === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrderSub;
+                });
+                if (self.domain.currentRecordIndex != -1) {
+                    self.setRecord(( self.domain.currentSpecificInstructionGridResults[self.domain.currentRecordIndex]));
+                    self.changeSelectedRow();
+                } else {
+                    self.domain.operationStepFromRouting = self.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep;
+                    self.deselectAllRows();
+                }
+                self.setRecord({});
+                self.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep = null;
+            }
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -210,7 +226,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             const data = e.selectedRowsData[0];
             this.domain.currentSelectedSpecificInstructionRecord = data;
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(data);
-            this.domain.createNewDisable = true;//!this.canCreateSpecificInstruction();
+            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
             this.domain.deleteDisable = true; // no functionality was implemented in this screen to delete a row
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
@@ -243,6 +259,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.specificInstructionListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSpecificInstructionRecord, false);
+    }
+
+    deselectAllRows() {
+        let dataGrid = getGridInstance(this.specificInstructionListGridContainer);
+        var keys = dataGrid.getSelectedRowKeys();
+        dataGrid.deselectRows(keys);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 38F067019908CB3836A35A4A92CFDE4E2B2C59AE75450BEE710188B024801C23
+// LINT_TAG E361230A39C1741783C06B3A41DA6973DC1D61C8190468706133FAF692ED3F86
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -50,6 +50,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');
             }
+        });
+
+        $scope.$on('GO_TO_MFG_SPECIFIC_INSTRUCTION', function(event, arg) {
+            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
+            self.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
         });
     }
 
@@ -326,9 +331,23 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
-                e.component.selectRowsByIndexes( 0 );
-                self.selectedStepIndex = 0;
-                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                if (this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.operationCode) {
+                    let rowToSelect = e.component.getVisibleRows().find(row => {
+                        if (this.domain.currentSelectedSpecificInstructionRecord.stepOrder && this.domain.currentSelectedSpecificInstructionRecord.stepOrderSub) {
+                            return row.data.operationCode === this.domain.currentSelectedSpecificInstructionRecord.operationCode
+                                && row.data.stepOrder === this.domain.currentSelectedSpecificInstructionRecord.stepOrder
+                                && row.data.stepOrderSub === this.domain.currentSelectedSpecificInstructionRecord.stepOrderSub;
+                        } else {
+                            return row.operationCode === this.domain.currentSelectedSpecificInstructionRecord.operationCode;
+                        }
+                    });
+                    e.component.selectRows(rowToSelect.key);
+                    this.domain.currentSelectedSpecificInstructionRecord = null;
+                } else {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.selectedStepIndex = 0;
+                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                }
             } else {
                 e.component.selectRowsByIndexes( self.newRec );
             }

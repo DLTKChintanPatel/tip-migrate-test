@@ -1,4 +1,4 @@
-// LINT_TAG EA38F6F77141361DE6548959B9DBF38065781DED4F719B4DF79D04A0BEB07124
+// LINT_TAG 26AACC8B30EC63B2E617D548C12A1C8C38668EFDB18DF53DF5FED06E481496BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -270,6 +270,11 @@ class SpecificInstructionController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain)
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         || this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW";
+    }
+
+    goToRoutingOperationSteps() {
+        this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+        this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
     }
 }
 
