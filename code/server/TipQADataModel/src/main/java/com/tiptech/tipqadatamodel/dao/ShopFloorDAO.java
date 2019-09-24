@@ -1,4 +1,4 @@
-// LINT_TAG 5FA20D4007F827B119B66A28F5CCE08D75D3ECA64192D8670AF12CAD541DD03F
+// LINT_TAG F26A131F9464868646CE5A2FACF8871C2A5C11EEA0A12EFA78A4961A61480D32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1704,4 +1704,85 @@ public class ShopFloorDAO extends BaseDAO {
         return results;
     }
 
+    public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.SN_SPEC_INSTRUCTIONS_PK,\n"
+                + "A.SPEC_INST_SN,\n"
+                + "A.SPEC_INST_REV,\n"
+                + "A.PART_NUMBER,\n"
+                + "A.OPERATION_CODE,\n"
+                + "A.SPEC_INST_ORDER,\n"
+                + "A.SPEC_INST_MTSN,\n"
+                + "A.ATTACHMENT_GRP,\n"
+                + "A.DATE_MODIFIED,\n"
+                + "A.WHO_MODIFIED,\n"
+                + "A.R_STATUS,\n"
+                + "A.BUSINESS_UNIT,\n"
+                + "A.ROUTE_CODE,\n"
+                + "A.WORK_ORDER,\n"
+                + "A.STEP_ORDER,\n"
+                + "A.ATTACHMENT_GRP_VIEWABLE,\n"
+                + "A.STEP_ORDER_SUB,\n"
+                + "A.PART_REVISION,\n"
+                + "A.ROUTE_NUMBER,\n"
+                + "EXT.PLAN_NUMBER, \n"
+                + "EXT.PLAN_REVISION, \n"
+                + "EXT.PLAN_APPROVAL_STATUS,\n"
+                + "EXT.APPROVAL_MTSN, \n"
+                + "EXT.ATTACH_GRP_APPR FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND A.WORK_ORDER = :workOrder");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Object[]> queryResult = query.list();
+        List<SnSpecInstructions> specificInstructions = new ArrayList<>();
+        
+        for(Object[] item : queryResult) {
+            SnSpecInstructions snSpecInstructions = new SnSpecInstructions();
+            snSpecInstructions.setSnSpecInstructionsPk(((Number) item[0]).longValue());
+            snSpecInstructions.setSpecInstSn(((Number) item[1]).longValue());
+            snSpecInstructions.setSpecInstRev(((Number) item[2]).longValue());
+            snSpecInstructions.setPartNumber((String) item[3]);
+            snSpecInstructions.setOperationCode((String) item[4]);
+            snSpecInstructions.setSpecInstOrder( item[5] == null ? null : ((Number) item[5]).longValue());
+            snSpecInstructions.setSpecInstMtsn( item[6] == null ? null : ((Number) item[6]).longValue());
+            snSpecInstructions.setAttachmentGrp( item[7] == null ? null : ((Number) item[7]).longValue());
+            snSpecInstructions.setDateModified((Date) item[8]);
+            snSpecInstructions.setWhoModified((String) item[9]);
+            snSpecInstructions.setRStatus((String) item[10]);
+            snSpecInstructions.setBusinessUnit((String) item[11]);
+            snSpecInstructions.setRouteCode((String) item[12]);
+            snSpecInstructions.setWorkOrder((String) item[13]);
+            snSpecInstructions.setStepOrder( item[14] == null ? null : ((Number) item[14]).longValue());
+            snSpecInstructions.setAttachmentGrpViewable( item[15] == null ? null : ((Number) item[15]).longValue());
+            snSpecInstructions.setStepOrderSub( item[16] == null ? null : ((Number) item[16]).longValue());
+            snSpecInstructions.setPartRevision((String) item[17]);
+            snSpecInstructions.setRouteNumber( item[18] == null ? null : ((Number) item[18]).longValue());
+            snSpecInstructions.setPlanNumber( item[19] == null ? null : ((Number) item[19]).longValue());
+            snSpecInstructions.setPlanRevision( item[20] == null ? null : ((Number) item[20]).longValue());
+            snSpecInstructions.setPlanApprovalStatus((String) item[21]);
+            snSpecInstructions.setApprovalMtsn( item[22] == null ? null : ((Number) item[22]).longValue());
+            snSpecInstructions.setAttachGrpAppr( item[23] == null ? null : ((Number) item[23]).longValue());
+            
+            specificInstructions.add(snSpecInstructions);
+        }
+
+        return specificInstructions;
+    }
 }

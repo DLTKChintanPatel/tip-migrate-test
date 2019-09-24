@@ -1,4 +1,4 @@
-// LINT_TAG 5641EA9014EC86DE5A34F703B36E705614B661399F02A549503C6D2DB924FDCA
+// LINT_TAG A2972EA845975B7722B39C9B8CC9E11EDEDC8AFD951F807A217054E685E51945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -191,6 +191,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -665,7 +666,7 @@ public class ShopFloorService {
         return response;
     }
     
-    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException {
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException, Exception {
         SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();        
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
@@ -826,6 +827,13 @@ public class ShopFloorService {
             
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
+            if(!isNull(workOrder.getPlanNumber())) {
+                workOrder.setPlanApprovalStatus("NEW");
+                workOrderDAO.saveGWorkOrders(workOrder);
+                response.setPlanApprovalStatus("NEW");
+            }
+            
             if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
                 GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
                 gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
@@ -3472,5 +3480,13 @@ public class ShopFloorService {
                 }
             }
         }
+    }
+
+    public WorkInstructionListResponseDTO getWorkinstructionListForWorkOrder(WorkinstructionListForWorkOrderRequestDTO request) {
+       WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getWorkOrder(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+       response.setSpecInstructionList(instructionList);
+       return response;
     }
 }
