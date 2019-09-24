@@ -1,4 +1,4 @@
-// LINT_TAG E4C13A1978A5F4C4F29AE996A517251C332959B5DF02DAD69B1BEC6107A68617
+// LINT_TAG 1A10093B4210E60C62434E0C6BC0690B467D06A93A8D1FBBA688C2E60E8A6A16
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -27,7 +27,11 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.activate();
         });
 
-        this.getMdSetup();
+        if (this.objectIsEmpty(this.domain.mdSetup)) {
+            this.getMdSetup();
+        } else {
+            this.mdSetup = this.domain.mdSetup;
+        }
         this.activate();
     }
 
