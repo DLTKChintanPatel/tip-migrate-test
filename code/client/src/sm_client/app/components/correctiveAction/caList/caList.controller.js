@@ -1,4 +1,4 @@
-// LINT_TAG 53B7049278CB8A6A131B6CB9FC7D9668C005EBE5B55F7974DB4EC65B6BC3D052
+// LINT_TAG 46ACA00CD409F0B7D6C58B96F1F26EC36DD9B6C3804333969F45EC6B869DF826
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -183,6 +183,8 @@ class CaListController extends CorrectiveActionController {
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             superOnContentReady( e, true );
 
             $log.info( 'onContentReady', e );
@@ -261,6 +263,8 @@ class CaListController extends CorrectiveActionController {
                     }
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -349,8 +353,10 @@ class CaListController extends CorrectiveActionController {
     loadCAList ( params ) {
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
+        $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         this.caListGridData = this.dataService.queryCAList( params )
             .then( data => {
+                $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
                 $log.info( 'loadCAList Received: ', data );
                 if ( data.data.message ) {
                     let warningMessage = this.getVariMessage(data.data.message);

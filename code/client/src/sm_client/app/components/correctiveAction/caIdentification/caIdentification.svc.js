@@ -1,4 +1,4 @@
-// LINT_TAG D5D085BE0193E53EBD81BC1FD268C9EC01EC62F07938FC2432DB72E601BBE5CB
+// LINT_TAG 4AE79E451B4C6EE8ED2BF424287F997623817CAF9A0DDDB375C937387EE44EAA
 'use strict';
 
 class caIdentificationService {
@@ -70,11 +70,13 @@ class caIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'modLinkFrom',
+                "dataType":  'string',
                 "caption":   lang.MODULE
             },
             {
                 "alignment": 'center',
                 "dataField": 'modLinkNum',
+                "dataType":  'string',
                 "caption":   lang.DOCUMENT,
                 "width":     "165px"
             },
@@ -92,21 +94,25 @@ class caIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
+                "dataType":  'string',
                 "caption":   lang.CA_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
+                "dataType":  'string',
                 "caption":   lang.CA_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeStyle',
+                "dataType":  'string',
                 "caption":   lang.TYPE_STYLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'caTypeClass',
+                "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
