@@ -781,7 +781,7 @@ public class GRouteCodeDAO extends BaseDAO{
     
     public GRouteCode getLatestRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
+        sql.append("SELECT * FROM G_ROUTE_CODE");
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION = :planRevision");
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
@@ -793,7 +793,8 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
         query.setParameter("businessUnitList", businessUnitList);
-        
+        query.setFirstResult(0);
+        query.setMaxResults(1);
         return (GRouteCode) query.uniqueResult();
     }
     
