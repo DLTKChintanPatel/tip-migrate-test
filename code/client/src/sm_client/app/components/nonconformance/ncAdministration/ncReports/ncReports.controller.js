@@ -1,5 +1,6 @@
 // LINT_TAG DDD873064683052A006684640B75E1FF2F7D9307C71A2545FBAC7F4DB3751E61
 'use strict';
+import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class NcReportsController extends ComponentController {
@@ -28,6 +29,5 @@ class NcReportsController extends ComponentController {
             }
         });
     }
-
 }
 export default NcReportsController;
