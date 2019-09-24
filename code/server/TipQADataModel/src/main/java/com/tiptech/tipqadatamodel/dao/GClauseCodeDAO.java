@@ -1,4 +1,4 @@
-// LINT_TAG 73D6B144E4BF03B989E97AC9373DE9A0281A4E5685E3C1EC6629EE738315E53B
+// LINT_TAG B7C791131628B7704C4B8E5C748666934CD843C645682A1BB7E5865F7248C816
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,6 +77,29 @@ public class GClauseCodeDAO {
             session.save(clauseCode);
         } else {
             session.update(clauseCode);
+        }
+    }
+    public void saveOrUpdateClauseCode(GClauseCode clauseCode, boolean isNew) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                clauseCode.setRStatus("A");
+                session.save(clauseCode);
+            }
+            else {
+                session.update(clauseCode);
+            }
+            tx.commit();
+        } catch (Exception e){
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
         }
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 628386C5A1FD1155BA68EB15FEED5614AB7916977F49D5AA043209499B54DE24
+// LINT_TAG 5DF1ED3BEFF99C219CCAD4E26356F9D445C150E5CB3E5146B729FB0D667A6F1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2877,10 +2877,14 @@ public class InterfaceToTipQaDAO {
                         ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
                         Clob clauseTextClob = stgClauseCode.getClauseText();
-                        InputStream in = clauseTextClob.getAsciiStream();
-                        StringWriter w = new StringWriter();
-                        IOUtils.copy(in, w);
-                        String clauseText = w.toString();
+                        String clauseText = "";
+                        if (clauseTextClob != null) {
+                            InputStream in = clauseTextClob.getAsciiStream();
+                            StringWriter w = new StringWriter();
+                            IOUtils.copy(in, w);
+                            clauseText = w.toString();
+                        }
+                        
                         mtsn = memosDAO.updateMemo("G", clauseText, businessUnit, mtsn);
                         gClauseCode.setClauseMtsn(mtsn);
 
@@ -2920,7 +2924,7 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         Boolean saveResult = true;
                         try {
-                            gClauseCodeDAO.updateSaveClauseCode(gClauseCode, newRecord);
+                            gClauseCodeDAO.saveOrUpdateClauseCode(gClauseCode, newRecord);
                         } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
@@ -2951,6 +2955,15 @@ public class InterfaceToTipQaDAO {
                     if (Objects.isNull(riPoLineShipment)) {
                         riPoLineShipment = new RiPoLineShipment();
                     }
+                    riPoLineShipment.setBusinessUnit(stgPoLineItem.getBusinessUnit());
+                    riPoLineShipment.setPoNumber(stgPoLineItem.getPoNumber());
+                    riPoLineShipment.setReleaseNum(stgPoLineItem.getReleaseNum());
+                    riPoLineShipment.setShipmentNum(stgPoLineItem.getShipmentNum());
+                    riPoLineShipment.setPoLine(stgPoLineItem.getPoLine());
+                    riPoLineShipment.setShipmentQty(stgPoLineItem.getShipmentQty() == null ? null : new BigDecimal(stgPoLineItem.getShipmentQty()));
+                    riPoLineShipment.setScheduleDate(stgPoLineItem.getScheduleDate() == null ? null : new Date(stgPoLineItem.getScheduleDate().getTime())); ///Date date=new Date(ts.getTime());  
+                    riPoLineShipment.setDateMrpNeeded(stgPoLineItem.getDateMrpNeeded() == null ? null :new Date(stgPoLineItem.getDateMrpNeeded().getTime()));
+                    riPoLineShipment.setDateOrgPromised(stgPoLineItem.getDateOrgPromised() == null ? null :new Date(stgPoLineItem.getDateOrgPromised().getTime()));
                     if ("A".equals(riPoLineItem.getRStatus())) {
                         if ("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
                             riPoLineItem.setRStatus("I");
@@ -2986,7 +2999,7 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = true;
                         try {
-                            riPoLineItemDAO.saveOrUpdateWithoutTransaction(riPoLineItem);
+                            riPoLineItemDAO.saveOrUpdateWithTransacation(riPoLineItem);
                             riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
                         } catch (Exception ex) {
                             saveResult = false;

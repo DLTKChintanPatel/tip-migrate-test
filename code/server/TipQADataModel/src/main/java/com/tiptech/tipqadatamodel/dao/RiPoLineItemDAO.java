@@ -1,4 +1,4 @@
-// LINT_TAG 33DB1DEFCCEF91FA784C61AAF1E8F8854A6E03684C260F38C6187842F0C9D851
+// LINT_TAG B1E32A9F69DE0CE6FD7F203CCD54FA7D984F34D4591679128C07ED8F15F7EE57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,6 +140,27 @@ public class RiPoLineItemDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public Boolean saveOrUpdateWithTransacation (Object object) {
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(object);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess ;  
     }
 
 }
