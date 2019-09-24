@@ -270,6 +270,11 @@ class SpecificInstructionController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         || this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW";
     }
+
+    goToRoutingOperationSteps() {
+        this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+        this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+}
 }
 
 export default SpecificInstructionController;

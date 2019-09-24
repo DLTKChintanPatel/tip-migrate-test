@@ -674,6 +674,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 });
         }
     }
+
+    goToMfgSpecificCriteria() {
+        this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
+}
 }
 
 export default MdManufacturingPlanRoutingController;
