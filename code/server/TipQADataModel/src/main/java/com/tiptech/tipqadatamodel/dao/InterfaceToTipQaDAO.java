@@ -1,4 +1,4 @@
-// LINT_TAG FD91F02B44C82B7F1C11039B76DC5067DA8974F4641E2A14282F1295E4DFFFAB
+// LINT_TAG 628386C5A1FD1155BA68EB15FEED5614AB7916977F49D5AA043209499B54DE24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2582,7 +2582,7 @@ public class InterfaceToTipQaDAO {
                         srCommodityStatus.setHostLastImportDate(asl.getHostImportedAt());
 
                         try {
-                            saveResult = srCommodityStatusDAO.saveOrUpdateSingleObject(srCommodityStatus);
+                            saveResult = stgAslDAO.saveOrUpdateAslObjects(srCommodityStatus);
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
@@ -2608,7 +2608,7 @@ public class InterfaceToTipQaDAO {
                         srPartNumberStatus.setDateModified(dateUtils.getDateTime());
 
                         try {
-                            saveResult = srCommodityStatusDAO.saveOrUpdateSingleObject(srPartNumberStatus);
+                            saveResult = stgAslDAO.saveOrUpdateAslObjects(srPartNumberStatus);
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
@@ -2624,7 +2624,7 @@ public class InterfaceToTipQaDAO {
                     ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), asl);
                 }
                 try {
-                    stgAslDAO.update(asl);
+                    stgAslDAO.saveASL(asl, false, logId, agentInfo, logs);
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), asl);
@@ -2651,7 +2651,7 @@ public class InterfaceToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status", logs);
 
             List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
-            Session session = sessionFactory.getCurrentSession();
+          //  Session session = sessionFactory.getCurrentSession();
 
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record: " + stgAslStatus.getSupplierStatus()));
@@ -2675,7 +2675,7 @@ public class InterfaceToTipQaDAO {
                     validStatus.setInterfaceType(agentInfo.getInterfaceType());
 
                     try {
-                        session.saveOrUpdate(validStatus);
+                        stgAslDAO.saveOrUpdateAslObjects(validStatus);
                         stgAslStatus.setrStatus("C");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.SUCCESS, null, stgAslStatus);
                     } catch (Exception e) {
