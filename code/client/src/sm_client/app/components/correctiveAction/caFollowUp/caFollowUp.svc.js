@@ -1,3 +1,4 @@
+// LINT_TAG BA34942687B0601EBCFBC3DB0EA8839CE2A5417E9FB617A3B2E6111EE9A4AE20
 'use strict';
 
 class caFollowUpService {
@@ -22,11 +23,13 @@ class caFollowUpService {
             {
                 "alignment": 'center',
                 "dataField": 'messagenum',
+                "dataType":  'string',
                 "caption":   lang.STANDARD_TEXT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
+                "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
             }
         ];

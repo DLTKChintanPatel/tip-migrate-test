@@ -1,4 +1,4 @@
-// LINT_TAG 829506C07546C614A3B8BFA366CF5BABDEE808024B79E9B4D1223852293A091F
+// LINT_TAG CBB20D578E6B5E38181AE58F42548A62F820724A01F5E4E8782DA4F4DA2A777F
 'use strict';
 import $log from 'hlog';
 
@@ -36,11 +36,13 @@ class caApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
+                "dataType":  'string',
                 "caption":   lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'presp',
+                "dataType":  'string',
                 "caption":   lang.RESPONSIBLE_APPRO
             },
             {
@@ -52,6 +54,7 @@ class caApprovalsService {
             {
                 "alignment":    'center',
                 "dataField":    'approvedby',
+                "dataType":     'string',
                 "caption":      lang.APPROVED_BY,
                 "cellTemplate": (container, options) => {
                     if (options.data.approvedby) {
@@ -63,6 +66,7 @@ class caApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
+                "dataType":  'string',
                 "caption":   lang.APPROVAL_STATUS,
                 // "dataType":  'boolean',
                 // calculateCellValue: function (data) {
@@ -78,6 +82,7 @@ class caApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
+                "dataType":  'number',
                 "caption":   lang.TASK_SEQUENCE,
                 "sortOrder": 'asc',
                 "visible":   false
