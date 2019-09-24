@@ -1,4 +1,4 @@
-// LINT_TAG EA38F6F77141361DE6548959B9DBF38065781DED4F719B4DF79D04A0BEB07124
+// LINT_TAG 8BE5E18CE04715023A4BEBE8B1E8E0755DE4EC9602311ABBD02BADD63D645B84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,8 +24,7 @@ class SpecificInstructionController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
 
-        this.domain.accessType = this.userData.menuAccessMap
-            .MDfrmSpecificInstructions953.accessType == 'E' ? false : true;
+        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType == 'E' ? false : true;
 
         this.isFromMfgPlan = this.$state.current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
