@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordRespons
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -123,7 +124,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER_SUB,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.REWORK_STEP,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT, \n" +
-                    "                  G_ROUTE_OPERATION_STEPS.OPCODE_REVISION \n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, \n" +
+                    "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION \n" +
                     "    FROM G_ROUTE_CODE \n" +
                     "         LEFT JOIN G_ROUTE_OPERATION_STEPS\n" +
                     "             ON     (G_ROUTE_CODE.ROUTE_CODE = \n" +
@@ -148,13 +150,20 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit){
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", busniessUnit));
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("routeRev", routeRev));
+        if(!isNullorEmpty(hostOrganization)){
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
+        else{
+            cr.add(Restrictions.isNull("hostOrganization"));
+        }
+        
         List<GRouteOperationSteps> record = cr.list(); 
         return record;
     }

@@ -22,6 +22,7 @@ public class TcmInventoryMassUpdateRespObj {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private long revision;
+    private long tcmInventoryPk;
     
 
     public String getInventoryItemNumber() {
@@ -78,6 +79,14 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public long getTcmInventoryPk() {
+        return tcmInventoryPk;
+    }
+
+    public void setTcmInventoryPk(long tcmInventoryPk) {
+        this.tcmInventoryPk = tcmInventoryPk;
     }
     
     

@@ -1,4 +1,4 @@
-// LINT_TAG 6E03B309762A9E0F0F702BB6BB5A60B9A1D02DD6ECAE03D1DB113AF74E8A5F69
+// LINT_TAG C3CB6ECAD917BCA59F011C63D801F24D2ABAAC96E22ACA2320453AE83364FD0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,42 @@ public class CodeRequestDTO {
     private String code;
     private String codeDesc;
     private String rStatus;
+    private String appliesToSupplier;
+    private String appliesToPart;
+    private String appliesToCommodity;
+    private String mrp;
+
+    public String getMrp() {
+        return mrp;
+    }
+
+    public void setMrp(String mrp) {
+        this.mrp = mrp;
+    }
+
+    public String getAppliesToSupplier() {
+        return appliesToSupplier;
+    }
+
+    public void setAppliesToSupplier(String appliesToSupplier) {
+        this.appliesToSupplier = appliesToSupplier;
+    }
+
+    public String getAppliesToPart() {
+        return appliesToPart;
+    }
+
+    public void setAppliesToPart(String appliesToPart) {
+        this.appliesToPart = appliesToPart;
+    }
+
+    public String getAppliesToCommodity() {
+        return appliesToCommodity;
+    }
+
+    public void setAppliesToCommodity(String appliesToCommodity) {
+        this.appliesToCommodity = appliesToCommodity;
+    }
 
     public String getrStatus() {
         return rStatus;

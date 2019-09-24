@@ -1,4 +1,4 @@
-// LINT_TAG D7C5A0CD316E3065F07841906B11B662EC5558FDCBB2FBD8E7BD74F43CEF433A
+// LINT_TAG F3670C7DF0A2B9E8FC90CF08BB42291475BFB574CADFC30C757F9925FA14761C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -207,10 +207,10 @@ public class BaseDAO {
         return createQuery(domain, conditions, session).uniqueResult();
     }
     
-    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions, Session session) {
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions) {
         return createQuery(domain, conditions, session).uniqueResult();
     }
-    
+
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);

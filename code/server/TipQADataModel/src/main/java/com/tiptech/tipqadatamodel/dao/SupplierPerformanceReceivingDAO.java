@@ -1,3 +1,4 @@
+// LINT_TAG 55C735D6AAB648EAA793290C8DED285907BBD4442F5AB2198A2BA067B9C47A3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +52,7 @@ public class SupplierPerformanceReceivingDAO {
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
         Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
-        String theOtherFields = "";
+        String theOtherFields;
         switch (calcType) {
             case SUPPLIER:
                 theOtherFields = ", null as partNumber, null as commodity";
@@ -61,6 +62,9 @@ public class SupplierPerformanceReceivingDAO {
                 break;
             case COMMODITY:
                 theOtherFields = ", null as partNumber, RI.COMM_REF_NUM as commodity";
+                break;
+            default:
+                theOtherFields = "";
                 break;
         }
         //vendor is by default
@@ -107,9 +111,12 @@ public class SupplierPerformanceReceivingDAO {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
                 break;
+            default:
+                break;
         }
                 
-        sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
+        //sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL ");  //PARENT_V_NUMBER is already filtered in the subquery; not needed here
+        
         sql.append(sqlCommon); 
         sqlChildSupplier.append(sqlCommon);
         
@@ -165,6 +172,8 @@ public class SupplierPerformanceReceivingDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
                 }
+                break;
+            default:
                 break;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 404718CA1E4E75C029197476C25F6D42B1E4CDAB99866F0392B6A4F1175BBCE5
+// LINT_TAG A2972EA845975B7722B39C9B8CC9E11EDEDC8AFD951F807A217054E685E51945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -55,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -69,7 +72,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -189,6 +191,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -354,6 +357,12 @@ public class ShopFloorService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -657,7 +666,7 @@ public class ShopFloorService {
         return response;
     }
     
-    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException {
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws InvalidParameterException, IOException, SQLException, Exception {
         SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();        
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
@@ -742,6 +751,11 @@ public class ShopFloorService {
                 }
                 if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
                         && specificInstructionToSave.getRouteNumber() == null) {
+                    if(!isNull(specificInstructionToSave.getPlanNumber()) && !isNull(specificInstructionToSave.getPlanRevision())){
+                        GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits);
+                        specificInstructionToSave.setRouteCode(routeCode.getRouteCode());    
+                        specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());  
+                    }
                     invlaidRouteCombination = false;
                 }
                 
@@ -813,6 +827,13 @@ public class ShopFloorService {
             
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
+            if(!isNull(workOrder.getPlanNumber())) {
+                workOrder.setPlanApprovalStatus("NEW");
+                workOrderDAO.saveGWorkOrders(workOrder);
+                response.setPlanApprovalStatus("NEW");
+            }
+            
             if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
                 GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
                 gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
@@ -996,15 +1017,15 @@ public class ShopFloorService {
 
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
-        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
+//        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+//        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
         
         // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
-        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
-        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
-        } else {
-            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
-        }
+//        if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+            response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
+//        } else {
+//            response.setMessage("USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE");
+//        }
         return;
     }
 
@@ -2519,6 +2540,7 @@ public class ShopFloorService {
             routeCodeRequest.setRouteRev(record.getRouteRev());
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
+            routeCodeRequest.setHostOrganization(record.getHostOrganization());
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeFindForm(routeCodeRequest, businessUnitList);
@@ -2543,7 +2565,8 @@ public class ShopFloorService {
                     record.getRouteCode(), 
                     record.getRouteNumber(), 
                     record.getRouteRev(),
-                    record.getBusinessUnit());
+                    record.getBusinessUnit(),
+                    record.getHostOrganization());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
@@ -3402,15 +3425,68 @@ public class ShopFloorService {
         return response;
     } 
     
-    public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) {
+    public BaseDTO updateLotTransactionRecord(UpdateLotTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        if(request.isSendEmailNotification()) {
+            try {
+                initiateTransactionEmailNotification(request, null);
+            } catch(Exception e) {
+                logger.error(e.getMessage(),e);
+            }
+        }
         return response;
     } 
     
-    public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) {
+    public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         shopFloorDAO.saveOrUpdate(request.getTransactionRecord());
+        if(request.isSendEmailNotification()) {
+            try {
+                initiateTransactionEmailNotification(null, request);
+            } catch(Exception e) {
+                logger.error(e.getMessage(),e);
+            }
+        }
         return response;
-    } 
+    }
+    
+    private void initiateTransactionEmailNotification(UpdateLotTransactionRecordRequestDTO lotTransactionDetails, 
+        UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
+        String upperLevelWorkOrderPartNumber = "";
+        String businessUnit = userInfo.getBusinessUnit();
+        if(lotTransactionDetails != null) {
+            upperLevelWorkOrderPartNumber = lotTransactionDetails.getUpperLevelWorkOrderPartNumber();
+        } else if(snTransactionDetails != null) {
+            upperLevelWorkOrderPartNumber = snTransactionDetails.getUpperLevelWorkOrderPartNumber();
+        }
+        List<String> buList = new ArrayList();
+        buList.add(businessUnit);
+        GItemMasterExt itemExt = itemDAO.getItemMasterExt(upperLevelWorkOrderPartNumber, businessUnit);
+        if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
+            GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
+                    businessUnit);
+            if(partDetails != null && partDetails.getPartBuyer() != null) {
+                AcIds buyer = accessControlDAO.getLoginId(partDetails.getPartBuyer());
+                if(buyer != null){
+                    List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);
+                    if(imSetup != null && imSetup.size() > 0) {
+                        String notificationTemplate = imSetup.get(0).getMatlOverConsNotifTemplate();
+                        notificationTemplateService.sendEmailNotificationForTransactedComponent(partDetails, notificationTemplate,
+                                buyer, lotTransactionDetails , snTransactionDetails);
+                    }
+                } else {
+                    throw new Exception("NO_SUCH_LOGINID");
+                }
+            }
+        }
+    }
+
+    public WorkInstructionListResponseDTO getWorkinstructionListForWorkOrder(WorkinstructionListForWorkOrderRequestDTO request) {
+       WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getWorkOrder(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+       response.setSpecInstructionList(instructionList);
+       return response;
+    }
 }

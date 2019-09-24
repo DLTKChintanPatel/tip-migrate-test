@@ -1,4 +1,4 @@
-// LINT_TAG 9D38FBC0792F8729177B5652512AB19BD12D0BC9E13FDC0538E9696A9A4CACC1
+// LINT_TAG A289CF2DB528C9B6D14E8D4745CFA476D56D31057EC7C3DEA451DF8214A5A04D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,25 @@ public class GetItemMasterQueryResponseObject {
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
     private Long receivingOpportunityCount;
+    // ext
+    private Long shelfLifeWarningDays;
+    private Long shelfLifeDaysWip;
+    private String temperatureControlledItem;
+    private Long roomLifeMinutes;
+    private Long roomLifeWarningMinutes;
+    private Long minimumWarmupMinutes;
+    private Long requalificationLimit;
+    private String cureType;
+    private String planningApprovalType;
+    private String manufacturingPlanRequired;
+    private String traceByInventoryItemNumber;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
+    private String tcmOverConsumptionVld;
+    private String sendBuyerMatOverConsNotif;
+    private String requireManufactureDate;
+    private Long warnDaysPastManufacture;
+    
      // Non db fields
      private boolean itemMakeBoolean;
      private boolean itemBuyBoolean;
@@ -122,21 +141,6 @@ public class GetItemMasterQueryResponseObject {
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
      private String modelLoginId;
-     private String cureType;
-     private Long minimumWarmupMinutes;
-     private Long requalificationLimit;
-     private Long roomLifeMinutes;
-     private Long roomLifeWarningMinutes;
-     private Long shelfLifeDaysWip;
-     private Long shelfLifeWarningDays;
-     private String temperatureControlledItem;
-     private String manufacturingPlanRequired;
-     private String planningApprovalType;
-     private String traceByInventoryItemNumber;
-     private Long coolerLifeMinutes;
-     private Long coolerLifeWarningMinutes;
-     private String tcmOverConsumptionVld;
-     private String sendBuyerMatOverConsNotif;
      
 
     public String getModelLoginId() {
@@ -241,23 +245,26 @@ public class GetItemMasterQueryResponseObject {
         this.allowDupLlForAQty = (String)queryResult[86];
         this.allowDupLlForQty = (queryResult[87] != null) ? ((BigDecimal)queryResult[87]).longValue() : null;
         this.receivingOpportunityCount = (queryResult[88] != null) ? ((BigDecimal)queryResult[88]).longValue() : null;
-        this.cureType = (String)queryResult[89];
-        this.minimumWarmupMinutes = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
-        this.requalificationLimit = (queryResult[91] != null) ? ((BigDecimal)queryResult[91]).longValue() : null;
+        //ext fields
+        this.shelfLifeWarningDays = (queryResult[89] != null) ? ((BigDecimal)queryResult[89]).longValue() : null;
+        this.shelfLifeDaysWip = (queryResult[90] != null) ? ((BigDecimal)queryResult[90]).longValue() : null;
+        this.temperatureControlledItem = (String)queryResult[91];
         this.roomLifeMinutes = (queryResult[92] != null) ? ((BigDecimal)queryResult[92]).longValue() : null;
         this.roomLifeWarningMinutes = (queryResult[93] != null) ? ((BigDecimal)queryResult[93]).longValue() : null;
-        this.shelfLifeDaysWip = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
-        this.shelfLifeWarningDays = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
-        this.temperatureControlledItem = (String)queryResult[96];
-        this.modelLoginId = (String)queryResult[97];
-        this.manufacturingPlanRequired = (String) queryResult[98];
-        this.planningApprovalType = (String) queryResult[99];
-        this.traceByInventoryItemNumber = (String) queryResult[100];
-        this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
-        this.tcmOverConsumptionVld = (String) queryResult[102];
-        this.sendBuyerMatOverConsNotif = (String) queryResult[103];
-        this.coolerLifeWarningMinutes = (queryResult[104] != null) ? ((BigDecimal)queryResult[104]).longValue() : null;
-        
+        this.minimumWarmupMinutes = (queryResult[94] != null) ? ((BigDecimal)queryResult[94]).longValue() : null;
+        this.requalificationLimit = (queryResult[95] != null) ? ((BigDecimal)queryResult[95]).longValue() : null;
+        this.cureType = (String)queryResult[96];
+        this.planningApprovalType = (String)queryResult[97];
+        this.manufacturingPlanRequired = (String)queryResult[98];
+        this.traceByInventoryItemNumber = (String)queryResult[99];
+        this.coolerLifeMinutes = (queryResult[100] != null) ? ((BigDecimal)queryResult[100]).longValue() : null;
+        this.coolerLifeWarningMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
+        this.tcmOverConsumptionVld = (String)queryResult[102];
+        this.sendBuyerMatOverConsNotif = (String)queryResult[103];
+        this.requireManufactureDate = (String)queryResult[104];
+        this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
+        // non db, fixed value (for now)
+        this.modelLoginId = "xxx";
     }
 
     public String getTraceByInventoryItemNumber() {
@@ -1022,7 +1029,7 @@ public class GetItemMasterQueryResponseObject {
 
     @Override
     public String toString() {
-        return "GetItemMasterQueryResponseObject{" + "GItemMasterPk=" + GItemMasterPk + ", partNumber=" + partNumber + ", partDesc=" + partDesc + ", commRefNum=" + commRefNum + ", partDesc2=" + partDesc2 + ", partStdCost=" + partStdCost + ", classCode=" + classCode + ", invCode=" + invCode + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", RStatus=" + RStatus + ", prodGroup=" + prodGroup + ", routeCodeSn=" + routeCodeSn + ", shelfLife=" + shelfLife + ", patternNumber=" + patternNumber + ", tariffCode=" + tariffCode + ", partGroup=" + partGroup + ", primaryLocation=" + primaryLocation + ", factoryCode=" + factoryCode + ", partRevision=" + partRevision + ", businessUnit=" + businessUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", unitOfMeasure=" + unitOfMeasure + ", modelNumber=" + modelNumber + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", designAuthority=" + designAuthority + ", appliesToFracas=" + appliesToFracas + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", autoGenSerialNumber=" + autoGenSerialNumber + ", startingSerialNumber=" + startingSerialNumber + ", lastSerialNumberUsed=" + lastSerialNumberUsed + ", serialNumberUniqueness=" + serialNumberUniqueness + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", itemCfeGfe=" + itemCfeGfe + ", proprietary=" + proprietary + ", classKDefectLimit=" + classKDefectLimit + ", countryCode=" + countryCode + ", traceByUid=" + traceByUid + ", drawingNumber=" + drawingNumber + ", traceByWorkOrder=" + traceByWorkOrder + ", configurationRequired=" + configurationRequired + ", excessiveReworkLimit=" + excessiveReworkLimit + ", excessiveDeliddingLimit=" + excessiveDeliddingLimit + ", prvntWoCloseOpenIp=" + prvntWoCloseOpenIp + ", prvntWoCloseOpenNc=" + prvntWoCloseOpenNc + ", prvntWoCloseMissingConfig=" + prvntWoCloseMissingConfig + ", prvntWoCloseIncompConfig=" + prvntWoCloseIncompConfig + ", prvntWoCloseDeviceConfig=" + prvntWoCloseDeviceConfig + ", prvntWoCloseRoutedQty=" + prvntWoCloseRoutedQty + ", endingSerialNumber=" + endingSerialNumber + ", traceByShelfLife=" + traceByShelfLife + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", hazmatControlled=" + hazmatControlled + ", msdsNumber=" + msdsNumber + ", nationalStockNumber=" + nationalStockNumber + ", partIsOnHold=" + partIsOnHold + ", itemType=" + itemType + ", softwareType=" + softwareType + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", lineReplaceableUnit=" + lineReplaceableUnit + ", mslLevel=" + mslLevel + ", productSubgroup=" + productSubgroup + ", released=" + released + ", cotsItem=" + cotsItem + ", promptCustSnInfo=" + promptCustSnInfo + ", manageByAssetNumber=" + manageByAssetNumber + ", customerReportable=" + customerReportable + ", externallyManaged=" + externallyManaged + ", allowQtyGreaterThanOne=" + allowQtyGreaterThanOne + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", allowSnSpecialChars=" + allowSnSpecialChars + ", allowDupLlForAQty=" + allowDupLlForAQty + ", allowDupLlForQty=" + allowDupLlForQty + ", receivingOpportunityCount=" + receivingOpportunityCount + ", itemMakeBoolean=" + itemMakeBoolean + ", itemBuyBoolean=" + itemBuyBoolean + ", inspRequiredBoolean=" + inspRequiredBoolean + ", riPlanningRequiredBoolean=" + riPlanningRequiredBoolean + ", itemTypeFullName=" + itemTypeFullName + ", modelLoginId=" + modelLoginId + '}';
+        return "GetItemMasterQueryResponseObject{" + "GItemMasterPk=" + getGItemMasterPk() + ", partNumber=" + getPartNumber() + ", partDesc=" + getPartDesc() + ", commRefNum=" + getCommRefNum() + ", partDesc2=" + getPartDesc2() + ", partStdCost=" + getPartStdCost() + ", classCode=" + getClassCode() + ", invCode=" + getInvCode() + ", partBuyer=" + getPartBuyer() + ", partPlanner=" + getPartPlanner() + ", RStatus=" + getRStatus() + ", prodGroup=" + getProdGroup() + ", routeCodeSn=" + getRouteCodeSn() + ", shelfLife=" + getShelfLife() + ", patternNumber=" + getPatternNumber() + ", tariffCode=" + getTariffCode() + ", partGroup=" + getPartGroup() + ", primaryLocation=" + getPrimaryLocation() + ", factoryCode=" + getFactoryCode() + ", partRevision=" + getPartRevision() + ", businessUnit=" + getBusinessUnit() + ", traceBySerialNumber=" + getTraceBySerialNumber() + ", traceByLotCode=" + getTraceByLotCode() + ", traceByDateCode=" + getTraceByDateCode() + ", traceByReceiverNumber=" + getTraceByReceiverNumber() + ", whoModified=" + getWhoModified() + ", dateModified=" + getDateModified() + ", unitOfMeasure=" + getUnitOfMeasure() + ", modelNumber=" + getModelNumber() + ", itemMake=" + getItemMake() + ", itemBuy=" + getItemBuy() + ", inspRequired=" + getInspRequired() + ", riPlanningRequired=" + getRiPlanningRequired() + ", designAuthority=" + getDesignAuthority() + ", appliesToFracas=" + getAppliesToFracas() + ", traceByHeatCode=" + getTraceByHeatCode() + ", traceByTraceCode=" + getTraceByTraceCode() + ", autoGenSerialNumber=" + getAutoGenSerialNumber() + ", startingSerialNumber=" + getStartingSerialNumber() + ", lastSerialNumberUsed=" + getLastSerialNumberUsed() + ", serialNumberUniqueness=" + getSerialNumberUniqueness() + ", partFamily=" + getPartFamily() + ", partCriticalityCode=" + getPartCriticalityCode() + ", itemCfeGfe=" + getItemCfeGfe() + ", proprietary=" + getProprietary() + ", classKDefectLimit=" + getClassKDefectLimit() + ", countryCode=" + getCountryCode() + ", traceByUid=" + getTraceByUid() + ", drawingNumber=" + getDrawingNumber() + ", traceByWorkOrder=" + getTraceByWorkOrder() + ", configurationRequired=" + getConfigurationRequired() + ", excessiveReworkLimit=" + getExcessiveReworkLimit() + ", excessiveDeliddingLimit=" + getExcessiveDeliddingLimit() + ", prvntWoCloseOpenIp=" + getPrvntWoCloseOpenIp() + ", prvntWoCloseOpenNc=" + getPrvntWoCloseOpenNc() + ", prvntWoCloseMissingConfig=" + getPrvntWoCloseMissingConfig() + ", prvntWoCloseIncompConfig=" + getPrvntWoCloseIncompConfig() + ", prvntWoCloseDeviceConfig=" + getPrvntWoCloseDeviceConfig() + ", prvntWoCloseRoutedQty=" + getPrvntWoCloseRoutedQty() + ", endingSerialNumber=" + getEndingSerialNumber() + ", traceByShelfLife=" + getTraceByShelfLife() + ", lifeCycleDuration=" + getLifeCycleDuration() + ", timeControlledItem=" + getTimeControlledItem() + ", softwareRequired=" + getSoftwareRequired() + ", hazmatControlled=" + getHazmatControlled() + ", msdsNumber=" + getMsdsNumber() + ", nationalStockNumber=" + getNationalStockNumber() + ", partIsOnHold=" + getPartIsOnHold() + ", itemType=" + getItemType() + ", softwareType=" + getSoftwareType() + ", hostMrpType=" + getHostMrpType() + ", hostOrganization=" + getHostOrganization() + ", hostLastImportDate=" + getHostLastImportDate() + ", lineReplaceableUnit=" + getLineReplaceableUnit() + ", mslLevel=" + getMslLevel() + ", productSubgroup=" + getProductSubgroup() + ", released=" + getReleased() + ", cotsItem=" + getCotsItem() + ", promptCustSnInfo=" + getPromptCustSnInfo() + ", manageByAssetNumber=" + getManageByAssetNumber() + ", customerReportable=" + getCustomerReportable() + ", externallyManaged=" + getExternallyManaged() + ", allowQtyGreaterThanOne=" + getAllowQtyGreaterThanOne() + ", routeNumber=" + getRouteNumber() + ", routingSequenceId=" + getRoutingSequenceId() + ", allowSnSpecialChars=" + getAllowSnSpecialChars() + ", allowDupLlForAQty=" + getAllowDupLlForAQty() + ", allowDupLlForQty=" + getAllowDupLlForQty() + ", receivingOpportunityCount=" + getReceivingOpportunityCount() + ", itemMakeBoolean=" + isItemMakeBoolean() + ", itemBuyBoolean=" + isItemBuyBoolean() + ", inspRequiredBoolean=" + isInspRequiredBoolean() + ", riPlanningRequiredBoolean=" + isRiPlanningRequiredBoolean() + ", itemTypeFullName=" + getItemTypeFullName() + ", modelLoginId=" + getModelLoginId() + '}';
     }
 
     public String getCureType() {
@@ -1088,14 +1095,6 @@ public class GetItemMasterQueryResponseObject {
     public void setTemperatureControlledItem(String temperatureControlledItem) {
         this.temperatureControlledItem = temperatureControlledItem;
     }
-    
-    public String getManufacturingPlanRequired() {
-        return manufacturingPlanRequired;
-    }
-
-    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
-        this.manufacturingPlanRequired = manufacturingPlanRequired;
-    }
 
     public String getPlanningApprovalType() {
         return planningApprovalType;
@@ -1104,7 +1103,15 @@ public class GetItemMasterQueryResponseObject {
     public void setPlanningApprovalType(String planningApprovalType) {
         this.planningApprovalType = planningApprovalType;
     }
-    
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
     public Long getCoolerLifeMinutes() {
         return coolerLifeMinutes;
     }
@@ -1129,11 +1136,27 @@ public class GetItemMasterQueryResponseObject {
         this.tcmOverConsumptionVld = tcmOverConsumptionVld;
     }
 
+    public String getSendBuyerMatOverConsNotif() {
+        return sendBuyerMatOverConsNotif;
+    }
+
     public void setSendBuyerMatOverConsNotif(String sendBuyerMatOverConsNotif) {
         this.sendBuyerMatOverConsNotif = sendBuyerMatOverConsNotif;
     }
 
-    public String getSendBuyerMatOverConsNotif() {
-        return sendBuyerMatOverConsNotif;
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public Long getWarnDaysPastManufacture() {
+        return warnDaysPastManufacture;
+    }
+
+    public void setWarnDaysPastManufacture(Long warnDaysPastManufacture) {
+        this.warnDaysPastManufacture = warnDaysPastManufacture;
     }
 }

@@ -17,3 +17,6 @@ TipQABase/TipQAWeb/nb-configuration.xml
 DbUpdater/DBUpdaterApplication/target/
 DbUpdater/DBUpdaterApplication/.idea/
 DbUpdater/DBUpdaterApplication/bin/
+DbUpdater/DBUpdaterApplication/.classpath
+DbUpdater/DBUpdaterApplication/.project
+DbUpdater/DBUpdaterApplication/.settings/

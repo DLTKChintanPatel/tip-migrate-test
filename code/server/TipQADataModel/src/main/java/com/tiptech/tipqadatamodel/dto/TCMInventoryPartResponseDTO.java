@@ -1,4 +1,4 @@
-// LINT_TAG 2C36394DD8067A117954BF6950E519B9B0D42074BD44598753239767B2DC01DD
+// LINT_TAG 767F2A3C0023EE9E0C99EDD24C17E482719105F9437D0D6BF87AC0EE8F7F78AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
@@ -25,11 +23,10 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     long roomLifeMinutes;
     long roomLifeWarningMinutes;
     long requalificationLimit;
-    @Getter
-    @Setter
+    String requireManufactureDate;
     @JsonProperty
     private String mslLevel;
-    private long shelfLifeDaysWip;
+    private Long shelfLifeDaysWip;
     private Long coolerLifeMinutes;
     private Long coolerLifeWarningMinutes;
 
@@ -129,11 +126,27 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
         this.requalificationLimit = requalificationLimit;
     }
 
-    public long getShelfLifeDaysWip() {
+    public String getRequireManufactureDate() {
+        return requireManufactureDate;
+    }
+
+    public void setRequireManufactureDate(String requireManufactureDate) {
+        this.requireManufactureDate = requireManufactureDate;
+    }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public Long getShelfLifeDaysWip() {
         return shelfLifeDaysWip;
     }
 
-    public void setShelfLifeDaysWip(long shelfLifeDaysWip) {
+    public void setShelfLifeDaysWip(Long shelfLifeDaysWip) {
         this.shelfLifeDaysWip = shelfLifeDaysWip;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 32B5C709C82A7E8B3166D07A2262A85305D3BC4D25043B36660C9407459D2E3
+// LINT_TAG B27E3D57C6148DA641E3584F496AB293A6144D94DCA3B5C09F79F056B04D85B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,9 +147,13 @@ public class DefectCodesDAO {
         return defectCodes;
     }
     
-    @Transactional
     public List<GDefectCodes> getDefectCodesSN(SnSetupDTO snSetup, String operationCode, String masterBusinessUnit){
-        StringBuilder sql = new StringBuilder(256);
+        return getDefectCodesSN(snSetup, operationCode, null, null, masterBusinessUnit);
+    }
+    
+    @Transactional
+    public List<GDefectCodes> getDefectCodesSN(SnSetupDTO snSetup, String operationCode, Long planNumber, Long planRevision, String masterBusinessUnit){
+        StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT * FROM G_DEFECT_CODES \n");
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
@@ -157,6 +161,16 @@ public class DefectCodesDAO {
                 sql.append("     SELECT DEFECTCODE   \n");
                 sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
+                if(planNumber == null) {
+                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER IS NULL ");
+                } else {
+                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
+                }
+                if(planRevision == null) {
+                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION IS NULL ");
+                } else {
+                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
+                }
                 sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
         }
         //sql.append(" ORDER BY DEFECT_CODE \n");   
@@ -172,6 +186,12 @@ public class DefectCodesDAO {
         
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             query.setParameter("operationCode", operationCode);
+            if(planNumber != null) {
+                query.setParameter("planNumber", planNumber);
+            }
+            if(planRevision != null) {
+                query.setParameter("planRevision", planRevision);
+            }
         } 
         List<Object[]> queryResponse = query.list();
         List<GDefectCodes> response = new ArrayList();

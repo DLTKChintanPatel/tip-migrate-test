@@ -1,4 +1,4 @@
-// LINT_TAG 9CF83A7EE171F8B60E9413479E1901D868FF4438DCC547DF260228B2FE13368
+// LINT_TAG F1C262927A34F5CD79AFBF3A2D0FDF2B9BFB76A168F822945A35D3C8FB044613
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -52,8 +52,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long instructionsMTSN;
     private Long blankInstructionsMTSN;
     private String blankInstructions;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date revisionDate;
     private Long critGroupOrder;
     private Long critCodeOrder;
@@ -63,8 +63,8 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private Long resultAttachmentGrp;
     private Long attachmentGrpViewable;
     private String whoModified;
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
     private Date dateModified;
     private String prvntIfPriorCritIncmp;
     private Long rowOrder;
@@ -93,6 +93,9 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.ipNumResultPk = ipNumResultPk;
     }
 
+    public InspectionCriteriaDTO() {
+    }
+
     public byte[] getAttachment() {
         return attachment;
     }
@@ -109,7 +112,6 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.classification = classification;
     }
 
-
     public String getDefectLocation() {
         return defectLocation;
     }
@@ -117,7 +119,6 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
     }
-    
 
     public String getFaiComplete() {
         return faiComplete;
@@ -126,8 +127,6 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setFaiComplete(String faiComplete) {
         this.faiComplete = faiComplete;
     }
-    
-    
 
     public Long getCritSN() {
         return critSN == null ? 0 : critSN;
@@ -368,7 +367,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setChildNcsn(Long childNcsn) {
         this.childNcsn = childNcsn;
     }
-    
+
     public String getResult() {
         return result;
     }
@@ -543,7 +542,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
-    }    
+    }
 
     public long getAttachmentGrpTemplate() {
         return attachmentGrpTemplate;
@@ -552,6 +551,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
+
     public String getToolNumbersRequired() {
         return toolNumbersRequired;
     }
@@ -567,7 +567,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired) {
         this.minimumNumberToolsRequired = minimumNumberToolsRequired;
     }
-    
+
     public Long getMinimumDecimalPrecision() {
         return this.minimumDecimalPrecision;
     }
@@ -576,11 +576,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
-    public String getFirstarticle () {
+    public String getFirstarticle() {
         return firstarticle;
     }
 
-    public void setFirstarticle ( String firstarticle ) {
+    public void setFirstarticle(String firstarticle) {
         this.firstarticle = firstarticle;
     }
 
@@ -630,12 +630,12 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
         strBuilder.append(this.getClass().getCanonicalName());
         strBuilder.append(" STARTS \n");
         strBuilder.append(super.toString());
-        for (Field field : this.getClass().getDeclaredFields()){
+        for(Field field : this.getClass().getDeclaredFields()) {
             try {
                 field.setAccessible(true);
                 strBuilder.append(field.getName());
                 strBuilder.append(" : ");
-                if (!isNull(field.get(this))){
+                if(!isNull(field.get(this))) {
                     strBuilder.append(field.get(this).toString());
                 } else {
                     strBuilder.append("null");

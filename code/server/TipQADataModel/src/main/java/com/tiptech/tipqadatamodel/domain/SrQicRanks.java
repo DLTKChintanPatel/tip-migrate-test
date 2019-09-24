@@ -1,4 +1,4 @@
-// LINT_TAG DBDE6F0D45FC7F0657BBBF24E3984BE09D3C498B3D2416FCD4A890ABBD07775B
+// LINT_TAG 2928E92FF4FA2361160F5225151B96A5F727ADE07AA3A5C593141F5D310A38E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,20 @@ public class SrQicRanks extends DomainBase {
     private String siteCode;
     private BigDecimal score;
     private long attachmentGrp;
+
+    public SrQicRanks() {
+    }
+
+    public SrQicRanks(String supplierNumber, String qicCode, long qicWeight, long rank, String businessUnit, String srCategory, String siteCode, BigDecimal score) {
+        this.supplierNumber = supplierNumber;
+        this.qicCode = qicCode;
+        this.qicWeight = qicWeight;
+        this.rank = rank;
+        this.businessUnit = businessUnit;
+        this.srCategory = srCategory;
+        this.siteCode = siteCode;
+        this.score = score;
+    }
 
     public String getSupplierNumber() {
         return supplierNumber;

@@ -9,9 +9,29 @@
  New Fields: COOLER_LIFE_MINUTES, COOLER_LIFE_WARNING_MINUTES, COOLER_EXPIRATION_DATE, REMAINING_COOLER_MINUTES, STORAGE_TYPE
 */
 
-alter table G_ITEM_MASTER_EXT add COOLER_LIFE_MINUTES number(10,0);
+DECLARE
+  v_column_exists number := 0;  
+BEGIN
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'COOLER_LIFE_MINUTES'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD COOLER_LIFE_MINUTES NUMBER(10)';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'COOLER_LIFE_WARNING_MINUTES'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD COOLER_LIFE_WARNING_MINUTES NUMBER(10)';
+  end if;
 
-alter table G_ITEM_MASTER_EXT add COOLER_LIFE_WARNING_MINUTES number(10,0);
+end;
+/
 
 alter table IM_MATERIAL_ALLOCATION add COOLER_EXPIRATION_DATE date;
 

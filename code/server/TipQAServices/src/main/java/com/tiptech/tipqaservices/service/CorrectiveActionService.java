@@ -1,4 +1,4 @@
-// LINT_TAG 5E3356E8A3058355AF282B6C7B1DEFF6B57105160ACD6961440693F7266AD53D
+// LINT_TAG 4041694602C6212D039BE8653D2040B8CA42262189E963C2B6211B6B5A52C82A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1191,6 +1191,28 @@ public class CorrectiveActionService extends BaseDAO {
                                 customElementDao.saveOrUpdateElementRevision(elementRev);
                             }
                         }
+                        
+                        //Save the associated documents
+                        List<CaLinkedDocuments> caLinkedDocList = new ArrayList<>();
+                        if(request.getInitialLinkedDocuments() != null) {
+                            for(int i=0; i < request.getInitialLinkedDocuments().size(); i++) {
+                                CaLinkedDocuments linkedDocument = request.getInitialLinkedDocuments().get(i);
+                                if (linkedDocument.getCaLinkedDocumentsPk() == 0 && linkedDocument.getCasn() == 0) {
+                                    if("AM".equals(linkedDocument.getModLinkFrom())) {
+                                        linkedDocument.setModLinkSn(Long.valueOf(linkedDocument.getModLinkNum()));
+                                    } else {
+                                        if(!isNullorEmpty(linkedDocument.getModLinkNum())) {
+                                            long paddedCasn = Long.valueOf(linkedDocument.getModLinkNum().substring(2));
+                                            linkedDocument.setModLinkSn(paddedCasn);                                        
+                                        }
+                                    }
+                                    linkedDocument.setCasn(caRecord.getCasn());
+                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+                                    caLinkedDocList.add(linkedDocument);
+                                }
+                            }
+                        }
+                        response.setCaLinkedDocuments(caLinkedDocList);
                     }
                 }
             }
@@ -3211,24 +3233,36 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public BaseDTO updateSaveCaLinkedDocument(CaLinkedDocumentUpdateRequestDTO request) throws Exception {
+        BaseDTO response = this.validateCaLinkedDocument(request);
+        
+        if(isNullorEmpty(response.getMessage())) {
+            CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+            copyProperties(request.getLinkedDocument(), linkedDocument);
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+        }
+
+        return response;
+    }
+    
+    public BaseDTO validateCaLinkedDocument(CaLinkedDocumentUpdateRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
 
         if ("CA".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Correct caRecord = correctiveActionDAO.getCaRecords(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkSn());
+            Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(request.getLinkedDocument().getBusinessUnit(), request.getLinkedDocument().getModLinkNum());
             if (isNull(caRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("CH".equals(request.getLinkedDocument().getModLinkFrom())) {
-            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            ChIdentification chRecord = complaintHandlingDAO.getChRecord(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(chRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
         } else if ("NC".equals(request.getLinkedDocument().getModLinkFrom())) {
-            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getLinkedDocument().getModLinkNum(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(ncRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -3258,10 +3292,6 @@ public class CorrectiveActionService extends BaseDAO {
                 return response;
             }
         }
-        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        copyProperties(request.getLinkedDocument(), linkedDocument);
-        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-
         return response;
     }
     

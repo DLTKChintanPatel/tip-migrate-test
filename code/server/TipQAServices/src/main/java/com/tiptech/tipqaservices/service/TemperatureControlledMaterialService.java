@@ -1,4 +1,4 @@
-// LINT_TAG 403723C96E0E34E1689614643AC834367FAE465B1E8BFDAAE48C0AE44F0CE6C6
+// LINT_TAG A5B18738B8FA59470C2F88DF8EC216DDA391615668F250194AA4D0A26385A130
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
@@ -53,6 +56,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import javax.servlet.ServletContext;
@@ -157,7 +161,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;
@@ -277,6 +281,7 @@ public class TemperatureControlledMaterialService {
             
             if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
+                inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getPartNumber(), record.getInventoryItemNumber(), "A");
                 
                 if("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                     inventoryRecord.setContainerOpened("T");
@@ -296,7 +301,6 @@ public class TemperatureControlledMaterialService {
                     Date newShelfLifeWipExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
                     inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                 }
-
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -362,6 +366,20 @@ public class TemperatureControlledMaterialService {
         return response;
     }
     
+    public TcmFilteredWorkOrderBomResponseDTO getTcmFilteredWorkOrderBomList(TcmFilteredWorkOrderBomRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        TcmFilteredWorkOrderBomResponseDTO response = new TcmFilteredWorkOrderBomResponseDTO();
+        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList));
+        return response;
+    }
+    
+    public AvailableMaterialResponseDTO getAvailableMaterialList(TcmFilteredWorkOrderBomRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        AvailableMaterialResponseDTO response = new AvailableMaterialResponseDTO();
+        response.setAvailableMaterialList(temperatureControlledMaterialDAO.getAvailableMaterialList(request.getWareHouse(), request.getPlanningGroup(), request.getTaskId(), request.getProjectId(), businessUnitList));
+        return response;
+    }
+    
     // TODO: WIP; work order integration remain
     public GetInventoryRecordForTransactionOutResponseDTO getInventoryRecordForTransactionIn(GetInventoryRecordForTransactionOutRequestDTO req) throws Exception {
         List<String> buList = new ArrayList<>();
@@ -381,7 +399,7 @@ public class TemperatureControlledMaterialService {
             }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
-                    req.getInventoryItemNumber(), buList, withParentBuList);
+                    req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
         }
         if (inventoryRecordList.isEmpty()) {
             success = false;
@@ -752,10 +770,13 @@ public class TemperatureControlledMaterialService {
                 label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
             }
         }
-        label.setPartNumber(bondingMaterialInfo.getPartNumber());
-        label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
+        label.setPartNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
+        label.setInventoryItemNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+        String dateOfInventory = "-";
+        if (!isNull(bondingMaterialInfo.getDateOfInventory())) {
+            dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+        }
         label.setDateOfInventory(dateOfInventory);
         df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         label.setRoomTemperatureExpirationDate("-");
@@ -765,18 +786,18 @@ public class TemperatureControlledMaterialService {
         }
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
-        label.setContainer(bondingMaterialInfo.getContainer());
-        label.setDescription(bondingMaterialInfo.getPartDesc());
+        label.setContainer(StringHelper.isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
+        label.setDescription(StringHelper.isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-        label.setPreReleaseNumber(bondingMaterialInfo.getPreReleaseNumber());
-        label.setReceiverDisposition(bondingMaterialInfo.getReceiverDisposition());
+        label.setPreReleaseNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
+        label.setReceiverDisposition(StringHelper.isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
         if(bondingMaterialInfo.getDateReceiverCompleted() != null){
             dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
         }
         label.setDateReceiverCompleted(dateReceiverComplete);
-        label.setInspectedBy(bondingMaterialInfo.getInspectedBy());
+        label.setInspectedBy(StringHelper.isNullorEmpty(bondingMaterialInfo.getInspectedBy()) ? "-" : bondingMaterialInfo.getInspectedBy());
         String inTransactionDate = "-";
         if(bondingMaterialInfo.getInDate() != null){
             inTransactionDate = df.format(bondingMaterialInfo.getInDate());
@@ -793,7 +814,7 @@ public class TemperatureControlledMaterialService {
             shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
-        label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
+        label.setCertificateNumber(StringHelper.isNullorEmpty(bondingMaterialInfo.getCertificateNumber()) ? "-" : bondingMaterialInfo.getCertificateNumber());
         Double minimumWarmUpMinutues = 0.0;
         if (bondingMaterialInfo.getMinimumWarmUpMinutes() != null) {
             minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpMinutes().doubleValue();

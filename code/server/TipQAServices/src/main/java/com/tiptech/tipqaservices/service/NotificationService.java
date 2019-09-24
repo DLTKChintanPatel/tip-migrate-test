@@ -1,4 +1,4 @@
-// LINT_TAG EE41149E44A162D34F64A1FFFD9C6F3448DD161A802952CFFBABA799C290D2F3
+// LINT_TAG 1E2AC487E3DFCEC8839931B0D33EC8D0C02367DC6407BEAC0A66FD25EFC8C593
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,7 +382,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            msg.setFrom(new InternetAddress(fromEmail, userName));
+            msg.setFrom(new InternetAddress(userName, fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
                   htmlBody,

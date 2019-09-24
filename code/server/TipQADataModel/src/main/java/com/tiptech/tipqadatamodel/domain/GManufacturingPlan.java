@@ -1,11 +1,11 @@
-// LINT_TAG 284F3531FE4737F83E301B9A133A4FBDB83519B540B93D4C3C98966984B08B19
+// LINT_TAG A3669F280E3CC9E104F394123B057837D7A52D113B0F6ACD746B9025D1A0DA67
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -29,8 +29,8 @@ public class GManufacturingPlan extends DomainBase{
     private String planningType;
     private String whoModified;
     private String alternate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private Long approvalMtsn;
     private Long attachGrpAppr;

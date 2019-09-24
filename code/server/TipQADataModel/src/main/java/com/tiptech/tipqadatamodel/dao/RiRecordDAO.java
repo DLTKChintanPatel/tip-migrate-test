@@ -1,4 +1,4 @@
-// LINT_TAG 6B348D1252F1830E80EC2E5B1E3EBF9992E245A87F60E25D4F96BDA35DAC478B
+// LINT_TAG 6A6F4FB447F8DC870CD7EBF45F9807C929EB49A7263DB5AD0CBD576C3E3082B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,8 +28,12 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -283,12 +287,28 @@ public class RiRecordDAO extends BaseDAO{
     
     public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit, String RStatus ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add(Restrictions.eq("RStatus", RStatus));
-        RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
-        return riRecord;
+        return getRiRecordByReceiver(session, receiverNum, businessUnit, RStatus);
+    }
+    
+    public RiRecord getRiRecordByReceiver( Session session, String receiverNum, String businessUnit, String RStatus ) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("RStatus"), RStatus));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiRecord> rlist = session.createQuery(criteria).getResultList();
+        
+        if(rlist.isEmpty()) {
+            return null;
+        }
+        return rlist.get(0);
     }
     
     public  List<RiRecord> getRiRecordsByReceiver( String receiverNum, List<String> businessUnits){
@@ -683,16 +703,33 @@ public class RiRecordDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         return (List<RiRecord>) cr.list();
     }
-
+    
     public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrderNumber) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!Objects.isNull(hostOrderNumber)) {
-            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        return getRiRecordByReceiverNum(session, receiverNum, businessUnit, hostOrderNumber);
+    }
+
+    public RiRecord getRiRecordByReceiverNum(Session session, String receiverNum, String busUnit, String hostOrderNumber) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        if ( StringUtils.isNotEmpty(hostOrderNumber)) {
+            predicates.add(builder.equal(root.get("hostOrderNumber"), hostOrderNumber));
         }
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        return (RiRecord) cr.uniqueResult();
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<RiRecord> rlist = session.createQuery(criteria).getResultList();
+        
+        if (rlist.isEmpty()) {
+            return null;
+        }
+        return rlist.get(0);
     }
 
 

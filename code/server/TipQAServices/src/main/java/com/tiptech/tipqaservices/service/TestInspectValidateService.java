@@ -1,4 +1,4 @@
-// LINT_TAG 194E4085065F97DA7FE12EEED30D9D401DA028F00FE293E472B8609A34CF633F
+// LINT_TAG CB58E4DBD93FE735E0EB0D79EEEBDD0360574896D6130E129754A20E8553C848
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -189,7 +189,10 @@ public class TestInspectValidateService {
         }
 
         if(isSuccessful) {
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
+            if(gOperation == null) { // then common operation
+                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            }
             if(("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
                 if("P".equals(snSetup.getToolNumbersEntered())) {
@@ -209,7 +212,10 @@ public class TestInspectValidateService {
 
         if(isSuccessful) {
             GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getPlanNumber(), requestDTO.getPlanRevision(), businessUnits);
+            if(gOperation == null) { // then common operation
+                gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            }
             //check it's a Non serialized and the param is on
             if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());

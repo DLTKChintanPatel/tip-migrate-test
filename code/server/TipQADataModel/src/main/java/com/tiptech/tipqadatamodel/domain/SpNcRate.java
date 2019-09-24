@@ -1,4 +1,4 @@
-// LINT_TAG 475A0938FEE8173FDD340265214899DBB97006CAEA717AA99BC9A02A5F809F50
+// LINT_TAG E0D8F3729DECB63EA10A2F1196BCA73F3B85F5D6809F8711F7DC27E5D3E2F7FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,8 +27,8 @@ public class SpNcRate implements Cloneable{
     private BigDecimal ncLotsEval = BigDecimal.ZERO;
     private BigDecimal wtPcs = BigDecimal.ZERO;
     private BigDecimal wtlots = BigDecimal.ZERO;
-    private BigDecimal trueRating = BigDecimal.ZERO;
-    private BigDecimal finalRating = BigDecimal.ZERO;
+    private BigDecimal trueRating = BigDecimal.valueOf(100);  //default tp 100 for no activity or dormant
+    private BigDecimal finalRating = trueRating;
     private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity = SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE;
 
     public BigDecimal getTotalPieces() {

@@ -1,4 +1,4 @@
-// LINT_TAG 13298E9F95D504BB7FB803A9E62A4DCB7521641D54DD9EF489D98D0028C2B35D
+// LINT_TAG 7FEA0129E35ED877BD49A0BB4ADDE3AD7E0B0D725DE206EE1D85E7024F586D83
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,10 +98,28 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
      private String editOwnerWoReverse;
      private String editDocRevisionWoReverse;
      private String activeViewReleasedNoti;
+     private Integer escOverdueRelViewNoti;
+     private Integer escNotifyRelViewNoti;
 
      private DmTypeExt dmTypeExt;
 
      private String useHistory;
+
+    public Integer getEscOverdueRelViewNoti() {
+        return escOverdueRelViewNoti;
+    }
+
+    public void setEscOverdueRelViewNoti(Integer escOverdueRelViewNoti) {
+        this.escOverdueRelViewNoti = escOverdueRelViewNoti;
+    }
+
+    public Integer getEscNotifyRelViewNoti() {
+        return escNotifyRelViewNoti;
+    }
+
+    public void setEscNotifyRelViewNoti(Integer escNotifyRelViewNoti) {
+        this.escNotifyRelViewNoti = escNotifyRelViewNoti;
+    }
 
     public String getUseHistory() {
         return useHistory;

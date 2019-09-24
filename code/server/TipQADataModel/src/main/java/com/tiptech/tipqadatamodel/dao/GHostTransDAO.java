@@ -1,4 +1,4 @@
-// LINT_TAG 63001A970AC5996E5BB290420B18571B168711C159E253C73CE234E240DF352
+// LINT_TAG E68ABE5D5B30210C4C65BA3D4DC16D910D5C6EDDEA0AD6C5C82CD95AAA324E55
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -40,9 +40,10 @@ public class GHostTransDAO {
             session.close();
         }
     }
-    public void updateGHostTrans(GHostTrans gHostTrans, Session session) throws Exception{
+    public void updateGHostTrans(GHostTrans gHostTrans) throws Exception{
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
-            tx.setTimeout(1000);
+        tx.setTimeout(1000);
         try {
             session.update(gHostTrans);
             tx.commit();
@@ -50,6 +51,8 @@ public class GHostTransDAO {
             tx.rollback();
             Exception exception = new Exception(e);
             throw exception;
+        } finally {
+            session.close();
         }
     }
     

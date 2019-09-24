@@ -1,15 +1,18 @@
-// LINT_TAG A9F27F22E895B96D58211EC72854793FB815A7FA84F0FFE7CF92933B726C8C46
+// LINT_TAG D80C388B47D170020CC35FB16B0C148A2FE29E9E503F4D4A635BB273C41D7E90
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
@@ -69,6 +72,36 @@ public class TemperatureControlledMaterialController {
             }
         } catch (Exception e) {
             response = new GetInventoryRecordForTransactionOutResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getTcmFilteredWorkOrderBomList", method = RequestMethod.PUT)
+    public TcmFilteredWorkOrderBomResponseDTO getTcmFilteredWorkOrderBomList(@RequestBody TcmFilteredWorkOrderBomRequestDTO req) {
+        TcmFilteredWorkOrderBomResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getTcmFilteredWorkOrderBomList(req);
+            }
+        } catch (Exception e) {
+            response = new TcmFilteredWorkOrderBomResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getAvailableMaterialList", method = RequestMethod.PUT)
+    public AvailableMaterialResponseDTO getAvailableMaterialList(@RequestBody TcmFilteredWorkOrderBomRequestDTO req) {
+        AvailableMaterialResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.getAvailableMaterialList(req);
+            }
+        } catch (Exception e) {
+            response = new AvailableMaterialResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

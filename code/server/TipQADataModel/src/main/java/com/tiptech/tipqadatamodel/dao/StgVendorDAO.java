@@ -1,4 +1,4 @@
-// LINT_TAG 83FC14050A9A15340E748084B2296DF7BF6A32FDFB020D6993A350F0A55BF0FC
+// LINT_TAG 283831FEB2664110564A129F8ADC0E0ADE30C802A6F903DA2086650A19662084
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -24,6 +24,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgVendorDAO")
@@ -194,8 +195,12 @@ public class StgVendorDAO {
         cr.add(Restrictions.eq("vNumber", vNumber));
         cr.add(Restrictions.eq("siteCode",siteCode));
         cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
-
-        return (StgVendorSites) cr.uniqueResult();
+        cr.addOrder(Order.desc("vendorSitesId"));
+        List<StgVendorSites> result = (List<StgVendorSites>)cr.list();
+        if(result.size()== 0){
+            return null;
+        }  
+        return (StgVendorSites) result.get(0);
     }
 
     public List<GVendor> getVendorsByParentNumber(String vNumber) {

@@ -9,12 +9,64 @@
  New Fields: 	
 */
 
-ALTER TABLE TCM_INVENTORY ADD WORK_ORDER VARCHAR2(50 char);
-ALTER TABLE TCM_INVENTORY ADD DATE_CONTAINER_OPENED DATE;
-ALTER TABLE TCM_INVENTORY ADD CONTAINER_OPENED VARCHAR2(1 char) DEFAULT 'F' NOT NULL;
-ALTER TABLE TCM_INVENTORY_HIST ADD WORK_ORDER VARCHAR2(50 char);
-ALTER TABLE TCM_INVENTORY_HIST ADD DATE_CONTAINER_OPENED DATE;
-ALTER TABLE TCM_INVENTORY_HIST ADD CONTAINER_OPENED VARCHAR2(1 char) DEFAULT 'F' NOT NULL;
+DECLARE
+  v_column_exists number := 0;  
+BEGIN
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'WORK_ORDER'
+      and upper(table_name) = 'TCM_INVENTORY';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY ADD WORK_ORDER VARCHAR2(50 CHAR)';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'DATE_CONTAINER_OPENED'
+      and upper(table_name) = 'TCM_INVENTORY';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY ADD DATE_CONTAINER_OPENED DATE';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'CONTAINER_OPENED'
+      and upper(table_name) = 'TCM_INVENTORY';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY ADD CONTAINER_OPENED VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+  end if;
+
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'WORK_ORDER'
+      and upper(table_name) = 'TCM_INVENTORY_HIST';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD WORK_ORDER VARCHAR2(50 CHAR)';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'DATE_CONTAINER_OPENED'
+      and upper(table_name) = 'TCM_INVENTORY_HIST';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD DATE_CONTAINER_OPENED DATE';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'CONTAINER_OPENED'
+      and upper(table_name) = 'TCM_INVENTORY_HIST';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD CONTAINER_OPENED VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+  end if;
+end;
+/  
   
 INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) VALUES(817, 'WORK_ORDER', 'TCM_INFO_GROUP', 'text', 'TCM_INVENTORY.WORK_ORDER');
 INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) VALUES(818, 'PROJECT', 'TCM_INFO_GROUP', 'text', 'G_WORK_ORDERS.PROJECT');

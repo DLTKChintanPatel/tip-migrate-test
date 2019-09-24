@@ -1,4 +1,4 @@
-// LINT_TAG 9DA05A2BDF6DCB0BB885CD9B2D31F4FA961EC11D4EF58A835E2351123C7E351C
+// LINT_TAG 60B2091D44DEC574777DFAB2CB59EFEA2BAB86DC25886AC9F6EABE51E6119B93
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -42,6 +42,15 @@ public class SrSetupDAO extends BaseDAO{
         return srCategories;
     }
     
+    public List<SrSetup> getActiveCategories(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrSetup.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<SrSetup> srCategories = cr.list();
+        return srCategories;
+    }
+
     public SrSetup getActiveCategory(String categoryName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrSetup.class);

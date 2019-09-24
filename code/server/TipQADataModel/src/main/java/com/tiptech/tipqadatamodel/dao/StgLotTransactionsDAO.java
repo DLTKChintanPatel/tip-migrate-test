@@ -1,4 +1,4 @@
-// LINT_TAG 16F399C590788EA8957EABE38D4F4528CD1A970F32C1B550C615DE1A8E63B31E
+// LINT_TAG C4CF46CAA8B116CCA814B696894076778363F67A328CE7EB4FF20DB0A18E5AC0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
@@ -17,7 +17,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
@@ -56,7 +55,7 @@ public class StgLotTransactionsDAO {
                     session.update(stgLotTransactions);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved SnTransaction Record  : " + logMessage, logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Lot Transaction Record  : " + logMessage, logs);
             }
             response = true;
         } catch (Exception e) {
@@ -64,7 +63,7 @@ public class StgLotTransactionsDAO {
                 tx.rollback();
             }
             stgLotTransactions.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved SnTransaction Record"+ logMessage +"; Exception: " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Lot Transaction Record"+ logMessage +"; Exception: " + e.getMessage(), logs);
             throw e;
         } finally {
             session.close();
@@ -90,8 +89,8 @@ public class StgLotTransactionsDAO {
         String row = (String) queryResult[11];
         String rack = (String) queryResult[12];
         String bin = (String) queryResult[13];
-        Long projectId = queryResult[14] != null ? ( (BigDecimal) queryResult[14] ).longValue() : null;
-        Long taskId =  queryResult[15] != null ? ( (BigDecimal) queryResult[15] ).longValue() : null;
+        Long projectId = queryResult[14] != null ? Long.valueOf(queryResult[14].toString()) : null;
+        Long taskId =  queryResult[15] != null ? Long.valueOf(queryResult[15].toString()) : null;
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgLotTransactions.class);
         cr.add(Restrictions.eq("lotNumber", lotNumber));

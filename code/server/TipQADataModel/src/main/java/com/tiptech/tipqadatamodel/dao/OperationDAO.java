@@ -1,4 +1,4 @@
-// LINT_TAG 5208AEDA7E6245ADCE96F718848D7D5B8AFF5F36A6F34D27E9C87C8D05E62713
+// LINT_TAG 3393D96E6FE5E872F2FD6508FC701EF1F414F05A1761C6C8D9295BAC8AA6B78C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -70,11 +70,13 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.isNull("planNumber"));
+        cr.add(Restrictions.isNull("planRevision"));
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
-            GOperationExt ext = getOperationCodeExtension(gOp);
+            GOperationExt ext = getOperationCodeExtensionForPlanNumber(gOp);
             if(ext != null) {
                 BeanUtils.copyProperties(ext, gOp, "GOperationPk");
             }
@@ -163,6 +165,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.isNull("planNumber"));
+        cr.add(Restrictions.isNull("planRevision"));
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
@@ -190,7 +194,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        GOperation gOp = querySingle(GOperation.class, conditions, session);
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtensionForPlanNumber(gOp);
@@ -219,7 +223,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        GOperation gOp = querySingle(GOperation.class, conditions, session);
+        GOperation gOp = querySingle(session, GOperation.class, conditions);
         return gOp;
     }
     
@@ -232,7 +236,7 @@ public class OperationDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        return querySingle(GOperation.class, conditions, session);
+        return querySingle(session, GOperation.class, conditions);
     }
     
     public List<GOperation> getOperationListByPlanNumber(Long planNumber, Long planRevision, List<String> businessUnit) {
@@ -457,20 +461,7 @@ public class OperationDAO extends BaseDAO {
     }
     
     private GOperationExt getOperationCodeExtension(GOperation operation){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GOperationExt.class);
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        maxRevisionQuery.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        maxRevisionQuery.setProjection(proj);
-
-        cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
-        cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        GOperationExt result = (GOperationExt) cr.uniqueResult();
-        return result;
+        return getOperationCodeExtensionForPlanNumber(operation);
     }
     
     public GOperationExt getOperationCodeExtensionForPlanNumber(GOperation operation){
@@ -730,6 +721,9 @@ public class OperationDAO extends BaseDAO {
     }
     
     public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String> businessUnitList){
+        return getOperationSkillRelationList(operationCode, null, null, businessUnitList);
+    }
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList){
         
         OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
         List<OperationSkillRelationDTO> gOpRelList = new ArrayList();
@@ -746,11 +740,27 @@ public class OperationDAO extends BaseDAO {
         sb.append("AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
         sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if(planNumber == null) {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
+        }
+        if(planRevision == null) {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
+        }
         sb.append("ORDER BY OPERATION_CODE\n");
                 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
+        if(planNumber != null) {
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null) {
+            query.setParameter("planRevision", planRevision);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){            
@@ -809,7 +819,11 @@ public class OperationDAO extends BaseDAO {
 //        return response;    
 //    }
     
-    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode,List<String>businessUnitList)
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode, List<String>businessUnitList) {
+        return getOperationDefectRelationList(operationCode, null, null, businessUnitList);
+    }
+    
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode, Long planNumber, Long planRevision, List<String>businessUnitList)
     {
         OperationDefectRelationListResponseDTO  response = new OperationDefectRelationListResponseDTO();
         List<OperationDefectRelationDTO> gOpRelList = new ArrayList();
@@ -825,12 +839,30 @@ public class OperationDAO extends BaseDAO {
         sb.append("ON G_OPERATION_TO_SN_DEFECT.DEFECTCODE = G_DEFECT_CODES.DEFECT_CODE\n");
         sb.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN (:businessUnitList)\n");
         sb.append("WHERE G_OPERATION_TO_SN_DEFECT.OPERATION_CODE = :operationCode \n");
+        
+        if(planNumber == null) {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
+        }
+        if(planRevision == null) {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION IS NULL ");
+        } else {
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
+        }
+        
         sb.append("AND G_OPERATION_TO_SN_DEFECT.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("ORDER BY OPERATION_CODE\n");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
+        if(planNumber != null) {
+            query.setParameter("planNumber", planNumber);
+        }
+        if(planRevision != null) {
+            query.setParameter("planRevision", planRevision);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){        

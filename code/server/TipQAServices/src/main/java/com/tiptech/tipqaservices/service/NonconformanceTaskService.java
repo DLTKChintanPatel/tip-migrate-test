@@ -1,4 +1,4 @@
-// LINT_TAG 370E944DFC2E02DCE2BD0AD22BDEB385435326BA7FDC13EC19E2652F5CDA805A
+// LINT_TAG 5E05F1BC32C9E57C3500A9406C5E02FB53634BABD4F455D357439A7E71D21426
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -464,6 +465,19 @@ public class NonconformanceTaskService {
                 response.add(temp);
             }           
         }
+        return response;
+    }
+    
+    public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplateList(BaseRequestDTO request)throws Exception{  
+        List<NcTaskPlanTemplateResponseDTO> response = new ArrayList();
+        List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(null, request.getBusinessUnit());
+        for (NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper : ncTaskPlanTemplateUpperList) {
+            NcTaskPlanTemplateResponseDTO temp = new NcTaskPlanTemplateResponseDTO();
+            List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpper.getTemplateUlsn(), ncTaskPlanTemplateUpper.getBusinessUnit());
+            temp.setNcTaskPlanTemplateUpper(ncTaskPlanTemplateUpper);
+            temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
+            response.add(temp);
+        }  
         return response;
     }
 }

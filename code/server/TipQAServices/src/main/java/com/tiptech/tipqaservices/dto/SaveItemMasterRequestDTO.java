@@ -1,4 +1,4 @@
-// LINT_TAG 5CF65327C7609BF16DE4CEE7423C724D981B9AC822DC344545D79FA9C4CC9C1F
+// LINT_TAG AFECB880E8EE429E20E346557750617042CC6543ED48E6B84C771F38265BBE66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,27 +6,25 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 
 /**
  *
  * @author Dhaivat
  */
 public class SaveItemMasterRequestDTO extends BaseDTO{
-    private GItemMaster gItemMaster;
-    private GItemMasterExt gItemMasterExt;
+    private ItemMasterDTO gItemMaster;
     private boolean isUpdating;
     private boolean isCreating;
     private boolean isActivate;
     
 
-    public GItemMaster getgItemMaster() {
+    public ItemMasterDTO getgItemMaster() {
         return gItemMaster;
     }
 
-    public void setgItemMaster(GItemMaster gItemMaster) {
+    public void setgItemMaster(ItemMasterDTO gItemMaster) {
         this.gItemMaster = gItemMaster;
     }
 
@@ -54,14 +52,6 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
         this.isActivate = isActivate;
     }
 
-    public GItemMasterExt getgItemMasterExt() {
-        return gItemMasterExt;
-    }
-
-    public void setgItemMasterExt(GItemMasterExt gItemMasterExt) {
-        this.gItemMasterExt = gItemMasterExt;
-    }
-    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

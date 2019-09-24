@@ -1,4 +1,4 @@
-// LINT_TAG 56362E21306330DC5CCB3830FE803305A339826B33F3F0C1FD5EDDD4770A6017
+// LINT_TAG 1F8B3CE6CDC89788C0275C9D2C452A4A88D80564EC7E4FF41CF3B2F481B54693
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -53,6 +54,46 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         if(targetField != null){
             cr.add(Restrictions.eq(targetField, "T"));
         }
+        List<SrValidStatus> supplierStatusCodes = cr.list();
+        return supplierStatusCodes;
+    }
+    
+    public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, String rStatus, String mrp, String code, String codeDesc, String appliesToSupplier, String appliesToPart, String appliesToCommodity){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrValidStatus.class);
+        if(rStatus != null && "A".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        if(rStatus != null && "I".equals(rStatus)){
+            cr.add(Restrictions.eq("RStatus", "I"));
+        }
+        if(!StringHelper.isNullorEmpty(mrp)) {
+            cr.add(Restrictions.eq("statusCode", mrp));
+        }
+        if(!StringHelper.isNullorEmpty(code)) {
+            if(code.contains("%") || code.contains("_")){
+                cr.add(Restrictions.like("supplierStatus", code));
+            }else{
+                cr.add(Restrictions.eq("supplierStatus", code));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(codeDesc)) {
+            if(codeDesc.contains("%") || codeDesc.contains("_")){
+                cr.add(Restrictions.like("statusDesc", codeDesc));
+            }else{
+                cr.add(Restrictions.eq("statusDesc", codeDesc));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(appliesToSupplier)) {
+            cr.add(Restrictions.eq("appliesToSupplier", appliesToSupplier));
+        }
+        if(!StringHelper.isNullorEmpty(appliesToPart)) {
+            cr.add(Restrictions.eq("appliesToPart", appliesToPart));
+        }
+        if(!StringHelper.isNullorEmpty(appliesToCommodity)) {
+            cr.add(Restrictions.eq("appliesToCommodity", appliesToCommodity));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrValidStatus> supplierStatusCodes = cr.list();
         return supplierStatusCodes;
     }

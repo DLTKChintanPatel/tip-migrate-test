@@ -1,3 +1,4 @@
+// LINT_TAG 54D5B5935EC902341F4D826972D25FD7F7D56449EBDBD11DD03BD138CC8BE7C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +24,7 @@ import org.hibernate.Hibernate;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -120,21 +123,33 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return  cr.list();
     }
 
-    public List<Object[]> executeQuery(String query) {
+    public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(query);
-        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-        return sqlQuery.list();
+        NativeQuery query = session.createNativeQuery(queryStr);
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        return query.list();
     }
 
-    public Long getAggregateValue(String query) {
+    public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(query);
-        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(queryStr);
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
         LOGGER.debug("Attempting to execute query to get aggregate value :" +query);        
-        Object aggregateValue = sqlQuery.uniqueResult();
+        Object aggregateValue = query.uniqueResult();
         
         Long value = ((aggregateValue!=null) ? (((Number)aggregateValue).longValue()):0L);
         return value;

@@ -479,7 +479,7 @@ public class ComplaintHandlingService {
             chRecord.setIsApprovalAttachmentRevised("F");
             chRecord.setChWhoResp(request.getLoginId());
             chRecord.setIsApprovalTextRevised("F");
-            chRecord.setRevision(chRecord.getRevision() + 1);
+            chRecord.setRevision(1);
         }
         chRecord.setWhoModified(request.getLoginId());
         chRecord.setDateModified(now);

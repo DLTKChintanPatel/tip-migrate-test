@@ -1,4 +1,4 @@
-// LINT_TAG 62C9CF910CBAE924FD7AAF81DB215391A250423BFE276568B6BC8CB62529351E
+// LINT_TAG 5971038E5C160F3E3AEB881965E93D0D453101B610D1C45B1001F6D5C1724E9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
+import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1020,6 +1021,22 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getWorkinstructionListForWorkOrder", method = RequestMethod.PUT)
+    public WorkInstructionListResponseDTO getWorkinstructionListForWorkOrder(@RequestBody WorkinstructionListForWorkOrderRequestDTO req) {
+        WorkInstructionListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWorkinstructionListForWorkOrder(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstructionListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
