@@ -45,6 +45,7 @@ BEGIN
 		   VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
 	 END IF;
+	 Insert Into SQL_UPDATE values ('o190923b', '10.0.0.06', SYSDATE, SYSDATE);
     END;
    END LOOP; 
    CLOSE business_unit_cursor; 
