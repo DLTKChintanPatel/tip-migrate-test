@@ -28,7 +28,7 @@
             <column name="WHO_MODIFIED" length="8"/>
         </property>
         <property name="dateModified" type="timestamp">
-            <column name="DATE_MODIFIED" length="8"/>
+            <column name="DATE_MODIFIED" length="7"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
