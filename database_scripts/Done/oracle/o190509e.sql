@@ -40,8 +40,29 @@ alter table G_OPERATION add PLAN_REVISION number(10,0);
 alter table G_ROUTE_OPERATION_STEPS add PLAN_NUMBER number(10,0);
 alter table G_ROUTE_OPERATION_STEPS add PLAN_REVISION number(10,0);
 
-alter table G_ITEM_MASTER_EXT add PLANNING_APPROVAL_TYPE varchar2(50 char);
-alter table G_ITEM_MASTER_EXT add MANUFACTURING_PLAN_REQUIRED varchar2(1 char);
+DECLARE
+  v_column_exists number := 0;  
+BEGIN
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'PLANNING_APPROVAL_TYPE'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD PLANNING_APPROVAL_TYPE VARCHAR2(50 CHAR)';
+  end if;
+  
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'MANUFACTURING_PLAN_REQUIRED'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD MANUFACTURING_PLAN_REQUIRED VARCHAR2(1 CHAR)';
+  end if;
+
+end;
+/
 
 ALTER TABLE G_OPERATION_EXT DROP CONSTRAINT G_OPERATION_EXT_PK;
 drop index G_OPERATION_TO_SN_DEFECT001;

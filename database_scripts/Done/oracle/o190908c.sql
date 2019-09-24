@@ -9,7 +9,21 @@
  New Fields: SEND_BUYER_MAT_OVER_CONS_NOTIF, MATL_OVER_CONS_NOTIF_TEMPLATE
 */
 
-alter table G_ITEM_MASTER_EXT add SEND_BUYER_MAT_OVER_CONS_NOTIF varchar2(1 char);
+DECLARE
+  v_column_exists number := 0;  
+BEGIN
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'SEND_BUYER_MAT_OVER_CONS_NOTIF'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD SEND_BUYER_MAT_OVER_CONS_NOTIF VARCHAR2(1 CHAR)';
+  end if;
+
+end;
+/
+
 update G_ITEM_MASTER_EXT set SEND_BUYER_MAT_OVER_CONS_NOTIF = 'F' where SEND_BUYER_MAT_OVER_CONS_NOTIF is null;
 
 alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char);

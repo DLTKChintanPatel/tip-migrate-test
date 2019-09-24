@@ -14,7 +14,20 @@ ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE varchar2(1 char);
 
 UPDATE TCM_ALLOC_STAT SET TRANSACTION_TYPE = 'P' WHERE TRANSACTION_TYPE IS NULL;
 
-ALTER TABLE G_ITEM_MASTER_EXT ADD TCM_OVER_CONSUMPTION_VLD varchar2(1 char);
+DECLARE
+  v_column_exists number := 0;  
+BEGIN
+  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'TCM_OVER_CONSUMPTION_VLD'
+      and upper(table_name) = 'G_ITEM_MASTER_EXT';
+  
+  if (v_column_exists = 0) then
+      execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD TCM_OVER_CONSUMPTION_VLD VARCHAR2(1 CHAR)';
+  end if;
+
+end;
+/
 
 UPDATE G_ITEM_MASTER_EXT SET TCM_OVER_CONSUMPTION_VLD = 'N' WHERE TCM_OVER_CONSUMPTION_VLD IS NULL;
 
