@@ -1,4 +1,4 @@
-// LINT_TAG FD47701F42AD0AA9783354B58F84C62BEAC7428EEB2BE466C8DFA2C8DA8B455B
+// LINT_TAG B81498DE6D4235A4A7253A61F3EE6AD5BFB4855B19CDE19EDEFC29803724E2FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,5 +182,15 @@ public class StgItemMasterDAO {
             itemMaster.setRStatus("A");
         }
         return itemMaster;
+    }
+    
+    public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (List<GItemMaster>)  cr.list();
     }
 }

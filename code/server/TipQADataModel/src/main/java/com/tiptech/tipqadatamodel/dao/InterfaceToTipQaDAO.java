@@ -1,4 +1,4 @@
-// LINT_TAG 5DF1ED3BEFF99C219CCAD4E26356F9D445C150E5CB3E5146B729FB0D667A6F1D
+// LINT_TAG 5BD4BFFC9C47F577E80FB0BCAA20CD0124559D5ED6DE925163A02C4AFC69D244
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3681,7 +3681,7 @@ public class InterfaceToTipQaDAO {
             } else {
                 riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
             }
-            List<GItemMaster> itemMasterList = itemDAO.getItemMasterListFromAllCBUByPn(businessUnits, stgReceiver.getPartNumber());
+            List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits, stgReceiver.getPartNumber());
             int itemMasterListSize = itemMasterList.size();
             if (Objects.isNull(stgReceiver.getPartNumber()) && itemMasterListSize > 0 ) {
                 riRecord.setPartNumber(itemMasterList.get(0).getPartNumber());
@@ -3772,6 +3772,8 @@ public class InterfaceToTipQaDAO {
                 receivingDAO.saveRiRecord(session, riRecord);
             } catch (Exception e){
                 saveResult = false;
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
             } finally {
                 session.close();
             }
