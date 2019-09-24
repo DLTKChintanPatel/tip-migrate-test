@@ -132,7 +132,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                     $log.info('Received: ', data);
                     let message = data.message;
 
-                    if (message.indexOf("exception") >= 0) {
+                    if (message && message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                         angular.element('#warningMess').modal('show');
                     } else {
