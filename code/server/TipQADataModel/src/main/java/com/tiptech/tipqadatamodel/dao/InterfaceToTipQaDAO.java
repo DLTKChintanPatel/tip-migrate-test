@@ -1,4 +1,4 @@
-// LINT_TAG 45B24F3E90ACF2BF0869D831BE486DF9463EFFB5B4CAFF771DE7E47701DEBB9D
+// LINT_TAG A1F370E2AAE5ABC22777639BCB67183057206F99B2BC4EFDE6C9380BA4F7E4B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,8 +183,6 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private WorkOrderDAO workOrderDAO;
 
-    @Autowired
-    private ProjectDAO projectDAO;
     
     @Autowired
     private RepairOrderDAO repairOrderDAO;
@@ -1371,7 +1369,7 @@ public class InterfaceToTipQaDAO {
                     try {
                         if(!projectList.contains(stgProject.getProject())) {
                             projectList.add(stgProject.getProject());
-                            saveResult= projectDAO.saveOrUpdateWithoutTransaction(project);
+                            saveResult= stgProjectDAO.saveOrUpdateProject(project);
                         }
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
@@ -1409,7 +1407,7 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = false;
                         try {
-                            saveResult = projectDAO.saveOrUpdateWithoutTransaction(projectTask);
+                            saveResult = stgProjectDAO.saveOrUpdateProject(projectTask);
                        } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
