@@ -1,4 +1,4 @@
-// LINT_TAG 193C7B1582C3035E0CD9898010D9E526A66A009DF7C4585C7945BA792BCDE3AA
+// LINT_TAG B725442086A0FBEAF4A44E77C4CC2342D274BEB6D00D325C4CC4718E18D896AA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -78,7 +78,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             params.skippable = "F";
         }
         let self = this;
+        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).then( data => {
+            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
@@ -126,7 +128,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
@@ -168,6 +172,8 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         });
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName);
         gridConfig.onToolbarPreparing = (e) => {
