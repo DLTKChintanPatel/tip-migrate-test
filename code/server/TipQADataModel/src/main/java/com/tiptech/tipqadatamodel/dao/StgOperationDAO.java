@@ -1,4 +1,4 @@
-// LINT_TAG 9CDFF65EEE21D83969DFDED420E2C90B64F060BE9283DFC048198AD18623F4B8
+// LINT_TAG DB44B56A60D84EFB803F458F9C69D6C41EE6E3628B84DF4C00FBC1A808C4773E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,9 +81,8 @@ public class StgOperationDAO {
     public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             validateOperation(stgOperation, logId, agentInfo);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
@@ -109,7 +108,6 @@ public class StgOperationDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG A1F370E2AAE5ABC22777639BCB67183057206F99B2BC4EFDE6C9380BA4F7E4B7
+// LINT_TAG FE8FEEB7D9329BC815E2C28179F37FD03C89F8DB26DE5C6C75FE273EB995FC21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1664,10 +1664,13 @@ public class InterfaceToTipQaDAO {
                         workOrder.setRouteType("S");
                         workOrder.setRouteReleased("T");
                         workOrder.setTemplateRouteNumberUsed(1L);
+                        workOrder.setAdddate(dateUtils.getDate());
                     } 
 
                     applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
                             new HashMap<>(), null);
+                    workOrder.setJobdate(stgWorkOrder.getJobDate());
+                    workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
                     
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
@@ -1681,7 +1684,7 @@ public class InterfaceToTipQaDAO {
                         warehouse.setAutoCompleteReceiver("F");
                         warehouse.setCostpointLeftpadRisn("F");
                         
-                        warehouseDAO.saveOrUpdateWithoutTransaction(warehouse);
+                        warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
                     }
                     
                     try {
@@ -1903,7 +1906,7 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
                         
                         try {
-                            workOrderDAO.saveOrUpdateWithoutTransaction(gWorkOrder);
+                            workOrderDAO.saveGWorkOrders(gWorkOrder);
                             saveResult = true;
                         } catch (Exception e) {
                             saveResult = false;
@@ -2049,7 +2052,7 @@ public class InterfaceToTipQaDAO {
                     copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
                     snBomUpper.setRStatus("P");
                     try {
-                        response = itemDAO.saveOrUpdate(snBomUpper);
+                        response = itemDAO.updateOrSaveObject(snBomUpper);
                         int numberOfAddedLower = 0;
                         SnBomLower snBomLower = null;
 
@@ -2124,7 +2127,7 @@ public class InterfaceToTipQaDAO {
                                 copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
 
                                 try {
-                                    lowerBomResponse = itemDAO.saveOrUpdate(snBomLower);
+                                    lowerBomResponse = itemDAO.updateOrSaveObject(snBomLower);  /// nned to change
                                 } catch (Exception ex) {
                                     lowerBomErrorMessage = ex.getMessage();
                                     lowerBomResponse = false;
@@ -2154,7 +2157,7 @@ public class InterfaceToTipQaDAO {
                                 int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
                                 for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
                                     snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
-                                    itemDAO.saveOrUpdate(snBomLower);
+                                    itemDAO.updateOrSaveObject(snBomLower);  // need to change
                                 }
 
                             }
@@ -3343,7 +3346,7 @@ public class InterfaceToTipQaDAO {
                     }
                     boolean isSuccess = true;
                     try {
-                        gWorkOrderDAO.updateWorkOrder(gWorkOrder, logId, agentInfo, logs);
+                        gWorkOrderDAO.updaetGWorkOrder(gWorkOrder, logId, agentInfo, logs);
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                         isSuccess = false;

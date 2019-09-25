@@ -1,4 +1,4 @@
-// LINT_TAG 1F191BD4C80610C1C27106545B832040BB58634C961FAAEFBF9733D7DD797E37
+// LINT_TAG F3756D8C4190C97EB63D5F94FDEE06D8DF0E845F6899AA8F6221A92756DF0D18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,12 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -36,6 +41,9 @@ public class StgWorkOrderOperationStepsDAO {
 
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public Boolean saveWorkOrderOperationSteps(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
@@ -43,6 +51,7 @@ public class StgWorkOrderOperationStepsDAO {
         
         Session session = sessionFactory.openSession();
         try {
+           validateWoOperationStep(stgWorkOrderOperationSteps, logId, agentInfo, logs);
             if (stgWorkOrderOperationSteps.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -56,7 +65,7 @@ public class StgWorkOrderOperationStepsDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId(), logs);
+                        "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId(), logs);
             }
             response = true;
         } 
@@ -67,7 +76,6 @@ public class StgWorkOrderOperationStepsDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -120,5 +128,30 @@ public class StgWorkOrderOperationStepsDAO {
         
         List<StgWorkOrderOperationSteps> response = (List<StgWorkOrderOperationSteps>) cr.list();
         return response;
+    }
+
+    private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
+            throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        stgWorkOrderOperationSteps.setBusinessUnit(stgWorkOrderOperationSteps.validate("BUSINESS_UNIT", stgWorkOrderOperationSteps.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setrStatus(stgWorkOrderOperationSteps.validate("R_STATUS", stgWorkOrderOperationSteps.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setTransType(stgWorkOrderOperationSteps.validate("TRANS_TYPE", stgWorkOrderOperationSteps.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setStepOrderDesc(stgWorkOrderOperationSteps.validate("STEP_ORDER_DESC", stgWorkOrderOperationSteps.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOperationCode(stgWorkOrderOperationSteps.validate("OPERATION_CODE", stgWorkOrderOperationSteps.getOperationCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setWorkCenter(stgWorkOrderOperationSteps.validate("WORK_CENTER", stgWorkOrderOperationSteps.getWorkCenter(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOperationStatus(stgWorkOrderOperationSteps.validate("OPERATION_STATUS", stgWorkOrderOperationSteps.getOperationStatus(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setDeptCode(stgWorkOrderOperationSteps.validate("DEPT_CODE", stgWorkOrderOperationSteps.getDeptCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setReworkType(stgWorkOrderOperationSteps.validate("REWORK_TYPE", stgWorkOrderOperationSteps.getReworkType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setProcessCode(stgWorkOrderOperationSteps.validate("PROCESS_CODE", stgWorkOrderOperationSteps.getProcessCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setToolNum(stgWorkOrderOperationSteps.validate("TOOL_NUM", stgWorkOrderOperationSteps.getToolNum(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setPriorityOverrideType(stgWorkOrderOperationSteps.validate("PRIORITY_OVERRIDE_TYPE", stgWorkOrderOperationSteps.getPriorityOverrideType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setSkillLevel(stgWorkOrderOperationSteps.validate("SKILL_LEVEL", stgWorkOrderOperationSteps.getSkillLevel(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setLaunchExternalType(stgWorkOrderOperationSteps.validate("LAUNCH_EXTERNAL_TYPE", stgWorkOrderOperationSteps.getLaunchExternalType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.validate("OPERATION_REMARKS", stgWorkOrderOperationSteps.getOperationRemarks(), 255, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setAltOperation(stgWorkOrderOperationSteps.validate("ALT_OPERATION", stgWorkOrderOperationSteps.getAltOperation(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOperationDesc(stgWorkOrderOperationSteps.validate("OPERATION_DESC", stgWorkOrderOperationSteps.getOperationDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOpControlInspection(stgWorkOrderOperationSteps.validate("OP_CONTROL_INSPECTION", stgWorkOrderOperationSteps.getOpControlInspection(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOpControlManufacturing(stgWorkOrderOperationSteps.validate("OP_CONTROL_MANUFACTURING", stgWorkOrderOperationSteps.getOpControlManufacturing(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderOperationSteps.setOpControlOsp(stgWorkOrderOperationSteps.validate("OP_CONTROL_OSP", stgWorkOrderOperationSteps.getOpControlOsp(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 }

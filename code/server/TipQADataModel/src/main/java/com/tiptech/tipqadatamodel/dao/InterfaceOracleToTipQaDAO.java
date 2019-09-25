@@ -1,4 +1,4 @@
-// LINT_TAG C1DD28BDEDF5E509981E310901111BA26A1D6765EA18F8A3F81A55CA9DA1745F
+// LINT_TAG E7F3F99463BF73890412672DA384CA138F1A57C7A3E6468B883FAF6E78065627
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -765,10 +765,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!agentOptions.organizationID.isEmpty()) {
                 projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
             }
+            projectSql.append(" ORDER BY PROJECT DESC");
             
-            StringBuilder contractSql = new StringBuilder(1024);
-            contractSql.append("select CONTRACT from G_CONTRACT ");
-            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
+//            StringBuilder contractSql = new StringBuilder(1024);
+//            contractSql.append("select CONTRACT from G_CONTRACT ");
+//            contractSql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
 
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -788,7 +789,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
-                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
+//                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
                     
                     if (!isNull(subAgentWorkOrder)) {
                         query.setParameter("subAgentWorkOrder", subAgentWorkOrder);
@@ -820,17 +821,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
                             
-                            project = (String) projectQuery.getSingleResult();
-                            
+                            List<String> projectQueryResult =  projectQuery.list();
+                            if(projectQueryResult.size() == 0) {
+                               project = null;
+                            } else {
+                               project = (String) projectQueryResult.get(0);
+                            }
                         } else {
                             project = null;
                         }
                         
                         if (project != null) {
-                            contractQuery.setParameter("project", project);
-                            contractQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
-                            
-                            contract = (String) contractQuery.getSingleResult();
+                            contract = stgWorkOrderDAO.getContractFromGontract(project, agentInfo.getBusinessUnit());
                         } else {
                             contract = null;
                         }
@@ -1057,7 +1059,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM");
 
             Date lastRan = hostDateObj.getDateModified();
 
