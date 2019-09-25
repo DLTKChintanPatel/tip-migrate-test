@@ -1,4 +1,4 @@
-// LINT_TAG 3DF857FF1BF0692E276BABBC348D599A13A5F1A03EE63ACBB398B41665D8B4A4
+// LINT_TAG 5AA44CC777728E115B48AF8F6B59D31EB0052E55506E8E657FE7DE0D6ECA049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -97,14 +98,14 @@ public class StgRepairOrderDAO {
 
     public Boolean saveRepairOrder(StgRepairOrder repairOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        //Transaction tx = null;
+        Transaction tx = null;
         
         Session session = sessionFactory.openSession();
         try {
             validateRepairOrder(repairOrder, logId, agentInfo, logs);
             if (repairOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(repairOrder);
@@ -113,8 +114,7 @@ public class StgRepairOrderDAO {
                     session.update(repairOrder);
                 }
 
-//                tx.commit();
-                session.close();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved repairOrder: " + repairOrder.getRepairNumber(), logs);
             }
@@ -124,11 +124,12 @@ public class StgRepairOrderDAO {
             repairOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved repairOrder: " + repairOrder.getRepairNumber() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-            session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
+        } finally {
+            session.close();
         }
         
         return response;
