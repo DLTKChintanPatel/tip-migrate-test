@@ -1,4 +1,4 @@
-// LINT_TAG 9DEF2DB20306B6F6E54486D8E0D68C201B69FD20EA3A4F1673777A4F0D9BA64B
+// LINT_TAG FEB23EDE654A7E74670AAAA79664479D064D9408221A7F88D6998C9CABE1C569
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3438,23 +3438,33 @@ public class InterfaceToTipQaDAO {
 
     private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
+        
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
             for (StgReceiver stgReceiver : stgReceivers) {
                 agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver record: Receiver Num : "
                         + stgReceiver.getReceiverNum()+ "Transaction Type : " + stgReceiver.getTransactionType() , logs);
-
-                if ("CORRECT".equals(stgReceiver.getTransactionType())) {
-                    processTransactionTypeCorrect(stgReceiver, businessUnit, logId, logs);
-                } else if ("TRANSFER".equals(stgReceiver.getTransactionType())) {
-                    processTransactionTypeTransfer(stgReceiver, businessUnit, logId, logs);
-                } else if ("RECEIVE".equals(stgReceiver.getTransactionType())) {
-                    Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
-                    if (response) {
-                        updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
-                        processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver);
+                Boolean saveResult = true;
+                String errorMessage = null;
+                try{
+                    if ("CORRECT".equals(stgReceiver.getTransactionType())) {
+                        processTransactionTypeCorrect(stgReceiver, businessUnit, logId, logs);
+                    } else if ("TRANSFER".equals(stgReceiver.getTransactionType())) {
+                        processTransactionTypeTransfer(stgReceiver, businessUnit, logId, logs);
+                    } else if ("RECEIVE".equals(stgReceiver.getTransactionType())) {
+                        Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
+                        if (response) {
+                            updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
+                            processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver);
+                        }
                     }
+                }catch(Exception e){
+                    saveResult = false;
+                    errorMessage = e.getMessage();
                 }
+                stgReceiver.setrStatus(saveResult ? "C" : "E");
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
+                stgReceiverDAO.saveReceiver(stgReceiver,false,logId,agentInfo, logs);          
             }
         } finally {
             agentLog.pushAgentLog(logs, true);

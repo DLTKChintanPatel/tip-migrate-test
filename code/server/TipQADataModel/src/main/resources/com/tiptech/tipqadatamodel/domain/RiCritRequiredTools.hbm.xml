@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiCritRequiredTools" optimistic-lock="version" table="RI_CRIT_REQ_TOOLS">
     <comment>Specific criteria tool.</comment>
    <id name="riCritReqToolsPk" type="long">
-      <column name="RI_CRIT_REQ_TOOLS_Pk" precision="10" scale="0"/>
+      <column name="RI_CRIT_REQ_TOOLS_PK" precision="10" scale="0"/>
       <generator class="native">
           <param name="sequence">RI_CRIT_REQ_TOOLS_SEQ</param>
         </generator>
