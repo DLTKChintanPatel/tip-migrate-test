@@ -1,4 +1,4 @@
-// LINT_TAG F9E3E359383FE6E016B9BF1DA14C33DB6C20CE520E70CD4DEB95E1194292CBEB
+// LINT_TAG A2EA89B9AEB72576BAAFE068B3CE86ECDAA0F926A7750FED806374011A21444E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
@@ -328,11 +329,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getPreviousApprovedManufacturingPlan(long planNumber, long planRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TOP 1 * FROM G_MANUFACTURING_PLAN");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("SELECT * FROM G_MANUFACTURING_PLAN");
+        } else {
+            sql.append("SELECT TOP 1 * FROM G_MANUFACTURING_PLAN");
+        }
+        
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION < :planRevision");
         sql.append("        AND BUSINESS_UNIT = :businessUnit");
         sql.append("        AND PLAN_APPROVAL_STATUS = 'APPROVED'");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("    AND rownum = 1");
+        }
         sql.append("        ORDER BY PLAN_REVISION DESC");
         
         Session session = sessionFactory.getCurrentSession();
