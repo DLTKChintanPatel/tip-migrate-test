@@ -1,4 +1,4 @@
-// LINT_TAG 1A10093B4210E60C62434E0C6BC0690B467D06A93A8D1FBBA688C2E60E8A6A16
+// LINT_TAG BB64A1EE2EA133BE8E108DAB54A52DAFB441C692100E3ADEED5FA4492DC360A5
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -224,6 +224,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
                         if (data.message) {
                             this.showWarningMessage(data.message);
+                            this.loadGAApprovalsGrid();
                         } else {
                             this.refreshParentData();
                         }
