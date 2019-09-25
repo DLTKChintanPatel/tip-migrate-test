@@ -1,4 +1,4 @@
-// LINT_TAG 6E10642A2E274FEAC276E397AC715489EEBC624F19F79240AF0A3CB0A56A11EA
+// LINT_TAG 406AD30A93BFC9E251228E339AF1A2AD8AE3F3D3B45BB958E4AE76CBDC8A8A27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +70,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import java.util.Arrays;
@@ -3765,8 +3766,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                                     OracleToQAOptions agentOptions, long logId) throws Exception {
         Boolean response = false;
         Date lastRan = null;
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
+        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
+        if(!isNull(startDate)){
+            if(isNull(lastRan)){
+                lastRan = startDate;
+            }else if(startDate.compareTo(lastRan)>0){
+                lastRan = startDate;
+            }
+        }
         StringBuilder sql = new StringBuilder(1024);
         String mainViewName = "TIPQA_LOCATION_CODE_V";
         sql.append("select * from TIPQA_LOCATION_CODE_V ");
@@ -3847,6 +3857,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                             OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder) throws Exception {
         Boolean response = false;
         Date lastRan = null;
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
+        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
         String tableName = null;
         String viewName = null;
         int salesOrderIndex = 0;
@@ -3862,6 +3874,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String mainViewName = viewName;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
+        if(!isNull(startDate)){
+            if(isNull(lastRan)){
+                lastRan = startDate;
+            }else if(startDate.compareTo(lastRan)>0){
+                lastRan = startDate;
+            }
+        }
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from ");
