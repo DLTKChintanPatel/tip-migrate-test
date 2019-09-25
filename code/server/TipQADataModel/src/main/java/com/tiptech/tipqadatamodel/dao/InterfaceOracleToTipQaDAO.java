@@ -1,4 +1,4 @@
-// LINT_TAG 406AD30A93BFC9E251228E339AF1A2AD8AE3F3D3B45BB958E4AE76CBDC8A8A27
+// LINT_TAG DFC229284046B2BCB6810B644941C6BB53D5E061183F6457499660B5F8054317
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1961,8 +1961,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 try {
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "ASL agent Error: " + mainViewName + " not found");
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                     return false;
                 }
                 String childViewName = "TIPQA_CATEGORIES_V";
@@ -1996,8 +1995,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             String partNumber = (String) aslQueryResult[13];
 
                             if (!childViewPresent) {
-                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                    "ASL agent Error: " + childViewName + " not found");
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "ASL agent Error: " + childViewName + " not found", logs);
                                 continue;
                             }
 
@@ -2131,8 +2129,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "ASLStatus agent Error: " + mainViewName + " not found");
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                     return false;
                 }
                 NativeQuery query = session.createNativeQuery(sql.toString());
