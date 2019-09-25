@@ -1,4 +1,4 @@
-// LINT_TAG 13408D708C311EB69087376C03D7E8C3CC249DAF762D5B2E7EC2BD75B8849F96
+// LINT_TAG 34BB6A981A08235AB3B0913015AFCE0A7E4EC85CB1AE32DE429C127674B79DED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -23,8 +23,11 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgSerialNumDAO")
+@Transactional
 public class StgSerialNumDAO {
     final static Logger logger = LogManager.getLogger(StgSerialNum.class);
     @Autowired
@@ -39,13 +42,13 @@ public class StgSerialNumDAO {
     public Boolean saveSerialNum(StgSerialNum serialNum, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws IOException, SQLException {
         Boolean response = false;
-        //Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validateSerialNum(serialNum,logId,agentInfo,logs);
             if (serialNum.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-          //      tx = session.beginTransaction();
-            //    tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(serialNum);
@@ -53,7 +56,7 @@ public class StgSerialNumDAO {
                     session.update(serialNum);
                 }
 
-              //  tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Serial Num: Receiver Num " + serialNum.getReceiverNum(),logs);
             }
@@ -62,10 +65,10 @@ public class StgSerialNumDAO {
             serialNum.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Serial Num: Receiver Num " + serialNum.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             throw e;
         } finally {
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG 9F418635828498B5B6D427FCBD93118D421276F489BB330F48E2CCED5DDB22AC
+// LINT_TAG C64EF2F6FDAC3970C7E09CD2F37B369CB3E313DCF822380C3CFD81B1B8657176
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -885,12 +885,7 @@ public class CustomElementDAO extends BaseDAO {
                     "   AND A.REVISION = B.REVISION "+
                     "   AND A.R_STATUS = 'A' ");
         if(isFromDataSegmentQuery){
-                     sql.append(" WHERE A.G_UI_ELEMENTS_PK Not IN(\n" +
-                    "SELECT G_UI_ELEMENTS_PK\n" +
-                    "FROM t_gdots_sql.dbo.G_UI_ELEMENTS\n" +
-                    "WHERE ELEMENT_TYPE = 'customDataCalculation' AND APPLIES_TO_OPERATION = 'F'\n" +
-                    "\n" +
-                    ")\n");
+            sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());

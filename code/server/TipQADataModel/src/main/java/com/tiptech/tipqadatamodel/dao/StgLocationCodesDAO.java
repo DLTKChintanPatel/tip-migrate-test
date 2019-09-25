@@ -1,4 +1,4 @@
-// LINT_TAG A76923E0DBAEE856962DD2CEF4054BE904C0E3DEB062F56E6DAF599F53D8D091
+// LINT_TAG B5203A948C6A7A59C1BF800B5F214CB2B4B87F6E33572BA87A6D9A3590F66DB9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -70,22 +70,57 @@ public class StgLocationCodesDAO {
         return  response;
     }
 
-    List<StgLocationCodes> getLocationCodes(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgLocationCodes.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgLocationCodes> response =(List<StgLocationCodes>) cr.list();
+    List<StgLocationCodes> getLocationCodes(String businessUnit) throws Exception{
+        Transaction tx = null;
+        Session session = null;
+        List<StgLocationCodes> response;
+        try{
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(StgLocationCodes.class);
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("rStatus", "A"));
+            String transType[] = {"A", "U", "D"};
+            cr.add(Restrictions.in("transType", transType));
+            response =(List<StgLocationCodes>) cr.list();
+            tx.commit();
+        }catch(Exception e){
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }finally{
+            if(session != null){
+                session.close();
+            } 
+        }
         return  response;
     }
 
-    StgLocationCodes getLocationById(long locationId) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgLocationCodes.class);
-        cr.add(Restrictions.eq("locationId",locationId));
-        return  (StgLocationCodes) cr.uniqueResult();
+    StgLocationCodes getLocationById(long locationId) throws Exception {
+        Transaction tx = null;
+        Session session = null;
+        StgLocationCodes stgLocationCode;
+        try{
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(StgLocationCodes.class);
+            cr.add(Restrictions.eq("locationId",locationId));
+            stgLocationCode =  (StgLocationCodes) cr.uniqueResult();
+            tx.commit(); 
+        }catch(Exception e){
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }finally{
+            if(session!=null){
+               session.close(); 
+            }
+        }
+        return stgLocationCode;
     }
 
     private void validateLocationCode(StgLocationCodes locationCodes, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {

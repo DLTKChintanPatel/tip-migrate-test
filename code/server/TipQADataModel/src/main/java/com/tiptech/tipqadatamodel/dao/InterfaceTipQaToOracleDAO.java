@@ -1,4 +1,4 @@
-// LINT_TAG 92348603A2B9C104B97A535EEC9A0F917D0AC88ADA3334A78BC89E105F40765B
+// LINT_TAG ED18D10296B92EC372F7366AA98D2883AA92FEF151A90A92B9DEA5E666B693D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -356,32 +356,27 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     boolean isItemMasterViewPresent = isViewPresent(sessionFactoryORA, itemMasterViewName, agentInfo);
                     boolean isDefinationViewPresent = isViewPresent(sessionFactoryORA, definationViewName, agentInfo);
                     if (!isAslStatusViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "ASL agent Error: " + aslStatusViewName + " not found");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + aslStatusViewName + " not found", logs);
                         return false;
                     }
 
                     if (!isVendorSiteViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "ASL agent Error: " + vendorSiteViewName + " not found");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + vendorSiteViewName + " not found", logs);
                         return false;
                     }
 
                     if (!isCategoryViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "ASL agent Error: " + categoryViewName + " not found");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + categoryViewName + " not found", logs);
                         return false;
                     }
 
                     if (!isItemMasterViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "ASL agent Error: " + itemMasterViewName + " not found");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + itemMasterViewName + " not found", logs);
                         return false;
                     }
 
                     if (!isDefinationViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "ASL agent Error: " + definationViewName + " not found");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + definationViewName + " not found", logs);
                         return false;
                     }
                     
@@ -866,7 +861,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             "Error in ASL Out Agent: " + e.getMessage(), logs);
                 } finally {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Out", logs);
-                    agentLog.pushAgentLog(logs, true);
                     session.close();
                 }
 

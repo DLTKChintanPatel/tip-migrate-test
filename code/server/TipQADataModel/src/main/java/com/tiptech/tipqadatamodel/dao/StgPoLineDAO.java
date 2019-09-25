@@ -1,4 +1,4 @@
-// LINT_TAG 974EB95A768B6433E9EAF0DC828B86867BA158775604D6B4BB5293839E91FA17
+// LINT_TAG F28B7E67B63382781CB309AF2E7CD9B37757B3254B746B20C29D67D498D8BABE
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -27,8 +27,10 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgPoLineDAO")
+@Transactional
 public class StgPoLineDAO {
     final static Logger logger = LogManager.getLogger(StgPoLineItem.class);
     @Autowired
@@ -81,7 +83,7 @@ public class StgPoLineDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
+            
             throw e;
 
         } finally {
@@ -237,8 +239,14 @@ public class StgPoLineDAO {
         return response;
     }
 
+   
     RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode ) {
-        Session session = sessionFactory.getCurrentSession();
+        Session session = null;
+        Transaction tx = null;
+        try {
+        session = sessionFactory.openSession();
+        tx = session.beginTransaction();
+        tx.setTimeout(1000);
         Criteria cr  = session.createCriteria(RiPoLineItemClause.class);
         cr.add(Restrictions.eq("businessUnit",businessUnit));
         cr.add(Restrictions.eq("clauseCode",clauseCode));
@@ -254,7 +262,21 @@ public class StgPoLineDAO {
             riPoLineItemClause.setPoNumber(poNumber);
             riPoLineItemClause.setPoLine(poLine);
         }
+        tx.commit();
+        
         return riPoLineItemClause;
+        } catch (Exception e) {
+            if (tx!=null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+            
+        }
+        
     }
 
 

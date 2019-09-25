@@ -1,4 +1,4 @@
-// LINT_TAG 8CD50130B4A573DA0101D6D3CCF4FCFF00399D38048DC153D0AFF8F61669DA60
+// LINT_TAG F3A0BD41B690F886396EC96E9E3E6570BCA9E4956767C31CE6C7F6FEA85C1CC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,21 +21,26 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
  * @author mob
  */
 @Repository(value = "StgBomDAO")
+@Transactional
 public class StgBomDAO {
     
     final static Logger logger = LogManager.getLogger(StgBomDAO.class);
@@ -61,21 +66,19 @@ public class StgBomDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomUpper> response = (List<StgBomUpper>) cr.list();
-//        session.close();
         return response;
     }
 
     public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
 
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.getCurrentSession();
             validateBomUpper(bomUpper, logId, agentInfo, logs);
             if (bomUpper.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(bomUpper);
@@ -85,20 +88,19 @@ public class StgBomDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
 
-//                tx.commit();
+                tx.commit();
             }
             response = true;
         } catch (Exception e) {
             bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
-//            session.close();
+            session.close();
         }
 
         return response;
@@ -120,7 +122,7 @@ public class StgBomDAO {
 
     public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
 
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgBomLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("bomUpperId", bomUpperId));
@@ -128,31 +130,36 @@ public class StgBomDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomLower> response = (List<StgBomLower>) cr.list();
-        session.close();
         return response;
     }
 
     public Boolean saveBomLower(StgBomLower bomLower, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-
-
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateBomLower(bomLower, logId, agentInfo, logs);
             if (bomLower.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-
+                tx = session.beginTransaction();
                 if (isNewRecord) {
                     session.save(bomLower);
                 }
                 else{
                     session.update(bomLower);
                 }
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
             }
+            tx.commit();
             response = true;
         }
         catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             bomLower.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage(), logs);
@@ -194,15 +201,19 @@ public class StgBomDAO {
         bomLower.setSoftwareType(bomLower.validate("SOFTWARE_TYPE", bomLower.getSoftwareType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         bomLower.setPhantomNextAssembly(bomLower.validate("PHANTOM_NEXT_ASSEMBLY", bomLower.getPhantomNextAssembly(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         bomLower.setEcpNumber(bomLower.validate("ECP_NUMBER", bomLower.getEcpNumber(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        if(bomLower.getLlQuantity() != null) {
+            bomLower.setLlQuantity(bomLower.getLlQuantity().setScale(4, RoundingMode.HALF_UP));
+        }
     }
 
-    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo) {
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
         stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[3]));
         stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
-        stgBomUpper.setHostOrganization(queryResult[5].toString());
+        String orgId = queryResult[5].toString();
+        stgBomUpper.setHostOrganization(orgMap.get(orgId));
         stgBomUpper.setAlternate((String) queryResult[7]);
         stgBomUpper.setUlPartNumber((String) queryResult[8]);
         String ulPartRev = (String) queryResult[10];
@@ -319,7 +330,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
-        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[16]);
+        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[18]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
@@ -369,14 +380,20 @@ public class StgBomDAO {
         return snBomLower;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
+    public Boolean saveOrUpdate(Object object){
         Boolean isSuccess = false;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(object);
+            tx.commit();
             isSuccess = true;
         } catch (Exception e) {
-
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();

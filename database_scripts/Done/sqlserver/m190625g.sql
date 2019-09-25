@@ -9,4 +9,27 @@
  New Fields: ENABLE_LOWER_TRACE_CONF_EMAIL
 */
 
-ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190625g'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

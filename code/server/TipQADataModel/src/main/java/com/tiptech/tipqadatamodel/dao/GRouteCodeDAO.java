@@ -1,4 +1,4 @@
-// LINT_TAG 6AD8BDAC205A80C19CF8E84FD35A4CB07DAE972C6FDE20DBC2E2F42671BCD1F
+// LINT_TAG B37E94A79FF82738F66FB57DC1459D74D20A40BE9FF5C044B9DDCB45A2E33487
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -866,11 +867,19 @@ public class GRouteCodeDAO extends BaseDAO{
     
     public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("SELECT * FROM G_ROUTE_CODE");
+        } else {
+            sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
+        }
+        
         sql.append("        WHERE ROUTE_CODE = :routeCode");
         sql.append("        AND ROUTE_NUMBER = :routeNumber");
         sql.append("        AND ROUTING_SEQUENCE_ID = :routingSequenceNum");
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("    AND rownum = 1");
+        }
         sql.append("        ORDER BY ROUTE_REV DESC");
         
         Session session = sessionFactory.getCurrentSession();

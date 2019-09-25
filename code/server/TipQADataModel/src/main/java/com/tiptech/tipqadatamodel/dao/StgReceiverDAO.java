@@ -1,4 +1,4 @@
-// LINT_TAG 7C760972AEE95B5E893058D81BF4E677109FB4A0DEF2D1CCC3A3DCF4A5E56FB7
+// LINT_TAG BDDE855932AAB31DDCA77A2C7AE0C46AF85A9D9309D37C6F8B818CE63B23743C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -24,8 +24,10 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgReceiverDAO")
+@Transactional
 public class StgReceiverDAO {
     final static Logger logger = LogManager.getLogger(StgReceiver.class);
     @Autowired

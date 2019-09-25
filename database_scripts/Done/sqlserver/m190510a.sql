@@ -10,8 +10,46 @@
 */
 
 
-alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);
-alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN numeric(10, 0);
-UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0;
-alter table SN_CUSTOM_DATA alter column SN_TRANS_HIST_SNSN numeric(10, 0) not null;
-drop index SN_CUSTOM_DATA.SN_CUSTOM_DATA001;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190510a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);
+    alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN numeric(10, 0);
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190510a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0;
+    alter table SN_CUSTOM_DATA alter column SN_TRANS_HIST_SNSN numeric(10, 0) not null;
+    drop index SN_CUSTOM_DATA.SN_CUSTOM_DATA001;
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

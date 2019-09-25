@@ -9,17 +9,54 @@
  New Fields: 	
 */
 
-CREATE TABLE G_PLAN_APPR_TYPE_APPR_GRP(
-  G_PLAN_APPR_TYPE_APPR_GRP_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
-  PLANNING_APPROVAL_TYPE nvarchar(50) NOT NULL,
-  APPROVAL_GROUP nvarchar(8) NOT NULL,
-  ASMNT_ORDER numeric(10, 0),
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  ORIG_BUSINESS_UNIT nvarchar(3) NOT NULL,
-  WHO_MODIFIED nvarchar(8),
-  DATE_MODIFIED datetime
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190509h'
 
-Alter Table G_PLAN_APPR_TYPE_APPR_GRP Add Constraint G_PLAN_APPR_TYPE_APPR_GRP_PK Primary Key (G_PLAN_APPR_TYPE_APPR_GRP_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE G_PLAN_APPR_TYPE_APPR_GRP(
+	  G_PLAN_APPR_TYPE_APPR_GRP_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
+	  PLANNING_APPROVAL_TYPE nvarchar(50) NOT NULL,
+	  APPROVAL_GROUP nvarchar(8) NOT NULL,
+	  ASMNT_ORDER numeric(10, 0),
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  ORIG_BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  WHO_MODIFIED nvarchar(8),
+	  DATE_MODIFIED datetime
+	);
+	
+end
+go
 
-CREATE UNIQUE INDEX G_PLAN_APPR_TYPE_APPR_GRP001 ON G_PLAN_APPR_TYPE_APPR_GRP (PLANNING_APPROVAL_TYPE,APPROVAL_GROUP,BUSINESS_UNIT);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190509h'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	Alter Table G_PLAN_APPR_TYPE_APPR_GRP Add Constraint G_PLAN_APPR_TYPE_APPR_GRP_PK Primary Key (G_PLAN_APPR_TYPE_APPR_GRP_PK);
+
+    CREATE UNIQUE INDEX G_PLAN_APPR_TYPE_APPR_GRP001 ON G_PLAN_APPR_TYPE_APPR_GRP (PLANNING_APPROVAL_TYPE,APPROVAL_GROUP,BUSINESS_UNIT);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

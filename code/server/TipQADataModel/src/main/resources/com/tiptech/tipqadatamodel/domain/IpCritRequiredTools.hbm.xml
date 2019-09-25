@@ -4,7 +4,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.IpCritRequiredTools" optimistic-lock="version" table="IP_CRIT_REQ_TOOLS">
     <comment>Specific criteria tool.</comment>
    <id name="ipCritReqToolsPk" type="long">
-      <column name="IP_CRIT_REQ_TOOLS_Pk" precision="10" scale="0"/>
+      <column name="IP_CRIT_REQ_TOOLS_PK" precision="10" scale="0"/>
       <generator class="native">
           <param name="sequence">IP_CRIT_REQ_TOOLS_SEQ</param>
         </generator>

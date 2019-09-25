@@ -1,4 +1,4 @@
-// LINT_TAG 687A7C12A9000FCB760E34B1129E0BE13809E32FC7A17907D4F245E76773EFD6
+// LINT_TAG 2C88D00E6B02EAAEAC312B921E19BC02A4A406B19544FB27FF7139A89DFF0F9F
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -12,7 +12,9 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
@@ -119,5 +121,29 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
 
         return operatingUnits;
+    }
+    
+    public Map<String, String> getOrganizationIdsWithOrgCodes(SessionFactory sessionFactoryORA, String[] orgCodes) {
+        Session session = sessionFactoryORA.openSession();
+        Map<String, String> organizionIdCodeMap = new HashMap<>();
+        
+        try{
+
+            StringJoiner sql = new StringJoiner(" ");
+
+            sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("orgCodes", orgCodes);
+
+            List<Object[]> result = (List<Object[]>) query.list();
+            for(Object[] item : result) {
+                String orgId = item[0] == null ? null : item[0].toString();
+                String ordCode = (String) item[1];
+                organizionIdCodeMap.put(orgId, ordCode);
+            }
+        } finally {
+            session.close();
+        }
+        return organizionIdCodeMap;
     }
 }

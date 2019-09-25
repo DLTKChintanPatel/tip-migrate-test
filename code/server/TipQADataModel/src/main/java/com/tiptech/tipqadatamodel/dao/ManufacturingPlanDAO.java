@@ -1,4 +1,4 @@
-// LINT_TAG 50AE876AE74FB58E8060439F7196C67E21FF8F09E97D213D7415822386D94798
+// LINT_TAG A2EA89B9AEB72576BAAFE068B3CE86ECDAA0F926A7750FED806374011A21444E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
@@ -219,7 +220,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
         sql.append("        INNER JOIN (SELECT PLAN_NUMBER, MAX(PLAN_REVISION) AS LATEST_PLAN_REVISION FROM G_MANUFACTURING_PLAN GROUP BY PLAN_NUMBER) G_MANUFACTURING_PLAN2");
-        sql.append("        ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_MANUFACTURING_PLAN2.PLAN_NUMBER");
+        sql.append("        ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_MANUFACTURING_PLAN2.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_ITEM_MASTER.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER");
         sql.append("        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList )");
@@ -240,10 +241,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_PLAN_APPR.PLAN_REVISION");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_PLAN_APPR.BUSINESS_UNIT");
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
-        sql.append("        AND G_PLAN_APPR.PLAN_ITEM = 'PLAN HEADER'");
+        sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
         sql.append("        AND G_PLAN_APPR.APPROVEDBY IN ( :approvalGroup )");
-        
+        addManufacturingPlanDTOGroupByString(sql);
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -328,11 +329,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getPreviousApprovedManufacturingPlan(long planNumber, long planRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TOP 1 * FROM G_MANUFACTURING_PLAN");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("SELECT * FROM G_MANUFACTURING_PLAN");
+        } else {
+            sql.append("SELECT TOP 1 * FROM G_MANUFACTURING_PLAN");
+        }
+        
         sql.append("        WHERE PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION < :planRevision");
         sql.append("        AND BUSINESS_UNIT = :businessUnit");
         sql.append("        AND PLAN_APPROVAL_STATUS = 'APPROVED'");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("    AND rownum = 1");
+        }
         sql.append("        ORDER BY PLAN_REVISION DESC");
         
         Session session = sessionFactory.getCurrentSession();
@@ -993,4 +1002,36 @@ public class ManufacturingPlanDAO extends BaseDAO{
         
     
     } 
+    
+    private void addManufacturingPlanDTOGroupByString(StringBuilder sql) {
+        sql.append(" GROUP BY G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK,");
+        sql.append(" G_MANUFACTURING_PLAN.PLAN_NUMBER,");
+        sql.append(" G_MANUFACTURING_PLAN.PLAN_REVISION,");
+        sql.append(" G_MANUFACTURING_PLAN.PART_NUMBER,");
+        sql.append(" G_MANUFACTURING_PLAN.PART_REVISION,");
+        sql.append(" G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD,");
+        sql.append(" G_MANUFACTURING_PLAN.AUDIT_REVISION,");
+        sql.append(" G_MANUFACTURING_PLAN.R_STATUS,");
+        sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_MTSN,");
+        sql.append(" G_MANUFACTURING_PLAN.CHANGE_COMMENTS_ATTACHMENT_GRP,");
+        sql.append(" G_MANUFACTURING_PLAN.PLAN_COMMENTS_MTSN,");
+        sql.append(" G_MANUFACTURING_PLAN.PLAN_COMMENTS_ATTACHMENT_GRP,");
+        sql.append(" G_MANUFACTURING_PLAN.BUSINESS_UNIT,");
+        sql.append(" G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS,");
+        sql.append(" G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE,");
+        sql.append(" G_MANUFACTURING_PLAN.PLANNING_TYPE,");
+        sql.append(" G_MANUFACTURING_PLAN.WHO_MODIFIED,");
+        sql.append(" G_MANUFACTURING_PLAN.DATE_MODIFIED,");
+        sql.append(" G_MANUFACTURING_PLAN.ALTERNATE,");
+        sql.append(" G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
+        sql.append(" G_ITEM_MASTER.PART_DESC,");
+        sql.append(" G_ITEM_MASTER.PART_PLANNER,");
+        sql.append(" G_ITEM_MASTER.PART_GROUP,");
+        sql.append(" G_ITEM_MASTER.PROD_GROUP,");
+        sql.append(" G_ITEM_MASTER.MODEL_NUMBER,");
+        sql.append(" G_ITEM_MASTER.COMM_REF_NUM,");
+        sql.append(" G_ITEM_MASTER.MSDS_NUMBER,");
+        sql.append(" G_ROUTE_CODE.ROUTE_CODE,");
+        sql.append(" G_ROUTE_CODE.ROUTE_NUMBER");
+    }
 }
