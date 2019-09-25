@@ -1,4 +1,4 @@
-// LINT_TAG C05A7E9881CF58C84D302A4BA12A6A4B14DC1E8CCE74399E78FE7D84E1D87768
+// LINT_TAG C1DD28BDEDF5E509981E310901111BA26A1D6765EA18F8A3F81A55CA9DA1745F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -494,10 +494,38 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
             lastRan = hostDateObj.getDateModified();
 
+            
 
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_ITEM_MASTER_V";
-            sql.append("select * from TIPQA_ITEM_MASTER_V ");
+            sql.append("SELECT ORGANIZATION_ID, ");
+            sql.append(" WAREHOUSE, ");
+            sql.append(" INVENTORY_ITEM_ID, ");
+            sql.append(" LAST_UPDATE_DATE, ");
+            sql.append(" PART_NUMBER, ");
+            sql.append(" PART_PLANNER, ");
+            sql.append(" CLASS_CODE, ");
+            sql.append(" PART_REVISION, ");
+            sql.append(" PART_DESC, ");
+            sql.append(" PART_BUYER, ");
+            sql.append(" PROD_GROUP, ");
+            sql.append(" COMM_REF_NUM, ");
+            sql.append(" INV_CODE, ");
+            sql.append(" FACTORY_CODE, ");
+            sql.append(" SHELF_LIFE, ");
+            sql.append(" SERIAL_NUMBER_CONTROL_CODE, ");
+            sql.append(" TRACE_BY_SERIAL_NUMBER, ");
+            sql.append(" TRACE_BY_LOT_CODE, ");
+            sql.append(" TRACE_BY_DATE_CODE, ");
+            sql.append(" TRACE_BY_SHELF_LIFE, ");
+            sql.append(" TRACE_BY_RECEIVER_NUMBER, ");
+            sql.append(" UNIT_OF_MEASURE, ");
+            sql.append(" MODEL_NUMBER, ");
+            sql.append(" ITEM_MAKE, ");
+            sql.append(" ITEM_BUY, ");
+            sql.append(" INSP_REQUIRED, ");
+            sql.append(" RI_PLANNING_REQUIRED, ");
+            sql.append(" TRANS_TYPE FROM TIPQA_ITEM_MASTER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!agentOptions.organizationID.isEmpty()) {
@@ -522,7 +550,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "Irem Master agent Error: " + mainViewName + " not found");
+                                "Item Master agent Error: " + mainViewName + " not found");
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -538,6 +566,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     currentDate = lastRan;
+                    
+                    StringBuilder sqlStr = new StringBuilder();
+                    sqlStr.append(" SELECT DISTINCT A.CATEGORY, B.INVENTORY_ITEM_ID, B.ORGANIZATION_ID FROM TIPQA_CATEGORIES_V A \n");
+                    sqlStr.append(" LEFT JOIN TIPQA_ITEM_CATEGORY_V B ON A.CATEGORY_ID = B.CATEGORY_ID \n");
+                    if(!StringHelper.isNullorEmpty(organizationID)) {
+                        sqlStr.append("WHERE B.ORGANIZATION_ID IN (");
+                        sqlStr.append("SELECT C.ORGANIZATION_ID FROM  INV.MTL_PARAMETERS C WHERE C.ORGANIZATION_ID = B.ORGANIZATION_ID AND C.ORGANIZATION_CODE IN (:orgIds))");
+                    }
+                    
+                    SQLQuery queryCategory = session.createSQLQuery(sqlStr.toString());
+                    if(!StringHelper.isNullorEmpty(organizationID)) {
+                        String[] orgCodes = organizationID.split(";");
+                        queryCategory.setParameterList("orgIds", orgCodes);
+                    }
+                    List<Object[]> categoryList = queryCategory.list();
 
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
@@ -546,7 +589,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
-                        stgItemMaster.setHostOrganization(queryResult[0].toString());
+                        String currentOrganizationId = queryResult[0].toString();
+                        String currentInventoryItemId = queryResult[2].toString();
+                        // as the organizationCodes are used as warehouseFilters filters.
+                        stgItemMaster.setHostOrganization((String) queryResult[1]);
                         stgItemMaster.setWarehouse((String) queryResult[1]);
                         stgItemMaster.setPartNumber(partNumber);
 
@@ -563,7 +609,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         fieldNo++;
 
                         stgItemMaster.setPartGroup((String) queryResult[fieldNo++]);
-                        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
+                        
+                        // set commodity code as commRefNum
+                        String category = null;
+                        for(Object[] item : categoryList) {
+                            if(item[1].toString().equals(currentInventoryItemId) && item[2].toString().equals(currentOrganizationId)) {
+                                category = (String) item[0];
+                                break;
+                            }
+                        }
+                        
+                        stgItemMaster.setCommRefNum(category);
+                        fieldNo++;
+                        
+                        
                         stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
                         stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
 

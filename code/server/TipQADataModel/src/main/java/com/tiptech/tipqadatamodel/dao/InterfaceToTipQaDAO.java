@@ -1,4 +1,4 @@
-// LINT_TAG 56C6B455ADB93D3E85B2A86713B72B97927062B0DA153BDA1F84958BC098C93F
+// LINT_TAG 45B24F3E90ACF2BF0869D831BE486DF9463EFFB5B4CAFF771DE7E47701DEBB9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1532,8 +1532,8 @@ public class InterfaceToTipQaDAO {
 
                         if (newRecord) {
                             itemMaster.setAppliesToFracas("F");
-                            itemMaster.setClassKDefectLimit(1L);
-                            itemMaster.setExcessiveReworkLimit(1L);
+                            itemMaster.setClassKDefectLimit(0L);
+                            itemMaster.setExcessiveReworkLimit(0L);
                             itemMaster.setExcessiveDeliddingLimit(1L);
                             itemMaster.setAllowSnSpecialChars("F");
                             itemMaster.setAllowDupLlForAQty("F");
@@ -1560,6 +1560,10 @@ public class InterfaceToTipQaDAO {
                         applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord,
                                 new HashMap<>(), propertiesToSkip);
 
+                        itemMaster.setWhoModified("SYSTEM");
+                        itemMaster.setDateModified(stgItemMaster.getHostLastModifiedDate());
+                        itemMaster.setDesignAuthority("F");
+                        itemMaster.setReceivingOpportunityCount(1L);
 
                         try {
                             itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
