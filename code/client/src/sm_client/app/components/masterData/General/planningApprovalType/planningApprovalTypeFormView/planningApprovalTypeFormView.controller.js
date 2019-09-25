@@ -1,4 +1,4 @@
-// LINT_TAG B0FCBB0FD85AED586695FE56F07079F10411EE38A46EC5722A8D7439DCD19A7
+// LINT_TAG 814431F08F27A9BDFD1F295E00B708DBF43D0166290EB9E2B48B0CE67DF127E2
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -277,7 +277,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         };
 
         gridConfig.onRowInserting = (e) => {
-            e.cancel = self.saveAprovalRecord(e.data);
+            e.cancel = self.saveAprovalRecord(e.data)
+                .done(() => {
+                    this.formMode = this.enums.FROM_MODE_BROWSE;
+                });
         };
 
         // gridConfig.onRowUpdating = (e) => {
@@ -475,13 +478,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (that.formMode == that.enums.FROM_MODE_EDIT) {
                 that.saveAprovalRecord()
                     .done(() => {
-
+                        this.formMode = that.enums.FROM_MODE_BROWSE;
                     })
                     .fail(() => {
                         datagrid.editRow(this.currentRecordIndex);
                     });
             }
-            that.formMode = that.enums.FROM_MODE_BROWSE;
         });
     }
 
