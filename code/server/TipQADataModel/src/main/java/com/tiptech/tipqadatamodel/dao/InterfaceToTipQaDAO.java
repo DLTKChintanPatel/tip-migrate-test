@@ -1,4 +1,4 @@
-// LINT_TAG FFB13694012C17E4BAEE4AE9D5209DDB6F730F957B9EDE3104FCF45C79F84F9F
+// LINT_TAG 9DEF2DB20306B6F6E54486D8E0D68C201B69FD20EA3A4F1673777A4F0D9BA64B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -723,7 +723,7 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), defaultProperties);
 
                     try {
-                        response = stgBomDAO.saveOrUpdateWithoutTransaction(snBomUpper);
+                        response = stgBomDAO.saveOrUpdate(snBomUpper);
                     } catch (Exception ex) {
                         response = false;
                         errorMessage = ex.getMessage();
@@ -814,7 +814,7 @@ public class InterfaceToTipQaDAO {
                             copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
 
                             try {
-                                lowerBomResponse = stgBomDAO.saveOrUpdateWithoutTransaction(snBomLower);
+                                lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                             } catch (Exception ex) {
                                 lowerBomResponse = false;
                                 errorMessage = ex.getMessage();
@@ -853,7 +853,7 @@ public class InterfaceToTipQaDAO {
                                 copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
                                 snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
                                 try {
-                                    stgBomDAO.saveOrUpdateWithoutTransaction(snBomLower);
+                                    stgBomDAO.saveOrUpdate(snBomLower);
                                 } catch (Exception e) {
                                     errorMessage = e.getMessage();
                                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -951,7 +951,7 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), defaultProperties);
 
                     try {
-                        response = stgBomDAO.saveOrUpdateWithoutTransaction(snBomUpper);
+                        response = stgBomDAO.saveOrUpdate(snBomUpper);
                     } catch (Exception ex) {
                         response = false;
                         errorMessage = ex.getMessage();
@@ -1023,7 +1023,7 @@ public class InterfaceToTipQaDAO {
                             copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
 
                             try {
-                                lowerBomResponse = stgBomDAO.saveOrUpdateWithoutTransaction(snBomLower);
+                                lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                             } catch (Exception ex) {
                                 lowerBomResponse = false;
                                 errorMessage = ex.getMessage();

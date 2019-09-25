@@ -1,4 +1,4 @@
-// LINT_TAG C4CECA72CC75EA41A38F464384A2E6D52E748A7840BC1438F59192DBE23BCA5C
+// LINT_TAG 382E95F4974833E3CF71537E05A7EED6DC996B01BAA3510D1DF4996A71D4EC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,12 +32,15 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.hibernate.Transaction;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
  * @author mob
  */
 @Repository(value = "StgBomDAO")
+@Transactional
 public class StgBomDAO {
     
     final static Logger logger = LogManager.getLogger(StgBomDAO.class);
@@ -69,15 +72,15 @@ public class StgBomDAO {
 
     public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
 
         Session session = null;
         try {
-            session = sessionFactory.getCurrentSession();
+            session = sessionFactory.openSession()  ;
             validateBomUpper(bomUpper, logId, agentInfo, logs);
             if (bomUpper.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(bomUpper);
@@ -87,20 +90,20 @@ public class StgBomDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
 
-//                tx.commit();
+                tx.commit();
             }
             response = true;
         } catch (Exception e) {
             bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
 //            session.close();
             throw e;
         } finally {
-//            session.close();
+            session.close();
         }
 
         return response;
@@ -122,7 +125,7 @@ public class StgBomDAO {
 
     public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
 
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgBomLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("bomUpperId", bomUpperId));
@@ -130,16 +133,16 @@ public class StgBomDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomLower> response = (List<StgBomLower>) cr.list();
-        session.close();
         return response;
     }
 
     public Boolean saveBomLower(StgBomLower bomLower, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-
-
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateBomLower(bomLower, logId, agentInfo, logs);
             if (bomLower.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
 
@@ -152,9 +155,13 @@ public class StgBomDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
             }
+            tx.commit();
             response = true;
         }
         catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             bomLower.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage(), logs);
@@ -375,14 +382,20 @@ public class StgBomDAO {
         return snBomLower;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
+    public Boolean saveOrUpdate(Object object){
         Boolean isSuccess = false;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(object);
+            tx.commit();
             isSuccess = true;
         } catch (Exception e) {
-
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();
