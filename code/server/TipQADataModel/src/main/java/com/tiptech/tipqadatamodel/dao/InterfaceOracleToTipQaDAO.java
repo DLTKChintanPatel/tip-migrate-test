@@ -1,4 +1,4 @@
-// LINT_TAG 6FE96A4B08EC171592851E7F9464B989351BDD25A39092214ED7F1FB7B0283F3
+// LINT_TAG 509ABA6EFF4DE383371581D0D38B736FA0C51BF67BB7A7AB56C05CFECCE25033
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2966,6 +2966,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostQualityClause = query.list();
                     for (Object[] queryResult : hostQualityClause) {
+                        try {
                         StgClauseCode stgClauseCode = new StgClauseCode();
                         stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3039,12 +3040,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> poLines = query.list();
                     for (Object[] queryResult : poLines) {
+                        try {
                         String poNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item record: " + poNumber, logs);
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
-                        String poLineStatus = queryResult[18].toString();
-                        String orgId =  queryResult[1].toString();
+                        String poLineStatus = queryResult[18] == null ? null : queryResult[18].toString();
+                        String orgId = queryResult[1] == null ? null : queryResult[1].toString();
                         BigDecimal poLine = (BigDecimal) queryResult[5];
 
                         if ("V".equals(poLineStatus)) {
@@ -3127,7 +3129,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
                         }
 
-                        hostRecordDate = (Date) queryResult[0];
+                         hostRecordDate = (Date) queryResult[0];
 
                         stgPoLineItem.setHostLastModifiedDate(hostRecordDate);
                         stgPoLineItem.setHostOrganization(orgId);
@@ -3138,9 +3140,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                         stgPoLineItem.setPoNumber(poNumber);
-                        stgPoLineItem.setReleaseNum( releaseNum.longValue() );
-                        stgPoLineItem.setPoLine(poLine.longValue());
-                        stgPoLineItem.setShipmentNum(shipmentNum.longValue());
+                        stgPoLineItem.setReleaseNum( releaseNum == null ? null : releaseNum.longValue() );
+                        stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
+                        stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty( isNull(shiptmentQty) ? null : shiptmentQty.longValue());
                         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
 
@@ -3162,6 +3164,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
+                        }
+                        } catch (Exception e) {
+                            response = false ;
                         }
                     }
                 } finally {
@@ -3248,7 +3253,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostQualityClause = query.list();
 
                     for (Object[] queryResults : hostQualityClause) {
-                        String clauseCode = queryResults[10].toString();
+                        try {
+                        String clauseCode = queryResults[10] == null ? null : queryResults[10].toString();
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
                         if(isNull(gClauseCode)) {
@@ -3259,7 +3265,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                         String clauseDes = concatObject (  queryResults[23] , queryResults[22]);
-                        String transType = queryResults[1].toString();
+                        String transType = queryResults[1] == null ? null : queryResults[1].toString();
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item Clause record: " + clauseCode, logs);
 
@@ -3277,21 +3283,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         hostRecordDate =  (Date) queryResults[0];
 
                         stgPoLineItemClause.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgPoLineItemClause.setPoNumber(queryResults[3].toString());
-                        stgPoLineItemClause.setPoLine(poLine.longValue());
+                        stgPoLineItemClause.setPoNumber(queryResults[3] == null ? null : queryResults[3].toString());
+                        stgPoLineItemClause.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItemClause.setClauseCode(clauseCode);
                         stgPoLineItemClause.setClauseDesc(clauseDes);
                         stgPoLineItemClause.setTransType(transType);
-                        stgPoLineItemClause.setReleaseNum(releaseNum.longValue());
-                        stgPoLineItemClause.setShipmentNum(shipmentNum.longValue());
+                        stgPoLineItemClause.setReleaseNum(releaseNum == null ? null : releaseNum.longValue());
+                        stgPoLineItemClause.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItemClause.setHostLastImportDate(dateUtils.getDateTime());
                         stgPoLineItemClause.setHostMrpType(agentInfo.getMrpType());
                         stgPoLineItemClause.setHostLastModifiedDate(hostRecordDate);
-                        stgPoLineItemClause.setHostOrganization( queryResults[2].toString());
+                        stgPoLineItemClause.setHostOrganization(queryResults[2] == null ? null : queryResults[2].toString());
 
                         response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
+                        }
+                        } catch( Exception e) {
+                            response = false;
+                            
                         }
                     }
                 } finally {
