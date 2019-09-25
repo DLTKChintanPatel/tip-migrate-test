@@ -1,4 +1,4 @@
-// LINT_TAG C8CE1A112D9EB2CBCC87BF5F9399DE41178C67F947B93FFA5F90BAD405145627
+// LINT_TAG D61D5A11627898554A389B70827F121137FF61196C5A121036607612A73CB9BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import javax.persistence.TemporalType;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -573,7 +574,7 @@ public class InterfaceDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
-        query.setParameter("nextStartTime", nextStartTime);
+        query.setParameter("nextStartTime", nextStartTime, TemporalType.DATE);
         query.executeUpdate();
         return true;
     }
