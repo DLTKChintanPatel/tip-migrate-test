@@ -1,4 +1,4 @@
-// LINT_TAG 5BD4BFFC9C47F577E80FB0BCAA20CD0124559D5ED6DE925163A02C4AFC69D244
+// LINT_TAG 6D3E724950C8193BFB28EF8A43541A94AB1C7FBE42C84BF08AE50658FF08841C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1437,7 +1437,7 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
 
             List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
@@ -1479,8 +1479,8 @@ public class InterfaceToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs);
         } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder");
         }
         return response;
     }
