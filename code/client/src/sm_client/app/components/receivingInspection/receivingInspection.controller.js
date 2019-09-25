@@ -1,4 +1,4 @@
-// LINT_TAG 6C107F63DA42F643A762B3307E06AF369BC7476505933F68BEDA35A9986CD0D5
+// LINT_TAG F00F08380FF316B5426CF6AA9464C0AA024A0C11229B018E05A517DA651A4472
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,6 +8,9 @@ class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true) {
         super(name, dataService, $state, $q, $scope, receivingInspectionDomain);
         this.domain = receivingInspectionDomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;

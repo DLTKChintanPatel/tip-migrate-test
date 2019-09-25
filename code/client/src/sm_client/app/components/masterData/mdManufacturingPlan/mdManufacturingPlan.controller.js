@@ -1,4 +1,4 @@
-// LINT_TAG 855E10148A95357FBE38F4440C2BFD9C01979B2AE117A717BF98E64830318D2D
+// LINT_TAG 578033E98C6A7642566CC648F10E8134C030F70AEECFA9FC10A4B4FEA4B3E0BC
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -298,6 +298,11 @@ class MdManufacturingPlanController extends masterDataController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                    if (previousPlanIndex != -1) {
+                        this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1);
+                        this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1);
+                    }
                     this.domain.currentSelectedRecord = data.manufacturingPlan;
                     this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
                     this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);

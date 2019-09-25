@@ -1,4 +1,4 @@
-// LINT_TAG A64B7C3CB1C4693A62DD46CD464EF0700FE3AE8102C33E8FB343F03C2E793FC2
+// LINT_TAG F7D2A34C5D9EC0B785DD30E79E0A6A8D917E7588F2F949F736A5A1A8CF09371E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -42,7 +42,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadRIListGrid,
-            "autoLoad":     false,
+            "autoLoad":     true,
             "ctx":          this
         };
 
@@ -65,7 +65,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             params.skippable = "F";
         }
         let self = this;
+        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.riMaintenanceListService.queryRIList(params).then( data => {
+            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
@@ -109,8 +111,10 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             $log.info('onContentReady');
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.riMaintenanceGridContainer);
 
             if (this.domain.riMaintenanceListData.length > 0) {
@@ -152,6 +156,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         });
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName);
         gridConfig.onToolbarPreparing = (e) => {
