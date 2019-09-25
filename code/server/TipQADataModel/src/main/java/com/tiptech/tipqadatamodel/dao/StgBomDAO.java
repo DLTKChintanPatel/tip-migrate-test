@@ -1,4 +1,4 @@
-// LINT_TAG 8CD50130B4A573DA0101D6D3CCF4FCFF00399D38048DC153D0AFF8F61669DA60
+// LINT_TAG C4CECA72CC75EA41A38F464384A2E6D52E748A7840BC1438F59192DBE23BCA5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,9 +27,11 @@ import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -194,15 +196,19 @@ public class StgBomDAO {
         bomLower.setSoftwareType(bomLower.validate("SOFTWARE_TYPE", bomLower.getSoftwareType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         bomLower.setPhantomNextAssembly(bomLower.validate("PHANTOM_NEXT_ASSEMBLY", bomLower.getPhantomNextAssembly(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         bomLower.setEcpNumber(bomLower.validate("ECP_NUMBER", bomLower.getEcpNumber(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        if(bomLower.getLlQuantity() != null) {
+            bomLower.setLlQuantity(bomLower.getLlQuantity().setScale(4, RoundingMode.HALF_UP));
+        }
     }
 
-    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo) {
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
         stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[3]));
         stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
-        stgBomUpper.setHostOrganization(queryResult[5].toString());
+        String orgId = queryResult[5].toString();
+        stgBomUpper.setHostOrganization(orgMap.get(orgId));
         stgBomUpper.setAlternate((String) queryResult[7]);
         stgBomUpper.setUlPartNumber((String) queryResult[8]);
         String ulPartRev = (String) queryResult[10];
@@ -319,7 +325,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
-        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[16]);
+        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[18]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);

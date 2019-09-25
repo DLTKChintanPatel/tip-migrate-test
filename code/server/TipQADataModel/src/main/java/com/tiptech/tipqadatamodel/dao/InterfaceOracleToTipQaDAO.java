@@ -1,4 +1,4 @@
-// LINT_TAG 23842F91192BB5DB73DA5CA38572ED64B8A412AA7BDF482DAF6CC9F07C2141E9
+// LINT_TAG C05A7E9881CF58C84D302A4BA12A6A4B14DC1E8CCE74399E78FE7D84E1D87768
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ import static java.util.Objects.isNull;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.regex.Matcher;
@@ -249,7 +250,31 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     StringBuilder sql = new StringBuilder(1024);
                     sql.append("SELECT * FROM ( ");
 
-                    sql.append(" SELECT * from TIPQA_MBOM_V ");
+                    sql.append(" SELECT LAST_UPDATE_DATE, ");
+                    sql.append(" TRANS_TYPE, ");
+                    sql.append(" TYPE_RECORD, ");
+                    sql.append(" BOM_CONFIG_ID, ");
+                    sql.append(" WORK_ORDER, ");
+                    sql.append(" ORGANIZATION_ID, ");
+                    sql.append(" ASSEMBLY_ITEM_ID, ");
+                    sql.append(" ALTERNATE, ");
+                    sql.append(" UL_PART_NUMBER, ");
+                    sql.append(" UL_PART_DESC, ");
+                    sql.append(" UL_PART_REV, ");
+                    sql.append(" COMPONENT_CONFIG_ID, ");
+                    sql.append(" COMPONENT_ITEM_ID, ");
+                    sql.append(" LL_PART_NUMBER, ");
+                    sql.append(" LL_PART_DESC, ");
+                    sql.append(" LL_PART_REV, ");
+                    sql.append(" LL_COMPONENT_FIND_NUMBER, ");
+                    sql.append(" STEP_ORDER, ");
+                    sql.append(" LL_QUANTITY, ");
+                    sql.append(" LL_COMMENTS, ");
+                    sql.append(" LL_COMPONENT_RELEASE_DATE, ");
+                    sql.append(" LL_EFFECT_START_DATE, ");
+                    sql.append(" LL_EFFECT_END_DATE, ");
+                    sql.append(" LL_REF_DESIGNATOR, ");
+                    sql.append(" QTY_TYPE from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql = appendLastRun(sql, lastRan);
 
@@ -275,14 +300,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     Date hostRecordDate = null;
 
-                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                    if(orgIds.isEmpty()){
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    if(orgIdCodeMap.isEmpty()){
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     
-                    query.setParameterList("orgIds", orgIds);
+                    query.setParameterList("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -299,7 +324,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
 
-                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo);
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo, orgIdCodeMap);
                         stgBomUpper.setTransType(transType);
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
@@ -321,6 +346,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 //errorMessage = e.getMessage();
                                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                                continue;
                             }
                             lastStgUpperProcessed = stgBomUpper;
                         }

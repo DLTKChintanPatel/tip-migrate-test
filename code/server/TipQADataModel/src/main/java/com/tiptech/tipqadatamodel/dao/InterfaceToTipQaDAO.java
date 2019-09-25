@@ -1,4 +1,4 @@
-// LINT_TAG 6D3E724950C8193BFB28EF8A43541A94AB1C7FBE42C84BF08AE50658FF08841C
+// LINT_TAG FFB13694012C17E4BAEE4AE9D5209DDB6F730F957B9EDE3104FCF45C79F84F9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,13 +708,17 @@ public class InterfaceToTipQaDAO {
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
+                        snBomUpper.setBomRevision(0L);
 
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
+                        Long rev = snBomUpper.getBomRevision() != null ? snBomUpper.getBomRevision() : 0L;
+                        snBomUpper.setBomRevision(rev);
                     }
 
-
+                    snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
+                    snBomUpper.setWhoModified("SYSTEM");
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
                             new HashMap<>(), defaultProperties);
 
@@ -725,6 +729,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = ex.getMessage();
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                        continue;
                     }
 
                     int numberOfAddedLower = 0;
