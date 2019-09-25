@@ -1,4 +1,4 @@
-// LINT_TAG 1B1C852FC816892D98E8FF80DC0F991689187465244C1D0C96565C8BB2FC1D19
+// LINT_TAG D6CA42F73B33A4879AB0ED9265A6C59B20AE4D1C615360608BCA8251C3151235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -85,13 +86,13 @@ public class StgRoutingDAO {
 
     public Boolean saveRouting(StgRouting stgRouting, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validateRouting(stgRouting, logId, agentInfo, logs);
             if (stgRouting.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgRouting);
@@ -100,7 +101,7 @@ public class StgRoutingDAO {
                     session.update(stgRouting);
                 }
 
-//                tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Routing: " + stgRouting.getRouteCodeId(), logs);
 
@@ -111,9 +112,9 @@ public class StgRoutingDAO {
             stgRouting.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Routing: " + stgRouting.getRouteCodeId() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         } finally {

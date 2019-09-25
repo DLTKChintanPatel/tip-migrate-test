@@ -1,4 +1,4 @@
-// LINT_TAG 59D7ACDFA8531C8B98FAA001D92A35B43196A2322DF5460CF4F9988304358D
+// LINT_TAG 9CDFF65EEE21D83969DFDED420E2C90B64F060BE9283DFC048198AD18623F4B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -79,14 +80,14 @@ public class StgOperationDAO {
 
     public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = null;
         try {
-            session = sessionFactory.getCurrentSession();
+            session = sessionFactory.openSession();
             validateOperation(stgOperation, logId, agentInfo);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgOperation);
@@ -95,7 +96,7 @@ public class StgOperationDAO {
                     session.update(stgOperation);
                 }
 
-//                tx.commit();
+                tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved Operation: " + stgOperation.getOperationId()));
             }
@@ -105,13 +106,13 @@ public class StgOperationDAO {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage()));
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             throw e;
         } finally {
-//            session.close();
+            session.close();
         }
         return response;
     }
