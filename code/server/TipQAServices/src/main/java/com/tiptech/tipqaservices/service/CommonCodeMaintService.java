@@ -1,4 +1,4 @@
-// LINT_TAG B408AB3D59CC741E0D4951339F59DE9578FBCF57FCFCF8ADE17F94F6E0D137DB
+// LINT_TAG 799D56111121D33ADE84C22CD3B450622B643634B064330B53E2186157DD7EF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -284,10 +284,6 @@ import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -5505,7 +5501,7 @@ public class CommonCodeMaintService {
                         .getGPlanApprTypeApprGrp(gPlanApprTypeApprGrp.getPlanningApprovalType(),
                             gPlanApprTypeApprGrp.getApprovalGroup(),
                             businessUnitList);
-                if(existingGPlanApprTypeApprGrp != null) {
+                if(existingGPlanApprTypeApprGrp != null && (existingGPlanApprTypeApprGrp.getgPlanApprTypeApprGrpPk() != gPlanApprTypeApprGrp.getgPlanApprTypeApprGrpPk())) {
                     isExist = true;
                     break;
                 }
