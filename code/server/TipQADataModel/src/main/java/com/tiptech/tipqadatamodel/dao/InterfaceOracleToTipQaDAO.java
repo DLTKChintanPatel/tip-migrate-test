@@ -1,4 +1,4 @@
-// LINT_TAG 509ABA6EFF4DE383371581D0D38B736FA0C51BF67BB7A7AB56C05CFECCE25033
+// LINT_TAG 23842F91192BB5DB73DA5CA38572ED64B8A412AA7BDF482DAF6CC9F07C2141E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2989,13 +2989,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                    } catch (Exception e) {
+                        response = false;
                     }
-                } finally {
+                }
+                }finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                     agentLog.pushAgentLog(logs, true);
                 }
             }
+            
             logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Clause Code");
             lastRan = null;
