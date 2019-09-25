@@ -643,6 +643,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setIsStatusViewOnly( true, canEditThisStatus );
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
+        $('#causeDescription').attr('contenteditable', false);
+        $('#correctiveActionDescription').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -1050,8 +1052,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("caCode", "F", "O", this.ncType.fillCcWca, this.ncType.editCauseOnCauseTab);
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);
+            $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
             this.setElementState("corrCode", "F", "O", this.ncType.fillCaWca, this.ncType.editCaOnCauseTab);
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
+            $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }

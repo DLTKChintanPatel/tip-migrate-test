@@ -186,8 +186,8 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         let filenameSplit = file.name.split(".");
         let fileExtention = filenameSplit[filenameSplit.length - 1];
         if (this.allowedFileTypes.indexOf(fileExtention) == -1) {
-            this.$scope.$emit("SET_WARNING_MESS", this.vari[0].INVALID_FILE_TYPE);
-            angular.element('#warningMess').modal('show');
+            this.warningMessage = this.vari[0].INVALID_FILE_TYPE;
+            angular.element('#businessSetupWarningModal').modal('show');
         } else {
             this.domain.currentBuRecord.reportImageFilename = file.name;
             reader.readAsBinaryString(file);

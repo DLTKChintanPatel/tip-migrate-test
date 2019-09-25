@@ -391,6 +391,7 @@ class ncClosureController extends NonconformanceController {
 
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
+        $('#clsCommentsText').attr('contenteditable', true);
         this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
         if (this.ncRecord) {
             if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm ) {
@@ -817,6 +818,7 @@ class ncClosureController extends NonconformanceController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
+        $('#clsCommentsText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

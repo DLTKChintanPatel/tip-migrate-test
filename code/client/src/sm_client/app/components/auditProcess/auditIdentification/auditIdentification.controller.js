@@ -1239,6 +1239,7 @@ class AuditIdentificationController extends AuditProcessController {
     setScreenViewOnly() {
         this.domain.isAuditReadOnly = true;
         this.standardAuditObjectiveAttachSettings.isViewOnly = true;
+        $("#2").attr('contenteditable', false);
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
             combinedArrayOfAllSection.push(this.criticalView);
@@ -1252,6 +1253,8 @@ class AuditIdentificationController extends AuditProcessController {
     enableDisableFields() {
         $log.info("enableDisableFields");
         if (this.amTypeData) {
+            $("#2").attr('contenteditable', !this.lookUpUIElementById["2"].isReadOnly);
+
             if (this.amTypeData.locationValidate == "D") {
                 this.lookUpUIElementById["10"].isVisible = false;
             } else {

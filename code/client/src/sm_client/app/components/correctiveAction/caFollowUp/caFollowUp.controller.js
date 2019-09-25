@@ -661,6 +661,8 @@ class CaFollowUpController extends CorrectiveActionController {
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
             this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
+            $('#followupText').attr('contenteditable', !this.lookUpUIElementById["followupText"].isReadOnly);
+            $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
         }
     }
 
@@ -808,6 +810,8 @@ class CaFollowUpController extends CorrectiveActionController {
         this.followupAttachSettings.isViewOnly = true;
         this.effectivenessAttachSettings.isViewOnly = true;
         this.standardTextAttachSettings.isViewOnly = true;
+        $('#followupText').attr('contenteditable', false);
+        $('#effectivenessText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

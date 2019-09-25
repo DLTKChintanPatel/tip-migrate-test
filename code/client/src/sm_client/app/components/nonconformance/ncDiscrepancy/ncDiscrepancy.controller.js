@@ -881,7 +881,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
-
+            $('#ncDesc').attr('contenteditable', !this.lookUpUIElementById["ncDesc"].isReadOnly);
+            
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
             // however a line qty is ALWAYS required
             if ( this.ncRecord ) {
@@ -905,6 +906,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
+                $('#ncInvestigation').attr('contenteditable', !this.lookUpUIElementById["ncInvestigation"].isReadOnly);
                 this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS') && (this.ncRecord.ncStatus != 'WA') && (this.ncRecord.ncStatus != 'VD')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
@@ -1458,6 +1460,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 let ncLineList = angular.copy(this.ncData.nclines);
                 for (let i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+                    // ncLineList[i].ncDesc = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncDesc);
+                    // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -2233,8 +2237,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.ncData.nclines[lineIndex].ncDesc = data.text;
-                                this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
+                                this.ncData.nclines[lineIndex].ncDesc = data.memoHtml;
+                                this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }
                             deferred.resolve( [] );
                         } );
@@ -2289,8 +2293,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.ncData.nclines[lineIndex].ncInvestigation = data.text;
-                                this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
+                                this.ncData.nclines[lineIndex].ncInvestigation = data.memoHtml;
+                                this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }
                             deferred.resolve( [] );
                         } );
@@ -2347,6 +2351,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
+        $('#ncDesc').attr('contenteditable', false);
+        $('#ncInvestigation').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         this.isQtyReadOnly = true;

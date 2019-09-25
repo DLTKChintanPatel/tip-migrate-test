@@ -1021,7 +1021,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     getGtCritToolData() {
         this.criteriaToolUsageData = this.domain.gtToolUsageData.filter(toolUsage => {
             return (toolUsage.critCode === this.selectedGtToolCriteria.critCode)
-               // && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
+            // && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
                 && (toolUsage.critType === this.selectedGtToolCriteria.critType);
         });
         this.loadRequiredToolsGrid();
@@ -1406,6 +1406,47 @@ class GtProcessToolCriteriaController extends GtProcessController {
             //this.gridKey.toolNum = dataList[0].toolNum;
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.instructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForRes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.hasCurrentSkillValidationPassed()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.resultText',
+            "readOnly": '!vm.hasCurrentSkillValidationPassed()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

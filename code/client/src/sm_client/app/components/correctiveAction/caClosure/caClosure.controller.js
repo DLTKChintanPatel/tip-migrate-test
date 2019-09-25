@@ -516,6 +516,7 @@ class CaClosureController extends CorrectiveActionController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
+        $('#closureComment').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -674,6 +675,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
                     this.setIsStatusViewOnly(true);

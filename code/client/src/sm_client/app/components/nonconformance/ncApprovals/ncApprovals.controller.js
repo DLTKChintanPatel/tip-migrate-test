@@ -90,10 +90,10 @@ class NcApprovalsController extends NonconformanceController {
             self.activate();
         } else {
             if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            }
         }
-    }
     }
 
     activate () {
@@ -1098,6 +1098,40 @@ class NcApprovalsController extends NonconformanceController {
                 }, 0);
             });
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'true';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfig2() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.width = 500;
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 export default NcApprovalsController;
