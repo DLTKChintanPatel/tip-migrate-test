@@ -1,4 +1,4 @@
-// LINT_TAG A861BB4F6A4EAC4B52874ED83DB246E4593E4AE6BBBD0DD45030768D4E919480
+// LINT_TAG 32B6313B74B61E508814E5449A03F426066701745F4E397B06C725E21BD2A039
 'use strict';
 import $log from 'hlog';
 
@@ -15,16 +15,19 @@ class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
+                "dataType":  'string',
                 "caption":   lang.STATUS_BEFORE
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
+                "dataType":  'string',
                 "caption":   lang.STATUS_AFTER
             },
             {
                 "alignment":    'center',
                 "dataField":    'afterResp',
+                "dataType":     'string',
                 "caption":      lang.AFTER_RESP,
                 "cellTemplate": (container, options) => {
                     if (options.data.afterResp) {
@@ -36,6 +39,7 @@ class CaActionHistoryService {
             {
                 "alignment":    'center',
                 "dataField":    'afterDept',
+                "dataType":     'string',
                 "caption":      lang.AFTER_DEPT,
                 "cellTemplate": (container, options) => {
                     if (options.data.afterResp && options.data.afterDept) {
@@ -54,6 +58,7 @@ class CaActionHistoryService {
                 "alignment":          'center',
                 "dataField":          'actionDate',
                 "caption":            lang.DATE_OF_ACTION,
+                "dataType":           'string',
                 "calculateCellValue": function(data) {
                     let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
                     return cellvalue;
@@ -62,6 +67,7 @@ class CaActionHistoryService {
             {
                 "alignment":          'center',
                 "dataField":          'prevActionDate',
+                "dataType":           'string',
                 "caption":            lang.DATE_OF_PREVIOUS_ACTION,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
@@ -69,8 +75,9 @@ class CaActionHistoryService {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayMin',
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "dataType":           'string',
                 "caption":            lang.ACTION_DELAY_TIME,
                 "calculateCellValue": function (data) {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
@@ -80,11 +87,12 @@ class CaActionHistoryService {
                     let hrsMins = hrs + ' hrs, ' + mins + ' min';
                     let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
                     return cellVal;
-            },
+                },
             },
             {
                 "alignment":    'center',
                 "dataField":    'actionBy',
+                "dataType":     'string',
                 "caption":      lang.ACTION_BY,
                 "cellTemplate": (container, options) => {
                     if (options.data.actionBy) {
@@ -96,6 +104,7 @@ class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
+                "dataType":  'string',
                 "caption":   lang.REVISION
             },
             {

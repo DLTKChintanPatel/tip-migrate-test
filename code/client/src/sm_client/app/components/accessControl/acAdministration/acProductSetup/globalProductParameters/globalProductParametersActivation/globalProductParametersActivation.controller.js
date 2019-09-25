@@ -69,7 +69,7 @@ class globalProductParametersActivationController extends globalProductParameter
     loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
-            this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId;
+            this.domain.currentSelectedRecord.inactiveUserNotify = selectedRowsData[0].loginId;
             this.domain.recordIsEdited();
         }
     }

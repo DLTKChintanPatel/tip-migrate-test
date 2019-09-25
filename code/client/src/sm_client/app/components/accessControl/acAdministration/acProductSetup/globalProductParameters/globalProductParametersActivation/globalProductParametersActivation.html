@@ -95,8 +95,9 @@
                         <div class="col-sm-9 col-md-9 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}">{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}</label>
                         </div>
-                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;" >
                             <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off">
+                            <span ng-click="!vm.domain.viewOnly && vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </fieldset>

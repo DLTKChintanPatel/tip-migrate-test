@@ -1,4 +1,4 @@
-// LINT_TAG 5FF48BD187C2769958EB1282D6F791975287B1893AC37FED3D2A3A8A27A75E5E
+// LINT_TAG 1CA2636D17A757AE3239788E342603CCD834AF299736304802E8338CD173DE6D
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -15,9 +15,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
         var self = this;
         this.domain.routeScreenReadOnly = false;
-        if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ) {
             this.domain.routeScreenReadOnly = true;
-            if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+            if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }
@@ -35,7 +35,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
             this.domain.findRoutingStart = false;
-            this.domain.routeScreenReadOnly = this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834;
+            this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
         } );
 
@@ -674,6 +674,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 });
         }
     }
+
+    goToMfgSpecificCriteria() {
+        this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
+}
 }
 
 export default MdManufacturingPlanRoutingController;

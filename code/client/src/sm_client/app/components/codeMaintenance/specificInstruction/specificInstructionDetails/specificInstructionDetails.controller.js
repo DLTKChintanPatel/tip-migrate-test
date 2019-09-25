@@ -1,4 +1,4 @@
-// LINT_TAG 9B808530FA6B3D9768E2AAB506AD299703FADD00217255E7654646B8247D4FE3
+// LINT_TAG 2934945A06D3B7331E880DB14FFAFD39806015D9D60E019756F078780429B197
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -143,9 +143,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = this.originalSpecificInstruction.stepOrderSub;
             this.specificInstructionRecord.routeCode = this.originalSpecificInstruction.routeCode;
             this.specificInstructionRecord.routeNumber = this.originalSpecificInstruction.routeNumber;
-        } else {
+        } else if (initialValues) {
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
+        } else if (this.domain.operationStepFromRouting) {
+            this.specificInstructionRecord.operationCode = this.domain.operationStepFromRouting.operationCode;
+            this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
+            this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
+            this.domain.operationStepFromRouting = null;
+        } else {
+            this.specificInstructionRecord.stepOrder = null;
+            this.specificInstructionRecord.stepOrderSub = null;
         }
         this.initAttachmentBars();
         this.specificInstructionRecord.specificInstruction = '';

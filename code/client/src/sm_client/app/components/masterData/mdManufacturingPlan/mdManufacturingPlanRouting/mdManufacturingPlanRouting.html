@@ -1,9 +1,9 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-3">
+        <div class="col-md-2">
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</label>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-8">
             <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].FIND_ROUTING}}" ng-disabled="!vm.canFindRouting()" ng-click="vm.findRouting()">
                 {{vm.vari[0].FIND_ROUTING}}
             </button>
@@ -16,8 +16,11 @@
             <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REMOVE_ROUTING}}" ng-disabled="!vm.canRemoveRouting()" ng-click="vm.removeRoutingClick()">
                 {{vm.vari[0].REMOVE_ROUTING}}
             </button>
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-click="vm.goToMfgSpecificCriteria()">
+                {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+            </button>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-2">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>

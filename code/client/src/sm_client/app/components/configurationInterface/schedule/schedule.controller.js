@@ -1,4 +1,4 @@
-// LINT_TAG 114A72136A508B6BC96855AAF8AFF9E40FF7BDF43AF18188C38403C90DAC024B
+// LINT_TAG 7AA5D45DBABF7B2932F9B4E3BF53626B39B316EC9FA32D356FE86F6E9548E6F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -72,7 +72,6 @@ class scheduleController extends configurationInterface {
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
     }
 
     convertStringToTime(timeList, i = 0) {
