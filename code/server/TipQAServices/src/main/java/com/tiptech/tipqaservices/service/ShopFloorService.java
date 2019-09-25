@@ -1,4 +1,4 @@
-// LINT_TAG A2972EA845975B7722B39C9B8CC9E11EDEDC8AFD951F807A217054E685E51945
+// LINT_TAG 3EAB11EA6EF1A5D6DA8F45BB2091AE693A532BC84CA46BDBF13A58557187EEAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -753,8 +753,10 @@ public class ShopFloorService {
                         && specificInstructionToSave.getRouteNumber() == null) {
                     if(!isNull(specificInstructionToSave.getPlanNumber()) && !isNull(specificInstructionToSave.getPlanRevision())){
                         GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits);
-                        specificInstructionToSave.setRouteCode(routeCode.getRouteCode());    
-                        specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());  
+                        if(routeCode != null) {
+                            specificInstructionToSave.setRouteCode(routeCode.getRouteCode());    
+                            specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());  
+                        }
                     }
                     invlaidRouteCombination = false;
                 }
@@ -828,7 +830,7 @@ public class ShopFloorService {
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
-            if(!isNull(workOrder.getPlanNumber())) {
+            if(workOrder != null && !isNull(workOrder.getPlanNumber())) {
                 workOrder.setPlanApprovalStatus("NEW");
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
