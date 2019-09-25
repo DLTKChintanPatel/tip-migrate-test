@@ -1,4 +1,4 @@
-// LINT_TAG D4FDB9B5CF352D268703B6041A9C32BC3C1BC453BA4DB3E865D53D9DAB68A06
+// LINT_TAG AB5D4815B326984A46F772115BD81B27C299BEE47138A67C905BA2D4AA05C98D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,7 +403,7 @@ public class SupplierCategoryService {
         BigDecimal qualitySettings = request.getReceivingDeliveryWeight().add(request.getPoLineDeliveryWeight());
         BigDecimal deliverySettings = request.getQualitativeAnalysisWeight().add(request.getQRiQual()).add(request.getFinalNcRatingWeight()).add(request.getQCa()).add(request.getDpmoWeight());
         BigDecimal overallSettings = request.getRRiDel().add(request.getPoLineDeliveryWeightOverall()).add(request.getQualitativeAnalysisWeightOverall()).add(request.getRRiQual()).add(request.getFinalNcRatingWeightOverall()).add(request.getRCa()).add(request.getDpmoWeightOverall());
-        long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();
+        //long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();  //not needed, since there is not lot level calculations exists anymore; so weight is 100 by default now on pieces.
         long qualitativeWeightings = 0;
         if(request.getQicWeights() != null && request.getQicWeights().size() > 0){
             for(SrQicWeights qicWeights : request.getQicWeights()){
@@ -412,7 +412,7 @@ public class SupplierCategoryService {
         } else {
             qualitativeWeightings = 100; // If no QIC weights assigned, then validation is ok
         }
-        if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
+        if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
             isSrCategoryValid = false;
             response.setMessage("INVALID_CATEGORY_SETUP_WEIGHTS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
