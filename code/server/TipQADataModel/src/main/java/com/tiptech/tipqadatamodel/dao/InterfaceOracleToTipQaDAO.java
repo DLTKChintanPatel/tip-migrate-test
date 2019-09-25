@@ -1,4 +1,4 @@
-// LINT_TAG DEE4B5530505031B797E719B0006AFA2FA9B44DE407DE465FF325C16AEE7D93E
+// LINT_TAG 6E10642A2E274FEAC276E397AC715489EEBC624F19F79240AF0A3CB0A56A11EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3924,7 +3924,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setReceiptNum((String) queryResult[1]);
                     String receiverNum = (String) queryResult[2];
                     if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
-                        receiverNum = orgIds.get(0) + "-"+receiverNum;
+                        receiverNum = String.valueOf(orgIds.get(0))+ "-"+receiverNum;
                     }
                     if(isSalesOrder) {
                         salesOrderIndex = 1;
