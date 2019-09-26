@@ -1,4 +1,4 @@
-// LINT_TAG 1C68C636C0EA1B7BB74BAF83AE733106BDB5D992E329B439E982A6101765D30
+// LINT_TAG 7954BECBD800793FD45FF29A0C2D78D688D18E9A62DAB264AA1FCEF0A3B6C71
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -724,13 +724,10 @@ public class ManufacturingPlanService {
             saveObjectList.add(audit);
             
             GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
-            manufacturingChangeRecord.setApprovalStatus(latestPlan.getPlanApprovalStatus());
             manufacturingChangeRecord.setBusinessUnit(latestPlan.getBusinessUnit());
             manufacturingChangeRecord.setChanged("F");
-            manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
             manufacturingChangeRecord.setPlanRevision(latestPlan.getPlanRevision());
             manufacturingChangeRecord.setPlanNumber(latestPlan.getPlanNumber());
-            manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
 
             GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
 
@@ -820,13 +817,10 @@ public class ManufacturingPlanService {
       
                     
                     GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
-                    manufacturingChangeRecord.setApprovalStatus(manufacturinPlan.getPlanApprovalStatus());
                     manufacturingChangeRecord.setBusinessUnit(manufacturinPlan.getBusinessUnit());
                     manufacturingChangeRecord.setChanged("F");
-                    manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
                     manufacturingChangeRecord.setPlanRevision(1);
                     manufacturingChangeRecord.setPlanNumber(manufacturinPlan.getPlanNumber());
-                    manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
                     
                     GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
                     
