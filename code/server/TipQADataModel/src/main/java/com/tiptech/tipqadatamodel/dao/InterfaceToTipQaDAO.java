@@ -1,4 +1,4 @@
-// LINT_TAG C042F0A93B48245A4EAD4B11E9BA152300B5C81293C89A3A7CEA52C492A6FC4D
+// LINT_TAG 2AB77D2EDCCA23BA081FFCF5A4A62A4BAD11364FA5029D994FF1EC3BEE25406C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2031,7 +2031,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(ErrorHandler.getStat(false), missingPartNumber, stgBomUpper);
                         stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
@@ -2175,6 +2175,7 @@ public class InterfaceToTipQaDAO {
                         else {
                             snBomUpper.setRStatus("A");
                         }
+                        itemDAO.updateOrSaveObject(snBomUpper);
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                         response = false;
@@ -2183,9 +2184,7 @@ public class InterfaceToTipQaDAO {
                     stgBomUpper.setrStatus(response ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
                     stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
-
                 }
-
             }
             response = true;
         } catch(Exception e) {
@@ -3383,13 +3382,15 @@ public class InterfaceToTipQaDAO {
                         gWorkOrder.setCustomerId(stgCustomerId);
                     }
                     else {
-                        if (stgCustomerId != customerId) {
+                        if (!Objects.equals(customerId, stgCustomerId)) {
                             gWorkOrder.setCustomerId("MULTIPLE");
                         }
                     }
                     boolean isSuccess = true;
                     try {
                         gWorkOrderDAO.updaetGWorkOrder(gWorkOrder, logId, agentInfo, logs);
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order Customer Record: Work Order :" + gWorkOrder.getWorkOrder(), logs);
+
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                         isSuccess = false;
@@ -3397,6 +3398,8 @@ public class InterfaceToTipQaDAO {
                     stgWoCustomer.setrStatus(isSuccess ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
+                } else {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Work Order Customer Record for new Work Order:  ", logs);
                 }
             }
             return  true;
