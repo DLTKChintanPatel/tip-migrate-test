@@ -1,4 +1,4 @@
-// LINT_TAG 283831FEB2664110564A129F8ADC0E0ADE30C802A6F903DA2086650A19662084
+// LINT_TAG CFBC99537788DDF7F6CC01D8AF68FA37A84607AD64BE1DEB73C5EC04077270C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -257,5 +257,25 @@ public class StgVendorDAO {
         stgVendorSites.setvName2(stgVendorSites.validate("V_NAME_2", stgVendorSites.getvName2(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
         stgVendorSites.setTransType(stgVendorSites.validate("TRANS_TYPE", stgVendorSites.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendorSites.setBusinessUnit(stgVendorSites.validate("BUSINESS_UNIT", stgVendorSites.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+    }
+    
+    public Boolean updateOrSaveObject(Object object) {
+        Boolean isSuccess = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            session.saveOrUpdate(object);
+            tx.commit();
+            isSuccess = true;
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }

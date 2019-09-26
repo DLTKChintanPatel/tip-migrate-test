@@ -1,4 +1,4 @@
-// LINT_TAG A658B0207D6C8D9431FAB216C59F821633EC90BC4F4453250D7AEE7F35F09110
+// LINT_TAG 6816C8934E57B8D7EAE6B3AC07CADA6B250D825E6536A98DC427DDE6497293ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -334,8 +334,6 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private StgSerialNumDAO stgSerialNumDAO;
 
-    @Autowired
-    private RiSerialsDAO riSerialsDAO;
 
     @Autowired
     private RiTransactDAO riTransactDAO;
@@ -546,7 +544,7 @@ public class InterfaceToTipQaDAO {
         return  false;
     }
 
-    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) {
+    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) throws Exception {
         SrStatChange srStatChange= new SrStatChange();
         srStatChange.setSiteCode(siteCode);
         srStatChange.setNewStatus("U");
@@ -556,12 +554,16 @@ public class InterfaceToTipQaDAO {
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());;
         srStatChange.setCReason( newRecord ? "New Vendor / Site" : "'Vendor Address Change" );
-        supplierStatusCodesDAO.saveOrUpdateWithoutTransaction(srStatChange);
+        try{
+            stgVendorDAO.updateOrSaveObject(srStatChange);
+        }catch(Exception e){
+            throw e;
+        }
     }
 
     //private String getHostStatusDesc()
 
-    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) {
+    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         gHostVendorStatus.setSiteCode(SiteCode);
         gHostVendorStatus.setVStatus("U");
@@ -586,7 +588,11 @@ public class InterfaceToTipQaDAO {
         if(statusDesc.size() >  0) {
             gHostVendorStatus.setStatusDesc( statusDesc.get(0).getStatusDesc() );
         }
-        supplierStatusCodesDAO.saveOrUpdateWithoutTransaction(gHostVendorStatus);
+        try{
+            stgVendorDAO.updateOrSaveObject(gHostVendorStatus);
+        }catch(Exception e){
+            throw e;
+        }
     }
 
     private void updateChildVendorsSites(String businessUnit, String vNumber, String siteCode, String srCategory) throws Exception {
@@ -3565,7 +3571,7 @@ public class InterfaceToTipQaDAO {
             }
             Boolean saveResult = true;
             try {
-                srReceiverDAO.saveOrUpdateWithoutTransaction(srReceiver);
+                stgReceiverDAO.updateOrSaveObject(srReceiver);
             } catch (Exception e) {
                 saveResult = false;
             }
@@ -3947,7 +3953,7 @@ public class InterfaceToTipQaDAO {
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try {
-                    riSerialsDAO.saveOrUpdateWithoutTransaction(riSerial);
+                    stgReceiverDAO.updateOrSaveObject(riSerial);
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();

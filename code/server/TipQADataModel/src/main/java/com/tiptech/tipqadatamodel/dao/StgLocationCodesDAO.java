@@ -1,4 +1,4 @@
-// LINT_TAG B5203A948C6A7A59C1BF800B5F214CB2B4B87F6E33572BA87A6D9A3590F66DB9
+// LINT_TAG DE9DA42A3F7814A7F3BCBF2FFF82E23A7DAD36E9BE5BB97C59EFA1D474EB95AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -108,6 +108,7 @@ public class StgLocationCodesDAO {
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(StgLocationCodes.class);
             cr.add(Restrictions.eq("locationId",locationId));
+            cr.add(Restrictions.eq("rStatus","A"));
             stgLocationCode =  (StgLocationCodes) cr.uniqueResult();
             tx.commit(); 
         }catch(Exception e){
