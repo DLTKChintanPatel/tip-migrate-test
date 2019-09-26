@@ -1,4 +1,4 @@
-// LINT_TAG D76B73B027F8FD4B94CB9CEE4BAEE1C7FE80ACF7706B4F13BFA6E099B3FDDA8D
+// LINT_TAG 1C68C636C0EA1B7BB74BAF83AE733106BDB5D992E329B439E982A6101765D30
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1738,6 +1738,21 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         try(Session session = sessionFactory.openSession()) {
             String responseMessage = null;
+
+            GManufacturingPlan gManufactoringPlanResponse
+                    = manufacturingPlanDAO.UpdateGManufactoringPlan(
+                    request.planNumber,
+                    request.planRivision,
+                    userInfo.getLoginId(),
+                    request.businessUnit,
+                    session);
+            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
+            gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
+            gPlanAppr.setTransactedBy(gManufactoringPlanResponse.getWhoModified());
+            gPlanAppr.setItemValue(String.valueOf(gManufactoringPlanResponse.getPartNumber()));
+
+            response.setgManufacturingPlanResponse(gManufactoringPlanResponse);
+
             //Setting Routing records ready for approval
             GetRouteCodeByPlanRequestDTO routingRequest = new GetRouteCodeByPlanRequestDTO();
             routingRequest.setPlanNumber(request.planNumber);
@@ -1815,27 +1830,10 @@ public class ManufacturingPlanService {
                     }
                 }
             }
-            
+
             if (!isNullorEmpty(responseMessage)) {
                 response.setMessage(responseMessage);
-                return response;
             }
-            
-            GManufacturingPlan gManufactoringPlanResponse
-                    = manufacturingPlanDAO.UpdateGManufactoringPlan(
-                            request.planNumber,
-                            request.planRivision,
-                            userInfo.getLoginId(),
-                            request.businessUnit,
-                            session);
-            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
-            gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
-            gPlanAppr.setTransactedBy(gManufactoringPlanResponse.getWhoModified());
-            gPlanAppr.setItemValue(String.valueOf(gManufactoringPlanResponse.getPartNumber()));
-
-
-            response.setgManufacturingPlanResponse(gManufactoringPlanResponse);
-
             
             Long asmntOrder = 0L;
             gPlanAppr.setTransactionCompleted(dateUtils.getCurrentDBDate());
