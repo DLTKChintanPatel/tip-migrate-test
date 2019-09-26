@@ -1,4 +1,4 @@
-// LINT_TAG A8DC66AF8399D54D0A878EB915B44261A14BAE72FDB23A350D87E4441E03BAF5
+// LINT_TAG 660A97DEDA29370B1A1C7E1FAC32E1AD1F1195E5F04B827B3F5226C8AD8E4B45
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -129,7 +129,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 "alignment":    'center',
                 "dataField":    'associatedToReceipt',
                 "dataType":     "boolean",
-                "allowEditing": true,
+                "allowEditing": false,
                 "caption":      self.vari[0].ASSOCIATED_TO_RECEIPT
             },
             {

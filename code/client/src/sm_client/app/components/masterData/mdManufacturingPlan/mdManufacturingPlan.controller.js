@@ -1,4 +1,4 @@
-// LINT_TAG 578033E98C6A7642566CC648F10E8134C030F70AEECFA9FC10A4B4FEA4B3E0BC
+// LINT_TAG 6E4CC522ACE674262E7554D326D0F9021FE2ADCA989A4373CE1D69029CA98721
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -298,14 +298,16 @@ class MdManufacturingPlanController extends masterDataController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
-                        this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1);
-                        this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1);
+                        this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                        this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                    } else {
+                        this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                        this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
                     }
-                    this.domain.currentSelectedRecord = data.manufacturingPlan;
-                    this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
-                    this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
                     this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                 }
             });
@@ -323,7 +325,17 @@ class MdManufacturingPlanController extends masterDataController {
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.removeFromGrid();
+                        this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                        if (previousPlanIndex != -1) {
+                            this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                        }
+                        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                     }
                 });
             }
