@@ -641,7 +641,7 @@
         <property name="sendOnlyCompletedReceiver" type="string">
             <column length="1" name="SEND_ONLY_COMPLETED_RECEIVER" not-null="true"/>
         </property>
-        
+
         <property name="autoCreateLotConfiguration" type="string">
             <column length="1" name="AUTO_CREATE_LOT_CONFIGURATION" not-null="true"/>
         </property>
@@ -656,6 +656,9 @@
         </property>
         <property name="materialTransaction" type="string">
             <column length="1" name="MATERIAL_TRANSACTION"/>
+        </property>
+        <property name="allowMultiTime" type="string">
+            <column length="1" name="ALLOW_MULTI_TIME"/>
         </property>
     </class>
 </hibernate-mapping>
