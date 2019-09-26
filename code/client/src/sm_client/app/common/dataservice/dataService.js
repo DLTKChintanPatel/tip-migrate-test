@@ -1,4 +1,4 @@
-// LINT_TAG E9CAB29B4F39C90A268B9DD6ED555F44DBB83A833594AE9EBB0A7E5C49DB9330
+// LINT_TAG 5F2D584AD954E1C6AE0B041E35DE3296ED8DE0973FFD7151AD071C307F5015CA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3871,6 +3871,10 @@ class DataService {
         return this.doPut('sf/supervisorValidate', params);
     }
 
+    loginAuthenticate(params) {
+        return this.doPut('sfe/loginValidate', params);
+    }
+
     getAssignedSerialNumbersForWorkOrder(params) {
         return this.doPut('sf/getAssignedSerialNumbersForWO', params);
     }
@@ -3913,6 +3917,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    getClockedInForWOStep(params) {
+        return this.doPut('sfe/getClockedInForWOStep', params);
     }
 
     getSfeClock(params) {
