@@ -1,4 +1,4 @@
-// LINT_TAG 6D78F7AC99DE53752161E752348FE8D74B06D3864F8BC9472E3C1622F9BC1CA
+// LINT_TAG E127ED729C519CB7916FAC987CADBB9706DAB5D0731FA73519DE11C3F29DA692
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1709,7 +1709,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     
-    public List<WoOpStepResultDTO> getWoOpStepRel(String workOrder, String businessUnit, List<String> businessUnitList,long routeRev) {
+    public List<WoOpStepResultDTO> getWoOpStepRel(String workOrder, String businessUnit, List<String> businessUnitList,Long routeRev) {
 
         StringBuilder sb = new StringBuilder(2048);
       
