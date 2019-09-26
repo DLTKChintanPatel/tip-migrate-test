@@ -1,4 +1,4 @@
-// LINT_TAG ED18D10296B92EC372F7366AA98D2883AA92FEF151A90A92B9DEA5E666B693D5
+// LINT_TAG 1784DC3137E4ABBB4B0D6DC3F15178F2970DD75A83F848B4E22C85B3C75BC34B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -999,7 +999,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         List<GHostTrans> gHostTrans = new ArrayList<>();
         Session session = null;
         try {
-            session = sessionFactory.openSession();
+            session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS ");
             sql.append(" WHERE (MODULE_CODE = :moduleCode AND TRANSTAT = :transtat) ");
@@ -1016,9 +1016,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Error in receiverOut : " + e.getMessage(), logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
+
         }
         return gHostTrans;
     }
@@ -1137,11 +1135,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getNextSequenceFromPoRcvInterface(SessionFactory sessionFactoryORA, Long logId, List<AgentLogDTO> logs) throws Exception {
+    public Long getNextSequenceFromPoRcvInterface(Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         Long nextSequence = null;
-        Session session = null;
         try {
-            session = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT PO.RCV_INTERFACE_GROUPS_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
@@ -1150,9 +1146,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
+
         }
         return nextSequence;
     }
@@ -1295,11 +1289,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public List<Object[]> getOrgCodeToOrgIdMap(SessionFactory sessionFactoryORA, Long logId, List<AgentLogDTO> logs) throws Exception {
+    public List<Object[]> getOrgCodeToOrgIdMap(Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         List<Object[]> response = new ArrayList<>();
-        Session session = null;
         try {
-            session = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT ORGANIZATION_CODE, ORGANIZATION_ID ");
             sql.append(" FROM APPS.ORG_ORGANIZATION_DEFINITIONS ");
@@ -1310,9 +1302,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
+
         }
         return response;
     }
@@ -1478,7 +1468,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             Long locatorId = getLocatorId(record, gWareHouseLocation[iter], gWareHouseLocationBin[iter],
                     riPoDistributions, orgId, status, sessionFactoryORA, logId, logs);
-            Long nextSequence = getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+            Long nextSequence = getNextSequenceFromPoRcvInterface(session, logId, logs);
             StringBuilder sql = new StringBuilder(3000);
             sql.append(" INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
             sql.append(" INTERFACE_TRANSACTION_ID, PARENT_INTERFACE_TXN_ID, TRANSACTION_TYPE, INSPECTION_STATUS_CODE,");
@@ -1550,7 +1540,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             try {
 
                 for (int iter = 0; iter < acceptReject.length; iter++) {
-                    nextSequence = getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+                    nextSequence = getNextSequenceFromPoRcvInterface(session, logId, logs);
                     String status = acceptReject[iter];
                     BigDecimal quantity = qtyValues.get(iter);
 
@@ -1605,7 +1595,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 }
+                tx.commit();
             } catch (Exception e) {
+                tx.rollback();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Exception in insertion: " + e.getMessage(), logs);
             }
@@ -1614,7 +1606,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 record.setTranstat("C");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             }
-            tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1688,7 +1679,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Object response = null;
         Session session = null;
         try {
-            session = sessionFactoryORA.openSession();
+            session = sessionFactoryORA.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT ");
             sql.append(" " + fieldName + " ");
@@ -1763,7 +1754,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDisp.setTranstat("E");
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
 
-            nextSequence =  getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+            nextSequence =  getNextSequenceFromPoRcvInterface(session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" INSERT INTO INV.MTL_SERIAL_NUMBERS_INTERFACE ( ");
             sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
@@ -1803,7 +1794,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactoryORA.openSession();
             GHostTransDisp gHostTransDisp = getGHostTransDispByGHostTrans(gHostTrans, logId, logs);
-            Long nextSequence = getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+            Long nextSequence = getNextSequenceFromPoRcvInterface(session, logId, logs);
             String lotCode = gHostTransDisp.getLotCode();
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(gHostTrans.getBusinessUnit());
 
@@ -1928,7 +1919,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         List<GHostTrans> response = new ArrayList<>();
         Session session = null;
         try {
-            session = sessionFactory.openSession();
+            session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS ");
             sql.append(" WHERE (MODULE_CODE = 'RI' AND TRANSTAT IN ('R', 'P')) ");
@@ -1943,9 +1934,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
+
         }
         return response;
     }
@@ -1975,12 +1964,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getTransactionIdForCorrections(GHostTrans gHostTrans, SessionFactory sessionFactoryORA,
+    public Long getTransactionIdForCorrections(GHostTrans gHostTrans, Session sessionOra,
                                                Long logId, List<AgentLogDTO> logs) throws Exception {
         Long response = null;
-        Session sessionOra = null;
         try {
-            sessionOra = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
             Long interfaceTransactionId = null;
             GHostTransDeliver gHostTransDeliver = getTransDeliverByTransId(gHostTrans, logId, logs);
@@ -2003,9 +1990,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
-            if (sessionOra != null) {
-                sessionOra.close();
-            }
+
         }
         return response;
     }
@@ -2034,7 +2019,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
             StringBuilder sql = new StringBuilder(2000);
-            Long nextSequence = getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+            Long nextSequence = getNextSequenceFromPoRcvInterface(session, logId, logs);
             List<BigDecimal> tipQaReceiverValues = getTipQaReceiverValues(gHostTrans, orgId, sessionFactoryORA, logId, logs);
 
             /*header, line, location*/
@@ -2072,6 +2057,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     "GHostTrans record: Transaction Type: CORRECT, Quantity: " + negativeValue + " Host Order Number: "
                             + gHostTrans.getHostOrderNumber(), logs);
         } catch (Exception e) {
+            tx.rollback();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "GHostTrans record: Transaction Type: CORRECT, Quantity: " + negativeValue + " Host Order Number: "
                             + gHostTrans.getHostOrderNumber(), logs);
@@ -2094,9 +2080,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" ORDER BY TRANS_ID ");
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object> queryResult = sqlQuery.list();
+            List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
-                response = (GHostTrans) queryResult.get(0);
+                response = convertToGHostTrans(queryResult.get(0), logId, logs);
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -2169,6 +2155,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            tx.rollback();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
@@ -2179,11 +2166,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getPriorTransactionId(Long transId, SessionFactory sessionFactoryORA,
+    public Long getPriorTransactionId(Long transId, Session session, Session sessionOra,
                                       Long logId, List<AgentLogDTO> logs) throws Exception {
         Long response = null;
-        Session session = sessionFactory.openSession();
-        Session sessionOra = sessionFactoryORA.openSession();
         try {
             Long interfaceTransId = null;
             StringBuilder sql = new StringBuilder(1024);
@@ -2207,12 +2192,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
         } finally {
-            if (session != null) {
-                session.close();
-            }
-            if (sessionOra != null) {
-                sessionOra.close();
-            }
+
         }
         return response;
     }
@@ -2225,7 +2205,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
-            Long nextSequence = getNextSequenceFromPoRcvInterface(sessionFactoryORA, logId, logs);
+            Long nextSequence = getNextSequenceFromPoRcvInterface(session, logId, logs);
             String acceptReject = getAcceptRejectBasedOnQtyValues(gHostTrans, logId, logs);
             List<BigDecimal> tipQaReceiverValues = getTipQaReceiverValues(gHostTrans, logId, sessionFactoryORA, logId, logs);
 
@@ -2334,7 +2314,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                                  SessionFactory sessionFactoryORA, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session sessionOra = null;
-        
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             sessionOra = sessionFactoryORA.openSession();
@@ -2347,7 +2327,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         && "P".equals(record.getTranstat())) {
                         continue;
                     }
-                    Long transactinoId = getTransactionIdForCorrections(record, sessionFactoryORA, logId, logs);
+                    Long transactinoId = getTransactionIdForCorrections(record, sessionOra, logId, logs);
                     GHostTransDeliver gHostTransDeliver = getTransDeliverByTransId(record, logId, logs);
                     if (transactinoId == null) {
                         if ("P".equals(record.getTranstat())) {
@@ -2375,7 +2355,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                                 insertIntoGHostTransDeliverForCorrections(record, interfaceTransId, orgId, logId, logs);
 
-                                Long priorCheckedTransactionId = getPriorTransactionId(nextGHostTrans.getTransId(), sessionFactoryORA,
+                                Long priorCheckedTransactionId = getPriorTransactionId(nextGHostTrans.getTransId(), session, sessionOra,
                                         logId, logs);
                                 if (notNull(priorCheckedTransactionId)) {
                                     List<Long> positiveValues = getGHostTransQtyPositiveValues(record);
@@ -2409,6 +2389,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             tx.commit();
         } catch (Exception e) {
+            tx.rollback();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut", logs);
         } finally {
@@ -2431,7 +2412,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryORA.openSession();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent", logs);
 
-            List<Object[]> orgCodeToOrgIdMap = getOrgCodeToOrgIdMap(sessionFactoryORA, logId, logs);
+            List<Object[]> orgCodeToOrgIdMap = getOrgCodeToOrgIdMap(session, logId, logs);
             Boolean hasMultipleRows;
             Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, logId, logs);
 
