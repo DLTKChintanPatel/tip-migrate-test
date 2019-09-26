@@ -1,4 +1,4 @@
-// LINT_TAG E7F3F99463BF73890412672DA384CA138F1A57C7A3E6468B883FAF6E78065627
+// LINT_TAG A9C25FEB33B71AA4B768942140F713E3146C405A96DE54C37D0E6E7A07BAA2E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -751,7 +751,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
             }
 
-            if (!isNull(lastRan)) {
+            if (!isNull(lastRan) && isNull(subAgentWorkOrder)) {
                 sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
@@ -799,7 +799,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         query.setParameterList("orgIds", orgIds);
                     }
 
-                    if (!isNull(lastRan)) {
+                    if (!isNull(lastRan) && isNull(subAgentWorkOrder) ){
                         query.setParameter("lastRan", lastRan);
                     } else {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
@@ -883,7 +883,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
                 }  finally {
                     session.close();
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    if(isNull(subAgentWorkOrder)) {
+                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    }
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
                 }
 

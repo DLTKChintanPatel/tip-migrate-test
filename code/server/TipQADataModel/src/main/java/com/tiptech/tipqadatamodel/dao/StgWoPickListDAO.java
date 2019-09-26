@@ -1,4 +1,4 @@
-// LINT_TAG E11C0FAFC87CE2FB720EAC8725D1485841F0CD0054B7DDC294F2D0B1C4D6A38F
+// LINT_TAG 8A489970854106DE71D779E2361D2E6783065E6BBAC4B6F859EAC2948FB7423
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,8 @@ public class StgWoPickListDAO {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        stgWoPickList.setQtyRequired(trimValue(stgWoPickList.getQtyRequired()));
+
         try {
             validateWoPickList(stgWoPickList, logId, agentInfo, logs);
             if (stgWoPickList.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
@@ -77,14 +79,14 @@ public class StgWoPickListDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order: " + stgWoPickList.getWorkOrder(), logs);
+                        "Saved work order Pick List : " + stgWoPickList.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+                    "Saved work order Pick List : " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
@@ -237,7 +239,6 @@ public class StgWoPickListDAO {
         
         Session session = sessionFactory.openSession();
         try {
-//            validateWoPickList(stgWoPickList, logId, agentInfo);
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -249,25 +250,56 @@ public class StgWoPickListDAO {
             }
 
             tx.commit();
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                    "Saved work order: " + gWoPickList.getWorkOrder()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Saved work order: " + gWoPickList.getWorkOrder(), logs);
             
             response = true;
         } 
         catch (Exception e) {
-//            stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
+            throw  e;
         } finally {
             session.close();
         }
-        
         return response;
     }
-    
+
+    public List<GWorkOrdersPickList> getGWoPickLists(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("rStatus","A"));
+        return cr.list();
+    }
+
+    private Long trimValue(Long value) {
+        String stringValue = String.valueOf(value);
+        if(stringValue.length() <= 9) {
+            return value;
+        }
+        return Long.parseLong(stringValue.substring(0,8));
+    }
+
+    public BigDecimal getPickListSequenceNo(String workOrder, String hostOrganization, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.addOrder(Order.desc("picklistSeqNo"));
+        cr.setMaxResults(1);
+        List<GWorkOrdersPickList> queryList = cr.list();
+        if(queryList == null || queryList.size() == 0) {
+            return BigDecimal.ONE;
+        } else {
+            return queryList.get(0).getPicklistSeqNo().add(BigDecimal.ONE);
+        }
+    }
     
     
     private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
