@@ -1,4 +1,4 @@
-// LINT_TAG 4E59C77A089FFB6DDF8A61C06F9F0CF322936026F615ECFCF401988A6F01483D
+// LINT_TAG 6D9092862FAB6FD03A2D243C9809171B2D862C18830422DEC8AE2EBBC589904D
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -79,7 +79,13 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.summeryChanges = data.summeryChanges;
+                    let tempSummaryChanges = data.summeryChanges.map(item => {
+                        if (item.changed === 'F') {
+                            item.businessUnit = null;
+                        }
+                        return item;
+                    });
+                    this.domain.summeryChanges = tempSummaryChanges;
                     if (data.dateModified) {
                         this.domain.currentSelectedRecord.dateModified =  this.dateToFrmtDateDetailedWithoutAmPm(data.dateModified);
                     }
