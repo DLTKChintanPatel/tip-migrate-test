@@ -1,4 +1,4 @@
-// LINT_TAG 2AB77D2EDCCA23BA081FFCF5A4A62A4BAD11364FA5029D994FF1EC3BEE25406C
+// LINT_TAG EF2F2BDCCA51E5F43D214A5FB3A482142DE57DAF00E23FAC110786A6956295B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3117,7 +3117,7 @@ public class InterfaceToTipQaDAO {
                 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
-                if ("A".equals(stgRouting.getrStatus())) {
+                if ("A".equals(gRouting.getRStatus())) {
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
