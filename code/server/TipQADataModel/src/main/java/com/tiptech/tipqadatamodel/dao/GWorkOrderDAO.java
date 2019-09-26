@@ -1,11 +1,10 @@
-// LINT_TAG 181B59547886D880EE7EF541F524368CBAA73B589D1E395C227F5DDEDA3B08DE
+// LINT_TAG 12EEDBE05F9926D029941BC6ACC32C5EB6C2CE4944697D2C85564BCEF1A796E3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -111,8 +110,6 @@ public class GWorkOrderDAO {
             if(tx != null) {
                 tx.rollback();
             }
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Error Updating work order: " + gWorkOrders.getCustomerId() + gWorkOrders.getWorkOrder() + "; Exception: " + e.getMessage()));
-
             throw  e;
         } finally {
             session.close();

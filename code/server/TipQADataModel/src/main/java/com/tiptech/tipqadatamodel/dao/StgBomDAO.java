@@ -1,4 +1,4 @@
-// LINT_TAG F3A0BD41B690F886396EC96E9E3E6570BCA9E4956767C31CE6C7F6FEA85C1CC6
+// LINT_TAG A00A37D9452BEEDF61AB2B5DE6180F1728C96B55403A4BB66215A9D3D79AAB67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,7 +142,6 @@ public class StgBomDAO {
             tx.setTimeout(1000);
             validateBomLower(bomLower, logId, agentInfo, logs);
             if (bomLower.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
                 if (isNewRecord) {
                     session.save(bomLower);
                 }
@@ -153,7 +152,6 @@ public class StgBomDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
             }
-            tx.commit();
             response = true;
         }
         catch (Exception e) {

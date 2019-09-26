@@ -1,4 +1,4 @@
-// LINT_TAG BDDE855932AAB31DDCA77A2C7AE0C46AF85A9D9309D37C6F8B818CE63B23743C
+// LINT_TAG 82CF548117948778E7A6FFA054DBEF24645126DDAEB1AEED57EE6EC2BBE5D937
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -148,5 +148,25 @@ public class StgReceiverDAO {
         receiver.setHostOrganization(receiver.validate("HOST_ORGANIZATION", receiver.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setWorkOrder(receiver.validate("WORK_ORDER", receiver.getWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setStepOrderDesc(receiver.validate("STEP_ORDER_DESC", receiver.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
+    }
+    
+    public Boolean updateOrSaveObject(Object object) {
+        Boolean isSuccess = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            session.saveOrUpdate(object);
+            tx.commit();
+            isSuccess = true;
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }
