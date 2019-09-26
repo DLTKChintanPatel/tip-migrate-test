@@ -1,4 +1,4 @@
-// LINT_TAG A9C25FEB33B71AA4B768942140F713E3146C405A96DE54C37D0E6E7A07BAA2E2
+// LINT_TAG F430CC3685E3154DA0402F53D8F901B0FB9A47C845E65C00CEC18C990BB051D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2569,13 +2569,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_PROJECT_V";
             sql.append("select * from TIPQA_PROJECT_V ");
-            //sql.append("where upper(PROJECT_CATEGORY_SET) = :projectCategorySet ");
+            
             if (!isNull(lastRan)) {
                 sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
-            //Date hostRecordDateSets = null;
             Date currentDate = null;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -2591,8 +2590,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    //@TODO add filter
-                    //query.setParameter("categorySetName", agentOptions.project);  //"PURCHASING"
+                    
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
