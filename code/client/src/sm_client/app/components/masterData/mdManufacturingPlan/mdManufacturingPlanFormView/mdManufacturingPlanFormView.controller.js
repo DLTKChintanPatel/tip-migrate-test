@@ -24,7 +24,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+        this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
 
         let self = this;
 
@@ -51,18 +51,18 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.loadSummeryChanges();
 
         this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.saveData();
         });
 
         this.scope.$on('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
@@ -87,7 +87,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     });
                     this.domain.summeryChanges = tempSummaryChanges;
                     if (data.dateModified) {
-                        this.domain.currentSelectedRecord.dateModified =  this.dateToFrmtDateDetailedWithoutAmPm(data.dateModified);
+                        this.domain.currentSelectedRecord.dateModified =  this.frmtDateDetailedToDate(data.dateModified, true);
                     }
                     this.domain.currentSelectedRecord.whoModified = data.revisedBy;
                     this.domain.currentSelectedRecord.auditRevision = data.auditRevision;
