@@ -51,7 +51,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].PART_REVISION}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'">
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'" capitalize="true">
             </div>
             <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
                 <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
