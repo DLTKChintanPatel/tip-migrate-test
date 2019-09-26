@@ -1,4 +1,4 @@
-// LINT_TAG 1784DC3137E4ABBB4B0D6DC3F15178F2970DD75A83F848B4E22C85B3C75BC34B
+// LINT_TAG C5F22540CAE223A730D157085E090A4B68F8282D11CD31B68100F6A8C0E7BB29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,12 +68,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private GHostTransDispDAO gHostTransDispDAO;
-
-    @Autowired
-    private GHostVendorPartStatusDAO gHostVendorPartStatusDAO;
-
-    @Autowired
-    private GHostVendorCommodityStatusDao gHostVendorCommodityStatusDao;
 
     @Autowired
     private GHostTransDeliverDAO gHostTransDeliverDAO;
