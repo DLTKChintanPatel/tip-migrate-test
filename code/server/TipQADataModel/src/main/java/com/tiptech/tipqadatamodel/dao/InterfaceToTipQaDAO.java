@@ -1,4 +1,4 @@
-// LINT_TAG EF2F2BDCCA51E5F43D214A5FB3A482142DE57DAF00E23FAC110786A6956295B5
+// LINT_TAG FD351A94C77CD98DE7F7278D5E645B40263A6CFF0EEC059916E765D0CD9CE6E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1504,10 +1504,6 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
-        String masterItemOrganization = null;
-        if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
-            masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
-        }
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
@@ -1521,7 +1517,7 @@ public class InterfaceToTipQaDAO {
 
                 String[] propertiesToSkip = null;
 
-                if ("F".equals(warehouseItemRelationEnabled) || stgItemMaster.getWarehouse().equals(masterItemOrganization)) {
+                if ("F".equals(warehouseItemRelationEnabled)) {
                     GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
                     Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
                     if ("A".equals(itemMaster.getRStatus())) {
