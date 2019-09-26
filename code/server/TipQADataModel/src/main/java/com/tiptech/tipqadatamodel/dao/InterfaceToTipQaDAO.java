@@ -1,4 +1,4 @@
-// LINT_TAG FD351A94C77CD98DE7F7278D5E645B40263A6CFF0EEC059916E765D0CD9CE6E9
+// LINT_TAG 6802972FC4ABE22727CE29D374FB961DB8F376D4996FB670786A53728E17F302
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3146,15 +3146,14 @@ public class InterfaceToTipQaDAO {
                                 gRouting.setRouteNumber(1L);
                             }
                             else{
-                                String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                                propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
-                                        .toArray(String[]::new);
+
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
+                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
+                            propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
                                         new HashMap<>(), propertiesToSkip);
-                            //todo set work order to default value temporarrily as it was setting to null. Need analysis
-                            gRouting.setWorkOrder("N/A");
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
@@ -3351,7 +3350,7 @@ public class InterfaceToTipQaDAO {
             }
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+                    "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage());
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
         }
