@@ -1,4 +1,4 @@
-// LINT_TAG BB64A1EE2EA133BE8E108DAB54A52DAFB441C692100E3ADEED5FA4492DC360A5
+// LINT_TAG FA4FFAD406432F48E0BE1063A289173B562A7F0852590436DE72877A4902B8B7
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -22,6 +22,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
         this.gaApprovalsgridCanEdit = false;
+        this.isAllApproved = false;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
@@ -145,6 +146,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     } else {
                         this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        this.isAllApproved = this.doOtherApprovalsHasStatus();
                     }
                 });
         }
@@ -224,7 +226,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
                         if (data.message) {
                             this.showWarningMessage(data.message);
-                            this.loadGAApprovalsGrid();
+                            if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
+                                this.refreshParentData();
+                            }
                         } else {
                             this.refreshParentData();
                         }
