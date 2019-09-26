@@ -1,4 +1,4 @@
-// LINT_TAG FE8FEEB7D9329BC815E2C28179F37FD03C89F8DB26DE5C6C75FE273EB995FC21
+// LINT_TAG A658B0207D6C8D9431FAB216C59F821633EC90BC4F4453250D7AEE7F35F09110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,7 +113,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
-import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -3087,7 +3086,7 @@ public class InterfaceToTipQaDAO {
     }
     
     public Boolean processAgentRouting(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
         Boolean processRC = true;
         Boolean processRO = true;
@@ -3098,6 +3097,7 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
+                String errorMessage = null;
                 processRC = true;
                 processRO = true;
                 deleteRO = false;
@@ -3108,7 +3108,7 @@ public class InterfaceToTipQaDAO {
                 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
-                if ("A".equals(gRouting.getRStatus())) {
+                if ("A".equals(stgRouting.getrStatus())) {
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
@@ -3142,14 +3142,25 @@ public class InterfaceToTipQaDAO {
                             }
                             else{
                                 String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                                ArrayUtils.addAll(propertiesToSkip, defaultProperties);
+                                propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
+                                        .toArray(String[]::new);
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
                                         new HashMap<>(), propertiesToSkip);
-                            Boolean saveResult = gRouteCodeDAO.saveOrUpdateWithoutTransaction(gRouting);
+                            //todo set work order to default value temporarrily as it was setting to null. Need analysis
+                            gRouting.setWorkOrder("N/A");
+                            Boolean saveResult = true;
+                            try {
+                                gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
+                            } catch (Exception ex) {
+                                saveResult = false;
+                                errorMessage = ex.getMessage();
+                            }
+
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
                             stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         } else if (checkIfRoutingInfoChanged(stgRouting, gRouting) == false) {
                             // these records are unchanged. Mark as "C" in stg table
@@ -3160,15 +3171,14 @@ public class InterfaceToTipQaDAO {
                         
                     if (processRO) {
                         for (GRouteOperationSteps op: gRouteOperationStepsList) {
-                            List<String> businessUnitList = new ArrayList<>();
-                            businessUnitList.add(businessUnit);
-                            if (!newRecord && ( stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc()) ||
-                                    stgRouting.getOperationCode().equals(op.getOperationCode()) ||
-                                    stgRouting.getDeptCode().equals(op.getDeptCode()) ) ) {
+                            if (!newRecord && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc()) ||
+                                    stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(op.getOperationCode()) ||
+                                    stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()) ) ) {
                                 continue;
                             }
-                            GOperation gOperation = gOperationDAO.getOperation(op.getOperationCode(), businessUnitList, "A");
-                            if (gOperation.getGOperationPk() > 0L ) {
+                            GOperation gOperation = stgOperationDAO.getGOperation(op.getOperationCode(), businessUnit);
+
+                            if (gOperation != null && gOperation.getGOperationPk() > 0L ) {
                                 op.setLaunchExternalType(gOperation.getLaunchExternalType());
                                 op.setOpcodeRevision(gOperation.getRevision());
                                 op.setReworkStep(gOperation.getReworkStep());
@@ -3183,7 +3193,22 @@ public class InterfaceToTipQaDAO {
                                 op.setOpControlManufacturing("F");
                                 op.setOpControlOsp("F");
                             }
-                            gOperationDAO.saveOrUpdateWithoutTransaction(gOperation);
+
+                            if (op.getGRouteOperationStepsPk() < 1L) {
+                                op.setOperationCode(stgRouting.getOperationCode());
+                                op.setRouteRev(1);
+                                op.setAltOperation(stgRouting.getAltOperation());
+                                op.setFromHost("F");
+                            } else {
+                                op.setRouteRev(op.getRouteRev() + 1);
+                            }
+
+                            try {
+                                stgRoutingDAO.saveOrUpdateObject(op);
+                            } catch (Exception ex) {
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs);
+                            }
                         }
                     }
                     if (deleteRO) {
@@ -3194,11 +3219,19 @@ public class InterfaceToTipQaDAO {
                         // insert new RC record with max rev + 1
                         gRouting.setRouteRev(gRouting.getRouteRev()+ 1);
                         gRouting.setRStatus("A");
-                        
-                        Boolean saveResult = gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
-                        
+                        Boolean saveResult = true;
+                        try {
+                            gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, true);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
+
+
                         stgRouting.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
                         stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
+
                     }
                 }
             }
