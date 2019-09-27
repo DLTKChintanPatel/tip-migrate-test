@@ -1102,5 +1102,39 @@ class NcApprovalsController extends NonconformanceController {
             });
         }
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'true';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfig2() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.width = 500;
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 export default NcApprovalsController;

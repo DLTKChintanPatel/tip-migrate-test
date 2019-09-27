@@ -1,4 +1,4 @@
-// LINT_TAG B9DB83DACF7D6AB2F8B313C0D144EAE3F720C1D660E99F6AB34065E33F5030CB
+// LINT_TAG C88FBCF5E51F0773EC7D137C12A9D4C3C4FB91E1B84DAE1DB516BD0CF2217382
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,7 +15,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
-import { runClockOff, runClockOn } from '../common/sfeClock/sfeClock.controller';
+import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
@@ -1891,6 +1891,11 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
+    performMultiClock() {
+        $log.info("performMultiClock");
+        runMultiClock(this);
+    }
+
     performClockOn() {
         var self = this;
         this.doExtendChecks = true;
@@ -3414,7 +3419,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                    this.clockOff();
+                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                        this.clockOff();
+                    } else {
+                        this.performMultiClock();
+                    }
                 }
             }
         });
@@ -7535,7 +7544,7 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = dataGrid.getVisibleRows();
         this.selectedRowIndex = rows.findIndex(row => row.identifier == selectedRow.identifier);
         this.machineDataRetrievalMethod = '';
-        this.deviceId = !!selectedRow.deviceId ? selectedRow.deviceId : (!!customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
+        this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
 
         if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
             this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];

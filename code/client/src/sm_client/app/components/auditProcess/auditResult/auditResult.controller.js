@@ -792,6 +792,9 @@ class AuditResultController extends AuditProcessController {
                 this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                $("#1").attr('contenteditable', false);
+                $("#2").attr('contenteditable', true);
+                $("#5").attr('contenteditable', true);
                 this.applyMenuItemAccess();
                 this.loadCustomElementsData();
                 if (this.isRecordViewOnly) {
@@ -968,6 +971,8 @@ class AuditResultController extends AuditProcessController {
         this.gridCanEdit = false;
         this.domain.isAuditReadOnly = true;
         this.auditorsRemarksAttachSettings.isViewOnly = true;
+        $("#2").attr('contenteditable', false);
+        $("#5").attr('contenteditable', false);
         this.resultAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criteriaSectionElements ) {

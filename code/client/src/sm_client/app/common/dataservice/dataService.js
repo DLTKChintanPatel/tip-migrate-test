@@ -3875,6 +3875,10 @@ class DataService {
         return this.doPut('sf/supervisorValidate', params);
     }
 
+    loginAuthenticate(params) {
+        return this.doPut('sfe/loginValidate', params);
+    }
+
     getAssignedSerialNumbersForWorkOrder(params) {
         return this.doPut('sf/getAssignedSerialNumbersForWO', params);
     }
@@ -3917,6 +3921,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    getClockedInForWOStep(params) {
+        return this.doPut('sfe/getClockedInForWOStep', params);
     }
 
     getSfeClock(params) {

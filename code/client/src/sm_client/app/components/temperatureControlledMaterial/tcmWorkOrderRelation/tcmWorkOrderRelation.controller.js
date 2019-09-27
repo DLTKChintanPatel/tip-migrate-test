@@ -1,4 +1,4 @@
-// LINT_TAG 6CF658A400F1C00F03935CA597B6F4451D7171CDA0A40956658D468676B235B0
+// LINT_TAG 6120D149E435871C850041EA35A600C384D26793F56B69FDBC106C28B725A606
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -348,6 +348,10 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.currentInputField.parentWorkOrder = '';
         this.domain.currentInputField.childWorkOrder = '';
         this.queryData();
+    }
+
+    cancelButtonDisabled() {
+        return !(!!this.domain.originalGridData && this.domain.originalGridData.length > 0);
     }
 
     // add a new record

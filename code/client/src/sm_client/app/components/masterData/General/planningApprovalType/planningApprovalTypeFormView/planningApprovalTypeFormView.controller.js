@@ -1,4 +1,4 @@
-// LINT_TAG 814431F08F27A9BDFD1F295E00B708DBF43D0166290EB9E2B48B0CE67DF127E2
+// LINT_TAG 7E7E9DDF79E148CAC2EE5EB0C87AE5DB4929BBAAC0AD6BA6E5087F1EAACC9566
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -120,6 +120,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }, 0);
 
         this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+        this.formMode = this.enums.FROM_MODE_BROWSE;
     }
 
     setFormEditMode() {
@@ -495,6 +496,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     this.focusGridApprovalGroupField();
+                    this.formMode = this.enums.FROM_MODE_BROWSE;
                 });
             return d.promise();
         }
@@ -535,6 +537,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
             });

@@ -1723,7 +1723,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canSaveNcSubscription() {
-        return this.ncSubscriptionModified && this.ncSubscriptionModifiedRow.loginId && this.ncSubscriptionModifiedRow.subscriptionIdent;
+        return this.ncSubscriptionModified && this.ncSubscriptionModifiedRow.loginId;
     }
 
     canCancelNcSubscription() {
@@ -1929,20 +1929,6 @@ class NonconformanceController extends ComponentController {
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
                         getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'loginId');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessNc').modal('show');
-        } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.ncSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredNcSubscriptionData();
-                angular.element('#warningMessNc').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-                        getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
                 }
@@ -2331,6 +2317,14 @@ class NonconformanceController extends ComponentController {
                         }
                         this.ncSubscriptionGridData[i].loginId = rows[0].loginId;
                         this.ncSubscriptionModifiedRow.loginId = rows[0].loginId;
+                        this.ncSubscriptionGridData[i].email = rows[0].email;
+                        this.ncSubscriptionGridData[i].phone = rows[0].phone;
+                        this.ncSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.ncSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.ncSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.ncSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.ncSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.ncSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }

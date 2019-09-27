@@ -1,4 +1,4 @@
-// LINT_TAG 7E9F917F3C14A5BCC2A4FADB72631AB8AF786BC3DD9944CAD4BBF7C92AD4DCF1
+// LINT_TAG 7B1B37F2B420B352E22DBE9556D86CD35CDD53A5496EA283B91C24A55A8D2871
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -92,6 +92,10 @@ class MaterialAllocationController extends ComponentController {
         this.domain.canSubmit = false;
         this.pnList = [];
         this.submitData.partNumber = "";
+    }
+
+    cancelButtonDisabled() {
+        return !((!!this.domain.upperGridData && this.domain.upperGridData.length > 0) || (!!this.domain.lowerGridData && this.domain.lowerGridData.length > 0));
     }
 
     getListUpperGridConfig(self) {
