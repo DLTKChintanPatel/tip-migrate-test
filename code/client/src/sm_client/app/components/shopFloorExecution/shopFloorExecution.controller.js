@@ -1,4 +1,4 @@
-// LINT_TAG C88FBCF5E51F0773EC7D137C12A9D4C3C4FB91E1B84DAE1DB516BD0CF2217382
+// LINT_TAG 57F4D6FE3B4B9F36D9467B754D04D93D3B5FCF7367E61A87FF80A7D112598BBD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7668,6 +7668,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelTransactMaterialGridData() {
         let params = {
+            "partNumber":    this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
             "projectId":     this.domain.selectedWorkOrderData.projectId,
             "taskId":        this.domain.selectedWorkOrderData.taskId,
             "planningGroup": this.domain.selectedWorkOrderData.planningGroup,
