@@ -1,4 +1,4 @@
-// LINT_TAG 7F2B3365F2DC9618BBC3CD7809ECE44E79252EBDAB891804F4AC8346AFBCFC86
+// LINT_TAG 3B74C7B79095B27ACA045681906C76A5A92F45DBD094A1D2E877800D61DC14A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1179,6 +1179,14 @@ public class ReceivingDAO extends BaseDAO {
             if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
                 sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
             }
+            
+            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
+            }
+            
+            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
+            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
@@ -1208,6 +1216,12 @@ public class ReceivingDAO extends BaseDAO {
             }
             if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
                 query.setParameter("customer", request.getCustomer());
+            }
+            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+                query.setParameter("commRefNum", request.getCommodity());
+            }
+            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+                query.setParameter("partGroup", request.getPartGroup());
             }
 
             List<Object[]> qryResponse = query.list();

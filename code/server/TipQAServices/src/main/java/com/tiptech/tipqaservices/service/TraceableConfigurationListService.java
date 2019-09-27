@@ -1,4 +1,4 @@
-// LINT_TAG 1073586BC71E38E4450B5D73E8146EE2C14680875D1D93A917B63FEE2E297593
+// LINT_TAG 5B3B8589A580A076E9D461DBB02E876138039520F9369A8A4D1BA93BDCF2B40
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1996,7 +1996,7 @@ public class TraceableConfigurationListService {
             upper.setExternallyManaged(upperItem.getExternallyManaged());
             upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
             response.setUpperLevel(upper);
-            List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
+            List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), req.getBusinessUnit());
             for(SnBomLower temp : lower) {
                 GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
                 if(item != null) {
@@ -2302,8 +2302,7 @@ public class TraceableConfigurationListService {
 
     public TcBOMUpperResponseDTO getTraceableBOMAuditList(TcBOMRequestDTO req) {
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSnBOMUpperList(itemDAO.getsnBomUpperLevelHist(req.getUlsn(), buList));
+        response.setSnBOMUpperList(itemDAO.getsnBomUpperLevelHist(req.getUlsn(), req.getBusinessUnit()));
         return response;
     }
 
