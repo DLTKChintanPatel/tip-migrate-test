@@ -1,4 +1,4 @@
-// LINT_TAG 4E2386BAE4AD9BBCD900153AEE9D485305A857D16A6B2839BDD7CD06BFD714E1
+// LINT_TAG 7D7AF38EBB842E3BF3AB69F36C3697FA0974BF06BC62F7C1AA22815E703EC3E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1035,7 +1035,7 @@ class AppController extends ComponentController {
 
     userCanViewPage(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
+        return this.userData.menuAccessMap && (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
     }
 
     userCanViewPageForGt(menuItem) {
