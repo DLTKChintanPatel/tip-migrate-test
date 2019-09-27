@@ -1,4 +1,4 @@
-// LINT_TAG F05A7651BA53BE9B4440A2DE088BB2748ED99B118FC0CEB411E3EC8E219F64ED
+// LINT_TAG 2CB30369FE04C7ADAB4F2B621E74583DB60A4EE5FA31645FA6815FB99D9B116D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -464,9 +464,12 @@ public class UserDAO extends BaseDAO {
                    " AC.PART_BUYER,"+
                    " AC.PART_PLANNER,"+
                    " AB.BUSINESS_UNIT, "+
-                   " AB.WORK_SHIFT" +
+                   " AB.WORK_SHIFT, " +
+                   " AB.PERSONNEL_TITLE, " +
+                   " DEPT.DEPT_NAME" +
                    " FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC ON (CC.LOGINID = AC.LOGINID)\n" +
+                   " LEFT JOIN G_DEPARTMENTS DEPT ON (AB.DEPT_NUM  = DEPT.DEPT_NUMBER)\n" +
                    " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT)"+
                    " WHERE (AB.LOGINID = AC.LOGINID) "+
                    " AND (AC.LOGINID IS NOT NULL)"+
@@ -582,6 +585,8 @@ public class UserDAO extends BaseDAO {
              temp.setPartPlanner((String) element[9]);
              temp.setBusinessUnit((String) element[10]);
              temp.setWorkShift((String) element[11]);
+             temp.setPersonnelTitle((String) element[12]);
+             temp.setDepartmentName((String) element[13]);
              response.add(temp);
          }
         
