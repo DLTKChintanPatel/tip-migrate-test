@@ -1,4 +1,4 @@
-// LINT_TAG A87515D47013E5BE6D0279B9FBAF595E2CD639130A986BD60211F61DEE727FC7
+// LINT_TAG 3D7979E41713EE660F462B1B314B51591B4A9320309C59B610EEE588A6ED6CA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -338,7 +338,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("BUSINESS_UNIT_LIST", businessUnits);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
         query.setParameter("LL_ULSN", ulsn);
         query.setParameter("UL_REV", ulRev);
 
