@@ -1,4 +1,4 @@
-// LINT_TAG AA50EC558AB0A9D09BE5294736E7B30837EB8176D985AD08375C40D1369E8200
+// LINT_TAG 72B5B8BA57AF983D01CEF1D24FFE0219ABCDC87428426F69FC395B6910769C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3461,7 +3461,7 @@ public class ShopFloorService {
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
         response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
-        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
+        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
         return response;
     } 
     
