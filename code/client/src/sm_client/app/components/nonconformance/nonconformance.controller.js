@@ -1,4 +1,4 @@
-// LINT_TAG 63E07526BFDE5026C9699D2456B54703CEF615080DF83C01EB561450E20F2A3A
+// LINT_TAG FB2B65BBBE4A25BF7F28E8A7F3B754B522B7C412F356D6933565967C2D744718
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFi
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
-    constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
         super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
         if (!this.domain.startMs) {
@@ -37,6 +37,7 @@ class NonconformanceController extends ComponentController {
 
         this.getPwadmin();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncCaTypeGridContainer = "ncCaTypeGridContainer";
@@ -326,8 +327,45 @@ class NonconformanceController extends ComponentController {
             "ncsn":         ncsn,
         };
 
-        this.dataService.nonconformanceLock(params);
+        this.dataService.nonconformanceLock(params).then( result => {
+            if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
+            }
+        });
         this.domain.lockedNcsn = ncsn;
+    }
+
+    checkRecordLockStatus(ncsn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       ncsn,
+            "moduleCode":   "NC"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
     }
 
     saveAndCleanup(request, cleanup) {
@@ -507,6 +545,9 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+            if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+                this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+            }
             this.ncscope.$broadcast('NC_RECORD_CHANGED');
         } else {
             this.navigateToPage('nclist');

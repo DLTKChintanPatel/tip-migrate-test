@@ -1,4 +1,4 @@
-// LINT_TAG 60D0693DE57DFACA1904BE7EC62AD5CB5BEF07B6F8456639550C463C1614435F
+// LINT_TAG 70494B8F3CE28488F5B902605B94CE93F92FC40F22E649FEF96C9AEE8EF605F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,8 +28,8 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService) {
-        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
+    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService) {
+        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -1660,7 +1660,21 @@ class NcIdentificationController extends NonconformanceController {
                 this.enableDisableFields();
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
                 }
                 if (this.isFromNcUIConfig) {
@@ -1973,6 +1987,10 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcUpdating = true;
             this.ncRecord.ncWhoResp = this.userData.loginId;
             this.domain.ncTypeModified = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
         if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
             this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
@@ -4010,6 +4028,8 @@ class NcIdentificationController extends NonconformanceController {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -4022,6 +4042,7 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
