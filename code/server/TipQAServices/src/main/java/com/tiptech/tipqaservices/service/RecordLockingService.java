@@ -1,4 +1,4 @@
-// LINT_TAG 67B90A6A7A3FBB14E559F7AA23B99477DE1C9EBFF29149B13FE93842BD852783
+// LINT_TAG 58B529FA29556FE3BBEE3D5F1DA575A85BEA2D00E4FF175582A802DFFFDA13FD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.MassRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
@@ -61,7 +62,11 @@ public class RecordLockingService {
             }
             recordLockingResponse.setSuccess(true);
             recordLockingResponse.setMessage("The record has been locked successfully.");
-            
+            if(lockedResponse == null) {
+                lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+            }
+            RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true);
+            recordLockingResponse.setLockStatus(lockStatus);
             //Init Time Tracking
             if(isActivateTimeTrac){
                 Date startDate = null;
@@ -105,8 +110,25 @@ public class RecordLockingService {
             response.append(lockedResponse[0]).append(": ").append(lockedResponse[2]).append(" locked on ").append(lockedResponse[1]);
             recordLockingResponse.setSuccess(false);
             recordLockingResponse.setMessage(response.toString());
+            RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true);
+            recordLockingResponse.setLockStatus(lockStatus);
             return recordLockingResponse;
         }
+    }
+    
+    public RecordLockStatusDTO getRecordLockStatus(long lockSN, String moduleCode, String loginId, String businessUnit, boolean isActivateTimeTrac) throws Exception{
+        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+        if(isNull(loginId)){
+            throw new IllegalArgumentException(objToString(loginId, String.class));
+        }
+        RecordLockStatusDTO response = new RecordLockStatusDTO();
+        if (lockedResponse == null || loginId.equals(lockedResponse[0])){
+            response.setIsLocked(false);
+        }
+        else {
+            response = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true);
+        }
+        return response;
     }
     
     public RecordLockingResponseDTO unLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{

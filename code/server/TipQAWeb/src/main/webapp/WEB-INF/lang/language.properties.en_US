@@ -9163,3 +9163,7 @@ REQUIRED_QTY = Required Qty
 AVAILABLE_MATERIAL = Available Material
 BIN = Bin
 EXPIRATION = Expiration
+SPLIT_FROM_NC_NUMBER = Split from NC number
+RECORD_LOCK_INFO_MESSAGE = The record is currently locked by %1% (%2%) on %3%.
+RECORD_IS_NOT_LOCKED = Record is not Locked
+
