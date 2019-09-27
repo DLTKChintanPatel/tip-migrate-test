@@ -1,4 +1,4 @@
-// LINT_TAG A86A5247B14D92D5BF62C80FF75DFD3F610952C103C828F9BBE80B28E454EB8F
+// LINT_TAG C6664208B539E4168BD80DE34F8E772454112AF8BFAFD6D3A968FD8EA6B4CEC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1302,7 +1302,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     canSaveChSubscription () {
-        return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId && this.chSubscriptionModifiedRow.subscriptionIdent;
+        return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId;
     }
 
     canCancelChSubscription () {
@@ -1473,20 +1473,6 @@ class ComplaintHandlingController extends ComponentController {
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
                         getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'loginId');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessCh').modal('show');
-        } else if (this.chSubscriptionModified && !this.chSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.chSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredChSubscriptionData();
-                angular.element('#warningMessCh').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
-                        getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
                 }

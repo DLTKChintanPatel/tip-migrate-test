@@ -1,4 +1,4 @@
-// LINT_TAG D291BEFE629A1AA5A00FF9CA5B1FA7D9F04DF4BEF220F8325DB368DAD66E228A
+// LINT_TAG B2F98F469D6D94EEDAD48E9A03901A5D709CDAE067BB1339A5F7EFCC95EC85DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,14 +605,14 @@ class NonconformanceController extends ComponentController {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.ncTypeList) {
-                        this.ncTypeListGridData = data.ncTypeList;
                             this.ncTypeListGridData = data.ncTypeList;
-                        this.domain.isNcCreating = true;
-                        this.domain.isNcCreateInit = true;
-                        angular.element('#NcTypeSelect').modal('show');
+                            this.ncTypeListGridData = data.ncTypeList;
+                            this.domain.isNcCreating = true;
+                            this.domain.isNcCreateInit = true;
+                            angular.element('#NcTypeSelect').modal('show');
                         } else {
                             this.messageDialogBoxService.show("ERROR_ENCOUNTERED", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
+                        }
                     }
                 });
         }
@@ -1682,7 +1682,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canSaveNcSubscription() {
-        return this.ncSubscriptionModified && this.ncSubscriptionModifiedRow.loginId && this.ncSubscriptionModifiedRow.subscriptionIdent;
+        return this.ncSubscriptionModified && this.ncSubscriptionModifiedRow.loginId;
     }
 
     canCancelNcSubscription() {
@@ -1888,20 +1888,6 @@ class NonconformanceController extends ComponentController {
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
                         getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'loginId');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessNc').modal('show');
-        } else if (this.ncSubscriptionModified && !this.ncSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.ncSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredNcSubscriptionData();
-                angular.element('#warningMessNc').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].ncSubscriptionRelationPk === this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-                        getGridInstance(this.ncSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
                 }
@@ -2412,10 +2398,10 @@ class NonconformanceController extends ComponentController {
                                 this.popupView = this.popupView ? this.popupView : [];
                                 this.popupView.push(data.elements[i]);
                             } else {
-                            this.NCDrawerView.push(data.elements[i]);
+                                this.NCDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
-                }
                 }
             });
         }
@@ -3347,7 +3333,7 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
                 angular.element( '#' + modalId ).modal( 'show' );
                 return true;
-}
+            }
             return false;
         }
         return false;

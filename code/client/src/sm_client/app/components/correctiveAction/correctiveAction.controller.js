@@ -1,4 +1,4 @@
-// LINT_TAG 625BA70198185DB80258CD589779BFFB7CFB419CC98A041CEFB3553B3467EC5A
+// LINT_TAG 5F6DE6716C689D387555EEC2999432579C2F3D6F59D7A2BF811BE032245D1225
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1448,7 +1448,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canSaveCaSubscription () {
-        return this.caSubscriptionModified && this.caSubscriptionModifiedRow.loginId && this.caSubscriptionModifiedRow.subscriptionIdent;
+        return this.caSubscriptionModified && this.caSubscriptionModifiedRow.loginId;
     }
 
     canCancelCaSubscription () {
@@ -1624,20 +1624,6 @@ class CorrectiveActionController extends ComponentController {
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
                         getGridInstance(this.caSubscriptionGridContainer).editCell(i, 'loginId');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessCa').modal('show');
-        } else if (this.caSubscriptionModified && !this.caSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.caSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredCaSubscriptionData();
-                angular.element('#warningMessCa').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
-                        getGridInstance(this.caSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
                 }
