@@ -9154,7 +9154,7 @@ TOTAL_ISSUED_QUANTITY = Total Issued Quantity
 TOTAL_REQUIRED_QUANTITY = Total Required Quantity
 OVER_CONSUMPTION_AUTHORIZATION_REQUIRED = Over-Consumption Authorization Required
 PLEASE_ENTER_A_TRANSACTION_QUANTITY = Please enter a Transaction Quantity
-CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED = Cannot De-Allocate more Material than has been Issued. Please enter another Transaction Quantity
+CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED = Cannot De-Allocate more Material than has been Issued. Please enter another Transaction Quantity 
 THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ = The Required Quantity for this item is %1%, and you are transacting %2%. Do you wish to continue?
 HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING = Warning. The Operation Code is currently associated to one or more active Routing (%1%) and cannot be deleted
 LOCATE_MATERIAL = Locate Material
@@ -9166,3 +9166,7 @@ EXPIRATION = Expiration
 ALLOW_MULTI_TIME = Allow Multiple Users to Charge Labor on a Single Machine SFE Operation
 CURRENT_CLOCKED_IN_USERS = Currently Clocked In Users
 CLOCK_IN_TIME = Clocked In Time
+SPLIT_FROM_NC_NUMBER = Split from NC number
+RECORD_LOCK_INFO_MESSAGE = The record is currently locked by %1% (%2%) on %3%.
+RECORD_IS_NOT_LOCKED = Record is not Locked
+

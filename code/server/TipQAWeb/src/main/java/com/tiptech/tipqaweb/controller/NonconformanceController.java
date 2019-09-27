@@ -1,4 +1,4 @@
-// LINT_TAG 74B1F774E665A11277254F15081F650DB168F8F9184B557A2342537AAE8C8560
+// LINT_TAG 20CAC225C5828584B652C84AD052132DD4CFFF849125202B2CEF4CD03E62E678
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,7 @@ import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -166,6 +167,9 @@ public class NonconformanceController {
     
     @Autowired
     private NcPopupService ncPopupService;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody
@@ -363,6 +367,9 @@ public class NonconformanceController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                if(response.isSuccess()) {        
+                    pushNotificationService.publish(aRequest.getNcsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+            }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
