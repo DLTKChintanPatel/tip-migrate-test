@@ -2085,18 +2085,6 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "name": lang.REPORTS,
-                        "li":   [
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
-                                "name":       lang.RI_WARNING,
-                                "url":        "app.riwarning.riwarningschedule",
-                                "parentName": "app.riwarning",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
-                            }
-                        ]
-                    },
-                    {
                         "name": lang.PRIORITY_LIST,
                         "li":   [
                             {
@@ -2130,108 +2118,26 @@ class AppController extends ComponentController {
                         ]
                     }
                     ]
-                }, {
+                }, 
+                {
+                    "menuName": lang.REPORTS,
+                    "ul": [
+                        {
+                            "li":   [
+                                {
+                                    "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
+                                    "name":       lang.RI_WARNING,
+                                    "url":        "app.riwarning.riwarningschedule",
+                                    "parentName": "app.riwarning",
+                                    "accessType": this.userData.menuAccessMap.RIfrmRiWarning36 ? this.userData.menuAccessMap.RIfrmRiWarning36.accessType : "N"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
                     "menuName": lang.ADMINISTRATION,
                     "ul":       [ {
-                        "name": lang.MODULE_SETUP,
-                        "li":   [ {
-                            "isVisible":  this.userCanViewPage('RIfrmRiSetup480'),
-                            "name":       lang.RI_PARAMETERS,
-                            "url":        "app.riparameters.activation",
-                            "parentName": "app.riparameters",
-                            "accessType": this.userData.menuAccessMap.RIfrmRiSetup480 ? this.userData.menuAccessMap.RIfrmRiSetup480.accessType : "N"
-                        }, ]
-                    },
-                    {
-                        "name": lang.GENERAL,
-                        "li":   [
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
-                                "name":       lang.RECEIVING_INSPECTION_MAINTENANCE,
-                                "url":        "app.rimaintenance.rimaintenancelist",
-                                "parentName": "app.rimaintenance",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiCommodityToCriteria70'),
-                                "name":       lang.COMMODITY_TO_COMMON_RELATION,
-                                "url":        "app.ricommoditytocommonrelation.ricommodityquery",
-                                "parentName": "app.ricommoditytocommonrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70 ? this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmClauseToCriteria70'),
-                                "name":       lang.CLAUSE_TO_COMMON_RELATION,
-                                "url":        "app.riclausetocommonrelation.riclausetocritclausequery",
-                                "parentName": "app.riclausetocommonrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmClauseToCriteria70 ? this.userData.menuAccessMap.RIfrmClauseToCriteria70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),
-                                "name":       lang.PART_GROUP_TO_COMMON_RELATION,
-                                "url":        "app.ripartgrouptocommonrelation.ripartgroupquery",
-                                "parentName": "app.ripartgrouptocommonrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmProjectToProgram70'),
-                                "name":       lang.PROJECT_TO_PROGRAM_RELATION,
-                                "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
-                                "parentName": "app.projecttoprogramrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmProjectToProgram70 ? this.userData.menuAccessMap.RIfrmProjectToProgram70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRISkipLotTmpl70'),
-                                "name":       lang.SKIP_LOT,
-                                "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
-                                "parentName": "app.riskiplotgeneral",
-                                "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
-                                "name":       lang.FAI_INSPECT,
-                                "url":        "app.rifai.rifaiquery",
-                                "parentName": "app.rifai",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRICommCrit70'),
-                                "name":       lang.COMMON_CRITERIA,
-                                "url":        "app.ricommoncriteria.ricommoncriteriaquery",
-                                "parentName": "app.ricommoncriteria",
-                                "accessType": this.userData.menuAccessMap.RIfrmRICommCrit70 ? this.userData.menuAccessMap.RIfrmRICommCrit70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRICriteria70'),
-                                "name":       lang.SPECIFIC_CRITERIA,
-                                "url":        "app.rispecificcriteria.rispecificcriteriaquery",
-                                "parentName": "app.rispecificcriteria",
-                                "accessType": this.userData.menuAccessMap.RIfrmRICriteria70 ? this.userData.menuAccessMap.RIfrmRICriteria70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiDefaultCriteria70'),
-                                "name":       lang.DEFAULT_CRITERIA,
-                                "url":        "app.ridefaultcriteria",
-                                "parentName": "app.ridefaultcriteria",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiDefaultCriteria70 ? this.userData.menuAccessMap.RIfrmRiDefaultCriteria70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('RIfrmRiMaster70'),
-                                "name":       lang.RI_MASTER_RELATION,
-                                "url":        "app.rimasterrelation.rimasterrelationquery",
-                                "parentName": "app.rimasterrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
-                            }
-                        ]
-                    },
-                    {
                         "name": lang.CODE_MAINTENANCE,
                         "li":   [
                             {
@@ -2242,6 +2148,105 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
                             },
                         ]
+                    } ,
+                    {
+                        "name": lang.GENERAL,
+                        "li":   [
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmClauseToCriteria70'),
+                                "name":       lang.CLAUSE_TO_COMMON_RELATION,
+                                "url":        "app.riclausetocommonrelation.riclausetocritclausequery",
+                                "parentName": "app.riclausetocommonrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmClauseToCriteria70 ? this.userData.menuAccessMap.RIfrmClauseToCriteria70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiCommodityToCriteria70'),
+                                "name":       lang.COMMODITY_TO_COMMON_RELATION,
+                                "url":        "app.ricommoditytocommonrelation.ricommodityquery",
+                                "parentName": "app.ricommoditytocommonrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70 ? this.userData.menuAccessMap.RIfrmRiCommodityToCriteria70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRICommCrit70'),
+                                "name":       lang.COMMON_CRITERIA,
+                                "url":        "app.ricommoncriteria.ricommoncriteriaquery",
+                                "parentName": "app.ricommoncriteria",
+                                "accessType": this.userData.menuAccessMap.RIfrmRICommCrit70 ? this.userData.menuAccessMap.RIfrmRICommCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiDefaultCriteria70'),
+                                "name":       lang.DEFAULT_CRITERIA,
+                                "url":        "app.ridefaultcriteria",
+                                "parentName": "app.ridefaultcriteria",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiDefaultCriteria70 ? this.userData.menuAccessMap.RIfrmRiDefaultCriteria70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
+                                "name":       lang.FAI_INSPECT,
+                                "url":        "app.rifai.rifaiquery",
+                                "parentName": "app.rifai",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
+                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
+                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
+                                "parentName": "app.riinspectionleveltolotqty",
+                                "accessType": this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),
+                                "name":       lang.PART_GROUP_TO_COMMON_RELATION,
+                                "url":        "app.ripartgrouptocommonrelation.ripartgroupquery",
+                                "parentName": "app.ripartgrouptocommonrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmProjectToProgram70'),
+                                "name":       lang.PROJECT_TO_PROGRAM_RELATION,
+                                "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                "parentName": "app.projecttoprogramrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmProjectToProgram70 ? this.userData.menuAccessMap.RIfrmProjectToProgram70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
+                                "name":       lang.RECEIVING_INSPECTION_MAINTENANCE,
+                                "url":        "app.rimaintenance.rimaintenancelist",
+                                "parentName": "app.rimaintenance",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiRecord70 ? this.userData.menuAccessMap.RIfrmRiRecord70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiMaster70'),
+                                "name":       lang.RI_MASTER_RELATION,
+                                "url":        "app.rimasterrelation.rimasterrelationquery",
+                                "parentName": "app.rimasterrelation",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRISkipLotTmpl70'),
+                                "name":       lang.SKIP_LOT,
+                                "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
+                                "parentName": "app.riskiplotgeneral",
+                                "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRICriteria70'),
+                                "name":       lang.SPECIFIC_CRITERIA,
+                                "url":        "app.rispecificcriteria.rispecificcriteriaquery",
+                                "parentName": "app.rispecificcriteria",
+                                "accessType": this.userData.menuAccessMap.RIfrmRICriteria70 ? this.userData.menuAccessMap.RIfrmRICriteria70.accessType : "N"
+                            }
+                        ]
+                    },
+                    {
+                        "name": lang.MODULE_SETUP,
+                        "li":   [ {
+                            "isVisible":  this.userCanViewPage('RIfrmRiSetup480'),
+                            "name":       lang.RI_PARAMETERS,
+                            "url":        "app.riparameters.activation",
+                            "parentName": "app.riparameters",
+                            "accessType": this.userData.menuAccessMap.RIfrmRiSetup480 ? this.userData.menuAccessMap.RIfrmRiSetup480.accessType : "N"
+                        } ]
                     } ]
                 } ]
             }
