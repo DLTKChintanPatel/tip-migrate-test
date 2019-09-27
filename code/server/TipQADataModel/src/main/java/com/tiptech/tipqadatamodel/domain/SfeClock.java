@@ -1,4 +1,4 @@
-// LINT_TAG 16E3F36560B76F6A21FA800E3F9C982C31A83F38FC84A12798624AEB1313B826
+// LINT_TAG B036880F593E5DBA70D17850D47776C81323D1F48C9355F37AD4E21CFF9977DB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,6 +32,7 @@ public class SfeClock  extends DomainBase {
      private String rejectDocument;
      private String deptNum;
      private String workShift;
+     private String clockFromMachine;
 
     public SfeClock() {
     }
@@ -172,6 +173,14 @@ public class SfeClock  extends DomainBase {
 
     public String getWorkShift() {
         return workShift;
+    }
+
+    public String getClockFromMachine() {
+        return clockFromMachine;
+    }
+
+    public void setClockFromMachine(String clockFromMachine) {
+        this.clockFromMachine = clockFromMachine;
     }
 }
 

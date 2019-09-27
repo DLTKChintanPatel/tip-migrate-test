@@ -9,9 +9,31 @@
  New Fields: WORK_SHIFT
 */
 
-ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190807b'
 
-ALTER TABLE SN_TRANS_HIST ADD WORK_SHIFT nvarchar(20);
-ALTER TABLE SN_TRANS_HIST_AUDIT ADD WORK_SHIFT nvarchar(20);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);
 
-Insert Into SQL_UPDATE values ('m190807b', '7.10.10', GETDATE(), GETDATE());
+    ALTER TABLE SN_TRANS_HIST ADD WORK_SHIFT nvarchar(20);
+    ALTER TABLE SN_TRANS_HIST_AUDIT ADD WORK_SHIFT nvarchar(20);
+
+    -- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------	
+	execute update_end_step @p_update_filename = @filename;	
+	
+end
+go

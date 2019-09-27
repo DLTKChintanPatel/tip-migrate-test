@@ -1,4 +1,4 @@
-// LINT_TAG 53FCA24448666AF1743F9BDF5E1D527EEED973D60D287F8659897CDF6B4558A7
+// LINT_TAG 844F0CC4C16DE0769E6103C510D9575C14CFDABF49536178A23508C08D9B6F6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,8 +59,6 @@ public class StgProjectDAO {
             project = new GProject();
             project.setProject(projectName);
             project.setBusinessUnit(businessUnit);
-            
-            //defaults for new record
             project.setrStatus("A");
         }
         return project;
@@ -72,7 +70,8 @@ public class StgProjectDAO {
         Criteria cr = session.createCriteria(StgProject.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
         List<StgProject> response = (List<StgProject>) cr.list();
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 49EBAF7B6433A3A874548285CA04A02902A2ECA430C7B438B1C50F6892BDD86
+// LINT_TAG 844E3623DDD2E87E8BAE55CB9A7CE45098A17A3EC4C7CF8A2D96100B6B823E35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ public class FindFormLoginIdDTO {
     private String partPlanner;
     private String businessUnit;
     private String workShift;
+    private String personnelTitle;
+    private String departmentName;
 
     public String getLoginId() {
         return loginId;
@@ -119,5 +121,28 @@ public class FindFormLoginIdDTO {
     public void setWorkShift(String workShift) {
         this.workShift = workShift;
     }
+
+    public String getPersonnelTitle() {
+        return personnelTitle;
+    }
+
+    public void setPersonnelTitle(String personnelTitle) {
+        this.personnelTitle = personnelTitle;
+    }
+
+    public String getDepartmentName() {
+        return departmentName;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
+    }
+
+    @Override
+    public String toString() {
+        return "FindFormLoginIdDTO{" + "loginId=" + loginId + ", firstName=" + firstName + ", lastName=" + lastName + ", deptNum=" + deptNum + ", inspStamp=" + inspStamp + ", phone=" + phone + ", phoneExtension=" + phoneExtension + ", email=" + email + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", businessUnit=" + businessUnit + ", workShift=" + workShift + ", personnelTitle=" + personnelTitle + ", departmentName=" + departmentName + '}';
+    }
+    
+    
     
 }

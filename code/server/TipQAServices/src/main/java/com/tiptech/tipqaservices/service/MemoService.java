@@ -110,7 +110,7 @@ public class MemoService {
                     text = w.toString();
                     htmlText = text;
                 }
-                memoResponseDTO.setText(text);
+                memoResponseDTO.setText(htmlText); //DDD: Badri asked to set html in Memo Text
                 memoResponseDTO.setMemoHtml(htmlText);//
             } catch (Exception e) {
                 // add error handling

@@ -1,4 +1,4 @@
-// LINT_TAG D76B73B027F8FD4B94CB9CEE4BAEE1C7FE80ACF7706B4F13BFA6E099B3FDDA8D
+// LINT_TAG 7954BECBD800793FD45FF29A0C2D78D688D18E9A62DAB264AA1FCEF0A3B6C71
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -724,13 +724,10 @@ public class ManufacturingPlanService {
             saveObjectList.add(audit);
             
             GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
-            manufacturingChangeRecord.setApprovalStatus(latestPlan.getPlanApprovalStatus());
             manufacturingChangeRecord.setBusinessUnit(latestPlan.getBusinessUnit());
             manufacturingChangeRecord.setChanged("F");
-            manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
             manufacturingChangeRecord.setPlanRevision(latestPlan.getPlanRevision());
             manufacturingChangeRecord.setPlanNumber(latestPlan.getPlanNumber());
-            manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
 
             GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
 
@@ -820,13 +817,10 @@ public class ManufacturingPlanService {
       
                     
                     GManufacturingChangeRecord manufacturingChangeRecord = new GManufacturingChangeRecord();
-                    manufacturingChangeRecord.setApprovalStatus(manufacturinPlan.getPlanApprovalStatus());
                     manufacturingChangeRecord.setBusinessUnit(manufacturinPlan.getBusinessUnit());
                     manufacturingChangeRecord.setChanged("F");
-                    manufacturingChangeRecord.setDateModified(dateUtils.getCurrentDBDate());
                     manufacturingChangeRecord.setPlanRevision(1);
                     manufacturingChangeRecord.setPlanNumber(manufacturinPlan.getPlanNumber());
-                    manufacturingChangeRecord.setWhoModified(userInfo.getLoginId());
                     
                     GManufacturingChangeRecord manufacturingChangeRecordToSave = new GManufacturingChangeRecord();
                     
@@ -1738,6 +1732,21 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         try(Session session = sessionFactory.openSession()) {
             String responseMessage = null;
+
+            GManufacturingPlan gManufactoringPlanResponse
+                    = manufacturingPlanDAO.UpdateGManufactoringPlan(
+                    request.planNumber,
+                    request.planRivision,
+                    userInfo.getLoginId(),
+                    request.businessUnit,
+                    session);
+            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
+            gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
+            gPlanAppr.setTransactedBy(gManufactoringPlanResponse.getWhoModified());
+            gPlanAppr.setItemValue(String.valueOf(gManufactoringPlanResponse.getPartNumber()));
+
+            response.setgManufacturingPlanResponse(gManufactoringPlanResponse);
+
             //Setting Routing records ready for approval
             GetRouteCodeByPlanRequestDTO routingRequest = new GetRouteCodeByPlanRequestDTO();
             routingRequest.setPlanNumber(request.planNumber);
@@ -1815,27 +1824,10 @@ public class ManufacturingPlanService {
                     }
                 }
             }
-            
+
             if (!isNullorEmpty(responseMessage)) {
                 response.setMessage(responseMessage);
-                return response;
             }
-            
-            GManufacturingPlan gManufactoringPlanResponse
-                    = manufacturingPlanDAO.UpdateGManufactoringPlan(
-                            request.planNumber,
-                            request.planRivision,
-                            userInfo.getLoginId(),
-                            request.businessUnit,
-                            session);
-            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
-            gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
-            gPlanAppr.setTransactedBy(gManufactoringPlanResponse.getWhoModified());
-            gPlanAppr.setItemValue(String.valueOf(gManufactoringPlanResponse.getPartNumber()));
-
-
-            response.setgManufacturingPlanResponse(gManufactoringPlanResponse);
-
             
             Long asmntOrder = 0L;
             gPlanAppr.setTransactionCompleted(dateUtils.getCurrentDBDate());

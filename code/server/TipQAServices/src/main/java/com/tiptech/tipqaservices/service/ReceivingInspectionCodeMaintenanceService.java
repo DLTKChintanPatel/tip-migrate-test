@@ -1,4 +1,4 @@
-// LINT_TAG 7483826FE892D13A903AE74ACEF9208B783FA9D63FD594DFB412AD907636B062
+// LINT_TAG 9002F1D9B220D42BEF8003002EC6511DCAC64B4C2984B8471923D7B097B93EF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1053,8 +1053,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiCommodityToCommonDTO mergedRecord = new RiCommodityToCommonDTO();
             copyProperties(temp, mergedRecord);
             RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, temp.getCritCode());
-            mergedRecord.setCritDesc(comCrit.getCritDesc());
-            mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            if(!isNull(comCrit)) {
+                mergedRecord.setCritDesc(comCrit.getCritDesc());
+                mergedRecord.setAppliesToCertify(comCrit.getAppliesToCertify());
+            }
             RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, temp.getRiCommToCritPk());
             if(ext != null) {
                 mergedRecord.setRevisedBy(ext.getRevisedBy());

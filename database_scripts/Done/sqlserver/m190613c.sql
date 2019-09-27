@@ -9,9 +9,46 @@
  New Fields: 	
 */
 
-CREATE TABLE SN_BOM_LOWER_EXT (
-  SN_BOM_LOWER_PK numeric(10,0) NOT NULL,
-  TRACE_BY_INVENTORY_ITEM_NUMBER nvarchar(1) DEFAULT ('F') NOT NULL
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190613c'
 
-ALTER TABLE SN_BOM_LOWER_EXT ADD CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE SN_BOM_LOWER_EXT (
+      SN_BOM_LOWER_PK numeric(10,0) NOT NULL,
+      TRACE_BY_INVENTORY_ITEM_NUMBER nvarchar(1) DEFAULT ('F') NOT NULL
+    );
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190613c'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE SN_BOM_LOWER_EXT ADD CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
