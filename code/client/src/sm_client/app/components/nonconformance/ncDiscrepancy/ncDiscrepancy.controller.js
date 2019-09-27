@@ -1,4 +1,4 @@
-// LINT_TAG CC9224544CE802965B3BB26C4FC7B9D2B98FB0599BCD1C09847D93DCB00F5939
+// LINT_TAG D46277CF674608B6A5831670B7A048EEE18D20D09937FCB89F01250DF7E047DE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService  );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = nonconformancedomain;
@@ -364,6 +364,10 @@ class ncDiscrepancyController extends NonconformanceController {
     dataModified () {
         if ( this.ncRecord.ncsn && !this.dataLoading ) {
             this.domain.isNcUpdating = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
     }
 
@@ -2354,7 +2358,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
         if (!canEditThisStatus) {
-        this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly = disabled;
         }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
@@ -2462,13 +2466,27 @@ class ncDiscrepancyController extends NonconformanceController {
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F')) );
                     if (this.$stateParams.autoDisplayPopup75) {
                         this.openPopup75();
-                }
+                    }
                 }
                 this.enableDisableFields();
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
                 }
                 if ( this.isFromNcUIConfig ) {
@@ -3028,6 +3046,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -3045,6 +3065,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     //}, () => {
@@ -3079,8 +3100,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.isFromPopup75) {
             this.fillPartNumberInPopup75(selectedRow[0]);
         } else {
-        this.ncLineItem.dispPn = selectedRow[0].partNumber;
-    }
+            this.ncLineItem.dispPn = selectedRow[0].partNumber;
+        }
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
@@ -3143,7 +3164,7 @@ class ncDiscrepancyController extends NonconformanceController {
     openPopup75() {
         this.initializePopup75AndLoadData();
         angular.element("#popUp75Modal").modal("show");
-}
+    }
 
     initializePopup75AndLoadData() {
         this.isPopup75ModalReadOnly = false;

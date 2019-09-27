@@ -1,4 +1,4 @@
-// LINT_TAG D3188B497478C656202F90CA2BF1433919FDB3196270FBBB476B2060A936D7AD
+// LINT_TAG AEFF7342DE288C69FE95609678B9EFE4CA64465ECF90FC904B2EB11CBAA00676
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,8 +12,8 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncDispositionController extends NonconformanceController {
-    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
-        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
+        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -576,6 +576,10 @@ class ncDispositionController extends NonconformanceController {
     dataModified () {
         if ( this.ncRecord.ncsn && !this.dataLoading ) {
             this.domain.isNcUpdating = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
     }
 
@@ -970,8 +974,8 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncRecord ) {
                 this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
                 if (!this.isMultiWorkWithZeroSplit) {
-                this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
-            }
+                    this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
+                }
             }
 
             let validate = "O";
@@ -2514,7 +2518,7 @@ class ncDispositionController extends NonconformanceController {
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
         this.domain.setProcessEnabled( !disabled );
         if (!canEditThisStatus) {
-        this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly = disabled;
         }
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -2567,7 +2571,7 @@ class ncDispositionController extends NonconformanceController {
                         }
                         if ( uiLayoutObj.popupView ) {
                             self.popupView = self.mergeUiLayout( uiLayoutObj.popupView, self.popupView, allSavedElements, allDefaultElements );
-                    }
+                        }
                     }
                 } else {
                     $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
@@ -2587,7 +2591,21 @@ class ncDispositionController extends NonconformanceController {
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcDisp').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcDisp').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
                 }
                 if ( this.isFromNcUIConfig ) {
@@ -4006,6 +4024,8 @@ class ncDispositionController extends NonconformanceController {
                             // this.updateMemosTextForLetter();
                         }
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -4024,6 +4044,7 @@ class ncDispositionController extends NonconformanceController {
                         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                             this.saveData( true );
                             super.unlockNc(this.ncRecord.ncsn, true);
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;

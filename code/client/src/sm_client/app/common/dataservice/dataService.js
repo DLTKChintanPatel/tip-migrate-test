@@ -1,4 +1,4 @@
-// LINT_TAG E9CAB29B4F39C90A268B9DD6ED555F44DBB83A833594AE9EBB0A7E5C49DB9330
+// LINT_TAG 39DAEDCFB3ABA00F81960CF3DFA1D4BFE9BD130395C82E7C8FBF973562FA3CA2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -924,6 +924,10 @@ class DataService {
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(nonconformanceGetRequestDto) {
         return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
+    }
+
+    recordLockStatus(recordLockRequestDto) {
+        return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)

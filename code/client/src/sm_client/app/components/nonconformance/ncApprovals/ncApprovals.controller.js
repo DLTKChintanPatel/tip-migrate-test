@@ -1,4 +1,4 @@
-// LINT_TAG EA551ED95D84B694FB0393301ED86A42F0E8F5E061122F583824D263EFC4F440
+// LINT_TAG 5242816987E2A72CBD34D46AC55A3C6C5ACB0499EC7867959DD5F56F19C41EF5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class NcApprovalsController extends NonconformanceController {
-    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
@@ -90,10 +90,10 @@ class NcApprovalsController extends NonconformanceController {
             self.activate();
         } else {
             if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            }
         }
-    }
     }
 
     activate () {
@@ -1029,6 +1029,8 @@ class NcApprovalsController extends NonconformanceController {
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1043,6 +1045,7 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
