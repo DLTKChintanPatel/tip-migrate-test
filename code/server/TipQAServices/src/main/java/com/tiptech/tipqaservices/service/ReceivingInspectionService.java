@@ -1,4 +1,4 @@
-// LINT_TAG 48CA1B625095CEC31DF6863FFC803D6EB024A8D73EC1ED6ADBEE90C514EBAB87
+// LINT_TAG 3EC11A1A0CDA5E98F4840857970DF8005DE49E80AD28052F5092A9307F443DE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1554,7 +1554,7 @@ public class ReceivingInspectionService {
         return fkey.toString();
     }
 
-    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req) throws Exception {
+    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
@@ -1666,9 +1666,7 @@ public class ReceivingInspectionService {
         // validate trace by if needed
         if(!"N".equals(riSetup.getInvokeTraceControl())) {
 
-            GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
-
-            String fkey = validateByPartTrace(req.getSerialList(), part);
+            String fkey = validateByPartTrace(req.getSerialList(), itemMaster);
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -1862,13 +1860,15 @@ public class ReceivingInspectionService {
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+        
         Date now = dateUtils.getCurrentDBDate();
 
         boolean doSave = false;
         if(req.isInitialize()) {
             doSave = true;
             //validate the values passed in
-            String message = validateInitialization(session, riSetup, riRecord, req);
+            String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
             if(StringUtils.isNotEmpty(message)) {
                 response.setMessage(message);
                 return response;
@@ -1890,7 +1890,16 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-
+            
+            if(!isNull(itemMaster)) {
+                if(StringUtils.isEmpty(riRecord.getCommRefNum())) {
+                    riRecord.setCommRefNum(itemMaster.getCommRefNum());
+                }
+                if(StringUtils.isEmpty(riRecord.getPartGroup())) {
+                    riRecord.setPartGroup(itemMaster.getPartGroup());
+                }
+            }
+            
             // updateRelation and save the values passed in
             if(StringUtils.isNotEmpty(req.getPartRevision()) && !StringUtils.equals(riRecord.getPartRevision(), req.getPartRevision())) {
                 riRecord.setPartRevision(req.getPartRevision());
@@ -1948,7 +1957,19 @@ public class ReceivingInspectionService {
         List<RiTransact> transactList = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), businessUnit);
         // convert to RICriteriaRecordDTO
         if(req.isInitialize() || req.isPreview()) {
-
+            
+            String commRefNum = riRecord.getCommRefNum();
+            String partGroup = riRecord.getPartGroup();
+            
+            if(!isNull(itemMaster)) {
+                if(StringUtils.isEmpty(commRefNum)) {
+                    commRefNum = itemMaster.getCommRefNum();
+                }
+                if(StringUtils.isEmpty(partGroup)) {
+                    partGroup = itemMaster.getPartGroup();
+                }
+            }
+            
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord);
             if(res == null || res.isEmpty()) {
                 // get default?
@@ -1962,8 +1983,8 @@ public class ReceivingInspectionService {
                     critReq.setPoLine(riRecord.getLineNumber());
                     critReq.setManufacturer(riRecord.getManufacturer());
                     critReq.setCustomer(riRecord.getCustomerNumber());
-                    critReq.setPartGroup(riRecord.getPartGroup());
-                    critReq.setCommodity(riRecord.getCommRefNum());
+                    critReq.setPartGroup(partGroup);
+                    critReq.setCommodity(commRefNum);
                     String parentBu = isNullorEmpty(gBusinessUnit.getParentBu())? businessUnit : gBusinessUnit.getParentBu();
                     res = receivingDAO.getInspectionPlanForDefaultCriteria(session, buList, parentBu, riSetup.getIgnorePartRev(), critReq);
                 } else {
