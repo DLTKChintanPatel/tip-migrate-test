@@ -1,4 +1,4 @@
-// LINT_TAG F26A131F9464868646CE5A2FACF8871C2A5C11EEA0A12EFA78A4961A61480D32
+// LINT_TAG 1CB98D112CC64A41ABA044F018F68AB43CAC3A5323E7E0BFC0846CA8CC0BADDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
@@ -1691,18 +1692,32 @@ public class ShopFloorDAO extends BaseDAO {
         List<GSnTransactions> results = cr.list();
         return results;
     }
-    
-    public List<GLotTransactions> getLotTransactionRecords(String businessUnit, Long projectId, Long taskId, String warehouse, String planningGroup) {
+
+    public List<GLotTransactions> getLotTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GLotTransactions.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "projectId", projectId ) );
-        cr.add( Restrictions.eq( "taskId", taskId));
-        cr.add( Restrictions.eq( "warehouse", warehouse));
-        cr.add( Restrictions.eq( "planningGroup", planningGroup));
+        Criteria cr = session.createCriteria(GLotTransactions.class);
+        cr.add(Restrictions.eq("businessUnit", requestObject.getBusinessUnit()));
+        cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
+        cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
+        
+        if (requestObject.getProjectId() != null) {
+            cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+        }
+
+        if (requestObject.getTaskId() != null) {
+            cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+        }
+        if (requestObject.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
+        }
+        if (requestObject.getPlanningGroup() != null) {
+            cr.add(Restrictions.eq("planningGroup", requestObject.getPlanningGroup()));
+        }
+
         List<GLotTransactions> results = cr.list();
         return results;
     }
+    
 
     public List<SnSpecInstructions> getWorkinstructionListForWorkOrder(String workOrder, Long planNumber, Long planRevision, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(1024);
