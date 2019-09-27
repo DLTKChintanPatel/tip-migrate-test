@@ -1,4 +1,4 @@
-// LINT_TAG C6664208B539E4168BD80DE34F8E772454112AF8BFAFD6D3A968FD8EA6B4CEC4
+// LINT_TAG 977DC4BB90C063F84DE8AF2981972D38AE6B574323EB1607255CF4AB2B1E535C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1847,8 +1847,16 @@ class ComplaintHandlingController extends ComponentController {
                             this.chSubscriptionModified = true;
                             this.chSubscriptionModifiedRow = this.chSubscriptionGridData[i];
                         }
-                        this.chSubscriptionGridData[i].loginId = rows[0].loginId;
                         this.chSubscriptionModifiedRow.loginId = rows[0].loginId;
+                        this.chSubscriptionGridData[i].loginId = rows[0].loginId;
+                        this.chSubscriptionGridData[i].email = rows[0].email;
+                        this.chSubscriptionGridData[i].phone = rows[0].phone;
+                        this.chSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.chSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.chSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.chSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.chSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.chSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }

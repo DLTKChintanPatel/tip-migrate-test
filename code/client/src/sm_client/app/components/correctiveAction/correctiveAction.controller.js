@@ -1,4 +1,4 @@
-// LINT_TAG 5F6DE6716C689D387555EEC2999432579C2F3D6F59D7A2BF811BE032245D1225
+// LINT_TAG 2AA44F92E36D326D4E605B836C4F91AA7258EE6F192CA2EACE0675947056593
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1705,6 +1705,14 @@ class CorrectiveActionController extends ComponentController {
                             }
                         }
                         this.caSubscriptionGridData[i].loginId = rows[0].loginId;
+                        this.caSubscriptionGridData[i].email = rows[0].email;
+                        this.caSubscriptionGridData[i].phone = rows[0].phone;
+                        this.caSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.caSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.caSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.caSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.caSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.caSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }

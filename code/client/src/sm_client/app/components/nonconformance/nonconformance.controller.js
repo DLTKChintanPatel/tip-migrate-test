@@ -1,4 +1,4 @@
-// LINT_TAG B2F98F469D6D94EEDAD48E9A03901A5D709CDAE067BB1339A5F7EFCC95EC85DD
+// LINT_TAG 63E07526BFDE5026C9699D2456B54703CEF615080DF83C01EB561450E20F2A3A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2276,6 +2276,14 @@ class NonconformanceController extends ComponentController {
                         }
                         this.ncSubscriptionGridData[i].loginId = rows[0].loginId;
                         this.ncSubscriptionModifiedRow.loginId = rows[0].loginId;
+                        this.ncSubscriptionGridData[i].email = rows[0].email;
+                        this.ncSubscriptionGridData[i].phone = rows[0].phone;
+                        this.ncSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.ncSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.ncSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.ncSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.ncSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.ncSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }
