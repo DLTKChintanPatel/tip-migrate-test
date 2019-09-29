@@ -1,4 +1,4 @@
-// LINT_TAG 118A852B726AD1D6F4049909FA4FE9ABFFB54193FC3A4FDC552DF7780B35CFA2
+// LINT_TAG B1E52232FCD86EC4D61853D9244B3A01AA076AAE4E7212F9F32B129D06D7B972
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1668,6 +1668,8 @@ public class InterfaceToTipQaDAO {
                         workOrder.setTemplateRouteNumberUsed(1L);
                         workOrder.setAdddate(dateUtils.getDate());
                         workOrder.setRouteRev(0L);
+                        workOrder.setOrderQty((stgWorkOrder.getOrderQty() != null) ?
+                                new BigDecimal(stgWorkOrder.getOrderQty()) : null);
                     } 
 
                     applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
