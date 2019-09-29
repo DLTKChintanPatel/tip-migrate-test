@@ -1,4 +1,4 @@
-// LINT_TAG 44472391CF9E0190E39C53EA4E77D2E2692A6DE588B73DEEF838702C6E6B03B4
+// LINT_TAG B63065078290C8A66B472D9B407A3C3385DE497BBE3D735286D2AFA7755864EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,9 @@ public class AgentOptions {
     
     @JsonProperty("TPODetailOptions.Data")
     public TPODetailOptions poDetailOptions;
+    
+    @JsonProperty("TAutoSampOptions.Data")
+    public TAutoSampOptions autoSampOptions;
 
     @JsonProperty("TRIRoutingsOptions.Data")
     public TRIRoutingsOptions riRoutingsOptions;

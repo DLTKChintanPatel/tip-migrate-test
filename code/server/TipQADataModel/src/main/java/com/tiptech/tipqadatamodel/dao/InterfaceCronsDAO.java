@@ -817,4 +817,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         query.setParameter("snTransHistPk", snTransHistPk);
         query.executeUpdate();
     }
+    
+    public Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
+        return true;
+    }
 }
