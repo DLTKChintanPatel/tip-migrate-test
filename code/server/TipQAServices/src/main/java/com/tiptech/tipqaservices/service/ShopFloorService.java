@@ -1,4 +1,4 @@
-// LINT_TAG 3EAB11EA6EF1A5D6DA8F45BB2091AE693A532BC84CA46BDBF13A58557187EEAF
+// LINT_TAG 72B5B8BA57AF983D01CEF1D24FFE0219ABCDC87428426F69FC395B6910769C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,6 +177,7 @@ import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
+import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityMissingDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
@@ -984,6 +985,43 @@ public class ShopFloorService {
            response.setInstructionConcatenated(concat);
         }
         return response;
+    }
+    
+    public SupervisorAuthenticateResponseDTO loginValidate ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
+        //included the AcId loginId
+        SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();
+        AcIds acIds = businessUnitDAO.getAcIds( req.getLoginId() );
+        AcIds alias = businessUnitDAO.getLoginAlias( req.getLoginId() );
+
+        if ( !isNull( acIds ) ) {
+            completeLoginValidate(acIds, req, response);
+        } else if(!isNull(alias)){
+            completeLoginValidate(alias, req, response);
+        }
+        else{
+            response.setMessage( "INVALID_LOGIN_PASS" );
+        }
+
+        return response;
+    }
+    
+    private void completeLoginValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
+        GSetup gSetup = gSetupDAO.getGSetup();
+        if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+            response.setMessage( "CONTACT_SYSTEM_ADMIN" );
+            return;
+        }
+
+        if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( acIds.getLoginid(), req.getPassword(), acIds ) ) {
+            response.setMessage( "INVALID_LOGIN_PASS" );
+            businessUnitDAO.setLoginSuccess( acIds.getLoginid(), false );
+            return;
+        }
+        
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
+        response.setLoginId(acIds.getLoginid());
+
+        return;
     }
 
     public SupervisorAuthenticateResponseDTO validateSupervisor ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
@@ -3423,7 +3461,7 @@ public class ShopFloorService {
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
         response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
-        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
+        response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
         return response;
     } 
     
@@ -3490,5 +3528,14 @@ public class ShopFloorService {
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(request.getWorkOrder(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
        response.setSpecInstructionList(instructionList);
        return response;
+    }
+    
+    public SFEClockResponseDTO getClockedInForWOStep(String machine, SFEClockedInForWOStepRequestDTO req) {
+        SFEClockResponseDTO response = new SFEClockResponseDTO();
+        
+        List<SfeClock> resList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), machine);
+        
+        response.setSfeClockList(resList);
+        return response;
     }
 }

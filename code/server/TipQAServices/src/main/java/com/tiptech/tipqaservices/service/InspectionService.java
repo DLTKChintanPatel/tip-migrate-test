@@ -1,4 +1,4 @@
-// LINT_TAG FB9E9AA6EBF8AF811252A12C387DAEF69EADD9132B099556830F09EA11CBCBE0
+// LINT_TAG 165CFD92EB5F84976F3DBA027EF1809427ABF0EDA8FB966EAFE94FEA3DC99044
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -422,6 +422,7 @@ public class InspectionService {
             }
         }
         
+        // Should I comment this out, as this functionality has been added to createIpRecord()? -tab 9/26/2019
         if ( ipRec.getPartGroup() == null || ipRec.getCommRefNum() == null ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster( ipRec.getPartNumber(), businessUnits );
             if(!isNull(gItemMaster)){
@@ -932,6 +933,18 @@ public class InspectionService {
         ignoreArray = ignore.toArray( ignoreArray );
         
         copyProperties( reqRec, ipRec, ignoreArray );
+        
+        if ( ipRec.getPartGroup() == null || ipRec.getCommRefNum() == null ) {
+            GItemMaster gItemMaster = itemDAO.getItemMaster( ipRec.getPartNumber(), buList );
+            if(!isNull(gItemMaster)){
+                if ( StringUtils.isEmpty( ipRec.getPartGroup() ) ) {
+                    ipRec.setPartGroup( gItemMaster.getPartGroup() );
+                }
+                if ( StringUtils.isEmpty( ipRec.getCommRefNum() ) ) {
+                    ipRec.setCommRefNum( gItemMaster.getCommRefNum() );
+                }
+            }
+        }
         
         List<String> procList = req.getProcessCodeList();
         String[] procCodes = new String[0];

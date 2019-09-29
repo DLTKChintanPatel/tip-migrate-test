@@ -1,4 +1,4 @@
-// LINT_TAG 6802972FC4ABE22727CE29D374FB961DB8F376D4996FB670786A53728E17F302
+// LINT_TAG B1E52232FCD86EC4D61853D9244B3A01AA076AAE4E7212F9F32B129D06D7B972
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1632,7 +1632,7 @@ public class InterfaceToTipQaDAO {
             
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrderId(), logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrder(), logs);
 
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
@@ -1668,6 +1668,8 @@ public class InterfaceToTipQaDAO {
                         workOrder.setTemplateRouteNumberUsed(1L);
                         workOrder.setAdddate(dateUtils.getDate());
                         workOrder.setRouteRev(0L);
+                        workOrder.setOrderQty((stgWorkOrder.getOrderQty() != null) ?
+                                new BigDecimal(stgWorkOrder.getOrderQty()) : null);
                     } 
 
                     applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
@@ -3120,6 +3122,9 @@ public class InterfaceToTipQaDAO {
                      D=Delete
                      */
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getRouteCodeId()+" Skip for Type Record 'ROUTE' ");
+                        stgRouting.setrStatus("C");
+                        stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         continue;
                     }
                     else if ("D".equals(stgRouting.getTransType()) && !newRecord && "ROUTE".equals(stgRouting.getTypeRecord()) ) {

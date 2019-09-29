@@ -1,4 +1,4 @@
-// LINT_TAG F430CC3685E3154DA0402F53D8F901B0FB9A47C845E65C00CEC18C990BB051D6
+// LINT_TAG A631154776A3A93C4B7153A794A8C73364118732EDBDA43160A48850452C60FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3864,7 +3864,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         Date lastRan = null;
         SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
-        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
+        String startDateString = agentInfo.getInterfaceOptions().oracleToQAOptions.startDate;
+        Date startDate = null;
+        if (!("".equals(startDateString))) {
+            startDate = dateFormatter.parse(startDateString);
+        }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate)){
@@ -3954,8 +3958,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                             OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder) throws Exception {
         Boolean response = false;
         Date lastRan = null;
-        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
-        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+        String startDateString = agentInfo.getInterfaceOptions().oracleToQAOptions.startDate;
+        Date startDate = null;
+        if (!("".equals(startDateString))) {
+            startDate = dateFormatter.parse(startDateString);
+        }
         String tableName = null;
         String viewName = null;
         int salesOrderIndex = 0;

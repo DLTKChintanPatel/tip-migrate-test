@@ -1,4 +1,4 @@
-// LINT_TAG 2B7C880C58A48A629E9E5A69212136D7D49BB9EBEA58431841AD58BBA34B4DD5
+// LINT_TAG 8CB3D17977A96A258F7B2333A59CF2647581490A2CA771428C2FB3DEBBFCE404
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,8 +119,6 @@ public class SrCategoryUpdateRequestDTO {
     private String usePoDatePromised;
     private String usePoDateMRP;
     private String poNullDateOntime;
-    private Long poDelivPieces;
-    private Long poDelivLots;
     private List<SrPoScale> poDelScale;
 
     //Qualitative
@@ -741,22 +739,6 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setPoNullDateOntime(String poNullDateOntime) {
         this.poNullDateOntime = poNullDateOntime;
-    }
-
-    public Long getPoDelivPieces() {
-        return poDelivPieces == null ? 0 : poDelivPieces;
-    }
-
-    public void setPoDelivPieces(Long poDelivPieces) {
-        this.poDelivPieces = poDelivPieces;
-    }
-
-    public Long getPoDelivLots() {
-        return poDelivLots == null ? 0 : poDelivLots;
-    }
-
-    public void setPoDelivLots(Long poDelivLots) {
-        this.poDelivLots = poDelivLots;
     }
 
     public List<SrPoScale> getPoDelScale() {

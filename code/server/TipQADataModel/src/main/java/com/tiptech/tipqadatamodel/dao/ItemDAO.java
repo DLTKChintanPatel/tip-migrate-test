@@ -1,4 +1,4 @@
-// LINT_TAG CEA58462B732216F11757942977E13A69EA8A4902CDF74D33F328334F46FB3C5
+// LINT_TAG 3D7979E41713EE660F462B1B314B51591B4A9320309C59B610EEE588A6ED6CA8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -327,7 +327,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+    public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnits) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
@@ -338,7 +338,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
         query.setParameter("LL_ULSN", ulsn);
         query.setParameter("UL_REV", ulRev);
 
@@ -2917,12 +2917,12 @@ public class ItemDAO extends BaseDAO {
                 " WHERE 1 = 1 \n " +
                 " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
                 " AND up.R_STATUS = :rStatus \n ");
-        sql.append(" AND up.BUSINESS_UNIT IN (:businessUnit) \n ");
+        sql.append(" AND up.BUSINESS_UNIT = :businessUnit \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
                    " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT IN (:businessUnit) \n ");
+                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit) \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -2932,7 +2932,8 @@ public class ItemDAO extends BaseDAO {
         }
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+//        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
             query.setParameter("rStatus", "I");
@@ -3176,10 +3177,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, List<String> businessUnits) {
+    public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llUlsn", ulsn));
         cr.add(Restrictions.eq("ulRev",  rev.stripTrailingZeros())); 
         List<SnBomLower> lower = cr.list();
@@ -3233,10 +3234,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {
+    public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulsn", ulsn));
         List<SnBomUpper> snBomUpper = cr.list();
         return snBomUpper;
