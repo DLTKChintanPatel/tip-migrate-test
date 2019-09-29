@@ -1,4 +1,4 @@
-// LINT_TAG 2934945A06D3B7331E880DB14FFAFD39806015D9D60E019756F078780429B197
+// LINT_TAG 6C3CF7FD351A3664878075F0416DA6BB54D6E5F4D6B52B1DE9A62085787B4F17
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,7 +16,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initAttachmentBars();
-        this.initializeVariables();
+
         this.getSnSetUp ();
         let self = this;
         this.stateParams = $stateParams;
@@ -72,6 +72,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
+        } else {
+            this.initializeVariables();
         }
     }
 
