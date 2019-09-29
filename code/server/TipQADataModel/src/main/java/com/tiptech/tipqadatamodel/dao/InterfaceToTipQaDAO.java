@@ -1,4 +1,4 @@
-// LINT_TAG EF2F2BDCCA51E5F43D214A5FB3A482142DE57DAF00E23FAC110786A6956295B5
+// LINT_TAG 6802972FC4ABE22727CE29D374FB961DB8F376D4996FB670786A53728E17F302
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1504,10 +1504,6 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
-        String masterItemOrganization = null;
-        if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
-            masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
-        }
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
@@ -1521,7 +1517,7 @@ public class InterfaceToTipQaDAO {
 
                 String[] propertiesToSkip = null;
 
-                if ("F".equals(warehouseItemRelationEnabled) || stgItemMaster.getWarehouse().equals(masterItemOrganization)) {
+                if ("F".equals(warehouseItemRelationEnabled)) {
                     GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
                     Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
                     if ("A".equals(itemMaster.getRStatus())) {
@@ -3150,15 +3146,14 @@ public class InterfaceToTipQaDAO {
                                 gRouting.setRouteNumber(1L);
                             }
                             else{
-                                String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                                propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
-                                        .toArray(String[]::new);
+
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
+                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
+                            propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
                                         new HashMap<>(), propertiesToSkip);
-                            //todo set work order to default value temporarrily as it was setting to null. Need analysis
-                            gRouting.setWorkOrder("N/A");
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
@@ -3355,7 +3350,7 @@ public class InterfaceToTipQaDAO {
             }
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+                    "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage());
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
         }

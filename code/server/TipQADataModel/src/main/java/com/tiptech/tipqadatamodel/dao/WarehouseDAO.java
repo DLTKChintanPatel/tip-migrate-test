@@ -1,4 +1,4 @@
-// LINT_TAG C7BFF6CF309BDF78BC087834D336849BDCD6819BA50F223C69D78AC00AF9D927
+// LINT_TAG 56472D25D0E96F6190405D99D0783439207D70593BBF10D9F93413CF9B69E4BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -279,18 +279,4 @@ public class WarehouseDAO {
         return isSuccess;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
 }

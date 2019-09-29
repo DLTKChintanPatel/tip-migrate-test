@@ -1,4 +1,4 @@
-// LINT_TAG B37E94A79FF82738F66FB57DC1459D74D20A40BE9FF5C044B9DDCB45A2E33487
+// LINT_TAG 4697FB91BDDAFB8170C4A4FA4501C8F12DB98668CFC75BBB5E51DE2B5E5204DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -743,20 +743,6 @@ public class GRouteCodeDAO extends BaseDAO{
         return response;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
     
     public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
