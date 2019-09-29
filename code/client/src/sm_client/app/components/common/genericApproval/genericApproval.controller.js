@@ -1,4 +1,4 @@
-// LINT_TAG 9F7DADF71463AB13F40698BE88A7EFE2EB9817ED526BB43340528D62398F7B16
+// LINT_TAG 66F9C6C34B0C69D39367BCF77CB75BDCBF9CFC56C6708E4948E1638810B441F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -124,11 +124,11 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.parentObject.dateModified) {
-                this.dateCompleted = new Date(this.parentObject.dateModified);
+            if (this.parentObject.dateModifiedRouting) {
+                this.dateCompleted = new Date(this.parentObject.dateModifiedRouting);
             }
-            if (this.parentObject.whoModified) {
-                this.whoCompleted = this.parentObject.whoModified;
+            if (this.parentObject.whoModifiedRouting) {
+                this.whoCompleted = this.parentObject.whoModifiedRouting;
             }
         }
     }
@@ -221,6 +221,8 @@ class GaApprovalsController extends ComponentController {
                 "gPlanningApprovalType": this.planApprovalType,
                 "planRevision":          this.planRevision,
             };
+            this.dateCompleted = null;
+            this.whoCompleted = null;
             this.gaApprovalsService.readyForApproval(params).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -231,6 +233,14 @@ class GaApprovalsController extends ComponentController {
                     }
                     if (this.parentVm.refreshParentData) {
                         this.parentVm.refreshParentData();
+                    }
+                    if (data.gWorkOrderResponse) {
+                        if (data.gWorkOrderResponse.dateModifiedRouting) {
+                            this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
+                        }
+                        if (data.gWorkOrderResponse.whoModifiedRouting) {
+                            this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
+                        }
                     }
                 }
             });
