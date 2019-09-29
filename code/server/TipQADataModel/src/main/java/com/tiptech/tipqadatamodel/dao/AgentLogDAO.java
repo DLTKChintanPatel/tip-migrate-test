@@ -1,4 +1,4 @@
-// LINT_TAG FE7E3643B418AE1E2995BF2BC199863D71AF53FDB5A9657E6445E8B65CF4C01B
+// LINT_TAG DB6B4C3E0B2BCCD85535F6ABEBA2247E5D74B131B2E16AB9849DB1E194D4B7CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ public class AgentLogDAO {
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);
         query.setParameter("agentType", agentType);
+        query.setMaxResults(100000);
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
@@ -180,7 +181,7 @@ public class AgentLogDAO {
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");		
-                sql.append("  and D.AGENT_LOG_DETAIL_ID > :lastLogId ");
+		sql.append("  and D.AGENT_LOG_DETAIL_ID > :lastLogId ");
 		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
 		
         Session session = sessionFactory.getCurrentSession();
