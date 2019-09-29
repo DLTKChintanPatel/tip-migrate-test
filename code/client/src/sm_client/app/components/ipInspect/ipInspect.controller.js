@@ -1,4 +1,4 @@
-// LINT_TAG CB2F1F48D2AC057AC1275F81EB60D620131EC8D2BDC7D2CAB77F42358CFD813E
+// LINT_TAG DFF7FB12BED4ABC3B4BEB79C5F718587D69F8673D0BC359B4A4888B6226EFE3E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1080,6 +1080,7 @@ class IpInspectController extends ComponentController {
                         }
 
                         if ( this.domain.externalDomain ) {
+                            this.scope.$emit('IP_INSP_CREATED_UPDATE_OP_STATUS');
                             this.domain.externalDomain.refreshData = true;
                         }
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG EB1017598AD186E6BEB30DB7474895173D861A2B2F02440BC3524A703908BFF2
+// LINT_TAG 83FC92C9241EE574613BC1225848EDF7BB1DE1CF16D98FF38F64D21DD1215046
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
@@ -8,6 +8,7 @@ class WorkOrderApprovalController extends WorkInstructionController {
         const self = this;
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
+        this.$scope = $scope;
 
         if (!this.vari) {
             this.initLanguage($timeout);

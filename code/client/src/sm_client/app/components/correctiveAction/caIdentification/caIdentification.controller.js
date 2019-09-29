@@ -1,4 +1,4 @@
-// LINT_TAG 726093A198BD7F8C05EA7421CF78B72D4F9CFF0A8C2C57FFD9BA418594A195F7
+// LINT_TAG EB5796C68855CE200487E3404EE0ECB26ABD07F0E8ACE17F8B95A7F6280F1A01
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2020,7 +2020,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     enableDisableFields() {
         if (this.caType) {
-            let caRevsStat = this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/);
+            let caRevsStat = this.caRecord ? this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/) : false;
             this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
             this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
