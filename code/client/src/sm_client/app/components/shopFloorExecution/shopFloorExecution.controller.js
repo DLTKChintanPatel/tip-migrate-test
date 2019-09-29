@@ -1,4 +1,4 @@
-// LINT_TAG 57F4D6FE3B4B9F36D9467B754D04D93D3B5FCF7367E61A87FF80A7D112598BBD
+// LINT_TAG EA6C57A54719621CFCD954BD14FD789EEF3F91842B9D626B5746154D73E26B4C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -164,6 +164,10 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         $scope.$on('UPDATE_OP_STATUS', function () {
+            self.startOperationIfNotStarted();
+        });
+
+        $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
             self.startOperationIfNotStarted();
         });
 
