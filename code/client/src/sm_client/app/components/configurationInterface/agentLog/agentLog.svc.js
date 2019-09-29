@@ -1,4 +1,4 @@
-// LINT_TAG BFF37A69296100D7DC8B9029B6F0AF4888E63DC09A9FB1C32C8ABCBBECBE0DA0
+// LINT_TAG E8671FC8AE38F668509B4F145C4FE9674A4F961D691E5C6DF15EB0FD53872F83
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class agentLogService {
                 "dataField":    'logDate',
                 "caption":      lang.LOG_DATE,
                 "dataType":     'datetime',
+                "format":       "dd/MM/yyyy hh:mm:ss a",
                 "width":        100,
                 "allowSorting": false
             },

@@ -1,4 +1,4 @@
-// LINT_TAG 7AA5D45DBABF7B2932F9B4E3BF53626B39B316EC9FA32D356FE86F6E9548E6F
+// LINT_TAG 648BAF494AD1D0475FDEFB875AAC15AA7D563FE07DD8B7E8AEC9216A372575ED
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -203,6 +203,13 @@ class scheduleController extends configurationInterface {
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                 }
             });
+    }
+
+    hideLastRecordDate(interfaceType) {
+        if (interfaceType == 'QATOORACLE' || interfaceType == 'QATODELTEK') {
+            return true;
+        }
+        return false;
     }
 }
 
