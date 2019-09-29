@@ -1,4 +1,4 @@
-// LINT_TAG 4CB34A8BA34594843BF3E601B386A3B082C1B915742528011B08BB773E5ED5DF
+// LINT_TAG 6435F6380266995DFBD45C359BF0541B2402D1E2F34877FB278886D17F365889
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -103,7 +103,7 @@ public class GRouteCode  extends DomainBase {
         if(queryResult[2] != null){
             this.routeRev = ((BigDecimal)queryResult[2]).longValue();
         }
-        this.RStatus = (String)queryResult[3];
+        this.RStatus = queryResult[3] != null? queryResult[3].toString(): null;
         this.whoModified = (String)queryResult[4];
         this.dateModified = (Date)queryResult[5];
         this.businessUnit = (String)queryResult[6];
