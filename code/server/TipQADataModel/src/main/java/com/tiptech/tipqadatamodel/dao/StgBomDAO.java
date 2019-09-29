@@ -1,4 +1,4 @@
-// LINT_TAG A00A37D9452BEEDF61AB2B5DE6180F1728C96B55403A4BB66215A9D3D79AAB67
+// LINT_TAG 5A21F34148BCEC58295245E084A83DD6CF9E985E53A3DCDBFD54BD69031C3648
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -397,5 +398,30 @@ public class StgBomDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public String getKeyForLowerBomMap(SnBomUpper snBomUpper, BigDecimal previousUlRev, Long hostItemId, StgBomLower stgBomLower, SnBomLower snBomLower) {
+
+        String llPartNumber = null;
+        String llOrder = null;
+        String llRefDesignator = null;
+        String llPartRev = null;
+
+        if (stgBomLower != null) {
+            llPartNumber = stgBomLower.getLlPartNumber();
+            llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
+            llRefDesignator = stgBomLower.getLlRefDesignator();
+            llPartRev = stgBomLower.getLlPartRev();
+        } else {
+            llPartNumber = snBomLower.getLlPartNumber();
+            llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
+            llRefDesignator = snBomLower.getLlRefDesignator();
+            llPartRev = snBomLower.getLlPnRev();
+        }
+
+
+        String key = snBomUpper.getBusinessUnit() + Long.toString(snBomUpper.getUlsn()) + previousUlRev +
+                llPartNumber + llOrder + llRefDesignator + hostItemId + llPartRev;
+        return key;
     }
 }
