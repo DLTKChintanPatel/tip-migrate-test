@@ -3460,7 +3460,7 @@ public class ShopFloorService {
 
     public SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
-        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request.getBusinessUnit(), request.getProjectId(), request.getTaskId(), request.getWarehouse(), request.getPlanningGroup()));
+        response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request));
         response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
         return response;
     } 

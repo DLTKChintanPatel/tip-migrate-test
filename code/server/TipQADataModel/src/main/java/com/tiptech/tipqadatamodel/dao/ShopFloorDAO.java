@@ -1681,14 +1681,26 @@ public class ShopFloorDAO extends BaseDAO {
         return responseList;
     }
     
-    public List<GSnTransactions> getSnTransactionRecords(String businessUnit, Long projectId, Long taskId, String warehouse, String planningGroup) {
+    public List<GSnTransactions> getSnTransactionRecords(SFELowerLevelTransactMaterialGridDataRequestDTO requestObject) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GSnTransactions.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "projectId", projectId ) );
-        cr.add( Restrictions.eq( "taskId", taskId));
-        cr.add( Restrictions.eq( "warehouse", warehouse));
-        cr.add( Restrictions.eq( "planningGroup", planningGroup));
+        Criteria cr = session.createCriteria(GSnTransactions.class);
+        cr.add(Restrictions.eq("businessUnit", requestObject.getBusinessUnit()));
+        cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
+        cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
+
+        if (requestObject.getProjectId() != null) {
+            cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+        }
+
+        if (requestObject.getTaskId() != null) {
+            cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+        }
+        if (requestObject.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
+        }
+        if (requestObject.getPlanningGroup() != null) {
+            cr.add(Restrictions.eq("planningGroup", requestObject.getPlanningGroup()));
+        }
         List<GSnTransactions> results = cr.list();
         return results;
     }
