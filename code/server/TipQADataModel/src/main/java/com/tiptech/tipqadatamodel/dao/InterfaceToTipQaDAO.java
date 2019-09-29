@@ -1,4 +1,4 @@
-// LINT_TAG 74D904B5F77ECAC8340E77F20AE77EF45B894012F107B1E7E5586948B54C905C
+// LINT_TAG 118A852B726AD1D6F4049909FA4FE9ABFFB54193FC3A4FDC552DF7780B35CFA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3120,6 +3120,9 @@ public class InterfaceToTipQaDAO {
                      D=Delete
                      */
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getRouteCodeId()+" Skip for Type Record 'ROUTE' ");
+                        stgRouting.setrStatus("C");
+                        stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         continue;
                     }
                     else if ("D".equals(stgRouting.getTransType()) && !newRecord && "ROUTE".equals(stgRouting.getTypeRecord()) ) {
