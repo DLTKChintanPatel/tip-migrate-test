@@ -1,4 +1,4 @@
-// LINT_TAG ADC241190BD09CE769F7DF703B3BDA5E4CCE4E3B42766477B4E5F0662CF7CB69
+// LINT_TAG B670CD71648EE0F56FF2A85B8C9D8312970B55459E614EDF0DDEE0F84B53CFB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -750,21 +750,6 @@ public class GVendorDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GVendor> vendorList = (List<GVendor>) cr.list();
         return vendorList;
-    }
-
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
     }
     
     public Boolean saveOrUpdateGVendor(GVendor gVendor)  {
