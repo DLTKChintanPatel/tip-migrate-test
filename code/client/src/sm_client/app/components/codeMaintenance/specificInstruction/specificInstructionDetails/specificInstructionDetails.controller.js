@@ -1,4 +1,4 @@
-// LINT_TAG 6C3CF7FD351A3664878075F0416DA6BB54D6E5F4D6B52B1DE9A62085787B4F17
+// LINT_TAG 7F0BFA71F2D7AEC9EAAE81D15DBB0F63597E9974AFD3EFFC36E427C5D24BA701
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -138,6 +138,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+            this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
+            this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
+            this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
