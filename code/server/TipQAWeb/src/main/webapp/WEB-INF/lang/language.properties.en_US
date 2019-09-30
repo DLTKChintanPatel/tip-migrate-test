@@ -5354,7 +5354,6 @@ DOCK_DATE=Dock Date
 ADJ_FACTOR_BUS_CODE=Adjust Factor Business Code
 DROP_FILTER_HERE=Drop Filter Here
 PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING=Please enter a valid Asset Number (%1%) before continuing
-IP_GLOBAL_SETUP_PARAMS=Ip Global Setup Parameters
 GENERAL_SFE_SETUP=General SFE Setup
 FAILURE_CHAIN_TEST_INSPECTION_TRANSACTION=Failure Chain Test/Inspection Transaction
 SLD_NEW_DISPCODE=NEW - Disposition Code
@@ -9258,4 +9257,5 @@ PROGRAM_TO_PROJECT = Program to Project
 PROJECT_TO_PROGRAM = Project to Program
 PROGRAM_TO_PLAN_APPROVAL = Program to Plan Approval
 PROJECT_TO_PLAN_APPROVAL = Project to Plan Approval
+IP_GLOBAL_SETUP_PARAMS=IP Global Setup Parameters
 
