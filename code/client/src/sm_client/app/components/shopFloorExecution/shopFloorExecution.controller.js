@@ -1,4 +1,4 @@
-// LINT_TAG EA6C57A54719621CFCD954BD14FD789EEF3F91842B9D626B5746154D73E26B4C
+// LINT_TAG 4C5838012ADE863FF58D6941EFB9A87D0BA88B55D1C6C82B86F5A4A2E7A40E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1220,7 +1220,8 @@ class ShopFloorExecutionController extends ComponentController {
                     !currentName.includes('sfeoperations') &&
                     !currentName.includes('sfeinstructions') &&
                     !currentName.includes('sfetraceableconfiguration') &&
-                    !currentName.includes('sfeorderstatus')) {
+                    !currentName.includes('sfeorderstatus') &&
+                    !currentName.includes('sfetransactions')) {
                     if (selectedRow.launchExternalType == 'I') {
                         self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
                     } else if (selectedRow.launchExternalType == 'N') {
