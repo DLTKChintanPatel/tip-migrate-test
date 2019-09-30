@@ -80,7 +80,7 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                <div id="commentsText" contenteditable="false" ng-model="vm.commentsText" ng-change="vm.commentsChanged()" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfigForComments()"></div>
                 <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>
@@ -214,7 +214,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="commentsTextAudit" contenteditable="false" ng-model="vm.commentsTextAudit" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                            <div id="commentsTextAuditContainer" dx-html-editor="vm.getEditorConfigForCommentsAudit()"></div>
                             <attachmentbar class="dropdown" settings="vm.commentAttachmentAuditSetting"></attachmentbar>
                         </fieldset>
                     </div>

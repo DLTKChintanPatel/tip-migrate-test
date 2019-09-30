@@ -2,11 +2,11 @@
 // LINT_TAG 8F5166A86154AFB73958446B20015A80544A12DAAF1CD1B44E9D89F485B0D3E4
 'use strict';
 import $log from 'hlog';
-import ChProcessReportTypeController from '../chProcessReportType.controller'
+import ChProcessReportTypeController from '../chProcessReportType.controller';
 
 class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeController {
     constructor(chProcessReportTypeBodyAndClosingService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, chProcessReportTypeService, messageDialogBoxService) {
-        super("chProcessReportTypeBodyAndClosing", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chProcessReportTypeBodyAndClosing", chProcessReportTypeService, dataService, $state, chProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,12 +15,16 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
         let self = this;
         this.pageFooterLoading = false;
         let pageFooterEditable = document.getElementById('pageFooterMemo');
-        pageFooterEditable.addEventListener('input', () => { this.updateChProcessReportTypePageFooterText(); });
+        pageFooterEditable.addEventListener('input', () => {
+            this.updateChProcessReportTypePageFooterText();
+        });
         this.loadChProcessReportTypePageFooter();
 
         this.closeLoading = false;
         let closeEditable = document.getElementById('closeMemo');
-        closeEditable.addEventListener('input', () => { this.updateChProcessReportTypeCloseText(); });
+        closeEditable.addEventListener('input', () => {
+            this.updateChProcessReportTypeCloseText();
+        });
         this.loadChProcessReportTypeClose();
 
         this.scope.$on('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
@@ -30,10 +34,12 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
     }
 
     updateChProcessReportTypeCloseText() {
-        if(!this.closeLoading && $('#closeMemo').html() != this.domain.currentSelectedRecord.closingText) {
+        if (!this.closeLoading && $('#closeMemo').html() != this.domain.currentSelectedRecord.closingText) {
             this.domain.currentSelectedRecord.closingTextUpdated = true;
             this.domain.currentSelectedRecord.closingText = $('#closeMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
+            setTimeout(() => {
+                this.dataModified();
+            }, 0);
         }
     }
 
@@ -48,7 +54,7 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             };
             if (chProcessReportTypeCloseRequestDto.mtsn != null && chProcessReportTypeCloseRequestDto.mtsn != 0) {
                 this.chProcessReportTypeBodyAndClosingService.getMemoText( chProcessReportTypeCloseRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -56,7 +62,9 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
                         this.domain.currentSelectedRecord.closingTextUpdated = false;
                         this.domain.currentSelectedRecord.closingText = data.memoHtml;
                         $('#closeMemo').html(data.memoHtml);
-                        setTimeout(() => { this.closeLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.closeLoading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -68,10 +76,12 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
     }
 
     updateChProcessReportTypePageFooterText() {
-        if(!this.pageFooterLoading && $('#pageFooterMemo').html() != this.domain.currentSelectedRecord.pageFooterText) {
+        if (!this.pageFooterLoading && $('#pageFooterMemo').html() != this.domain.currentSelectedRecord.pageFooterText) {
             this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
             this.domain.currentSelectedRecord.pageFooterText = $('#pageFooterMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
+            setTimeout(() => {
+                this.dataModified();
+            }, 0);
         }
     }
 
@@ -86,7 +96,7 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             };
             if (chProcessReportTypePageFooterRequestDto.mtsn != null && chProcessReportTypePageFooterRequestDto.mtsn != 0) {
                 this.chProcessReportTypeBodyAndClosingService.getMemoText( chProcessReportTypePageFooterRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -94,7 +104,9 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
                         this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
                         this.domain.currentSelectedRecord.pageFooterText = data.memoHtml;
                         $('#pageFooterMemo').html(data.memoHtml);
-                        setTimeout(() => { this.pageFooterLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.pageFooterLoading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -103,6 +115,54 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
                 $('#pageFooterMemo').html('');
             }
         }
+    }
+
+    getEditorConfigCorClose() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.closingTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.closingText',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForFooter() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.pageFooterText',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -109,8 +109,8 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.columnRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {

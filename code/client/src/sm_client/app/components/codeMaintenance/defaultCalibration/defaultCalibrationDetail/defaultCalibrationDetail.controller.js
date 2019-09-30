@@ -95,15 +95,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.defaultcalibrationdomain.deleteDisable = false;
         this.updateButtons();
 
-        $( '#instructionsMemo' ).on( "DOMSubtreeModified", function () {
-            console.log( "DOMSubtreeModified: instructionsMemo" );
-            if ( !self.dataLoading ) {
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
-
         // $( '#frequency' ).on( 'input', function () {
         //     var value = $( this ).val();
         //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
@@ -214,8 +205,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
-            } else {
-                $( "#instructionsMemo" ).html( this.critRecord.instText );
             }
             this.updateHeaderInfo( this.critRecord );
         } else {
@@ -236,7 +225,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.defaultcalibrationdomain.saveDataDisable = this.defaultcalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.defaultcalibrationdomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;this.preloadQtyType = true;
-            $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -499,18 +487,16 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             return this.defaultCalibrationDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        $( "#instructionsMemo" ).html( this.instructionMemoText );
-                        this.critRecord.instText = this.instructionMemoText;
+                        this.critRecord.instText = data.memoHtml;
                     } else {
-                        $( "#instructionsMemo" ).html( "" );
+                        this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            $( "#instructionsMemo" ).html( "" );
+            this.critRecord.instText = "";
             deferred.resolve();
         }
 
@@ -676,7 +662,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        $( "#instructionsMemo" ).html( "" );
+        this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
@@ -956,6 +942,30 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.critRecord.isInstTextRevised = 'T';
+                    self.dataChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

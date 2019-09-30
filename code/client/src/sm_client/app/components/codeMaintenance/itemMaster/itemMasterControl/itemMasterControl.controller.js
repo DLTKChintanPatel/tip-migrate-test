@@ -236,13 +236,13 @@ class ItemMasterControl extends ItemMasterController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#reasonForHold").html(data.data.memoHtml);
+                        this.reasonForHold = data.data.memoHtml;
                     } );
             } else {
-                $("#reasonForHold").html("");
+                this.reasonForHold = "";
             }
         } else {
-            $("#reasonForHold").html("");
+            this.reasonForHold = "";
         }
     }
 
@@ -379,13 +379,13 @@ class ItemMasterControl extends ItemMasterController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#reasonForHoldAudit").html(data.data.memoHtml);
+                        this.reasonForHoldAudit = data.data.memoHtml;
                     } );
             } else {
-                $("#reasonForHoldAudit").html("");
+                this.reasonForHoldAudit = "";
             }
         } else {
-            $("#reasonForHoldAudit").html("");
+            this.reasonForHoldAudit = "";
         }
     }
 
@@ -461,6 +461,34 @@ class ItemMasterControl extends ItemMasterController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    getEditorConfigForReason() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reasonForHold',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForReasonAudit() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reasonForHoldAudit',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -155,14 +155,12 @@ class inventoryController extends InventoryMasterController {
                     } else {
                         this.timeout(()=>{
                             this.memoText = data.data.memoHtml;
-                            $("#inventoryTabMemo").html(data.data.memoHtml);
                         });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
         } else {
             this.memoText = '';
-            $("#inventoryTabMemo").html('');
         }
     }
 
@@ -253,7 +251,6 @@ class inventoryController extends InventoryMasterController {
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
-        $('#inventoryTabMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
     }
 
     disableEditRecord() {
@@ -937,6 +934,29 @@ class inventoryController extends InventoryMasterController {
         this.record.coolerLifeMinutes = recExt ? recExt.coolerLifeMinutes : null;
         this.record.coolerLifeWarningMinutes = recExt ? recExt.coolerLifeWarningMinutes : null;
     } */
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableEditRecord()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'vm.disableEditRecord()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default inventoryController;

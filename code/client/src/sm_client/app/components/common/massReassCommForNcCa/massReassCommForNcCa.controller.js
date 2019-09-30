@@ -5,6 +5,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { openReassignModal } from '../reassigneeFindForm/reassigneeFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
 var parentScope = {};
 var currentScope = {};
 
@@ -413,6 +414,32 @@ class MassReassCommForNcCaController {
         } else {
             return this.vari[0].INVALID_MIXED;
         }
+    }
+
+    getEditorConfigForDesc() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.descText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForHist() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.actionHistText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

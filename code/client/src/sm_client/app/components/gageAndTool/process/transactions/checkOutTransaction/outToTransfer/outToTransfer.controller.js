@@ -98,6 +98,19 @@ class OutToTransferController extends CheckOutTransactionController {
         this.stockRoomList = this.gtTypeStockRoomList.filter(row => row.gtype == this.domain.outToTransferInfo.newToolType);
         this.domain.outToTransferInfo.newStockRoom = initialStockRoomValue || "";
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = '!vm.domain.byTransCommentEditable';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.outToTransferInfo.commentsText',
+            "readOnly": '!vm.domain.byTransCommentEditable',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default OutToTransferController;

@@ -646,6 +646,47 @@ class NonTraceableResultController extends RIResultController {
     disableAddToSupplier() {
         return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
     }
+
+    getEditorConfigForLotRes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.fieldReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.modifiedRiIdentRec.riRecord.resultText',
+            "readOnly": 'vm.fieldReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForScopeFai() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.scopeMemoText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default NonTraceableResultController;

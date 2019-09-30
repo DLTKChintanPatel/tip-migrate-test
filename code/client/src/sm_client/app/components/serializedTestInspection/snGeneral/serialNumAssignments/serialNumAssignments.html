@@ -117,7 +117,7 @@
                     <div class="col-md-12"> 
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}</legend>
-                            <div id="modifyComment" contenteditable="true" ng-model="vm.modifyComment" class="form-control input-md" style="overflow:auto;height:250px"></div>
+                            <div id="modifyCommentContainer" dx-html-editor="vm.getEditorConfig()"></div>
                         </fieldset>
                     </div>
                 </div>

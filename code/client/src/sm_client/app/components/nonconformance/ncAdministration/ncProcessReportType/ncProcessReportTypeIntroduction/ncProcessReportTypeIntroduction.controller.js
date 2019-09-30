@@ -11,11 +11,8 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
 
-        $( "#reportHeaderMemo" ).prop('contenteditable', false );
-        $( "#introductionMemo" ).prop('contenteditable', false );
-
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();
         }
 
@@ -35,7 +32,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited && !self.domain.newRecord) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
@@ -57,73 +54,113 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         });
     }
 
-    recordChange(){
-        this.record = angular.copy(this.domain.currentSelectedRecord);        
-
-        if(this.domain.viewOnly || this.record.businessUnit != this.userData.businessUnit){
-            $( "#reportHeaderMemo" ).prop('contenteditable', false );
-            $( "#introductionMemo" ).prop('contenteditable', false );
-        }else{
-            $( "#reportHeaderMemo" ).prop('contenteditable', true );
-            $( "#introductionMemo" ).prop('contenteditable', true );
-        }
-
+    recordChange() {
+        this.record = angular.copy(this.domain.currentSelectedRecord);
         this.headerEdited = false;
         this.introductionEdited = false;
 
-        if(this.record.pageHeaderMtsn && this.record.pageHeaderMtsn > 0){
+        if (this.record.pageHeaderMtsn && this.record.pageHeaderMtsn > 0) {
             let params = {
-                rStatus: "A",
-                mtsn: this.record.pageHeaderMtsn,
-                moduleType: "NC",
-                businessUnit: this.userData.businessUnit
+                "rStatus":      "A",
+                "mtsn":         this.record.pageHeaderMtsn,
+                "moduleType":   "NC",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.reportMemoText = data.data.memoHtml;
                     }
                 } );
-        }else{
+        } else{
             this.reportMemoText = "";
         }
 
-        if(this.record.introMtsn && this.record.introMtsn > 0){
+        if (this.record.introMtsn && this.record.introMtsn > 0) {
             let params = {
-                rStatus: "A",
-                mtsn: this.record.introMtsn,
-                moduleType: "NC",
-                businessUnit: this.userData.businessUnit
+                "rStatus":      "A",
+                "mtsn":         this.record.introMtsn,
+                "moduleType":   "NC",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.introductionMemoText = data.data.memoHtml;
                     }
                 } );
-        }else{
+        } else{
             this.introductionMemoText = "";
         }
     }
 
-    reportMemoEdit(){
+    reportMemoEdit() {
         this.headerEdited = true;
         this.domain.recordIsEdited();
     }
 
-    introductionMemoEdit(){
+    introductionMemoEdit() {
         this.introductionEdited = true;
         this.domain.recordIsEdited();
     }
-    
+
+    getEditorConfigMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reportMemoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoesReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reportMemoText',
+            "readOnly": 'vm.isMemoesReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigIntro() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.introductionMemoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoesReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.introductionMemoText',
+            "readOnly": 'vm.isMemoesReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isMemoesReadOnly() {
+        return this.domain.viewOnly || this.record.businessUnit != this.userData.businessUnit;
+    }
 }
 
 export default ncProcessReportTypeIntroductionController;

@@ -27,7 +27,7 @@ class ZoomMemoFormController extends ComponentController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 500;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');

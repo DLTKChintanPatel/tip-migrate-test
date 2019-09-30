@@ -151,6 +151,56 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
         }
         this.domain.recordIsEdited();
     }
+
+    getEditorConfigClose() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.closingMemoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoesViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.closingMemoText',
+            "readOnly": 'vm.isMemoesViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigReport() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reportMemoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoesViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reportMemoText',
+            "readOnly": 'vm.isMemoesViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isMemoesViewOnly(){
+        return this.domain.viewOnly || this.record.businessUnit != this.userData.businessUnit;
+    }
     
 }
 

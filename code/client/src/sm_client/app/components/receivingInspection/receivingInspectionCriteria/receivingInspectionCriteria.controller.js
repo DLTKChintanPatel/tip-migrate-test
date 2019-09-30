@@ -429,8 +429,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadInspectionData() {
         this.zoom = 1;
-        $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-        $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+        // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+        // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
         this.getAttachmentImage(this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.attachmentGrpViewable : 0);
         // this.getAttachmentImage(6);
@@ -919,11 +919,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.validationData.overrideAttachmentGrp = attachmentGrp;
                 this.validationData.whoApprovedOverride =  whoApproved;
             }
-            $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-            $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+            // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+            // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         } else {
-            $('#resultRemarks').attr('contenteditable', false);
-            $('#instructions').attr('contenteditable', false);
+            // $('#resultRemarks').attr('contenteditable', false);
+            // $('#instructions').attr('contenteditable', false);
         }
         this.getAttachmentSettings();
     }
@@ -3102,6 +3102,62 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } else {
             this.domain.setFlagChange(true);
         }
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedInstructionsMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getInsTextEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.instructionsText',
+            "readOnly": '!vm.getInsTextEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getResultRemarksEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.resultText',
+            "readOnly": '!vm.getResultRemarksEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getResultRemarksEditingState() {
+        return (this.getInspStatus() != 'C') && !this.fieldReadOnly;
+    }
+
+    getInsTextEditingState() {
+        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
     }
 }
 

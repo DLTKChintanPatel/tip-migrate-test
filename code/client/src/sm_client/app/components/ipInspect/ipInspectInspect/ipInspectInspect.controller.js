@@ -140,7 +140,7 @@ class IpInspectInspectController extends IpInspectController {
 
         this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
-        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
+        // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -2842,6 +2842,51 @@ class IpInspectInspectController extends IpInspectController {
             this.domain.setFlagChange(true);
         }
         this.isInPollingMode = false;
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.instructions',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getResultTextEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.result',
+            "readOnly": '!vm.getResultTextEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getResultTextEditingState() {
+        return this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F');
     }
 }
 

@@ -36,7 +36,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <div id="clauseCodeNotes" contenteditable="false" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.clauseCodeCommentsModel"></div>
+            <div id="clauseCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="!vm.domain.currentSelectedRecord"></attachmentbar>
         </div>
     </div>

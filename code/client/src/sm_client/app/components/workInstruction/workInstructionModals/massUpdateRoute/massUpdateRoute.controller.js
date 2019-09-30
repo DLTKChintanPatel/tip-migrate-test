@@ -2,6 +2,7 @@
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
+import { getDefaultHtmlEditorConfig } from '../../../components.controller';
 let childScope = {};
 let parentScope = {};
 class MassUpdateRouteController {
@@ -413,6 +414,19 @@ class MassUpdateRouteController {
 
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.specificInstructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -81,7 +81,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <div id="introMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px" ng-model="vm.unusedIntroModel"></div>
+                        <div id="introMemoContainer" dx-html-editor="vm.getEditorConfigForIntro()"></div>
                     </div>
                 </div>
             </fieldset>
@@ -109,11 +109,12 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="text" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle" name="none" autocomplete="off">
+                        
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <div id="closeMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px" ng-model="vm.unusedCloseModel"></div>
+                        <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
                     </div>
                 </div>
             </fieldset>

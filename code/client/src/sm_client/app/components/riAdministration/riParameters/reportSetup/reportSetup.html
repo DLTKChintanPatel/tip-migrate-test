@@ -8,7 +8,7 @@
                     {{vm.vari[0].SHOW_HEADER}}</label>
             </div>
             <div class="col-md-10">
-                <div id="riSetupPageHeader" contenteditable="true" class="form-control input-md" style="overflow:auto;height:300px" ng-change="vm.valueChanged()" ng-model="vm.unusedHeaderModel2"></div>
+                <div id="riSetupPageHeaderContainer" dx-html-editor="vm.getEditorConfigHeader()"></div>
             </div>
         </div>
     </fieldset>
@@ -21,7 +21,7 @@
                     {{vm.vari[0].SHOW_FOOTER}}</label>
             </div>
             <div class="col-md-10">
-                <div id="riSetupPageFooter" contenteditable="true" class="form-control input-md" style="overflow:auto;height:300px" ng-change="vm.valueChanged()" ng-model="vm.unusedHeaderModel3"></div>
+                <div id="riSetupPageFooterContainer" dx-html-editor="vm.getEditorConfigFooter()"></div>
             </div>
         </div>
     </fieldset>

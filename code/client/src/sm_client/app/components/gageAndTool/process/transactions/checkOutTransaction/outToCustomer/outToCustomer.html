@@ -147,7 +147,7 @@
         <div class="row margin-btn-rows">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
-                <div id="checkOutCustomerComments" class="form-control" contenteditable="false" ng-model="vm.domain.outToCustomerInfo.commentsText" style="height:300px"></div>
+                <div id="checkOutCustomerCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </fieldset>
         </div>
     

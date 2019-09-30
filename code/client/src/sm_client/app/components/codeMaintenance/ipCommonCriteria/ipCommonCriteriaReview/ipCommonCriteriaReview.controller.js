@@ -205,6 +205,29 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         }
         return doLogout;
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reviewTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.reviewText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default IpCommonCriteriaReviewController;

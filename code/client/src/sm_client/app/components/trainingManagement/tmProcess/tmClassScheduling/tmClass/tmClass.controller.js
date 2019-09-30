@@ -142,10 +142,10 @@ class TmClassController extends TmClassSchedulingController {
         this.classPurposeAttachSettings.isViewOnly = this.isScreenReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
         this.instructorCommentsAttachSettings.isViewOnly = this.isScreenReadOnly();
-        $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
-        $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
-        $("#classPurpose").html(this.record.classPurpose);
-        $("#instructorComments").html(this.record.instructorComments);
+        // $("#classPurpose").attr("contenteditable", !this.isScreenReadOnly());
+        // $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
+        // $("#classPurpose").html(this.record.classPurpose);
+        // $("#instructorComments").html(this.record.instructorComments);
         if (this.record.tcMtsn > 0 && !this.record.classPurpose) {
             this.loadClassPurpose(this.record);
         }
@@ -245,7 +245,7 @@ class TmClassController extends TmClassSchedulingController {
 
     classPurposeChanged() {
         this.record.isClassPurposeRevised = 'T';
-        this.record.classPurpose = this.classPurpose;
+        // this.record.classPurpose = this.classPurpose;
         this.valChanged();
     }
 
@@ -257,7 +257,7 @@ class TmClassController extends TmClassSchedulingController {
 
     instructorCommentsChanged() {
         this.record.isInstCommentsRevised = 'T';
-        this.record.instructorComments = this.instructorComments;
+        // this.record.instructorComments = this.instructorComments;
         this.valChanged();
     }
 
@@ -313,10 +313,58 @@ class TmClassController extends TmClassSchedulingController {
                 this.record.revision = this.domain.originalRecord.revision;
                 this.record.dateModified = this.domain.originalRecord.dateModified;
                 this.record.whoModified = this.domain.originalRecord.whoModified;
-                this.classPurpose = "";
-                this.instructorComments = "";
+                // this.classPurpose = "";
+                // this.instructorComments = "";
             }
         });
+    }
+
+    getEditorConfigForClassPurpose() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.classPurposeChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.classPurpose',
+            "readOnly": 'vm.isScreenReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForRemarks() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instructorCommentsChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.instructorComments',
+            "readOnly": 'vm.isScreenReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

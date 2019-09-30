@@ -2119,6 +2119,19 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         }
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.closureCommentsModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default caDiscrepancyController;

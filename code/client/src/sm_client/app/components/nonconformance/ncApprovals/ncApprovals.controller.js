@@ -1104,10 +1104,6 @@ class NcApprovalsController extends NonconformanceController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        // editorConfig.readOnly = 'true';
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-        };
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.ncData.descriptionText',
@@ -1121,10 +1117,6 @@ class NcApprovalsController extends NonconformanceController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        // editorConfig.width = 500;
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-        };
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.ncData.descriptionText',

@@ -718,6 +718,7 @@ class SmGeneralController extends SupplierMasterController {
             if ( this.isSmGeneralViewOnly ) {
                 this.setScreenViewOnly();
             }
+            $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
         });
         this.updateViews();
     }
@@ -1116,6 +1117,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
         $log.info('clickAdd: ', this.commentsAttachSettings);
+        $('#comments').attr('contenteditable', true);
     }
 
     emptySiteInfo() {

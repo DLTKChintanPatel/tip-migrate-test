@@ -55,7 +55,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12"> 
                         <label for="">{{ vm.vari[0].COMMENTS }}</label>
-                        <div id="massComments" class="form-control" ng-model="vm.massCommentsText" contenteditable="true" ng-change="" style="height: 300px"></div>
+                        <div id="massCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
                         <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>

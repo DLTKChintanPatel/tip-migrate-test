@@ -24,7 +24,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.personnelMasterListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
             this.convertDate(this.record);
-            $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
         }
 
         if (this.domain.recordEdited) {
@@ -45,7 +45,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if ( self.record.personnelId && self.record.personnelId.length > 0) {
@@ -70,7 +70,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
-            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -88,7 +88,6 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     convertDate(record) {
         this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-
     }
 
     valChanged () {
@@ -151,6 +150,29 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
     auditTrailBtnClicked() {
         this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.recordIsEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.commentsText',
+            "readOnly": 'vm.isScreenReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

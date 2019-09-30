@@ -127,6 +127,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.memoText = "";
         //$("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
+        // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;
 
@@ -141,7 +142,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if (this.instructionData.instructionConcatenated.visableAttatchment.length == 0) {
-                    $("#instructionsMemo").css("height", 735);
+                    // $("#instructionsMemo").css("height", 735);
+                    $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
                 }
@@ -151,7 +153,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     if (thisInstruction.attatchment) {
                         this.instructionImage.push(thisInstruction.attatchment);
                     } else {
-                        $("#instructionsMemo").css("height", 735);
+                        // $("#instructionsMemo").css("height", 735);
+                        $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
@@ -165,7 +168,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             $("#panelTest").css("height", 820);
             $("#ShopFloorSplitter").css("height", 820);
-            $("#instructionsMemo").css("height", 735);
+            // $("#instructionsMemo").css("height", 735);
+            $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         }
     }
 
@@ -258,6 +262,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             ok = true;
         }
         return ok;
+    }
+
+    getEditorConfigInsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

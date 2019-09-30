@@ -58,6 +58,9 @@ class AuditObjectiveCommentsController extends ComponentController {
     setRecord(record) {
         this.domain.setCurrentAOC(record, this.userData.businessUnit);
         this.relationScope.$broadcast('AOC_RECORD_CHANGED');
+        if (this.state.params) {
+            this.state.params.isNew = false;
+        }
     }
 
     // Navigation

@@ -2,9 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <label>{{vm.vari[0].COMMENTS}}</label>
-            <div id="imSetupComments" contenteditable="true" class="form-control input-md"
-                ng-disabled="vm.isFieldReadOnly()"
-                style="overflow:auto;height:300px" ng-model="vm.domain.currentSelectedRecord.commentText"></div>
+            <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropdown" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
             </attachmentbar>
         </div>

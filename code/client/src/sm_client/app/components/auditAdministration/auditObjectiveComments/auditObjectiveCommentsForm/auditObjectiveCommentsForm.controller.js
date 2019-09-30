@@ -25,8 +25,6 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CREATE', function (event, arg) {
             self.createNewComment();
-            $('#commentsMemo').attr('contenteditable', !self.domain.readOnly && !self.domain.notCurBU);
-
             // if (self.editorInstance) {
             //     if (self.domain.readOnly || self.domain.notCurBU) {
             //         self.editorInstance.option('readOnly', true);
@@ -46,29 +44,15 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CANCEL', function (event, arg) {
             self.changeCancel();
-            $('#commentsMemo').attr('contenteditable', !self.domain.readOnly && !self.domain.notCurBU);
-            // if (self.editorInstance) {
-            //     if (self.domain.readOnly || self.domain.notCurBU) {
-            //         self.editorInstance.option('readOnly', true);
-            //     } else {
-            //         self.editorInstance.option('readOnly', false);
-            //     }
-            // }
         });
-        // let editable = document.getElementById('commentsMemo');
-        // editable.addEventListener('input', () => {
-        //     this.memoTextModified();
-        // });
         $log.info("state: ", this.state);
         if (this.state.params.isNew) {
             this.createNewComment();
             // if (self.editorInstance) {
             //     self.editorInstance.option('readOnly', false);
             // }
-            $('#commentsMemo').attr('contenteditable', true);
         } else {
             this.getMemo();
-            $('#commentsMemo').attr('contenteditable', !this.domain.readOnly && !this.domain.notCurBU);
             // if (this.editorInstance) {
             //     if (this.domain.readOnly || this.domain.notCurBU) {
             //         this.editorInstance.option('readOnly', true);
@@ -76,8 +60,8 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             //         this.editorInstance.option('readOnly', false);
             //     }
             // }
-                }
-            }
+        }
+    }
 
     getMemo() {
         if (this.domain.currentAOCRecord && this.domain.currentAOCRecord.objCommentMtsn) {
@@ -140,7 +124,10 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     } else {
                         self.domain.aocListGridData[self.domain.currentRecordIndex] = self.domain.origAOCRecord;
                     }
-                }
+                    if (this.state.params) {
+                        this.state.params.isNew = false;
+                    }  
+                }              
             });
         }
     }
@@ -174,30 +161,40 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
             this.domain.currentAOCRecord.commentChanged = false;
         }
         this.domain.recordChanged = false;
+        this.state.params.isNew = false;
         this.getMemo();
     }
 
-    // getEditorConfig() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 350;
-    //     editorConfig.readOnly = self.domain.readOnly;
-    //     editorConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady');
-    //         let instance = e.component;
-    //         self.editorInstance = e.component;
-    //         let quillInstance = instance.getQuillInstance();
-    //         quillInstance.on('text-change', function (delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.domain.markChanged(true);
-    //             }
-    //         });
-    //     };
-    //     editorConfig.bindingOptions = {
-    //         "value": 'vm.domain.currentAOCRecord.memoText'
-    //     };
-    //     return editorConfig;
-    // }
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoTextModified();
                 }
+            });
+        };
+        editorConfig.readOnly = 'vm.isCommentMemoReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentAOCRecord.memoText',
+            "readOnly": 'vm.isCommentMemoReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isCommentMemoReadOnly() {
+        let readOnly = (this.domain.readOnly || this.domain.notCurBU) ? true : false;
+        if (this.state.params.isNew) {
+            readOnly = false;
+        }
+        return readOnly;
+    }
+}
 
 export default AuditObjectiveCommentsFormController;

@@ -722,6 +722,32 @@ class InventoryMasterController extends ComponentController {
         }
         return QRString;
     }
+
+    getEditorConfigInvMasMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.requalificationCommentText',
+            "readOnly": 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigChangeStatusMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.changeStatusComment',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default InventoryMasterController;

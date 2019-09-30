@@ -644,7 +644,7 @@ class NonconformanceController extends ComponentController {
         }
         this.documentReversalNcStatus = this.targetNcStatusForPage();
         if (this.documentReversalNcStatus) {
-            $('#documentReversalComments').html('');
+            this.documentReversalCommentModel = "";
             this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
@@ -675,18 +675,18 @@ class NonconformanceController extends ComponentController {
     }
 
     documentReversalClickRestore() {
-        $('#documentReversalComments').html('');
+        this.documentReversalCommentModel = "";
     }
 
     documentReversalClickOk() {
-        let comments = $('#documentReversalComments').html();
+        let comments = this.documentReversalCommentModel;
         if (this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T') {
             if (this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '') {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
                 this.okAction = () => {
-                    setTimeout(() => {
-                        $('#documentReversalComments').focus();
-                    }, 0);
+                    // setTimeout(() => {
+                    //     $('#documentReversalComments').focus();
+                    // }, 0);
                     angular.element('#warningMessNc').modal('hide');
                 };
                 angular.element('#warningMessNc').modal('show');
@@ -3480,6 +3480,29 @@ class NonconformanceController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    getEditorConfigDocRev() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.recordIsEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalCommentModel',
+            "readOnly": 'vm.isScreenReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -213,7 +213,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 } else {
-                    $("#instructionsMemo").html(this.domain.selectedListRow.instText);
+                    this.instructionMemoText = this.domain.selectedListRow.instText;
                 }
             }
             // this.updateHeaderInfo(this.domain.selectedListRow)
@@ -237,7 +237,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         if ( !this.domain.selectedListRow || (this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit))) {
             this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -536,17 +535,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        $("#instructionsMemo").html(this.instructionMemoText);
                         this.domain.selectedListRow.instText = this.instructionMemoText;
                     } else {
-                        $("#instructionsMemo").html("");
+                        this.instructionMemoText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
             this.instructionMemoText = "";
-            $("#instructionsMemo").html("");
             deferred.resolve();
         }
 
@@ -690,7 +687,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     instructionsModified() {
         this.domain.selectedListRow.isInstTextRevised = 'T';
-        this.domain.selectedListRow.instText = $( "#instructionsMemo" ).html();
+        this.domain.selectedListRow.instText = this.instructionMemoText;
         this.dataChanged();
     }
 
@@ -763,7 +760,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolsList = [];
         this.domain.requiredToolsList = [];
         // this.isToolNumberDisable = true;
-        $( "#instructionsMemo" ).html( "" );
+        this.instructionMemoText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -1539,6 +1536,29 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         } else {
             angular.element('#customDataCalcModal').modal('hide');
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instructionsModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.instructionMemoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -37,15 +37,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         }
 
         this.loading = false;
-        let editableChangeComments = document.getElementById('changeComments');
-        editableChangeComments.addEventListener('input', () => {
-            this.updatememoText('#changeComments');
-        });
-
-        let editablePlanComments = document.getElementById('planComments');
-        editablePlanComments.addEventListener('input', () => {
-            this.updatememoText('#planComments');
-        });
 
         this.initCommentsAndAttachmentBar();
         this.loadSummeryChanges();
@@ -146,11 +137,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     updatememoText(commentsId) {
         if (commentsId == '#changeComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.changeCommentsMemoText) {
             this.domain.changeCommentsTextEdited = true;
-            this.domain.currentSelectedRecord.changeCommentsMemoText = $(commentsId).html();
+            this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1;
             this.domain.recordEdited = true;
         } else if (commentsId == '#planComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.planCommentsMemoText) {
             this.domain.planCommentsTextEdited = true;
-            this.domain.currentSelectedRecord.planCommentsMemoText = $(commentsId).html();
+            this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
             this.domain.recordEdited = true;
         }
     }
@@ -407,6 +398,52 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.domain.currentSelectedRecord.commRefNum = rec.commRefNum;
         this.domain.currentSelectedRecord.msdsNumber = rec.msdsNumber;
         this.domain.currentSelectedRecord.planningApprovalType = rec.planningApprovalType;
+    }
+
+    getEditorConfigChangeComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updatememoText('#changeComments');
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.demoModel1',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigPlanComment() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updatememoText('#planComments');
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.demoModel2',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

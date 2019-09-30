@@ -170,7 +170,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     }
 
     loadInstructionMemoText () {
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -399,6 +398,29 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.dataChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.memoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

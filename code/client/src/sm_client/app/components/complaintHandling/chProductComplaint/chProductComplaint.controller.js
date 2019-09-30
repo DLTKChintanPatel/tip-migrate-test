@@ -2549,6 +2549,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     }
                 }
                 this.enableDisableFields();
+                $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
+                $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
                         super.lockCh(this.chRecord.chsn);

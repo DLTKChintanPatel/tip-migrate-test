@@ -455,7 +455,6 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     loadUlMemoText() {
-        $('#llCommentsMemo').attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -470,8 +469,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 .then(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
+                        this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
                     } else {
                         this.domain.memoText = '';
+                        this.domain.currentSelectedLowerRecord.memoText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
@@ -483,6 +484,29 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         }
 
         return deferred.promise;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateMemoText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedLowerRecord.memoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

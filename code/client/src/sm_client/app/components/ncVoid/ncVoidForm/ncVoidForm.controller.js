@@ -361,6 +361,19 @@ class ncVoidFormController extends ncVoidController {
     warningClickOk() {
         angular.element('#warningMessNcVoidForm').modal('hide');
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.query.voidComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default ncVoidFormController;

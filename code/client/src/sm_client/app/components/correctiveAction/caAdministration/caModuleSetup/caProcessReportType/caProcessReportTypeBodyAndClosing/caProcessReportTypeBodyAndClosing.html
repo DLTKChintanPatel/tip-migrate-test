@@ -131,7 +131,7 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showCloseMtsnValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="closeMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.unusedCloseModel"></div>
+                        <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
                     </div>
                 </div>
             </fieldset>
@@ -147,7 +147,7 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="pageFooterMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:100px" ng-model="vm.unusedPageFooterModel"></div>
+                        <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
                     </div>
                 </div>
             </fieldset>

@@ -176,9 +176,7 @@
                                      ng-model="vm.domain.currentSelectedRecord.addPageFooter"></div>
                             </div>
                             <div class="col-sm-9">
-                                <div id="pageFooterMemo" contenteditable="true" class="form-control input-md"
-                                     style="overflow:auto;height:100px"
-                                     ng-model="vm.domain.currentSelectedRecord.pageFooterText"></div>
+                                <div id="pageFooterMemo" dx-html-editor="vm.getEditorConfig()"></div>
                             </div>
                         </div>
                     </fieldset>

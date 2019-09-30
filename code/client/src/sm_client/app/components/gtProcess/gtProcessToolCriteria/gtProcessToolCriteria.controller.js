@@ -1428,7 +1428,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     getEditorConfigForRes() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
+        editorConfig.height = 250;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');

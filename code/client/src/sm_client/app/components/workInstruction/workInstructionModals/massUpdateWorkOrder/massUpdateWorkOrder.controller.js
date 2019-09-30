@@ -5,6 +5,7 @@ import {
     getGridInstance
 } from '../../../grid/grid.controller';
 import Enums from "../../../common/enums";
+import { getDefaultHtmlEditorConfig } from "../../../components.controller";
 let childScope = {};
 let parentScope = {};
 class MassUpdateWorkOrderController {
@@ -526,6 +527,33 @@ class MassUpdateWorkOrderController {
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
+
+    getEditorConfigNotes() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.stepOrderNoteText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigSpecIns() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.specificInstructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
 }
 
 export function openMassUpdateWorkOrder(pageScope, specificInstruction) {

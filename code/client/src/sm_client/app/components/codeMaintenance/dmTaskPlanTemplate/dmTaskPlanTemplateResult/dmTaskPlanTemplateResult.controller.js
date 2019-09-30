@@ -742,6 +742,29 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
         return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index;
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.canEditMemo()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.templateText',
+            "readOnly": '!vm.canEditMemo()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default dmTaskPlanTemplateResultController;

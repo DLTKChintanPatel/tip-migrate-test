@@ -66,7 +66,6 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
 
     loadIpSetupCommentsData(){
         if(this.domain.selectedListRow){
-            $('#ipTypeComments').attr('contenteditable',this.domain.setScreenAccess());
             this.ipTypeAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipTypeAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
@@ -85,16 +84,15 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
                             this.domain.selectedListRow.commentsText = this.ipTypeComments
                         }
                         else{
-                            $("#ipTypeComments").html("");
+                            this.ipTypeComments = "";
                         }
                     });
             }
             else{
-                $("#ipTypeComments").html("");
+                this.ipTypeComments = "";
             }
         }
         else{
-            $('#ipTypeComments').attr('contenteditable',false);
         }
     }
 
@@ -104,7 +102,7 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
     }
 
     commentChanged(){
-        this.domain.selectedListRow.commentsText = $("#ipTypeComments").html();
+        this.domain.selectedListRow.commentsText = this.ipTypeComments;
         this.domain.selectedListRow.isCommentRevised = "T";
         this.dataChanged()
     }
@@ -112,6 +110,29 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
      }
+
+     getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ipTypeComments',
+            "readOnly": '!vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
   
 }
 

@@ -1,7 +1,7 @@
 // LINT_TAG 712FABB1E9D268B7A101B38428938A3AF9693C7062CA9544F0BD7A344139838A
 'use strict';
 import $log from 'hlog';
-import DmHeaderPageController from '../dmHeaderPage.controller'
+import DmHeaderPageController from '../dmHeaderPage.controller';
 
 class DmHeaderPageGeneralController extends DmHeaderPageController {
     constructor(dmHeaderPageGeneralService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $location, $timeout, dmHeaderPageService, messageDialogBoxService) {
@@ -17,10 +17,6 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.headerLoading = false;
-        let headerEditable = document.getElementById('headerMemo');
-        headerEditable.addEventListener('input', () => {
-            this.updateDmHeaderPageHeaderText();
-        });
         this.loadDmHeaderPageHeader();
 
         this.scope.$on('DM_HEADER_PAGE_RECORD_CHANGED', (event, arg) => {
@@ -28,23 +24,12 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
         });
     }
 
-    updateDmHeaderPageHeaderText() {
-        if (!this.headerLoading && $('#headerMemo').html() != this.domain.currentSelectedRecord.pageHeaderText) {
-            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-            this.domain.currentSelectedRecord.pageHeaderText = $('#headerMemo').html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
-        }
-    }
-
     loadDmHeaderPageHeader() {
-        $('#headerMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageHeaderTextUpdated) {
             let dmHeaderPageHeaderRequestDto = {
-                'moduleType': 'DM',
-                'rStatus': 'A',
-                'mtsn': this.domain.currentSelectedRecord.pageHeaderMtsn,
+                'moduleType':   'DM',
+                'rStatus':      'A',
+                'mtsn':         this.domain.currentSelectedRecord.pageHeaderMtsn,
                 'businessUnit': this.domain.currentSelectedRecord.businessUnit
             };
             if (dmHeaderPageHeaderRequestDto.mtsn != null && dmHeaderPageHeaderRequestDto.mtsn != 0) {
@@ -56,7 +41,6 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
                         this.headerLoading = true;
                         this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                         this.domain.currentSelectedRecord.pageHeaderText = data.memoHtml;
-                        $('#headerMemo').html(data.memoHtml);
                         setTimeout(() => {
                             this.headerLoading = false;
                         }, 300);
@@ -65,7 +49,6 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
             } else {
                 this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                 this.domain.currentSelectedRecord.pageHeaderText = '';
-                $('#headerMemo').html('');
             }
         }
     }
@@ -87,6 +70,30 @@ class DmHeaderPageGeneralController extends DmHeaderPageController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.pageHeaderText',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

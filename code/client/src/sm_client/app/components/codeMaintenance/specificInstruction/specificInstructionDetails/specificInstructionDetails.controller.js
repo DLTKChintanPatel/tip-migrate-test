@@ -94,7 +94,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         editorConfig.bindingOptions = {
             "value":    'vm.specificInstructionRecord.specificInstruction',
             "readOnly": 'vm.screenIsViewOnly',
-            "disabled": 'vm.screenIsViewOnly'
+            "disabled": 'false'
         };
         return editorConfig;
     }
@@ -452,11 +452,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         self.isSpecificInstructionCommentUpdated = false;
-                        //$( "#specificInstructionsText" ).html( data.memoHtml );
                         self.specificInstructionRecord.specificInstruction = data.memoHtml;
                     } );
             } else {
-                //$( "#specificInstructionsText" ).html("");
                 self.specificInstructionRecord.specificInstruction = '';
             }
         }

@@ -357,7 +357,6 @@ class ItemMasterController extends ComponentController {
 
     memoTextChanged() {
         this.currentHoldRecord.isTextRevised = "T";
-        this.currentHoldRecord.memoText =  $('#reasonForHoldCurrentRecord').html();
         this.dataChanged();
     }
 
@@ -376,7 +375,7 @@ class ItemMasterController extends ComponentController {
                 this.scope.$parent.$parent.vm.disableItemControlFields = false;
                 this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.scope.$parent.$parent.vm.disableItemControlFields);
+            this.itemmasterdomain.disableItemControlFields = this.scope.$parent.$parent.vm.disableItemControlFields;
             this.scope.$parent.$parent.vm.isDataModified = false;
 
             this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
@@ -419,7 +418,7 @@ class ItemMasterController extends ComponentController {
             if (this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F") {
                 this.disableItemControlFields = true;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.disableItemControlFields);
+            this.domain.disableItemControlFields = this.disableItemControlFields;
             this.isDataModified = true;
             angular.element("#itemMasterControlHoldModal").modal("show");
             this.loadMemoText(this.currentHoldRecord);
@@ -479,13 +478,13 @@ class ItemMasterController extends ComponentController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#reasonForHoldCurrentRecord").html(data.data.memoHtml);
+                        this.reasonForHoldCurrentRecord = data.data.memoHtml;
                     } );
             } else {
-                $("#reasonForHoldCurrentRecord").html("");
+                this.reasonForHoldCurrentRecord = "";
             }
         } else {
-            $("#reasonForHoldCurrentRecord").html("");
+            this.reasonForHoldCurrentRecord = "";
         }
     }
 
@@ -1090,6 +1089,28 @@ class ItemMasterController extends ComponentController {
 
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoTextChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.disableItemControlFields';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reasonForHoldCurrentRecord',
+            "readOnly": 'vm.domain.disableItemControlFields',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

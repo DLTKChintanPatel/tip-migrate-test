@@ -872,7 +872,7 @@ class chClosureController extends ComplaintHandlingController {
                 } else {
                     this.setScreenViewOnly();
                 }
-
+                $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 // this.updateViews();
                 this.drawAsterisks();
             } );

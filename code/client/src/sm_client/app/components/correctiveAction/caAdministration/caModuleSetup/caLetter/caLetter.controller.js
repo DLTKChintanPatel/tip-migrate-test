@@ -19,15 +19,11 @@ class CaLetterController extends ComponentController {
         }
         this.closeLoading = false;
         this.introLoading = false;
-        this.complimentaryCloseList = ['Sincerely', 'Respectfully'];
-        let introMemoEditable = document.getElementById('introMemo');
-        introMemoEditable.addEventListener('input', () => { this.updateCaLetterIndroductionText(); });
-        let closeMemoEditable = document.getElementById('closeMemo');
-        closeMemoEditable.addEventListener('input', () => { this.updateCaLetterCloseText(); });
+        this.complimentaryCloseList = [ 'Sincerely', 'Respectfully' ];
         let self = this;
         this.currentSelectedRecord = {};
         this.recordEdited = false;
-        if(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E') {
             this.isScreenReadOnly = false;
         } else {
             this.isScreenReadOnly = true;
@@ -51,24 +47,7 @@ class CaLetterController extends ComponentController {
         });
     }
 
-    updateCaLetterIndroductionText() {
-        if(!this.introLoading && $('#introMemo').html() != this.currentSelectedRecord.introText) {
-            this.currentSelectedRecord.introTextUpdated = true;
-            this.currentSelectedRecord.introText = $('#introMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
-        }
-    }
-
-    updateCaLetterCloseText() {
-        if(!this.closeLoading && $('#closeMemo').html() != this.currentSelectedRecord.closeText) {
-            this.currentSelectedRecord.closeTextUpdated = true;
-            this.currentSelectedRecord.closeText = $('#closeMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
-        }
-    }
-
     loadCaLetterIndroductionText() {
-        $('#introMemo').attr('contenteditable', !this.isScreenReadOnly);
         if (this.currentSelectedRecord && this.currentSelectedRecord.introMtsn) {
             let caLetterintroTextRequestDto = {
                 "moduleType":   "CA",
@@ -78,27 +57,26 @@ class CaLetterController extends ComponentController {
             };
             if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn != 0) {
                 this.caLetterService.getMemoText( caLetterintroTextRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.introLoading = true;
                         this.currentSelectedRecord.introTextUpdated = false;
                         this.currentSelectedRecord.introText = data.memoHtml;
-                        $('#introMemo').html(data.memoHtml);
-                        setTimeout(() => { this.introLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.introLoading = false;
+                        }, 300);
                     }
                 });
             }
         } else {
             this.currentSelectedRecord.introTextUpdated = false;
             this.currentSelectedRecord.introText = '';
-            $('#introMemo').html('');
         }
     }
 
     loadCaLetterCloseText() {
-        $('#closeMemo').attr('contenteditable', !this.isScreenReadOnly);
         if (this.currentSelectedRecord && this.currentSelectedRecord.closeMtsn) {
             let caLetterCloseTextRequestDto = {
                 "moduleType":   "CA",
@@ -108,41 +86,41 @@ class CaLetterController extends ComponentController {
             };
             if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn != 0) {
                 this.caLetterService.getMemoText( caLetterCloseTextRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.closeLoading = true;
                         this.currentSelectedRecord.closeTextUpdated = false;
                         this.currentSelectedRecord.closeText = data.memoHtml;
-                        $('#closeMemo').html(data.memoHtml);
-                        setTimeout(() => { this.closeLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.closeLoading = false;
+                        }, 300);
                     }
                 });
-            } 
+            }
         } else {
             this.currentSelectedRecord.closeTextUpdated = false;
             this.currentSelectedRecord.closeText = '';
-            $('#closeMemo').html('');
         }
     }
 
     loadData() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.caLetterService.getCaLetterList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.caLetterList = data.caLetterList;
-                let defaultCaLetter = ['LTRESPONSE', 'LTACTION'];
+                let defaultCaLetter = [ 'LTRESPONSE', 'LTACTION' ];
                 defaultCaLetter.forEach(item => {
-                    if(this.caLetterList.findIndex(item2 => item2.configName == item) == -1) {
+                    if (this.caLetterList.findIndex(item2 => item2.configName == item) == -1) {
                         this.createNewCaLetter(item);
                     }
-                })
+                });
                 this.currentSelectedRecordIndex = 0;
                 this.setRecord();
                 this.loadCaLetterIndroductionText();
@@ -153,36 +131,36 @@ class CaLetterController extends ComponentController {
 
     createNewCaLetter(configName) {
         this.saveNewCaLetter({
-            configName: configName,
-            introMtsn: 0,
-            closeMtsn: 0,
-            businessUnit: this.userData.businessUnit,
-            introText: null,
-            introTextUpdated: false,
-            closeText: null,
-            closeTextUpdated: false
+            "configName":       configName,
+            "introMtsn":        0,
+            "closeMtsn":        0,
+            "businessUnit":     this.userData.businessUnit,
+            "introText":        null,
+            "introTextUpdated": false,
+            "closeText":        null,
+            "closeTextUpdated": false
         });
     }
 
     saveNewCaLetter(config) {
         let params = {
-            caLetterRecord: config,
-            businessUnit: config.businessUnit,
-            isNew: true
-        }
+            "caLetterRecord": config,
+            "businessUnit":   config.businessUnit,
+            "isNew":          true
+        };
 
         this.caLetterService.updateSaveCaLetterRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.caLetterList.push(data.caLetterRecord);
-                if(this.currentSelectedRecord == null) {
+                if (this.currentSelectedRecord == null) {
                     this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
                     this.recordEdited = false;
                 }
             }
-        })
+        });
     }
 
     dataModified() {
@@ -198,7 +176,7 @@ class CaLetterController extends ComponentController {
 
     setRecord() {
         this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
-        if(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E' && this.userData.businessUnit == this.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E' && this.userData.businessUnit == this.currentSelectedRecord.businessUnit) {
             this.isScreenReadOnly = false;
         } else {
             this.isScreenReadOnly = true;
@@ -237,13 +215,13 @@ class CaLetterController extends ComponentController {
 
     saveChanges() {
         let params = {
-            caLetterRecord: this.currentSelectedRecord,
-            businessUnit: this.currentSelectedRecord.businessUnit,
-            isNew: this.currentSelectedRecord.isNew
-        }
+            "caLetterRecord": this.currentSelectedRecord,
+            "businessUnit":   this.currentSelectedRecord.businessUnit,
+            "isNew":          this.currentSelectedRecord.isNew
+        };
 
         this.caLetterService.updateSaveCaLetterRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -251,7 +229,7 @@ class CaLetterController extends ComponentController {
                 this.currentSelectedRecord = angular.copy(this.caLetterList[this.currentSelectedRecordIndex]);
                 this.recordEdited = false;
             }
-        })
+        });
     }
 
     checkShouldPreventStateChange() {
@@ -275,6 +253,54 @@ class CaLetterController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfigForIntro() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.currentSelectedRecord.introTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentSelectedRecord.introText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForClose() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.currentSelectedRecord.closeTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentSelectedRecord.closeText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
