@@ -2279,7 +2279,7 @@ class AppController extends ComponentController {
                                     "name":       lang.VIEW_TRANSACTIONS,
                                     "url":        "app.viewtransactions.viewtransactionslist",
                                     "parentName": "app.viewtransactions",
-                                    "accessType": "E"
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmViewTransactions998')
                                 },
                                 {
                                     "isVisible":  this.userCanViewPage('TCMfrmViewAllocations998'),
@@ -2293,7 +2293,7 @@ class AppController extends ComponentController {
                                     "name":       lang.WORK_ORDER_RELATION,
                                     "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
                                     "parentName": "app.tcmworkorderrelation",
-                                    "accessType": "E"
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
                                 },
                                 {
                                     "isVisible":  this.userCanViewPage('TCMfrmMaterialAllocation998'),
@@ -2320,9 +2320,9 @@ class AppController extends ComponentController {
                             ]
                         } ]
                     },
-                    {
+                    /*{
                         "menuName": lang.REPORTS
-                    },
+                    },*/
                     {
                         "menuName": lang.CODE_MAINTENANCE,
                         "ul":       [ {
@@ -3308,20 +3308,6 @@ class AppController extends ComponentController {
                     {
                         "li": [
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtMaintBase231'),
-                                "name":       lang.GT_MASTER,
-                                "url":        "app.gtmaster.gtmastergridview", // app.gageandtool.gtprocess
-                                "parentName": "app.gtmaster",
-                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231 ? this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibration231'),
-                                "name":       lang.GT_PROCESS,
-                                "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
-                                "parentName": "app.gtprocess",
-                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
-                            },
-                            {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
                                 "name":       lang.ASSET_INVENTORY,
                                 "url":        "app.assetinventory.assetinventoryquery", // app.gageandtool.gtprocess
@@ -3334,6 +3320,34 @@ class AppController extends ComponentController {
                                 "url":        "app.assetrepair.assetrepairquery", // app.gageandtool.gtprocess
                                 "parentName": "app.assetrepair",
                                 "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepair233 ? this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
+                                "name":       lang.ASSET_TRANSACTION,
+                                "url":        "app.assettransaction.assettransactiongridview", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                "parentName": "app.assettransaction",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
+                                "name":       lang.GAGE_R_R_ANALYSIS,
+                                "url":        "app.gagerr.gagerrquery",
+                                "parentName": "app.gagerr",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtMaintBase231'),
+                                "name":       lang.GT_MASTER,
+                                "url":        "app.gtmaster.gtmastergridview", // app.gageandtool.gtprocess
+                                "parentName": "app.gtmaster",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231 ? this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibration231'),
+                                "name":       lang.GT_PROCESS,
+                                "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
+                                "parentName": "app.gtprocess",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtIssuedToUpdate233'),
@@ -3367,20 +3381,6 @@ class AppController extends ComponentController {
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction",
                                 "parentName": "app.gtcheckintransaction",
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
-                                "name":       lang.ASSET_TRANSACTION,
-                                "url":        "app.assettransaction.assettransactiongridview", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                "parentName": "app.assettransaction",
-                                "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
-                                "name":       lang.GAGE_R_R_ANALYSIS,
-                                "url":        "app.gagerr.gagerrquery",
-                                "parentName": "app.gagerr",
-                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
                             }
                         ]
                     }
@@ -3391,6 +3391,13 @@ class AppController extends ComponentController {
                 "ul":       [
                     {
                         "li": [
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibCertLetter239'),
+                                "name":       lang.CALIBRATION_CERTIFICATION_LETTER,
+                                "url":        "app.codemaintenance.gtcertificationletter", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtcertificationletter",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239.accessType : "N"
+                            },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibSchedRpt239'),
                                 "name":       lang.CALIBRATION_SCHEDULE,
@@ -3404,13 +3411,6 @@ class AppController extends ComponentController {
                                 "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
                                 "parentName": "app.codemaintenance.gtpmschedule",
                                 "accessType": this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibCertLetter239'),
-                                "name":       lang.CALIBRATION_CERTIFICATION_LETTER,
-                                "url":        "app.codemaintenance.gtcertificationletter", // app.gageandtool.gtprocess
-                                "parentName": "app.codemaintenance.gtcertificationletter",
-                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239.accessType : "N"
                             }
                         ]
                     }
@@ -3445,19 +3445,19 @@ class AppController extends ComponentController {
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
                         },
                         {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCalCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
-                            "url":        "app.specificcalibration.specificcalibrationquery",
-                            "parentName": "app.specificcalibration",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
-                        },
-                        {
                             "isVisible":  (this.userCanViewPageForGt('GTfrmGtProgramToLogin476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
                             "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
                             "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
                             "parentName": "app.programtonotificationrelation",
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
                         },
+                        {
+                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCalCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                            "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
+                            "url":        "app.specificcalibration.specificcalibrationquery",
+                            "parentName": "app.specificcalibration",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
+                        }
                         // Backend code is not ready. -tab
                         // {
                         //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
@@ -3485,18 +3485,14 @@ class AppController extends ComponentController {
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                         }
                     ]
-                },
-
+                } 
+            ]
+        });
+        menuItemArr.push({
+            "menuName": lang.CODE_MAINTENANCE,
+            "ul":       [
                 {
-                    "name": lang.CODE_MAINTENANCE,
-                    "li":   [
-                        {
-                            "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
-                            "name":       lang.ASSET_STATUS,
-                            "url":        "app.codemaintenance.assetstatus.assetstatusquery",
-                            "parentName": "app.codemaintenance.assetstatus",
-                            "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
-                        },
+                    "li": [
                         {
                             "isVisible":  this.userCanViewPageForGt('GTfrmGtCategoryCodes262'),
                             "name":       lang.ASSET_CATEGORY,
@@ -3526,11 +3522,11 @@ class AppController extends ComponentController {
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
                         },
                         {
-                            "isVisible":  this.userCanViewPageForGt('GTtsToolStatus262'), //???
+                            "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
                             "name":       lang.ASSET_STATUS,
-                            "url":        "app.codemaintenance.assetstatus.assetstatusquery", //duplicate???
+                            "url":        "app.codemaintenance.assetstatus.assetstatusquery",
                             "parentName": "app.codemaintenance.assetstatus",
-                            "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus262 ? this.userData.gtData.gtAccessMap.GTtsToolStatus262.accessType : "N"
+                            "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
                         },
                         {
                             "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),
@@ -3589,7 +3585,8 @@ class AppController extends ComponentController {
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262.accessType : "N"
                         }
                     ]
-                } ]
+                }
+            ]
         });
         // {
         //     "menuName": lang.SET_UP,
@@ -4166,6 +4163,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmAction953 ? this.userData.menuAccessMap.MDfrmAction953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmBinLocation953'),
+                                        "name":       lang.BIN_LOCATION,
+                                        "url":        "app.codemaintenance.binlocation.binlocationquery",
+                                        "parentName": "app.codemaintenance.binlocation",
+                                        "accessType": this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmCause953'),
                                         "name":       lang.CAUSE_CODE,
                                         "url":        "app.codemaintenance.causecode.causecodequery",
@@ -4278,11 +4282,40 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmPartGroup953 ? this.userData.menuAccessMap.MDfrmPartGroup953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmPlanningApprovalType953'),
+                                        "name":       lang.PLANNING_APPROVAL_TYPE,
+                                        "url":        "app.planningapprovaltype.planningapprovaltypequery",
+                                        "parentName": "app.planningapprovaltype",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
+                                    },
+                                    {
+                                        //TODO: Add proper menu item access key
+                                        "isVisible":  this.userCanViewPage('MDfrmPlanningType953'),
+                                        "name":       lang.PLANNING_TYPE,
+                                        "url":        "app.masterdata.planningtype.planningtypequery",
+                                        "parentName": "app.masterdata.planningtype",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmProcess953'),
                                         "name":       lang.PROCESS_CODE,
                                         "url":        "app.codemaintenance.processcode.processcodequery",
                                         "parentName": "app.codemaintenance.processcode",
                                         "accessType": this.userData.menuAccessMap.MDfrmProcess953 ? this.userData.menuAccessMap.MDfrmProcess953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmProductGroup953'),
+                                        "name":       lang.PRODUCT_GROUP,
+                                        "url":        "app.codemaintenance.productgroup.productgroupquery",
+                                        "parentName": "app.codemaintenance.productgroup",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProductGroup953 ? this.userData.menuAccessMap.MDfrmProductGroup953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmProductSubGroup953'),
+                                        "name":       lang.PRODUCT_SUBGROUP,
+                                        "url":        "app.codemaintenance.productsubgroup.productsubgroupquery",
+                                        "parentName": "app.codemaintenance.productsubgroup",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProductSubGroup953 ? this.userData.menuAccessMap.MDfrmProductSubGroup953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProgram953'),
@@ -4333,128 +4366,92 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.workordertype",
                                         "accessType": this.userData.menuAccessMap.NCfrmGWorkOrderType188 ? this.userData.menuAccessMap.NCfrmGWorkOrderType188.accessType : "N"
                                     },
-                                    {
-                                        //TODO: Add proper menu item access key
-                                        "isVisible":  this.userCanViewPage('MDfrmPlanningType953'),
-                                        "name":       lang.PLANNING_TYPE,
-                                        "url":        "app.masterdata.planningtype.planningtypequery",
-                                        "parentName": "app.masterdata.planningtype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmPlanningApprovalType953'),
-                                        "name":       lang.PLANNING_APPROVAL_TYPE,
-                                        "url":        "app.planningapprovaltype.planningapprovaltypequery",
-                                        "parentName": "app.planningapprovaltype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmProductGroup953'),
-                                        "name":       lang.PRODUCT_GROUP,
-                                        "url":        "app.codemaintenance.productgroup.productgroupquery",
-                                        "parentName": "app.codemaintenance.productgroup",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProductGroup953 ? this.userData.menuAccessMap.MDfrmProductGroup953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmProductSubGroup953'),
-                                        "name":       lang.PRODUCT_SUBGROUP,
-                                        "url":        "app.codemaintenance.productsubgroup.productsubgroupquery",
-                                        "parentName": "app.codemaintenance.productsubgroup",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProductSubGroup953 ? this.userData.menuAccessMap.MDfrmProductSubGroup953.accessType : "N"
-                                    }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": lang.GENERAL,
+                        "menuName": lang.DATA_RELATIONS,
                         "ul":       [
                             {
                                 "li": [
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmContractToLocation953'),
-                                        "name":       lang.CONTRACT_TO_LOCATION_REL,
+                                        "name":       lang.CONTRACT_TO_LOCATION,
                                         "url":        "app.contracttolocationrelation.contracttolocationrelationquery",
                                         "parentName": "app.contracttolocationrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmContractToLocation953 ? this.userData.menuAccessMap.MDfrmContractToLocation953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmContractToProgram953'),
-                                        "name":       lang.CONTRACT_TO_PROGRAM_REL,
+                                        "name":       lang.CONTRACT_TO_PROGRAM,
                                         "url":        "app.contracttoprogramrelation.contracttoprogramrelationquery",
                                         "parentName": "app.contracttoprogramrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmContractToProgram953 ? this.userData.menuAccessMap.MDfrmContractToProgram953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmDayOfWeek953'),
-                                        "name":       lang.DAY_OF_WEEK,
-                                        "url":        "app.dayofweek",
-                                        "parentName": "app.dayofweek",
-                                        "accessType": this.userData.menuAccessMap.MDfrmDayOfWeek953 ? this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmDefectLocToDefect953'),
-                                        "name":       lang.DEFECT_LOCATION_TO_DEFECT_REL,
+                                        "name":       lang.DEFECT_LOCATION_TO_DEFECT,
                                         "url":        "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery",
                                         "parentName": "app.defectlocationtodefectrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmDefectLocToDefect953 ? this.userData.menuAccessMap.MDfrmDefectLocToDefect953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmDefectToFactory953'),
-                                        "name":       lang.DEFECT_TO_FACTORY_REL,
+                                        "name":       lang.DEFECT_TO_FACTORY,
                                         "url":        "app.defecttofactoryrelation.defecttofactoryrelationquery",
                                         "parentName": "app.defecttofactoryrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmDefectToFactory953 ? this.userData.menuAccessMap.MDfrmDefectToFactory953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFactoryToDefect953'),
-                                        "name":       lang.FACTORY_TO_DEFECT_RELATION,
+                                        "name":       lang.FACTORY_TO_DEFECT,
                                         "url":        "app.factorytodefectrelation.factorytodefectrelationquery",
                                         "parentName": "app.factorytodefectrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmFactoryToDefect953 ? this.userData.menuAccessMap.MDfrmFactoryToDefect953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFactoryToOperation953'),
-                                        "name":       lang.FACTORY_TO_OPERATION_RELATION,
+                                        "name":       lang.FACTORY_TO_OPERATION,
                                         "url":        "app.factorytooperationrelation.factorytooperationrelationquery",
                                         "parentName": "app.factorytooperationrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmFactoryToOperation953 ? this.userData.menuAccessMap.MDfrmFactoryToOperation953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProcessToDefect953'),
-                                        "name":       lang.PROCESS_TO_DEFECT_RELATION,
+                                        "name":       lang.PROCESS_TO_DEFECT,
                                         "url":        "app.processtodefectrelation.processtodefectrelationquery",
                                         "parentName": "app.processtodefectrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmProcessToDefect953 ? this.userData.menuAccessMap.MDfrmProcessToDefect953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmProgramToProject953'),
-                                        "name":       lang.PROGRAM_TO_PROJECT_RELATION,
-                                        "url":        "app.programtoprojectrelation.programtoprojectrelationquery",
-                                        "parentName": "app.programtoprojectrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProgramToProject953 ? this.userData.menuAccessMap.MDfrmProgramToProject953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmProjectToProgram953'),
-                                        "name":       lang.PROJECT_TO_PROGRAM_RELATION,
-                                        "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
-                                        "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmProgramToPlanAprovalRelation953'),
-                                        "name":       lang.PROGRAM_TO_PLAN_APPROVAL_RELATION,
+                                        "name":       lang.PROGRAM_TO_PLAN_APPROVAL,
                                         "url":        "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
                                         "parentName": "app.programtoplanapprovalrelation",
                                         "accessType": this.getUserAccessTypeValue('MDfrmProgramToPlanAprovalRelation953')
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmProgramToProject953'),
+                                        "name":       lang.PROGRAM_TO_PROJECT,
+                                        "url":        "app.programtoprojectrelation.programtoprojectrelationquery",
+                                        "parentName": "app.programtoprojectrelation",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProgramToProject953 ? this.userData.menuAccessMap.MDfrmProgramToProject953.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmProjectToPlanApprovalRelation953'),
-                                        "name":       lang.PROJECT_TO_PLAN_APPROVAL_RELATION,
+                                        "name":       lang.PROJECT_TO_PLAN_APPROVAL,
                                         "url":        "app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationquery",
                                         "parentName": "app.masterdata.projecttoplanapprovalrelation",
                                         "accessType": this.getUserAccessTypeValue('MDfrmProjectToPlanApprovalRelation953')
-                                    }
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmProjectToProgram953'),
+                                        "name":       lang.PROJECT_TO_PROGRAM,
+                                        "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
+                                        "parentName": "app.projecttoprogramrelation",
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
+                                    }                                    
                                 ]
                             }
                         ]
@@ -4464,13 +4461,6 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmBinLocation953'),
-                                        "name":       lang.BIN_LOCATION,
-                                        "url":        "app.codemaintenance.binlocation.binlocationquery",
-                                        "parentName": "app.codemaintenance.binlocation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmBinLocation953 ? this.userData.menuAccessMap.MDfrmBinLocation953.accessType : "N"
-                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmCustomerMaster953'),
                                         "name":       lang.CUSTOMER_MASTER,
@@ -4484,6 +4474,13 @@ class AppController extends ComponentController {
                                         "url":        "app.datasegment.datasegmentquery",
                                         "parentName": "app.datasegment",
                                         "accessType": this.userData.menuAccessMap.MDfrmDataSegments953 ? this.userData.menuAccessMap.MDfrmDataSegments953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmDayOfWeek953'),
+                                        "name":       lang.DAY_OF_WEEK,
+                                        "url":        "app.dayofweek",
+                                        "parentName": "app.dayofweek",
+                                        "accessType": this.userData.menuAccessMap.MDfrmDayOfWeek953 ? this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmItemMaster953'),
