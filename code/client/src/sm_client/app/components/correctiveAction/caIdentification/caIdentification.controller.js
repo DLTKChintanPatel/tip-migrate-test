@@ -319,7 +319,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
             },
             {
                 "id":                      "caPo",

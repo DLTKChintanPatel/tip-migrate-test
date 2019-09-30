@@ -668,7 +668,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
             },
             {
                 "id":                      2,
