@@ -8,7 +8,7 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord"  name="label" autocomplete="off"/>
+                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-blur="vm.segmentNameLostFocus()" ng-readonly="vm.screenIsViewOnly || !vm.newRecord"  name="label" autocomplete="off"/>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -188,14 +188,14 @@
                         <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
                                 <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
-                                    ng-disabled="vm.isTimeLapseRowUpdating">
+                                    ng-disabled="vm.canAddTimeLapseRow()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
-                                <button class="btn" title="Delete"
+                                <!-- <button class="btn" title="Delete"  
                                     ng-click="vm.deleteTimeLapseEvent()"
                                     ng-disabled="!vm.canDeleteTimeLapseEvent()">
                                     <span class="glyphicon glyphicon-minus"></span>
-                                </button>
+                                </button> -->
                             </div>
                             <div class='col-xs-12 margin-btn-rows'>
                                 <tipgrid 
