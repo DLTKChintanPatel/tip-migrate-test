@@ -58,22 +58,27 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-12">
                         <div>
                             <label>{{vm.vari[0].LOGIN_ID}}</label>
                             <input type="text" ng-model="vm.loginid" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || !vm.onFlag" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
                         </div>
+                    </div>
+                    <div class="col-md-5 col-sm-12">
                         <div>
                             <label>{{vm.vari[0].PASSWORD}}</label>
                             <input id="pwInput" type="password" ng-model="vm.password" class="form-control input-sm" ng-disabled="vm.isPwDisabled || (vm.loginid && vm.loginAuthenticated == vm.loginid)" name="none" autocomplete="off"/>
                         </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12">
                         <div>
-                            <button type="button" class="btn btn-sm btn-default" ng-disabled="vm.loginAuthenticated == vm.userData.loginId" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
+                            <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                            <button type="button" class="btn btn-sm btn-default" ng-disabled="!vm.loginid || vm.loginAuthenticated == vm.loginid" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-disabled="vm.laborTypeDisable">
-                    <div>
+                    <div class="col-sm-12">
                         <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b><br/></span>
                     </div>
                     <div class="col-sm-3">
@@ -98,14 +103,16 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <tipgrid
-                        gridcontainer="vm.sfeClockGridContainer"
-                        gridconfig="vm.sfeClockGridConfig"
-                        results="vm.sfeClockGridData"
-                        gridcanedit="vm.sfeClockgridCanEdit"
-                        lang="vm.vari[0]"
-                        pagescope="vm">
-                    </tipgrid>
+                    <div class="col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.sfeClockGridContainer"
+                            gridconfig="vm.sfeClockGridConfig"
+                            results="vm.sfeClockGridData"
+                            gridcanedit="vm.sfeClockgridCanEdit"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
