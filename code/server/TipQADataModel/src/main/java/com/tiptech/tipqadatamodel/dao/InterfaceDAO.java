@@ -1,4 +1,4 @@
-// LINT_TAG 3E70B37448CD783D0354EEAB3EC12CCFEB1687B0D5E40AED28D238076EBAF050
+// LINT_TAG BE607F350A2FEEA765C958E277C1CF765733DF77B62FDB1EA525ECED6E60CB50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -640,7 +641,35 @@ public class InterfaceDAO {
         query.executeUpdate();
         return true;
     }
-    
+
+    public boolean updateAgentServerForAgent(long agentStatusPk, String agentServer) {
+        long agentServerPk = getAgentServerPkByAgentServer(agentServer);
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_STATUS "
+                + " SET AGENT_SERVERS_PK = :agentServerPk ");
+        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("agentStatusPk", agentStatusPk);
+        query.setParameter("agentServerPk", agentServerPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public long getAgentServerPkByAgentServer(String agentServer) {
+        long response = 0L;
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = ");
+        sql.append(" '" + agentServer + "'");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        List<Object[]> queryResult = sqlQuery.list();
+        if (queryResult.size() > 0) {
+            response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+        }
+        return response;
+    }
+
     public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
