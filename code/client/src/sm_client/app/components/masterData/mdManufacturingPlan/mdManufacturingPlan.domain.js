@@ -1,4 +1,4 @@
-// LINT_TAG CA9E9A8939C6E502BDBAC410EFC6326749D8D5313F084C0DA39F7029DB2E5A8
+// LINT_TAG 62F5B567575423B7D17727C24E31D98F56FF72E39BA99A36584BB09C49CF16D6
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -24,6 +24,7 @@ class MdManufacturingPlanDomain {
         this.planCommentsTextEdited = false;
         this.changeCommentsTextEdited = false;
         this.planningApprovalTypeList = [];
+        this.hideReactiveBtn = true;
 
         this.planApprovalGridData = [];
         this.routingData = {};
