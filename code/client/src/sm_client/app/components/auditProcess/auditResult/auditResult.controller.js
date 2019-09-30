@@ -120,6 +120,7 @@ class AuditResultController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
+                self.updateAmType(self);
             }
         };
         this.sortableObptions2 = {
@@ -130,6 +131,7 @@ class AuditResultController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry2);
+                self.updateAmType(self);
             }
         };
         this.sortableObptions3 = {
@@ -140,6 +142,7 @@ class AuditResultController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry3);
+                self.updateAmType(self);
             }
         };
 
@@ -208,6 +211,11 @@ class AuditResultController extends AuditProcessController {
 
         $scope.$on('AM_OFFLINE_AUDIT', () => {
             self.offlineAudit();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.saveConfiguration();
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
@@ -939,14 +947,15 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveConfiguration() {
-        this.updateSaveAmType().then(success =>{
-            if (success) {
-                let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
-                let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
+        // this.updateSaveAmType().then(success =>{
+            // if (success) {
+            //     let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
+            //     let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
                 this.updateRecordsToElementsRelation();
-                this.saveUILayout(auditType, auditTypeRev);
-            }
-        });
+                let auditType = this.domain.getAmType();
+                this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
+        //     }
+        // });
     }
 
     displayErrorMessage(message) {
@@ -2607,6 +2616,15 @@ class AuditResultController extends AuditProcessController {
     //     }
     //     this.recChanged();
     // }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateAmType(scope) {
+        let self = scope;
+
+        //set auditType record to edited
+        self.amTypeDomain.recordEdited = true;
+        self.amTypeDomain.saveDataDisable = false;
+    }
 }
 
 export default AuditResultController;

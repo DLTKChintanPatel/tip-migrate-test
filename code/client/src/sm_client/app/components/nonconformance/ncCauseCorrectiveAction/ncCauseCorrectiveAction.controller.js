@@ -68,6 +68,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'NC_RECORD_SAVE', function () {
             // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.saveData();
@@ -122,12 +126,16 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
@@ -136,7 +144,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateNcType(self);
+            },
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
@@ -1117,32 +1128,34 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     saveConfiguration () {
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-                let generalView = this.getViewWithoutDataSources( this.generalView );
+        // this.saveNcType().then( success => {
+        //     if (success) {
+        this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        let generalView = this.getViewWithoutDataSources( this.generalView );
 
-                let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.ncType.typeCode,
-                    "typeRev":      this.ncType.typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result => {
-                    if ( result.message ) {
-                        this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessNcCause' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result => {
+            if ( result.message ) {
+                this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     openTaskPlanning () {
