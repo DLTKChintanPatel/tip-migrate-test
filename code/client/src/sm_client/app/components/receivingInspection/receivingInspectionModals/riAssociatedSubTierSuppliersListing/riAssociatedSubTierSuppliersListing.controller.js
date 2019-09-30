@@ -1,4 +1,4 @@
-// LINT_TAG 660A97DEDA29370B1A1C7E1FAC32E1AD1F1195E5F04B827B3F5226C8AD8E4B45
+// LINT_TAG FAD9A022C3D41EA16C77BBCB261D73D144958D874422086C7798B54493F38A7
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -78,26 +78,26 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
-            if (e.currentSelectedRowKeys.length > 0) {
-                e.currentSelectedRowKeys.forEach(record => {
-                    let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
-                    if (index != -1) {
-                        if (!this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
-                            this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = true;
-                        }
-                    }
-                });
-            }
-            if (e.currentDeselectedRowKeys.length > 0) {
-                e.currentDeselectedRowKeys.forEach(record => {
-                    let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
-                    if (index != -1) {
-                        if (this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
-                            this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = false;
-                        }
-                    }
-                });
-            }
+            // if (e.currentSelectedRowKeys.length > 0) {
+            //     e.currentSelectedRowKeys.forEach(record => {
+            //         let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+            //         if (index != -1) {
+            //             if (!this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
+            //                 this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = true;
+            //             }
+            //         }
+            //     });
+            // }
+            // if (e.currentDeselectedRowKeys.length > 0) {
+            //     e.currentDeselectedRowKeys.forEach(record => {
+            //         let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
+            //         if (index != -1) {
+            //             if (this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt) {
+            //                 this.domain.riAssociatedSubTierSuppliersGridData[index].associatedToReceipt = false;
+            //             }
+            //         }
+            //     });
+            // }
             dataGrid.selectRows(e.selectedRowKeys);
         };
 
