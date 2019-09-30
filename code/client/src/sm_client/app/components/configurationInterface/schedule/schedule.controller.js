@@ -1,4 +1,4 @@
-// LINT_TAG 648BAF494AD1D0475FDEFB875AAC15AA7D563FE07DD8B7E8AEC9216A372575ED
+// LINT_TAG 169EDCF241BFDC199EA8A8FC10910ED8E7080D04B64FD61ADE836EFEA6973243
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -143,7 +143,8 @@ class scheduleController extends configurationInterface {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
