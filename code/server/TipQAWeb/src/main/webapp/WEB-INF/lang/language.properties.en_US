@@ -9246,3 +9246,16 @@ DEFAULT_APPROVAL_GROUP_WD=Default Approval Group WD
 REQUIRE_DEFECT_QUANTITY=Require Defect Quantity
 ALLOW_SN_TO_BE_CLOSED_MULITPLE_TIMES=Allow a Serial Number to be Closed Multiple Times
 DELETE_INTERFACE_PROFILE_WARN_MSG = Delete Interface Profile %1%?
+DATA_RELATIONS = Data Relations
+CONTRACT_TO_LOCATION = Contract To Location
+CONTRACT_TO_PROGRAM = Contract To Program
+DEFECT_LOCATION_TO_DEFECT = Defect Location to Defect
+DEFECT_TO_FACTORY = Defect To Factory
+FACTORY_TO_DEFECT = Factory to Defect
+FACTORY_TO_OPERATION = Factory to Operation
+PROCESS_TO_DEFECT = Process to Defect
+PROGRAM_TO_PROJECT = Program to Project
+PROJECT_TO_PROGRAM = Project to Program
+PROGRAM_TO_PLAN_APPROVAL = Program to Plan Approval
+PROJECT_TO_PLAN_APPROVAL = Project to Plan Approval
+
