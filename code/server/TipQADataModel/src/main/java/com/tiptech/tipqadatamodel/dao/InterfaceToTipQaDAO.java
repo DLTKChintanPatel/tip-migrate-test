@@ -1,4 +1,4 @@
-// LINT_TAG F95D0A2A4C0CB2FBBECF389956AFF9EE6D54680184A0729ECE9A8F0DFC963D65
+// LINT_TAG F7120D8CAD30DA2C40F136992C262184457492872A40726EF315B309E26398E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1699,10 +1699,10 @@ public class InterfaceToTipQaDAO {
                         workOrder.setRouteReleased("T");
                         workOrder.setTemplateRouteNumberUsed(1L);
                         workOrder.setAdddate(dateUtils.getDate());
-                        workOrder.setRouteRev(0L);
+                        workOrder.setRouteRev(1L);
                         workOrder.setOrderQty((stgWorkOrder.getOrderQty() != null) ?
                                 new BigDecimal(stgWorkOrder.getOrderQty()) : null);
-                    } 
+                    }
 
                     applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
                             new HashMap<>(), null);
@@ -1969,7 +1969,7 @@ public class InterfaceToTipQaDAO {
                                     gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
                                     gWoOpSteps.setStepSn(0L);
                                     gWoOpSteps.setGroupId(0L);
-                                    gWoOpSteps.setRouteRev(1L);
+                                    gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
                                     gWoOpSteps.setOperationStatus("");
                                     gWoOpSteps.setHostItemid(0L);
                                     gWoOpSteps.setStepOrderSub(1L);
