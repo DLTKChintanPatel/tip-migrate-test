@@ -1,4 +1,4 @@
-// LINT_TAG 1E94970F515F217445168CD6C709A3E2286FD31070897A50679B8B81CC5936BE
+// LINT_TAG 48C8F4E959CFBE451968BD029689D767C9C64E054E03BBA9A5BE1A48427CE2F8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -625,9 +625,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                                 snLowerLevelExt.setTraceByInventoryItemNumber(snBomLowerExt.getTraceByInventoryItemNumber()!= null ? snBomLowerExt.getTraceByInventoryItemNumber() : "F");
                             } else {
                                 itemMasterExtList = itemDAO.getItemMasterExtList(snLowerLevel.getLlPartNumber(), buList);
-                                assert(itemMasterExtList != null && itemMasterExtList.size() == 1) : "Item Master Ext records should exist and cannot be more than 1";
+                                if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
                                 itemMasterExt = itemMasterExtList.get(0); //Expectation is you should get only 1 here.
                                 snLowerLevelExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber() != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
+                                } else {
+                                    snLowerLevelExt.setTraceByInventoryItemNumber("F");
+                                }
                             }
                             snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
                             snLowerLevelExt.setSnLowerLevel(snLowerLevel);
