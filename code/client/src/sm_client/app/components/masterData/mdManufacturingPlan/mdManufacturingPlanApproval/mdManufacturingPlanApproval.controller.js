@@ -1,10 +1,11 @@
-// LINT_TAG 9F019331BF714C73AF9DAD14C41B639645CF18A12B501B972A16E50C04A17DCD
+// LINT_TAG 7D67A56CD67602570683B0976B9A52B900BED88D9155857A7D880890B0300BFD
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
+    gridClearFilter,
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick
@@ -145,8 +146,21 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        this.gaApprovalsGridData = [];
+                        if (this.authorizedOnly === true) {
+                            for (let i = 0; i < data.gplanApprList.length; i++) {
+                                if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
+                                    this.gaApprovalsGridData.push(data.gplanApprList[i]);
+                                }
+                            }
+                        } else {
+                            this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        }
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
+                        if (dataGrid.getCombinedFilter()) {
+                            gridClearFilter(this.gaApprovalsGridContainer);
+                        }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
                     }
                 });
