@@ -1,4 +1,4 @@
-// LINT_TAG 72B5B8BA57AF983D01CEF1D24FFE0219ABCDC87428426F69FC395B6910769C08
+// LINT_TAG 7885AB5C84F6C7C6C5AD326A00449CB2DEF3727E6B6E2DF9E223BA44BD7A4472
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3446,7 +3446,7 @@ public class ShopFloorService {
                 hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
                 hostTransDisp.setLotCode(material.getLotNumber());
                 hostTransDisp.setSerialNum(material.getSerialnum());
-                hostTransDisp.setShelfLifeExpire(material.getShelfLifeExpirationDate());
+                hostTransDisp.setShelfLifeExpire(material.getExpirationDate()));
                 inspectionDAO.saveGHostTransDisp(hostTransDisp);
             }
         }
