@@ -1,4 +1,4 @@
-// LINT_TAG 1F4291CECF2B8C462CA05A21806971CC33936D207044E1A348621B67BE6F8B90
+// LINT_TAG 2567775ECC2E0F692652FD756C7548F98534EEEBF00FCE3AA924788B0EE87FA4
 'use strict';
 
 class MdManufacturingPlanApprovalService {
@@ -40,7 +40,7 @@ class MdManufacturingPlanApprovalService {
 
     getApprovalsGridColumns(lang) {
         let defaultColumnConfig = {
-            "allowFiltering": false,
+            "allowFiltering": true,
             "allowGrouping":  false,
             "allowSearch":    false,
             "allowSorting":   false

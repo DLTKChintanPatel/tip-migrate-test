@@ -1,4 +1,4 @@
-// LINT_TAG 55742AD8F842231E137878A07F4BCD16DEB28E9B846E88C22A8F89DE073B22C3
+// LINT_TAG 96403ACF563BD2D8365D8237C6679C0BF52689C684329E9BE5A630F9865D4384
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -8,8 +8,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout ) {
-        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'ncTaskPlan', dataService, nonconformancedomain, ncTaskPlanService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
 
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;
@@ -1292,6 +1292,8 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     this.saveTaskPlans( true, false );
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1306,6 +1308,7 @@ class NcTaskPlanController extends NonconformanceController {
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     this.saveTaskPlans( true, true );
                 }
                 doLogout = false;

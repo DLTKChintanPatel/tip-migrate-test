@@ -1,4 +1,4 @@
-// LINT_TAG B9DB83DACF7D6AB2F8B313C0D144EAE3F720C1D660E99F6AB34065E33F5030CB
+// LINT_TAG 4C5838012ADE863FF58D6941EFB9A87D0BA88B55D1C6C82B86F5A4A2E7A40E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,7 +15,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
-import { runClockOff, runClockOn } from '../common/sfeClock/sfeClock.controller';
+import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
@@ -164,6 +164,10 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         $scope.$on('UPDATE_OP_STATUS', function () {
+            self.startOperationIfNotStarted();
+        });
+
+        $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
             self.startOperationIfNotStarted();
         });
 
@@ -1216,7 +1220,8 @@ class ShopFloorExecutionController extends ComponentController {
                     !currentName.includes('sfeoperations') &&
                     !currentName.includes('sfeinstructions') &&
                     !currentName.includes('sfetraceableconfiguration') &&
-                    !currentName.includes('sfeorderstatus')) {
+                    !currentName.includes('sfeorderstatus') &&
+                    !currentName.includes('sfetransactions')) {
                     if (selectedRow.launchExternalType == 'I') {
                         self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
                     } else if (selectedRow.launchExternalType == 'N') {
@@ -1889,6 +1894,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    performMultiClock() {
+        $log.info("performMultiClock");
+        runMultiClock(this);
     }
 
     performClockOn() {
@@ -3414,7 +3424,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                    this.clockOff();
+                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                        this.clockOff();
+                    } else {
+                        this.performMultiClock();
+                    }
                 }
             }
         });
@@ -7535,7 +7549,7 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = dataGrid.getVisibleRows();
         this.selectedRowIndex = rows.findIndex(row => row.identifier == selectedRow.identifier);
         this.machineDataRetrievalMethod = '';
-        this.deviceId = !!selectedRow.deviceId ? selectedRow.deviceId : (!!customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
+        this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
 
         if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
             this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
@@ -7659,6 +7673,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelTransactMaterialGridData() {
         let params = {
+            "partNumber":    this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
             "projectId":     this.domain.selectedWorkOrderData.projectId,
             "taskId":        this.domain.selectedWorkOrderData.taskId,
             "planningGroup": this.domain.selectedWorkOrderData.planningGroup,

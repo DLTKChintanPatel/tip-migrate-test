@@ -1,10 +1,11 @@
-// LINT_TAG FA4FFAD406432F48E0BE1063A289173B562A7F0852590436DE72877A4902B8B7
+// LINT_TAG 7D67A56CD67602570683B0976B9A52B900BED88D9155857A7D880890B0300BFD
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
+    gridClearFilter,
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick
@@ -23,6 +24,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
+        this.isAllNotPlanItemSelected = false;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
@@ -144,8 +146,21 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        this.gaApprovalsGridData = [];
+                        if (this.authorizedOnly === true) {
+                            for (let i = 0; i < data.gplanApprList.length; i++) {
+                                if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
+                                    this.gaApprovalsGridData.push(data.gplanApprList[i]);
+                                }
+                            }
+                        } else {
+                            this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        }
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
+                        if (dataGrid.getCombinedFilter()) {
+                            gridClearFilter(this.gaApprovalsGridContainer);
+                        }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
                     }
                 });
@@ -169,6 +184,15 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
+
+            this.selectedRowDataList.forEach(row => {
+                if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                    this.isAllNotPlanItemSelected = true;
+                } else {
+                    this.isAllNotPlanItemSelected = false;
+                }
+            });
+
             // let deselectRows = [];
             // this.selectedRowDataList.forEach(row => {
             //     if (row.planItem != this.planItem || row.planApprovalStatus) {

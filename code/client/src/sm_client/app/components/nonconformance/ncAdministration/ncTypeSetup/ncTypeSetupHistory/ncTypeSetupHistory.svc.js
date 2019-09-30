@@ -381,12 +381,12 @@ class ncTypeSetupHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'alwRvrsFromCls',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ALLOW_REVERSE_FROM_CLOSE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fctryCdValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FACTORY_CODE_VALIDATION
             },
             // {
             //     "alignment": 'center',
@@ -402,557 +402,557 @@ class ncTypeSetupHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'fillDefNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEF_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDisNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_PREDIS_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillCcNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_CAUSE_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDefWpd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEFECT_WPD
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDefSpr',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEFECT_SPR
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillCcWca',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_CAUSE_WCA
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillCaWca',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_CA_WCA
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillCcWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_CAUSE_WD
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDisWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DIS_WD
             },
             {
                 "alignment": 'center',
-                "dataField": 'locNcLotQty',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "dataField": 'lockNcLotQty',
+                "caption":   lang.LOCK_LOT_QUANTITY_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'multiSnCls',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ALLOW_SN_TO_BE_CLOSED_MULITPLE_TIMES
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoProcessCls',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_AUTO_PROCESS_CLS
             },
             {
                 "alignment": 'center',
                 "dataField": 'dfltApprGrpWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.DEFAULT_APPROVAL_GROUP_WD
             },
             {
                 "alignment": 'center',
                 "dataField": 'rvrsCmntPrmpt',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'useCcToTypeRel',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_NC_TYPE_TO_CAUSE_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'useFactoryToDef',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_FACTORY_TO_DEFECT_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltPrePop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_PREDISPOSITION_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltCaPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_CA_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltDisPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_DISPOSITION_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltClsPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_CLOSURE_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceDefectQty',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.REQUIRE_DEFECT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltNewPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_CREATE_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeIdnPopup',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.IDENTIFICATION_POPUP_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcCmpltIdnPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FORCE_IDENTIFICATION_POPUP_COMPLETION
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcDsplyIdnPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_DISPLAY_IDENTIFICATION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcDsplyPrePop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_DISPLAY_PREDISPOSITION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcDsplyCaPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_DISPLAY_CORRECTIVE_ACTION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcDsplyDisPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_DISPLAY_DISPOSITION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'frcDsplyClsPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_DISPLAY_CLOSURE_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'useFctryStdDsp',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'mfgValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.MANUFACTURER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockMfgFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_MANUFACTURER_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifySpr',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_SPR
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueSpr',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_SPR
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyWca',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_WCA
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueWca',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WCA
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyWpd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_WPD
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueWpd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WPD
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_WD
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WD
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyWa',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_WA
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueWa',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WA
             },
             {
                 "alignment": 'center',
                 "dataField": 'escNotifyWcl',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WARN_USER_WCL
             },
             {
                 "alignment": 'center',
                 "dataField": 'escOverdueWcl',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ESCALATION_WCL
             },
             {
                 "alignment": 'center',
                 "dataField": 'reasCmntPrmpt',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'operValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.OPERATION_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockOperFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_OPERATION_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncShowDefDesc',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockPlannerFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_PLANNER_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToAm',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_AM
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCa',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_CA
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToGt',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_GT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToIp',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_IP
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToNc',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_NC
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToRi',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_RI
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToSn',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_SN
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToSpc',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_SPC
             },
             {
                 "alignment": 'center',
                 "dataField": 'programValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PROGRAM_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'printIdnPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_IDENTIFICATION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printPrePop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_PREDISPOSITION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printCaPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_CORRECTIVE_ACTION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printDisPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_DISPOSITION_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printClsPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_CLOSURE_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printPurPop',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_PURCHASING_POPUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'printLabels',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PRINT_LABELS
             },
             {
                 "alignment": 'center',
                 "dataField": 'processValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PROCESS_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockProcessFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_PROCESS_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'useDefToTypRel',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_NC_TYPE_TO_DEFECT_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'useDisToTypRel',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'useSerialFromSn',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_USE_SERIAL_FROM_SN
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCATION_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockLocationFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_LOCATION_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'allowZeroSplit',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'useDefectLocRel',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDefLocNew',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEFECT_LOCATION_NEW
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDefLocWpd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEFECT_LOCATION_WPD
             },
             {
                 "alignment": 'center',
                 "dataField": 'fillDefLocSpr',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.FILL_DEFECT_LOCATION_SPR
             },
             {
                 "alignment": 'center',
                 "dataField": 'defLocValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.DEFECT_LOCATION_VALIDATION
             },
             {
                 "alignment": 'center',
-                "dataField": 'locDefLocFld',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "dataField": 'lockDefLocFld',
+                "caption":   lang.LOCK_DEFECT_LOCATION_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispPnValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.SUB_PART_NUMBER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceNcSummary',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.REQUIRE_SUMMARY
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCh',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_CH
             },
             {
                 "alignment": 'center',
                 "dataField": 'srUseNctypeStatus',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_SR_USE_NC_TYPE_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'srCauseCodeUsedFromTab',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumberValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.CUSTOMER_NUMBER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockCustomerNumber',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOCK_CUSTOMER_NUMBER_FIELD
             },
             {
                 "alignment": 'center',
                 "dataField": 'resetEscIfReassign',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToMultipleNc',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_APPLIES_TO_MULTIPLE_NC
             },
             {
                 "alignment": 'center',
                 "dataField": 'useContractToLocation',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_CONTRACT_TO_LOCATION_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'useContractToProgram',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.USE_CONTRACT_TO_PROGRAM_CODE_RELATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToMassProcess',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_APPLIES_TO_MASS_PROCESS
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToMassReverse',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_APPLIES_TO_MASS_REVERSE
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToExternal',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.APPLIES_TO_EXTERNAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorSpr',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_SPR
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorWca',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_WCA
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorWpd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_WPD
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorWd',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_WD
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorWa',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_WA
             },
             {
                 "alignment": 'center',
                 "dataField": 'autoAssignAuthorWcl',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.AUTO_ASSIGN_AUTHOR_WCL
             },
             {
                 "alignment": 'center',
                 "dataField": 'alwChargeSupplierCauseCode',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'buyerValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.BUYER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'plannerValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.PLANNER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingNumValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.DRAWING_NUMBER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingRevValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.DRAWING_REVISION_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotNumValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.LOT_NUMBER_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'enditemSnValidate',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.END_ITEM_SN_VALIDATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceSerialUse',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_FORCE_SERIAL_USE
             },
             {
                 "alignment": 'center',
                 "dataField": 'unlockWoFromSn',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption":   lang.NCTYPE_UNLOCK_WO_FROM_SN
             },
         ];
         return columns;

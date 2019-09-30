@@ -1,4 +1,4 @@
-// LINT_TAG 14060D37958C7FF437556A40A07716ACDE1AD9F2D5121BA437F0F289CD3579E6
+// LINT_TAG 992617E4A6BF224F845125A9270ED6CC9BF6D68F6CA28ECA012F995A01DF099A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -156,7 +156,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
         // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
+        // this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
 
         this.tcLowerAuditList = [];
         this.defaultUiFields();
@@ -174,6 +174,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.applyMenuItemAccess();
             this.getSnSetUp();
             this.getSnPwadmin();
+            this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
             this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);

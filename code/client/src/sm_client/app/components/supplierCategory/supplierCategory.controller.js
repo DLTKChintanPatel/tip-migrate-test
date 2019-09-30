@@ -1,4 +1,4 @@
-// LINT_TAG D9A81CADBBE1E77A6E0FF11A963CC6B1A4C1DEA149A2B2DE824EF36D799A5454
+// LINT_TAG CEA1043F9CDA149D482C6F856615BF5930D36956F3422E2C3F57408961EEC389
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -518,8 +518,8 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
-        this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
-        this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
+        //this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
+        //this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
         this.usePoDateScheduled = this.srCategorySpecificData.supplierCategory.usePoDateScheduled;
@@ -636,8 +636,8 @@ class SupplierCategoryController extends ComponentController {
         //PO
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
-        this.poDelivPieces = "";
-        this.poDelivLots = "";
+        //this.poDelivPieces = "";
+        //this.poDelivLots = "";
         this.poEarlyShipDays = "";
         this.poLateShipDays = "";
         this.usePoDateScheduled = "F";
@@ -1020,8 +1020,8 @@ class SupplierCategoryController extends ComponentController {
             "usePoDatePromised":                this.usePoDatePromised,
             "usePoDateMRP":                     this.usePoDateMRP,
             "poNullDateOntime":                 this.poNullDateOntime,
-            "poDelivPieces":                    this.poDelivPieces,
-            "poDelivLots":                      this.poDelivLots,
+            //"poDelivPieces":                    this.poDelivPieces,
+            //"poDelivLots":                      this.poDelivLots,
             "commentsMtsn":                     this.commentsMtsn,
             "commentsText":                     this.comment,
             "attachmentGrp":                    this.commentAttachSettings.attachmentGrp,
@@ -1074,7 +1074,7 @@ class SupplierCategoryController extends ComponentController {
         let riTotal = parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
         let riQualityTotal = parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
         let ncTotal = parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
-        let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
+        //let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
         /*
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
@@ -1105,8 +1105,6 @@ class SupplierCategoryController extends ComponentController {
             this.warningMessage = this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE;
         } else if (this.overallTotal !== 100) {
             this.warningMessage = this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE;
-        } else if (poTotal !== 100) {
-            this.warningMessage = this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE;
         } else if ((this.qicWeightsData != null && this.qicWeightsData.length > 0) && (this.qiTotal !== 100)) {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
         }
@@ -1252,7 +1250,7 @@ class SupplierCategoryController extends ComponentController {
         this.poLateShipDays = 3;
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
-        this.poDelivPieces = 100;
+        //this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
 

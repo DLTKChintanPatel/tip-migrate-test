@@ -1,4 +1,4 @@
-// LINT_TAG 9A928766259BA93DE0B7E225C4804EEC8FC571EF9C28E347E2D08F6B593F18CA
+// LINT_TAG 933B56CAC1A2437DD71F4EB159978F519FC3B54CB801686790463C2A0DB2C13B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -245,17 +245,17 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             groupedInventories.push({ "transact": currentTransact, "inventoryList": currentInventoryList });
         });
 
-        const invalidRows = selectedRows
-            ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
-            : [];
+        // const invalidRows = selectedRows
+        //     ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
+        //     : [];
 
         return new Promise((resolve, reject) => {
             if (qtySnError) {
                 this.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (invalidRows.length > 0) {
-                self.invalidInventories = invalidRows;
-                self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
-                angular.element('#riinvalidinventories').modal('show');
+            // } else if (invalidRows.length > 0) {
+            //     self.invalidInventories = invalidRows;
+            //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
+            //     angular.element('#riinvalidinventories').modal('show');
             } else if (lessInventoryWarning) {
                 self.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {

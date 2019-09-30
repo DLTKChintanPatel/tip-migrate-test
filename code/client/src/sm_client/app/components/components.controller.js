@@ -1,4 +1,4 @@
-// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
+// LINT_TAG B058725A8D5796BF2FEC2C444861AD8D7CA6D8AD8A1440954DF9391DEE48EF15
 /**
  * Base controller class
  */
@@ -1487,6 +1487,15 @@ class ComponentController {
         }
         secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
         return firstLetter + secondLetter;
+    }
+
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', recordLockInfoObj.dateLocked);
+
+        return message;
     }
 
     checkStockRoom(userData) {

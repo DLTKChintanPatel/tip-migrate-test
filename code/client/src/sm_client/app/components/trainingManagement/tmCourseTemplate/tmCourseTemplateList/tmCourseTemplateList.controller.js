@@ -41,6 +41,12 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         });
 
         let self = this;
+        if (!this.domain.originalGridData) {
+            this.domain.originalGridData = [];
+        }
+        if (!this.domain.currentTmCourseTemplateGridResults) {
+            this.domain.currentTmCourseTemplateGridResults = [];
+        }
         this.domain.queryArg = {
             queryType: 'TM_CTP',
             accessName: '',
@@ -138,6 +144,12 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
                     this.changeSelectedRow();
                 }
 
+                if (!self.mapSource) {
+                    self.mapSource = new DevExpress.data.DataSource({
+                        store: self.domain.tmCourseTemplateListData,
+                        paginate: false
+                    });
+                }
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 

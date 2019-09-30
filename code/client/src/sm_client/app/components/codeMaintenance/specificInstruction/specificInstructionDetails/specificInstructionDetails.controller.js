@@ -1,4 +1,4 @@
-// LINT_TAG 2934945A06D3B7331E880DB14FFAFD39806015D9D60E019756F078780429B197
+// LINT_TAG 7F0BFA71F2D7AEC9EAAE81D15DBB0F63597E9974AFD3EFFC36E427C5D24BA701
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -16,7 +16,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initAttachmentBars();
-        this.initializeVariables();
+
         this.getSnSetUp ();
         let self = this;
         this.stateParams = $stateParams;
@@ -72,6 +72,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
+        } else {
+            this.initializeVariables();
         }
     }
 
@@ -136,6 +138,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+            this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
+            this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
+            this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
