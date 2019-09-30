@@ -12,7 +12,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.function.Function;
 import javafx.util.Pair;
 import javax.persistence.TemporalType;
 import org.apache.logging.log4j.LogManager;
