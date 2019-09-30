@@ -3441,6 +3441,7 @@ public class ShopFloorService {
                 hostTransDisp.setModuleCode("TCM");
                 hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
                 hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                hostTransDisp.setQuantity(request.getTransactionQuantity());
                 hostTransDisp.setHostTransQty(request.getTransactionQuantity());
                 hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
                 hostTransDisp.setLotCode(material.getLotNumber());
