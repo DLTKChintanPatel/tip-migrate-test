@@ -9245,3 +9245,4 @@ ESCALATION_WCL=Escalation WCL
 DEFAULT_APPROVAL_GROUP_WD=Default Approval Group WD
 REQUIRE_DEFECT_QUANTITY=Require Defect Quantity
 ALLOW_SN_TO_BE_CLOSED_MULITPLE_TIMES=Allow a Serial Number to be Closed Multiple Times
+DELETE_INTERFACE_PROFILE_WARN_MSG = Delete Interface Profile %1%?
