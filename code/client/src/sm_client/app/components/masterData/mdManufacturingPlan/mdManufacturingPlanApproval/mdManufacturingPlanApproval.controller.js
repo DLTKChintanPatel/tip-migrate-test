@@ -1,4 +1,4 @@
-// LINT_TAG FA4FFAD406432F48E0BE1063A289173B562A7F0852590436DE72877A4902B8B7
+// LINT_TAG 9F019331BF714C73AF9DAD14C41B639645CF18A12B501B972A16E50C04A17DCD
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -23,6 +23,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
+        this.isAllNotPlanItemSelected = false;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
@@ -169,6 +170,15 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
+
+            this.selectedRowDataList.forEach(row => {
+                if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                    this.isAllNotPlanItemSelected = true;
+                } else {
+                    this.isAllNotPlanItemSelected = false;
+                }
+            });
+
             // let deselectRows = [];
             // this.selectedRowDataList.forEach(row => {
             //     if (row.planItem != this.planItem || row.planApprovalStatus) {
