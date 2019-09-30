@@ -1,4 +1,4 @@
-// LINT_TAG A2EA89B9AEB72576BAAFE068B3CE86ECDAA0F926A7750FED806374011A21444E
+// LINT_TAG E994C08D7CE79C73AD4AF38BA09263C32CB12A6F40DE7BE27449571E4B809601
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -694,7 +694,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     changeRecord.setDateModified(dateUtils.getCurrentDBDate());
                     changeRecord.setWhoModified(whoModified);
                     changeRecord.setChanged("T");
-                    session.update(changeRecord);
+                    session.merge(changeRecord);
                 } catch (SQLException ex) {
                 }
             }
@@ -739,7 +739,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     changeRecord.setDateModified(dateUtils.getCurrentDBDate());
                     changeRecord.setWhoModified(whoModified);
                     changeRecord.setChanged("T");
-                    session.update(changeRecord);
+                    session.merge(changeRecord);
                 } catch (SQLException ex) {
                 }
             }
@@ -764,7 +764,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     changeRecord.setDateModified(dateUtils.getCurrentDBDate());
                     changeRecord.setWhoModified(whoModified);
                     changeRecord.setChanged("T");
-                    session.update(changeRecord);
+                    session.merge(changeRecord);
                 } catch (SQLException ex) {
                 }
             }
