@@ -128,6 +128,27 @@ public class AutoSamplingDAO extends BaseDAO {
         }
     }
     
+    public Long convertToLong(Object object) {
+        return convertToLong(object, null);
+    }
+    
+    public Long convertToLong(Object object, Long defaultValue) {
+        if(object == null) {
+            return defaultValue;
+        }
+        Long result = null;
+        try {
+            result = Long.valueOf(String.valueOf(object));
+        } catch (Exception ex) {
+            if(defaultValue != null) {
+                result = defaultValue;
+            } else {
+                throw ex;
+            }
+        }
+        return result;
+    }
+    
     public QueryClass PopulateTmpTable(QueryClass queryClass) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryClass.SQL.toString());
@@ -136,18 +157,26 @@ public class AutoSamplingDAO extends BaseDAO {
         return queryClass;
     }
     
+    public void QueryClassExecuteUpdate(QueryClass queryClass) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(queryClass.SQL.toString());
+        queryClass.setQueryParameter(query);
+        query.executeUpdate();
+    }
+    
     /* Query Class */
     
     public class QueryClass {
         public StringBuilder SQL;
         public List<Pair<String, Object> > parameters;
         public List<Pair<String, Date> > dateParameters;
-        public List<Object> result;
+        public List<Object[]> result;
         
         QueryClass() {
             SQL = new StringBuilder();
             parameters = new ArrayList<>();
             dateParameters = new ArrayList<>();
+            result = new ArrayList<>();
         }
         
         public QueryClass addParameter(String name, Object value) {
@@ -174,11 +203,300 @@ public class AutoSamplingDAO extends BaseDAO {
                 setDateParameter(query, sql, condition.getKey(), condition.getValue());
             });
         }
+        
+        public void clear(){
+            SQL = new StringBuilder();
+            parameters = new ArrayList<>();
+            dateParameters = new ArrayList<>();
+            result = new ArrayList<>();
+        }
     }
-
+    
+    /* Global Parameters */
+    // make sure no long value of this class is null
+    public class SetupParameters {
+        public String riDfltKeyRelVal;
+        public String riSubstPartRev;
+        public Long riRiGoodDays;
+        public Long riNcBadDays;
+        public String srNcStatusRate;
+        public String riAutoSampExcludePn;
+        public Long riDayOverrideTight;
+        public boolean riAllowAllNcSamp;
+        public Long riRiGoodRcpts;
+        public Long riNcBadQty;
+        
+        public RI_AUTO_SAMP_RELATION riAutoSampKeyRel;
+        
+        public List<String> autoLevelList;
+        public long logId;
+        public boolean saveLog;
+        public List<AgentLogDTO> logs;
+        public String businessUnit;
+    }
     /* Level 2 Methods */
     
-    public void RIMovement() {
+    public class RIMovementResultDTO {
+        public String partNumber;
+        public String partFamily;
+        public String manufacturer;
+        public String siteCode;
+        public String supplier;
+        public long riMasterPk;
+        public String useAsSamp;
+        public String planCode;
+        public Date changeDate;
+        public String changeDirection;
+        RIMovementResultDTO() {}
+        RIMovementResultDTO(Object[] element) {
+            partNumber = String.valueOf(element[0]);
+            supplier = String.valueOf(element[1]);
+            siteCode = String.valueOf(element[2]);
+            manufacturer = String.valueOf(element[3]);
+            partFamily = String.valueOf(element[4]);
+            riMasterPk = convertToLong(element[5]);
+            useAsSamp = String.valueOf(element[6]);
+            planCode = String.valueOf(element[7]);
+            changeDate = (Date) (element[8]);
+            changeDirection = String.valueOf(element[9]);
+        }
+    }
+    
+    public class BuildRIQueryDTO {
+        public Date DC;
+        public Long SN;
+        public String ModLinkFrom;
+        public String ID;
+        public String businessUnit;
+        BuildRIQueryDTO(){}
+        BuildRIQueryDTO(Object[] element) {
+            DC = element[0] == null ? null : (Date) element[0];
+            SN = convertToLong(element[1]);
+            ModLinkFrom = String.valueOf(element[2]);
+            ID = String.valueOf(element[3]);
+            businessUnit = String.valueOf(element[4]);
+        }
+    }
+    
+    private void RIMovementJoinSubFunction(QueryClass qtemp1,
+            boolean addParam,
+            String riDfltKeyRelVal){
+        qtemp1.append(" INNER JOIN RI_SAMP_LEVEL RIS ON RIM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
+                .append(" AND (RIM.BUSINESS_UNIT = RIS.BUSINESS_UNIT) ");
+        if(addParam) {
+            qtemp1.addParameter("DFLT", riDfltKeyRelVal);
+        }
+    }
+    
+    public void RIMovement(SetupParameters setupParameters) throws SQLException {
+        String PN = "";
+        String PR = setupParameters.riSubstPartRev;
+        String SN = "";
+        String SC = "";
+        String MAN = "";
+        String PFAM = "";
+        String LastType;
+        int cnt;
+        Date GoodDate;
+        Date BadDate;
+        Date ChangeEvent;
+        String stmp = " RIM.RI_MASTER_PK, RIS.USE_AS_SAMP, RIS.PLAN_CODE,"
+                + " RIS.CHANGE_DATE, RIS.CHANGE_DIRECTION"
+                + " FROM RI_RECORD RIR INNER JOIN RI_MASTER RIM ON ";
+        
+        Date now = dateUtils.getCurrentDBDate();
+        
+        QueryClass qTempl = new QueryClass();
+        qTempl.append(" SELECT DISTINCT ");
+        switch(setupParameters.riAutoSampKeyRel) {
+            case krPNtoSN:
+                qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
+                qTempl.append(stmp);
+                qTempl.append(" RIR.SUPPLIER = RIM.SUPPLIER AND ((RIR.SITE_CODE = rim.SITE_CODE) OR (RIM.SITE_CODE =:DFLT)) ");
+                qTempl.append(" AND (RIR.PART_NUMBER = rim.PART_NUMBER) ");
+                qTempl.append(" AND (RIM.MANUFACTURER = :DFLT) ");
+                qTempl.append(" AND (RIM.PART_FAMILY = :DFLT)");
+                qTempl.append(" AND (RIR.BUSINESS_UNIT = RIM.BUSINESS_UNIT)");
+                RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
+                break;
+            case krPNtoMAN:
+                qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
+                qTempl.append(stmp);
+                qTempl.append(" AND (RIR.MANUFACTURER = RIM.MANUFACTURER)  ");
+                qTempl.append(" AND (RIR.PART_NUMBER = RIM.PART_NUMBER)  ");
+                qTempl.append(" AND (RIM.SUPPLIER = :DFLT)  ");
+                qTempl.append(" AND (RIM.SITE_CODE = :DFLT)  ");
+                qTempl.append(" (RIM.PART_FAMILY =:DFLT) ");
+                RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
+                break;
+            case krPNtoSNtoMAN:
+                qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY,  ");
+                qTempl.append(stmp);
+                qTempl.append(" AND (RIR.SUPPLIER = RIM.supplier)  ");
+                qTempl.append(" AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  ");
+                qTempl.append(" AND (RIR.PART_NUMBER = RIM.PART_NUMBER)  ");
+                qTempl.append(" AND (rir.MANUFACTURER = RIM.MANUFACTURER)  ");
+                qTempl.append(" AND (RIM.PART_FAMILY =:DFLT) ");
+                RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
+                break;
+            case krMANOnly:
+                qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
+                qTempl.append(stmp);
+                qTempl.append(" AND (RIR.MANUFACTURER = RIM.MANUFACTURER) ");
+                qTempl.append(" AND (RIM.PART_NUMBER = :DFLT) ");
+                qTempl.append(" AND (RIM.SUPPLIER = :DFLT) ");
+                qTempl.append(" AND (RIM.SITE_CODE = :DFLT) AND (RIM.PART_FAMILY =:DFLT)");
+                qTempl.append(" AND (RIM.PART_FAMILY =:DFLT)");
+                RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
+                break;
+            case krPFAMtoSN:
+                qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
+                qTempl.append(stmp);
+                qTempl.append(" AND (RIR.SUPPLIER = RIM.SUPPLIER)  ");
+                qTempl.append(" AND AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  ");
+                qTempl.append(" AND (RIR.PART_FAMILY = RIM.PART_FAMILY)  ");
+                qTempl.append(" AND (RIM.MANUFACTURER = :DFLT) AND (RIM.PART_NUMBER =:DFLT) ");
+                RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
+                break;
+            default:
+                break;
+        }
+        qTempl.append(" AND (RIM.PART_REVISION = :DFLT_PR) ");
+        qTempl.append(" AND (RIR.DATE_COMPLETED > :RunRange) ");
+        qTempl.append(" WHERE (RIM.r_status = 'A') ");
+        qTempl.append(" AND (RIS.r_status = 'A') ");
+        qTempl.append(" AND (RIS.USE_AS_SAMP = 'T') ");
+        qTempl.append(" AND (RIR.INSP_ORIGIN = 'R') ");
+        qTempl.append(" AND ((RIS.PLAN_CODE  = 'AUTO'))");
+        qTempl.append(" AND (RIM.BUSINESS_UNIT =:BU) ");
+        
+        qTempl.addParameter("BU", setupParameters.businessUnit);
+        
+        // TODO: mbu condition
+        qTempl.append(" AND (rir.BUSINESS_UNIT = rim.BUSINESS_UNIT) ");
+        
+        qTempl.addParameter("DFLT_PR", PR);
+        qTempl.addDateParameter("RunRange", 
+                dateUtils.addDay(now, 0 - ((Long)Long.max(
+                        setupParameters.riRiGoodDays,
+                        setupParameters.riNcBadDays)).intValue()
+                )
+        );
+        addAgentLogDetails(setupParameters.logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Start: RI_RECORD MODIFY at" + now.toString(),
+                setupParameters.logs,
+                setupParameters.saveLog);
+        List<Object[]> elementList = PopulateTmpTable(qTempl).result;
+        for(Object[] element: elementList) {
+            try {
+                RIMovementResultDTO dto = new RIMovementResultDTO(element);
+                PN = dto.partNumber == null ? setupParameters.riDfltKeyRelVal: dto.partNumber;
+                SN = dto.supplier == null ? setupParameters.riDfltKeyRelVal: dto.supplier;
+                SC = dto.siteCode == null ? setupParameters.riDfltKeyRelVal: dto.siteCode;
+                MAN = dto.manufacturer == null ? setupParameters.riDfltKeyRelVal: dto.manufacturer;
+                PFAM = dto.partFamily == null ? setupParameters.riDfltKeyRelVal: dto.partFamily;
+                if("T".equals(dto.changeDirection)) {
+                    GoodDate = GetGreaterDate(
+                            dateUtils.addDay(dto.changeDate,
+                                    0 - setupParameters.riDayOverrideTight.intValue()),
+                            dateUtils.addDay(now, 
+                                    0 - setupParameters.riRiGoodDays.intValue()));
+                } else {
+                    GoodDate = GetGreaterDate(
+                            dto.changeDate,
+                            dateUtils.addDay(now, 
+                                    0 - setupParameters.riRiGoodDays.intValue()));
+                }
+                BadDate = GetGreaterDate(
+                        dto.changeDate,
+                        dateUtils.addDay(now,
+                                0 - setupParameters.riNcBadDays.intValue()));
+                QueryClass qUnion = new QueryClass();
+                BuildRIQuery(qUnion,
+                        PN, SN, SC, MAN, PFAM,
+                        GoodDate, BadDate,
+                        setupParameters.srNcStatusRate, setupParameters.riAutoSampKeyRel,
+                        setupParameters.riAllowAllNcSamp, setupParameters.riAutoSampExcludePn);
+                PopulateTmpTable(qUnion);
+                qUnion = TrimDoubleDipping(qUnion);
+                List<Object[]> cdsTempList = qUnion.result;
+                LastType = "";
+                ChangeEvent = null;
+                cnt = 0;
+                for(Object[] cdsTempElement: cdsTempList) {
+                    BuildRIQueryDTO cdsTemp = new BuildRIQueryDTO(cdsTempElement);
+                    if(LastType.equals(cdsTemp.ID)) {
+                        cnt++;
+                    } else {
+                        cnt = 1;
+                        LastType = cdsTemp.ID;
+                    }
+                    if("G".equals(cdsTemp.ID)) {
+                        if(setupParameters.riRiGoodRcpts>0 && setupParameters.riRiGoodRcpts == cnt) {
+                            ChangeEvent = cdsTemp.DC;
+                            UpdateRI(TDirection.diRelax,
+                                    PN,
+                                    PR,
+                                    SN,
+                                    SC,
+                                    MAN,
+                                    PFAM,
+                                    ChangeEvent,
+                                    dto.riMasterPk,
+                                    dto.planCode,
+                                    setupParameters.businessUnit,
+                                    setupParameters.autoLevelList,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            break;
+                        }
+                    } else {
+                        if(setupParameters.riNcBadDays>0 && setupParameters.riNcBadDays == cnt) {
+                            ChangeEvent = cdsTemp.DC;
+                            UpdateRI(TDirection.diTighten,
+                                    PN,
+                                    PR,
+                                    SN,
+                                    SC,
+                                    MAN,
+                                    PFAM,
+                                    ChangeEvent,
+                                    dto.riMasterPk,
+                                    dto.planCode,
+                                    setupParameters.businessUnit,
+                                    setupParameters.autoLevelList,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                        }
+                    }
+                }
+                if(ChangeEvent != null) {
+                    for(Object[] cdsTempElement: cdsTempList) {
+                        BuildRIQueryDTO cdsTemp = new BuildRIQueryDTO(cdsTempElement);
+                        if ("RI".equals(cdsTemp.ModLinkFrom) && (cdsTemp.SN != null)
+                                && ChangeEvent != null && cdsTemp.DC != null
+                                && cdsTemp.DC.compareTo(ChangeEvent) <= 0
+                                && "AUTO".equals(dto.planCode)) {
+                            QueryClass qVariant = new QueryClass();
+                            qVariant.append(" UPDATE RI_RECORD SET USED_IN_AUTO_SAMP = 'T' ")
+                                    .append(" WHERE (RISN =:SN) AND (BUSINESS_UNIT = :BU) ");
+                            qVariant.addParameter("SN", cdsTemp.SN);
+                            qVariant.addParameter("BU", cdsTemp.businessUnit);
+                            QueryClassExecuteUpdate(qVariant);
+                        }
+                    }
+                }
+                
+            } catch (Exception ex) {
+               addAgentLogDetails(setupParameters.logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Error: While RIMovement --AutoSamplingDAO.RIMovement Exception: " + ex.getMessage(),
+                    setupParameters.logs, setupParameters.saveLog);
+            }
+        }
     }
     
     /* Level 3 Methods */
@@ -470,8 +788,8 @@ public class AutoSamplingDAO extends BaseDAO {
         slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
     }
     
-    public void TrimDoubleDipping() {
-        
+    public QueryClass TrimDoubleDipping(QueryClass query) {
+        return query;
     }
     
     public void UpdateProcessIP(TDirection changeDir,
@@ -859,6 +1177,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" WHERE "+ WCRIKeyRel(relation, false));
         if(relation == RI_AUTO_SAMP_RELATION.krMANOnly && riAutoSampExcludePn != null && !riAutoSampExcludePn.isEmpty()) {
             sb.append(" AND (PART_NUMBER NOT LIKE :EXPN) ");
+            sb.addParameter("EXPN", "%"+riAutoSampExcludePn);
         }
         if(BDate != null) {
             sb.append(" AND DATE_COMPLETED > :BDate ");
@@ -875,6 +1194,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" WHERE "+ WCRIKeyRel(relation, false));
         if(relation == RI_AUTO_SAMP_RELATION.krMANOnly && riAutoSampExcludePn != null && !riAutoSampExcludePn.isEmpty()) {
             sb.append(" AND (PART_NUMBER NOT LIKE :EXPN) ");
+            sb.addParameter("EXPN", "%"+riAutoSampExcludePn);
         }
         if(GDate != null) {
             sb.append(" AND DATE_COMPLETED > :GDate ");
