@@ -1,3 +1,15 @@
+<div class="page-bar" ng-if="vm.urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="{{vm.urlNavigateToQuery}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+        </li>
+    </ul>
+</div>
+
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
