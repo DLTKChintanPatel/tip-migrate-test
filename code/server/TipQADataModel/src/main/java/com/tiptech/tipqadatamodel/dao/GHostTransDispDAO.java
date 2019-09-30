@@ -1,4 +1,4 @@
-// LINT_TAG A1337EE4B5659EE6BB0E0C4205B85EA72DDB162FC1653D2864A6026FAE56B777
+// LINT_TAG 61DAF306C720919C61E02A7CBD63217727AC37B5F0359FE881DB7722421A7716
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -47,11 +47,11 @@ public class GHostTransDispDAO {
             session.close();
         }
     }
-    GHostTransDisp getGHostTransDisp (Session session,long transId, AgentInfoDTO agentInfo) {
+    GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTransDisp.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
-        cr.add(Restrictions.eq("transId",transId));
+        cr.add(Restrictions.eq("gHostTransPk",gHostTransPk));
         cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp ;

@@ -1,4 +1,4 @@
-// LINT_TAG C5F22540CAE223A730D157085E090A4B68F8282D11CD31B68100F6A8C0E7BB29
+// LINT_TAG AE7D9F9B9FADFE3D5044AEDDEDE7B43BE09D9E8EF44A9F2B50105BEA33A87387
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -262,7 +262,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransList (session,agentInfo);
                     
                     for( GHostTrans gHostTrans : gHostTransList){
-                        GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getTransId(), agentInfo);
+                        GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getGHostTransPk(), agentInfo);
                         if(gHostTransDisp == null){
                             continue;
                         }
