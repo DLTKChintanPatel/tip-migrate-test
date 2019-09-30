@@ -1,4 +1,4 @@
-// LINT_TAG 18FE195EA044581BE0263B464E4E5C0AA370D20A12D7927A40E4FA0CCD7A2246
+// LINT_TAG AC719AEAEFFF93D349C3D55EB775AC262F95EE847CE0E3925EDF78D6F489306E
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -260,7 +260,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.measurementShowDisable = true;
             this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.measurementReq == "F";
             }
