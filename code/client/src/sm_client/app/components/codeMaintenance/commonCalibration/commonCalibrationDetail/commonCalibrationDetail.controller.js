@@ -1,4 +1,4 @@
-// LINT_TAG 2663ACEE9D12590351EFCDF9B70BC9615DBC27576432B73722F860553513C126
+// LINT_TAG 7920D9AE7258B0764A7AB320A3A62C27E8634DEF8B452639F5CBBDF2B1F00FC8
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -377,7 +377,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.inspectLevelChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } 
+            }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
             this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
@@ -468,6 +468,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             // this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
+            this.toleranceControlDisable = false;
             this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
             this.critRecord.measurementReq = "T";

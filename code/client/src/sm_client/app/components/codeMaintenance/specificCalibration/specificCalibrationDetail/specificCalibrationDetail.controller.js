@@ -1,4 +1,4 @@
-// LINT_TAG 60F2DA6161F3DCC2EA16E1375A82E90FBDC82308B9E22E981E2D43EFC4A6C78A
+// LINT_TAG EC076C99527B14B1FED01B3244D712503068E46BEA40A1960D127CDE072AD54B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -447,7 +447,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.measurementShowDisable = true;
             this.critRecord.measurementReq = "T";
             this.critRecord.allowAttributeSpecs = "F";
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.measurementReq == "F";
             }
