@@ -65,5 +65,8 @@
         <property name="scrStartDate" type="timestamp">
             <column length="7" name="SCR_START_DATE" />
         </property>
+        <property name="ipsn" type="java.lang.Long">
+            <column name="IPSN" not-null="false" precision="10" scale="0" />
+        </property>
     </class>
 </hibernate-mapping>

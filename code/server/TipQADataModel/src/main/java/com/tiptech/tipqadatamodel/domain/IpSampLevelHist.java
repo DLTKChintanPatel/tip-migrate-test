@@ -1,4 +1,4 @@
-// LINT_TAG 1A8528493820EB1AC4DDB44D1F6DF8EC3DB7055B35EE5CD4E1ABA7812B339E48
+// LINT_TAG E5BBEB1268C7301D097B33509A0B44B93807EBA229111F4C40BF3EC8B9F5AD8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class IpSampLevelHist extends DomainBase{
     private String discontinue;
     private Date changeEvent;
     private long ipMasterPk;
+    private Long ipsn;
 
     public String getPlanCode() {
         return planCode;
@@ -170,6 +171,14 @@ public class IpSampLevelHist extends DomainBase{
 
     public void setIpMasterPk(long ipMasterPk) {
         this.ipMasterPk = ipMasterPk;
+    }
+
+    public Long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(Long ipsn) {
+        this.ipsn = ipsn;
     }
     
     

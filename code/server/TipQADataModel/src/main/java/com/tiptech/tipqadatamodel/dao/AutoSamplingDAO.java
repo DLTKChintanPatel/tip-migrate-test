@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpSampLevel;
+import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -7,8 +9,11 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.function.Function;
+import javafx.util.Pair;
 import javax.persistence.TemporalType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,6 +44,12 @@ public class AutoSamplingDAO extends BaseDAO {
         krMANOnly,
         krPFAMtoSN
     };
+    
+    public static enum IP_UPDATE_SAMP_DATE {
+        sNC,
+        sGood,
+        sSCR
+    };
 
     public static enum TDirection {
         diRelax("R"),
@@ -58,6 +69,7 @@ public class AutoSamplingDAO extends BaseDAO {
     
     public static enum TChangeSource {
         RI_CHANGE_SRC("R"),
+        IP_CHANGE_SRC("I"),
         NC_CHANGE_SRC("N");
 
         private final String value;
@@ -73,6 +85,7 @@ public class AutoSamplingDAO extends BaseDAO {
     
     public static enum TChangeReason {
         RI_GOOD_CHANGE("GOOD RECEIPTS"),
+        IP_GOOD_CHANGE("GOOD INPROCESS"),
         NC_BAD_CHANGE("NONCONFORMANCE");
 
         private final String value;
@@ -114,13 +127,358 @@ public class AutoSamplingDAO extends BaseDAO {
             query.setParameter(parameterName, parameterValue, TemporalType.DATE);
         }
     }
+    
+    public QueryClass PopulateTmpTable(QueryClass queryClass) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(queryClass.SQL.toString());
+        queryClass.setQueryParameter(query);
+        queryClass.result = query.list();
+        return queryClass;
+    }
+    
+    /* Query Class */
+    
+    public class QueryClass {
+        public StringBuilder SQL;
+        public List<Pair<String, Object> > parameters;
+        public List<Pair<String, Date> > dateParameters;
+        public List<Object> result;
+        
+        QueryClass() {
+            SQL = new StringBuilder();
+            parameters = new ArrayList<>();
+            dateParameters = new ArrayList<>();
+        }
+        
+        public QueryClass addParameter(String name, Object value) {
+            parameters.add(new Pair<>(name, value));
+            return this;
+        }
+        
+        public QueryClass addDateParameter(String name, Date value) {
+            dateParameters.add(new Pair<>(name, value));
+            return this;
+        }
+        
+        public QueryClass append(String subSql) {
+            SQL.append(subSql);
+            return this;
+        }
+        
+        public void setQueryParameter(NativeQuery query) {
+            String sql = SQL.toString();
+            parameters.forEach((condition) -> {
+                setParamter(query, sql, condition.getKey(), condition.getValue());
+            });
+            dateParameters.forEach((condition) -> {
+                setDateParameter(query, sql, condition.getKey(), condition.getValue());
+            });
+        }
+    }
 
+    /* Level 2 Methods */
+    
+    public void RIMovement() {
+    }
+    
     /* Level 3 Methods */
+    
+    public void GetIPNCRecords(QueryClass slNonConform, String businessUnit){
+        slNonConform.addParameter("BU", businessUnit);
+        PopulateTmpTable(slNonConform);
+    }
+    
+    public void GetIPRecords(Long ipDayOverrideTight,
+            String businessUnit,
+            QueryClass slGoodIPwTight,
+            QueryClass slGoodIP,
+            QueryClass slScrapIP) throws SQLException{
+        
+        Date now = dateUtils.getCurrentDBDate();
+        if(ipDayOverrideTight == null) {
+            ipDayOverrideTight = 0L;
+        }
+        
+        if(slGoodIPwTight != null && ipDayOverrideTight > 0L) {
+            slGoodIPwTight.addDateParameter("TightDate",
+                    dateUtils.addDay(now, ((Long)(0L - ipDayOverrideTight)).intValue()))
+                    .addParameter("BU", businessUnit);
+            PopulateTmpTable(slGoodIPwTight);
+        }
+        
+        if(slGoodIP != null){
+            if(ipDayOverrideTight > 0L) {
+                slGoodIP.append("AND (IPS.CHANGE_DIRECTION = 'R')");
+            }
+            slGoodIP.addParameter("BU", businessUnit);
+            PopulateTmpTable(slGoodIP);
+        }
+        if(slScrapIP != null){
+            slScrapIP.addParameter("BU", businessUnit);
+            PopulateTmpTable(slScrapIP);
+        }
+        
+    }
+    
+    public void IPUpdateStartDate (IP_UPDATE_SAMP_DATE src,
+            Date date,
+            Long ipMasterPk,
+            String planCode,
+            String businessUnit){
+        String updateSql = " UPDATE IP_SAMP_LEVEL set ";
+        switch(src) {
+            case sNC:
+                updateSql += " NC_START_DATE = :PDate ";
+                break;
+            case sGood:
+                updateSql += " IP_START_DATE = :PDate ";
+                break;
+            case sSCR:
+                updateSql += " SCR_START_DATE = :PDate ";
+                break;
+            default:
+                break;
+        }
+        updateSql += " WHERE (IP_MASTER_PK = :IP_MASTER_PK) AND (PLAN_CODE = :PLAN_CODE) ";
+        updateSql += " AND (BUSINESS_UNIT =:BU) ";
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery updateQuery = session.createNativeQuery(updateSql);
+        setParamter(updateQuery, updateSql, "IP_MASTER_PK", ipMasterPk);
+        setParamter(updateQuery, updateSql, "PLAN_CODE", planCode);
+        setParamter(updateQuery, updateSql, "BU", businessUnit);
+        setDateParameter(updateQuery, updateSql, "PDate", date);
+        updateQuery.executeUpdate();
+    }
+    
+    public void UpdateIP(TDirection changeDir,
+            Long ipsn,
+            String partNumber,
+            String operCode,
+            Date changeDate,
+            Date IPStartDate,
+            Date IPScrStartDate,
+            Date NCStartDate,
+            TChangeSource src,
+            Long ipMasterPk,
+            String planCode,
+            String businessUnit,
+            List<String> autoLevelList,
+            Long logId,
+            List<AgentLogDTO> logs,
+            boolean saveLog) {
+        String message;
+        if(changeDir == TDirection.diRelax) {
+            message = "Reducing";
+        } else {
+            message = "Tightening";
+        }
+        message = message + " Current Level for PN: " + partNumber
+                + ", Operation Code: " + operCode
+                + " . Last IPSN:  " + Long.toString(ipsn);
+        addAgentLogDetails(logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message, logs, saveLog);
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        String getSql = " SELECT * FROM IP_SAMP_LEVEL WHERE (IP_MASTER_PK = :IP_MASTER_PK) ";
+        getSql += " AND (PLAN_CODE = :PLAN_CODE) AND (BUSINESS_UNIT = :BU) ";
+        getSql += " AND (USE_AS_SAMP = 'T') ";
+        
+        NativeQuery getQuery = session.createNativeQuery(getSql, IpSampLevel.class);
+        setParamter(getQuery, getSql, "IP_MASTER_PK", ipMasterPk);
+        setParamter(getQuery, getSql, "PLAN_CODE", planCode);
+        setParamter(getQuery, getSql, "BU", businessUnit);
+        List<IpSampLevel> ipSampLevelList = getQuery.list();
+        
+        String recDetailStr = "Business Unit: " + businessUnit
+                + " Record Key: Part Number = " + partNumber
+                + " Operation Code =  " + operCode;
+        
+        if(ipSampLevelList.isEmpty()) {
+            addAgentLogDetails(logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                " Fail, UpdateIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr
+                , logs, saveLog);
+            return;
+        }
+        for(IpSampLevel itrIpSampLevel: ipSampLevelList) {
+            try {
+                IpSampLevel ipSampLevel = new IpSampLevel();
+                BeanUtils.copyProperties(itrIpSampLevel, ipSampLevel);
+
+                ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
+                ipSampLevel.setChangeId("system");
+                ipSampLevel.setChangeDate(changeDate);
+                ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
+                ipSampLevel.setNcStartDate(NCStartDate);
+                ipSampLevel.setIpStartDate(IPStartDate);
+                ipSampLevel.setScrStartDate(IPScrStartDate);
+                if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
+                    addAgentLogDetails(logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        " Error : "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for --" + recDetailStr
+                        , logs, saveLog);
+                    continue;
+                }
+                int index = autoLevelList.indexOf(ipSampLevel.getCurrLevel());
+                if(index == -1) {
+                    addAgentLogDetails(logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
+                            "Error : CURRENT LEVEL Information not found in Table G_AUTO_LEVEL -- " 
+                                    + recDetailStr,
+                            logs, saveLog);
+                    continue;
+                }
+
+                if(changeDir == TDirection.diRelax) {
+                    if(index > 0) {
+                        ipSampLevel.setCurrLevel(autoLevelList.get(index - 1));
+                    } else {
+                        ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
+                    }
+                    ipSampLevel.setChangeDirection(changeDir.getValue());
+                    ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
+                    ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
+                } else {
+                    if(index < (autoLevelList.size() - 1)) {
+                        ipSampLevel.setCurrLevel(autoLevelList.get(index + 1));
+                    } else {
+                        ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
+                    }
+                    ipSampLevel.setChangeDirection(changeDir.getValue());
+                    ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
+                    ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+                }
+                saveOrUpdate(ipSampLevel);
+                IpSampLevelHist hist = new IpSampLevelHist();
+                BeanUtils.copyProperties(ipSampLevel, hist);
+                hist.setIpsn(ipsn);
+                saveOrUpdate(hist);
+            } catch (Exception ex) {
+                addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.UpdateIP Exception: " + ex.getMessage(),
+                    logs, saveLog);
+            }
+        }
+    }
+    
+    public void BuildProcessIPQuery(
+            QueryClass slNonConform,
+            QueryClass slGoodIP,
+            QueryClass slScrapIP,
+            String aSampleType) {
+        
+        slNonConform.append(" SELECT nc.MOD_LINK_SN AS SN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED ")
+                .append(" , 'N' as ID, IPS.CURR_LEVEL, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append(" FROM NONCONFORM nc INNER JOIN IP_MASTER IPM ON ")
+                .append(" (nc.NC_PN = IPM.PART_NUMBER) AND (nc.OPERATION_CODE = IPM.OPERATION_CODE) ")
+                .append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
+                .append(" AND (nc.NC_DATE_CREAT >= IPS.CHANGE_EVENT) ")
+                .append(" AND (nc.NC_STATUS <> 'VD') AND (nc.MOD_LINK_FROM = 'IP') ")
+                .append(" AND (IPS.R_STATUS = 'A') ")
+                .append(" AND (IPS.BUSINESS_UNIT =:BU) ");
+        
+        // TODO: mbu condition
+        slNonConform.append(" AND (ips.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        
+        slNonConform.append(" AND (IPS.USE_AS_SAMP = 'T') ");
+        if("Z14".equals(aSampleType)) {
+            slNonConform.append(" AND (IPS.PLAN_CODE = 'Z14') ");
+        } else if("1916".equals(aSampleType)) {
+            slNonConform.append(" AND (IPS.PLAN_CODE = '1916') ");
+        }
+        slNonConform.append(" AND (ips.DISCONTINUE = 'F') ");
+        
+        // in the s/w requirement there was a variable stmpUsedInSamp which was used
+        // but no value assigned to it in earlier
+        // assigning some possible string to the variable; need to clarify
+        String stmpUsedInSamp = "";
+        if("Z14".equals(aSampleType)) {
+            stmpUsedInSamp = " (USED_IN_Z14_SAMP = 'F') ";
+        } else if("1916".equals(aSampleType)) {
+            stmpUsedInSamp = " (USED_IN_1916_SAMP = 'F') ";
+        } else {
+            stmpUsedInSamp = " 1=1 ";
+        }
+        
+        slNonConform.append(" AND (nc.MOD_LINK_SN = (SELECT IPSN FROM IP_RECORD"
+                + " WHERE (IPSN = nc.MOD_LINK_SN) AND "
+                + stmpUsedInSamp);
+        slNonConform.append(" and REINSPECT = 'F' and BUSINESS_UNIT = NC.BUSINESS_UNIT)) ");
+        
+        
+        
+        slGoodIP.append(" SELECT ip.IPSN as SN, ip.PART_NUMBER, ip.OPERATION_CODE,"
+                + " ip.DATE_COMPLETED, 'G' as ID,  ")
+                .append(" ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE,"
+                        + " IPM.IP_MASTER_PK FROM IP_RECORD ip"
+                        + " INNER JOIN IP_MASTER IPM ON ")
+                .append(" (ip.PART_NUMBER = IPM.PART_NUMBER)"
+                        + " AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
+        if("Z14".equals(aSampleType)) {
+            slGoodIP.append(" (ip.USED_IN_Z14_SAMP = 'F') ");
+        } else if("1916".equals(aSampleType)) {
+            slGoodIP.append(" (ip.USED_IN_1916_SAMP = 'F') ");
+        }
+        slGoodIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK "
+                + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
+                .append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null)) ")
+                .append(" AND (ip.DATE_COMPLETED >= IPS.CHANGE_EVENT) ")
+                .append(" AND (ip.DATE_COMPLETED >= IPS.CHANGE_EVENT) "
+                        + " AND (IPS.R_STATUS = 'A')"
+                        + " AND (IPS.USE_AS_SAMP = 'T')"
+                        + " AND (IPS.DISCONTINUE = 'F')"
+                        + " AND (ip.REINSPECT = 'F') ");
+        if("Z14".equals(aSampleType)) {
+            slGoodIP.append(" AND (IPS.PLAN_CODE = 'Z14') ");
+        } else if("1916".equals(aSampleType)) {
+            slGoodIP.append(" AND (IPS.PLAN_CODE = '1916') ");
+        }
+        slGoodIP.append(" AND (IPS.BUSINESS_UNIT = :BU) ");
+        
+        // TODO: mbu condition
+        slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        
+        
+        
+        slScrapIP.append(" SELECT ip.IPSN as SN, ip.part_number, ip.operation_code,"
+                + " ip.date_completed, 'B' as id, ")
+                .append(" ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK "
+                        + " FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
+                .append(" (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
+        if("Z14".equals(aSampleType)) {
+            slScrapIP.append(" (ip.USED_IN_Z14_SAMP = 'F') ");
+        } else if("1916".equals(aSampleType)) {
+            slScrapIP.append(" (ip.USED_IN_1916_SAMP = 'F') ");
+        }
+        slScrapIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK"
+                + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
+                .append(" AND (ip.QTY_SCRAP > 0) ")
+                .append(" AND (ip.date_completed >= CHANGE_EVENT) ")
+                .append(" AND (IPS.r_status = 'A') AND (IPS.USE_AS_SAMP = 'T') ");
+        if("Z14".equals(aSampleType)) {
+            slScrapIP.append(" AND (IPS.PLAN_CODE = 'Z14') ");
+        } else if("1916".equals(aSampleType)) {
+            slScrapIP.append(" AND (IPS.PLAN_CODE = '1916') ");
+        }
+        slScrapIP.append(" AND (IPS.DISCONTINUE = 'F') AND (ip.REINSPECT = 'F') ")
+                .append(" AND (IPS.Business_Unit =:BU) ");
+        
+        // TODO: mbu condition
+        slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+    }
+    
+    public void TrimDoubleDipping() {
+        
+    }
+    
     public void UpdateProcessIP(TDirection changeDir,
             String currentLevel,
             Long ipsn,
             String partNumber,
-            String OperCode,
+            String operCode,
             Date changeEvent,
             TChangeSource src,
             Long ipMasterPk,
@@ -129,8 +487,80 @@ public class AutoSamplingDAO extends BaseDAO {
             boolean stop,
             Long logId,
             List<AgentLogDTO> logs,
-            boolean saveLog) {
+            boolean saveLog) throws SQLException {
+        String message = "Changing Current Level for PN: " + partNumber
+                + ", Operation Code: " + operCode
+                + " to " + currentLevel;
+        if(stop) {
+            message = message + " Discontinue";
+        }
+        message = message + " Last IPSN: " + Long.toString(ipsn);
+        addAgentLogDetails(logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message, logs, saveLog);
         
+        Session session = sessionFactory.getCurrentSession();
+        
+        String getSql = " SELECT * FROM IP_SAMP_LEVEL WHERE (IP_MASTER_PK = :IP_MASTER_PK) ";
+        getSql += " AND (PLAN_CODE = :PLAN_CODE) AND (BUSINESS_UNIT = :BU) ";
+        getSql += " AND (USE_AS_SAMP = 'T') ";
+        
+        NativeQuery getQuery = session.createNativeQuery(getSql, IpSampLevel.class);
+        setParamter(getQuery, getSql, "IP_MASTER_PK", ipMasterPk);
+        setParamter(getQuery, getSql, "PLAN_CODE", planCode);
+        setParamter(getQuery, getSql, "BU", businessUnit);
+        List<IpSampLevel> ipSampLevelList = getQuery.list();
+        
+        String recDetailStr = "Business Unit: " + businessUnit
+                + " Record Key: Part Number = " + partNumber
+                + " Operation Code =  " + operCode
+                + " CURR LEVEL = " + currentLevel
+                + " PlanCode = " + planCode;
+        
+        if(ipSampLevelList.isEmpty()) {
+            addAgentLogDetails(logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                " Fail, UpdateProcessIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr
+                , logs, saveLog);
+            return;
+        }
+        Date now = dateUtils.getCurrentDBDate();
+        for(IpSampLevel itrIpSampLevel: ipSampLevelList) {
+            try {
+                IpSampLevel ipSampLevel = new IpSampLevel();
+                BeanUtils.copyProperties(itrIpSampLevel, ipSampLevel);
+
+                ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
+                ipSampLevel.setChangeId("system");
+                ipSampLevel.setChangeDate(now);
+                ipSampLevel.setChangeEvent(changeEvent);
+                ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
+                if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
+                    addAgentLogDetails(logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        " Error : "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for " + recDetailStr
+                        , logs, saveLog);
+                    continue;
+                }
+                ipSampLevel.setCurrLevel(currentLevel);
+                ipSampLevel.setChangeDirection(changeDir.getValue());
+                if(changeDir == TDirection.diRelax) {
+                    ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
+                    ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
+                } else {
+                    ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
+                    ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+                }
+                saveOrUpdate(ipSampLevel);
+                IpSampLevelHist hist = new IpSampLevelHist();
+                BeanUtils.copyProperties(ipSampLevel, hist);
+                saveOrUpdate(hist);
+            } catch (Exception ex) {
+                addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.UpdateProcessIP Exception: " + ex.getMessage(),
+                    logs, saveLog);
+            }
+        }
     }
     
     public BigDecimal CalcCritQty(List<Long> goodSns,
@@ -150,7 +580,7 @@ public class AutoSamplingDAO extends BaseDAO {
     }
     
     public void BuildProcessRIQuery(String aSampleType,
-            StringBuilder qTemp,
+            QueryClass qTemp,
             String srNcStatusRate,
             RI_AUTO_SAMP_RELATION relation,
             boolean riAllowAllNcSamp,
@@ -392,7 +822,7 @@ public class AutoSamplingDAO extends BaseDAO {
         return date1.compareTo(date2) < 0 ? date2: date1;
     }
     
-    public void BuildRIQuery(StringBuilder sb,
+    public void BuildRIQuery(QueryClass sb,
             String PN, String SN, String SC, String MAN, String PFAM,
             Date GDate, Date BDate,
             String srNcStatusRate, RI_AUTO_SAMP_RELATION relation,
@@ -473,7 +903,7 @@ public class AutoSamplingDAO extends BaseDAO {
             Long logId,
             List<AgentLogDTO> logs,
             boolean saveLog) {
-        String message = "";
+        String message;
         if (changeDir == TDirection.diRelax) {
             message = "Reducing";
         } else {
