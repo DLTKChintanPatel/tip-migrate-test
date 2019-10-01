@@ -31,6 +31,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             "viewingDoc":          false
         };
 
+        this.customDataCaptureView = [];
+
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );

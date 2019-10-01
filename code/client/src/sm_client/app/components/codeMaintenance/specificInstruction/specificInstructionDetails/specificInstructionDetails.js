@@ -8,25 +8,27 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import specificInstructionDetailsService from './specificInstructionDetails.svc'
+import specificInstructionDetailsService from './specificInstructionDetails.svc';
+import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
+import 'angular-summernote';
 
 let specificInstructionDetails = angular.module('specificinstructiondetails', [
-    'ui.router','dx','ngSanitize','ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'ui.sortable', 'summernote', DataSegmentFindForm.name
 ])
-.config(($stateProvider, $urlRouterProvider)=>{
-    $urlRouterProvider.otherwise('/');
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
-    $stateProvider
-        .state('app.codemaintenance.specificinstruction.specificinstructiondetails', {
-            url: '/specificinstructiondetails',
-            template: '<specificinstructiondetails></specificinstructiondetails>',
-            params: {
-                invokeCreateNew : false,
-                initialValues: null
-            }
-        });
-})
-.directive('specificinstructiondetails', specificInstructionDetailsComponent)
-.factory('specificInstructionDetailsService', specificInstructionDetailsService.factory);
+        $stateProvider
+            .state('app.codemaintenance.specificinstruction.specificinstructiondetails', {
+                "url":      '/specificinstructiondetails',
+                "template": '<specificinstructiondetails></specificinstructiondetails>',
+                "params":   {
+                    "invokeCreateNew": false,
+                    "initialValues":   null
+                }
+            });
+    })
+    .directive('specificinstructiondetails', specificInstructionDetailsComponent)
+    .factory('specificInstructionDetailsService', specificInstructionDetailsService.factory);
 
 export default specificInstructionDetails;
