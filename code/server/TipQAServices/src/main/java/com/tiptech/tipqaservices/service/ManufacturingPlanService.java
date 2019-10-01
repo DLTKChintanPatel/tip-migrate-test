@@ -1,4 +1,4 @@
-// LINT_TAG 7954BECBD800793FD45FF29A0C2D78D688D18E9A62DAB264AA1FCEF0A3B6C71
+// LINT_TAG 650300A903C7E8A1CAA4DAF652864445ED14B92BCDD69ED4AC4AA48C529BB71D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -75,6 +75,8 @@ import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
@@ -1901,6 +1903,18 @@ public class ManufacturingPlanService {
         CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
         sortReqDto.setApprovalList(newApprovalList);
         sortPlanApprovals(sortReqDto); 
+        return response;
+    }
+    
+    public ManufacturingPlanAuditTrailResponseDTO getManufacturingPlanAuditList(ManufacturingPlanAuditTrailRequestDTO request) {
+        ManufacturingPlanAuditTrailResponseDTO response = new ManufacturingPlanAuditTrailResponseDTO();
+        if (request.getPlanNumber() > 0) {
+            response.setManufacturingPlanAudits(manufacturingPlanDAO.getManufacturingPlanAuditList(
+                    request.getPlanNumber(),
+                    request.getPlanRevision(),
+                    request.getBusinessUnit()
+            ));
+        }
         return response;
     }
 }
