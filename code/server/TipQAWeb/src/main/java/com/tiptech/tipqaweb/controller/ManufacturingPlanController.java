@@ -1,4 +1,4 @@
-// LINT_TAG 15E613C76FCB39689FFA6FA24B6CDC6038467633E1A16F28292486D363F99466
+// LINT_TAG 8CCB34D39C34AD3BCFE6B3FA513163BD909DAFDCEFF287FD0210BD789B1E65E7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -32,6 +32,8 @@ import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -575,4 +577,19 @@ public class ManufacturingPlanController {
         }
         return response;
     }
+    
+    @RequestMapping(value ="gd/getManufacturingPlanAuditList", method = RequestMethod.PUT)
+    public ManufacturingPlanAuditTrailResponseDTO getManufacturingPlanAuditList(@RequestBody ManufacturingPlanAuditTrailRequestDTO request) {
+        ManufacturingPlanAuditTrailResponseDTO response = new ManufacturingPlanAuditTrailResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = manufacturingPlanService.getManufacturingPlanAuditList(request);
+            }
+        } catch (Exception e) {
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
 }
