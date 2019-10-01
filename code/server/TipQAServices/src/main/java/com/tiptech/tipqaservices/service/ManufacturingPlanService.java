@@ -1,4 +1,4 @@
-// LINT_TAG 7954BECBD800793FD45FF29A0C2D78D688D18E9A62DAB264AA1FCEF0A3B6C71
+// LINT_TAG CB17EFCAD31B8A3B9BBE66A8B9BABF557DD5167D94D80CEB18D467BEF8870CC9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -75,6 +75,8 @@ import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSpecificInstructiosForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
@@ -1131,6 +1133,7 @@ public class ManufacturingPlanService {
     
     public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) throws SQLException {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
+        Date dateModified = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
         // We can add an operation to plan only if it has no plan number
@@ -1147,10 +1150,12 @@ public class ManufacturingPlanService {
         operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList);
         if(operation != null) {
             List<GOperation> operationList = new ArrayList<>();
+            operation.setDateModified(dateModified);
             operationList.add(operation);
             List<List<GUiCustomRecords> > saveCaptureList = new ArrayList<>();
             saveCaptureList.add(captureList);
             GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
+            changeEvent.setDateModified(dateModified);
             saveObjectList.add(changeEvent);
             operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, saveCaptureList);
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList, null);
@@ -1316,7 +1321,7 @@ public class ManufacturingPlanService {
             }
         }
         if (isNullorEmpty(response.getMessage())) {
-            manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+            manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), req.getWorkOrder());
             for (GPlanAppr item : items) {
                 List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(item.getPlanItem(),
                         item.getPlanNumber(),
@@ -1615,8 +1620,12 @@ public class ManufacturingPlanService {
                 gPlanApprov.setPlanRevision(request.planRevision);
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
-                
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
+                if ("WORK ORDER".equals(request.getPlanItem())) {
+                    manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, response.getgWorkOrderResponse().getWorkOrder());
+                }
+                else {
+                    manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
+                }
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
@@ -1856,7 +1865,7 @@ public class ManufacturingPlanService {
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
                 
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
+                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
@@ -1901,6 +1910,18 @@ public class ManufacturingPlanService {
         CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
         sortReqDto.setApprovalList(newApprovalList);
         sortPlanApprovals(sortReqDto); 
+        return response;
+    }
+    
+    public ManufacturingPlanAuditTrailResponseDTO getManufacturingPlanAuditList(ManufacturingPlanAuditTrailRequestDTO request) {
+        ManufacturingPlanAuditTrailResponseDTO response = new ManufacturingPlanAuditTrailResponseDTO();
+        if (request.getPlanNumber() > 0) {
+            response.setManufacturingPlanAudits(manufacturingPlanDAO.getManufacturingPlanAuditList(
+                    request.getPlanNumber(),
+                    request.getPlanRevision(),
+                    request.getBusinessUnit()
+            ));
+        }
         return response;
     }
 }

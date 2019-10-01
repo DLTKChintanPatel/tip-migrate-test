@@ -1,4 +1,4 @@
-// LINT_TAG 3D7979E41713EE660F462B1B314B51591B4A9320309C59B610EEE588A6ED6CA8
+// LINT_TAG 7CF17BFE0DFB7D42D5F5C9EFC226DC42656660A1056738792E20C0B2E3DC6DF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2922,7 +2922,7 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
                    " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit) \n ");
+                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }

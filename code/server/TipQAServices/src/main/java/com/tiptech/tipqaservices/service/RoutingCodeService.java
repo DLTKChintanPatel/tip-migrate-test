@@ -1,4 +1,4 @@
-// LINT_TAG A2BBD2A238BB9AFC8CBE4E4CB246B56DF608FA6C5454128FCB1C1BF208FD61C8
+// LINT_TAG E573705E143FFFE098A49CB64C8BABDF576A6026014E3F540278991AF7AF22A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,15 +119,13 @@ public class RoutingCodeService {
        
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();
-            GRouteCode activeRouteCode = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), 
-                    routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", 
+            GRouteCode activeRouteCode = routeCodeDAO.getRouteCode(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
                     routeNew.getRouteNumber());
             
             if(activeRouteCode != null){
                response.setMessage("DUPLICATE_ROUTING"); 
             }else{
-                GRouteCode inActiveRouteCode = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), 
-                    routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "I", 
+                GRouteCode inActiveRouteCode = routeCodeDAO.getInactiveRouteCodeWithMaxRevision(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
                     routeNew.getRouteNumber());
                 
                 if(inActiveRouteCode != null){

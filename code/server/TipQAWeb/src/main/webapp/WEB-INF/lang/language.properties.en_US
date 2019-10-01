@@ -9258,4 +9258,6 @@ PROJECT_TO_PROGRAM = Project to Program
 PROGRAM_TO_PLAN_APPROVAL = Program to Plan Approval
 PROJECT_TO_PLAN_APPROVAL = Project to Plan Approval
 IP_GLOBAL_SETUP_PARAMS=IP Global Setup Parameters
-
+AUDIT_HISTORY = Audit History
+MANUFACTURING_PLAN_HISTORY = Manufacturing Plan History
+PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
