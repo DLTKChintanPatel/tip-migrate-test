@@ -43,7 +43,7 @@
         <div class="row">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <div id="standardDispositionMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:500px"></div>
+                <div id="standardDispositionMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.standardDispositionAttachSettings" save-parent="vm.saveStandardDispositionAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>

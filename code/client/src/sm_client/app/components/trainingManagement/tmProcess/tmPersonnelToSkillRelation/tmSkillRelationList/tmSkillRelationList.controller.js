@@ -454,15 +454,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     loadSkillRelatedData() {
         this.loadTestGridData();
-        if (this.selectedSkillRowData) {
-            $('#commentsText').attr('contenteditable', !this.isTmSkillRelationByPersonnelViewOnly() );
-        } else {
-            $('#commentsText').attr('contenteditable', false );
-        }
         this.commentAttachmentSetting.attachmentGrp = this.selectedSkillRowData ? this.selectedSkillRowData.attachmentGrp : 0;
         if (this.domain.selectedListRow && this.selectedSkillRowData) {
             if (this.selectedSkillRowData.commentText && this.selectedSkillRowData.isCommentTextRevised == 'T') {
-                $("#commentsText").html(this.selectedSkillRowData.commentText);
+                // Do nothing
             } else if (this.selectedSkillRowData.skillRelMtsn > 0) {
                 let memoRequestDto = {
                     "moduleType":   "G",
@@ -473,16 +468,16 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.dataService.getMemo( memoRequestDto )
                         .then( data => {
-                            $("#commentsText").html(data.data.memoHtml);
+                            this.commentsText = data.data.memoHtml;
                         } );
                 } else {
-                    $("#commentsText").html("");
+                    this.commentsText = "";
                 }
             } else {
-                $("#commentsText").html("");
+                this.commentsText = "";
             }
         } else {
-            $("#commentsText").html("");
+            this.commentsText = "";
         }
     }
 
@@ -755,15 +750,64 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.dataService.getMemo( memoRequestDto )
                         .then( data => {
-                            $("#commentsTextAudit").html(data.data.memoHtml);
+                            this.commentsTextAudit = data.data.memoHtml;
+                            // $("#commentsTextAudit").html(data.data.memoHtml);
                         } );
                 } else {
-                    $("#commentsTextAudit").html("");
+                    this.commentsTextAudit = "";
+                    // $("#commentsTextAudit").html("");
                 }
             } else {
-                $("#commentsTextAudit").html("");
+                this.commentsTextAudit = "";
+                // $("#commentsTextAudit").html("");
             }
         }
+    }
+
+    getEditorConfigForComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentsChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isCommentsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsText',
+            "readOnly": 'vm.isCommentsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isCommentsReadOnly() {
+        let isReadOnly = true;
+        if (this.selectedSkillRowData) {
+            isReadOnly = this.isTmSkillRelationByPersonnelViewOnly() ;
+        }
+        return isReadOnly;
+    }
+
+    getEditorConfigForCommentsAudit() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsTextAudit',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

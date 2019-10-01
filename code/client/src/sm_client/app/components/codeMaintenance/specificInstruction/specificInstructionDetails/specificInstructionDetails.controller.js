@@ -1,4 +1,4 @@
-// LINT_TAG 9B808530FA6B3D9768E2AAB506AD299703FADD00217255E7654646B8247D4FE3
+// LINT_TAG 7F0BFA71F2D7AEC9EAAE81D15DBB0F63597E9974AFD3EFFC36E427C5D24BA701
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -17,7 +17,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initAttachmentBars();
-        this.initializeVariables();
+
         this.getSnSetUp ();
         let self = this;
         this.$timeout = $timeout;
@@ -85,6 +85,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
+        } else {
+            this.initializeVariables();
         }
     }
 
@@ -134,7 +136,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         editorConfig.bindingOptions = {
             // "value":    'vm.specificInstructionRecord.specificInstruction',
             "readOnly": 'vm.screenIsViewOnly',
-            "disabled": 'vm.screenIsViewOnly'
+            "disabled": 'false'
         };
         return editorConfig;
     }
@@ -176,6 +178,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+            this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
+            this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
+            this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
@@ -183,9 +188,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = this.originalSpecificInstruction.stepOrderSub;
             this.specificInstructionRecord.routeCode = this.originalSpecificInstruction.routeCode;
             this.specificInstructionRecord.routeNumber = this.originalSpecificInstruction.routeNumber;
-        } else {
+        } else if (initialValues) {
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
+        } else if (this.domain.operationStepFromRouting) {
+            this.specificInstructionRecord.operationCode = this.domain.operationStepFromRouting.operationCode;
+            this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
+            this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
+            this.domain.operationStepFromRouting = null;
+        } else {
+            this.specificInstructionRecord.stepOrder = null;
+            this.specificInstructionRecord.stepOrderSub = null;
         }
         this.initAttachmentBars();
         this.specificInstructionRecord.specificInstruction = '';
@@ -484,12 +497,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         self.isSpecificInstructionCommentUpdated = false;
-                        //$( "#specificInstructionsText" ).html( data.memoHtml );
                         self.specificInstructionRecord.specificInstruction = data.memoHtml;
                         self.loadElements();
                     } );
             } else {
-                //$( "#specificInstructionsText" ).html("");
                 self.specificInstructionRecord.specificInstruction = '';
             }
         }

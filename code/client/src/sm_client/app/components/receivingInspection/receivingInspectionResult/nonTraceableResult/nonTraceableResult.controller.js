@@ -1,4 +1,4 @@
-// LINT_TAG 4D0DF6B1D5F4E0ACF78A1B43911D5E5E75FC1D0A0B8B229B79D773AE218097BA
+// LINT_TAG 5C315A5491A9B8A4BF305643F4487DB63D6282423FE257EA6F9FDF4E25CFB8C6
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -597,6 +597,12 @@ class NonTraceableResultController extends RIResultController {
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
+
+        let prevAssociatedSubtiersRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
+        };
+
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
@@ -639,6 +645,47 @@ class NonTraceableResultController extends RIResultController {
 
     disableAddToSupplier() {
         return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
+    }
+
+    getEditorConfigForLotRes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.fieldReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.modifiedRiIdentRec.riRecord.resultText',
+            "readOnly": 'vm.fieldReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForScopeFai() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.scopeMemoText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

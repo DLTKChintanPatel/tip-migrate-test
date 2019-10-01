@@ -74,7 +74,7 @@
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOME_SCREEN_COMMENTS}}">{{vm.vari[0].HOME_SCREEN_COMMENTS}}</legend>
-                <div id="homeScreenComments"  ng-model="vm.commentsText" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropdown" settings="vm.homeScreenCommentsAttachSettings" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>

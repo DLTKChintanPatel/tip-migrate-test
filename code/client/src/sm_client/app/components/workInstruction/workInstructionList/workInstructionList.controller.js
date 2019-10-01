@@ -1,4 +1,4 @@
-// LINT_TAG 4753B97F2B77DBFBC5C77C310B295694EC209E282E966214A2DD06786805750
+// LINT_TAG AB4538ABE4E608CF819D8BA1BA2F211A85AC917770E1DB2254366A6E03BCFF97
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -7,7 +7,7 @@ import $log from 'hlog';
 
 class WorkInstructionListController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionListservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionListservice, $state,$stateParams, $q, $scope, $timeout );
+        super( dataService, workinstructiondomain, workInstructionListservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -18,21 +18,21 @@ class WorkInstructionListController extends WorkInstructionController {
         this.routeListGridData = [];
         this.routeListGridContainer = 'routeListGridContainer';
         this.routeListGridConfig = this.routeListGridConfig(this);
-        if(this.domain.workInstructions.routingList){
+        if (this.domain.workInstructions.routingList) {
             this.routeListGridData = this.domain.workInstructions.routingList;
         }
 
         this.woListGridData = [];
         this.woListGridContainer = 'woListGridContainer';
         this.woListGridConfig = this.woListGridConfig(this);
-        if( this.domain.workInstructions.workOrderList){
-            this.woListGridData = this.domain.workInstructions.workOrderList
+        if ( this.domain.workInstructions.workOrderList) {
+            this.woListGridData = this.domain.workInstructions.workOrderList;
         }
 
         var self = this;
-        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
-           self.woListGridData = [];
-           self.routeListGridData = [];
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
+            self.woListGridData = [];
+            self.routeListGridData = [];
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -50,9 +50,7 @@ class WorkInstructionListController extends WorkInstructionController {
         } );
 
         this.isGridFirstLoad = true;
-
     }
-
 
     routeListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -63,13 +61,13 @@ class WorkInstructionListController extends WorkInstructionController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
-            if(self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad){
+            $log.info( 'onContentReady', e );
+            if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.workInstructions.selectedRoutingIndex = 0;
-                }else{
+                } else {
                     e.component.selectRowsByIndexes(self.domain.workInstructions.selectedRoutingIndex);
                 }
                 self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
@@ -78,11 +76,11 @@ class WorkInstructionListController extends WorkInstructionController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e ); 
+            $log.info( 'onSelectionChanged', e );
             // var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
-            if(self.routeListGridData.length > 0){
+            if (self.routeListGridData.length > 0) {
                 self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex]; 
+                self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
 
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
@@ -91,7 +89,7 @@ class WorkInstructionListController extends WorkInstructionController {
                 // if(this.domain.workInstructions.selectedRouting){
                 //     if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
                 //         this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                //         angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                //         angular.element('#generalWorkInstructionListWarningModal').modal('show');
                 //     }
                 //     // else{
                 //     //     this.clickOk();
@@ -102,7 +100,7 @@ class WorkInstructionListController extends WorkInstructionController {
                 //     this.clickOk();
                 // }
                 this.setHeader();
-                if(this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.routeCode){
+                if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.routeCode) {
                     this.findPartNumbers(this.domain.workInstructions.selectedRouting.routeCode);
                 }
             }
@@ -127,30 +125,31 @@ class WorkInstructionListController extends WorkInstructionController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
-            if(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0 && this.isGridFirstLoad){
+            $log.info( 'onContentReady', e );
+            if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0 && this.isGridFirstLoad) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedWoIndex ) {
                     self.domain.workInstructions.selectedWoIndex = 0;
                 }
                 e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
-                
+
                 self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex];
                 self.setHeader();
                 self.isGridFirstLoad = false;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e ); 
+            $log.info( 'onSelectionChanged', e );
             // var currentIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
-            if(self.woListGridData.length > 0){
+            if (self.woListGridData.length > 0) {
                 self.domain.workInstructions.selectedWoIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex]; 
+                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex];
 
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
                 self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+                self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
             }
         };
@@ -159,17 +158,16 @@ class WorkInstructionListController extends WorkInstructionController {
             // self.domain.workInstructions.selectedWo = e.data;
             // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
             // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
-			// this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
+            // this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
         };
         return gridConfig;
     }
 
-    changeSelectedRow(container){
+    changeSelectedRow(container) {
         let dataGrid = getGridInstance(container);
-        if(this.domain.workInstructions.queryType == 'routing'){
+        if (this.domain.workInstructions.queryType == 'routing') {
             dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false);
-        }
-        else{
+        } else {
             dataGrid.selectRows(this.domain.workInstructions.selectedWo, false);
         }
         this.setHeader();
@@ -181,393 +179,388 @@ class WorkInstructionListController extends WorkInstructionController {
     //     this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting);
     // }
 
-    getRouteListGridColumns(lang){
+    getRouteListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'routeCode',
-               caption: lang.ROUTE_CODE
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'routeDesc',
-               caption: lang.DESCRIPTION
-           }, 
-           {
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTE_NUMBER
-            }, 
-           {
-               alignment: 'center',
-               dataField: 'routeRev',
-               caption: lang.ROUTING_REVISION
-           },
-           {
-                alignment: 'center',
-                dataField: 'routeReleased',
-                caption: lang.ROUTING_RELEASED
+            {
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'mrpRouteRev',
-                caption: lang.MRP_REVISION
+                "alignment": 'center',
+                "dataField": 'routeDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'routeType',
-                caption: lang.ROUTING_TYPE
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'alternate',
-                caption: lang.ALTERNATE
+                "alignment": 'center',
+                "dataField": 'routeRev',
+                "caption":   lang.ROUTING_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORG
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
             },
             {
-                alignment: 'center',
-                dataField: 'routingSequenceId',
-                caption: lang.ROUTE_SEQ_ID
+                "alignment": 'center',
+                "dataField": 'mrpRouteRev',
+                "caption":   lang.MRP_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'origRouteCode',
-                caption: lang.ORIGINAL_ROUTE_CODE
+                "alignment": 'center',
+                "dataField": 'routeType',
+                "caption":   lang.ROUTING_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'supersedePrev',
-                caption: lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
             },
             {
-                alignment: 'center',
-                dataField: 'ncnumber',
-                caption: lang.NC_NUMBER
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORG
             },
             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: lang.NCSN
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTE_SEQ_ID
             },
             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: lang.NC_LETTER
+                "alignment": 'center',
+                "dataField": 'origRouteCode',
+                "caption":   lang.ORIGINAL_ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'supersedePrev',
+                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "caption":   lang.NCSN
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.NC_LETTER
             },
-       ];
-       return columns;
-   }
-
-   getWoListGridColumns(lang){
-    let columns = [
-        {
-            alignment: 'center',
-            dataField: 'workOrder',
-            caption: lang.WORK_ORDER
-        },
-        {
-            alignment: 'center',
-            dataField: 'partNumber',
-            caption: lang.PART_NUMBER
-        },
-        {
-            alignment: 'center',
-            dataField: 'partRevision',
-            caption: lang.PART_REVISION
-        },
-        {
-             alignment: 'center',
-             dataField: 'orderQty',
-             caption: lang.ORDER_QTY
-         },
-         {
-             alignment: 'center',
-             dataField: 'workOrderStatus',
-             caption: lang.WO_STATUS
-         },
-         {
-             alignment: 'center',
-             dataField: 'woPriority',
-             caption: lang.PRIORITY
-         },
-         {
-             alignment: 'center',
-             dataField: 'adddate',
-             dataType : 'date',
-             caption: lang.DATE_ADDED_TO_SYSTEM
-         },
-         {
-             alignment: 'center',
-             dataField: 'jobdate',// find the date
-             dataType : 'date',
-             caption: lang.DATE_RELEASED
-         },
-         {
-             alignment: 'center',
-             dataField: 'schCompleteDate',// find the date
-             dataType : 'date',
-             caption: lang.DATE_COMPLETE_SCHED,
-         },
-         {
-             alignment: 'center',
-             dataField: 'snPattern',
-             caption: lang.SN_PATTERN_FORMAT
-         },
-         {
-             alignment: 'center',
-             dataField: 'project',
-             caption: lang.PROJECT
-         },
-         {
-             alignment: 'center',
-             dataField: 'contract',
-             caption: lang.CONTRACT
-         },
-         {
-             alignment: 'center',
-             dataField: 'planner',
-             caption: lang.PLANNER
-         },
-         {
-             alignment: 'center',
-             dataField: 'subjobNum',
-             caption: lang.SUB_JOB_NUMBER
-         },
-         {
-             alignment: 'center',
-             dataField: 'customerId',
-             caption: lang.CUSTOMER
-         },
-         {
-             alignment: 'center',
-             dataField: 'woOffset',
-             caption: lang.WORKORDER_OFFSET
-         },
-         {
-             alignment: 'center',
-             dataField: 'workOrderType',
-             caption: lang.WORK_ORDER_TYPE
-         },
-         {
-             alignment: 'center',
-             dataField: 'configEffDate',
-             caption: lang.CONF_EFFECTIVE_DATE
-         },
-         {
-             alignment: 'center',
-             dataField: 'bomConfigId',
-             caption: lang.BOM_CONF_ID
-         },
-         {
-             alignment: 'center',
-             dataField: 'productGroup',
-             caption: lang.PRODUCT_GROUP
-         },
-         {
-             alignment: 'center',
-             dataField: 'productSubgroup',
-             caption: lang.PRODUCT_SUB_GROUP
-         },
-         {
-             alignment: 'center',
-             dataField: 'fracasIdentifier',
-             caption: lang.FRACAS_IDENTIFIER
-         },
-         {
-             alignment: 'center',
-             dataField: 'workSupervisor',
-             caption: lang.WORK_SUPERVISOR
-         },
-         {
-             alignment: 'center',
-             dataField: 'templateRouteCodeUsed',
-             caption: lang.ROUTING_TEMPLATE_USED
-         },
-         {
-             alignment: 'center',
-             dataField: 'templateRouteRevUsed',
-             caption: lang.ROUTE_TEMPLATE_REV
-         },
-         {
-             alignment: 'center',
-             dataField: 'routeType',
-             caption: lang.ROUTING_TYPE
-         },
-         {
-             alignment: 'center',
-             dataField: 'routeReleased',
-             caption: lang.ROUTING_RELEASED
-         },
-         {
-             alignment: 'center',
-             dataField: 'templateRouteNumberUsed',
-             caption: lang.ROUTE_TEMPLATE_NUM
-         },
-         {
-             alignment: 'center',
-             dataField: 'woRoutingTemplate',
-             caption: lang.WORK_ORDER_TEMPLATE_USED
-         },
-         {
-             alignment: 'center',
-             dataField: 'woRoutingTemplateRev',
-             caption: lang.WO_TEMPLATE_REV
-         },
-         {
-             alignment: 'center',
-             dataField: 'routeRev',// FInd value
-             caption: lang.ROUTING_HEADER_REVISED
-         },
-         {
-             alignment: 'center',
-             dataField: 'dateModifiedRouting',//Find Value
-             dataType : 'date',
-             caption: lang.ROUTE_REV_DATE
-         },
-         {
-             alignment: 'center',
-             dataField: 'whoModifiedRouting',//Find Value
-             caption: lang.ROUTE_REV_BY
-         },
-         {
-             alignment: 'center',
-             dataField: 'mrpRouteRev',
-             caption: lang.MRP_REVISION
-         },
-         {
-             alignment: 'center',
-             dataField: 'acctClassCode',
-             caption: lang.ACCT_CLASS_CODE
-         },
-         {
-             alignment: 'center',
-             dataField: 'repairNumber',
-             caption: lang.REPAIR_NUMBER
-         },
-         {
-             alignment: 'center',
-             dataField: 'hostOrganization',
-             caption: lang.ORGANIZATION
-         },
-         {
-             alignment: 'center',
-             dataField: 'routingFromHost',
-             caption: lang.FROM_HOST
-         },
-         {
-             alignment: 'center',
-             dataField: 'warehouse',
-             caption: lang.WAREHOUSE
-         },
-         {
-             alignment: 'center',
-             dataField: 'businessUnit',
-             caption: lang.BUSINESS_UNIT
-         },     
-    ];
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+        ];
         return columns;
-   }
+    }
+
+    getWoListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption":   lang.ORDER_QTY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderStatus',
+                "caption":   lang.WO_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'woPriority',
+                "caption":   lang.PRIORITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'adddate',
+                "dataType":  'date',
+                "caption":   lang.DATE_ADDED_TO_SYSTEM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'jobdate', // find the date
+                "dataType":  'date',
+                "caption":   lang.DATE_RELEASED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'schCompleteDate', // find the date
+                "dataType":  'date',
+                "caption":   lang.DATE_COMPLETE_SCHED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'snPattern',
+                "caption":   lang.SN_PATTERN_FORMAT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planner',
+                "caption":   lang.PLANNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subjobNum',
+                "caption":   lang.SUB_JOB_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerId',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'woOffset',
+                "caption":   lang.WORKORDER_OFFSET
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderType',
+                "caption":   lang.WORK_ORDER_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'configEffDate',
+                "caption":   lang.CONF_EFFECTIVE_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'bomConfigId',
+                "caption":   lang.BOM_CONF_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "caption":   lang.PRODUCT_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "caption":   lang.PRODUCT_SUB_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'fracasIdentifier',
+                "caption":   lang.FRACAS_IDENTIFIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workSupervisor',
+                "caption":   lang.WORK_SUPERVISOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'templateRouteCodeUsed',
+                "caption":   lang.ROUTING_TEMPLATE_USED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'templateRouteRevUsed',
+                "caption":   lang.ROUTE_TEMPLATE_REV
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeType',
+                "caption":   lang.ROUTING_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'templateRouteNumberUsed',
+                "caption":   lang.ROUTE_TEMPLATE_NUM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'woRoutingTemplate',
+                "caption":   lang.WORK_ORDER_TEMPLATE_USED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'woRoutingTemplateRev',
+                "caption":   lang.WO_TEMPLATE_REV
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeRev', // FInd value
+                "caption":   lang.ROUTING_HEADER_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModifiedRouting', //Find Value
+                "dataType":  'date',
+                "caption":   lang.ROUTE_REV_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModifiedRouting', //Find Value
+                "caption":   lang.ROUTE_REV_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mrpRouteRev',
+                "caption":   lang.MRP_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'acctClassCode',
+                "caption":   lang.ACCT_CLASS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairNumber',
+                "caption":   lang.REPAIR_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.ORGANIZATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routingFromHost',
+                "caption":   lang.FROM_HOST
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+        ];
+        return columns;
+    }
 
     //navigation
     prevRecord() {
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if (this.woListGridData && this.woListGridData.length > 1 && this.domain.workInstructions.selectedWoIndex > 0) {
                 this.domain.workInstructions.selectedWoIndex--;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex]
-                this.changeSelectedRow(this.woListGridContainer)
+                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
+                this.changeSelectedRow(this.woListGridContainer);
             }
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if (this.routeListGridData && this.routeListGridData.length > 1 && this.domain.workInstructions.selectedRoutingIndex > 0) {
                 this.domain.workInstructions.selectedRoutingIndex--;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex]
-                this.changeSelectedRow(this.routeListGridContainer)
+                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+                this.changeSelectedRow(this.routeListGridContainer);
             }
         }
     }
 
     nextRecord() {
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if (this.woListGridData && this.woListGridData.length > 1 && this.domain.workInstructions.selectedWoIndex < this.woListGridData.length - 1) {
                 this.domain.workInstructions.selectedWoIndex++;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex]
-                this.changeSelectedRow(this.woListGridContainer)
+                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
+                this.changeSelectedRow(this.woListGridContainer);
             }
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if (this.routeListGridData && this.routeListGridData.length > 1 && this.domain.workInstructions.selectedRoutingIndex < this.routeListGridData.length - 1) {
                 this.domain.workInstructions.selectedRoutingIndex++;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex]
-                this.changeSelectedRow(this.routeListGridContainer)
+                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+                this.changeSelectedRow(this.routeListGridContainer);
             }
-        } 
+        }
     }
 
     firstRecord() {
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if (this.woListGridData && this.woListGridData.length > 1) {
                 this.domain.workInstructions.selectedWoIndex = 0;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex]
-                this.changeSelectedRow(this.woListGridContainer)
+                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
+                this.changeSelectedRow(this.woListGridContainer);
             }
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if (this.routeListGridData && this.routeListGridData.length > 1) {
                 this.domain.workInstructions.selectedRoutingIndex = 0;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex]
-                this.changeSelectedRow(this.routeListGridContainer)
+                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+                this.changeSelectedRow(this.routeListGridContainer);
             }
-        } 
+        }
     }
 
     lastRecord() {
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if (this.woListGridData && this.woListGridData.length > 1) {
                 this.domain.workInstructions.selectedWoIndex = this.domain.workInstructions.workOrderList.length - 1;
-                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex]
-                this.changeSelectedRow(this.woListGridContainer)
+                this.domain.workInstructions.selectedWo = this.woListGridData[this.domain.workInstructions.selectedWoIndex];
+                this.changeSelectedRow(this.woListGridContainer);
             }
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if (this.routeListGridData && this.routeListGridData.length > 1) {
                 this.domain.workInstructions.selectedRoutingIndex = this.routeListGridData.length - 1;
-                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex]
-                this.changeSelectedRow(this.routeListGridContainer)
+                this.domain.workInstructions.selectedRouting = this.routeListGridData[this.domain.workInstructions.selectedRoutingIndex];
+                this.changeSelectedRow(this.routeListGridContainer);
             }
-        } 
+        }
     }
 
     allowFirst() {
         let result;
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             result = (this.domain.workInstructions.selectedWoIndex > 0 ? true : false);
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             result = (this.domain.workInstructions.selectedRoutingIndex > 0 ? true : false);
         }
         return result;
@@ -575,10 +568,9 @@ class WorkInstructionListController extends WorkInstructionController {
 
     allowPrev() {
         let result;
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             result = (this.domain.workInstructions.selectedWoIndex > 0 ? true : false);
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             result = (this.domain.workInstructions.selectedRoutingIndex > 0 ? true : false);
         }
         return result;
@@ -586,30 +578,28 @@ class WorkInstructionListController extends WorkInstructionController {
 
     allowNext() {
         let result = false;
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if ( this.woListGridData ) {
                 result =  (this.domain.workInstructions.selectedWoIndex < (this.woListGridData.length - 1) ? true : false);
-            } 
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+            }
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if ( this.domain.workInstructions.routingList ) {
                 result =  (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
-            } 
+            }
         }
         return result;
     }
 
     allowLast() {
         let result = false;
-        if(this.domain.workInstructions.queryType == 'workOrder'){
+        if (this.domain.workInstructions.queryType == 'workOrder') {
             if ( this.woListGridData ) {
                 result =  (this.domain.workInstructions.selectedWoIndex < (this.woListGridData.length - 1) ? true : false);
-            } 
-        }
-        else if(this.domain.workInstructions.queryType == 'routing'){
+            }
+        } else if (this.domain.workInstructions.queryType == 'routing') {
             if ( this.domain.workInstructions.routingList ) {
                 result =  (this.domain.workInstructions.selectedRoutingIndex < (this.domain.workInstructions.routingList.length - 1) ? true : false);
-            } 
+            }
         }
         return result;
     }
@@ -617,36 +607,33 @@ class WorkInstructionListController extends WorkInstructionController {
     findPartNumbers (routeCode) {
         let deferred = this.$q.defer();
         let params = {
-            "routeCode":          routeCode ? ( routeCode ).toUpperCase() : routeCode,
-            "businessUnit":       this.userData.businessUnit
+            "routeCode":    routeCode ? ( routeCode ).toUpperCase() : routeCode,
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getPartNumberList( params ).then( data =>{
             if ( data.data.message ) {
                 this.warningMessage = data.data.message;
                 angular.element( '#generalWorkInstructionListWarningModal' ).modal( 'show' );
-                deferred.reject()
+                deferred.reject();
             } else {
-                if(data.data.gItemMasterList && data.data.gItemMasterList.length > 1){
-                    this.openPartNumberFindForm( routeCode , data.data.gItemMasterList);
-                }
-                else if(data.data.gItemMasterList && data.data.gItemMasterList.length == 1){
+                if (data.data.gItemMasterList && data.data.gItemMasterList.length > 1) {
+                    this.openPartNumberFindForm( routeCode, data.data.gItemMasterList);
+                } else if (data.data.gItemMasterList && data.data.gItemMasterList.length == 1) {
                     this.domain.workInstructions.selectedRouting.partNumber = data.data.gItemMasterList[0].partNumber;
                     this.domain.workInstructions.selectedRouting.partRevision = data.data.gItemMasterList[0].partRevision;
                     this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedRouting.partRevision);
                     this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedRouting.partNumber);
-                }
-                else{
+                } else {
                     // if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
-                        this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                        angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                    this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                    angular.element('#generalWorkInstructionListWarningModal').modal('show');
                     // }
                 }
-                deferred.resolve()
+                deferred.resolve();
             }
         } );
-        return deferred.promise
+        return deferred.promise;
     }
-
 }
 
 export default WorkInstructionListController;

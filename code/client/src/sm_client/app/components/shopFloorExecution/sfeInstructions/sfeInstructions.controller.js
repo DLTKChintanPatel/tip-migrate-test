@@ -1,4 +1,4 @@
-// LINT_TAG D341DF9D99993E5E95E2B0C3CC3D5944F14C1A401D90294B15ADAF9132AE5C99
+// LINT_TAG 675701BDB0556BFB00C9CE7E4151E0EB2B41057C0FC431971B2B1274C3D6C0C8
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -91,17 +91,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
                 && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
-                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":  this.domain.selectedWorkOrderData.partRevision,
-                "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "subStepOrder":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "routeCode":     this.domain.selectedWorkOrderData.templateRouteCodeUsed,
-                "routeNumber":   this.domain.selectedWorkOrderData.templateRouteNumberUsed,
-                "businessUnit":  this.userData.businessUnit,
-                'planNumber':    this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
-                'planRevision':  this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null
+                "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "partNumber":           this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":         this.domain.selectedWorkOrderData.partRevision,
+                "workOrder":            this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "stepOrder":            this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "subStepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "routeCode":            this.domain.selectedWorkOrderData.templateRouteCodeUsed,
+                "routeNumber":          this.domain.selectedWorkOrderData.templateRouteNumberUsed,
+                "businessUnit":         this.userData.businessUnit,
+                'planNumber':           this.domain.current.gridData[this.domain.current.recordIndex].planNumber ? this.domain.current.gridData[this.domain.current.recordIndex].planNumber : null,
+                'planRevision':         this.domain.current.gridData[this.domain.current.recordIndex].planRevision ? this.domain.current.gridData[this.domain.current.recordIndex].planRevision : null,
+                'isFromSFEInstruction': true
             };
 
             this.instructionService.getSFEInstructionData( request )
@@ -118,9 +119,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         }
                         this.domain.setSfeInstructionData( data );
                         this.setSpecificInstructions();
-                        this.setInstructionHeader();
                     }
                 } );
+            this.setInstructionHeader();
         }
     }
 
@@ -129,6 +130,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.memoText = "";
         //$("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
+        // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;
 
@@ -143,7 +145,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if (this.instructionData.instructionConcatenated.visableAttatchment.length == 0) {
-                    $("#instructionsMemo").css("height", 735);
+                    // $("#instructionsMemo").css("height", 735);
+                    $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
                 }
@@ -153,7 +156,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     if (thisInstruction.attatchment) {
                         this.instructionImage.push(thisInstruction.attatchment);
                     } else {
-                        $("#instructionsMemo").css("height", 735);
+                        // $("#instructionsMemo").css("height", 735);
+                        $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
@@ -167,7 +171,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             $("#panelTest").css("height", 820);
             $("#ShopFloorSplitter").css("height", 820);
-            $("#instructionsMemo").css("height", 735);
+            // $("#instructionsMemo").css("height", 735);
+            $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         }
     }
 
@@ -260,6 +265,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             ok = true;
         }
         return ok;
+    }
+
+    getEditorConfigInsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

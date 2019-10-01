@@ -242,7 +242,7 @@
                         </div>
                         <div class="col-md-10">
                                 <!-- closeMtsn -->
-                            <div id="closingMemo" contenteditable="true" ng-model="vm.closingMemoText" ng-change="vm.closingMemoEdit()" class="form-control input-md" style="overflow:auto;height:100px"></div>   
+                            <div id="closingMemoContainer" dx-html-editor="vm.getEditorConfigClose()"></div>
                         </div>
                     </div>
                 </div>
@@ -259,7 +259,7 @@
                         </div>
                         <div class="col-md-10">
                                 <!-- pageFooterMtsn -->
-                            <div id="reportMemo" contenteditable="true" ng-model="vm.reportMemoText" ng-change="vm.reportMemoEdit()" class="form-control input-md" style="overflow:auto;height:200px"></div>   
+                            <div id="reportMemoContainer" dx-html-editor="vm.getEditorConfigReport()"></div>
                         </div>
                     </div>
                 </div>

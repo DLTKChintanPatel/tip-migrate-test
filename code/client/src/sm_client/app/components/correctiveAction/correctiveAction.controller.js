@@ -1,4 +1,4 @@
-// LINT_TAG 778D9576A7AAE5CA6229778E651B1687D0308D6138F8AD9DAAF06D1B6C411AF2
+// LINT_TAG 2AA44F92E36D326D4E605B836C4F91AA7258EE6F192CA2EACE0675947056593
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,9 @@ class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
         super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
         this.timeout = $timeout;
         this.$compile = $compile;
@@ -578,22 +581,22 @@ class CorrectiveActionController extends ComponentController {
         }
         this.documentReversalCaStatus = this.targetCaStatusForPage();
         if ( this.documentReversalCaStatus ) {
-            $('#documentReversalComments').html('');
+            this.documentReversalCommentModel = "";
             this.documentReversalAskComments = this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
     }
     documentReversalClickRestore () {
-        $('#documentReversalComments').html('');
+        this.documentReversalCommentModel = "";
     }
 
     documentReversalClickOk () {
-        let comments = $('#documentReversalComments').html();
+        let comments = this.documentReversalCommentModel;
         if ( this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getCaData().caTypes.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
-                        $('#documentReversalComments').focus();
+                        // $('#documentReversalComments').focus();
                     }, 0);
                 });
                 return;
@@ -1445,7 +1448,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canSaveCaSubscription () {
-        return this.caSubscriptionModified && this.caSubscriptionModifiedRow.loginId && this.caSubscriptionModifiedRow.subscriptionIdent;
+        return this.caSubscriptionModified && this.caSubscriptionModifiedRow.loginId;
     }
 
     canCancelCaSubscription () {
@@ -1626,20 +1629,6 @@ class CorrectiveActionController extends ComponentController {
                 }
             };
             angular.element('#warningMessCa').modal('show');
-        } else if (this.caSubscriptionModified && !this.caSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.caSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredCaSubscriptionData();
-                angular.element('#warningMessCa').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
-                        getGridInstance(this.caSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessCa').modal('show');
         } else {
             if (this.caSubscriptionSaveSuccessAction) {
                 this.caSubscriptionSaveSuccessAction();
@@ -1716,6 +1705,14 @@ class CorrectiveActionController extends ComponentController {
                             }
                         }
                         this.caSubscriptionGridData[i].loginId = rows[0].loginId;
+                        this.caSubscriptionGridData[i].email = rows[0].email;
+                        this.caSubscriptionGridData[i].phone = rows[0].phone;
+                        this.caSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.caSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.caSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.caSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.caSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.caSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }
@@ -2177,6 +2174,19 @@ class CorrectiveActionController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfigDocRev() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

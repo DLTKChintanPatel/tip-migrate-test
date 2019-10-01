@@ -2552,6 +2552,25 @@ class DmParentDocumentController extends dmEvaluationController {
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.agingCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default DmParentDocumentController;

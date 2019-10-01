@@ -7,16 +7,6 @@
                 <div class="col-md-3">
                     <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.OrganizationID" name="none" autocomplete="off">
                 </div> -->
-            <div ng-if="vm.queryData.agentType == 'ItemMaster'">
-                <div class="row margin-btn-rows">
-                    <div class="col-md-3" style="text-align:right; padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}">{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}</label>
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.MasterItemOrganization" name="none" autocomplete="off">
-                    </div>
-                </div>
-            </div>  
             <div ng-if="vm.queryData.agentType == 'Commodity'"> 
                 <div class="row margin-btn-rows">     
                     <div class="col-md-3" style="text-align:right; padding-top:8px">

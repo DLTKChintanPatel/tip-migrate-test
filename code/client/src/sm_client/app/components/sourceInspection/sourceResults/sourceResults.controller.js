@@ -1156,8 +1156,8 @@ class SourceResultsController extends SourceInspectionController {
     changeRow(rowData) {
         $log.info('changeRow');
         //$log.info(angular.toJson(rowData));
-        $('#instructionsMemo').scrollTop(0);
-        $('#resultsMemo').scrollTop(0);
+        // $('#instructionsMemo').scrollTop(0);
+        // $('#resultsMemo').scrollTop(0);
         // $("#gridContainer").dxDataGrid('instance').saveEditData();
         gridSaveEditData(this.sourceResultsGridContainer);
         this.currentRowIsReadOnly = false;
@@ -1261,7 +1261,7 @@ class SourceResultsController extends SourceInspectionController {
                                 htmlMemo = "";
                             }
 
-                            $("#instructionsMemo").html(htmlMemo);
+                            // $("#instructionsMemo").html(htmlMemo);
                         });
                 } else {
                     this.instructions = '';
@@ -2705,6 +2705,71 @@ class SourceResultsController extends SourceInspectionController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.instructions',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.resultsRemarksChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.recordIsViewOnly || vm.currentRowIsReadOnly || vm.suppressCriteria';
+        editorConfig.bindingOptions = {
+            "value":    'vm.resultRemarks',
+            "readOnly": 'vm.recordIsViewOnly || vm.currentRowIsReadOnly || vm.suppressCriteria',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForInspRem() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.inspectorRemarksChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.recordIsViewOnly ';
+        editorConfig.bindingOptions = {
+            "value":    'vm.inspectorRemarks',
+            "readOnly": 'vm.recordIsViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

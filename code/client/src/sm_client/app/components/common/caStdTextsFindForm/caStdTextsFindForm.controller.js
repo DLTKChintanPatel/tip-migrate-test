@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
 
 var parentScope = {};
 var controller = {};
@@ -100,16 +101,16 @@ class CaStdTextsFindFormController {
                 if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                     this.dataService.getMemo(memoRequestDto)
                         .then(data => {
-                            $("#caStdText").html(data.data.memoHtml);
+                            this.caStdTextCommentsModel = data.data.memoHtml;
                         });
                 } else {
-                    $("#caStdText").html("");
+                    this.caStdTextCommentsModel = "";
                 }
                 this.caStdTextAttachmentSettings.attachmentGrp = rowData.attachmentGrp;
                 this.setupAttachBars(this.caStdTextAttachmentSettings);
             } else {
                 this.currentStdTextCode = null;
-                $("#caStdText").html("");
+                this.caStdTextCommentsModel = "";
                 this.caStdTextAttachmentSettings.attachmentGrp = 0;
                 this.setupAttachBars(this.caStdTextAttachmentSettings);
             }
@@ -149,6 +150,19 @@ class CaStdTextsFindFormController {
 
     clearFields() {
         this.caStdTextsListGridData = [];
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caStdTextCommentsModel',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -9,6 +9,7 @@ import { openCustomerFindForm } from '../../../common/customerFindForm/customerF
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
@@ -582,6 +583,8 @@ class GTMasterIdentificationController extends GTMasterController {
                     // super.lockCh(this.domain.gtMaster.toolNum); //TODO
                 }
             }
+            $('#commentText').attr('contenteditable', !this.lookUpUIElementById["commentText"].isReadOnly);
+            $('#catalogText').attr('contenteditable', !this.lookUpUIElementById["catalogText"].isReadOnly);
             if (self.isFromGtMasterUIConfig) {
                 self.uiConfigSetup(); //Only for GtType maintenance
             }
@@ -669,7 +672,7 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-this.setElementState("stockRoom", "F", gtType.locValidate, "F");
+        this.setElementState("stockRoom", "F", gtType.locValidate, "F");
         this.setElementState("toolNum", "F", gtType.calStdValidate, "F");
         this.setElementState("location", "F", gtType.locValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");

@@ -1,4 +1,4 @@
-// LINT_TAG 682AA6D2A95ED1997253950C880CE6CB4989CAC82EA6B335F351698D83E218A9
+// LINT_TAG 90BB4624BD7098EF244B01C2D535C1F7431DAF231A9438A973973F53B475BE7C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -63,7 +63,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.segmentType = "";
         this.segmentName = "";
         this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
     }
 
     performQuery() {

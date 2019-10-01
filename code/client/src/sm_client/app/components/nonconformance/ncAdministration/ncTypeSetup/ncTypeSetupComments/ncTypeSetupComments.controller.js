@@ -69,7 +69,6 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
     }
 
     loadCommentData (ncType) {
-        $('#commentsText').attr('contenteditable',!this.screenIsViewOnly);
         this.commentAttachmentSetting.attachmentGrp = ncType.attachmentGrp;
         if(ncType && ncType.commentsMtsn > 0){
             let memoRequestDto = {
@@ -81,14 +80,14 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#commentsText").html(data.data.memoHtml);
+                        this.commentsForType = data.data.memoHtml;
                     } );
             } else {
-                $("#commentsText").html("");
+                this.commentsForType = "";
             }
         }
         else{
-            $("#commentsText").html("");
+            this.commentsForType = "";
         }
     }
 
@@ -129,6 +128,29 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.screenIsViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsForType',
+            "readOnly": 'vm.screenIsViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
 }

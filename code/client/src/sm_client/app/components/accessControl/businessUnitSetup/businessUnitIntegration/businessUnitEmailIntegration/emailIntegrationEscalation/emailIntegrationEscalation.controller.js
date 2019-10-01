@@ -1,4 +1,4 @@
-// LINT_TAG CAE51B55320184C000917C9209DA2927E2600107DE59A0E5470F76185B6CC24
+// LINT_TAG AF3A71917E0727BF807B3B87077FA6898F6CA8C1D55DABA4568DAA46865C5B94
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -131,7 +131,8 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.agentInfoListEscalation.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)

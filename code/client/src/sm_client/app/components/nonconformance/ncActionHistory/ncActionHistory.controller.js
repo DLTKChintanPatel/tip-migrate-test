@@ -161,6 +161,19 @@ class NcActionHistoryController extends NonconformanceController {
         }
         return doLogout;
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentActionHistoryComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default NcActionHistoryController;

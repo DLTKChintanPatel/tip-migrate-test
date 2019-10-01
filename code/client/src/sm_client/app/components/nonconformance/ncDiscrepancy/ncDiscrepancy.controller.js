@@ -1,4 +1,4 @@
-// LINT_TAG CC9224544CE802965B3BB26C4FC7B9D2B98FB0599BCD1C09847D93DCB00F5939
+// LINT_TAG D46277CF674608B6A5831670B7A048EEE18D20D09937FCB89F01250DF7E047DE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService  );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = nonconformancedomain;
@@ -128,6 +128,10 @@ class ncDiscrepancyController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
         } );
@@ -216,6 +220,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
             }
@@ -226,6 +233,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if ( this.receiving ) {
@@ -247,6 +257,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 if ( this.receiving ) {
                     this.subAssyView.map( function ( i ) {
@@ -266,6 +279,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if ( this.receiving ) {
@@ -364,6 +380,10 @@ class ncDiscrepancyController extends NonconformanceController {
     dataModified () {
         if ( this.ncRecord.ncsn && !this.dataLoading ) {
             this.domain.isNcUpdating = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
     }
 
@@ -881,6 +901,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
+            $('#ncDesc').attr('contenteditable', !this.lookUpUIElementById["ncDesc"].isReadOnly);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
             // however a line qty is ALWAYS required
@@ -905,6 +926,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
+                $('#ncInvestigation').attr('contenteditable', !this.lookUpUIElementById["ncInvestigation"].isReadOnly);
                 this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS') && (this.ncRecord.ncStatus != 'WA') && (this.ncRecord.ncStatus != 'VD')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
@@ -1458,6 +1480,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 let ncLineList = angular.copy(this.ncData.nclines);
                 for (let i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+                    // ncLineList[i].ncDesc = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncDesc);
+                    // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -2233,8 +2257,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.ncData.nclines[lineIndex].ncDesc = data.text;
-                                this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
+                                this.ncData.nclines[lineIndex].ncDesc = data.memoHtml;
+                                this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }
                             deferred.resolve( [] );
                         } );
@@ -2289,8 +2313,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                this.ncData.nclines[lineIndex].ncInvestigation = data.text;
-                                this.domain.setMemoText( memoTextReqDto.mtsn, data.text );
+                                this.ncData.nclines[lineIndex].ncInvestigation = data.memoHtml;
+                                this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }
                             deferred.resolve( [] );
                         } );
@@ -2347,6 +2371,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
+        $('#ncDesc').attr('contenteditable', false);
+        $('#ncInvestigation').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         this.isQtyReadOnly = true;
@@ -2354,7 +2380,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
         if (!canEditThisStatus) {
-        this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly = disabled;
         }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
@@ -2462,13 +2488,27 @@ class ncDiscrepancyController extends NonconformanceController {
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F')) );
                     if (this.$stateParams.autoDisplayPopup75) {
                         this.openPopup75();
-                }
+                    }
                 }
                 this.enableDisableFields();
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
                 }
                 if ( this.isFromNcUIConfig ) {
@@ -2501,36 +2541,38 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveNcType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let ncType = this.ncType.typeCode;
-                let typeRev = this.ncType.typeRev;
-                let generalView = this.getViewWithoutDataSources( this.generalView );
-                let subAssyView = this.getViewWithoutDataSources( this.subAssyView );
-                let standardView = this.getViewWithoutDataSources( this.standardView );
-                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        // this.saveNcType().then( success => {
+        //     if (success) {
+        this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
+        let generalView = this.getViewWithoutDataSources( this.generalView );
+        let subAssyView = this.getViewWithoutDataSources( this.subAssyView );
+        let standardView = this.getViewWithoutDataSources( this.standardView );
+        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
 
-                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     ncType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result =>{
-                    if ( result.message ) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ncType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     allocatedDeallocate () {
@@ -3028,6 +3070,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -3045,6 +3089,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     //}, () => {
@@ -3079,8 +3124,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.isFromPopup75) {
             this.fillPartNumberInPopup75(selectedRow[0]);
         } else {
-        this.ncLineItem.dispPn = selectedRow[0].partNumber;
-    }
+            this.ncLineItem.dispPn = selectedRow[0].partNumber;
+        }
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
@@ -3143,7 +3188,7 @@ class ncDiscrepancyController extends NonconformanceController {
     openPopup75() {
         this.initializePopup75AndLoadData();
         angular.element("#popUp75Modal").modal("show");
-}
+    }
 
     initializePopup75AndLoadData() {
         this.isPopup75ModalReadOnly = false;

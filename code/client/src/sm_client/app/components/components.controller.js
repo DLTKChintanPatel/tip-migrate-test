@@ -1,4 +1,4 @@
-// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
+// LINT_TAG B058725A8D5796BF2FEC2C444861AD8D7CA6D8AD8A1440954DF9391DEE48EF15
 /**
  * Base controller class
  */
@@ -541,7 +541,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -1489,6 +1489,15 @@ class ComponentController {
         return firstLetter + secondLetter;
     }
 
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', recordLockInfoObj.dateLocked);
+
+        return message;
+    }
+
     checkStockRoom(userData) {
         if (!userData) {
             userData = this.dataService.getUser().getUserData();
@@ -1512,5 +1521,56 @@ class ComponentController {
         return keyValuePair;
     }
 }
+
+export function getDefaultHtmlEditorConfig() {
+    let editorConfig = {
+        "height":    500,
+        "valueType": 'html',
+        "toolbar":   {
+            "items": [
+                "undo",
+                "redo",
+                "separator",
+                {
+                    "formatName":   "size",
+                    "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                {
+                    "formatName":   "font",
+                    "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                },
+                "separator",
+                "bold",
+                "italic",
+                // "strike",
+                // "underline",
+                "separator",
+                "alignLeft",
+                "alignCenter",
+                "alignRight",
+                "alignJustify",
+                "separator",
+                {
+                    "formatName":   "header",
+                    "formatValues": [ 1, 2, 3, 4, 5, false ]
+                },
+                "separator",
+                // "orderedList",
+                // "bulletList",
+                "separator",
+                "color",
+                // "background",
+                "separator",
+                // "link",
+                // "image",
+                "separator",
+                "clear",
+                // "codeBlock",
+                // "blockquote"
+            ]
+        }
+    };
+    return editorConfig;
+}
+
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

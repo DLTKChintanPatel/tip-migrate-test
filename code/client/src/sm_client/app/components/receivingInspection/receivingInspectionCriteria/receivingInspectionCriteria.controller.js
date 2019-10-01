@@ -1,4 +1,4 @@
-// LINT_TAG D34C030ED2F52E776029BCCCB7443542927BCD0695D5B010A131F531AA57AF33
+// LINT_TAG 6901F4867CB0298181F016DA2338B4FFC34C9E96AF89FDAF2E1EBA2BD012D9AD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -429,8 +429,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadInspectionData() {
         this.zoom = 1;
-        $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-        $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+        // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+        // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
         this.getAttachmentImage(this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.attachmentGrpViewable : 0);
         // this.getAttachmentImage(6);
@@ -730,6 +730,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (e.data.measurementType === 'A') {
                     e.cancel = true;
                 }
+                if (e.data.measurementType === 'V' && e.data.toleranceType === 'C') {
+                    e.cancel = true;
+                }
             } else if (e.column.dataField === 'attribute') {
                 if (e.data.measurementType === 'V') {
                     e.cancel = true;
@@ -916,11 +919,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.validationData.overrideAttachmentGrp = attachmentGrp;
                 this.validationData.whoApprovedOverride =  whoApproved;
             }
-            $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-            $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+            // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+            // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         } else {
-            $('#resultRemarks').attr('contenteditable', false);
-            $('#instructions').attr('contenteditable', false);
+            // $('#resultRemarks').attr('contenteditable', false);
+            // $('#instructions').attr('contenteditable', false);
         }
         this.getAttachmentSettings();
     }
@@ -2776,6 +2779,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
             if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
+                this.calculatePassFailQty(rows[0]);
             }
             angular.element('#riCustomModal').modal('hide');
         }
@@ -3098,6 +3102,62 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } else {
             this.domain.setFlagChange(true);
         }
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedInstructionsMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getInsTextEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.instructionsText',
+            "readOnly": '!vm.getInsTextEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getResultRemarksEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.resultText',
+            "readOnly": '!vm.getResultRemarksEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getResultRemarksEditingState() {
+        return (this.getInspStatus() != 'C') && !this.fieldReadOnly;
+    }
+
+    getInsTextEditingState() {
+        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
     }
 }
 

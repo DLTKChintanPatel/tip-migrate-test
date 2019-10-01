@@ -1,4 +1,4 @@
-// LINT_TAG 14060D37958C7FF437556A40A07716ACDE1AD9F2D5121BA437F0F289CD3579E6
+// LINT_TAG 992617E4A6BF224F845125A9270ED6CC9BF6D68F6CA28ECA012F995A01DF099A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -156,7 +156,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
         // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
+        // this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
 
         this.tcLowerAuditList = [];
         this.defaultUiFields();
@@ -174,6 +174,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.applyMenuItemAccess();
             this.getSnSetUp();
             this.getSnPwadmin();
+            this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
             //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
             this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
@@ -202,7 +203,7 @@ class TcDetailController extends TraceableConfigurationController {
     initAuditAttachmentBars () {
         this.upperLevelAuditTextArea = {
             "id":            "upperLevelAuditTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    true,
             "dataSource":    this,
             "bindValue":     "upperLevelAuditComments",
             "ngChangeEvent": "updateUpperLevelAuditCommentsText"
@@ -210,7 +211,7 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.lowerLevelAuditTextArea = {
             "id":            "lowerLevelAuditTextArea",
-            "isReadOnly":    false,
+            "isReadOnly":    true,
             "dataSource":    this,
             "bindValue":     "lowerLevelAuditComments",
             "ngChangeEvent": "updateLowerLevelAuditCommentsText"
@@ -2414,6 +2415,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
+        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow); 
     }
 
     openCreateIndependentTcModal() {
@@ -3078,6 +3080,113 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcLowerLevelList[index].inventoryItemNumber = decodedData['INV'];
             this.tcLowerLevelList[index].shelfLifeExpiration = decodedData['EXPIR'];
         }
+    }
+
+    getEditorConfigForUpperComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateUpperLevelCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isUpperCommentReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.upperLevelComments',
+            "readOnly": 'vm.isUpperCommentReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isUpperCommentReadOnly() {
+        return this.configurationComplete || this.lockUlConfigCmnt(this.configurationComplete) || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+    }
+
+    getEditorConfigForLowerComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateLowerLevelCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isLowerCommentReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.lowerLevelComments',
+            "readOnly": 'vm.isLowerCommentReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isLowerCommentReadOnly() {
+        return this.configurationComplete || !this.allowChangeNontraceFields() || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+    }
+
+    getEditorConfigForUpperComm1() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.upperLevelAuditComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForLowerComm1() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.lowerLevelAuditComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForNewUpperCom() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.newTcRecord.upperLevelComments',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

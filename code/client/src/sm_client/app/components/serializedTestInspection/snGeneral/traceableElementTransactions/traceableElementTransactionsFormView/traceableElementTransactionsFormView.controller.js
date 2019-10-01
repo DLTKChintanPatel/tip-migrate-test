@@ -170,7 +170,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     loadCommentsData() {
         if (this.record) {
-            $('#snComments').attr('contenteditable', !this.isSfeReadOnly && !this.isTraceElemTransactionsViewOnly());
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -183,18 +182,16 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            $("#snComments").html(this.snComments);
                             this.record.commentText = this.snComments;
                         } else {
-                            $("#snComments").html("");
+                            this.snComments = "";
                         }
                     });
             } else {
-                $("#snComments").html("");
+                this.snComments = "";
             }
         } else {
-            $("#snComments").html("");
-            $('#snComments').attr('contenteditable', false);
+            this.snComments = "";
         }
     }
 
@@ -204,7 +201,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     commentChanged() {
-        this.record.commentText = $("#snComments").html();
+        this.record.commentText = this.snComments;
         this.record.isCommentRevised = "T";
         this.dataModified();
     }
@@ -234,9 +231,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         if (specInsData) {
             this.snSpecInstAttachSettings.attachmentGrpList = specInsData.attachmentGrpList;
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
-            $('#snSpecInst').attr('contenteditable', false);
             this.snSpecInstText = specInsData.snSpecTextHtml;
-            $("#snSpecInst").html(this.snSpecInstText);
         }
     }
 
@@ -253,7 +248,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 } else {
                     angular.element("#traceElementTransAuditModal").modal("show");
                     this.commentsHistAttachSettings.attachmentGrp = 0;
-                    $("#snCommentsHist").html("");
+                    this.snCommentsHist = "";
                     this.traceElementTransHistoryListGridConfig = this.getHistoryListGridConfig();
                     this.historyList = data.snTransHistAuditList || [];
                     getGridInstance(this.historyListGridContainer).refresh();
@@ -306,7 +301,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.commentsHistAttachSettings.attachmentGrp = 0;
         if (this.selectedHistRec) {
             this.commentsHistAttachSettings.attachmentGrp = this.selectedHistRec.attachmentGrp;
-            $('#snCommentsHist').attr('contenteditable', false);
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
@@ -319,17 +313,15 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snCommentsHist = data.memoHtml;
-                            $("#snCommentsHist").html(this.snCommentsHist);
                         } else {
-                            $("#snCommentsHist").html("");
+                            this.snCommentsHist = "";
                         }
                     });
             } else {
-                $("#snCommentsHist").html("");
+                this.snCommentsHist = "";
             }
         } else {
-            $("#snCommentsHist").html("");
-            $('#snCommentsHist').attr('contenteditable', false);
+            this.snCommentsHist = "";
         }
     }
 
@@ -526,6 +518,59 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfigSnComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isCommentsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snComments',
+            "readOnly": 'vm.isCommentsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isCommentsReadOnly() {
+        return this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
+    }
+
+    getEditorConfigSpecIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snSpecInstText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigCommHist() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snCommentsHist',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

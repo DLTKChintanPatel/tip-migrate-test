@@ -1,4 +1,4 @@
-// LINT_TAG A767D64F2E7A859F54F464A0DDB44D8520B557282B64250FE9951E77B8BF2D9A
+// LINT_TAG 18C71E40487D47E9E877200205B682C9DFC1671D40578E8B1C25254618CE1B25
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -164,20 +164,30 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     removeQuery(query) {
-        let params = {
-            "businessUnit":  query.businessUnit,
-            "profileName":   query.profileName,
-            "deleteProfile": true
-        };
-        this.dataService.deleteInterFaceProfile(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#interfaceProfileWarningModal").modal("show");
-            } else {
-                angular.element("#interfaceProfileModal").modal("hide");
-                this.getInterfaceProfile();
+        let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
+        message = message.replace('%1%', query.profileName);
+        this.showDeleteWarningMessage(message).then( confirm => {
+            if (confirm == 'Yes') {
+                let params = {
+                    "businessUnit":  query.businessUnit,
+                    "profileName":   query.profileName,
+                    "deleteProfile": true
+                };
+                this.dataService.deleteInterFaceProfile(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#interfaceProfileWarningModal").modal("show");
+                    } else {
+                        angular.element("#interfaceProfileModal").modal("hide");
+                        this.getInterfaceProfile();
+                    }
+                });
             }
         });
+    }
+
+    showDeleteWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
     }
 
     editProfile(query) {

@@ -248,6 +248,20 @@ class dmActionHistoryController extends dmProcessController {
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentActionHistoryComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default dmActionHistoryController;

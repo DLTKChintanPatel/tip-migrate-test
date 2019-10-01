@@ -452,6 +452,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.setScreenViewOnly();
         }
         this.applyMenuItemAccess();
+        $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
     }
 
     updateViews() {

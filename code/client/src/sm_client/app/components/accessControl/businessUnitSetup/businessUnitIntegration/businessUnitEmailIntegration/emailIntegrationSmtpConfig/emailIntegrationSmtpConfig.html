@@ -6,35 +6,51 @@
             </div>
             <div class="col-md-2 col-sm-2">
                 <span>
-                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer">
+                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer" ng-change = "vm.valueChanged()">
                         <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
                     </select>
                 </span>
             </div>
             <div class="col-md-4 col-sm-4"></div>
             <div class="col-md-2 col-sm-2">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
+                    ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                     {{vm.vari[0].CANCEL}}
                 </button>
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}"
+                    ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                     {{vm.vari[0].SAVE}}
                 </button>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-2" style="text-align:right; padding-top:8px">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                <label class="wrap-lablel"
+                    ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
             </div>
             <div class="col-md-3 has-feedback">
                 <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.AdminLoginId" name="none"
-                    autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
-                    ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
-                    class="form-control-feedback">
+                    ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off"><span
+                    ng-hide="vm.screenIsViewOnly" ng-click="vm.lookupAssignedTo()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
         </div>
+        <!-- <div class="row margin-btn-rows">
+
+            <div class="col-sm-2 col-md-2" style="text-align:right; padding-top:8px">
+                <label class="wrap-lablel" style="width:170px;"
+                    ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
+            </div>
+            <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                <div dx-number-box="{min:1, max:999, bindingOptions: { disabled: 'vm.screenIsViewOnly'} }"
+                    ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
+            </div>
+            <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
+                <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+            </div>
+        </div> -->
         <div class="row margin-btn-rows">
             <div class="col-md-2">
                 <label
@@ -42,7 +58,8 @@
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+                    ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" ng-change="vm.valueChanged()" name="none"
+                    autocomplete="off">
             </div>
         </div>
         <br>
@@ -57,7 +74,8 @@
                             <label style="float:right">{{vm.vari[0].SMTP_SERVER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPServer" ng-change="vm.valueChanged()"/>
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPServer" ng-change="vm.valueChanged()" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -65,20 +83,23 @@
                             <label style="float:right">{{vm.vari[0].SMTP_PRT}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPPort" ng-change="vm.valueChanged()"/>
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPPort" ng-change="vm.valueChanged()" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3"></div>
                         <div class="col-md-3 col-sm-3">
                             <label>{{vm.vari[0].USE_TLS}}</label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPUseTLS"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()">
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPUseTLS" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.valueChanged()">
                         </div>
                         <div class="col-md-4 col-sm-4">
                             <label>{{vm.vari[0].USE_SMTP_AUTHENTICATION}}</label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPUserAuth"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()">
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPUserAuth" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-change="vm.valueChanged()">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -86,7 +107,8 @@
                             <label style="float:right">{{vm.vari[0].USERNAME}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPUserName" ng-change="vm.valueChanged()"/>
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
+                                ng-model="vm.TEmailOptions.SMTPUserName" ng-change="vm.valueChanged()" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -95,7 +117,7 @@
                         </div>
                         <div class="col-md-5 col-sm-6">
                             <input type="password" class="form-control" ng-model="vm.TEmailOptions.SMTPPwd"
-                                ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"/>
+                                ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" />
                         </div>
                     </div>
                 </fieldset>

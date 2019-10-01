@@ -5,8 +5,9 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-                        <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
-                            class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea>
+                        <!-- <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
+                            class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
+                        <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -171,7 +172,8 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
-                                    <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea>
+                                    <!-- <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea> -->
+                                    <div id="scopeMemoTextContainer" dx-html-editor="vm.getEditorConfigForScopeFai()"></div>
                                 </div>
                             </div>
                             <div class="row">

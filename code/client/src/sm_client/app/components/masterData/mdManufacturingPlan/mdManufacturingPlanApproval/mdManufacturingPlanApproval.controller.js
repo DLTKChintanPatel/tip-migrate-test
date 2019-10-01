@@ -1,10 +1,11 @@
-// LINT_TAG 6470C55E226FA4B6BC05ADEE294EADBB527720E6C0D99D758C5652DD33E2F2D1
+// LINT_TAG 7D67A56CD67602570683B0976B9A52B900BED88D9155857A7D880890B0300BFD
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
+    gridClearFilter,
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick
@@ -22,12 +23,18 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
         this.gaApprovalsgridCanEdit = false;
+        this.isAllApproved = false;
+        this.isAllNotPlanItemSelected = false;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
         });
 
-        this.getMdSetup();
+        if (this.objectIsEmpty(this.domain.mdSetup)) {
+            this.getMdSetup();
+        } else {
+            this.mdSetup = this.domain.mdSetup;
+        }
         this.activate();
     }
 
@@ -74,6 +81,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
             this.viewOnly = this.domain.isScreenReadOnly;
             this.dateCompleted = angular.copy(this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
+            this.whoModified = this.parentObject.whoModified;
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
                 "moduleType":          'G',
@@ -138,8 +146,22 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
-                        this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        this.gaApprovalsGridData = [];
+                        if (this.authorizedOnly === true) {
+                            for (let i = 0; i < data.gplanApprList.length; i++) {
+                                if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
+                                    this.gaApprovalsGridData.push(data.gplanApprList[i]);
+                                }
+                            }
+                        } else {
+                            this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        }
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
+                        if (dataGrid.getCombinedFilter()) {
+                            gridClearFilter(this.gaApprovalsGridContainer);
+                        }
+                        this.isAllApproved = this.doOtherApprovalsHasStatus();
                     }
                 });
         }
@@ -162,13 +184,22 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.selectedRowDataList = e.selectedRowsData;
-            let deselectRows = [];
+
             this.selectedRowDataList.forEach(row => {
-                if (row.planItem != this.planItem || row.planApprovalStatus) {
-                    deselectRows.push(row);
+                if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                    this.isAllNotPlanItemSelected = true;
+                } else {
+                    this.isAllNotPlanItemSelected = false;
                 }
             });
-            e.component.deselectRows(deselectRows);
+
+            // let deselectRows = [];
+            // this.selectedRowDataList.forEach(row => {
+            //     if (row.planItem != this.planItem || row.planApprovalStatus) {
+            //         deselectRows.push(row);
+            //     }
+            // });
+            // e.component.deselectRows(deselectRows);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -219,6 +250,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
                         if (data.message) {
                             this.showWarningMessage(data.message);
+                            if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
+                                this.refreshParentData();
+                            }
                         } else {
                             this.refreshParentData();
                         }
@@ -501,6 +535,42 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     self.loadGAApprovalsGrid();
                 }
             });
+    }
+
+    isReadyForApprovalDisabled() {
+        if ( this.mdSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+            return true;
+        } else {
+            this.dateCompleted = '';
+            this.whoModified = '';
+            return false;
+        }
+    }
+
+    getEditorConfigIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigModal() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoTextModal',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

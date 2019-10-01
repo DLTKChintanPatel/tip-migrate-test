@@ -1,4 +1,4 @@
-// LINT_TAG D5556691A966F9EAE54F205FFD7EEE902D485C227C926BEE2E13C552DB709F45
+// LINT_TAG 7E7E9DDF79E148CAC2EE5EB0C87AE5DB4929BBAAC0AD6BA6E5087F1EAACC9566
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -120,6 +120,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }, 0);
 
         this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+        this.formMode = this.enums.FROM_MODE_BROWSE;
     }
 
     setFormEditMode() {
@@ -277,7 +278,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         };
 
         gridConfig.onRowInserting = (e) => {
-            e.cancel = self.saveAprovalRecord(e.data);
+            e.cancel = self.saveAprovalRecord(e.data)
+                .done(() => {
+                    this.formMode = this.enums.FROM_MODE_BROWSE;
+                });
         };
 
         // gridConfig.onRowUpdating = (e) => {
@@ -475,7 +479,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (that.formMode == that.enums.FROM_MODE_EDIT) {
                 that.saveAprovalRecord()
                     .done(() => {
-
+                        this.formMode = that.enums.FROM_MODE_BROWSE;
                     })
                     .fail(() => {
                         datagrid.editRow(this.currentRecordIndex);
@@ -492,6 +496,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     this.focusGridApprovalGroupField();
+                    this.formMode = this.enums.FROM_MODE_BROWSE;
                 });
             return d.promise();
         }
@@ -532,6 +537,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
             });

@@ -73,7 +73,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarks" ng-change="vm.remarkChanged()" ng-model="vm.remarkText" class="form-control" style="height:150px" contenteditable="true"></div>
+            <div id="inspRemarksContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
         </div>
     </div>

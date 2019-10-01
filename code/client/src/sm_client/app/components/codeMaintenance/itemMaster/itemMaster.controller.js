@@ -1,4 +1,4 @@
-// LINT_TAG B22BE22E753E1022C1AC3D40B97C2EAB995D750AF6D60EA8EAE5F03AE16E852B
+// LINT_TAG 3C7AF9C65DECD4C732D1FD99F5162F4ACC7B2B5E5D96C12C26EBDAFA5FC3C72D
 
 'use strict';
 import $log from 'hlog';
@@ -213,29 +213,15 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
+            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F';
+            this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
+            this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
+
             let params = {
-                "gItemMaster":    this.domain.modifiedItemMasterRecord,
-                "isCreating":     ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":     this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-                "isActivate":     false,
-                "gItemMasterExt": {
-                    "shelfLifeWarningDays":       this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
-                    "shelfLifeDaysWip":           this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
-                    "temperatureControlledItem":  this.domain.modifiedItemMasterRecord.temperatureControlledItem,
-                    "roomLifeMinutes":            this.domain.modifiedItemMasterRecord.roomLifeMinutes,
-                    "roomLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    "minimumWarmupMinutes":       this.domain.modifiedItemMasterRecord.minimumWarmupMinutes,
-                    "requalificationLimit":       this.domain.modifiedItemMasterRecord.requalificationLimit,
-                    "cureType":                   this.domain.modifiedItemMasterRecord.cureType,
-                    "manufacturingPlanRequired":  this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
-                    "planningApprovalType":       this.domain.headerData.planningApprovalType,
-                    "traceByInventoryItemNumber": this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
-                    "coolerLifeMinutes":          this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
-                    "coolerLifeWarningMinutes":   this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
-                    "tcmOverConsumptionVld":      this.domain.modifiedItemMasterRecord.tcmOverConsumptionVld,
-                    "sendBuyerMatOverConsNotif":  this.domain.modifiedItemMasterRecord.sendBuyerMatOverConsNotif
-                }
-                // "userAcceptedWarnings": this.domain.userAcceptedWarnings
+                "gItemMaster": this.domain.modifiedItemMasterRecord,
+                "isCreating":  ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":  false,
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
                 $log.info( "createOrUpdateItemMaster result: ", data );
@@ -357,7 +343,6 @@ class ItemMasterController extends ComponentController {
 
     memoTextChanged() {
         this.currentHoldRecord.isTextRevised = "T";
-        this.currentHoldRecord.memoText =  $('#reasonForHoldCurrentRecord').html();
         this.dataChanged();
     }
 
@@ -376,7 +361,7 @@ class ItemMasterController extends ComponentController {
                 this.scope.$parent.$parent.vm.disableItemControlFields = false;
                 this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.scope.$parent.$parent.vm.disableItemControlFields);
+            this.itemmasterdomain.disableItemControlFields = this.scope.$parent.$parent.vm.disableItemControlFields;
             this.scope.$parent.$parent.vm.isDataModified = false;
 
             this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
@@ -419,7 +404,7 @@ class ItemMasterController extends ComponentController {
             if (this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F") {
                 this.disableItemControlFields = true;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.disableItemControlFields);
+            this.domain.disableItemControlFields = this.disableItemControlFields;
             this.isDataModified = true;
             angular.element("#itemMasterControlHoldModal").modal("show");
             this.loadMemoText(this.currentHoldRecord);
@@ -479,13 +464,13 @@ class ItemMasterController extends ComponentController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#reasonForHoldCurrentRecord").html(data.data.memoHtml);
+                        this.reasonForHoldCurrentRecord = data.data.memoHtml;
                     } );
             } else {
-                $("#reasonForHoldCurrentRecord").html("");
+                this.reasonForHoldCurrentRecord = "";
             }
         } else {
-            $("#reasonForHoldCurrentRecord").html("");
+            this.reasonForHoldCurrentRecord = "";
         }
     }
 
@@ -1090,6 +1075,28 @@ class ItemMasterController extends ComponentController {
 
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoTextChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.disableItemControlFields';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reasonForHoldCurrentRecord',
+            "readOnly": 'vm.domain.disableItemControlFields',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

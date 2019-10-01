@@ -39,8 +39,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
-                    <div id="instructions" contenteditable="true" class="form-control input-md" ng-model="vm.domain.currentSelectedRICriteria.instructionsText" 
-                        style="overflow:auto;height:83px" ng-change="vm.changedInstructionsMemotext()"></div>
+                    <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                 </div>
             </div>
             <div class="row">
@@ -53,8 +52,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].RESULT }}</label>
-                    <div id="resultRemarks" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()"
-                        ng-model="vm.domain.currentSelectedRICriteria.resultText" style="overflow:auto;height:83px"></div>
+                    <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                 </div>
             </div>
             <div class="row">

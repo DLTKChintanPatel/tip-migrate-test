@@ -121,6 +121,11 @@ class AuditIdentificationController extends AuditProcessController {
             self.reassignAmPrompt();
         });
 
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.saveConfiguration();
+        });
+
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
             self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
             self.domain.setAuditIdentificationParams(self.amTypeDomain.currentSelectedRecord);
@@ -241,6 +246,7 @@ class AuditIdentificationController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 // console.log('After: ' + logEntry);
+                this.updateAmType(this);
             },
             "receive": () => {
                 this.receiving = true;
@@ -257,6 +263,7 @@ class AuditIdentificationController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+                this.updateAmType(this);
             }
         };
         this.sortableOptionsStandardView = {
@@ -267,6 +274,7 @@ class AuditIdentificationController extends AuditProcessController {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
+                this.updateAmType(this);
             }
         };
         //Disable drag and drop when user not webAdmin
@@ -448,14 +456,15 @@ class AuditIdentificationController extends AuditProcessController {
 
     saveConfiguration() {
         //Get auditType eigther from audit record or domain
-        this.updateSaveAmType().then(success =>{
-            if (success) {
-                let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
-                let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
+        // this.updateSaveAmType().then(success =>{
+        //     if (success) {
+        //         let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
+        //         let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
                 this.updateRecordsToElementsRelation();
-                this.saveUILayout(auditType, auditTypeRev);
-            }
-        });
+                let auditType = this.domain.getAmType();
+                this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
+        //     }
+        // });
     }
 
     setFieldReadOnlyStatus() {
@@ -668,7 +677,8 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "isSummaryElement":        true
             },
             {
                 "id":                      2,
@@ -1239,6 +1249,7 @@ class AuditIdentificationController extends AuditProcessController {
     setScreenViewOnly() {
         this.domain.isAuditReadOnly = true;
         this.standardAuditObjectiveAttachSettings.isViewOnly = true;
+        $("#2").attr('contenteditable', false);
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
             combinedArrayOfAllSection.push(this.criticalView);
@@ -1252,6 +1263,8 @@ class AuditIdentificationController extends AuditProcessController {
     enableDisableFields() {
         $log.info("enableDisableFields");
         if (this.amTypeData) {
+            $("#2").attr('contenteditable', !this.lookUpUIElementById["2"].isReadOnly);
+
             if (this.amTypeData.locationValidate == "D") {
                 this.lookUpUIElementById["10"].isVisible = false;
             } else {

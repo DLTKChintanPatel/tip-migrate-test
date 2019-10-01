@@ -57,7 +57,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
-            <div id="checkOutTransferComments" class="form-control" contenteditable="false" ng-model="vm.domain.outToTransferInfo.commentsText" style="height:300px"></div>
+            <div id="checkOutTransferCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
         </fieldset>
     </div>
     <div class="row margin-btn-rows">

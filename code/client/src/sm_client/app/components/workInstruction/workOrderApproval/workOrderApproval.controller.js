@@ -1,4 +1,4 @@
-// LINT_TAG CEC24D5165FBEFBB832BEEF02FA148BFEB8B189D210D3799AB4B6C2C5ED193A0
+// LINT_TAG 83FC92C9241EE574613BC1225848EDF7BB1DE1CF16D98FF38F64D21DD1215046
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
@@ -8,14 +8,15 @@ class WorkOrderApprovalController extends WorkInstructionController {
         const self = this;
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
+        this.$scope = $scope;
 
         if (!this.vari) {
             this.initLanguage($timeout);
         }
 
         this.gridIsViewOnly = true;
-        
-        if(this.domain.accessType == 'E') {
+
+        if (this.domain.accessType == 'E') {
             this.gridIsViewOnly = false;
         }
 
@@ -32,12 +33,31 @@ class WorkOrderApprovalController extends WorkInstructionController {
                 self.springlogout();
             }
         });
-
     }
 
     refreshWorkOrder(updatedWorkOrder) {
-        this.domain.workInstructions.selectedWo = updatedWorkOrder;
-        this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = updatedWorkOrder;
+        if (updatedWorkOrder) {
+            this.domain.workInstructions.selectedWo = updatedWorkOrder;
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = updatedWorkOrder;
+            this.setHeader();
+            this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+        } else {
+            var params = {
+                "businessUnit": this.userData.businessUnit,
+                "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+            };
+
+            this.dataService.getWOQueryResult( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = this.getVariMessage( data.data.message );
+                    angular.element( '#generalWorkInstructionQueryWarningModal' ).modal( 'show' );
+                } else {
+                    if (data.data.workOrderQueryResult && data.data.workOrderQueryResult.length > 0) {
+                        this.refreshWorkOrder(data.data.workOrderQueryResult[0]);
+                    }
+                }
+            } );
+        }
     }
 }
 

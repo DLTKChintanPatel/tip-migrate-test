@@ -1,6 +1,6 @@
 // LINT_TAG FDF2DC0995A0492894ECBF9DBF6D84A4B1126199F4D96015B574EFAD02D95D20
 'use strict';
-import DmHeaderPageController from '../dmHeaderPage.controller'
+import DmHeaderPageController from '../dmHeaderPage.controller';
 import $log from 'hlog';
 
 class DmHeaderPageBodyController extends DmHeaderPageController {
@@ -13,10 +13,6 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
         this.dmHeaderPageBodyService = dmHeaderPageBodyService;
 
         this.pageFooterLoading = false;
-        let pageFooterEditable = document.getElementById('pageFooterMemo');
-        pageFooterEditable.addEventListener('input', () => {
-            this.updateDmHeaderPageFooterText();
-        });
         this.loadDmHeaderPageFooter();
 
         this.scope.$on('DM_HEADER_PAGE_RECORD_CHANGED', (event, arg) => {
@@ -24,23 +20,12 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
         });
     }
 
-    updateDmHeaderPageFooterText() {
-        if (!this.pageFooterLoading && $('#pageFooterMemo').html() != this.domain.currentSelectedRecord.pageFooterText) {
-            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-            this.domain.currentSelectedRecord.pageFooterText = $('#pageFooterMemo').html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
-        }
-    }
-
     loadDmHeaderPageFooter() {
-        $('#pageFooterMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageFooterTextUpdated) {
             let dmHeaderPageHeaderRequestDto = {
-                'moduleType': 'DM',
-                'rStatus': 'A',
-                'mtsn': this.domain.currentSelectedRecord.pageFooterMtsn,
+                'moduleType':   'DM',
+                'rStatus':      'A',
+                'mtsn':         this.domain.currentSelectedRecord.pageFooterMtsn,
                 'businessUnit': this.domain.currentSelectedRecord.businessUnit
             };
             if (dmHeaderPageHeaderRequestDto.mtsn != null && dmHeaderPageHeaderRequestDto.mtsn != 0) {
@@ -52,7 +37,6 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
                         this.pageFooterLoading = true;
                         this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
                         this.domain.currentSelectedRecord.pageFooterText = data.memoHtml;
-                        $('#pageFooterMemo').html(data.memoHtml);
                         setTimeout(() => {
                             this.pageFooterLoading = false;
                         }, 300);
@@ -61,7 +45,6 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
             } else {
                 this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
                 this.domain.currentSelectedRecord.pageFooterText = '';
-                $('#pageFooterMemo').html('');
             }
         }
     }
@@ -83,6 +66,30 @@ class DmHeaderPageBodyController extends DmHeaderPageController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.pageFooterTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.pageFooterText',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

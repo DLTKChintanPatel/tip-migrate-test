@@ -1,4 +1,4 @@
-// LINT_TAG D462598A43A773DB65182390DD819D0CEDE63BC1D9D3B2F8C4C4F956D95C4076
+// LINT_TAG 8FE1CABF031E52CADD7E76A3446ACF832B0C50F2D1617C3923C9CC06CF15848E
 'use strict';
 import $log from 'hlog';
 
@@ -847,19 +847,29 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": "center",
-                "dataField": 'workOrder',
+                "dataField": 'project',
                 "caption":   lang.PROJECT
             },
             {
                 "alignment": "center",
-                "dataField": 'workOrder',
+                "dataField": 'task',
                 "caption":   lang.TASK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'lotNumber',
+                "caption":   lang.LOT_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
                 "dataType":  'date',
                 "caption":   lang.EXPIRATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialnum',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
                 "alignment": "center",

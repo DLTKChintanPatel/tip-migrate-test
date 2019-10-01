@@ -1,3 +1,15 @@
+<div class="page-bar" ng-if="vm.urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="{{vm.urlNavigateToQuery}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+        </li>
+    </ul>
+</div>
+
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
@@ -9,6 +21,7 @@
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
+            <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
         </div>
         <div class="col-md-5 col-sm-5">
             <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
@@ -50,7 +63,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].PART_REVISION}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'">
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'" capitalize="true">
             </div>
             <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
                 <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
@@ -73,8 +86,8 @@
             </div>
             <div class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].ROUTE_CODE}}</label>
-                <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="specificInstructionRouteCodeTextField" autocomplete="off">
-                <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off">
+                <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].WORK_ORDER}}</label>

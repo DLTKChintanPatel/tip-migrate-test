@@ -1,4 +1,4 @@
-// LINT_TAG 2ACD1DEAA266E624315E150AEBBE15CB0FD1BFA98B146AF5E92EBC0171821FED
+// LINT_TAG BD9A2836D83972ADA7071B333A4036D1C2B19E59603AEDA4CA444DC07B947252
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -244,7 +244,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.createNewDisable = false;
             this.ipcommoncriteriadomain.deleteDisable = false;
         }
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -406,6 +405,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     deleteRequiredTool() {
         this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        if (this.critRecord.minimumNumberToolsRequired > 0) {
+            this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
+        }
+        this.dataChanged();
     }
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
@@ -424,6 +427,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
         }
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {
@@ -738,17 +742,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        //$( "#instructionsMemo" ).html( this.instructionMemoText );
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        //$( "#instructionsMemo" ).html( "" );
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            //$( "#instructionsMemo" ).html( "" );
             this.critRecord.instText = "";
             deferred.resolve();
         }
@@ -922,6 +923,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        this.requiredToolsList = [];
         //$( "#instructionsMemo" ).html( "" );
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
@@ -1594,6 +1596,29 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.domain.customDataEdited = true;
             this.isDataModified = true;
         });
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

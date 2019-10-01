@@ -14,7 +14,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -138,14 +138,6 @@
                 </div>
                 <div class="col-md-7">
                     <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"/>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
-                </div>
-                <div class="col-md-7">
-                    <input ng-disabled="vm.screenIsViewOnly" type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevisedDate" ng-change="vm.valueChanged()">
                 </div>
             </div>
         </div>

@@ -102,6 +102,7 @@ class AmTypeController extends ComponentController {
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
                         this.domain.currentSelectedRecord = data.amType;
                     }
+                    this.Scope.$broadcast('SAVE_CONFIGURATION');
                     this.domain.clearFlags();
                 }
             });

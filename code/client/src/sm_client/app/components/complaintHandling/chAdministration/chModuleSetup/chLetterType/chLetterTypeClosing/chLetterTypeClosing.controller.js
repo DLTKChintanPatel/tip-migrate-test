@@ -29,6 +29,29 @@ class ChLetterTypeClosingController extends ChLetterTypeController {
         this.domain.loadClosingMemo = false;
         this.loadMemoText(this.domain.modifiedRecord.closingMtsn, 'modifiedClosingText', 'originalClosingText', this.domain.modifiedRecord.chLetterType);
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isFieldReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.modifiedClosingText',
+            "readOnly": 'vm.isFieldReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default ChLetterTypeClosingController;

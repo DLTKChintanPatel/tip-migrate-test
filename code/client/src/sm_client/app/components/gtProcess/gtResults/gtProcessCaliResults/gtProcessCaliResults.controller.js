@@ -222,13 +222,11 @@ class GtProcessCaliResultsController extends GtResultController {
 
     loadResultRemarks() {
         let self = this;
-        $("#inspRemarks").attr('contenteditable', !this.screenIsReadOnly());
         this.currentCalibRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentCalibRec.remarkText = data;
                 self.orignalCalibRec.remarkText = data;
-                $("#inspRemarks").html(data);
             });
         }).catch(err => {
             // self.showWarningMessages(err);
@@ -1290,8 +1288,6 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     remarkChanged() {
-        //this.currentCalibRec.remarkText = $("inspRemarks").html();
-        this.currentCalibRec.remarkText = this.remarkText;
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1443,6 +1439,30 @@ class GtProcessCaliResultsController extends GtResultController {
         params.gtsn = this.domain.gtSelectRow.gtsn;
         params.businessUnit = this.userData.businessUnit;
         return params;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.remarkChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentCalibRec.remarkText',
+            "readOnly": 'vm.screenIsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F3B42A980F6A11F77CFC455E8CF41A6EA53A6228AF41DCD61628177BE1535350
+// LINT_TAG 74EA46FD60830873FF198A1F4D5BBD08D2B05EA9712CB05282A745979B41F512
 'use strict';
 import $log from 'hlog';
 
@@ -36,21 +36,25 @@ class caDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
+                "dataType":  'string',
                 "caption":   lang.CA_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
+                "dataType":  'string',
                 "caption":   lang.CA_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeStyle',
+                "dataType":  'string',
                 "caption":   lang.TYPE_STYLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'caTypeClass',
+                "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
@@ -72,11 +76,13 @@ class caDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'messagenum',
+                "dataType":  'string',
                 "caption":   lang.STANDARD_TEXT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
+                "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
             }
         ];

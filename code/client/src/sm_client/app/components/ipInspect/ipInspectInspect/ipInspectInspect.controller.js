@@ -1,4 +1,4 @@
-// LINT_TAG 9865206AFF051AB353B50E37F8F81F2FA0F7CCF14568DBBD80B95217E6616B00
+// LINT_TAG 6D1CCDE7755D708009E8DE3809F2D5106C7E11774DC52A6DA4C6AF5777F6402E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -140,7 +140,7 @@ class IpInspectInspectController extends IpInspectController {
 
         this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
-        $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
+        // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
@@ -487,6 +487,9 @@ class IpInspectInspectController extends IpInspectController {
                 if ( e.data.measurementType === 'A' ) {
                     e.cancel = true;
                 }
+                if (e.data.measurementType === 'V' && e.data.toleranceType === 'C') {
+                    e.cancel = true;
+                }
             } else if ( e.column.dataField == "attribute" ) {
                 if ( e.data.measurementType === 'V' ) {
                     e.cancel = true;
@@ -687,6 +690,16 @@ class IpInspectInspectController extends IpInspectController {
         //     //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
         //     rowData.row.data.operationStatus = "";
         // }
+    }
+
+    criteriaStatusUpdateForCustomData ( rowData ) {
+        if ( rowData.failQty > 0 ) {
+            rowData.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+        } else if ( rowData.failQty < 1 && rowData.passQty > 0 ) {
+            rowData.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+        } else if ( rowData.failQty == 0 && rowData.passQty == 0 ) {
+            rowData.operationStatus = "";
+        }
     }
 
     reqSerialMeasurement () {
@@ -1046,6 +1059,12 @@ class IpInspectInspectController extends IpInspectController {
                     let warningMessage = self.getVariMessage(data.message);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    if (data.commonCritRequiredTools && data.commonCritRequiredTools.length > 0) {
+                        data.commonCritRequiredTools.forEach(item => {
+                            this.domain.inspectDetails.critRequiredTools.push(item);
+                        });
+                    }
+                    this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
                     data.ipCrit.forEach( row =>{
                         row.passQty = 0;
                         row.failQty = 0;
@@ -2540,6 +2559,8 @@ class IpInspectInspectController extends IpInspectController {
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
             if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
+                this.calculatePassFailQty(rows[0]);
+                this.criteriaStatusUpdateForCustomData(rows[0]);
             }
             angular.element('#ipCustomModal').modal('hide');
         }
@@ -2821,6 +2842,51 @@ class IpInspectInspectController extends IpInspectController {
             this.domain.setFlagChange(true);
         }
         this.isInPollingMode = false;
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.instructions',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getResultTextEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.result',
+            "readOnly": '!vm.getResultTextEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getResultTextEditingState() {
+        return this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F');
     }
 }
 

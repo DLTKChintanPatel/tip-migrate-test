@@ -73,8 +73,7 @@
         <legend class="scheduler-border">{{vm.vari[0].TASK_INSTRUCTIONS}}</legend>
         <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                <div contenteditable="true" ng-change="vm.updateText()" ng-disabled="!vm.canEditMemo()" id="templateText"
-                    class="form-control textarea-smaller" rows="3" ng-model="vm.templateText" style="height: 84px"></div>
+                <div id="templateTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
         <div class="row">

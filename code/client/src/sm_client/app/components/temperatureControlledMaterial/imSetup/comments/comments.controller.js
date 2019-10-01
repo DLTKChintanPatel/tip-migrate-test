@@ -44,7 +44,6 @@ class CommentsController extends ImSetupController {
     }
 
     loadMemoText(mtsn) {
-        $('#imSetupComments').attr('contenteditable', !!this.domain.recordEdited);
         if(this.domain.recordEdited) {
             return;
         }
@@ -83,6 +82,19 @@ class CommentsController extends ImSetupController {
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.commentsAttachmentGrp = attachmentGrp;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'vm.isFieldReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.commentText',
+            "readOnly": 'vm.isFieldReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
 }

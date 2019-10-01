@@ -1,4 +1,4 @@
-// LINT_TAG E7173D36D9A3C8E3F8793E8B9D2EA0998EFC0F549FD3797C175CC8C8D377D321
+// LINT_TAG BF0DB019A7B0B3C473FD9382E23E57470957F5DE45CA902161EE0C1CA66E452D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -100,6 +100,10 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.workOrder = angular.copy(this.domain.workInstructions.selectedWo.workOrder);
                     this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedWo.partNumber);
                     this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedWo.partRevision);
+                    this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
+                    this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
+                    this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
+                    this.domain.planningApprovalType = angular.copy(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
             default:
@@ -381,6 +385,34 @@ class WorkInstructionController extends ComponentController {
             }
         }
         return flag;
+    }
+
+    setWorkOrderApprovalStatus(status) {
+        this.domain.workInstructions.header.approvalStatus = status;
+        if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
+            this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
+        }
+    }
+
+    getWorkOrderSpecificInstructionList(selectedRecord) {
+        this.clearSpecificInstructionDomain();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
+            "planRevision": selectedRecord ? selectedRecord.planRevision : null,
+            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
+        };
+        this.dataService.getWorkinstructionListForWorkOrder( params )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                }
+            } );
     }
 }
 

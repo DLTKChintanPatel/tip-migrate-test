@@ -320,7 +320,7 @@
         <div class="col-md-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                <div id="trainingText" contenteditable="false" ng-model="vm.trainingText" ng-change="vm.tariningChanged()" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                <div id="trainingTextContainer" dx-html-editor="vm.getEditorConfigForTraining()"></div>
                 <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.trainingAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>

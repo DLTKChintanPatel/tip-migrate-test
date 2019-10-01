@@ -579,6 +579,30 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }
         return doLogout;
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSmProcessViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsText',
+            "readOnly": 'vm.isSmProcessViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default SmProcessCapabilityController;

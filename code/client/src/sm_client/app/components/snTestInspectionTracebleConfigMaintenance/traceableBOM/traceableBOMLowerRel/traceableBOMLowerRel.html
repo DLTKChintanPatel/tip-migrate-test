@@ -90,8 +90,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].COMMENTS }}</label>
-                <div id="llCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:70px" 
-                    ng-model="vm.domain.currentSelectedLowerRecord.memoText" ng-change="vm.updateMemoText()">
+                    <div id="llCommentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
         </div>

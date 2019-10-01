@@ -1,4 +1,4 @@
-// LINT_TAG D1CB9B38A051FC4C7EB71088FB6DC0299EF9272F6EC478BEC85B06DB589A4353
+// LINT_TAG 5289CD6B6F6D51251B783D3E9CC5EB13A3870285EC0DED7DCAACBFD8DC8F2D21
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -64,13 +64,14 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
 
-        // if ( this.domain.isNewOperationCodeMode ) {
-        //     this.domain.isNewOperationCodeMode = false;
-        //     self1.createNewOperationCode();
-        // }
+        if (this.domain.isNewOperationCodeMode) {
+            this.domain.isNewOperationCodeMode = false;
+            self1.createNewOperationCode();
+        }
     }
 
     initializeVariables () {
+        this.domain.createNewDisable = false;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
@@ -222,10 +223,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = "";
 
+        this.domain.createNewDisable = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = false;
-        this.isDataModified = false;
+        this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
@@ -450,6 +452,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } else {
                     this.operationCodeAuditTrailListGridData = [];
                 }
+                
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             }
         } );
     }
@@ -606,8 +612,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else if ( data.message ) {
+            } else if ( data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
                 this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage = this.warningMessage.replace("%1%",  this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode );
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {

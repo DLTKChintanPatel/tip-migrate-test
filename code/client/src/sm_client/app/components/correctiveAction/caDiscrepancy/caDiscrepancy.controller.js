@@ -780,9 +780,13 @@ class caDiscrepancyController extends CorrectiveActionController {
             if ( caType.useRiskAssessment === 'T' ) {
                 this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
             }
+            $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
+            $('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", "F", "O", "F" );
+        $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
+        $('#riskAssessmentText').attr('contenteditable', !this.lookUpUIElementById["riskAssessmentText"].isReadOnly);
 
         //TODO - Handle all elements in screen in proper way, not just Date Containment Due
         if (!this.lookUpUIElementById.dateContainmentDue.isReadOnly) {
@@ -1361,6 +1365,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.containmentAttachSettings.isViewOnly = true;
         this.riskAssessmentAttachSettings.isViewOnly = true;
         this.standardTextAttachSettings.isViewOnly = true;
+        $('#descriptionText').attr('contenteditable', false);
+        $('#eraText').attr('contenteditable', false);
+        $('#containmentText').attr('contenteditable', false);
+        $('#riskAssessmentText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -2110,6 +2118,19 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }, 0);
             }
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.closureCommentsModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

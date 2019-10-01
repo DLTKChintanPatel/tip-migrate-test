@@ -31,7 +31,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentsText" ng-disabled="vm.isSmProcessViewOnly"></textarea>
+                    <div id="commentContainer" dx-html-editor="vm.getEditorConfig()"></div>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmProcessViewOnly"></attachmentbar>                    
                 </div>
             </div>

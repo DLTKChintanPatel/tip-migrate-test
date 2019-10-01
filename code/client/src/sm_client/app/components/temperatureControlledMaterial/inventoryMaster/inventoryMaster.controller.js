@@ -1,4 +1,4 @@
-// LINT_TAG ACD23A708B45B53F554AC83504EE75AA0023FD0CB843E403751DF0A79C694DFD
+// LINT_TAG 94F8409C96EB38351BCCC2CACD35C53C238021A24CEC553D949F3CE188CBBD40
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -320,6 +320,10 @@ class InventoryMasterController extends ComponentController {
             params.inventory.dateReceiverCompleted = self.dateToFrmtDate(params.inventory.dateReceiverCompleted);
         }
 
+        if (typeof params.inventory.manufactureDate === 'object') {
+            params.inventory.manufactureDate = self.dateToFrmtDate(params.inventory.manufactureDate);
+        }
+
         if (typeof params.inventory.shelfLifeWipExpirationDate === 'object') {
             params.inventory.shelfLifeWipExpirationDate = self.dateToFrmtDate(params.inventory.shelfLifeWipExpirationDate);
         }
@@ -428,6 +432,9 @@ class InventoryMasterController extends ComponentController {
         return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
+    disableCopyRecordBtn() {
+        return this.$state.current.name != "app.inventorymaster.inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
+    }
     saveChanges() {
         this.$scope.$broadcast('SAVE_CHANGES');
     }
@@ -439,6 +446,7 @@ class InventoryMasterController extends ComponentController {
 
     clearFlags() {
         this.domain.recordEdited = false;
+        this.domain.copyRecordWIP = false;
         this.domain.newRecord = false;
     }
 
@@ -521,6 +529,7 @@ class InventoryMasterController extends ComponentController {
                 "rStatus":                           'A',
                 "businessUnit":                      self.userData.businessUnit,
                 "attachmentGrp":                     self.domain.requalificationAttachmentGrp,
+                "partNumber":                        self.domain.currentSelectedIM.partNumber,
                 "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
                 "newShelfLifeWipExpirationDate":     self.domain.newShelfLifeWipExpirationDate
             },
@@ -661,6 +670,22 @@ class InventoryMasterController extends ComponentController {
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
     }
 
+    // Copy Record Code
+    copyRecordBtnClicked() {
+        let warningMessage = this.vari[0].COPY_CURRENT_RECORD_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.startCopyRecord();
+                }
+            });
+    }
+
+    startCopyRecord() {
+        this.domain.copyRecordWIP = true;
+        this.createIm();
+    }
+
     updateQRImage(record) {
         let QRString = this.buildQRStringFromRecord(record);
         QRCode.toDataURL(QRString, this.qrOpts)
@@ -696,6 +721,32 @@ class InventoryMasterController extends ComponentController {
             }
         }
         return QRString;
+    }
+
+    getEditorConfigInvMasMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.requalificationCommentText',
+            "readOnly": 'vm.domain.pwAdmin.limitChangeInventoryStatusOnly != "F"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigChangeStatusMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.changeStatusComment',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === "T"',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

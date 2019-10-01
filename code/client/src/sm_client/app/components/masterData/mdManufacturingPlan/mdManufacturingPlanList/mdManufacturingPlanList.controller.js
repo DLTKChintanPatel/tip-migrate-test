@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG A72F22054D7BD4B0A081673597CAD19E726AC04730B952803126F7C2EF8FD83C
+// LINT_TAG 28AA649C143A5113193386646FDE12DE61BEFD0DC8C717087295AC8B3AB1D435
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -102,7 +102,14 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = {};
+                if (tempData.length > 0) {
+                    this.domain.currentSelectedRecord = angular.copy(tempData[0]);
+                    this.updateGridRow();
+                    this.domain.hideReactiveBtn = tempData[0].rStatus && tempData[0].rStatus == 'A';
+                } else {
+                    this.domain.hideReactiveBtn = true;
+                    this.domain.currentSelectedRecord = {};
+                }
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 46E5958249BC54FEA38CE2418A6839598ABC77459CBEFDB961A4D0A1E53FE67A
+// LINT_TAG 6203F8EEB4F67C8205895F64220F220F4A56E8D1E31AA9E491CEA85E7857F3A8
 'use strict';
 
 class Enums {
@@ -1155,6 +1155,8 @@ class Enums {
         //MD MANUFACTURING PLAN LIST
         this.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER = "mdManufacturingPlanGridListContainer";
         this.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER = "mdManufacturingPlanAuditTrailContainer";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView";
 
         //Associated Sub-Tier Suppliers
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer';
@@ -1199,6 +1201,10 @@ class Enums {
 
         //Interface Configuration Maintenance container
         this.GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer';
+
+        // TCM Filtered Work Order Grid Container
+        this.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER = "tcmFilteredWordOrderBomGridContainer";
+        this.AVAILABLE_MATERIAL_GRID_CONTAINER = "availableMaterialGridContainer";
     }
 }
 

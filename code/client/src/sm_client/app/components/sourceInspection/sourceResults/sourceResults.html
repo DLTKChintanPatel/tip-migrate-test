@@ -95,8 +95,10 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].INSTRUCTIONS}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.instElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3"
-                                ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                            <!-- <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3"
+                                ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea> -->
+                            <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
+
                         </div>
                     </div>
                 </div>
@@ -119,9 +121,10 @@
                                 <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULT_REMARKS}}</label>
                                 <label ng-click="vm.openZoomMemoForm(vm.remElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
+                                <!-- <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
                                     ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
-                                    ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"></textarea>
+                                    ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"></textarea> -->
+                                <div id="resultsMemoContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                                 </div>
                             </div>
                         </div>
@@ -139,9 +142,10 @@
                                 <label class="wrap-lablel" style="width:95px">{{vm.vari[0].INSPECTOR_REMARKS}}</label>
                                 <label ng-click="vm.openZoomMemoForm(vm.inspRemElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="inspectorRemarksMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.inspectorRemarks"
+                                <!-- <textarea id="inspectorRemarksMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.inspectorRemarks"
                                     ng-class="{'required-field': vm.validations.inspectorRemarks.required}" ng-disabled="vm.recordIsViewOnly"
-                                    ng-change="vm.inspectorRemarksChanged()"></textarea>
+                                    ng-change="vm.inspectorRemarksChanged()"></textarea> -->
+                                <div id="inspectorRemarksMemoContainer" dx-html-editor="vm.getEditorConfigForInspRem()"></div>
                                 </div>
                             </div>
                         </div>

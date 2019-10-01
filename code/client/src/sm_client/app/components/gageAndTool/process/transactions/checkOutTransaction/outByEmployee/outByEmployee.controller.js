@@ -415,6 +415,19 @@ class OutByEmployeeController extends CheckOutTransactionController {
     //         return false;
     //     });
     // }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = '!vm.domain.byEmpCommentEditable';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.outByEmployeeInfo.commentsText',
+            "readOnly": '!vm.domain.byEmpCommentEditable',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default OutByEmployeeController;

@@ -1,4 +1,4 @@
-// LINT_TAG 2389381F9284E6B665D8C7D91CA3615314E11C3357617E1BE30502DC179E5B6C
+// LINT_TAG D846AAE8CBED5AF5B9D7D36D43CD004B8812A2EEE180A6A8A6A464386A9099DC
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -493,17 +493,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 this.customDataCalcGridData[newElementToAdd.elementId] = [];
                             }
                         }
-            //Update the Piece Level grid
-            this.loadUILayout();
-            this.loadPieceLevelDataCaptureGrid();
-            // let updatedColumns = this.generateColumnsFromElements();
-            // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            // if (!dataGrid) {
-            //     // TODO
-            //     this.loadPieceLevelDataCaptureGrid();
-            //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            // }
-            // dataGrid.option("columns", updatedColumns);
+                        //Update the Piece Level grid
+                        this.loadUILayout();
+                        this.loadPieceLevelDataCaptureGrid();
+                        // let updatedColumns = this.generateColumnsFromElements();
+                        // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                        // if (!dataGrid) {
+                        //     // TODO
+                        //     this.loadPieceLevelDataCaptureGrid();
+                        //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                        // }
+                        // dataGrid.option("columns", updatedColumns);
                         this.dataModified();
                     }
                 }
@@ -519,22 +519,27 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
         this.getDataSegments().then( data => {
             //find segments by matching element Id
-            timeLapseEvent.attributes.forEach(element => {
+            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+                let element = timeLapseEvent.attributes[i];
                 let segment = data.find(x => x.guiElementsPk === element.elementsPk);
                 if ( segment ) {
                     if ( element.warnMinutes )
                         segment.warnMinutes = element.warnMinutes;
                     if ( element.warnPriorToFailure )
                         segment.warnPriorToFailure = element.warnPriorToFailure;
+                    if ( element.minDuration )
+                        segment.minDuration = element.minDuration;
+                    if ( element.maxDuration )
+                        segment.maxDuration = element.maxDuration;
 
                     segment.stepOrder = null;
                     segment.subStepOrder = null;
                     segment.operationCodeEvaluated = null;
-                    segment.operationCodeCollectionPk = null;
+                    segment.operationCodeCollectionPk = i > 0 ? this.operationRecord.goperationPk : null;
                     segment.attributes = JSON.parse(segment.attributes);
                     dataSegments.push(segment);
                 }
-            });
+            }
 
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
@@ -830,16 +835,20 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk" && e.row.data.elementType === "datetime") {
-                var valueChangedSuper = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged = (args) => {
-                    selectedRow.attributes.forEach(element => {
-                        if (element.elementType === 'timeControlled') {
-                            element.operationCodeEvaluated = args.value;
-                        }
-                    });
-                    valueChangedSuper(args);
-                };
+            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
+                if (e.row.data.elementType == 'timeLapseEvent') {
+                    e.editorOptions.readOnly = true;
+                } else if (e.row.data.elementType === "datetime") {
+                    var valueChangedSuper = e.editorOptions.onValueChanged;
+                    e.editorOptions.onValueChanged = (args) => {
+                        selectedRow.attributes.forEach(element => {
+                            if (element.elementType === 'timeLapseEvent') {
+                                element.operationCodeEvaluated = args.value;
+                            }
+                        });
+                        valueChangedSuper(args);
+                    };
+                }
             }
         };
 

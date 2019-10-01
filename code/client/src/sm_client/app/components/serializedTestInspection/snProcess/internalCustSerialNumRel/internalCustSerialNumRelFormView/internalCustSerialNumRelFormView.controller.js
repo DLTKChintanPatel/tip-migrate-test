@@ -79,16 +79,12 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         if(this.domain.selectedListRow){
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
-        $('#snComments').attr('contenteditable',false);
         this.loadCommentsTextData();
     }
 
     loadCommentsTextData(){
         this.snAttachmentSettings.attachmentGrp = 0;
         if(this.domain.selectedListRow){
-            this.timeout(() => {
-                $('#snComments').attr('contenteditable',!this.isInternalCustSerialNumRelViewOnly());
-            }, 0);
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
@@ -103,20 +99,19 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            $("#snComments").html(this.snComments);
                             this.domain.selectedListRow.commentsText = this.snComments
                         }
                         else{
-                            $("#snComments").html("");
+                            this.snComments = "";
                         }
                     });
             }
             else{
-                $("#snComments").html("");
+                this.snComments = "";                
             }
         }
         else{
-            $('#snComments').attr('contenteditable',false);
+            this.snComments = "";
         }
     }
 
@@ -127,7 +122,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
     }
 
     commentChanged(){
-        this.domain.selectedListRow.commentsText = $("#snComments").html();
+        this.domain.selectedListRow.commentsText = this.snComments;
         this.domain.selectedListRow.isCustSnTextRevised = "T";
         this.dataModified();
     }
@@ -266,6 +261,29 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         }
         return doLogout;
      }
+
+     getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isInternalCustSerialNumRelViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snComments',
+            "readOnly": 'vm.isInternalCustSerialNumRelViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
   
 }
 

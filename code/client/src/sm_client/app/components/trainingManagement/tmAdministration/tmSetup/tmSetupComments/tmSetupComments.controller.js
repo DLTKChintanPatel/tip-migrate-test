@@ -71,7 +71,6 @@ class TmSetupCommentsController extends TmSetupController {
     loadTmSetupCommentsData(){
         this.setupAttachSettings.attachmentGrp = 0;
         if(this.domain.currentSelectedRecord){
-            $('#setupMemo').attr('contenteditable',this.domain.setScreenAccess());
             this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
@@ -86,21 +85,19 @@ class TmSetupCommentsController extends TmSetupController {
                     .then(data => {
                         if (data.data && data.data.memoHtml !== null && data.data.memoHtml !== "") {
                             this.tmComments = data.data.memoHtml;
-                            $("#setupMemo").html(this.tmComments);
                             this.domain.currentSelectedRecord.commentsText = this.tmComments
                         }
                         else{
-                            $("#setupMemo").html("");
+                            this.tmComments = "";
                         }
                     });
             }
             else{
-                $("#setupMemo").html("");
+                this.tmComments = "";
             }
         }
         else{
-            $("#setupMemo").html("");
-            $('#setupMemo').attr('contenteditable',false);
+            this.tmComments = "";
         }
     }
 
@@ -110,7 +107,7 @@ class TmSetupCommentsController extends TmSetupController {
     }
 
     commentChanged(){
-        this.domain.currentSelectedRecord.commentsText = $("#setupMemo").html();
+        this.domain.currentSelectedRecord.commentsText = this.tmComments;
         this.domain.currentSelectedRecord.isCommentRevised = "T";
         this.dataChanged()
     }
@@ -143,6 +140,29 @@ class TmSetupCommentsController extends TmSetupController {
         }
         return doLogout;
      }
+
+     getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.tmComments',
+            "readOnly": 'vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default TmSetupCommentsController;

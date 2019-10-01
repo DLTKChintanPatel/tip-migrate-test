@@ -1,4 +1,4 @@
-// LINT_TAG 49CE52602A2620E9E015C91C0BEDD5A0141476060C13999F2A05392805283A2C
+// LINT_TAG 2B8D1CBFA0DBB3EDB735DCB20CBD4DB72593595A11B75C94F42212A6C657F7E5
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -163,8 +163,8 @@ class mdRoutingController extends masterDataController {
 
     allowCreate() {
         let result = true;
-        if (!this.userData.menuAccessMap.SFEtsWORouting834
-            || this.userData.menuAccessMap.SFEtsWORouting834.accessType != "E"
+        if (!this.userData.menuAccessMap.MDfrmRouting953
+            || this.userData.menuAccessMap.MDfrmRouting953.accessType != "E"
             || this.domain.recordEdited == true
             || this.domain.active == false) {
             result = false;

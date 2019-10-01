@@ -105,15 +105,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.deleteDisable = false;
         this.initializeCustomDataVariables();
 
-        // $('#instructionsMemo').on("DOMSubtreeModified",function(){
-        //     console.log("DOMSubtreeModified: instructionsMemo")
-        //     if(!self.dataLoading){
-        //         self.critRecord.isInstTextRevised = 'T';
-        //         self.critRecord.instText = $( "#instructionsMemo" ).html();
-        //         self.dataChanged();
-        //     }
-        // } );
-
         $('#frequency').on('input', function () {
             var value = $(this).val();
             if ((value !== '') && (value.indexOf('.') === -1)) {
@@ -294,9 +285,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } else {
-                // $("#instructionsMemo").html(this.critRecord.instText);
-            }
+            } 
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
         }
@@ -654,17 +643,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
                         this.critRecord.instText = this.instructionMemoText;
-                        //$("#instructionsMemo").html(this.instructionMemoText);
                     } else {
                         this.critRecord.instText = "";
-                        //$("#instructionsMemo").html("");
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
             this.critRecord.instText = "";
-            //$("#instructionsMemo").html("");
             deferred.resolve();
         }
 
@@ -850,7 +836,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
-        //$( "#instructionsMemo" ).html( "" );
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
@@ -1635,6 +1620,30 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.domain.customDataEdited = true;
             this.isDataModified = true;
         });
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

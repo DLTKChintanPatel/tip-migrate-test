@@ -2225,6 +2225,20 @@ $screen-md-min: 992px !default;
   content: "\f08e";
 }
 
+.fa-lock:before {
+  content:"\f023";
+}
+
+.fa-unlock:before {
+  content:"\f09c"
+}
+
+.fa-lg {
+  font-size:1.33333333em;
+  line-height:.75em;
+  vertical-align:-15%
+}
+
 //title
 //nav-link
 //nav-toggle
@@ -4654,6 +4668,10 @@ div.camera-modal > div.modal-dialog {
 
 .cell-findform-editbox {
   display: inline-block;
+}
+
+.dx-htmleditor {
+  overflow : auto
 }
 
 .customElementInputBox {

@@ -1,4 +1,4 @@
-// LINT_TAG 114A72136A508B6BC96855AAF8AFF9E40FF7BDF43AF18188C38403C90DAC024B
+// LINT_TAG 169EDCF241BFDC199EA8A8FC10910ED8E7080D04B64FD61ADE836EFEA6973243
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -72,7 +72,6 @@ class scheduleController extends configurationInterface {
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
     }
 
     convertStringToTime(timeList, i = 0) {
@@ -144,7 +143,8 @@ class scheduleController extends configurationInterface {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
@@ -204,6 +204,13 @@ class scheduleController extends configurationInterface {
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                 }
             });
+    }
+
+    hideLastRecordDate(interfaceType) {
+        if (interfaceType == 'QATOORACLE' || interfaceType == 'QATODELTEK') {
+            return true;
+        }
+        return false;
     }
 }
 

@@ -24,7 +24,7 @@
     <div class="row ">
         <div class="col-md-12 col-sm-12">
             <label>{{ vm.vari[0].REASON_FOR_HOLD }}</label>
-            <div id="reasonForHold" contenteditable="false" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.reasonForHold"></div>
+            <div id="reasonForHoldContainer" dx-html-editor="vm.getEditorConfigForReason()"></div>
         </div>
     </div>
     <div class="row">
@@ -252,7 +252,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label >{{vm.vari[0].HOLD_REASON}}</label>
-                        <div id="reasonForHoldAudit" contenteditable="false" ng-model="vm.reasonForHoldAudit" class="form-control input-md input-sm" style="overflow:auto;height:100px"></div>
+                        <div id="reasonForHoldAuditContainer" dx-html-editor="vm.getEditorConfigForReasonAudit()"></div>
                     </div>
                 </div>
                 <div class="row">

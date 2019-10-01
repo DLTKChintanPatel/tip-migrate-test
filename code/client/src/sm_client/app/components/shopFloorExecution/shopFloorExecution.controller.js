@@ -1,4 +1,4 @@
-// LINT_TAG 2E900B98FE722E45B5B73D51C97391492BAEA6FAEACF0B47515A2AB3393966A0
+// LINT_TAG D06DA92DB34C80D2F669626B71FDB49C64C43F23574133C80453FA352EF1EE50
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,7 +15,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
-import { runClockOff, runClockOn } from '../common/sfeClock/sfeClock.controller';
+import { runClockOff, runClockOn, runMultiClock } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
@@ -164,6 +164,10 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         $scope.$on('UPDATE_OP_STATUS', function () {
+            self.startOperationIfNotStarted();
+        });
+
+        $scope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS', function () {
             self.startOperationIfNotStarted();
         });
 
@@ -1216,7 +1220,8 @@ class ShopFloorExecutionController extends ComponentController {
                     !currentName.includes('sfeoperations') &&
                     !currentName.includes('sfeinstructions') &&
                     !currentName.includes('sfetraceableconfiguration') &&
-                    !currentName.includes('sfeorderstatus')) {
+                    !currentName.includes('sfeorderstatus') &&
+                    !currentName.includes('sfetransactions')) {
                     if (selectedRow.launchExternalType == 'I') {
                         self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
                     } else if (selectedRow.launchExternalType == 'N') {
@@ -1889,6 +1894,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    performMultiClock() {
+        $log.info("performMultiClock");
+        runMultiClock(this);
     }
 
     performClockOn() {
@@ -3414,7 +3424,11 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 if (this.clockOnActive && data.data.isStepComplete == true) {
-                    this.clockOff();
+                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                        this.clockOff();
+                    } else {
+                        this.performMultiClock();
+                    }
                 }
             }
         });
@@ -4091,13 +4105,9 @@ class ShopFloorExecutionController extends ComponentController {
                                         if (data.completionDate) {
                                             this.customDataCaptureView[i].dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
                                         }
-                                        this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute, endTime);
+                                        this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute);
                                         if (endTime) {
-                                            //this.customDataCaptureView[i].endTime = endTime;
-                                            var duration = this.getTimeLapseDuration(endTime, this.frmtDateToDate(data.completionDate));
-                                            data.gridRows.forEach(row => {
-                                                row.duration = duration;
-                                            });
+                                            this.setTimeLapseGridDuration(data.gridRows, endTime, this.frmtDateToDate(data.completionDate));
                                         }
                                         //this.customDataCaptureView[i].infoGridData = data.gridRows || [];
                                         this.timeLapseInfoGridDataCollection[this.customDataCaptureView[i].elementId] = data.gridRows || [];
@@ -4429,7 +4439,11 @@ class ShopFloorExecutionController extends ComponentController {
                                 break;
                             }
                             case 'timeLapseEvent': {
-                                this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                var endDate = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                this.customElementData[dataFromDb[i].elementId] = endDate;
+                                if (this.customDataCaptureView[i].dateTimeRow && this.customDataCaptureView[i].dateTimeRow.completionDate) {
+                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureView[i].dateTimeRow.completionDate);
+                                }
                                 break;
                             }
                             case 'customDataCalculation': {
@@ -4811,10 +4825,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else if (element.elementType == 'timeLapseEvent') {
             this.dataService.getCurrentDBTime().then(result => {
                 this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
-                var duration = this.getTimeLapseDuration(this.customElementData[element.id], element.dateTimeRow.completionDate);
-                this.timeLapseInfoGridDataCollection[element.elementId].forEach(row => {
-                    row.duration = duration;
-                });
+                this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
             });
         } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
@@ -7018,30 +7029,29 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.groupPanel = {
             "visible": false
         };
-        //let superOnContentReady = gridConfig.onContentReady;
-        // gridConfig.onContentReady = (e) => {
-        //     $log.info('TimeLapseInfo onContentReady');
-        //     //superOnContentReady(e);
-        // };
-        gridConfig.height = 300;
+        gridConfig.height = 150;
         return gridConfig;
     }
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
         var eventGridRows = JSON.parse(eventAttribute);
-        list.forEach(item => {
-            if (item.attributes) {
-                var attributes = JSON.parse(item.attributes);
-                item.minDuration = attributes.minDuration || null;
-                item.maxDuration = attributes.maxDuration || null;
-                var row = eventGridRows.find(r => r.elementsPk == item.gUiElementsPk);
-                item.warnMinutes = row.warnMinutes || null;
-            }
-        });
+        for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            item.minDuration = eventGridRows[i + 1].minDuration || null;
+            item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+            item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+        }
     }
 
     getTimeLapseDuration (endTime, completionDate) {
         return Math.round((endTime - completionDate) / (1000 * 60));
+    }
+
+    setTimeLapseGridDuration(gridData, endTime, completionDate) {
+        var duration = this.getTimeLapseDuration(endTime, completionDate);
+        gridData.forEach(row => {
+            row.duration = duration;
+        });
     }
 
     getTimeLapseCommencementGridConfig() {
@@ -7089,7 +7099,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     checkForTimeLapseWarning(isCompletion) {
         var deferred = $.Deferred();
-        var self = this;
         var params = {
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7102,8 +7111,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
-            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys && data.nonCompletableTimeLapseOpStepKeys.includes(self.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk)) {
-                self.warningMessage = self.vari[0].NO_TIME_LAPSE_END_TIME;
+            } else if (isCompletion && data.nonCompletableTimeLapseOpStepKeys && data.nonCompletableTimeLapseOpStepKeys.includes(this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk)) {
+                this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
                 angular.element('#sfeWarningMess').modal('show');
                 deferred.reject();
             } else if (data.showTimeLapseWarning) {
@@ -7535,7 +7544,7 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = dataGrid.getVisibleRows();
         this.selectedRowIndex = rows.findIndex(row => row.identifier == selectedRow.identifier);
         this.machineDataRetrievalMethod = '';
-        this.deviceId = !!selectedRow.deviceId ? selectedRow.deviceId : (!!customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
+        this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
 
         if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
             this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
@@ -7659,6 +7668,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelTransactMaterialGridData() {
         let params = {
+            "partNumber":    this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
             "projectId":     this.domain.selectedWorkOrderData.projectId,
             "taskId":        this.domain.selectedWorkOrderData.taskId,
             "planningGroup": this.domain.selectedWorkOrderData.planningGroup,
@@ -7793,8 +7803,14 @@ class ShopFloorExecutionController extends ComponentController {
         delete transactionRecord.project;
         delete transactionRecord.task;
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "transactionRecord": transactionRecord
+            "businessUnit":                  this.userData.businessUnit,
+            "transactionRecord":             transactionRecord,
+            "sendEmailNotification":         this.sendTransactionEmailNotification,
+            "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
+            "totalRequiredQuantity":         this.currentLowerRecord.totalRequiredQuantity,
+            "issuedQuantity":                this.currentLowerRecord.issuedQuantity,
+            "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
+            "project":                       transactionRecord.project
         };
         if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
             this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
@@ -7869,6 +7885,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickTransact() {
+        this.sendTransactionEmailNotification = false;
         if (!this.transactMaterialModalTransactionQuantity || this.transactMaterialModalTransactionQuantity == 0) {
             let message = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
             this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -7894,11 +7911,13 @@ class ShopFloorExecutionController extends ComponentController {
                     warningMessage = warningMessage.replace('%2%', this.transactMaterialModalTransactionQuantity);
                     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.sendTransactionEmailNotification = true;
                             angular.element("#transactMaterialModal").modal("hide");
                             this.calculateTransaction();
                         }
                     });
                 } else if (this.currentLowerRecord.tcmOverConsumptionValid === 'P') {
+                    this.sendTransactionEmailNotification = true;
                     this.overConsumptionAuthorizationFromTransactionModal = true;
                     angular.element("#supervisorOverride").modal("show");
                     return;

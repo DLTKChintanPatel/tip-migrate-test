@@ -211,7 +211,9 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].CLOSURE_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row"><div id="closureComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:400px" ng-model="vm.closureCommentsModel"></div></div>
+                <div class="row">
+                    <div id="closureCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                </div>
                 <attachmentbar class="dropup" settings="vm.closureAttachmentSettings" class="form-control input-md" save-parent="vm.saveClosureAttachment(attachmentGrp)"></attachmentbar>
             </div>
             <div class="modal-footer">

@@ -1,4 +1,4 @@
-// LINT_TAG CC42A3A6DF122FC61AAFD800C7A2526C7CABAB9B038CC98A4B8DD25C00359822
+// LINT_TAG 5178612C32CB4FBA7ABB24CE0E2DAD5DB19EE0F6541A093ECB8DB9506ED10DA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -131,17 +131,19 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     setInspectParams() {
-        this.inspectionParams = {
-            "partRevision": this.domain.currentSelectedRI.partRevision,
-            "manufacturer": this.domain.currentSelectedRI.manufacturer,
-            "factoryCode":  this.domain.currentSelectedRI.factoryCode,
-            "location":     this.domain.currentSelectedRI.location,
-            "supplier":     this.domain.currentSelectedRI.supplier,
-            "siteCode":     this.domain.currentSelectedRI.siteCode,
-            "iitype":       this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
-            "reinspect":    this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
-        };
-        this.inspectionTypeChanged();
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.inspectionParams = {
+                "partRevision": this.domain.currentSelectedRI.partRevision,
+                "manufacturer": this.domain.currentSelectedRI.manufacturer,
+                "factoryCode":  this.domain.currentSelectedRI.factoryCode,
+                "location":     this.domain.currentSelectedRI.location,
+                "supplier":     this.domain.currentSelectedRI.supplier,
+                "siteCode":     this.domain.currentSelectedRI.siteCode,
+                "iitype":       this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
+                "reinspect":    this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
+            };
+            this.inspectionTypeChanged();
+        }
     }
 
     cancelChanges() {
@@ -305,7 +307,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     updateSiteCode() {
-        if (this.inspectionParams && this.inspectionParams) {
+        if (this.inspectionParams) {
             this.inspectionParams.siteCodeList = [];
             this.validateSupplierAndGetSiteCodes();
         }
@@ -495,8 +497,8 @@ class RIInitiationController extends ReceivingInspectionController {
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
                     if (this.domain.queryCheckBoxData.completedInspection ||
-                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||  
-                        (this.domain.riSetup.activateSubTierSupplier == "R" && 
+                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);

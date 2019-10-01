@@ -1,14 +1,18 @@
 <!-- Zoom Memo modal : from tipqaUI.html -->
 <div class="modal" id="zoomMemo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document" style="width: 95%">
         <div class="modal-content">
             <div class="modal-header" ng-if="vm.header">
                 <h5 class="modal-title text-center">{{vm.header}}</h5>
             </div>
              <!-- <div class="modal-body" style="white-space:pre-line;"> -->
-            <div class="modal-body">
+            <div ng-if="vm.zoomElement.isSummaryElement" class="modal-body">
                 <textarea rows="15" id="{{vm.zoomElement.id + '_textarea'}}" name="{{vm.zoomElement.bindValue}}" maxlength="{{vm.zoomElement.maxlength}}" ng-model="vm.zoomElement.dataSource[vm.zoomElement.bindValue]" ng-change="vm.zoomElement.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" class="form-control" ng-readonly="vm.zoomElement.isReadOnly"></textarea>
             </div>
+            <div ng-if="!vm.zoomElement.isSummaryElement" class="modal-body">
+                <div id="{{vm.zoomElement.id + '_textarea'}}" dx-html-editor="vm.getEditorConfig()"></div>
+            </div>
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>

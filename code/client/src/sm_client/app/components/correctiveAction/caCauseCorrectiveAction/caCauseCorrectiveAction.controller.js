@@ -1,4 +1,4 @@
-// LINT_TAG 2C1214307BE866DFAB5A079AF5FB56DDCF72E72D93872AA6D408D9F1C6881AE7
+// LINT_TAG 6A4C957A9C9B0F74B202D0739FC4DFF4DFEA600F36531B33DAC1DE78DF326130
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -869,8 +869,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
             this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
-            this.setElementState( "causeCode", "F", "O", "T", this.caType.editCauseOnCauseTab );
-            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F", this.caType.editCaOnCauseTab );
+            this.setElementState( "causeCode", "F", "O", this.caType.fillCcWca == "T" ? "T" : "F", this.caType.editCauseOnCauseTab );
+            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", this.caType.fillCaWca == "T" ? "T" : "F", this.caType.editCaOnCauseTab );
             this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
             this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
             let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
@@ -880,6 +880,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
+        $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
+        $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
+        $('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
     }
 
     populateCodes () {
@@ -1199,6 +1202,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
+        $('#causeDescription').attr('contenteditable', false);
+        $('#correctiveActionDescription').attr('contenteditable', false);
+        $('#preventiveActionDescription').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

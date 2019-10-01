@@ -221,17 +221,14 @@ class IpDefaultCriteriaController extends ComponentController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        //$("#instructionsMemo").html(this.instructionMemoText);
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        //$("#instructionsMemo").html("");
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
-            //$("#instructionsMemo").html("");
             this.critRecord.instText = "";
             deferred.resolve();
         }
@@ -658,6 +655,29 @@ class IpDefaultCriteriaController extends ComponentController {
     defectLocationFindFormGridClickOK(selectedRow) {
         angular.element('#defectLocationQuery').modal('hide');
         this.critRecord.defectLocation = selectedRow.defectLocation;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

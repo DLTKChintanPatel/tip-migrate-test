@@ -1,4 +1,4 @@
-// LINT_TAG 264FA4277ED22BA3AA7FD70C56F2E644419D836D071E63E99EA78C3B958D3972
+// LINT_TAG AC5C4FE6DFC44712E2F111FEC2F89826BCAEBFE7D01C68D84000F94F5EEE8C4E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -924,6 +924,10 @@ class DataService {
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(nonconformanceGetRequestDto) {
         return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
+    }
+
+    recordLockStatus(recordLockRequestDto) {
+        return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
@@ -2269,6 +2273,10 @@ class DataService {
 
     updateSaveCaLinkedDocument(params) {
         return this.doPut('linkedDocument/updateSaveCaLinkedDocument', params);
+    }
+
+    validateCaLinkedDocument(params) {
+        return this.doPut('linkedDocument/validateCaLinkedDocument', params);
     }
 
     deleteCaLinkedDocument(params) {
@@ -3867,6 +3875,10 @@ class DataService {
         return this.doPut('sf/supervisorValidate', params);
     }
 
+    loginAuthenticate(params) {
+        return this.doPut('sfe/loginValidate', params);
+    }
+
     getAssignedSerialNumbersForWorkOrder(params) {
         return this.doPut('sf/getAssignedSerialNumbersForWO', params);
     }
@@ -3909,6 +3921,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    getClockedInForWOStep(params) {
+        return this.doPut('sfe/getClockedInForWOStep', params);
     }
 
     getSfeClock(params) {
@@ -7755,6 +7771,14 @@ class DataService {
         return this.doPut("tcm/getInvAndInInventoryStatuses", params);
     }
 
+    getTcmFilteredWorkOrderBomList(params) {
+        return this.doPut("tcm/getTcmFilteredWorkOrderBomList", params);
+    }
+
+    getAvailableMaterialList(params) {
+        return this.doPut("tcm/getAvailableMaterialList", params);
+    }
+
     getAssociatedInventories(params) {
         return this.doPut("ri/getAssociatedInventories", params);
     }
@@ -8225,6 +8249,15 @@ class DataService {
     createOutboundRecordNonTcm(params) {
         return this.doPut("sfe/outboundRecordCreationNonTcm", params);
     }
+
+    getWorkinstructionListForWorkOrder(params) {
+        return this.doPut("getWorkinstructionListForWorkOrder", params);
+    }
+
+    getManufacturingPlanAudits(params) {
+        return this.doPut("gd/getManufacturingPlanAuditList", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

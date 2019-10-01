@@ -1,4 +1,4 @@
-// LINT_TAG A86A5247B14D92D5BF62C80FF75DFD3F610952C103C828F9BBE80B28E454EB8F
+// LINT_TAG 977DC4BB90C063F84DE8AF2981972D38AE6B574323EB1607255CF4AB2B1E535C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -629,7 +629,7 @@ class ComplaintHandlingController extends ComponentController {
         }
         this.documentReversalChStatus = this.targetChStatusForPage();
         if ( this.documentReversalChStatus ) {
-            $('#documentReversalComments').html('');
+            this.documentReversalCommentModel = "";
             this.documentReversalAskComments = this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
@@ -660,18 +660,18 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     documentReversalClickRestore () {
-        $('#documentReversalComments').html('');
+        this.documentReversalCommentModel = "";
     }
 
     documentReversalClickOk () {
-        let comments = $('#documentReversalComments').html();
+        let comments = this.documentReversalCommentModel;
         if ( this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getChData().chTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
                 this.okAction = () => {
-                    setTimeout(() => {
-                        $('#documentReversalComments').focus();
-                    }, 0);
+                    // setTimeout(() => {
+                    //     $('#documentReversalComments').focus();
+                    // }, 0);
                     angular.element('#warningMessCh').modal('hide');
                 };
                 angular.element('#warningMessCh').modal('show');
@@ -1302,7 +1302,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     canSaveChSubscription () {
-        return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId && this.chSubscriptionModifiedRow.subscriptionIdent;
+        return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId;
     }
 
     canCancelChSubscription () {
@@ -1473,20 +1473,6 @@ class ComplaintHandlingController extends ComponentController {
                 for (let i = 0; i < rows.length; i++) {
                     if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
                         getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'loginId');
-                        break;
-                    }
-                }
-            };
-            angular.element('#warningMessCh').modal('show');
-        } else if (this.chSubscriptionModified && !this.chSubscriptionModifiedRow.subscriptionIdent) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_SUBSCRIPTION_IDENTIFIER;
-            this.chSubscriptionSaveSuccessAction = null;
-            this.okAction = () => {
-                let rows = this.getFilteredChSubscriptionData();
-                angular.element('#warningMessCh').modal('hide');
-                for (let i = 0; i < rows.length; i++) {
-                    if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
-                        getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
                 }
@@ -1861,8 +1847,16 @@ class ComplaintHandlingController extends ComponentController {
                             this.chSubscriptionModified = true;
                             this.chSubscriptionModifiedRow = this.chSubscriptionGridData[i];
                         }
-                        this.chSubscriptionGridData[i].loginId = rows[0].loginId;
                         this.chSubscriptionModifiedRow.loginId = rows[0].loginId;
+                        this.chSubscriptionGridData[i].loginId = rows[0].loginId;
+                        this.chSubscriptionGridData[i].email = rows[0].email;
+                        this.chSubscriptionGridData[i].phone = rows[0].phone;
+                        this.chSubscriptionGridData[i].phoneExtension = rows[0].phoneExtension;
+                        this.chSubscriptionGridData[i].deptNum = rows[0].deptNum;
+                        this.chSubscriptionGridData[i].lastName = rows[0].lastName;
+                        this.chSubscriptionGridData[i].firstName = rows[0].firstName;
+                        this.chSubscriptionGridData[i].personnelTitle = rows[0].personnelTitle;
+                        this.chSubscriptionGridData[i].deptName = rows[0].departmentName;
                         break;
                     }
                 }
@@ -2453,6 +2447,32 @@ class ComplaintHandlingController extends ComponentController {
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
         }
+    }
+
+    getEditorConfigReverseComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForAudit(memoText) {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 125;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    memoText,
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

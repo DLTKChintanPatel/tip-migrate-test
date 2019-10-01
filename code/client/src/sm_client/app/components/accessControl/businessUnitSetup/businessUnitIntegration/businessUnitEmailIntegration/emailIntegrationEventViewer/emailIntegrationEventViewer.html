@@ -1,45 +1,30 @@
 <div class="row margin-btn-rows">
     <div class="col-md-12 col-sm-12">
         <div class="row margin-btn-rows">
-            <div class="col-md-2 col-sm-2">
-                <label style="float:right"> {{vm.vari[0].AGENT_SERVER }} </label>
-            </div>
-            <div class="col-md-2 col-sm-2">
-                <span>
-                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer">
-                        <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
-                    </select>
-                </span>
-            </div>
+
             <div class="col-md-6 col-sm-6"></div>
-            <div class="col-md-2 col-sm-2">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
-                    {{vm.vari[0].CANCEL}}
-                </button>
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
-                    {{vm.vari[0].SAVE}}
-                </button>
-            </div>
+
         </div>
+        <div class="col-md-2 col-sm-2">
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}"
+                ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                {{vm.vari[0].CANCEL}}
+            </button>
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}"
+                ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
+                {{vm.vari[0].SAVE}}
+            </button>
+        </div>
+        </br>
         <div class="row margin-btn-rows">
-            <div class="col-md-2" style="text-align:right; padding-top:8px">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
-            </div>
-            <div class="col-md-3 has-feedback">
-                <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.AdminLoginId" name="none"
-                    autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
-                    ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
-                    class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-            </div>
+
             <div class="col-sm-2 col-md-2" style="text-align:right; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;"
                     ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <div dx-number-box="{min:1, max:999, bindingOptions: { disabled: 'vm.screenIsViewOnly'} }" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
+                <div dx-number-box="{min:1, max:999, bindingOptions: { disabled: 'vm.screenIsViewOnly'} }"
+                    ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -48,13 +33,10 @@
         <br>
         <div class="row margin-btn-rows">
             <div class="col-md-12">
-                <tipgrid
-                    gridcontainer="vm.eventViewerEmailRecordGridContainer"
-                    gridconfig="vm.eventViewerEmailRecordGridConfig"
-                    results="vm.eventViewerEmailRecords"
+                <tipgrid gridcontainer="vm.eventViewerEmailRecordGridContainer"
+                    gridconfig="vm.eventViewerEmailRecordGridConfig" results="vm.eventViewerEmailRecords"
                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.eventViewerEmailRecordGridContainer]"
-                    lang="vm.vari[0]"
-                    pagescope="vm">
+                    lang="vm.vari[0]" pagescope="vm">
                 </tipgrid>
             </div>
         </div>
@@ -68,16 +50,19 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECIPIENT_EMAIL_ADDR}}">{{vm.vari[0].RECIPIENT_EMAIL_ADDR}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].RECIPIENT_EMAIL_ADDR}}">{{vm.vari[0].RECIPIENT_EMAIL_ADDR}}</label>
                     </div>
                     <div class="col-md-10">
-                        <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.recipntEmailAddr" />
+                        <input class="form-control" ng-disabled="true"
+                            ng-model="vm.currentSelectedMsg.recipntEmailAddr" />
                     </div>
                 </div>
                 <br>
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CC_EMAIL_ADDR}}">{{vm.vari[0].CC_EMAIL_ADDR}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].CC_EMAIL_ADDR}}">{{vm.vari[0].CC_EMAIL_ADDR}}</label>
                     </div>
                     <div class="col-md-10">
                         <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.ccEmailAddr" />
@@ -86,37 +71,45 @@
                 <br>
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSG_TEXT}}">{{vm.vari[0].MSG_TEXT}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].MSG_TEXT}}">{{vm.vari[0].MSG_TEXT}}</label>
                     </div>
                     <div class="col-md-10">
-                        <textarea rows="7" cols="55" ng-disabled="true" ng-model="vm.currentSelectedMsg.messageText"></textarea>
+                        <textarea rows="7" cols="55" ng-disabled="true"
+                            ng-model="vm.currentSelectedMsg.messageText"></textarea>
                     </div>
                 </div>
                 <br>
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CREATED_DATE}}">{{vm.vari[0].CREATED_DATE}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].CREATED_DATE}}">{{vm.vari[0].CREATED_DATE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" type="datetime" ng-disabled="true" ng-model="vm.currentSelectedMsg.createdDate" />
+                        <input class="form-control" type="datetime" ng-disabled="true"
+                            ng-model="vm.currentSelectedMsg.createdDate" />
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SENT_DATE}}">{{vm.vari[0].SENT_DATE}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].SENT_DATE}}">{{vm.vari[0].SENT_DATE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input class="form-control" type="datetime" ng-disabled="true" ng-model="vm.currentSelectedMsg.sentMsgDate" />
+                        <input class="form-control" type="datetime" ng-disabled="true"
+                            ng-model="vm.currentSelectedMsg.sentMsgDate" />
                     </div>
                 </div>
                 <br>
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSG_STATUS}}">{{vm.vari[0].MSG_STATUS}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].MSG_STATUS}}">{{vm.vari[0].MSG_STATUS}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.rStatus" />
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSG_TYPE}}">{{vm.vari[0].MSG_TYPE}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].MSG_TYPE}}">{{vm.vari[0].MSG_TYPE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedMsg.messageType" />
@@ -127,7 +120,8 @@
                 <button type="button" class="btn btn-sm btn-primary"
                     ng-disabled="vm.screenIsViewOnly || vm.currentSelectedMsg.rStatus != 'E'"
                     ng-click="vm.resendEmailMsg()">{{vm.vari[0].RESEND}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.emailModalHide()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-click="vm.emailModalHide()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

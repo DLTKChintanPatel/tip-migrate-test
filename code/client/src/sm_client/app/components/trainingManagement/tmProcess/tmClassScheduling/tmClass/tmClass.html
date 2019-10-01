@@ -25,9 +25,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_PURPOSE}}">{{vm.vari[0].CLASS_PURPOSE}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <div id="classPurpose" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px;"
-                            ng-model="vm.classPurpose" ng-change="vm.classPurposeChanged()">
-                        </div>
+                        <div id="classPurposeContainer" dx-html-editor="vm.getEditorConfigForClassPurpose()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -311,9 +309,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSTRUCTOR_COMMENTS}}">{{vm.vari[0].INSTRUCTOR_COMMENTS}}</legend>
                 <div class="row">
                     <div class="col-md-12 col-sm-11">
-                        <div id="instructorComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px;"
-                            ng-model="vm.instructorComments" ng-change="vm.instructorCommentsChanged()">
-                        </div>
+                        <div id="instructorCommentsContainer" dx-html-editor="vm.getEditorConfigForRemarks()"></div>
                     </div>
                 </div>
                 <div class="row">

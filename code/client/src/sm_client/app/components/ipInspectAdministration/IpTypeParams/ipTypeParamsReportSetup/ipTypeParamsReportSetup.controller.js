@@ -50,7 +50,6 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
 
     loadIpTypeReportMemoData(elementId,modelProperty, mtsn){
         if(this.domain.selectedListRow){
-            $('#'+elementId).attr('contenteditable',this.domain.setScreenAccess());
             let memoTextReqDto = {
                 "moduleType": "IP",
                 "rStatus": "A",
@@ -63,37 +62,79 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this[modelProperty] = data.memoHtml;
-                            $("#"+elementId).html(this[modelProperty]);
                             this.domain.selectedListRow[modelProperty] = this[modelProperty]
                         }
                         else{
-                            $("#"+elementId).html("");
+                            this[modelProperty] = "";
                         }
                     });
             }
             else{
-                $("#"+ elementId).html("");
+                this[modelProperty] = "";
             }
-        }
-        else{
-            $('#'+elementId).attr('contenteditable',false);
         }
     }
 
     reportHeaderChanged(){
-        this.domain.selectedListRow.reportHeaderCommentsText = $("#reportHeaderComments").html();
+        this.domain.selectedListRow.reportHeaderCommentsText = this.reportHeaderCommentsText;
         this.domain.selectedListRow.isHeaderTextRevised = "T";
         this.dataChanged()
     }
 
     reportFooterChanged(){
-        this.domain.selectedListRow.reportFooterCommentsText = $("#reportFooterComments").html();
+        this.domain.selectedListRow.reportFooterCommentsText = this.reportHeaderCommentsText;
         this.domain.selectedListRow.isFooterTextRevised = "T";
         this.dataChanged()
     }
 
     cleanup ( eventType, event ) {
        return this.cleanupHandlerEvent ( eventType, event ) ;
+    }
+
+    getEditorConfigHeader() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reportHeaderChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reportHeaderCommentsText',
+            "readOnly": 'vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigFooter() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reportFooterChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reportFooterCommentsText',
+            "readOnly": 'vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
   
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4A06D0A5E54D29DFF46B49AFF4580477E79B4EDE205F36CD7A24107B42F37884
+// LINT_TAG ED685DB6A68F5F1ED320A27C317CCB2373E22B27FE63F4B4780ED37F267A34C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,9 @@ class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = riMaintenanceDomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;

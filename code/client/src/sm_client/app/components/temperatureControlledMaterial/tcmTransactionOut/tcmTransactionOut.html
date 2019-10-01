@@ -13,6 +13,14 @@
 </div>
 <div class="white-bk">
     <div class="row margin-btn-rows">
+        <div class="col-md-10"></div>
+        <div class="col-md-2">
+            <div ng-if="vm.currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
+                <button type="button" class="btn btn-primary" ng-click="vm.showLocateMaterialModal()">{{vm.vari[0].LOCATE_MATERIAL}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
@@ -39,16 +47,16 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-8">
+        <div class="col-md-4">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
-                        width = "400px"
                         maxlength="160"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
+						ng-blur="vm.loadPn()"
                         ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
@@ -70,9 +78,7 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-4">
+       <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
@@ -82,6 +88,19 @@
                 ng-disabled="vm.screenReadOnly === true">
             </select>
         </div>
+	</div>
+	<div class="row margin-btn-rows">
+        <div class="col-md-offset-4 col-md-4">
+            <label class="ng-binding">{{vm.vari[0].PART_NUMBER}}</label><span>
+            </span>
+            <select class="form-control" id="partNumberFld"
+                ng-options="type for type in vm.pnList"
+                ng-model="vm.currentRecord.partNumber"
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
+            </select>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
                 <label>{{vm.vari[0].LOCATION_CODE}}</label>
@@ -119,8 +138,6 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class = "row">
         <div class="col-md-4">
             <label class="ng-binding">{{vm.vari[0].ALLOCATION_STATUS}}</label><span>
                 <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
@@ -367,3 +384,187 @@
         </div>
     </div>
 </div>
+
+<!-- TCM Filtered Work Order BOM Modal -->
+<div class="modal" id="tcmFilteredWorkOrderBomModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TCM_FILTERED_WORK_ORDER_BOM}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.workOrder" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partNumber" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PART_DESCRIPTION}}">{{vm.vari[0].PART_DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partDesc" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.project" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK}}">{{vm.vari[0].TASK}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.task" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUIRED_QUANTITY}}">{{vm.vari[0].REQUIRED_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.requiredQty" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_QUANTITY}}">{{vm.vari[0].AVAILABLE_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.tcmBomRecordAvailableQty" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid
+                            gridcontainer="vm.tcmFilteredWorkOrderBomGridContainer"
+                            gridconfig="vm.tcmFilteredWorkOrderBomGridConfig"
+                            results="vm.tcmFilteredWorkOrderBomList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-click="vm.hideLocateMaterialModal()">{{vm.vari[0].UPPER_OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Material Modal -->
+<div class="modal" id="availableMaterialModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].AVAILABLE_MATERIAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partNumber" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PART_DESCRIPTION}}">{{vm.vari[0].PART_DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partDesc" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.project" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK}}">{{vm.vari[0].TASK}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.task" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUIRED_QUANTITY}}">{{vm.vari[0].REQUIRED_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.transactionQty" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_QUANTITY}}">{{vm.vari[0].AVAILABLE_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input class="form-control" ng-disabled="true" ng-model="vm.availableMaterialAvailableQty" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid
+                            gridcontainer="vm.availableMaterialGridContainer"
+                            gridconfig="vm.availableMaterialGridConfig"
+                            results="vm.availableMaterialList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary"
+                    ng-click="vm.hideAvailableMaterialModal()">{{vm.vari[0].UPPER_OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+

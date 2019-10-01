@@ -1,4 +1,4 @@
-// LINT_TAG C5C2ED4DAE9B9B0B92FC3BAB98E44039E93ABD87A20995A50182A39072939031
+// LINT_TAG E661040EF8C26BF41F2961A39B7B39B017D9F51D1F2C65B7D1D2115728FFEAD4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,7 +21,7 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridCanEdit = false;
         this.operationCodeListGridData = [];
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -162,11 +162,11 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
-            if (this.domain.currentSelectedOperationRecord.planNumber != null) {
-                this.domain.deleteDisable = true;
-            } else {
-                this.domain.deleteDisable = false;
-            }
+            // if (this.domain.currentSelectedOperationRecord.planNumber != null) {
+            this.domain.deleteDisable = true;
+            // } else {
+            //     this.domain.deleteDisable = false;
+            // }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);

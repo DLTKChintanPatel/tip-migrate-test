@@ -403,7 +403,7 @@ class GtProcessIdentController extends GtProcessController {
                 "bindValue":               "commentText",
                 "attachmentSettingsName":  "commentAttachSettings",
                 "attachmentSaveEventName": "saveCommentAttachments",
-                "ngChangeEventName":       "updateCommentText",
+                // "ngChangeEventName":       "updateCommentText",
                 "drawRedBorder":           false,
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "isLockIconVisible":       false,
@@ -469,8 +469,10 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessOrig = angular.copy(self.domain.gtProcessIdent);
         self.assignViewDataSources(self.criticalView, self.commentsView);
         self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
+        $("#commentText").attr('contenteditable', false);
         setTimeout(function () {
             self.dataLoading = false;
+            $("#commentText").attr('contenteditable', false);
         }, 250);
     }
 }

@@ -11,10 +11,6 @@ class StandardTextFormViewController extends StandardTextController {
         this.standardTextFormViewService = standardTextFormViewService;
         let self = this;
         this.loading = false;
-        let editable = document.getElementById('commentsMemo');
-        editable.addEventListener('input', () => {
-            this.updateStandardTextCommentsText();
-        });
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewStandardTextRecord());
@@ -55,18 +51,7 @@ class StandardTextFormViewController extends StandardTextController {
         this.dataModified();
     }
 
-    updateStandardTextCommentsText() {
-        if (!this.loading && $('#commentsMemo').html() != this.standardTextComments) {
-            this.standardTextUpdated = true;
-            this.standardTextComments = $('#commentsMemo').html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
-        }
-    }
-
     loadStandardTextComments() {
-        $('#commentsMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.record && !this.standardTextUpdated) {
             let standardTextCommentsRequestDto = {
                 "moduleType":   "G",
@@ -83,7 +68,6 @@ class StandardTextFormViewController extends StandardTextController {
                         this.loading = true;
                         this.standardTextUpdated = false;
                         this.standardTextComments = data.memoHtml;
-                        $('#commentsMemo').html(data.memoHtml);
                         setTimeout(() => {
                             this.loading = false;
                         }, 300);
@@ -92,7 +76,6 @@ class StandardTextFormViewController extends StandardTextController {
             } else {
                 this.standardTextUpdated = false;
                 this.standardTextComments = '';
-                $('#commentsMemo').html('');
             }
         }
     }
@@ -212,6 +195,30 @@ class StandardTextFormViewController extends StandardTextController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.standardTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardTextComments',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

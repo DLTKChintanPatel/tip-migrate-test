@@ -131,7 +131,6 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
     }
 
     loadCommentData (gtTypeHist) {
-        $('#commentsText').attr('contenteditable', false);
         if (gtTypeHist && gtTypeHist.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "NC",
@@ -142,14 +141,40 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#commentsText").html(data.data.memoHtml);
+                        this.commentsForType = data.data.memoHtml;
                     } );
             } else {
-                $("#commentsText").html("");
+                this.commentsForType = "";
             }
         } else {
-            $("#commentsText").html("");
+            this.commentsForType = "";
         }
+    }
+
+    getEditorConfigComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsForType',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+    
+    getEditorConfigReport() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.certificationreportForType',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

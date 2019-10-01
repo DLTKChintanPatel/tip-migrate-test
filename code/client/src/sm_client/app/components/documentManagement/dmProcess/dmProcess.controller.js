@@ -184,11 +184,11 @@ class dmProcessController extends ComponentController {
     }
 
     documentObsoletedClickRestore () {
-        $('#documentObsoletedComments').html('');
+        this.documentObsoleteCommentModel = "";
     }
 
     documentObsoletedClickOk () {
-        let comments = $('#documentObsoletedComments').html();
+        let comments = this.documentObsoleteCommentModel;
         angular.element('#obsoleteCommentsModal').modal('hide');
         this.setDmObosolete(comments);
     }
@@ -1059,7 +1059,7 @@ class dmProcessController extends ComponentController {
     }
 
     reverseDm(dependancyVal, updateChildren) {
-        let reverseComments = $('#documentReverseComments').html();
+        let reverseComments = this.documentReverseCommentModel;
 
         let params = {
             "businessUnit":   this.userData.businessUnit,
@@ -1199,7 +1199,7 @@ class dmProcessController extends ComponentController {
     }
 
     reassignDm() {
-        let reverseComments = $('#documentReassignComments').html();
+        let reverseComments = this.documentReassignCommentModel;
 
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1527,6 +1527,58 @@ class dmProcessController extends ComponentController {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp) {
             this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
+    }
+
+    getEditorConfigDocReversalComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigDocRevComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReverseCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigDocReassignComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReassignCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigObsComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentObsoleteCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

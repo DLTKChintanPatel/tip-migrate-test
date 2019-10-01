@@ -32,8 +32,6 @@ class assetRepairFormViewController extends AssetRepairController {
             this.updateDateFormatsToJSFormat(this);
         }
 
-        $( "#commentsText" ).prop('contenteditable', !this.domain.viewOnly );
-
         if (this.domain.recordEdited) {
             this.record = {
                 "businessUnit": this.userData.businessUnit
@@ -219,6 +217,29 @@ class assetRepairFormViewController extends AssetRepairController {
 
     saveUpdateAssetRepair(params) {
         return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.recordEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.viewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsForType',
+            "readOnly": 'vm.domain.viewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

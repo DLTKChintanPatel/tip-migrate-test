@@ -1,34 +1,32 @@
 // LINT_TAG 9A877CCF8ABBE475D6261AF611DB51B85C93C52E9BB68662CC8AA92FFFFC5C76
 'use strict';
 import $log from 'hlog';
-import RiClauseController from '../riClause.controller'
+import RiClauseController from '../riClause.controller';
 
 class RiClauseFormViewController extends RiClauseController {
     constructor(riClauseFormViewService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $location, $timeout, riClauseService, messageDialogBoxService) {
-        super("riClauseFormView", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riClauseFormView", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riClauseFormViewService = riClauseFormViewService;
         let self = this;
 
         this.commentLoading = false;
-        let editable = document.getElementById('clauseMemo');
-        editable.addEventListener('input', () => { this.updateClauseCommentsText(); });
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewRiClauseRecord())
+            this.changeRecordTo(this.getNewRiClauseRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('RI_CLAUSE_RECORD_CHANGED', function (event, arg) {
-            if(self.domain.newRecord) {
-                self.changeRecordTo(self.getNewRiClauseRecord())
+            if (self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiClauseRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_RI_CLAUSE_CHANGES', (event) => {
             this.saveData();
         });
@@ -37,7 +35,7 @@ class RiClauseFormViewController extends RiClauseController {
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -48,10 +46,12 @@ class RiClauseFormViewController extends RiClauseController {
     }
 
     updateClauseCommentsText() {
-        if(!this.commentLoading && $('#clauseMemo').html() != this.record.clauseCommentsText) {
+        if (!this.commentLoading && this.unusedModel != this.record.clauseCommentsText) {
             this.record.clauseCommentsUpdated = true;
-            this.record.clauseCommentsText = $('#clauseMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
+            this.record.clauseCommentsText = this.unusedModel;
+            setTimeout(() => {
+                this.dataModified();
+            }, 0);
         }
     }
 
@@ -66,30 +66,32 @@ class RiClauseFormViewController extends RiClauseController {
             };
             if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
                 this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.commentLoading = true;
                         this.record.clauseCommentsUpdated = false;
                         this.record.clauseCommentsText = data.memoHtml;
-                        $('#clauseMemo').html(data.memoHtml);
-                        setTimeout(() => { this.commentLoading = false; }, 300);
+                        this.unusedModel = data.memoHtml;
+                        setTimeout(() => {
+                            this.commentLoading = false;
+                        }, 300);
                     }
                 });
             } else {
                 this.record.clauseCommentsUpdated = false;
                 this.record.clauseCommentsText = '';
-                $('#clauseMemo').html('');
+                this.unusedModel = "";
             }
         }
     }
-        
+
     getNewRiClauseRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
-        }
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      'A'
+        };
     }
 
     initializeAttachmentBar() {
@@ -107,8 +109,8 @@ class RiClauseFormViewController extends RiClauseController {
         this.setupAttachBars(this.clauseAttachmentSettings);
     }
 
-    validationCheck(){
-        if(!this.record.clauseCode || !this.record.clauseCode.trim()) {
+    validationCheck() {
+        if (!this.record.clauseCode || !this.record.clauseCode.trim()) {
             this.messageDialogBoxService.show(this.vari[0].MISSING_CLAUSE_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#clauseCode').focus();
             });
@@ -122,41 +124,41 @@ class RiClauseFormViewController extends RiClauseController {
         this.dataModified();
     }
 
-    saveData(){
+    saveData() {
         if (this.validationCheck()) {
             return;
         }
         let params = {
-            clauseCode: {
+            "clauseCode": {
                 ...this.record
             },
-            isNew: this.domain.newRecord,
-            textUpdated: this.record.clauseCommentsUpdated,
-            memoText: this.record.clauseCommentsText,
-            businessUnit: this.userData.businessUnit
+            "isNew":        this.domain.newRecord,
+            "textUpdated":  this.record.clauseCommentsUpdated,
+            "memoText":     this.record.clauseCommentsText,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.riClauseFormViewService.saveOrUpdateClauseCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if(data.message === 'DUPLICATE_CLAUSE_CODE') {
+                if (data.message === 'DUPLICATE_CLAUSE_CODE') {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#clauseCode').focus();
                     });
                 } else {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-            } else if (data.clauseCode){
+            } else if (data.clauseCode) {
                 this.domain.currentSelectedRecord = data.clauseCode;
                 let index = this.domain.originalGridData.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.clauseCode == this.domain.currentSelectedRecord.clauseCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -165,7 +167,7 @@ class RiClauseFormViewController extends RiClauseController {
                 this.clearFlags();
                 this.Scope.$broadcast('RI_CLAUSE_RECORD_CHANGED');
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -184,6 +186,29 @@ class RiClauseFormViewController extends RiClauseController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateClauseCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.unusedModel',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

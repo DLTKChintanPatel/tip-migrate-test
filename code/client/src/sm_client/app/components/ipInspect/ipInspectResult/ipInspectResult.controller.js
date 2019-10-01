@@ -3132,6 +3132,30 @@ class IpInspectResultController extends IpInspectController {
             }
         });
     }
+
+    getEditorConfigForInspRem() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateInstructionRemarks();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentInspectorRemarks',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default IpInspectResultController;
