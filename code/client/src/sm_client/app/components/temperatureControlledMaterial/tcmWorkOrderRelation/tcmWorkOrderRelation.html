@@ -60,8 +60,7 @@
                     </i>
                 </span>
                 <span
-                    ng-hide="true"
-                    ng-click="vm.openCustomerFindForm()"
+                    ng-click="vm.acceptChange()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">
                     <i class="fa fa-refresh">
@@ -88,20 +87,20 @@
                 <button class="btn" title="End" ng-click="vm.lastRecord()"
                     ng-disabled="vm.domain.buttonDisableState.last"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New"
+                <!-- <button class="btn" title="New"
                     ng-click="vm.newRecord()"
                     ng-disabled="vm.domain.buttonDisableState.new || vm.isScreenReadOnly === true "><i
-                        class="glyphicon glyphicon-plus noMargin"></i></button>
+                        class="glyphicon glyphicon-plus noMargin"></i></button> -->
                 <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
                     ng-disabled="vm.domain.buttonDisableState.delete  || vm.isScreenReadOnly === true"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.acceptChange()"
+                <!-- <button class="btn" title="Save" ng-click="vm.acceptChange()"
                     ng-disabled="vm.domain.buttonDisableState.accept  || vm.isScreenReadOnly === true"><i
                         class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelChange()"
                     ng-disabled="vm.domain.buttonDisableState.cancel  || vm.isScreenReadOnly === true">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
+                </button> -->
             </div>
         </div>
     </div>

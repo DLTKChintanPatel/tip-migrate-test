@@ -164,6 +164,10 @@ class NcIdentificationController extends NonconformanceController {
             self.saveData();
         });
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'CANCEL_DATA', () => {
             $log.info("CANCEL_DATA");
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
@@ -420,6 +424,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
             }
@@ -431,6 +438,9 @@ class NcIdentificationController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if (this.receiving) {
@@ -452,6 +462,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 if (this.receiving) {
                     this.quantityView.map(function (i) {
@@ -472,6 +485,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 if (this.receiving) {
                     this.standardView.map(function (i) {
@@ -491,6 +507,9 @@ class NcIdentificationController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if (this.receiving) {
@@ -3423,37 +3442,39 @@ class NcIdentificationController extends NonconformanceController {
     saveConfiguration() {
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let ncType = this.ncType.typeCode;
-                let typeRev = this.ncType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let standardView = this.getViewWithoutDataSources(this.standardView);
-                let partView = this.getViewWithoutDataSources(this.partView);
-                let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+        // this.saveNcType().then(success => {
+        // if (success) {
+        this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let partView = this.getViewWithoutDataSources(this.partView);
+        let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     ncType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ncType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessNcIdent').modal('show');
             }
         });
+        // }
+        // });
     }
 
     loadTraceByLotGrid() {

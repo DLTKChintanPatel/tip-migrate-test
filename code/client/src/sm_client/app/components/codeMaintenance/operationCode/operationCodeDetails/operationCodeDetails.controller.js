@@ -1,4 +1,4 @@
-// LINT_TAG 5C38F415E664EBA15B8B544D9780B35187B4014BA89BF4FF99D8329D52626E75
+// LINT_TAG 5289CD6B6F6D51251B783D3E9CC5EB13A3870285EC0DED7DCAACBFD8DC8F2D21
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -64,13 +64,14 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
 
-        // if ( this.domain.isNewOperationCodeMode ) {
-        //     this.domain.isNewOperationCodeMode = false;
-        //     self1.createNewOperationCode();
-        // }
+        if (this.domain.isNewOperationCodeMode) {
+            this.domain.isNewOperationCodeMode = false;
+            self1.createNewOperationCode();
+        }
     }
 
     initializeVariables () {
+        this.domain.createNewDisable = false;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
@@ -222,10 +223,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = "";
 
+        this.domain.createNewDisable = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = false;
-        this.isDataModified = false;
+        this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
@@ -450,6 +452,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } else {
                     this.operationCodeAuditTrailListGridData = [];
                 }
+                
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             }
         } );
     }

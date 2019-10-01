@@ -1,4 +1,4 @@
-// LINT_TAG E9E6E6959E5F2736EF9B1C0E2DE7760D9231C2FB54F55EF7B4450AF1D3D69442
+// LINT_TAG F238A170759ADBF65876D219667387AEE13EF6511AD0E6D331AA069380EC55B
 'use strict';
 import $log from 'hlog';
 
@@ -514,8 +514,8 @@ class OperationCustomDataCaptureService {
                     let cellvalue = null;
                     if (data.elementType == 'datetime')
                         cellvalue = lang.DATE_AND_TIME;
-                    else if (data.elementType == 'timeControlled')
-                        cellvalue = lang.TIME_CONTROLLED;
+                    else if (data.elementType == 'timeLapseEvent')
+                        cellvalue = lang.TIME_LAPSE_EVENT;
 
                     return cellvalue;
                 }
@@ -549,7 +549,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.MINIMUM_DURATION,
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
-                    let cellvalue = data.attributes && data.attributes.minDuration ? data.attributes.minDuration : null;
+                    let cellvalue = data.minDuration ? data.minDuration : null;
                     return cellvalue;
                 }
             },
@@ -560,7 +560,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.MAXIMUM_DURATION,
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
-                    let cellvalue = data.attributes && data.attributes.maxDuration ? data.attributes.maxDuration : null;
+                    let cellvalue = data.maxDuration ? data.maxDuration : null;
                     return cellvalue;
                 }
             },
