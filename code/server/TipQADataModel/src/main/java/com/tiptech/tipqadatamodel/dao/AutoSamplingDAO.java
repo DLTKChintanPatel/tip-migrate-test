@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -34,6 +35,8 @@ public class AutoSamplingDAO extends BaseDAO {
 
     @Autowired
     private AgentLog agentLog;
+    
+    private final Long DFLT_DAYS = 730L;
 
     /* Enums */
     public static enum RI_AUTO_SAMP_RELATION {
@@ -225,9 +228,21 @@ public class AutoSamplingDAO extends BaseDAO {
         public Long riRiGoodRcpts;
         public Long riNcBadQty;
         public Long ip1916BadDays;
+        public Long ri1916BadDays;
         public Long ip1916GoodDays;
+        public Long ri1916GoodDays;
         public String z14StopSamp;
         public Long z14NumStopSamp;
+        public String riZ14StopSamp;
+        public Long riZ14NumStopSamp;
+        public Long ipIpSetupSn;
+        public Long ipDayOverrideTight;
+        public Long ipIpGoodDays;
+        public Long ipIpGoodRcpts;
+        public Long ipScrBadDays;
+        public Long ipScrBadQty;
+        public Long ipNcBadDays;
+        public Long ipNcBadQty;
         
         public RI_AUTO_SAMP_RELATION riAutoSampKeyRel;
         
@@ -236,9 +251,59 @@ public class AutoSamplingDAO extends BaseDAO {
         public boolean saveLog;
         public List<AgentLogDTO> logs;
         public String businessUnit;
+        public String mbu;
     }
     
-    /* All Auxilary DTO */
+    /* Level 1 method */
+    public Boolean GetSetUpParametersIP(SetupParameters setupParameters){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM IP_SETUP A" );
+        sb.append( " WHERE A.IPSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
+        sb.append( "  FROM IP_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpSetup.class );
+        query.setParameter( "BUSINESS_UNIT", setupParameters.businessUnit );
+
+        IpSetup ipSetup = (IpSetup) query.uniqueResult();
+        if(ipSetup != null) {
+            setupParameters.ipIpSetupSn = ipSetup.getIpsetupSn();
+            setupParameters.ipDayOverrideTight = convertToLong(ipSetup.getDayOverrideTight(), 0L);
+            setupParameters.ipIpGoodDays = convertToLong(ipSetup.getIpGoodDays(), 0L);
+            if(setupParameters.ipIpGoodDays < 1) {
+                setupParameters.ipIpGoodDays = DFLT_DAYS;
+            }
+            setupParameters.ipIpGoodRcpts = convertToLong(ipSetup.getIpGoodRcpts(), 0L);
+            setupParameters.ipScrBadDays = convertToLong(ipSetup.getIpScrapDays(), 0L);
+            if(setupParameters.ipScrBadDays < 1) {
+                setupParameters.ipScrBadDays = DFLT_DAYS;
+            }
+            setupParameters.ipScrBadQty = convertToLong(ipSetup.getIpScrapRcpts(), 0L);
+            setupParameters.ipNcBadDays = convertToLong(ipSetup.getNcBadDays(), 0L);
+            if(setupParameters.ipNcBadDays < 1) {
+                setupParameters.ipNcBadDays = DFLT_DAYS;
+            }
+            setupParameters.ip1916GoodDays = convertToLong(ipSetup.getIpGoodDays1916(), 0L);
+            if(setupParameters.ip1916GoodDays < 1) {
+                setupParameters.ip1916GoodDays = DFLT_DAYS;
+            }
+            setupParameters.ip1916BadDays = convertToLong(ipSetup.getIpBadDays1916(), 0L);
+            if(setupParameters.ip1916BadDays < 1) {
+                setupParameters.ip1916BadDays = DFLT_DAYS;
+            }
+            setupParameters.ipNcBadQty = convertToLong(ipSetup.getNcBadQty(), 0L);
+            setupParameters.z14NumStopSamp = convertToLong(ipSetup.getZ14NumStopSamp(), 0L);
+            setupParameters.z14StopSamp = ipSetup.getZ14StopSampling();
+        }
+        return ipSetup != null;
+    }
+    
+    /* All Auxilary DTO For Level 2*/
     public class RIMovementResultDTO {
         public String partNumber;
         public String partFamily;
@@ -306,8 +371,50 @@ public class AutoSamplingDAO extends BaseDAO {
         }
     }
     
+    public class BuildProcessRIQueryDTO {
+        public Long SN;
+        public String partNumber;
+        public String supplier;
+        public String siteCode;
+        public String manufacturer;
+        public String partFamily;
+        public Date sourceDate;
+        public String ID;
+        public String businessUnit;
+        public String discontinue;
+        public String useAsSamp;
+        public Date changeEvent;
+        public String currLevel;
+        public String planCode;
+        public long riMasterPk;
+        
+        BuildProcessRIQueryDTO(){}
+        BuildProcessRIQueryDTO(Object[] element) {
+            SN = convertToLong(element[0]);
+            partNumber = String.valueOf(element[1]);
+            supplier = String.valueOf(element[2]);
+            siteCode = String.valueOf(element[3]);
+            manufacturer = String.valueOf(element[4]);
+            partFamily = String.valueOf(element[5]);
+            sourceDate = element[6] == null ? null : (Date) element[6];
+            ID = String.valueOf(element[7]);
+            businessUnit = String.valueOf(element[8]);
+            discontinue = String.valueOf(element[9]);
+            useAsSamp = String.valueOf(element[10]);
+            changeEvent = element[11] == null ? null : (Date) element[11];
+            currLevel = String.valueOf(element[12]);
+            planCode = String.valueOf(element[13]);
+            riMasterPk = convertToLong(element[14]);
+        }
+    }
+    
     
     /* Level 2 Methods */
+    
+    
+    public void IPAdjustments(SetupParameters setupParameters) {
+        
+    }
     
     private BigDecimal getMaxFailQty(BigDecimal critQty,
             String currentLevel,
@@ -326,6 +433,549 @@ public class AutoSamplingDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         BigDecimal value = (BigDecimal) query.uniqueResult();
         return value;
+    }
+    
+    public void ProcessRIZ14(SetupParameters setupParameters) throws SQLException {
+        Date now = dateUtils.getCurrentDBDate();
+        Date ChangeEvent = null;
+        String tmpPartNum = "";
+        String tmpSupplier = "";
+        String tmpSiteCode = "";
+        String tmpMan = "";
+        String tmpPFAM = "";
+        Long RiMasterPk = null;
+        String PlanCode = "";
+        String CurrentLevel = "";
+        String CurrentBU = "";
+        int good = 0;
+        int bad = 0;
+        int swIdx = 0;
+        BigDecimal critQty = BigDecimal.ZERO;
+        String GoodRISNs = "";
+        List<Long> GoodRISNList = new ArrayList<>();
+        QueryClass qTemp = new QueryClass();
+        BuildProcessRIQuery("Z14",
+                qTemp, 
+                setupParameters.srNcStatusRate,
+                setupParameters.riAutoSampKeyRel,
+                setupParameters.riAllowAllNcSamp,
+                setupParameters.riAutoSampExcludePn);
+        
+        qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+        qTemp.addParameter("BU", setupParameters.businessUnit);
+        qTemp.addParameter("MBU", setupParameters.mbu);
+        
+        PopulateTmpTable(qTemp);
+        
+        List<BuildProcessRIQueryDTO> riQueryResultList = new ArrayList<>();
+        
+        qTemp.result.forEach((element) -> {
+            BuildProcessRIQueryDTO dto = new BuildProcessRIQueryDTO(element);
+            if(dto.partNumber == null || dto.partNumber.isEmpty()) {
+                dto.partNumber = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.manufacturer == null || dto.manufacturer.isEmpty()) {
+                dto.manufacturer = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.supplier == null || dto.supplier.isEmpty()) {
+                dto.supplier = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.siteCode == null || dto.siteCode.isEmpty()) {
+                dto.siteCode = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.partFamily == null || dto.partFamily.isEmpty()) {
+                dto.partFamily = setupParameters.riDfltKeyRelVal;
+            }
+            riQueryResultList.add(dto);
+        });
+        
+        if(!riQueryResultList.isEmpty()) {
+            tmpPartNum = riQueryResultList.get(0).partNumber;
+            tmpSupplier = riQueryResultList.get(0).supplier;
+            tmpSiteCode = riQueryResultList.get(0).siteCode;
+            tmpMan = riQueryResultList.get(0).manufacturer;
+            tmpPFAM = riQueryResultList.get(0).partFamily;
+        }
+        
+        List<Boolean> slidingWindow = new ArrayList<>(riQueryResultList.size()+6);
+        for(int i=0;i<slidingWindow.size();i++) {
+            slidingWindow.set(i, Boolean.FALSE);
+        }
+        // TODO: TrimDoubleDipping(qTemp);
+        
+        for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+            // Following code is replacing KeyEval; need to clarify about this
+            if (!tmpPartNum.equals(tblResults.partNumber)
+                    || !tmpSupplier.equals(tblResults.supplier)
+                    || !tmpSiteCode.equals(tblResults.siteCode)
+                    || !tmpMan.equals(tblResults.manufacturer)
+                    || !tmpPFAM.equals(tblResults.partFamily)) {
+                break;
+            }
+            try {
+                tmpPartNum = tblResults.partNumber;
+                tmpSupplier = tblResults.supplier;
+                tmpSiteCode = tblResults.siteCode;
+                tmpMan = tblResults.manufacturer;
+                tmpPFAM = tblResults.partFamily;
+                RiMasterPk = tblResults.riMasterPk;
+                PlanCode = tblResults.planCode;
+                CurrentLevel = tblResults.currLevel;
+                CurrentBU = tblResults.businessUnit;
+                if ("Z14R".equals(CurrentLevel) && "NB".contains(tblResults.ID)) {
+                    ChangeEvent = tblResults.sourceDate;
+                    CurrentLevel = "Z14N";
+                    UpdateProcessRI(TDirection.diTighten,
+                            CurrentLevel,
+                            tmpPartNum,
+                            setupParameters.riSubstPartRev,
+                            tmpSupplier,
+                            tmpSiteCode,
+                            tmpMan,
+                            tmpPFAM,
+                            ChangeEvent,
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                            RiMasterPk,
+                            PlanCode,
+                            setupParameters.businessUnit,
+                            false,
+                            setupParameters.logId,
+                            setupParameters.logs,
+                            setupParameters.saveLog);
+                } else if ("Z14N".equals(CurrentLevel)){
+                    if("G".equals(tblResults.ID)) {
+                        slidingWindow.set(swIdx%5, Boolean.TRUE);
+                        swIdx++;
+                        good++;
+                        if(GoodRISNs == null || GoodRISNs.isEmpty()) {
+                            GoodRISNList.clear();
+                            GoodRISNs = String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        } else {
+                            GoodRISNs += "," + String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                        }
+                        if(CurrentBU == null ? tblResults.businessUnit != null : !CurrentBU.equals(tblResults.businessUnit)) {
+                            critQty = critQty.add(CalcCritQty(GoodRISNList, "RI", PlanCode, CurrentBU));
+                            GoodRISNList.clear();
+                            GoodRISNs = String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        }
+                        if(good >= 10) {
+                            critQty = critQty.add(CalcCritQty(GoodRISNList, "RI", PlanCode, CurrentBU));
+                            BigDecimal maxFailQty = getMaxFailQty(critQty,
+                                    "Z14N", "Z1.4", setupParameters.businessUnit);
+                            if(maxFailQty != null && maxFailQty.intValue() < 999) {
+                                ChangeEvent = tblResults.sourceDate;
+                                CurrentLevel = "Z14R";
+                                UpdateProcessRI(TDirection.diRelax,
+                                        CurrentLevel,
+                                        tmpPartNum,
+                                        setupParameters.riSubstPartRev,
+                                        tmpSupplier,
+                                        tmpSiteCode,
+                                        tmpMan,
+                                        tmpPFAM,
+                                        ChangeEvent,
+                                        "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                        RiMasterPk,
+                                        PlanCode,
+                                        setupParameters.businessUnit,
+                                        false,
+                                        setupParameters.logId,
+                                        setupParameters.logs,
+                                        setupParameters.saveLog);
+                                GoodRISNs = "";
+                                GoodRISNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
+                            }
+                        }
+                    } else if ("BN".contains(tblResults.ID)) {
+                        GoodRISNs = "";
+                        GoodRISNList.clear();
+                        good = 0;
+                        slidingWindow.set(swIdx % 5, Boolean.FALSE);
+                        swIdx++;
+                        if(Check2outof5(swIdx, slidingWindow)) {
+                            ChangeEvent = tblResults.sourceDate;
+                            CurrentLevel = "Z14T";
+                            UpdateProcessRI(TDirection.diTighten,
+                                    CurrentLevel,
+                                    tmpPartNum,
+                                    setupParameters.riSubstPartRev,
+                                    tmpSupplier,
+                                    tmpSiteCode,
+                                    tmpMan,
+                                    tmpPFAM,
+                                    ChangeEvent,
+                                    "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                    RiMasterPk,
+                                    PlanCode,
+                                    setupParameters.businessUnit,
+                                    false,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            swIdx = 0;
+                            for(int i=0;i<slidingWindow.size();i++) {
+                                slidingWindow.set(i, Boolean.FALSE);
+                            }
+                        }
+                    }
+                } else if ("Z14T".equals(CurrentLevel)) {
+                    if("G".equals(tblResults.ID)) {
+                        good++;
+                    } else {
+                        good = 0;
+                    }
+                    bad++;
+                    if(good >= 5) {
+                        ChangeEvent = tblResults.sourceDate;
+                        CurrentLevel = "Z14N";
+                        UpdateProcessRI(TDirection.diRelax,
+                            CurrentLevel,
+                            tmpPartNum,
+                            setupParameters.riSubstPartRev,
+                            tmpSupplier,
+                            tmpSiteCode,
+                            tmpMan,
+                            tmpPFAM,
+                            ChangeEvent,
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                            RiMasterPk,
+                            PlanCode,
+                            setupParameters.businessUnit,
+                            false,
+                            setupParameters.logId,
+                            setupParameters.logs,
+                            setupParameters.saveLog);
+                        good = 0;
+                        bad = 0;
+                    } else {
+                        // confusion, why are we using ip setup params
+                        if("T".equals(setupParameters.riZ14StopSamp) 
+                                && bad >= setupParameters.riZ14NumStopSamp.intValue()) {
+                            bad = 0;
+                            ChangeEvent = tblResults.sourceDate;
+                            CurrentLevel = "Z14T";
+                            UpdateProcessRI(TDirection.diTighten,
+                                CurrentLevel,
+                                tmpPartNum,
+                                setupParameters.riSubstPartRev,
+                                tmpSupplier,
+                                tmpSiteCode,
+                                tmpMan,
+                                tmpPFAM,
+                                ChangeEvent,
+                                "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                RiMasterPk,
+                                PlanCode,
+                                setupParameters.businessUnit,
+                                true,
+                                setupParameters.logId,
+                                setupParameters.logs,
+                                setupParameters.saveLog);
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                String recDetail = "BusinessUnit: " + setupParameters.businessUnit
+                        + " Record Key: Part Number = " + tmpPartNum
+                        + " Supplier = " + tmpSupplier 
+                        + " Site Code = " + tmpSiteCode 
+                        + " MANUFACTURER = " + tmpMan 
+                        + " Part Family = " + tmpPFAM;
+                addAgentLogDetails(setupParameters.logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.Process1916RI Exception: " + ex.getMessage() + recDetail,
+                    setupParameters.logs, setupParameters.saveLog);
+            }
+        }
+        if(ChangeEvent != null) {
+            for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+                if (!tmpPartNum.equals(tblResults.partNumber)
+                    || !tmpSupplier.equals(tblResults.supplier)
+                    || !tmpSiteCode.equals(tblResults.siteCode)
+                    || !tmpMan.equals(tblResults.manufacturer)
+                    || !tmpPFAM.equals(tblResults.partFamily)) {
+                    break;
+                }
+                if(tblResults.sourceDate != null
+                        && tblResults.sourceDate.compareTo(ChangeEvent) <= 0) {
+                    QueryClass qVariant = new QueryClass();
+                    qVariant.append(" UPDATE RI_RECORD SET USED_IN_Z14_SAMP = 'T' ")
+                            .append(" WHERE RISN =:SN AND BUSINESS_UNIT = :BU ");
+                    qVariant.addParameter("SN", tblResults.SN);
+                    qVariant.addParameter("BU", tblResults.businessUnit);
+                    QueryClassExecuteUpdate(qVariant);
+                }
+            }
+        }
+    }
+    
+    public void ProcessRI1916(SetupParameters setupParameters) throws SQLException {
+        Date now = dateUtils.getCurrentDBDate();
+        Date ChangeEvent = null;
+        String tmpPartNum = "";
+        String tmpSupplier = "";
+        String tmpSiteCode = "";
+        String tmpMan = "";
+        String tmpPFAM = "";
+        Long RiMasterPk = null;
+        String PlanCode = "";
+        String CurrentLevel = "";
+        String CurrentBU = "";
+        int good = 0;
+        int bad = 0;
+        int swIdx = 0;
+        BigDecimal critQty = BigDecimal.ZERO;
+        String GoodRISNs = "";
+        List<Long> GoodRISNList = new ArrayList<>();
+        QueryClass qTemp = new QueryClass();
+        BuildProcessRIQuery("1916",
+                qTemp, 
+                setupParameters.srNcStatusRate,
+                setupParameters.riAutoSampKeyRel,
+                setupParameters.riAllowAllNcSamp,
+                setupParameters.riAutoSampExcludePn);
+        
+        qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+        qTemp.addParameter("BU", setupParameters.businessUnit);
+        qTemp.addParameter("MBU", setupParameters.mbu);
+        
+        PopulateTmpTable(qTemp);
+        
+        List<BuildProcessRIQueryDTO> riQueryResultList = new ArrayList<>();
+        
+        qTemp.result.forEach((element) -> {
+            BuildProcessRIQueryDTO dto = new BuildProcessRIQueryDTO(element);
+            if(dto.partNumber == null || dto.partNumber.isEmpty()) {
+                dto.partNumber = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.manufacturer == null || dto.manufacturer.isEmpty()) {
+                dto.manufacturer = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.supplier == null || dto.supplier.isEmpty()) {
+                dto.supplier = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.siteCode == null || dto.siteCode.isEmpty()) {
+                dto.siteCode = setupParameters.riDfltKeyRelVal;
+            }
+            if(dto.partFamily == null || dto.partFamily.isEmpty()) {
+                dto.partFamily = setupParameters.riDfltKeyRelVal;
+            }
+            riQueryResultList.add(dto);
+        });
+        
+        if(!riQueryResultList.isEmpty()) {
+            tmpPartNum = riQueryResultList.get(0).partNumber;
+            tmpSupplier = riQueryResultList.get(0).supplier;
+            tmpSiteCode = riQueryResultList.get(0).siteCode;
+            tmpMan = riQueryResultList.get(0).manufacturer;
+            tmpPFAM = riQueryResultList.get(0).partFamily;
+        }
+        
+        List<Boolean> slidingWindow = new ArrayList<>(riQueryResultList.size()+6);
+        for(int i=0;i<slidingWindow.size();i++) {
+            slidingWindow.set(i, Boolean.FALSE);
+        }
+        // TODO: TrimDoubleDipping(qTemp);
+        
+        for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+            // Following code is replacing KeyEval; need to clarify about this
+            if (!tmpPartNum.equals(tblResults.partNumber)
+                    || !tmpSupplier.equals(tblResults.supplier)
+                    || !tmpSiteCode.equals(tblResults.siteCode)
+                    || !tmpMan.equals(tblResults.manufacturer)
+                    || !tmpPFAM.equals(tblResults.partFamily)) {
+                break;
+            }
+            try {
+                tmpPartNum = tblResults.partNumber;
+                tmpSupplier = tblResults.supplier;
+                tmpSiteCode = tblResults.siteCode;
+                tmpMan = tblResults.manufacturer;
+                tmpPFAM = tblResults.partFamily;
+                RiMasterPk = tblResults.riMasterPk;
+                PlanCode = tblResults.planCode;
+                CurrentLevel = tblResults.currLevel;
+                CurrentBU = tblResults.businessUnit;
+                if ("1916R".equals(CurrentLevel) && ("NB".contains(tblResults.ID)
+                        || (tblResults.sourceDate != null
+                            && tblResults.sourceDate
+                                .compareTo(dateUtils.addDay(now,
+                                        0 - setupParameters.ri1916BadDays.intValue())) > 0))) {
+                    ChangeEvent = tblResults.sourceDate;
+                    CurrentLevel = "1916N";
+                    UpdateProcessRI(TDirection.diTighten,
+                            CurrentLevel,
+                            tmpPartNum,
+                            setupParameters.riSubstPartRev,
+                            tmpSupplier,
+                            tmpSiteCode,
+                            tmpMan,
+                            tmpPFAM,
+                            ChangeEvent,
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                            RiMasterPk,
+                            PlanCode,
+                            setupParameters.businessUnit,
+                            false,
+                            setupParameters.logId,
+                            setupParameters.logs,
+                            setupParameters.saveLog);
+                } else if ("1916T".equals(CurrentLevel)) {
+                    if("G".equals(tblResults.ID)) {
+                        good++;
+                    } else {
+                        good = 0;
+                    }
+                    bad++;
+                    if(good >= 5) {
+                        ChangeEvent = tblResults.sourceDate;
+                        CurrentLevel = "1916N";
+                        UpdateProcessRI(TDirection.diRelax,
+                            CurrentLevel,
+                            tmpPartNum,
+                            setupParameters.riSubstPartRev,
+                            tmpSupplier,
+                            tmpSiteCode,
+                            tmpMan,
+                            tmpPFAM,
+                            ChangeEvent,
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                            RiMasterPk,
+                            PlanCode,
+                            setupParameters.businessUnit,
+                            false,
+                            setupParameters.logId,
+                            setupParameters.logs,
+                            setupParameters.saveLog);
+                        good = 0;
+                        bad = 0;
+                    }
+                } else if ("1916N".equals(CurrentLevel)){
+                    if("G".equals(tblResults.ID)) {
+                        slidingWindow.set(swIdx%5, Boolean.TRUE);
+                        swIdx++;
+                        good++;
+                        if(GoodRISNs == null || GoodRISNs.isEmpty()) {
+                            GoodRISNList.clear();
+                            GoodRISNs = String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        } else {
+                            GoodRISNs += "," + String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                        }
+                        if(CurrentBU == null ? tblResults.businessUnit != null : !CurrentBU.equals(tblResults.businessUnit)) {
+                            critQty = critQty.add(CalcCritQty(GoodRISNList, "RI", PlanCode, CurrentBU));
+                            GoodRISNList.clear();
+                            GoodRISNs = String.valueOf(tblResults.SN);
+                            GoodRISNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        }
+                        if(good >= 10) {
+                            if(tblResults.sourceDate != null
+                            && tblResults.sourceDate
+                                .compareTo(dateUtils.addDay(now,
+                                        0 - setupParameters.ri1916GoodDays.intValue())) > 0) {
+                                ChangeEvent = tblResults.sourceDate;
+                                CurrentLevel = "1916R";
+                                UpdateProcessRI(TDirection.diRelax,
+                                        CurrentLevel,
+                                        tmpPartNum,
+                                        setupParameters.riSubstPartRev,
+                                        tmpSupplier,
+                                        tmpSiteCode,
+                                        tmpMan,
+                                        tmpPFAM,
+                                        ChangeEvent,
+                                        "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                        RiMasterPk,
+                                        PlanCode,
+                                        setupParameters.businessUnit,
+                                        false,
+                                        setupParameters.logId,
+                                        setupParameters.logs,
+                                        setupParameters.saveLog);
+                                GoodRISNs = "";
+                                GoodRISNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
+                            }
+                        }
+                    } else if ("BN".contains(tblResults.ID)) {
+                        GoodRISNs = "";
+                        GoodRISNList.clear();
+                        good = 0;
+                        slidingWindow.set(swIdx % 5, Boolean.FALSE);
+                        swIdx++;
+                        if(Check2outof5(swIdx, slidingWindow)) {
+                            ChangeEvent = tblResults.sourceDate;
+                            CurrentLevel = "1916T";
+                            UpdateProcessRI(TDirection.diTighten,
+                                    CurrentLevel,
+                                    tmpPartNum,
+                                    setupParameters.riSubstPartRev,
+                                    tmpSupplier,
+                                    tmpSiteCode,
+                                    tmpMan,
+                                    tmpPFAM,
+                                    ChangeEvent,
+                                    "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                    RiMasterPk,
+                                    PlanCode,
+                                    setupParameters.businessUnit,
+                                    false,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            swIdx = 0;
+                            for(int i=0;i<slidingWindow.size();i++) {
+                                slidingWindow.set(i, Boolean.FALSE);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                String recDetail = "BusinessUnit: " + setupParameters.businessUnit
+                        + " Record Key: Part Number = " + tmpPartNum
+                        + " Supplier = " + tmpSupplier 
+                        + " Site Code = " + tmpSiteCode 
+                        + " MANUFACTURER = " + tmpMan 
+                        + " Part Family = " + tmpPFAM;
+                addAgentLogDetails(setupParameters.logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.Process1916RI Exception: " + ex.getMessage() + recDetail,
+                    setupParameters.logs, setupParameters.saveLog);
+            }
+        }
+        if(ChangeEvent != null) {
+            for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+                if (!tmpPartNum.equals(tblResults.partNumber)
+                    || !tmpSupplier.equals(tblResults.supplier)
+                    || !tmpSiteCode.equals(tblResults.siteCode)
+                    || !tmpMan.equals(tblResults.manufacturer)
+                    || !tmpPFAM.equals(tblResults.partFamily)) {
+                    break;
+                }
+                if(tblResults.sourceDate != null
+                        && tblResults.sourceDate.compareTo(ChangeEvent) <= 0) {
+                    QueryClass qVariant = new QueryClass();
+                    qVariant.append(" UPDATE RI_RECORD SET USED_IN_1916_SAMP = 'T' ")
+                            .append(" WHERE RISN =:RISN AND BUSINESS_UNIT = :BU ");
+                    qVariant.addParameter("RISN", tblResults.SN);
+                    qVariant.addParameter("BU", tblResults.businessUnit);
+                    QueryClassExecuteUpdate(qVariant);
+                }
+            }
+        }
     }
     
     public void ProcessIPZ14  (SetupParameters setupParameters) throws SQLException {
@@ -564,6 +1214,7 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         
     }
+    
     public void ProcessIP1916(SetupParameters setupParameters) throws SQLException {
         Date ChangeEvent = null;
         Date now = dateUtils.getCurrentDBDate();
@@ -676,7 +1327,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         good = 0;
                         bad = 0;
                     }
-                } else {
+                } else if ("1916N".equals(CurrentLevel)){
                     if("G".equals(tblResults.ID)) {
                         slidingWindow.set(swIdx%5, Boolean.TRUE);
                         swIdx++;
