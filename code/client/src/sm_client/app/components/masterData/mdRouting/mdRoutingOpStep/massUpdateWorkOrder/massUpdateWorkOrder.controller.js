@@ -1,14 +1,17 @@
-// LINT_TAG 29CE9C67F5DED6D47CE5753347F9236FDFC1001513F8D3E1D9CC31AFE2CDB214
+// LINT_TAG 45A16211755CC0ED867258A407CEEEA972556B8CAB0D66874FEABB4F0025A3DC
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
+import ComponentController from "../../../../ComponentController";
+
 let childScope = {};
 let parentScope = {};
-class MassUpdateWorkOrderController {
+class MassUpdateWorkOrderController extends ComponentController {
     constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
+        super($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService);
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
