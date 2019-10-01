@@ -1,4 +1,4 @@
-// LINT_TAG 9714A666734E53864B4EF2E060EEB0B31A1BD90F85580B879833F78428FC7047
+// LINT_TAG 5A51692DF3B41DC4E6CDA1257E9EF2740EDC0BBDB75DB1B42C89A3A82D9FC5FC
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -381,7 +381,7 @@ class DataSegmentDetailController extends DataSegmentController {
     updateDataSegmentGridListData(updatedSegmentRecord) {
         if (updatedSegmentRecord && this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
             for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
-                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === updatedSegmentRecord.guiElementsPk) {
+                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].elementId === updatedSegmentRecord.elementId) {
                     this.domain.dataSegmentGridData[i] = updatedSegmentRecord;
                     break;
                 }
@@ -1168,11 +1168,13 @@ class DataSegmentDetailController extends DataSegmentController {
                 row.isFirstRow = row.id == 0;
                 if (segment && segment.attributes) {
                     var attributes = JSON.parse(segment.attributes);
-                    if (attributes.maxDuration) {
-                        row.maxDuration = attributes.maxDuration;
-                    }
-                    if (attributes.minDuration) {
-                        row.minDuration = attributes.minDuration;
+                    if (Array.isArray(attributes)) {
+                        if (attributes[1].maxDuration) {
+                            row.maxDuration = attributes[1].maxDuration;
+                        }
+                        if (attributes[1].minDuration) {
+                            row.minDuration = attributes[1].minDuration;
+                        }
                     }
                 }
 
