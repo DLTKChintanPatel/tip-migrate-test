@@ -1,4 +1,4 @@
-// LINT_TAG C00768E13E6301E7D1FCC306306C2E78CDA6513A3D955CB5F6067BE018E911BE
+// LINT_TAG 5289CD6B6F6D51251B783D3E9CC5EB13A3870285EC0DED7DCAACBFD8DC8F2D21
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -452,6 +452,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } else {
                     this.operationCodeAuditTrailListGridData = [];
                 }
+                
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             }
         } );
     }
