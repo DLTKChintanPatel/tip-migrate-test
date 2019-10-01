@@ -47,7 +47,11 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -110,6 +114,10 @@ class ChEvaluationController extends ComplaintHandlingController {
         $scope.$on( 'CH_MODIFY_KEY_DATA_UPDATED', () => {
             this.getAllocatedBasedOnLetterForEvaluation();
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
 
         $scope.$on( 'CH_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
@@ -214,6 +222,9 @@ class ChEvaluationController extends ComplaintHandlingController {
             "connectWith": '#CHEvaluationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHEvaluationParentId .tipitem',
@@ -221,6 +232,9 @@ class ChEvaluationController extends ComplaintHandlingController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.chTypeDomain.recordEdited = true;
             },
             "update": () => {
                 if ( this.receiving ) {
@@ -242,6 +256,9 @@ class ChEvaluationController extends ComplaintHandlingController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.chTypeDomain.recordEdited = true;
+            },
             "update": () => {
                 if ( this.receiving ) {
                     this.standardView.map( function ( i ) {
@@ -261,6 +278,9 @@ class ChEvaluationController extends ComplaintHandlingController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.chTypeDomain.recordEdited = true;
             },
             "update": () => {
                 if ( this.receiving ) {
@@ -1574,36 +1594,38 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveChType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let generalView = this.getViewWithoutDataSources( this.generalView );
-                let standardView = this.getViewWithoutDataSources( this.standardView );
-                let commentView = this.getViewWithoutDataSources( this.commentView );
-                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
+        // this.saveChType().then( success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let generalView = this.getViewWithoutDataSources( this.generalView );
+        let standardView = this.getViewWithoutDataSources( this.standardView );
+        let commentView = this.getViewWithoutDataSources( this.commentView );
+        let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
 
-                let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result =>{
-                    if ( result.message ) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     getSerialAssignGridConfig () {

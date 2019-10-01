@@ -546,9 +546,9 @@ class ComponentController {
         return elementWithoutDataSources;
     }
 
-    loadUILayout(params) {
+    loadUILayout(params, disableCache) {
         let key = JSON.stringify(params);
-        if (this.dataService.uiLayoutCache[key]) {
+        if (this.dataService.uiLayoutCache[key] && !disableCache) {
             return new Promise((resolve, reject) => {
                 resolve(angular.copy(this.dataService.uiLayoutCache[key]));
             });

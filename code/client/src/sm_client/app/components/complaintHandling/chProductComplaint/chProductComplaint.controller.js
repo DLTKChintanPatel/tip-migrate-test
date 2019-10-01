@@ -55,7 +55,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -132,6 +136,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.process();
         } );
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         this.chStdDisElement = {
             "id":         "tancstddis",
             "isReadOnly": true,
@@ -207,12 +215,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -232,7 +248,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -252,7 +272,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -272,7 +296,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -292,7 +320,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+                self.chTypeDomain.recordEdited = true;
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -2586,38 +2618,40 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveChType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let generalView = this.getViewWithoutDataSources( this.generalView );
-                let complaintView = this.getViewWithoutDataSources( this.complaintView );
-                let productInfoView = this.getViewWithoutDataSources( this.productInfoView );
-                let productCommentView = this.getViewWithoutDataSources( this.productCommentView );
-                let problemDescriptionView = this.getViewWithoutDataSources( this.problemDescriptionView );
-                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
+        // this.saveChType().then( success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let generalView = this.getViewWithoutDataSources( this.generalView );
+        let complaintView = this.getViewWithoutDataSources( this.complaintView );
+        let productInfoView = this.getViewWithoutDataSources( this.productInfoView );
+        let productCommentView = this.getViewWithoutDataSources( this.productCommentView );
+        let problemDescriptionView = this.getViewWithoutDataSources( this.problemDescriptionView );
+        let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
 
-                let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.chType.chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result =>{
-                    if ( result.message ) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.chType.chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     allocatedDeallocate () {
