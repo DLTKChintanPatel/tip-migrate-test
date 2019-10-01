@@ -1,4 +1,4 @@
-// LINT_TAG C17E8CFEBC14E73ED42DA9CC42AE6BBC999C40931CEC89AC80F240BF2659E763
+// LINT_TAG 31744B05BABC849901588DF943B2F5281E3C4CBFC634FED0B6859461DA1DB154
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class RoutingListDTO {
         if(queryResult[4] != null){
             this.routeRev = ((BigDecimal)queryResult[4]).longValue();
         }
-        this.RStatus = (String)queryResult[5];
+        this.RStatus = queryResult[5] instanceof String? (String)queryResult[5] : queryResult[5].toString();
         this.whoModified = (String)queryResult[6];
         this.dateModified = (Date)queryResult[7];
         this.businessUnit = (String)queryResult[8];
