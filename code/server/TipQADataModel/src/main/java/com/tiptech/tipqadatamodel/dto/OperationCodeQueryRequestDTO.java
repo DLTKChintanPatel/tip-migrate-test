@@ -1,4 +1,4 @@
-// LINT_TAG 3508F84AAA9506EBFDEFCA2F87E9C4FAAF6CE1286898A7094666062BF30EB605
+// LINT_TAG 8B68964900F2F051020F5390DEC99A49E7330B49301B9EE2C27B4664265B393E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class OperationCodeQueryRequestDTO {
     private String useForFaiProcessing;
     private String useFactoryToOperation;
     private String factory;
+    private Boolean nullPlanNumber;
     //optional query parameter
     private String allowQueryLbuCodeMaint;
     //extension table
@@ -300,5 +301,13 @@ public class OperationCodeQueryRequestDTO {
 
     public Long getPlanRevision() {
         return planRevision;
+    }
+
+    public Boolean getNullPlanNumber() {
+        return nullPlanNumber;
+    }
+
+    public void setNullPlanNumber(Boolean nullPlanNumber) {
+        this.nullPlanNumber = nullPlanNumber;
     }
 }
