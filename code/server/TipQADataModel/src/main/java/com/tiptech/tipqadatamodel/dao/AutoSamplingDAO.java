@@ -224,6 +224,10 @@ public class AutoSamplingDAO extends BaseDAO {
         public boolean riAllowAllNcSamp;
         public Long riRiGoodRcpts;
         public Long riNcBadQty;
+        public Long ip1916BadDays;
+        public Long ip1916GoodDays;
+        public String z14StopSamp;
+        public Long z14NumStopSamp;
         
         public RI_AUTO_SAMP_RELATION riAutoSampKeyRel;
         
@@ -277,8 +281,509 @@ public class AutoSamplingDAO extends BaseDAO {
         }
     }
     
+    public class BuildProcessIPQueryDTO {
+        public Long SN;
+        public String partNumber;
+        public String operationCode;
+        public Date dateCompleted;
+        public String ID;
+        public String currLevel;
+        public String businessUnit;
+        public String planCode;
+        public long ipMasterPk;
+        
+        BuildProcessIPQueryDTO(){}
+        BuildProcessIPQueryDTO(Object[] element) {
+            SN = convertToLong(element[0]);
+            partNumber = String.valueOf(element[1]);
+            operationCode = String.valueOf(element[2]);
+            dateCompleted = element[3] == null ? null : (Date) element[3];
+            ID = String.valueOf(element[4]);
+            currLevel = String.valueOf(element[5]);
+            businessUnit = String.valueOf(element[6]);
+            planCode = String.valueOf(element[7]);
+            ipMasterPk = convertToLong(element[8]);
+        }
+    }
+    
     
     /* Level 2 Methods */
+    
+    private BigDecimal getMaxFailQty(BigDecimal critQty,
+            String currentLevel,
+            String sampleType,
+            String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String sql = "SELECT MAX_FAIL_QTY FROM G_MIN_SAMPLE WHERE LOW_SAMPLE_QTY <= "
+                + ":critQty AND HIGH_SAMPLE_QTY >= :critQty "
+                + " AND AQL = (SELECT AQL FROM G_AUTO_LEVEL "
+                + " WHERE PLAN_CODE = :currentLevel AND SAMPLE_TYPE = :sampleType "
+                + " AND BUSINESS_UNIT = :businessUnit ) ";
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("critQty", critQty);
+        query.setParameter("currentLevel", currentLevel);
+        query.setParameter("sampleType", sampleType);
+        query.setParameter("businessUnit", businessUnit);
+        BigDecimal value = (BigDecimal) query.uniqueResult();
+        return value;
+    }
+    
+    public void ProcessIPZ14  (SetupParameters setupParameters) throws SQLException {
+        Date ChangeEvent = null;
+        
+        QueryClass slNonConform = new QueryClass();
+        QueryClass slGoodIP = new QueryClass();
+        QueryClass slScrapIP = new QueryClass();
+        
+        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "Z14");
+        slNonConform.addParameter("BU", setupParameters.businessUnit);
+        slGoodIP.addParameter("BU", setupParameters.businessUnit);
+        slScrapIP.addParameter("BU", setupParameters.businessUnit);
+        
+        PopulateTmpTable(slNonConform);
+        PopulateTmpTable(slGoodIP);
+        PopulateTmpTable(slScrapIP);
+        
+        List<BuildProcessIPQueryDTO> ipQueryResultList = new ArrayList<>();
+        
+        slNonConform.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        slGoodIP.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        slScrapIP.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        
+        // TODO: TrimDoubleDipping(ipQueryResultList);
+        
+        int good = 0;
+        int bad = 0;
+        int swIdx = 0;
+        BigDecimal critQty = BigDecimal.ZERO;
+        String GoodIPSNs = "";
+        List<Long> GoodIPSNList = new ArrayList<>();
+        List<Boolean> slidingWindow = new ArrayList<>(ipQueryResultList.size()+6);
+        for(int i=0;i<slidingWindow.size();i++) {
+            slidingWindow.set(i, Boolean.FALSE);
+        }
+        
+        String tmpPartNum = "";
+        String tmpOpCode = "";
+        String CurrentLevel = "";
+        String CurrentBU = "";
+        String PlanCode = "";
+        if(!ipQueryResultList.isEmpty()) {
+            tmpPartNum = ipQueryResultList.get(0).partNumber;
+            tmpOpCode = ipQueryResultList.get(0).operationCode;
+        }
+        
+        for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+            if(!tmpPartNum.equals(tblResults.partNumber) 
+                    || !tmpOpCode.equals(tblResults.operationCode)) {
+                break;
+            }
+            try {
+                tmpPartNum = tblResults.partNumber;
+                tmpOpCode = tblResults.operationCode;
+                CurrentLevel = tblResults.currLevel;
+                CurrentBU = tblResults.businessUnit;
+                PlanCode = tblResults.planCode;
+                if ("Z14R".equals(CurrentLevel)
+                        && "NB".contains(tblResults.ID)) {
+                    ChangeEvent = tblResults.dateCompleted;
+                    CurrentLevel = "Z14N";
+                    UpdateProcessIP(TDirection.diTighten, 
+                            CurrentLevel, 
+                            tblResults.SN, 
+                            tmpPartNum, 
+                            tmpOpCode, 
+                            ChangeEvent, 
+                            TChangeSource.NC_CHANGE_SRC, // it does not matter
+                            tblResults.ipMasterPk, 
+                            PlanCode, 
+                            setupParameters.businessUnit, 
+                            false, 
+                            setupParameters.logId, 
+                            setupParameters.logs, 
+                            setupParameters.saveLog);
+                } else if("Z14N".equals(CurrentLevel)) {
+                    if("G".equals(tblResults.ID)) {
+                        slidingWindow.set(swIdx%5, Boolean.TRUE);
+                        swIdx++;
+                        good++;
+                        if(GoodIPSNs == null || GoodIPSNs.isEmpty()) {
+                            GoodIPSNList.clear();
+                            GoodIPSNs = String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        } else {
+                            GoodIPSNs += "," + String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                        }
+                        if(CurrentBU == null ? tblResults.businessUnit != null : !CurrentBU.equals(tblResults.businessUnit)) {
+                            critQty = critQty.add(CalcCritQty(GoodIPSNList, "IP", PlanCode, CurrentBU));
+                            GoodIPSNList.clear();
+                            GoodIPSNs = String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        }
+                        if(good >= 10) {
+                            critQty = critQty.add(CalcCritQty(GoodIPSNList, "IP", PlanCode, CurrentBU));
+                            BigDecimal maxFailQty = getMaxFailQty(critQty,
+                                    "Z14N", "Z1.4", setupParameters.businessUnit);
+                            if(maxFailQty != null && maxFailQty.intValue() < 999) {
+                                ChangeEvent = tblResults.dateCompleted;
+                                CurrentLevel = "Z14R";
+                                UpdateProcessIP(TDirection.diRelax, 
+                                    CurrentLevel, 
+                                    tblResults.SN, 
+                                    tmpPartNum, 
+                                    tmpOpCode, 
+                                    ChangeEvent, 
+                                    "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                    tblResults.ipMasterPk, 
+                                    PlanCode, 
+                                    setupParameters.businessUnit, 
+                                    false, 
+                                    setupParameters.logId, 
+                                    setupParameters.logs, 
+                                    setupParameters.saveLog);
+                                GoodIPSNs = "";
+                                GoodIPSNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
+                            }
+                        }
+                    } else if ("BN".contains(tblResults.ID)) {
+                        GoodIPSNs = "";
+                        GoodIPSNList.clear();
+                        good = 0;
+                        slidingWindow.set(swIdx % 5, Boolean.FALSE);
+                        swIdx++;
+                        if(Check2outof5(swIdx, slidingWindow)) {
+                            ChangeEvent = tblResults.dateCompleted;
+                            CurrentLevel = "Z14T";
+                            UpdateProcessIP(TDirection.diTighten, 
+                                CurrentLevel, 
+                                tblResults.SN, 
+                                tmpPartNum, 
+                                tmpOpCode, 
+                                ChangeEvent, 
+                                "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                tblResults.ipMasterPk, 
+                                PlanCode, 
+                                setupParameters.businessUnit, 
+                                false, 
+                                setupParameters.logId, 
+                                setupParameters.logs, 
+                                setupParameters.saveLog);
+                            swIdx = 0;
+                            for(int i=0;i<slidingWindow.size();i++) {
+                                slidingWindow.set(i, Boolean.FALSE);
+                            }
+                        }
+                    }
+                } else if("Z14T".equals(CurrentLevel)) {
+                    if("G".equals(tblResults.ID)) {
+                        good++;
+                    } else {
+                        good = 0;
+                    }
+                    bad++;
+                    if(good >= 5) {
+                        ChangeEvent = tblResults.dateCompleted;
+                        CurrentLevel = "Z14N";
+                        UpdateProcessIP(TDirection.diRelax, 
+                            CurrentLevel, 
+                            tblResults.SN, 
+                            tmpPartNum, 
+                            tmpOpCode, 
+                            ChangeEvent, 
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                            tblResults.ipMasterPk, 
+                            PlanCode, 
+                            setupParameters.businessUnit, 
+                            false, 
+                            setupParameters.logId, 
+                            setupParameters.logs, 
+                            setupParameters.saveLog);
+                        good = 0;
+                        bad = 0;
+                    } else {
+                        if("T".equals(setupParameters.z14StopSamp) 
+                                && bad >= setupParameters.z14NumStopSamp.intValue()) {
+                            bad = 0;
+                            ChangeEvent = tblResults.dateCompleted;
+                            CurrentLevel = "Z14T";
+                            UpdateProcessIP(TDirection.diTighten, 
+                                CurrentLevel, 
+                                tblResults.SN, 
+                                tmpPartNum, 
+                                tmpOpCode, 
+                                ChangeEvent, 
+                                "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                tblResults.ipMasterPk, 
+                                PlanCode, 
+                                setupParameters.businessUnit, 
+                                true, 
+                                setupParameters.logId, 
+                                setupParameters.logs, 
+                                setupParameters.saveLog);
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                String recDetail = "BusinessUnit: " + setupParameters.businessUnit
+                        + " Record Key: Part Number = " + tmpPartNum
+                        + " Operation Code = " + tmpOpCode + "Z14 CURR LEVEL= " + CurrentLevel;
+                addAgentLogDetails(setupParameters.logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.ProcessIPZ14 Exception: " + ex.getMessage() + recDetail,
+                    setupParameters.logs, setupParameters.saveLog);
+            }
+        }
+        if(ChangeEvent != null) {
+            for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+                if(!tmpPartNum.equals(tblResults.partNumber) 
+                    || !tmpOpCode.equals(tblResults.operationCode)) {
+                    break;
+                }
+                if(tblResults.dateCompleted != null
+                        && tblResults.dateCompleted.compareTo(ChangeEvent) <= 0) {
+                    QueryClass qVariant = new QueryClass();
+                    qVariant.append(" UPDATE IP_RECORD SET USED_IN_Z14_SAMP = 'T' ")
+                            .append(" WHERE IPSN =:IPSN AND BUSINESS_UNIT = :BU ");
+                    qVariant.addParameter("IPSN", tblResults.SN);
+                    qVariant.addParameter("BU", tblResults.businessUnit);
+                    QueryClassExecuteUpdate(qVariant);
+                }
+            }
+        }
+        
+    }
+    public void ProcessIP1916(SetupParameters setupParameters) throws SQLException {
+        Date ChangeEvent = null;
+        Date now = dateUtils.getCurrentDBDate();
+        
+        QueryClass slNonConform = new QueryClass();
+        QueryClass slGoodIP = new QueryClass();
+        QueryClass slScrapIP = new QueryClass();
+        
+        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "1916");
+        slNonConform.addParameter("BU", setupParameters.businessUnit);
+        slGoodIP.addParameter("BU", setupParameters.businessUnit);
+        slScrapIP.addParameter("BU", setupParameters.businessUnit);
+        
+        PopulateTmpTable(slNonConform);
+        PopulateTmpTable(slGoodIP);
+        PopulateTmpTable(slScrapIP);
+        
+        List<BuildProcessIPQueryDTO> ipQueryResultList = new ArrayList<>();
+        
+        slNonConform.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        slGoodIP.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        slScrapIP.result.forEach((element) -> {
+            ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
+        });
+        
+        // TODO: TrimDoubleDipping(ipQueryResultList);
+        
+        int good = 0;
+        int bad = 0;
+        int swIdx = 0;
+        BigDecimal critQty = BigDecimal.ZERO;
+        String GoodIPSNs = "";
+        List<Long> GoodIPSNList = new ArrayList<>();
+        List<Boolean> slidingWindow = new ArrayList<>(ipQueryResultList.size()+6);
+        for(int i=0;i<slidingWindow.size();i++) {
+            slidingWindow.set(i, Boolean.FALSE);
+        }
+        
+        String tmpPartNum = "";
+        String tmpOpCode = "";
+        String CurrentLevel = "";
+        String CurrentBU = "";
+        String PlanCode = "";
+        if(!ipQueryResultList.isEmpty()) {
+            tmpPartNum = ipQueryResultList.get(0).partNumber;
+            tmpOpCode = ipQueryResultList.get(0).operationCode;
+        }
+        
+        for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+            if(!tmpPartNum.equals(tblResults.partNumber) 
+                    || !tmpOpCode.equals(tblResults.operationCode)) {
+                break;
+            }
+            try {
+                tmpPartNum = tblResults.partNumber;
+                tmpOpCode = tblResults.operationCode;
+                CurrentLevel = tblResults.currLevel;
+                CurrentBU = tblResults.businessUnit;
+                PlanCode = tblResults.planCode;
+                if ("1916R".equals(CurrentLevel)
+                        && ("NB".contains(tblResults.ID)
+                        || (tblResults.dateCompleted != null
+                            && tblResults.dateCompleted
+                                .compareTo(dateUtils.addDay(now,
+                                        0 - setupParameters.ip1916BadDays.intValue())) > 0))) {
+                    ChangeEvent = tblResults.dateCompleted;
+                    CurrentLevel = "1916N";
+                    UpdateProcessIP(TDirection.diTighten, 
+                            CurrentLevel, 
+                            tblResults.SN, 
+                            tmpPartNum, 
+                            tmpOpCode, 
+                            ChangeEvent, 
+                            TChangeSource.NC_CHANGE_SRC, // it does not matter
+                            tblResults.ipMasterPk, 
+                            PlanCode, 
+                            setupParameters.businessUnit, 
+                            false, 
+                            setupParameters.logId, 
+                            setupParameters.logs, 
+                            setupParameters.saveLog);
+                } else if("1916T".equals(CurrentLevel)) {
+                    if("G".equals(tblResults.ID)) {
+                        good++;
+                    } else {
+                        good = 0;
+                    }
+                    bad++;
+                    if(good >= 5) {
+                        ChangeEvent = tblResults.dateCompleted;
+                        CurrentLevel = "1916N";
+                        UpdateProcessIP(TDirection.diRelax, 
+                            CurrentLevel, 
+                            tblResults.SN, 
+                            tmpPartNum, 
+                            tmpOpCode, 
+                            ChangeEvent, 
+                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                            tblResults.ipMasterPk, 
+                            PlanCode, 
+                            setupParameters.businessUnit, 
+                            false, 
+                            setupParameters.logId, 
+                            setupParameters.logs, 
+                            setupParameters.saveLog);
+                        good = 0;
+                        bad = 0;
+                    }
+                } else {
+                    if("G".equals(tblResults.ID)) {
+                        slidingWindow.set(swIdx%5, Boolean.TRUE);
+                        swIdx++;
+                        good++;
+                        if(GoodIPSNs == null || GoodIPSNs.isEmpty()) {
+                            GoodIPSNList.clear();
+                            GoodIPSNs = String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        } else {
+                            GoodIPSNs += "," + String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                        }
+                        if(CurrentBU == null ? tblResults.businessUnit != null : !CurrentBU.equals(tblResults.businessUnit)) {
+                            critQty = critQty.add(CalcCritQty(GoodIPSNList, "IP", PlanCode, CurrentBU));
+                            GoodIPSNList.clear();
+                            GoodIPSNs = String.valueOf(tblResults.SN);
+                            GoodIPSNList.add(tblResults.SN);
+                            CurrentBU = tblResults.businessUnit;
+                        }
+                        if(good >= 10) {
+                            if(tblResults.dateCompleted != null
+                            && tblResults.dateCompleted
+                                .compareTo(dateUtils.addDay(now,
+                                        0 - setupParameters.ip1916GoodDays.intValue())) > 0) {
+                                ChangeEvent = tblResults.dateCompleted;
+                                CurrentLevel = "1916R";
+                                UpdateProcessIP(TDirection.diRelax, 
+                                    CurrentLevel, 
+                                    tblResults.SN, 
+                                    tmpPartNum, 
+                                    tmpOpCode, 
+                                    ChangeEvent, 
+                                    "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                    tblResults.ipMasterPk, 
+                                    PlanCode, 
+                                    setupParameters.businessUnit, 
+                                    false, 
+                                    setupParameters.logId, 
+                                    setupParameters.logs, 
+                                    setupParameters.saveLog);
+                                GoodIPSNs = "";
+                                GoodIPSNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
+                            }
+                        }
+                    } else if ("BN".contains(tblResults.ID)) {
+                        GoodIPSNs = "";
+                        GoodIPSNList.clear();
+                        good = 0;
+                        slidingWindow.set(swIdx % 5, Boolean.FALSE);
+                        swIdx++;
+                        if(Check2outof5(swIdx, slidingWindow)) {
+                            ChangeEvent = tblResults.dateCompleted;
+                            CurrentLevel = "1916T";
+                            UpdateProcessIP(TDirection.diTighten, 
+                                CurrentLevel, 
+                                tblResults.SN, 
+                                tmpPartNum, 
+                                tmpOpCode, 
+                                ChangeEvent, 
+                                "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                tblResults.ipMasterPk, 
+                                PlanCode, 
+                                setupParameters.businessUnit, 
+                                false, 
+                                setupParameters.logId, 
+                                setupParameters.logs, 
+                                setupParameters.saveLog);
+                            swIdx = 0;
+                            for(int i=0;i<slidingWindow.size();i++) {
+                                slidingWindow.set(i, Boolean.FALSE);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                String recDetail = "BusinessUnit: " + setupParameters.businessUnit
+                        + " Record Key: Part Number = " + tmpPartNum
+                        + " Operation Code = " + tmpOpCode + "1916 CURR LEVEL= " + CurrentLevel;
+                addAgentLogDetails(setupParameters.logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "AutoSamplingDAO.ProcessIP1916 Exception: " + ex.getMessage() + recDetail,
+                    setupParameters.logs, setupParameters.saveLog);
+            }
+        }
+        if(ChangeEvent != null) {
+            for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+                if(!tmpPartNum.equals(tblResults.partNumber) 
+                    || !tmpOpCode.equals(tblResults.operationCode)) {
+                    break;
+                }
+                if(tblResults.dateCompleted != null
+                        && tblResults.dateCompleted.compareTo(ChangeEvent) <= 0) {
+                    QueryClass qVariant = new QueryClass();
+                    qVariant.append(" UPDATE IP_RECORD SET USED_IN_1916_SAMP = 'T' ")
+                            .append(" WHERE IPSN =:IPSN AND BUSINESS_UNIT = :BU ");
+                    qVariant.addParameter("IPSN", tblResults.SN);
+                    qVariant.addParameter("BU", tblResults.businessUnit);
+                    QueryClassExecuteUpdate(qVariant);
+                }
+            }
+        }
+        
+    }
     
     private void RIMovementJoinSubFunction(QueryClass qtemp1,
             boolean addParam,
