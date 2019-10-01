@@ -1,4 +1,4 @@
-// LINT_TAG 6E4CC522ACE674262E7554D326D0F9021FE2ADCA989A4373CE1D69029CA98721
+// LINT_TAG 9903A43F405151246186E1F9E4C4FAF8D69628380CA502AE506E549F13FAAA0C
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -405,6 +405,10 @@ class MdManufacturingPlanController extends masterDataController {
 
     recordChanged() {
         this.domain.recordEdited = true;
+    }
+
+    getManufacturingPlanAudits() {
+        this.scope.$broadcast('GET_MANUFACTURING_PLAN_AUDITS');
     }
 }
 

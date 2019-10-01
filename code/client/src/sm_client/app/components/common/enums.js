@@ -1,4 +1,4 @@
-// LINT_TAG 1462F0B29BFE6C33ED3087ED41DA771B89B7E8FAC366AE624CF759F32DF496CE
+// LINT_TAG 8317A53A8536052FE5CCAD375822E9E72BD2BBB7A853D82565486ABC08021D88
 'use strict';
 
 class Enums {
@@ -1155,6 +1155,8 @@ class Enums {
         //MD MANUFACTURING PLAN LIST
         this.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER = "mdManufacturingPlanGridListContainer";
         this.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER = "mdManufacturingPlanAuditTrailContainer";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView";
 
         //Associated Sub-Tier Suppliers
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer';
