@@ -1,4 +1,4 @@
-// LINT_TAG 5C38F415E664EBA15B8B544D9780B35187B4014BA89BF4FF99D8329D52626E75
+// LINT_TAG C00768E13E6301E7D1FCC306306C2E78CDA6513A3D955CB5F6067BE018E911BE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -64,13 +64,14 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
 
-        // if ( this.domain.isNewOperationCodeMode ) {
-        //     this.domain.isNewOperationCodeMode = false;
-        //     self1.createNewOperationCode();
-        // }
+        if (this.domain.isNewOperationCodeMode) {
+            this.domain.isNewOperationCodeMode = false;
+            self1.createNewOperationCode();
+        }
     }
 
     initializeVariables () {
+        this.domain.createNewDisable = false;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
@@ -222,10 +223,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = "";
 
+        this.domain.createNewDisable = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = false;
-        this.isDataModified = false;
+        this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = {
             "":  this.vari[0].BLANK,

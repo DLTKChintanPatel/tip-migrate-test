@@ -1,4 +1,4 @@
-// LINT_TAG B117B9951E7E23816173AD8879B4594511C144569648BAA8FFCE38A69FA15FD8
+// LINT_TAG 6D24265E8532DED76986CBA96625FDCDA6A1B6BEF2442F174B7C2312965E0FE7
 
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class OperationCodeDomain {
         this.deleteDisable = false;
         this.saveDataDisable = true;
         this.accessType = "";
+        this.isNewOperationCodeMode = false;
     }
 
     clearDomain() {
@@ -25,6 +26,7 @@ class OperationCodeDomain {
         this.firstLoad = true;
         this.deleteDisable = false;
         this.saveDataDisable = true;
+        this.isNewOperationCodeMode = false;
     }
 
     dumpToLog() {
