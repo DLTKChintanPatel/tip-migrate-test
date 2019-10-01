@@ -233,8 +233,8 @@ public class AutoSamplingDAO extends BaseDAO {
         public List<AgentLogDTO> logs;
         public String businessUnit;
     }
-    /* Level 2 Methods */
     
+    /* All Auxilary DTO */
     public class RIMovementResultDTO {
         public String partNumber;
         public String partFamily;
@@ -276,6 +276,9 @@ public class AutoSamplingDAO extends BaseDAO {
             businessUnit = String.valueOf(element[4]);
         }
     }
+    
+    
+    /* Level 2 Methods */
     
     private void RIMovementJoinSubFunction(QueryClass qtemp1,
             boolean addParam,
