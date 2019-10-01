@@ -963,6 +963,7 @@ public class AutoSamplingDAO extends BaseDAO {
         qTemp.append(" AND (RIS.DISCONTINUE = 'F') ");
         if(relation == RI_AUTO_SAMP_RELATION.krMANOnly) {
             qTemp.append(" AND (RI.PART_NUMBER NOT LIKE :EXPN) ");
+            qTemp.addParameter("EXPN", "%"+riAutoSampExcludePn);
         }
         qTemp.append(" AND DATE_COMPLETED > RIS.CHANGE_EVENT ")
                 .append(" AND (RI.QTY_REJECTED <> 0) AND (RI.INSP_ORIGIN = 'R') ")
@@ -994,6 +995,7 @@ public class AutoSamplingDAO extends BaseDAO {
         qTemp.append(" AND (RIS.DISCONTINUE = 'F') ");
         if(relation == RI_AUTO_SAMP_RELATION.krMANOnly) {
             qTemp.append(" AND (RI.PART_NUMBER NOT LIKE :EXPN) ");
+            qTemp.addParameter("EXPN", "%"+riAutoSampExcludePn);
         }
         qTemp.append(" AND RI.DATE_COMPLETED > RIS.CHANGE_EVENT ")
                 .append(" AND (RI.QTY_REJECTED = 0) AND (RI.INSP_ORIGIN = 'R') ")
@@ -1125,7 +1127,7 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         bad = 0;
         for(int i=-count; i <= -1; i++) {
-            if(sw.get((idx+1)%5) ) {
+            if(sw.get((idx+i)%5) ) {
                 bad++;
             }
         }
