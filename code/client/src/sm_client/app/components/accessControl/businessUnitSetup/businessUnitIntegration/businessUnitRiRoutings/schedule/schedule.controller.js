@@ -1,4 +1,4 @@
-// LINT_TAG C3DBDB2CE386BFEFA6443C7736E65AF9F606E9827D9CE5B9E11EE3D1DD22A520
+// LINT_TAG C64B0577C3FC5AD822B63F9257441C1E16F6E4A0F269F0C0F896C8F946B40F71
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -142,7 +142,8 @@ class scheduleController extends businessUnitRiRoutings {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)

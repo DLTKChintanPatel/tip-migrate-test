@@ -1,4 +1,4 @@
-// LINT_TAG C5A9A0ED09995498AE9D3C6BD60CF2968FF457F2069452974F4F4D4B63B9346E
+// LINT_TAG C65F0E190D0CCD35CEF684510AC5B0AFAFE199209AE01D18F8FBDEEE7E05F637
 'use strict';
 import $log from 'hlog';
 import businessUnitDpmResults from '../businessUnitDpmResults.controller';
@@ -141,7 +141,8 @@ class scheduleController extends businessUnitDpmResults {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
