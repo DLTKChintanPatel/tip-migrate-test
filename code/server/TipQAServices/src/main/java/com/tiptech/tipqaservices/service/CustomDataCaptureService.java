@@ -1,4 +1,4 @@
-// LINT_TAG A64DD2369A1E2C25CA544D43561474D3A2C30C0E081EBE319A427C8EC854BF0E
+// LINT_TAG 4C9F8FD677E932B2735440A0992B111E11C24738D0A501A4F7F61D5F97CA2BAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1036,11 +1036,11 @@ public class CustomDataCaptureService {
     }
     
     @Transactional
-    public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
+    public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         updateElement(sessionFactory.getCurrentSession(), request, response);
     }
     
-    public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
+    public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk()); 
         GUiElements uiElement = null;
         if(!request.isNonUpdateRevision()) {
@@ -1055,6 +1055,10 @@ public class CustomDataCaptureService {
             this.initializeCustomElement(uiElement, request);
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
+        // custom Logic for timeLapse
+        if("timeLapseEvent".equals(uiElement.getElementType())) {
+            updateAttributeForTimeLapseEvent(uiElement);
+        }
         CustomElementDTO elementDto = new CustomElementDTO();
         String[] propertiesToIgnore = {"attributes"};
         PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
