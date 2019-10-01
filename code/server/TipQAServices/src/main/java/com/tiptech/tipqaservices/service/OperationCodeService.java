@@ -1,4 +1,4 @@
-// LINT_TAG ECF5F547B9F56B88490A56CD86ABF79C03781E88A48D0278F64B4F99D4DE0B41
+// LINT_TAG 6E899220BAC1FB41E8C7CF45558A924107EF0417165CB0F2E9F2C7014FAF19FC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -45,6 +45,8 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
+
+import java.util.Date;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -127,6 +129,7 @@ public class OperationCodeService {
     
     public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException, Exception{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
+        Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
@@ -175,7 +178,7 @@ public class OperationCodeService {
                                 response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
                             } else {
                                 request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                                request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                                request.getOperationRecord().setDateModified(dateModified);
                                 request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                                 request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                                 // If plan number is null then we do not need to add plan revision
@@ -183,6 +186,7 @@ public class OperationCodeService {
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                                changeEvent.setDateModified(dateModified);
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 response.setOperationRecord(request.getOperationRecord());                                
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
@@ -199,7 +203,7 @@ public class OperationCodeService {
                         boolean operationCodeExist = !isNull(fetchedOperationRecord);
                         if(!operationCodeExist){
                             request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                            request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                            request.getOperationRecord().setDateModified(dateModified);
                             request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                             // If plan number is null then we do not need to add plan revision

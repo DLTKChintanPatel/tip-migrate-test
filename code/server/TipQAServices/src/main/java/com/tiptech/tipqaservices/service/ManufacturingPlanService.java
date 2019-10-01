@@ -1,4 +1,4 @@
-// LINT_TAG CCBE37614E265F255A0519F6D6111394F5C03FF5D0F5F25BD8381671A76F97AD
+// LINT_TAG CB17EFCAD31B8A3B9BBE66A8B9BABF557DD5167D94D80CEB18D467BEF8870CC9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1133,6 +1133,7 @@ public class ManufacturingPlanService {
     
     public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) throws SQLException {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
+        Date dateModified = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
         // We can add an operation to plan only if it has no plan number
@@ -1149,10 +1150,12 @@ public class ManufacturingPlanService {
         operation = operationDAO.cloneOperationCodeForPlan(operation, businessUnitList, planNumber, planRevision, userInfo.getLoginId(), true, saveObjectList, captureList);
         if(operation != null) {
             List<GOperation> operationList = new ArrayList<>();
+            operation.setDateModified(dateModified);
             operationList.add(operation);
             List<List<GUiCustomRecords> > saveCaptureList = new ArrayList<>();
             saveCaptureList.add(captureList);
             GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
+            changeEvent.setDateModified(dateModified);
             saveObjectList.add(changeEvent);
             operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, saveCaptureList);
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList, null);
