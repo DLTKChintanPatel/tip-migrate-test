@@ -1,11 +1,11 @@
-// LINT_TAG 45A16211755CC0ED867258A407CEEEA972556B8CAB0D66874FEABB4F0025A3DC
+// LINT_TAG 4809F34060CEA126970316F49AAA50ED14AE2D8B308528BEBB037179C56F1A92
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
-import ComponentController from "../../../../ComponentController";
+import ComponentController from "../../../../components.controller";
 
 let childScope = {};
 let parentScope = {};
