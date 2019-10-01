@@ -1,4 +1,4 @@
-// LINT_TAG E1441CBAFD3A5C1574AAA93581FC82DDBEDFC607309FF8AADF78AAC6588E5054
+// LINT_TAG D9EA45CF96FE288DBC2A692C424DDC42259A0BCB5CEBC7E13CE16A4B079ED29C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1167,7 +1167,7 @@ public class OperationDAO extends BaseDAO {
         Long oldOpPk = gOp.getGOperationPk();
         // If the operation is common then no clone
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
-        if(!"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
+        if(gOp.getOperationCode() != null && !"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
             if(!isRequiredWithPlan){
                 GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
                 if(existingOp != null) {
