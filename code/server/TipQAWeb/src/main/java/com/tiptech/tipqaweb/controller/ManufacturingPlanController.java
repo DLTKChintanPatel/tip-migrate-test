@@ -1,4 +1,4 @@
-// LINT_TAG 8CCB34D39C34AD3BCFE6B3FA513163BD909DAFDCEFF287FD0210BD789B1E65E7
+// LINT_TAG 718B117648F1A5C5B2019BCEF8B90246F8C9BFCB8E5FDA46561F430258017585
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
@@ -48,6 +49,7 @@ import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -69,6 +71,9 @@ public class ManufacturingPlanController {
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
+    
+    @Autowired
+    private WorkOrderService workOrderService;
     
     @RequestMapping(value = "gd/getGdProgramToLoginList", method = RequestMethod.PUT)
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(@RequestBody GdProgramToLoginListRequestDTO request) {
@@ -449,6 +454,20 @@ public class ManufacturingPlanController {
         try{
             if(request != null && request.validate()){
                 response = manufacturingPlanService.createUpdatePlanApprovals(request);
+                if ((request.getApprovalList().size() > 0 && request.getApprovalList().get(0).getPlanItem().equals("WORK ORDER")) && 
+                        "APPROVED".equals(response.getPlanApprovalStatus())) {
+                    WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
+                    workOrderRequest.setWorkOrder(request.getWorkOrder());
+                    workOrderRequest.setBusinessUnit(request.getBusinessUnit());
+                    GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
+                    String businessUnit = wo.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload
+                            = new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrderInfo(wo);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setForApprStatus(true);
+                    pushNotificationService.publish(businessUnit, payload);
+                }
             }
         } catch(Exception e){
             response = new CreateUpdatePlanApprovalRequestDTO();
@@ -498,8 +517,7 @@ public class ManufacturingPlanController {
                 } else {
                     response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                 }
-                if (request.getPlanItem().equals("WORK ORDER")) {
-                    
+                if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
                     GWorkOrders wo = response.getgWorkOrderResponse();
                     String businessUnit = wo.getBusinessUnit();
                     WorkOrderUpdateNotificationDTO payload

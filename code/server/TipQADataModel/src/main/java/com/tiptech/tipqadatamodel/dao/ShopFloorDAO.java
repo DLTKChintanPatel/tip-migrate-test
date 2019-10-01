@@ -1,4 +1,4 @@
-// LINT_TAG 5C62C4AD14BC035233170E7403AB3071713000F6C82DA15CA338BDF328DF7D5C
+// LINT_TAG D847D4275AC2C29C0F3CF0CE43599E1AC8C3D0146C5D666CB8642DFDDCF752D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -318,7 +318,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setMoistureSensitivityLevel((String) item[57]);
             dto.setUnitOfMeasure((String) item[58]);
             if(item[59]!=null){
-                dto.setPlanApprovalStatus((String)item[59]);
+                dto.setManufacturingPlanRequired((String)item[59]);
             }
             if ( item[60] != null ) {
                 dto.setProjectId(( (BigDecimal) item[60] ).longValue() );

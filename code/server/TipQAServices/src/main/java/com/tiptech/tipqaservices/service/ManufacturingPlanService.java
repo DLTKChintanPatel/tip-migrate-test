@@ -1,4 +1,4 @@
-// LINT_TAG 650300A903C7E8A1CAA4DAF652864445ED14B92BCDD69ED4AC4AA48C529BB71D
+// LINT_TAG CCBE37614E265F255A0519F6D6111394F5C03FF5D0F5F25BD8381671A76F97AD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1318,7 +1318,7 @@ public class ManufacturingPlanService {
             }
         }
         if (isNullorEmpty(response.getMessage())) {
-            manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+            manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), req.getWorkOrder());
             for (GPlanAppr item : items) {
                 List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(item.getPlanItem(),
                         item.getPlanNumber(),
@@ -1617,8 +1617,12 @@ public class ManufacturingPlanService {
                 gPlanApprov.setPlanRevision(request.planRevision);
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
-                
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
+                if ("WORK ORDER".equals(request.getPlanItem())) {
+                    manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, response.getgWorkOrderResponse().getWorkOrder());
+                }
+                else {
+                    manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
+                }
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
@@ -1858,7 +1862,7 @@ public class ManufacturingPlanService {
                 gPlanApprov.setBusinessUnit(request.businessUnit);
                 gPlanApprov.setSpecInstSn(request.specInstSn);
                 
-                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList);
+                manufacturingPlanDAO.processToApproved(gPlanApprov, session, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), businessUnitList, null);
                 responsePlanAppr.setPlanApprovalStatus("APPROVED");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);

@@ -1,4 +1,4 @@
-// LINT_TAG E994C08D7CE79C73AD4AF38BA09263C32CB12A6F40DE7BE27449571E4B809601
+// LINT_TAG D9B9F7E32566301FCED5A7A04F1557C42F54C78B87F318B70F92D90DFE7F436
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -597,7 +597,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return responseList;
     }
     
-    public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified){
+    public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified, String workOrder){
         Transaction tx = null;
         Boolean isSuccess = false;
         Session session = sessionFactory.openSession();
@@ -625,7 +625,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         item.getSpecInstSn(),
                         session);
                 if(count1 != null && count2 != null && count1.size() == count2.size()) {
-                    processToApproved(item, session, now, whoModified, businessUnitList);
+                    processToApproved(item, session, now, whoModified, businessUnitList, workOrder);
                 }
             }
             tx.commit();
@@ -642,7 +642,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified, List <String> businessUnitsList) {
+    public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified, List <String> businessUnitsList, String prevWorkOrder) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -788,6 +788,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", prevWorkOrder));
             conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", item.getPlanNumber()));
             conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", item.getPlanRevision()));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", item.getBusinessUnit()));
