@@ -29,6 +29,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
@@ -36,7 +37,6 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
@@ -381,33 +381,53 @@ public class OperationDAO extends BaseDAO {
         if(request.getPlanRevision() != null) {
             cr.add(Restrictions.eq("planRevision", request.getPlanRevision()));
         }
+        
+        if(!isNull(request.getNullPlanNumber()) && request.getNullPlanNumber()) {
+            cr.add(Restrictions.isNull("planNumber"));
+        }
 
-        Disjunction appliesToOr = Restrictions.disjunction();
-        int cnt = 0;
-          
         if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
-            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-            cnt++;
+            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
         }
         
         if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
-            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-            cnt++;
+            cr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
         }
         
         if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
-            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-            cnt++;
+            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
         
         if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
-            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
-            cnt++;
+            cr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
         }
-        
-        if ( cnt > 0 ) {
-            cr.add(appliesToOr);
-        }
+
+//        Disjunction appliesToOr = Restrictions.disjunction();
+//        int cnt = 0;
+//          
+//        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
+//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+//            cnt++;
+//        }
+//        
+//        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
+//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
+//            cnt++;
+//        }
+//        
+//        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
+//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+//            cnt++;
+//        }
+//        
+//        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
+//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+//            cnt++;
+//        }
+//        
+//        if ( cnt > 0 ) {
+//            cr.add(appliesToOr);
+//        }
         cr.addOrder(Order.asc("operationCode"));
 //
 //        if ("T".equals(request.getUseFactoryToOperation())) {
