@@ -1,4 +1,4 @@
-// LINT_TAG 84A946AE8C6FF4104FCC74073EFCE65BAC96359A97AF1D73118F1F7B1A01C32
+// LINT_TAG 9664904D89176966FC5ADE98E1321B674A4F0E5D6305FA5E238DA02875810767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1012,7 +1012,7 @@ public class LookupService {
             }
         }
         
-        List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
+        List<GOperation> operations = operationDAO.getOperationCodeQueryResult(opRequest, businessUnits).getOperationCodeList();
         
         if(isNull(req.getNonUniqueOpcode()) || !req.getNonUniqueOpcode()) {
             Map<String, GOperation> map = new HashMap<>();
