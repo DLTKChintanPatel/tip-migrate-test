@@ -1,4 +1,4 @@
-// LINT_TAG F7120D8CAD30DA2C40F136992C262184457492872A40726EF315B309E26398E3
+// LINT_TAG E01D303CBB92D7DE32D7FB15C8E17C393C09AFA5F43C5C1469CC5FD41A735246
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -301,9 +301,6 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
-    
-    @Autowired
-    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
     
     @Autowired
     private SnProcDAO snProcDAO;
@@ -1995,7 +1992,7 @@ public class InterfaceToTipQaDAO {
                                 }
 
 
-                                saveResult = workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWoOpSteps, newOpStepsRecord);
+                                saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(gWoOpSteps, newOpStepsRecord, logId, logs);
                                 stgWoOpStep.setrStatus(saveResult ? "C" : "E");
                                 stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                             }
