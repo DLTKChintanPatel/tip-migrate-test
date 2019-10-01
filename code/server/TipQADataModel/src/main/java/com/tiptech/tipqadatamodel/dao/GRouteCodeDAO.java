@@ -1,4 +1,4 @@
-// LINT_TAG 4697FB91BDDAFB8170C4A4FA4501C8F12DB98668CFC75BBB5E51DE2B5E5204DD
+// LINT_TAG 8B4FA4EEE385861AEA2A6278214A4E67DD5F5CFD598BC1C7F265902EEA1AD702
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -672,6 +672,21 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.desc("routeRev"));
+        cr.setMaxResults(1);
+
+        GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
+        return routeCodeObj;
+    }
+    
+    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("RStatus", "I"));
         cr.addOrder(Order.desc("routeRev"));
         cr.setMaxResults(1);
 
