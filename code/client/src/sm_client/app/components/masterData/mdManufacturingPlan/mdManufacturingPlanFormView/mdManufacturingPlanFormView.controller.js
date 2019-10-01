@@ -1,4 +1,4 @@
-// LINT_TAG 7A08DE2EC02BE140C20E7D2E0859AB310258379F4622704E64BA93D9AE437AB
+// LINT_TAG 93113093497EACD12623E78A186E26774A083389F82F7DE783037E28E6565917
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -419,8 +419,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     openAuditTrailModal() {
-        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
-        angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -430,9 +428,12 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             .then(response => {
                 if (response.data.message) {
                     this.warningMessage = response.data.message;
-                    angular.element("#mdManufacturingPlanAuditTrailWarningModal").modal("show");
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
+                    this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
+                    angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
                 }
             });
     }

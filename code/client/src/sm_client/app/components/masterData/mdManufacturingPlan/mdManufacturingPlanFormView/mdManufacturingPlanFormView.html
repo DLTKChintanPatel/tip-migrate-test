@@ -1,21 +1,4 @@
 <div class="white-bk">
-    <!-- Warning Modal -->
-    <div class="modal2 fade" id="mdManufacturingPlanAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
-        aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
-                        ng-click="vm.warningModalClickOk()">
-                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Audit Trail Modal -->
     <div class="modal fade" id="mdManufacturingPlanAuditTrailListModal" tabindex="-1" role="dialog"
@@ -23,7 +6,7 @@
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.vari[0].OPERATION_CODE_HISTORY}}</h5>
+                    <h5 class="modal-title text-center">{{vm.vari[0].MANUFACTURING_PLAN_HISTORY}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="row">

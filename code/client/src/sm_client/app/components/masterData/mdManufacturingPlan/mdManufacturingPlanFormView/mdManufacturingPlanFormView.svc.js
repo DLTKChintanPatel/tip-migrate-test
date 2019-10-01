@@ -1,4 +1,4 @@
-// LINT_TAG 287A6F7201DA510863A84C110A2209573D40720ED1DA96AC9D02FDD57683F6F8
+// LINT_TAG 7A29A52B61353934A293AED31232EACF1449B1A33E956399507CBBCC0BFF41A1
 'use strict';
 
 class MdManufacturingPlanFormViewService {
@@ -36,26 +36,6 @@ class MdManufacturingPlanFormViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'prodGroup',
-                "caption":   lang.PRODUCT_GROUP
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partGroup',
-                "caption":   lang.PART_GROUP
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'commRefNum',
-                "caption":   lang.COMMODITY_CODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'modelNumber',
-                "caption":   lang.END_USE_PART_MODEL_NUM
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'planNumber',
                 "caption":   lang.PLAN_NUMBER
             },
@@ -72,7 +52,12 @@ class MdManufacturingPlanFormViewService {
             {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
-                "caption":   lang.PLAN_APPROVAL_TYPE
+                "caption":   lang.PLANNING_APPROVAL_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION
             },
             {
                 "alignment": 'center',
@@ -86,10 +71,22 @@ class MdManufacturingPlanFormViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'partPlanner',
-                "caption":   lang.PLANNER
+                "dataField": 'priorPlanOnHold',
+                "caption":   lang.PRIOR_PLAN_ON_HOLD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'auditRevision',
+                "caption":   lang.AUDIT_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
+
+        return columns;
     }
 
     static factory (dataService) {
