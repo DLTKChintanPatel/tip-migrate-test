@@ -1,4 +1,4 @@
-// LINT_TAG F7120D8CAD30DA2C40F136992C262184457492872A40726EF315B309E26398E3
+// LINT_TAG 56CA58D99FCEF8DCB1E05AAD0589A4176421762F6EA5D419F42C1DAE6B6C699
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -301,9 +301,6 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
-    
-    @Autowired
-    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
     
     @Autowired
     private SnProcDAO snProcDAO;
@@ -1978,6 +1975,9 @@ public class InterfaceToTipQaDAO {
                                     gWoOpSteps.setStepOrderMtsn(0L);
                                     gWoOpSteps.setStepOrderAttachmentGrp(0L);
                                     gWoOpSteps.setOpcodeRevision(1L);
+                                    gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                    gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                                    gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
 
                                     String[] ignoreProperties = {"stepOrderSub"};
                                     propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
@@ -1995,7 +1995,7 @@ public class InterfaceToTipQaDAO {
                                 }
 
 
-                                saveResult = workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWoOpSteps, newOpStepsRecord);
+                                saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(gWoOpSteps, newOpStepsRecord, logId, logs);
                                 stgWoOpStep.setrStatus(saveResult ? "C" : "E");
                                 stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
                             }
