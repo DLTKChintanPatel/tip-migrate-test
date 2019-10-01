@@ -1,4 +1,4 @@
-// LINT_TAG EB0B01A1375BE612EBB8191E3AF6C9BFE98AA1B5887E63B2B8C1B7CE58AD8FD1
+// LINT_TAG 9FFF66F4F4B95ACFAFEF6D2D43F5B03A578D96D0C93CD8C0E8A9FAD9486E0666
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -128,7 +128,13 @@ class OperationCodeController extends ComponentController {
     }
 
     createNewOperationCode() {
+        this.domain.isNewOperationCodeMode = true;
         this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+        } else {
+            this.$state.go("app.operationcode.operationcodedetails");
+        }
     }
 
     triggerDelete() {
