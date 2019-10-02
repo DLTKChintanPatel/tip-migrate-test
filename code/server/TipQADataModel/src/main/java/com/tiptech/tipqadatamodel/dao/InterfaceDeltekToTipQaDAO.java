@@ -1,4 +1,4 @@
-// LINT_TAG 845F78E9164C7543E1AFE5AD024396C97278AC1CBF63B0C59697C112BCA009A
+// LINT_TAG D3137DF6574AA2B29BC1482017407EFBC73F28F564B6B9B0AA970F5112260CBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1685,6 +1685,10 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         // set the header id
                         stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
+
+                        if (null != stgWorkOrderOperationSteps.getAltOperation()) {
+                            stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+                        }
 
                         response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 
