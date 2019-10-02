@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -624,6 +625,7 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slGoodIP,
             QueryClass slGoodIPwTight,
             QueryClass slScrapIP) throws SQLException {
+        Date now = dateUtils.getCurrentDBDate();
         GetIPNCRecords(slNonConform, setupParameters.businessUnit);
         GetIPRecords(setupParameters.ipDayOverrideTight, 
                 setupParameters.businessUnit, 
@@ -644,11 +646,214 @@ public class AutoSamplingDAO extends BaseDAO {
             ipQueryList.add(new BuildIPQueryDTO(element));
         });
         
-        for(BuildIPQueryDTO tblResults: ipQueryList) {
+        int recordIdx;
+        for(recordIdx = 0; recordIdx < ipQueryList.size(); recordIdx++) {
+            BuildIPQueryDTO mainTblResults = ipQueryList.get(recordIdx);
             int IPCount = 0;
             int NCCount = 0;
             int ScrCount = 0;
+            Date nextIPDate = null;
+            Date nextNCDate = null;
+            Date nextScrDate = null;
+            Date tmpIPStartDate = mainTblResults.ipStartDate;
+            Date tmpSCRStartDate = mainTblResults.scrStartDate;
+            Date tmpNCStartDate = mainTblResults.ncStartDate;
+            Long ipMasterPk = mainTblResults.ipMasterPk;
+            String planCode = mainTblResults.planCode;
             
+            String tmpPartNum = mainTblResults.partNumber;
+            String tmpOpCode = mainTblResults.operationCode;
+            
+            for(; recordIdx < ipQueryList.size(); recordIdx++) {
+                BuildIPQueryDTO tblResults = ipQueryList.get(recordIdx);
+                if(!tmpPartNum.equals(tblResults.partNumber) 
+                        || !tmpOpCode.equals(tblResults.operationCode)) {
+                    recordIdx--;
+                    break;
+                }
+                if("I".equals(tblResults.ID) && IPCount > 0 && nextIPDate == null) {
+                    nextIPDate = tblResults.dateCompleted;
+                } else if("N".equals(tblResults.ID) && NCCount > 0 && nextNCDate == null) {
+                    nextNCDate = tblResults.dateCompleted;
+                } else if("S".equals(tblResults.ID) && ScrCount > 0 && nextScrDate == null) {
+                    nextScrDate = tblResults.dateCompleted;
+                }
+                try {
+                    if("I".equals(tblResults.ID)) {
+                        if(IPCount == 0) {
+                            tmpIPStartDate = tblResults.dateCompleted;
+                            nextIPDate = null;
+                        }
+                        IPCount++;
+                        if(nextNCDate != null && tblResults.dateCompleted != null &&
+                                DateUtils.differenceInDays(tblResults.dateCompleted, tmpIPStartDate)
+                                 > setupParameters.ipIpGoodDays) {
+                            if(nextIPDate != null) {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sGood,
+                                        nextIPDate,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpIPStartDate = nextIPDate;
+                                nextIPDate = null;
+                            } else {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sGood,
+                                        tblResults.dateCompleted,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpIPStartDate = tblResults.dateCompleted;
+                            }
+                            if(IPCount > 0) {
+                                IPCount--;
+                            }
+                        } else if (setupParameters.ipIpGoodRcpts > 0L 
+                                && IPCount >= setupParameters.ipIpGoodRcpts) {
+                            if(tmpNCStartDate == null) {
+                                tmpNCStartDate = tblResults.ncStartDate;
+                            }
+                            if(tmpSCRStartDate == null) {
+                                tmpSCRStartDate = tblResults.scrStartDate;
+                            }
+                            UpdateIP(TDirection.diRelax,
+                                    tblResults.ipsn,
+                                    tmpPartNum,
+                                    tmpOpCode,
+                                    now,
+                                    tblResults.dateCompleted,
+                                    tmpSCRStartDate,
+                                    tmpNCStartDate,
+                                    TChangeSource.RI_CHANGE_SRC,
+                                    ipMasterPk,
+                                    planCode,
+                                    setupParameters.businessUnit,
+                                    setupParameters.autoLevelList,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            IPCount = 0;
+                        }
+                    } else if("S".equals(tblResults.ID)) {
+                        if(ScrCount == 0) {
+                            tmpSCRStartDate = tblResults.scrStartDate;
+                            nextScrDate = null;
+                        }
+                        IPCount = 0;
+                        ScrCount++;
+                        if(tmpSCRStartDate != null && tblResults.scrStartDate != null &&
+                                DateUtils.differenceInDays(tblResults.scrStartDate, tmpSCRStartDate)
+                                 > setupParameters.ipScrBadDays) {
+                            if(nextScrDate != null) {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sSCR,
+                                        nextScrDate,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpSCRStartDate = nextScrDate;
+                                nextScrDate = null;
+                            } else {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sSCR,
+                                        tblResults.dateCompleted,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpSCRStartDate = tblResults.dateCompleted;
+                            }
+                            if(ScrCount > 0) {
+                                ScrCount--;
+                            }
+                        } else if (setupParameters.ipScrBadQty > 0L 
+                                && ScrCount >= setupParameters.ipScrBadQty) {
+                            if(tmpIPStartDate == null) {
+                                tmpIPStartDate = tblResults.ipStartDate;
+                            }
+                            if(tmpNCStartDate == null) {
+                                tmpNCStartDate = tblResults.ncStartDate;
+                            }
+                            UpdateIP(TDirection.diTighten,
+                                    tblResults.ipsn,
+                                    tmpPartNum,
+                                    tmpOpCode,
+                                    now,
+                                    tblResults.dateCompleted,
+                                    tblResults.dateCompleted,
+                                    tmpNCStartDate,
+                                    TChangeSource.NC_CHANGE_SRC,
+                                    ipMasterPk,
+                                    planCode,
+                                    setupParameters.businessUnit,
+                                    setupParameters.autoLevelList,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            ScrCount = 0;
+                        }
+                    } else if("N".equals(tblResults.ID)) {
+                        if(NCCount == 0) {
+                            tmpNCStartDate = tblResults.scrStartDate;
+                            nextNCDate = null;
+                        }
+                        IPCount = 0;
+                        NCCount++;
+                        if(tmpNCStartDate != null && tblResults.dateCompleted != null &&
+                                DateUtils.differenceInDays(tblResults.dateCompleted, tmpNCStartDate)
+                                 > setupParameters.ipNcBadDays) {
+                            if(nextNCDate != null) {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sNC,
+                                        nextNCDate,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpNCStartDate = nextNCDate;
+                                nextNCDate = null;
+                            } else {
+                                IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sNC,
+                                        tblResults.dateCompleted,
+                                        ipMasterPk,
+                                        planCode,
+                                        setupParameters.businessUnit);
+                                tmpNCStartDate = tblResults.dateCompleted;
+                            }
+                            if(NCCount > 0) {
+                                NCCount--;
+                            }
+                        } else if (setupParameters.ipNcBadQty > 0L 
+                                && NCCount >= setupParameters.ipNcBadQty) {
+                            if(tmpIPStartDate == null) {
+                                tmpIPStartDate = tblResults.ipStartDate;
+                            }
+                            if(tmpSCRStartDate == null) {
+                                tmpSCRStartDate = tblResults.scrStartDate;
+                            }
+                            UpdateIP(TDirection.diTighten,
+                                    tblResults.ipsn,
+                                    tmpPartNum,
+                                    tmpOpCode,
+                                    now,
+                                    tblResults.dateCompleted,
+                                    tmpSCRStartDate,
+                                    tblResults.dateCompleted,
+                                    TChangeSource.NC_CHANGE_SRC,
+                                    ipMasterPk,
+                                    planCode,
+                                    setupParameters.businessUnit,
+                                    setupParameters.autoLevelList,
+                                    setupParameters.logId,
+                                    setupParameters.logs,
+                                    setupParameters.saveLog);
+                            NCCount = 0;
+                        }
+                    }
+                } catch (Exception e) {
+                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
+                            + " Record Key: Part Number = " + tmpPartNum
+                            + " Operation Code = " + tmpOpCode;
+                    addAgentLogDetails(setupParameters.logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                        "AutoSamplingDAO.IPAdjustment Exception: " + e.getMessage() + recDetail,
+                        setupParameters.logs, setupParameters.saveLog);
+                }
+            }
         }
     }
     
