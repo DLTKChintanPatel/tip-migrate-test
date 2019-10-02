@@ -1347,7 +1347,7 @@ class ComponentController {
                     "separator",
                     "bold",
                     "italic",
-                    // "strike",
+                    "strike",
                     "underline",
                     "separator",
                     "alignLeft",
@@ -1360,18 +1360,18 @@ class ComponentController {
                         "formatValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
-                    // "orderedList",
-                    // "bulletList",
+                    "orderedList",
+                    "bulletList",
                     "separator",
                     "color",
                     "background",
                     "separator",
-                    // "link",
-                    // "image",
+                    "link",
+                    "image",
                     "separator",
                     "clear",
-                    // "codeBlock",
-                    // "blockquote"
+                    "codeBlock",
+                    "blockquote"
                 ]
             }
         };
@@ -1541,7 +1541,7 @@ export function getDefaultHtmlEditorConfig() {
                 "separator",
                 "bold",
                 "italic",
-                // "strike",
+                "strike",
                 "underline",
                 "separator",
                 "alignLeft",
@@ -1554,18 +1554,18 @@ export function getDefaultHtmlEditorConfig() {
                     "formatValues": [ 1, 2, 3, 4, 5, false ]
                 },
                 "separator",
-                // "orderedList",
-                // "bulletList",
+                "orderedList",
+                "bulletList",
                 "separator",
                 "color",
                 "background",
                 "separator",
-                // "link",
-                // "image",
+                "link",
+                "image",
                 "separator",
                 "clear",
-                // "codeBlock",
-                // "blockquote"
+                "codeBlock",
+                "blockquote"
             ]
         }
     };
