@@ -1,4 +1,4 @@
-// LINT_TAG 6E899220BAC1FB41E8C7CF45558A924107EF0417165CB0F2E9F2C7014FAF19FC
+// LINT_TAG 38805DDF96089F4FBD696BDDB5A2EE3115620AC36C49D8B5B09EEBE6258F7293
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -207,10 +207,13 @@ public class OperationCodeService {
                             request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                             // If plan number is null then we do not need to add plan revision
+                            GManufacturingChangeRecord changeEvent = null;
                             if(isNull(request.getOperationRecord().getPlanRevision()) && request.getOperationRecord().getPlanNumber() != null){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                                changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                                changeEvent.setDateModified(dateModified);
                             }
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null, request.getRequiredToolsList());
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, changeEvent, request.getRequiredToolsList());
                             response.setOperationRecord(request.getOperationRecord());
                             response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
                                     request.getOperationRecord().getRevision(), 
