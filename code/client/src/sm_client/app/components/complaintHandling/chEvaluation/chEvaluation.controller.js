@@ -685,6 +685,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         self.chType.forceCostWorkType = self.lookUpUIElementById.defectCode.validationType;
         self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
         self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

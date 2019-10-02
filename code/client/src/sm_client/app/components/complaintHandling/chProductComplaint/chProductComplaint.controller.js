@@ -217,7 +217,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
         };
         this.sortableOptionsGeneralView = {
@@ -226,7 +225,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -250,7 +248,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -274,7 +271,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -298,7 +294,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -322,7 +317,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -1381,6 +1375,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         self.chType.environmentCodeValidate = self.lookUpUIElementById.environment.validationType;
         self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
         self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
+
+        self.chTypeDomain.recordEdited = true;
 
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
