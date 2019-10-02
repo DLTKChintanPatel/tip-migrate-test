@@ -215,11 +215,10 @@ class GaApprovalsController extends ComponentController {
                 "specInstSn":            this.specInstSn,
                 "planItem":              this.planItem,
                 "planNumber":            this.planNumber,
-                "planRivision":          this.planRevision,
+                "planRevision":          this.planRevision,
                 "businessUnit":          this.businessUnit,
                 "itemValue":             this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
-                "planRevision":          this.planRevision,
             };
             this.dateCompleted = null;
             this.whoCompleted = null;

@@ -35,9 +35,18 @@ class GTMasterCalibrationController extends GTMasterController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
         } );
+        $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
+        } );
+
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( ) {
+            self.saveConfiguration();
+        } );
+
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.domain.gtMaster);
         } );
+
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
             self.updateViews();
@@ -96,13 +105,19 @@ class GTMasterCalibrationController extends GTMasterController {
         this.sortableOptionsGTDrawer = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateGtType(self);
+            },
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -246,13 +261,13 @@ class GTMasterCalibrationController extends GTMasterController {
         // Promise.all([loadCustomElementPromise]).then(() => {
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterCalibration",
             //"typeCode": this.gtType.gtType,
             "typeCode":     this.domain.gtMaster.gtype,
             "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
             "businessUnit": this.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
+        super.loadUILayout(params, true).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
@@ -723,7 +738,7 @@ class GTMasterCalibrationController extends GTMasterController {
         // this.saveGtType().then(success => {
         //     if (success) {
         //this.updateRecordsToElementsRelation();
-        let gtType = this.gtType.gtype;
+        let gtType = this.gttypedomain.gtType.gtype;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
 
@@ -732,7 +747,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterCalibration",
             "typeCode":     gtType,
             "typeRev":      1,
             "businessUnit": this.userData.businessUnit,

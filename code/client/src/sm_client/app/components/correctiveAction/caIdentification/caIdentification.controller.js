@@ -83,8 +83,12 @@ class CaIdentificationController extends CorrectiveActionController {
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
 
-            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
 
@@ -117,6 +121,10 @@ class CaIdentificationController extends CorrectiveActionController {
 
         $scope.$on('CA_RECORD_SAVE', function () {
             self.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
         });
 
         $scope.$on('CA_RECORD_CREATE', function () {
@@ -211,6 +219,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -218,6 +227,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateCaType(self);
             },
             "receive": () => {
                 this.receiving = true;
@@ -233,6 +243,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsQuantityView = {
@@ -242,6 +253,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.quantityView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsStandardView = {
@@ -251,6 +263,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.standardView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsPartView = {
@@ -260,6 +273,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.partView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateCaType(self);
             }
         };
 
@@ -2127,6 +2141,8 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
             self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
             self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+            self.caTypeDomain.recordEdited = true;
+            self.caTypeDomain.saveDataDisable = false;
         }
     }
 
@@ -2144,37 +2160,39 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        this.saveCaType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let caType = this.caType.type;
-                let typeRev = this.caType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let standardView = this.getViewWithoutDataSources(this.standardView);
-                let partView = this.getViewWithoutDataSources(this.partView);
-                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        // this.saveCaType().then(success => {
+        //     if (success) {
+        this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+        this.caType = this.domain.getCaType();
+        this.updateRecordsToElementsRelation();
+        let caType = this.caType.type;
+        let typeRev = this.caType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let partView = this.getViewWithoutDataSources(this.partView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     caType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                        angular.element('#warningMessCaIdent').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     caType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMessCaIdent').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     processToWCA() {
@@ -3072,7 +3090,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         } else {
                             this.caLinkedDocumentModified = false;
                             this.caLinkedDocumentModifiedRow = null;
-                            this.caLinkedDocumentSavedRow = null; 
+                            this.caLinkedDocumentSavedRow = null;
                             let updateDataFromMaster = this.isMasterChanged();
                             if (updateDataFromMaster) {
                                 this.updateCaDataFromMaster();

@@ -62,7 +62,11 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -122,6 +126,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         $scope.$on('CH_RECORD_SAVE', function () {
             self.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
         });
 
         //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
@@ -258,13 +266,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.sortableOptionsCHDrawer = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateChType(self);
+            },
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -284,7 +298,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -304,7 +321,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -324,7 +344,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -1192,6 +1215,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
         self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
         self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
+
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -2030,37 +2055,39 @@ class ChIdentificationController extends ComplaintHandlingController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveChType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let customerIdentificationView = this.getViewWithoutDataSources(this.customerIdentificationView);
-                let reportedByView = this.getViewWithoutDataSources(this.reportedByView);
-                let CHDrawerView = this.getViewWithoutDataSources(this.CHDrawerView);
+        // this.saveChType().then(success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let customerIdentificationView = this.getViewWithoutDataSources(this.customerIdentificationView);
+        let reportedByView = this.getViewWithoutDataSources(this.reportedByView);
+        let CHDrawerView = this.getViewWithoutDataSources(this.CHDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessChIdent').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessChIdent').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {

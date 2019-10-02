@@ -546,9 +546,9 @@ class ComponentController {
         return elementWithoutDataSources;
     }
 
-    loadUILayout(params) {
+    loadUILayout(params, disableCache) {
         let key = JSON.stringify(params);
-        if (this.dataService.uiLayoutCache[key]) {
+        if (this.dataService.uiLayoutCache[key] && !disableCache) {
             return new Promise((resolve, reject) => {
                 resolve(angular.copy(this.dataService.uiLayoutCache[key]));
             });
@@ -1348,7 +1348,7 @@ class ComponentController {
                     "bold",
                     "italic",
                     // "strike",
-                    // "underline",
+                    "underline",
                     "separator",
                     "alignLeft",
                     "alignCenter",
@@ -1364,7 +1364,7 @@ class ComponentController {
                     // "bulletList",
                     "separator",
                     "color",
-                    // "background",
+                    "background",
                     "separator",
                     // "link",
                     // "image",
@@ -1542,7 +1542,7 @@ export function getDefaultHtmlEditorConfig() {
                 "bold",
                 "italic",
                 // "strike",
-                // "underline",
+                "underline",
                 "separator",
                 "alignLeft",
                 "alignCenter",
@@ -1558,7 +1558,7 @@ export function getDefaultHtmlEditorConfig() {
                 // "bulletList",
                 "separator",
                 "color",
-                // "background",
+                "background",
                 "separator",
                 // "link",
                 // "image",

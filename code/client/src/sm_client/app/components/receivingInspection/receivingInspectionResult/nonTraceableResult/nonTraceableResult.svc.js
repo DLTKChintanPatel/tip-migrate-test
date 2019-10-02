@@ -1,4 +1,4 @@
-// LINT_TAG E61377B66B2845652C27BB5ECC9FA1613E3AE3CCAC99C684D807781C24F77780
+// LINT_TAG 30F537B703CACD7113E50364F814C0BF834FB2FA77BD5238714BB86E767DBF5
 'use strict';
 
 class NonTraceableResultService {
@@ -6,28 +6,32 @@ class NonTraceableResultService {
         this.dataService = dataService;
     }
 
+    saveRiSubTierAssociation(params) {
+        return this.dataService.saveRiSubTierAssociation(params).then(result => result.data);
+    }
+
     getListGridColumns(lang) {
         // TODO: update unknown fields with correct data fields
-        let columns = [{
-                alignment: 'center',
-                dataField: 'ncnumber',
-                caption: lang.NC_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncStatus',
-                caption: lang.STATUS
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncQtyNc',
-                caption: lang.QUANTITY
-            },
-            {
-                alignment: 'center',
-                dataField: 'modLinkFrom',
-                caption: lang.LINKED_MODULE
-            },
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'ncnumber',
+            "caption":   lang.NC_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'ncStatus',
+            "caption":   lang.STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'ncQtyNc',
+            "caption":   lang.QUANTITY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'modLinkFrom',
+            "caption":   lang.LINKED_MODULE
+        },
         ];
         return columns;
     }
@@ -37,5 +41,5 @@ class NonTraceableResultService {
     }
 }
 
-NonTraceableResultService.factory.$inject = ['dataService'];
+NonTraceableResultService.factory.$inject = [ 'dataService' ];
 export default NonTraceableResultService;

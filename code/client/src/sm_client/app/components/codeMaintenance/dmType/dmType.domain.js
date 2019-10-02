@@ -130,6 +130,8 @@ class dmTypeDomain {
         this.editedDMType = {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
     }
 
     //used to set message on save
