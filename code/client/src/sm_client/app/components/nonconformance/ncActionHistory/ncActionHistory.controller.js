@@ -15,7 +15,9 @@ class NcActionHistoryController extends NonconformanceController {
         this.warningMessage = "";
         this.$scope = $scope;
         this.$compile = $compile;
-
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.ncData = this.domain.getNcData();
+        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
         this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
         this.ncActionHistoryData = [];
@@ -77,6 +79,7 @@ class NcActionHistoryController extends NonconformanceController {
                     }
                 }
             } );
+            super.setHeaderInfo(this.ncRec, this.parentScope);
         }
     }
 

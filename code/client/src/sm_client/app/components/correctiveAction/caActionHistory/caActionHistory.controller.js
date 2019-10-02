@@ -15,6 +15,9 @@ class CaActionHistoryController extends CorrectiveActionController {
         this.warningMessage = "";
         this.$scope = $scope;
         this.$compile = $compile;
+        this.caData = this.domain.getCaData();
+        this.caRecordRec = this.caData ? this.caData.caResults : {};
+        this.parentScope = $scope.$parent.$parent.vm;
 
         this.caActionHistoryGridContainer = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
         this.caActionHistoryGenericName = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
@@ -99,6 +102,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                     });
                 }
             } );
+            super.setHeaderInfo(this.caRecordRec, this.parentScope);
         } else {
             //log.info("loadData no row");
             this.caActionHistoryData = [];

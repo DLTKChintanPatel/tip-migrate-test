@@ -1695,6 +1695,7 @@ class NcIdentificationController extends NonconformanceController {
                             }
                         });
                     }
+                    super.setHeaderInfo( this.ncRecord, this.parentScope );
                 }
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
