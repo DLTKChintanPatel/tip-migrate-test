@@ -1,4 +1,4 @@
-// LINT_TAG C14CBCB36DDF0A7726BC11C4410831F2588886B98FE8F8C8F607F1E8C1B0CB52
+// LINT_TAG 22A06CDB87B83C06886D5C14113AC3A804DDBD7A9C959BAB582BA9FD7F244BAC
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -511,8 +511,8 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
             let params = {
                 "businessUnit": record.businessUnit,
                 "ulPartNumber": record.ulPartNumber,
-                "partRev":      record.ulPartRev,
-                "workOrder":    record.workOrder
+                "ulsn":         record.ulsn,
+                "ulRev":        record.ulRev
             };
             this.dataService.getAllLowerLevelPartList( params ).then ( ( data ) => {
                 $log.info( "getTraceableBOMUpper: ", data );
