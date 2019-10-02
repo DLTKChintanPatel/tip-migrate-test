@@ -1,4 +1,4 @@
-// LINT_TAG 70494B8F3CE28488F5B902605B94CE93F92FC40F22E649FEF96C9AEE8EF605F6
+// LINT_TAG 52E2DFE6D89ECBBD9B4A3C8AB0EF44D74F889975DB0AA2A41F6D67F38D7D94E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2074,6 +2074,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.warehouse = woData.warehouse;
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.dueDate = woData.schCompleteDate;
     }
 
     loadPartNumberDetails(partNumber) {
@@ -4216,6 +4217,7 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
             this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.dueDate = selectedRow.schCompleteDate;
             this.workOrderModified();
         }
     }
