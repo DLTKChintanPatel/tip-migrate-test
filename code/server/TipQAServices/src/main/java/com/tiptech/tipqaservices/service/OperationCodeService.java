@@ -1,4 +1,4 @@
-// LINT_TAG 38805DDF96089F4FBD696BDDB5A2EE3115620AC36C49D8B5B09EEBE6258F7293
+// LINT_TAG 8E21680E045C522256CCB91F97546A98C228AC243D87C9F6137777E18F2935EA
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -134,7 +134,7 @@ public class OperationCodeService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
-                if(!isNull(request.getOperationRecord().getPlanNumber())){
+                if(request.getOperationRecord().getPlanNumber() != 0){
                     existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getBusinessUnit(), businessUnits);
                 }
                 if(isNull(existingManufacturingPlanDto)){
@@ -208,7 +208,7 @@ public class OperationCodeService {
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                             // If plan number is null then we do not need to add plan revision
                             GManufacturingChangeRecord changeEvent = null;
-                            if(isNull(request.getOperationRecord().getPlanRevision()) && request.getOperationRecord().getPlanNumber() != null){
+                            if(request.getOperationRecord().getPlanRevision() == 0 && request.getOperationRecord().getPlanNumber() != 0){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
                                 changeEvent.setDateModified(dateModified);
@@ -247,7 +247,7 @@ public class OperationCodeService {
     
     public GManufacturingChangeRecord updateChangeEventForOperationCode(GOperation operationCode) throws SQLException {
         GManufacturingChangeRecord changeEvent = null;
-        if(operationCode.getPlanNumber() != null && operationCode.getPlanRevision() != null) {
+        if(operationCode.getPlanNumber() != 0 && operationCode.getPlanRevision() != 0) {
             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(operationCode.getBusinessUnit());;
             businessUnitList.add(operationCode.getBusinessUnit());
             changeEvent = manufacturingPlanService.updateChangeEventForAll(

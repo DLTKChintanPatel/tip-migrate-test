@@ -1,4 +1,4 @@
-// LINT_TAG 2E57BCF48EADADC601F286584605C492A4B2673F0395FA5BAC4DF9610FF58EDD
+// LINT_TAG 3F55BED3C2499B1C7958F3EB34F75688EFF304D18C103BA2ED41152B51C001ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -242,12 +242,12 @@ public class RoutingCodeService {
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
 
        if(req.getPlanNumber() != null && req.getPlanRevision() != null) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == null)) ||
-                   (item.getPlanNumber().equals(req.getPlanNumber()) &&
-                           item.getPlanRevision().equals(req.getPlanRevision()))).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+                   (req.getPlanNumber().equals(item.getPlanNumber()) &&
+                           req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
 
        }else {
-           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == null)).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
        }
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());

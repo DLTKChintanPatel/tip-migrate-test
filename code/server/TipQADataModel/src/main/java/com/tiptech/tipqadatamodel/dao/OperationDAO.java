@@ -1,4 +1,4 @@
-// LINT_TAG D9EA45CF96FE288DBC2A692C424DDC42259A0BCB5CEBC7E13CE16A4B079ED29C
+// LINT_TAG 83E650857C1E6E40A6743F85440E157819724A129FC2E22648841068FAB91AF3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -29,7 +29,6 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
@@ -497,30 +496,14 @@ public class OperationDAO extends BaseDAO {
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
         maxRevisionQuery.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        if(operation.getPlanNumber() == null) {
-            maxRevisionQuery.add(Restrictions.isNull("planNumber"));
-        } else {            
-            maxRevisionQuery.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        }
-        if(operation.getPlanRevision() == null) {
-            maxRevisionQuery.add(Restrictions.isNull("planRevision"));
-        } else {            
-            maxRevisionQuery.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        }
+        maxRevisionQuery.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
+        maxRevisionQuery.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
         maxRevisionQuery.setProjection(proj);
 
         cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
         cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
-        if(operation.getPlanNumber() == null) {
-            cr.add(Restrictions.isNull("planNumber"));
-        } else {            
-            cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
-        }
-        if(operation.getPlanRevision() == null) {
-            cr.add(Restrictions.isNull("planRevision"));
-        } else {            
-            cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
-        }
+        cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
+        cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GOperationExt result = (GOperationExt) cr.uniqueResult();
         return result;
@@ -592,10 +575,10 @@ public class OperationDAO extends BaseDAO {
             ext.setBusinessUnit((String ) element[i++]);
             ext.setRevision(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setReqSfeWitness((String) element[i++]);
-            ext.setPlanNumber(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setPlanNumber(((Number) element[i++]).longValue());
             ext.setCommonOperation((String) element[i++]);
             ext.setPlanApprovalStatus((String ) element[i++]);
-            ext.setPlanRevision(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setPlanRevision(((Number) element[i++]).longValue());
             ext.setGOperationPk( element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setApprovalMtsn(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
@@ -620,8 +603,8 @@ public class OperationDAO extends BaseDAO {
                 if(ext != null
                         && ext.getOperationCode().equals(gOp.getOperationCode())
                         && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                        && (gOp.getPlanNumber() == null || (ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber())))
-                        && (gOp.getPlanRevision() == null || (ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision()))) 
+                        && (gOp.getPlanNumber() == ext.getPlanNumber())
+                        && (gOp.getPlanRevision() == ext.getPlanRevision())
                         && ext.getRevision() != 0 && ext.getRevision() == gOp.getRevision()){
                    //set extension parameters
                    gOp.setReqSfeWitness(ext.getReqSfeWitness());
@@ -634,8 +617,8 @@ public class OperationDAO extends BaseDAO {
             }
 
             for(GManufacturingPlan plan : manufacturingPlans) {
-                if(gOp.getPlanNumber() != null && plan.getPlanNumber() == gOp.getPlanNumber()
-                        && gOp.getPlanRevision() != null && plan.getPlanRevision() == gOp.getPlanRevision()) {
+                if(gOp.getPlanNumber() != 0 && plan.getPlanNumber() == gOp.getPlanNumber()
+                        && gOp.getPlanRevision() != 0 && plan.getPlanRevision() == gOp.getPlanRevision()) {
                     gOp.setPlanningApprovalType(plan.getPlanningApprovalType());
                     break;
                 }
@@ -650,10 +633,10 @@ public class OperationDAO extends BaseDAO {
         if(request.getPlanNumber() != null){
             operations = operations.stream()
                 .filter(item -> {
-                    if(item.getPlanNumber() == null){
+                    if(item.getPlanNumber() == 0){
                         return false;
                     } else {
-                        return item.getPlanNumber().equals(request.getPlanNumber());
+                        return request.getPlanNumber().equals(item.getPlanNumber());
                     }
                 })
                 .collect(Collectors.toList());
