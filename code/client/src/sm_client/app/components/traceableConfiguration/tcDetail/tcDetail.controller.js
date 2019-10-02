@@ -1,4 +1,4 @@
-// LINT_TAG 992617E4A6BF224F845125A9270ED6CC9BF6D68F6CA28ECA012F995A01DF099A
+// LINT_TAG 76F156B8BF4219FEC60A89D2ABBB01E9D23748F17CDA618A0E3B19A7607E41AB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2415,7 +2415,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
-        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow); 
+        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
     }
 
     openCreateIndependentTcModal() {
@@ -2515,6 +2515,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.currentLowerRecord.traceBySerialNumber = selectedRows[0].traceBySerialNumber;
                 this.currentLowerRecord.traceByWorkOrder = selectedRows[0].traceByWorkOrder;
                 this.currentLowerRecord.traceByUid = selectedRows[0].traceByUid;
+                this.currentLowerRecord.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
             } else {
