@@ -1,4 +1,4 @@
-// LINT_TAG 56CA58D99FCEF8DCB1E05AAD0589A4176421762F6EA5D419F42C1DAE6B6C699
+// LINT_TAG 359554AE1ABEEBB06EB7ED24686C285CFE9C3846CD4F96DE04428DB46AD1BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1994,6 +1994,9 @@ public class InterfaceToTipQaDAO {
                                     copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
                                 }
 
+                                if (null != gWoOpSteps.getAltOperation()) {
+                                    gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
+                                }
 
                                 saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(gWoOpSteps, newOpStepsRecord, logId, logs);
                                 stgWoOpStep.setrStatus(saveResult ? "C" : "E");
