@@ -2076,6 +2076,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.warehouse = woData.warehouse;
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.dueDate = woData.schCompleteDate;
     }
 
     loadPartNumberDetails(partNumber) {
@@ -4218,6 +4219,7 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
             this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.dueDate = selectedRow.schCompleteDate;
             this.workOrderModified();
         }
     }
