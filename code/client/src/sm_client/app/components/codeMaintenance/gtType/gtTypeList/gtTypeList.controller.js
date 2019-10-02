@@ -5,7 +5,6 @@ import gtTypeController from '../gtType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
-
 class gtTypeListController extends gtTypeController {
     constructor(gtTypeListService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeList', dataService, gttypedomain, gtTypeListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -31,10 +30,10 @@ class gtTypeListController extends gtTypeController {
         let self1 = this;
         $scope.$on('RECORD_CHANGED', function (event) {
             self1.changeSelectedRow();
-        })
+        });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.gttypelistGridData,
-            paginate: false
+            "store":    this.domain.gttypelistGridData,
+            "paginate": false
         });
     }
 
@@ -43,7 +42,7 @@ class gtTypeListController extends gtTypeController {
         this.gttypelistGridConfig = this.getGtTypeListGridConfigs();
         if (!this.domain.gttypelistGridData || this.domain.gttypelistGridData.length == 0 || !this.$state.previousState.name.includes("app.gttype.gttypeactivation") || refresh) {
             let params = {
-                businessUnit: this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
             };
             this.gtTypeListService.getGTTypeList(params)
                 .then(data => {
@@ -51,26 +50,25 @@ class gtTypeListController extends gtTypeController {
                     if (data.message) {
                         this.$state.go('error', { "data": data.message });
                     } else {
-                        if(data.gtTypeList && data.gtTypeList.length > 0){
+                        if (data.gtTypeList && data.gtTypeList.length > 0) {
                             this.gttypeListGridData = data.gtTypeList;
                             this.domain.gttypelistGridData = this.gttypeListGridData;
                             // this.domain.gtTypeNameList = data.gttypelist.map(x => x.typeCode);
                             this.domain.firstLoad = true;
                             this.domain.gtType = {};
                             this.mapSource = new DevExpress.data.DataSource({
-                                store: this.domain.gttypelistGridData,
-                                paginate: false
+                                "store":    this.domain.gttypelistGridData,
+                                "paginate": false
                             });
                         }
                     }
                 });
-        }
-        else {
+        } else {
             this.gttypelistGridData = this.domain.gttypelistGridData;
             this.domain.firstLoad = true;
             this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.gttypelistGridData,
-                paginate: false
+                "store":    this.domain.gttypelistGridData,
+                "paginate": false
             });
         }
     }
@@ -80,7 +78,6 @@ class gtTypeListController extends gtTypeController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.vari[0]);
         //let superOnContentReady = gridConfig.onContentReady;
-
 
         //let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         //gridConfig.columns = this.getListGridColumns(this.vari[0]);
@@ -94,7 +91,7 @@ class gtTypeListController extends gtTypeController {
             $log.info('onContentReady', e);
             //superOnContentReady(e);
             let dataGrid = e.component;
-            if (this.domain.gttypelistGridData.length > 0) {
+            if (this.domain.gttypelistGridData && this.domain.gttypelistGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -130,8 +127,7 @@ class gtTypeListController extends gtTypeController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord((self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
                                 self_.changeSelectedRow();
-                            }
-                            else {
+                            } else {
                                 self_.domain.firstLoad = false;
                             }
                         });
@@ -140,7 +136,7 @@ class gtTypeListController extends gtTypeController {
         };
         gridConfig.onRowClick = (e) => {
             this.domain.setGTType(e.data);
-            this.domain.currentRecordIndex = this.domain.gttypelistGridData.indexOf(e.data);    
+            this.domain.currentRecordIndex = this.domain.gttypelistGridData.indexOf(e.data);
             this.domain.currentSelectedRecord = this.domain.gttypelistGridData[this.domain.currentRecordIndex];
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
@@ -151,7 +147,7 @@ class gtTypeListController extends gtTypeController {
                 this.$state.go("app.gttype.gttypeactivation");
             } else {
                 this.clickTimer = setTimeout(function () {
-                    // console.log('single'); 
+                    // console.log('single');
                 }, 350);
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
@@ -164,17 +160,17 @@ class gtTypeListController extends gtTypeController {
             //Add refresh button
             let mr = {
                 "location": "after",
-                "widget": "dxButton",
-                "options": {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
                     "onClick": () => {
                         self.getGTTypeList(true);
                     }
                 }
             };
             e.toolbarOptions.items.push(mr);
-        }
+        };
         return gridConfig;
     }
 
@@ -201,15 +197,14 @@ class gtTypeListController extends gtTypeController {
         let defer = $.Deferred();
         if (this.domain.gtType && this.domain.gtType.typeCode) {
             let params = {
-                gtType: this.domain.gtType.typeCode,
-                businessUnit: this.domain.gtType.businessUnit
-            }
+                "gtType":       this.domain.gtType.typeCode,
+                "businessUnit": this.domain.gtType.businessUnit
+            };
             this.dataService.getDispositionCodeListForGTType(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#gttypelistWarningMess").modal("show");
-                }
-                else {
+                } else {
                     this.domain.dispositionCodeList = data.data.gGTTypeToDispCodeList ? data.data.gGTTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
                 }
                 defer.resolve([]);
@@ -217,7 +212,6 @@ class gtTypeListController extends gtTypeController {
         }
         return defer.promise();
     }
-
 }
 
 export default gtTypeListController;

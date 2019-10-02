@@ -43,6 +43,13 @@ class GTMasterPropertyRecordController extends GTMasterController {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
             self.updateViews();
         });
+        $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
+        } );
+
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( ) {
+            self.saveConfiguration();
+        } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
         } );
@@ -97,13 +104,19 @@ class GTMasterPropertyRecordController extends GTMasterController {
         this.sortableOptionsGTDrawer = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateGtType(self);
+            },
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -123,7 +136,10 @@ class GTMasterPropertyRecordController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -143,7 +159,10 @@ class GTMasterPropertyRecordController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -298,12 +317,12 @@ class GTMasterPropertyRecordController extends GTMasterController {
         // Promise.all([loadCustomElementPromise]).then(() => {
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.gtType.gtType,
+            "screenName":   "gtMasterPropertyRecord",
+            "typeCode":     this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType.gtype : this.gtType.gtype,
             "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
             "businessUnit": this.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
+        super.loadUILayout(params, true).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
@@ -324,7 +343,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
                     }
                 }
             } else {
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtType);
+                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
@@ -901,7 +920,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
         // this.saveGtType().then(success => {
         //     if (success) {
         //this.updateRecordsToElementsRelation();
-        let gtType = this.gtType.gtype;
+        let gtType = this.gttypedomain.gtType.gtype;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let contractView = this.getViewWithoutDataSources(this.contractView);
         let inventoryView = this.getViewWithoutDataSources(this.inventoryView);
@@ -912,7 +931,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterPropertyRecord",
             "typeCode":     gtType,
             "typeRev":      1,
             "businessUnit": this.userData.businessUnit,

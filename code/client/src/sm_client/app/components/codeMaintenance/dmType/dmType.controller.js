@@ -117,6 +117,7 @@ class DMTypeController extends ComponentController {
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
                     this.domain.edited = false;
+                    this.scope.$broadcast('SAVE_CONFIGURATION');
                 }
             }
         });
@@ -126,6 +127,7 @@ class DMTypeController extends ComponentController {
         this.domain.resetDMType();
         this.useHistory = "";
         this.scope.$broadcast('CANCEL_DATA');
+        this.scope.$broadcast('SELECTED_ROW_CHANGED');
     }
 
     createNewDMType() {

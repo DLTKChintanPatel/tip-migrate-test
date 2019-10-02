@@ -1,4 +1,4 @@
-// LINT_TAG 992617E4A6BF224F845125A9270ED6CC9BF6D68F6CA28ECA012F995A01DF099A
+// LINT_TAG C1F0BE88A9FF931DD2A7DF1C08174AF7FF0D52530CD87784F713438F55A88C5F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2415,7 +2415,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
-        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow); 
+        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
     }
 
     openCreateIndependentTcModal() {
@@ -2509,12 +2509,15 @@ class TcDetailController extends TraceableConfigurationController {
                 this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
                 this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
                 this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
+                this.currentLowerRecord.traceByLotCode = selectedRows[0].traceByLotCode;
                 this.currentLowerRecord.traceByHeatCode = selectedRows[0].traceByHeatCode;
                 this.currentLowerRecord.traceByDateCode = selectedRows[0].traceByDateCode;
                 this.currentLowerRecord.traceByReceiverNumber = selectedRows[0].traceByReceiverNumber;
                 this.currentLowerRecord.traceBySerialNumber = selectedRows[0].traceBySerialNumber;
                 this.currentLowerRecord.traceByWorkOrder = selectedRows[0].traceByWorkOrder;
+                this.currentLowerRecord.traceByShelfLife = selectedRows[0].traceByShelfLife;
                 this.currentLowerRecord.traceByUid = selectedRows[0].traceByUid;
+                this.currentLowerRecord.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
             } else {
@@ -3053,7 +3056,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     setNewRowValues() {
         $log.info("setNewRowValues");
-        let data = this.tcDetailService.getTcNewDataRowObjDefaults(this.domain.tcSelectedRow.ulsn, this.domain.tcSelectedRow.businessUnit, this.domain.tcSelectedRow.totalQuantity, this.userData.loginId);
+        let data = this.tcDetailService.getTcNewDataRowObjDefaults(this.domain.tcSelectedRow.ulsn, this.domain.tcSelectedRow.businessUnit, this.domain.tcSelectedRow.ulQuantity, this.userData.loginId);
         data.id = this.nextId++;
         return data;
     }

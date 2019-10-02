@@ -30,7 +30,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
-            // this.gtType = gttypedomain.gtType;
+            this.gtType = gttypedomain.gtType;
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
@@ -41,6 +41,14 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.domain.gtMaster);
+        } );
+
+        $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
+        } );
+
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( ) {
+            self.saveConfiguration();
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
@@ -119,6 +127,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 var logEntry = this.GTDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateGtType(self);
                 // console.log('After: ' + logEntry);
             },
             "receive": () => {
@@ -132,7 +141,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -152,7 +165,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -172,7 +189,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -192,7 +213,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -213,7 +238,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -234,7 +263,11 @@ class GTMasterIdentificationController extends GTMasterController {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        (e, ui) => {
+                self.updateGtType(self);
+                // console.log('After: ' + logEntry);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -532,13 +565,13 @@ class GTMasterIdentificationController extends GTMasterController {
         // Promise.all([loadCustomElementPromise]).then(() => {
         let params = {
             "loginId":      self.userData.loginId,
-            "screenName":   self.name,
+            "screenName":   "gtMasterIdentification",
             //"typeCode": self.gtType.gtType,
-            "typeCode":     self.domain.gtMaster.gtype,
+            "typeCode":     self.$state.current.name.includes('gttypeuiconfig') ? self.gttypedomain.gtType.gtype : self.gtType.gtype,
             "typeRev":      1,
             "businessUnit": self.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
+        super.loadUILayout(params, true).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
@@ -568,7 +601,7 @@ class GTMasterIdentificationController extends GTMasterController {
                     }
                 }
             } else {
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + self.gtType.gtType);
+                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + self.gtType.gtype);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
@@ -1988,7 +2021,7 @@ class GTMasterIdentificationController extends GTMasterController {
         // this.saveGtType().then(success => {
         //     if (success) {
         //this.updateRecordsToElementsRelation();
-        let gtType = this.gtType.gtype;
+        let gtType = this.gttypedomain.gtType.gtype;
         let typeRev = this.gtType.typeRev;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let poDetailView = this.getViewWithoutDataSources(this.poDetailView);
@@ -2001,7 +2034,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterIdentification",
             "typeCode":     gtType,
             "typeRev":      1,
             "businessUnit": this.userData.businessUnit,

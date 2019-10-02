@@ -45,7 +45,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
 
-            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
@@ -82,6 +86,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         } );
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         this.activate();
 
         this.disStdTextElement = {
@@ -104,6 +112,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#CADiscrepancyParentId .tipitem',
             'ui-floating': true,
@@ -111,6 +120,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             },
             "receive": () => {
                 this.receiving = true;
@@ -126,6 +136,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsResponseActionView = {
@@ -135,6 +146,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.responseActionView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsContainmentActionView = {
@@ -144,6 +156,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.containmentActionView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsRiskAssessmentView = {
@@ -153,6 +166,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.riskAssessmentView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
 
@@ -1719,6 +1733,8 @@ class caDiscrepancyController extends CorrectiveActionController {
             self.caType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
             self.caType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked ? "T" : "F";
             self.caType.processValidate = self.lookUpUIElementById.processCode.validationType;
+            self.caTypeDomain.recordEdited = true;
+            self.caTypeDomain.saveDataDisable = false;
         }
     }
 
@@ -1736,37 +1752,39 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveCaType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let caType = this.caData.caTypes.type;
-                let typeRev = this.caData.caTypes.typeRev;
-                let generalView = this.getViewWithoutDataSources(this.generalView);
-                let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
-                let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
-                let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        // this.saveCaType().then(success => {
+        //     if (success) {
+        this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+        this.caType = this.domain.getCaType();
+        this.updateRecordsToElementsRelation();
+        let caType = this.caType.type;
+        let typeRev = this.caType.typeRev;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
+        let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
+        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-                let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     caType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessCaDis').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     caType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessCaDis').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     showStandardText () {

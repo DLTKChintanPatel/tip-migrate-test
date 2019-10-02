@@ -1,4 +1,4 @@
-// LINT_TAG 5C315A5491A9B8A4BF305643F4487DB63D6282423FE257EA6F9FDF4E25CFB8C6
+// LINT_TAG A3CEFF9C006DE1FC2690462971CA6B6F5635906CFB4AAABE6C8FA93E742DFA93
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -636,9 +636,70 @@ class NonTraceableResultController extends RIResultController {
             });
     }
 
-    RIAssocaitedSubTierSuppliersCLickOk() {
-
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                // this.smPartStatusGridData = data.data;
+                    this.smPartStatusData = data.data;
+                    // countOfRecords += 1;
+                    if (this.domain.queryCheckBoxData.completedInspection ||
+                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        angular.element('#warningMess').modal('show');
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
     }
+
+    RIAssocaitedSubTierSuppliersCLickOk() {
+        this.validateAssociatedSubTierSuppliers().then(response => {
+            if (response) {
+                let riSubTierAssociations =  [];
+                var i = 0;
+                for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                    let associatedSubTier = {};
+                    let index = riSubTierAssociations.findIndex(row => row.subTierNumber === this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber);
+                    if (index != -1) {
+                        continue;
+                    }
+                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
+                    associatedSubTier.businessUnit = this.userData.businessUnit;
+                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
+                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
+                    riSubTierAssociations.push(associatedSubTier);
+                }
+                let params = {
+                    "riRecordPk":            this.domain.currentSelectedRI.riRecordPk,
+                    "riSubTierAssociations": riSubTierAssociations,
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.nonTraceableResultService.saveRiSubTierAssociation(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
+            }
+        });
+    }
+
     RIAssociatedSubTierSuppliersClickCancel() {
 
     }
