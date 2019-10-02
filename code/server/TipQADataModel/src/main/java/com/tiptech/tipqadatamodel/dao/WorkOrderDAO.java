@@ -787,7 +787,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A')"
                 + " AND ( "
-                + " (WO.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = WO.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = WO.PLAN_REVISION )"
+                + " (WO.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_NUMBER = 0 ) "
+                + " OR (WO.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = WO.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = WO.PLAN_REVISION )"
                 + " OR (WO.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND ("
                 + " SELECT COUNT(*) FROM G_OPERATION OP2 WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND OP2.PLAN_NUMBER = WO.PLAN_NUMBER AND OP2.PLAN_REVISION = WO.PLAN_REVISION AND OP2.BUSINESS_UNIT in (:businessUnitList) ) = 0 ) "
                 + " )  \n");
@@ -802,11 +803,8 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
-        
-        if(planNumber >0 && planRevision >0) {
-            query.setParameter("planNumber", planNumber);
-            query.setParameter("planRevision", planRevision);
-        }
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
         
         List<Object[]> queryResult = query.list();
 
@@ -840,7 +838,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND GWOOS.ROUTE_REV = :rrev \n");
         sb.append(" AND (GWOOS.R_STATUS = 'A') \n ");
         sb.append(" AND ( ");
-        sb.append("  (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GOP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GOP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND GOP.PLAN_NUMBER = 0 ) ");
+        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GOP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GOP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sb.append("    WHERE OP2.OPERATION_CODE = GWOOS.OPERATION_CODE ");
@@ -1730,7 +1729,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sb.append(" AND ( ");
-        sb.append("  (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_NUMBER = 0 ) ");
+        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sb.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
@@ -1862,7 +1862,8 @@ public class WorkOrderDAO extends BaseDAO {
                 + " AND GWOPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND"
                 + " GWOPS.OPERATION_CODE = GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT ");
         sb.append(" AND ( ");
-        sb.append("  (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND GP.PLAN_NUMBER = 0 ) ");
+        sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND GP.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND GP.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sb.append("    WHERE OP2.OPERATION_CODE = GWOPS.OPERATION_CODE ");
@@ -2106,7 +2107,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sb.append(" AND ( ");
-        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
+        sb.append(" (G_WORK_ORDERS.PLAN_NUMBER = 0 AND G_OPERATION.PLAN_NUMBER = 0 ) ");
+        sb.append(" OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION )");
         sb.append("  OR (G_WORK_ORDERS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sb.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sb.append("    WHERE OP2.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE ");
