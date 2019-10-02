@@ -1,4 +1,4 @@
-// LINT_TAG 9E716150A6608677EF73389514EBCC65877C5851A49CCD939F04D67928D4D316
+// LINT_TAG A45007A5E5ED15FEACFB3115D5A04A2971ECAB0CCE2BCF572A688C66EA21E623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3551,6 +3551,7 @@ public class AuditDAO extends BaseDAO{
             }
             else{
                 amType.setAmTypePk(0);
+                amType.getAmTypeExt().setAmTypePk(0);
                 currentType.setRStatus("I");
                 session.update(currentType); 
                 session.save(amType); 

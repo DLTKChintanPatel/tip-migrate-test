@@ -558,7 +558,7 @@
     >
 <column name="SHOW_TAB_PART_NUMBER" length="1" not-null="true" />
   </property>
-
+<one-to-one name="amTypeExt" cascade="all" />
 
 </class>
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG 279413579160BBD937731EF44EAB1C71984A75D3C492ED10D1199285C7F67318
+// LINT_TAG 5F605D4931D817B183CCDDECA135BB8AF85DFCBFEBBB4B0EDF7AD1898F953E3D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -157,6 +158,11 @@ public class NotificationTemplateService {
                 case "CA":
                     relatedModuleType = "CA";
                     relatedRecordType = notificationTemplateDAO.getCARecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
+                    isRelatedToRecordType = relatedRecordType != null;
+                    break;
+                case "AM":
+                    relatedModuleType = "AM";
+                    relatedRecordType = notificationTemplateDAO.getAmRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
                     isRelatedToRecordType = relatedRecordType != null;
                     break;
                 default:
@@ -1158,6 +1164,74 @@ public class NotificationTemplateService {
             message = message.replace("<LOGIN>", successOrErrorMsgDTO.getLoginId());
         }
         return message;  
+    }
+    
+     public void writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments, boolean escalation) throws Exception {
+        if (amRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = "Default AM Notification Template";
+            }
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(amRecord.getBusinessUnit());
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(amRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "AM", businessUnitList);
+            populateTemplateFieldsForAM(notificationTemplate, amRecord, comments, emailOptions);
+
+            AcIds acIds = businessUnitDAO.getAcIds(amRecord.getWhoModified());
+            if (acIds != null) {
+                Date today = dateUtils.getCurrentDBDate();
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+
+                sendEmailAndInsertLogEmail(emailMsg,
+                        today,
+                        getEmailErrorTextHeader(templateDescription, "Audit Management", Long.toString(amRecord.getAmsn()), amRecord.getWhoModified()),
+                        getEmailSuccessfulMessage(templateDescription, "Audit Management", Long.toString(amRecord.getAmsn()), amRecord.getWhoModified()),
+                        emailOptions);
+            }
+        }
+    }
+     
+     public void populateTemplateFieldsForAM(GNotificationTemplate template, AmRecord amRecord, String comments, TEmailOptions emailOptions) {
+        template.setContentText(populateFieldsForAM(template.getContentText(), amRecord, false, comments, emailOptions));
+        template.setSubject(populateFieldsForAM(template.getSubject(), amRecord, true, comments, emailOptions));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public String populateFieldsForAM(String text, AmRecord amRecord, boolean forSubject, String comments, TEmailOptions emailOptions) {
+        if (text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+                String recordLink = " <baseUrl>?state=app.auditprocess.auditidentification&amsn=<amsn>&businessUnit=<businessUnit> ";
+                
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<amsn>", String.valueOf(amRecord.getAmsn()));
+                recordLink = recordLink.replace("<businessUnit>", amRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
+            }
+        }
+        text = text.replace(generateKeyForFields("Audit Type"), amRecord.getAuditType());
+        text = text.replace(generateKeyForFields("Date Due"), sanitizeString(getDateString(amRecord.getScheduledDate())));
+        text = text.replace(generateKeyForFields("Assigned To"), sanitizeString(amRecord.getAssignedTo()));
+        text = text.replace(generateKeyForFields("To Be Audited"), sanitizeString(amRecord.getToBeAudited()));
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(amRecord.getSupplierName()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(amRecord.getProject()));
+        text = text.replace(generateKeyForFields("Customer"), sanitizeString(amRecord.getCustomerName()));
+        text = text.replace(generateKeyForFields("FRACAS Identifier"), sanitizeString(amRecord.getFracasIdentifier()));
+        text = text.replace(generateKeyForFields("Audit Status"), sanitizeString(amRecord.getAuditStatus()));
+        text = text.replace(generateKeyForFields("Sequence Number"), sanitizeString(Long.toString(amRecord.getAmsn())));
+        text = text.replace(generateKeyForFields("Audit Due Date"), sanitizeString(getDateString(amRecord.getScheduledDate())));
+        text = text.replace(generateKeyForFields("Summary"), sanitizeString(amRecord.getSummary()));
+        return text;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 87DFD97CF6214B50ACF2F1871372E88C41179CC7C92ABE307EC34D527B04EC49
+// LINT_TAG 123240E9943583102D03101E9C3A24E27A9EF53396CA1969C75FCC69E068E4DF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -106,6 +106,29 @@ public class NotificationTemplateDAO extends BaseDAO {
                 .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
                 .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
                 .append(" OR NOTI_TEMPLT_REASSIGNED = :templateDescription ")
+                .append(" ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateDescription", template.getDescription());
+        List<Object> recordTypeList = query.list();
+        String response = null;
+        if(recordTypeList != null && !recordTypeList.isEmpty()) {
+            response = (String) recordTypeList.get(0);
+        }
+        return response;
+    }
+    
+    public String getAmRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT AUDIT_TYPE_CODE FROM AM_TYPE_EXT ")
+                .append(" WHERE ")
+                .append(" BUSINESS_UNIT IN (:businessUnitList) ")
+                .append(" AND ( ")
+                .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_TO_BE_AUDITED = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ASSIGNED = :templateDescription ")
                 .append(" ) ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -289,6 +312,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
         insertDefaultNotificationTemplate(session, businessUnit, "CA", "Notification", "'Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;.'");
         insertDefaultNotificationTemplate(session, businessUnit, "CA", "Escalation", "'Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "AM", "Notification", "'Audit &lt;Sequence Number&gt; was assigned to &lt;Assigned To&gt; for completion on &lt;Audit Due Date&gt;. Status of audit is &lt;Audit Status&gt;.'");
         insertCHDefaultNotificationTemplate(session, businessUnit);
         insertCHDefaultEscalationTemplate(session, businessUnit);
     }
