@@ -1,4 +1,4 @@
-// LINT_TAG 4639D33651CAFD9D412A6FEA258AC21CF62C679B69774BE518AD5BD7D04EF0C7
+// LINT_TAG 21589B964CC440473234BA37A28E713E38381FB60835C877B64865647BE3A5FF
 'use strict';
 import $log from 'hlog';
 import Enums from './../enums';
@@ -25,6 +25,7 @@ class OperationUpdateFormController {
         this.openWorkOrderListGridData = [];
         this.routeCodeTemplateListGridCanEdit = true;
         this.openWorkOrderListGridCanEdit = true;
+        this.isFromMfgPlan = false;
         lrmc = this;
         $log.info("twopane constructor: lrmc = " + lrmc);
     }
@@ -39,7 +40,7 @@ class OperationUpdateFormController {
                 this.warningMessage = data.data.message;
                 angular.element( "#operationUpdateFormWarningModal" ).modal( "show" );
             } else {
-                if ( data.data.openWOWaitingOperationRoutingList ) {
+                if ( data.data.openWOWaitingOperationRoutingList && !isFromMfgPlan) {
                     this.openWorkOrderListGridData = data.data.openWOWaitingOperationRoutingList;
                 } else {
                     this.openWorkOrderListGridData = [];
@@ -138,260 +139,260 @@ class OperationUpdateFormController {
         return gridConfig;
     }
 
-    getOpenWoListGridColumns(lang){
+    getOpenWoListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'selected',
-                caption: lang.SELECTED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.selected == 'T' || data.selected == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'selected',
+                "caption":            lang.SELECTED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
                 },
-                allowEditing: true
+                "allowEditing": true
             },
-            {            
-                alignment: 'center',
-                dataField: 'updated',
-                caption: lang.UPDATED,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.updated == 'T' || data.updated == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'updated',
+                "caption":            lang.UPDATED,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
-            },  
-            {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER,
-                allowEditing: false
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeRev',
-                caption: lang.ROUTE_REVISION,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "caption":      lang.PART_NUMBER,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrderDesc',
-                caption: lang.STEP_ORDER_DESC,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'routeRev',
+                "caption":      lang.ROUTE_REVISION,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.STEP_ORDER_SUB,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "caption":      lang.STEP_ORDER,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESC,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "caption":      lang.STEP_ORDER_SUB,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'launchExternalType',
-                caption: lang.LAUNCH_EXTERNAL_TYPE,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlInspection',
-                caption: lang.OP_CONTROL_INSPECTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+            {
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "caption":      lang.OPERATION_CODE,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'launchExternalType',
+                "caption":      lang.LAUNCH_EXTERNAL_TYPE,
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.OP_CONTROL_INSPECTION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlManufacturing',
-                caption: lang.OP_CONTROL_MANUFACTURING,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.OP_CONTROL_MANUFACTURING,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlOsp',
-                caption: lang.OP_CONTROL_OSP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OP_CONTROL_OSP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'reworkStep',
-                caption: lang.REWORK_STEP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opcodeRevision',
-                caption: lang.OPERATION_CODE_REVISION,
-                allowEditing: false,
-                visible: false
+            {
+                "alignment":    'center',
+                "dataField":    'opcodeRevision',
+                "caption":      lang.OPERATION_CODE_REVISION,
+                "allowEditing": false,
+                "visible":      false
             }
         ];
         return columns;
     }
 
-    getRouteCodeListGridColumns(lang){
+    getRouteCodeListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'selected',
-                caption: lang.SELECTED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.selected == 'T' || data.selected == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'selected',
+                "caption":            lang.SELECTED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.selected == 'T' || data.selected == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: true
+                "allowEditing": true
             },
-            {            
-                alignment: 'center',
-                dataField: 'updated',
-                caption: lang.UPDATED,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.updated == 'T' || data.updated == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'updated',
+                "caption":            lang.UPDATED,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.updated == 'T' || data.updated == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
-            },  
-            {            
-                alignment: 'center',
-                dataField: 'routeCode',
-                caption: lang.ROUTE_CODE,
-                allowEditing: false
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'routeDesc',
-                caption: lang.ROUTE_DESC,
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeRev',
-                caption: lang.ROUTE_REVISION,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'routeCode',
+                "caption":      lang.ROUTE_CODE,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTE_NUMBER,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'routeDesc',
+                "caption":      lang.ROUTE_DESC,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'routeRev',
+                "caption":      lang.ROUTE_REVISION,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrderDesc',
-                caption: lang.STEP_ORDER_DESC,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'routeNumber',
+                "caption":      lang.ROUTE_NUMBER,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.STEP_ORDER_SUB,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "caption":      lang.STEP_ORDER,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESC,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "caption":      lang.STEP_ORDER_SUB,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'launchExternalType',
-                caption: lang.LAUNCH_EXTERNAL_TYPE,
-                allowEditing: false
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlInspection',
-                caption: lang.OP_CONTROL_INSPECTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+            {
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "caption":      lang.OPERATION_CODE,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'launchExternalType',
+                "caption":      lang.LAUNCH_EXTERNAL_TYPE,
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.OP_CONTROL_INSPECTION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlManufacturing',
-                caption: lang.OP_CONTROL_MANUFACTURING,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.OP_CONTROL_MANUFACTURING,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'opControlOsp',
-                caption: lang.OP_CONTROL_OSP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OP_CONTROL_OSP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
-            {            
-                alignment: 'center',
-                dataField: 'reworkStep',
-                caption: lang.REWORK_STEP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false
+                "allowEditing": false
             },
 
         ];
@@ -509,9 +510,8 @@ class OperationUpdateFormController {
             this.warningMessage = this.vari[0].NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
             angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             angular.element( "#operationCodeNoChangesWarningModal" ).modal( "show" );
-        }
-        else{
-            angular.element("#updateOperationCodeModal").modal("hide")
+        } else {
+            angular.element("#updateOperationCodeModal").modal("hide");
         }
     }
 
@@ -532,7 +532,7 @@ class OperationUpdateFormController {
         this.routeCodeOrOpenWOUpdated = false;
         this.operationCode = params.operationRecord.operationCode;
         this.businessUnit = params.operationRecord.businessUnit;
-        this.operationRecord = params.operationRecord
+        this.operationRecord = params.operationRecord;
         // this.itemOneTitle = params.itemOneTitle;
         // this.itemOne = params.itemOne;
         // this.itemTwoTitle = params.itemTwoTitle;
@@ -548,7 +548,7 @@ class OperationUpdateFormController {
 
     // sendResult () {
     //     this.parentScope.twoPaneDone.call ( this.parentScope );
-	// 	this.parentScope.twoPaneLeftItems = this.leftItems;
+    // 	this.parentScope.twoPaneLeftItems = this.leftItems;
     //     this.parentScope.twoPaneRightItems = this.rightItems;
     //     this.parentScope.twoPaneCaller = this.twoPaneCaller;
     //     this.parentScope.twoPaneDone.call ( this.parentScope );
@@ -557,6 +557,7 @@ class OperationUpdateFormController {
 }
 
 export function openOperationUpdateForm ( pageScope, params ) {
+    this.isFromMfgPlan = params.isFromMfgPlan;
     parentScope = pageScope;
     lrmc.setup( params, pageScope );
     lrmc.getRouteCodeRemplateAndOpenWOWaitingOperationRouting();
