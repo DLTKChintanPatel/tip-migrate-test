@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSampLevelHist;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSampLevelHist;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -151,6 +152,27 @@ public class AutoSamplingDAO extends BaseDAO {
         return result;
     }
     
+    public BigDecimal convertToBigDecimal(Object object) {
+        return convertToBigDecimal(object, null);
+    }
+    
+    public BigDecimal convertToBigDecimal(Object object, BigDecimal defaultValue) {
+        if(object == null) {
+            return defaultValue;
+        }
+        BigDecimal result = null;
+        try {
+            result = new BigDecimal(String.valueOf(object));
+        } catch (Exception ex) {
+            if(defaultValue != null) {
+                result = defaultValue;
+            } else {
+                throw ex;
+            }
+        }
+        return result;
+    }
+    
     public QueryClass PopulateTmpTable(QueryClass queryClass) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryClass.SQL.toString());
@@ -236,6 +258,7 @@ public class AutoSamplingDAO extends BaseDAO {
         public String riZ14StopSamp;
         public Long riZ14NumStopSamp;
         public Long ipIpSetupSn;
+        public Long riRiSetupSn;
         public Long ipDayOverrideTight;
         public Long ipIpGoodDays;
         public Long ipIpGoodRcpts;
@@ -302,6 +325,70 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         return ipSetup != null;
     }
+
+    public Boolean GetSetUpParametersRI(SetupParameters setupParameters){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM RI_SETUP A" );
+        sb.append( " WHERE A.RISETUP_SN = " );
+        sb.append( " (SELECT MAX(B.RISETUP_SN) " );
+        sb.append( "  FROM RI_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiSetup.class );
+        query.setParameter( "BUSINESS_UNIT", setupParameters.businessUnit );
+
+        RiSetup riSetup = (RiSetup) query.uniqueResult();
+        if(riSetup != null) {
+            setupParameters.riRiSetupSn = convertToLong(riSetup.getRisetupSn(), 0L);
+            setupParameters.srNcStatusRate = riSetup.getNcStatusRate();
+            switch(riSetup.getAutoSampKeyRel()){
+                case "M":
+                    setupParameters.riAutoSampKeyRel = RI_AUTO_SAMP_RELATION.krPNtoMAN;
+                    break;
+                case "B":
+                    setupParameters.riAutoSampKeyRel = RI_AUTO_SAMP_RELATION.krPNtoSNtoMAN;
+                    break;
+                case "O":
+                    setupParameters.riAutoSampKeyRel = RI_AUTO_SAMP_RELATION.krMANOnly;
+                    break;
+                case "F":
+                    setupParameters.riAutoSampKeyRel = RI_AUTO_SAMP_RELATION.krPFAMtoSN;
+                    break;
+                default:
+                    setupParameters.riAutoSampKeyRel = RI_AUTO_SAMP_RELATION.krPNtoSN;
+                    break;
+            }
+            setupParameters.riZ14StopSamp = riSetup.getZ14StopSampling();
+            setupParameters.riZ14NumStopSamp = convertToLong(riSetup.getZ14NumStopSamp(), 0L);
+            setupParameters.riAutoSampExcludePn = riSetup.getExcludePn();
+            setupParameters.riSubstPartRev = riSetup.getSubstPartRev();
+            setupParameters.riDfltKeyRelVal = riSetup.getDfltKeyRelVal();
+            setupParameters.riAllowAllNcSamp = "T".equals(riSetup.getAllowAllNcSamp());
+            
+            setupParameters.riRiGoodDays = convertToLong(riSetup.getRiGoodDays(), 0L);
+            setupParameters.ri1916GoodDays = convertToLong(riSetup.getRiGoodDays1916(), 0L);
+            if(setupParameters.ri1916GoodDays < 1) {
+                setupParameters.ri1916GoodDays = DFLT_DAYS;
+            }
+            setupParameters.ri1916BadDays = convertToLong(riSetup.getRiBadDays1916(), 0L);
+            if(setupParameters.ri1916BadDays < 1) {
+                setupParameters.ri1916BadDays = DFLT_DAYS;
+            }
+            setupParameters.riNcBadDays = convertToLong(riSetup.getNcBadDays(), 0L);
+            if(setupParameters.riNcBadDays < 1) {
+                setupParameters.riNcBadDays = DFLT_DAYS;
+            }
+            
+            setupParameters.riDayOverrideTight = convertToLong(riSetup.getDayOverrideTight(), 0L);
+            setupParameters.riRiGoodRcpts = convertToLong(riSetup.getRiGoodRcpts(), 0L);
+            setupParameters.riNcBadQty = convertToLong(riSetup.getNcBadQty(), 0L);
+        }
+        return riSetup != null;
+    }
     
     /* All Auxilary DTO For Level 2*/
     public class RIMovementResultDTO {
@@ -343,6 +430,36 @@ public class AutoSamplingDAO extends BaseDAO {
             ModLinkFrom = String.valueOf(element[2]);
             ID = String.valueOf(element[3]);
             businessUnit = String.valueOf(element[4]);
+        }
+    }
+    
+    public class BuildIPQueryDTO {
+        public Long ipsn;
+        public String partNumber;
+        public String operationCode;
+        public BigDecimal qtyScrap;
+        public Date dateCompleted;
+        public String ID;
+        public Date ipStartDate;
+        public Date ncStartDate;
+        public Date scrStartDate;
+        public String businessUnit;
+        public String planCode;
+        public Long ipMasterPk;
+        BuildIPQueryDTO(){}
+        BuildIPQueryDTO(Object[] element) {
+            ipsn = convertToLong(element[0]);
+            partNumber = String.valueOf(element[1]);
+            operationCode = String.valueOf(element[2]);
+            qtyScrap = convertToBigDecimal(element[3]);
+            dateCompleted = element[4] == null ? null : (Date) element[4];
+            ID = String.valueOf(element[5]);
+            ipStartDate = element[6] == null ? null : (Date) element[6];
+            ncStartDate = element[7] == null ? null : (Date) element[7];
+            scrStartDate = element[8] == null ? null : (Date) element[8];
+            businessUnit = String.valueOf(element[9]);
+            planCode = String.valueOf(element[10]);
+            ipMasterPk = convertToLong(element[11]);
         }
     }
     
@@ -408,12 +525,131 @@ public class AutoSamplingDAO extends BaseDAO {
         }
     }
     
-    
     /* Level 2 Methods */
-    
-    
-    public void IPAdjustments(SetupParameters setupParameters) {
+    public void BuildIPQuery(QueryClass slNonConform,
+            QueryClass slGoodIP,
+            QueryClass slGoodIPwTight,
+            QueryClass slScrapIP) {
+        // parameters: BU, TightDate
+        slNonConform.append(" SELECT nc.MOD_LINK_SN AS IPSN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID,");
+        slNonConform.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, nc.BUSINESS_UNIT, '1' AS QTY_SCRAP, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
+        slNonConform.append(" FROM NONCONFORM nc INNER JOIN IP_MASTER IPM ON  ");
+
+        slNonConform.append(" (nc.NC_PN = IPM.PART_NUMBER) AND (nc.OPERATION_CODE = IPM.OPERATION_CODE) ");
+        slNonConform.append(" AND (nc.MOD_LINK_SN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = nc.MOD_LINK_SN) ");
+        slNonConform.append(" AND (USE_AS_SAMP ='T') AND BUSINESS_UNIT = NC.BUSINESS_UNIT)) ");  //JPC ATS#5426 //JPC 3/23/06 ATS#13610 BU = NC.BU
+        slNonConform.append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ");
+        slNonConform.append("  AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)");
+        slNonConform.append(" AND (nc.NC_DATE_CREAT >= IPS.NC_START_DATE) ");
+        slNonConform.append(" AND (nc.NC_STATUS <> 'VD') AND (nc.MOD_LINK_FROM = 'IP') ");
+        slNonConform.append(" AND (IPM.R_STATUS = 'A') ");
+        slNonConform.append(" AND (IPS.BUSINESS_UNIT =:BU) ");
         
+        // TODO: mbu condition
+        slNonConform.append(" AND (IPS.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        slNonConform.append(" AND (IPS.USE_AS_SAMP = 'T') ");  //JPC ATS#5426
+        slNonConform.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
+        
+        
+        slGoodIP.append(" SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID, ");
+        slGoodIP.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
+        slGoodIP.append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ");
+        slGoodIP.append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND  ");
+        slGoodIP.append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)  ");
+        slGoodIP.append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT)) ");   //JPC ATS#5426 //JPC 3/23/06 ATS#13610 BU = NC.BU
+        slGoodIP.append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK  ");
+        slGoodIP.append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)");
+        slGoodIP.append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null))  ");
+        slGoodIP.append("  AND (ip.DATE_COMPLETED >= IP_START_DATE) ");
+        slGoodIP.append("  AND (IPM.R_STATUS = 'A')");
+        slGoodIP.append(" AND (IPS.USE_AS_SAMP = 'T')"); //JPC ATS#5426
+        slGoodIP.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
+        slGoodIP.append(" AND (IPS.BUSINESS_UNIT =:BU)");
+        
+        // TODO: mbu condition
+        slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        
+        
+        
+        slGoodIPwTight.append(" SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID,  ");
+        slGoodIPwTight.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ");
+        slGoodIPwTight.append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON  ");
+        slGoodIPwTight.append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND   ");
+        slGoodIPwTight.append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)   ");
+        slGoodIPwTight.append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT))   ");  
+        slGoodIPwTight.append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK   ");
+        slGoodIPwTight.append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ");
+        slGoodIPwTight.append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null))   ");
+        slGoodIPwTight.append("  WHERE (ip.DATE_COMPLETED > (SELECT MAX(CHANGE_DATE)  ");
+        slGoodIPwTight.append(" FROM IP_SAMP_LEVEL_HIST ISH  ");
+        slGoodIPwTight.append(" INNER JOIN IP_MASTER IM ON ISH.IP_MASTER_PK  = IM.IP_MASTER_PK  ");
+        slGoodIPwTight.append(" WHERE (CHANGE_DIRECTION = 'T')   ");
+        slGoodIPwTight.append(" AND (CHANGE_DATE IS NOT NULL)  ");
+        slGoodIPwTight.append(" AND (IM.PART_NUMBER = ip.PART_NUMBER)  ");
+        slGoodIPwTight.append(" AND (IM.OPERATION_CODE = ip.OPERATION_CODE)  ");
+        slGoodIPwTight.append(" AND (ISH.USE_AS_SAMP = 'T')  ");
+        slGoodIPwTight.append(" AND (ISH.PLAN_CODE = 'AUTO')  ");
+        slGoodIPwTight.append(" HAVING MAX(ISH.CHANGE_DATE) < :TightDate))  ");
+        slGoodIPwTight.append(" AND (IPS.R_STATUS = 'A')  ");
+        slGoodIPwTight.append(" AND (IPS.USE_AS_SAMP = 'T')  "); //JPC ATS#5426
+        slGoodIPwTight.append(" AND (IPS.PLAN_CODE = 'AUTO')  ");
+        slGoodIPwTight.append(" AND (IPS.BUSINESS_UNIT =:BU)  ");
+        
+        // TODO: mbu condition
+        slGoodIPwTight.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        
+        
+        
+        slScrapIP.append(" SELECT ip.ipsn, ip.part_number, ip.operation_code, ip.qty_scrap, ip.date_completed, 'S' as id,");
+        slScrapIP.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
+        slScrapIP.append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ");
+        slScrapIP.append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND  ");
+        slScrapIP.append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)  ");
+        slScrapIP.append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT))  ");  
+        slScrapIP.append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK  ");
+        slScrapIP.append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)");
+        slScrapIP.append(" AND (ip.QTY_SCRAP > 0)  ");
+        slScrapIP.append(" AND (ip.date_completed >= ips.scr_start_date)");
+        slScrapIP.append(" AND (IPS.r_status = 'A') ");
+        slScrapIP.append(" AND (IPS.USE_AS_SAMP = 'T') ");//JPC ATS#5426
+        slScrapIP.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
+        slScrapIP.append(" AND (IPS.Business_Unit =:BU) ");
+        
+        // TODO: mbu condition
+        slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+    }
+    
+    public void IPAdjustments(SetupParameters setupParameters,
+            QueryClass slNonConform,
+            QueryClass slGoodIP,
+            QueryClass slGoodIPwTight,
+            QueryClass slScrapIP) throws SQLException {
+        GetIPNCRecords(slNonConform, setupParameters.businessUnit);
+        GetIPRecords(setupParameters.ipDayOverrideTight, 
+                setupParameters.businessUnit, 
+                slGoodIPwTight, 
+                slGoodIP, 
+                slScrapIP);
+        List<BuildIPQueryDTO> ipQueryList = new ArrayList<>();
+        slNonConform.result.forEach(element -> {
+            ipQueryList.add(new BuildIPQueryDTO(element));
+        });
+        slGoodIPwTight.result.forEach(element -> {
+            ipQueryList.add(new BuildIPQueryDTO(element));
+        });
+        slGoodIP.result.forEach(element -> {
+            ipQueryList.add(new BuildIPQueryDTO(element));
+        });
+        slScrapIP.result.forEach(element -> {
+            ipQueryList.add(new BuildIPQueryDTO(element));
+        });
+        
+        for(BuildIPQueryDTO tblResults: ipQueryList) {
+            int IPCount = 0;
+            int NCCount = 0;
+            int ScrCount = 0;
+            
+        }
     }
     
     private BigDecimal getMaxFailQty(BigDecimal critQty,
