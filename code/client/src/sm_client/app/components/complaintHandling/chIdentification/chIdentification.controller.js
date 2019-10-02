@@ -269,7 +269,6 @@ class ChIdentificationController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
         };
         this.sortableOptionsCriticalView = {
@@ -278,7 +277,6 @@ class ChIdentificationController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -302,7 +300,6 @@ class ChIdentificationController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -326,7 +323,6 @@ class ChIdentificationController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -350,7 +346,6 @@ class ChIdentificationController extends ComplaintHandlingController {
             "helper":      'clone',
             "stop":        () => {
                 self.updateChType(self);
-                self.chTypeDomain.recordEdited = true;
             },
             "receive": () => {
                 this.receiving = true;
@@ -1220,6 +1215,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
         self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
         self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
+
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

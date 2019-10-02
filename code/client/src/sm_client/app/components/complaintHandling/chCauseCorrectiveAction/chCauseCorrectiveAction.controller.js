@@ -1003,8 +1003,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
-        // let self = scope;
+        let self = scope;
         // self.chType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
