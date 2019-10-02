@@ -1,4 +1,4 @@
-// LINT_TAG 46C6DFA3FA14D6061C99D53AECF98EAD6E11E66B45361EE3CFDD2D1A4BE793CE
+// LINT_TAG EF8DB2F83F10DAC7B61073B05757E598461D86B8A37A032EEB6ED658364D9B27
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -25,7 +25,22 @@ class AuditIdentificationController extends AuditProcessController {
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         this.auditamsn = $stateParams.amsn;
-        console.log('toStateData', this.auditParams);
+        
+        //if redirected from an nc-link
+        // let url = new URL(window.location.href);
+        // console.log("URLLLLLLLLLLLLLLLLLL: ",url);
+        // if (url && url.searchParams && url.searchParams.get("amsn"))  {
+        //     let amsn = url.searchParams.get("amsn");
+        //     if (amsn && !this.domain.ignoreUrl) {
+        //         this.auditamsn = amsn;
+        //         //need to clear the amsn from URL
+        //         this.domain.ignoreUrl = true;
+        //     }
+        // } else {
+        //     this.auditamsn = $stateParams.amsn;
+        // }
+        
+        console.log('toStateData--------', this.auditParams);
         this.auditIdentificationData = "";
         this.domain.amRecord = "";
         this.parentScope = $scope.$parent.$parent.vm;

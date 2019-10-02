@@ -1,4 +1,4 @@
-// LINT_TAG 7ECFC89E2F9E1051163A2E2186D863893837EC3966281E77CA098DDD25D40475
+// LINT_TAG E2373382F359738CC3F37CB9149DEA4169FE14A5FBF7993A2886B94EAAA0F1D8
 'use strict';
 import {
     cloneDeep,
@@ -69,6 +69,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["CHfrmNotificationTemplate506"] || this.userData.menuAccessMap["CHfrmNotificationTemplate506"].accessType !== 'E';
         } else if (this.moduleType == 'TCM') {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
+        } else if (this.moduleType == 'AM') {
+            this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -370,6 +372,23 @@ class NotificationTemplateFindFormController {
                 'Lot Code',
                 'Total Required Quantity',
                 'Issued Quantity'
+            ];
+        }
+        if (moduleType == 'AM') {
+            return [
+                'Record Link',
+                'Audit Type',
+                'Date Due',
+                'Assigned To',
+                'To Be Audited',
+                'Project',
+                'Customer',
+                'Supplier Name',
+                'FRACAS Identifier',
+                'Summary',
+                'Sequence Number',
+                'Audit Due Date',
+                'Audit Status'
             ];
         }
 

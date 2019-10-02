@@ -1,4 +1,4 @@
-// LINT_TAG BA182A5F9F35B8E3E5F4E803E2C21A44621F74CFB2915412E8431C633F25B304
+// LINT_TAG 84955A39F17C7D140C3C8D8FF59EDA03BC3F7F7C5460593AD37623DF8EBE7C5C
 'use strict';
 
 class genericNotificationTemplateService {
@@ -72,6 +72,23 @@ class genericNotificationTemplateService {
                 'Lot Code',
                 'Total Required Quantity',
                 'Issued Quantity'
+            ];
+        }
+        if (moduleType == 'AM') {
+            return [
+                'Record Link',
+                'Audit Type',
+                'Date Due',
+                'Assigned To',
+                'To Be Audited',
+                'Project',
+                'Customer',
+                'Supplier Name',
+                'FRACAS Identifier',
+                'Summary',
+                'Sequence Number',
+                'Audit Due Date',
+                'Audit Status'
             ];
         }
         return [];

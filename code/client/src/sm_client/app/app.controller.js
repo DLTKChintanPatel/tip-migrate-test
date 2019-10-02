@@ -1,4 +1,4 @@
-// LINT_TAG 4E2386BAE4AD9BBCD900153AEE9D485305A857D16A6B2839BDD7CD06BFD714E1
+// LINT_TAG D30149E3A20E9C0DA7AD2CD7E63DABB5D25FC67BFA4E0D815C60A28492058B39
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4132,6 +4132,13 @@ class AppController extends ComponentController {
                                         "url":        "app.amtype.amtypelist",
                                         "parentName": "app.amtype",
                                         "accessType": this.userData.menuAccessMap.AMfrmAmType472 ? this.userData.menuAccessMap.AMfrmAmType472.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('AMfrmNotificationTemplate472'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.amnotificationtemplate",
+                                        "parentName": "app.amnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.AMfrmNotificationTemplate472 ? this.userData.menuAccessMap.AMfrmNotificationTemplate472.accessType : "N"
                                     }
                                 ]
                             }

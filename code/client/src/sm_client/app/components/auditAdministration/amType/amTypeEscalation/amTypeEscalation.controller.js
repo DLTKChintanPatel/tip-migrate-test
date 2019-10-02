@@ -1,7 +1,8 @@
-// LINT_TAG B91A8C14ED5E93DCD9E0F4D939B66D42C3077B22C74FFC8E97ADC8817093C1BF
+// LINT_TAG 914A47164913027DE8DE8C5AFB1FDA5070A76B0FE7B888B2BF3C31B9BD8D1E7C
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class AmTypeEscalationController extends AmTypeController {
 	constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
@@ -27,7 +28,19 @@ class AmTypeEscalationController extends AmTypeController {
                 self.springlogout();
             }
         } );
-	}
+    }
+    
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'AM');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.currentSelectedRecord.amTypeExt[this.templateFindFormDataField] = template.description;
+            this.dataChanged();
+        }
+    }
 }
 
 
