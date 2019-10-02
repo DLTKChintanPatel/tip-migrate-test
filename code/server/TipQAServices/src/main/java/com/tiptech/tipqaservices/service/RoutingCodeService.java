@@ -1,4 +1,4 @@
-// LINT_TAG A2BBD2A238BB9AFC8CBE4E4CB246B56DF608FA6C5454128FCB1C1BF208FD61C8
+// LINT_TAG 3F55BED3C2499B1C7958F3EB34F75688EFF304D18C103BA2ED41152B51C001ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,15 +119,13 @@ public class RoutingCodeService {
        
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();
-            GRouteCode activeRouteCode = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), 
-                    routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", 
+            GRouteCode activeRouteCode = routeCodeDAO.getRouteCode(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
                     routeNew.getRouteNumber());
             
             if(activeRouteCode != null){
                response.setMessage("DUPLICATE_ROUTING"); 
             }else{
-                GRouteCode inActiveRouteCode = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), 
-                    routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "I", 
+                GRouteCode inActiveRouteCode = routeCodeDAO.getInactiveRouteCodeWithMaxRevision(routeNew.getRouteCode(), businessUnitList, routeNew.getRoutingSequenceId(), 
                     routeNew.getRouteNumber());
                 
                 if(inActiveRouteCode != null){
@@ -140,7 +138,7 @@ public class RoutingCodeService {
             }
 
             if(StringHelper.isNullorEmpty(response.getMessage())){
-                if(routeNew.getPlanNumber() != null) {
+                if(routeNew.getPlanNumber() != 0) {
                     GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList, null);
                     SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                     plan.setAlternate(routeNew.getAlternate());
@@ -182,7 +180,7 @@ public class RoutingCodeService {
            businessUnitList.add(req.getRouteCode().getBusinessUnit());
             GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A", req.getRouteCode().getRouteNumber());
            
-            if (routeOld.getPlanNumber() != null) {
+            if (routeOld.getPlanNumber() != 0) {
                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
                SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                plan.setAlternate(routeOld.getAlternate());
@@ -244,12 +242,12 @@ public class RoutingCodeService {
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
 
        if(req.getPlanNumber() != null && req.getPlanRevision() != null) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == null)) ||
-                   (item.getPlanNumber().equals(req.getPlanNumber()) &&
-                           item.getPlanRevision().equals(req.getPlanRevision()))).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+                   (req.getPlanNumber().equals(item.getPlanNumber()) &&
+                           req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
 
        }else {
-           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == null)).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
        }
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());

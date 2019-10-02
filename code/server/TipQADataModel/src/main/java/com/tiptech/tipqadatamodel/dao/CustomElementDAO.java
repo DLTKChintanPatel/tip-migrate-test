@@ -1,4 +1,4 @@
-// LINT_TAG C64EF2F6FDAC3970C7E09CD2F37B369CB3E313DCF822380C3CFD81B1B8657176
+// LINT_TAG D923DC82AA41CEEB45099CB6745FADA1AB52654294E80D88B2C48BBCEEEF5755
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1101,6 +1101,19 @@ public class CustomElementDAO extends BaseDAO {
             return snCustData;
         } else {
             return null;
+        }
+    }
+    
+    public void saveOrUpdateGUiElement(GUiElements uiElement, String attributes) {
+        Session session = sessionFactory.openSession();
+        if(attributes != null) {
+            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            uiElement.setAttributes(clob);
+        }
+        try {
+           session.saveOrUpdate(uiElement);
+        } finally {
+            session.close();
         }
     }
 }

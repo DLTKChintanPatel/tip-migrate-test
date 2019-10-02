@@ -1,4 +1,4 @@
-// LINT_TAG 6EF8E3F264C7298F9B6507A0ECDBDCA18D2E42ABC26E89358B5880D31206DE10
+// LINT_TAG 26044E4C35BD811F13D9E1ABDF40F304238DC81671AF96545C2440E9648508CB
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -111,19 +111,19 @@ public class TestInspectListRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public boolean validate() throws Exception {

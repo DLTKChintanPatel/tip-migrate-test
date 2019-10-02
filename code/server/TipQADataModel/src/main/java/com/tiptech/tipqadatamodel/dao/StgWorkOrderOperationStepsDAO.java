@@ -1,4 +1,4 @@
-// LINT_TAG F3756D8C4190C97EB63D5F94FDEE06D8DF0E845F6899AA8F6221A92756DF0D18
+// LINT_TAG 9832A91F74EA4BBEBAB319BDD08A7F32D35E4286C8C634688BEDA8FC86B3F02D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -44,6 +45,9 @@ public class StgWorkOrderOperationStepsDAO {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private GWorkOrderOperationStepsDAO workOrderOperationStepsDAO;
     
     public Boolean saveWorkOrderOperationSteps(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
@@ -153,5 +157,56 @@ public class StgWorkOrderOperationStepsDAO {
         stgWorkOrderOperationSteps.setOpControlInspection(stgWorkOrderOperationSteps.validate("OP_CONTROL_INSPECTION", stgWorkOrderOperationSteps.getOpControlInspection(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderOperationSteps.setOpControlManufacturing(stgWorkOrderOperationSteps.validate("OP_CONTROL_MANUFACTURING", stgWorkOrderOperationSteps.getOpControlManufacturing(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderOperationSteps.setOpControlOsp(stgWorkOrderOperationSteps.validate("OP_CONTROL_OSP", stgWorkOrderOperationSteps.getOpControlOsp(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+    }
+
+    public Boolean saveOrUpdateGWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, long logId, List<AgentLogDTO> logs) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean result = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            result = saveOrUpdateGWOOperationSteps(gWorkOrderOperationSteps, isNew, session);
+
+            tx.commit();
+        } catch( Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Failed to save work order operation steps: " + gWorkOrderOperationSteps.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+        } finally {
+            session.close();
+        }
+        return result;
+    }
+
+    public Boolean saveOrUpdateGWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, Session session) throws Exception {
+
+        ZNextId zNextIdStepSN = null;
+        if(gWorkOrderOperationSteps.getStepSn() == 0 && isNew){
+            zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "STEP_SN");
+            gWorkOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
+        }
+
+        ZNextId zNextIdGroupId = null;
+        if(gWorkOrderOperationSteps.getGroupId() == 0 && isNew){
+            zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
+            gWorkOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+        }
+
+        Boolean isSuccess = false;
+
+        if(isNew){
+            session.save(gWorkOrderOperationSteps);
+        }
+        else{
+            session.update(gWorkOrderOperationSteps);
+        }
+
+        isSuccess = true;
+
+        return isSuccess;
     }
 }

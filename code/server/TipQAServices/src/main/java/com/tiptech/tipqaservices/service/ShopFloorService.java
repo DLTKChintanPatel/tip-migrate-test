@@ -1,4 +1,4 @@
-// LINT_TAG 72B5B8BA57AF983D01CEF1D24FFE0219ABCDC87428426F69FC395B6910769C08
+// LINT_TAG 38F00EACB9286C3B440EEA538D58521A1208E69F82C329D7975F6E0B0481C215
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -890,6 +890,11 @@ public class ShopFloorService {
         if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
+        }
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(req.getWorkOrder(), buList);
+        if ((!isNull(req.isIsFromSFEInstruction()) && req.isIsFromSFEInstruction()) && (!isNull(gWorkOrders) && !StringHelper.isNullorEmpty(gWorkOrders.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrders.getPlanApprovalStatus()))) {
+            response.setMessage("WORK_ORDER_NOT_APPROVED");
+            return response;
         }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
@@ -3441,11 +3446,12 @@ public class ShopFloorService {
                 hostTransDisp.setModuleCode("TCM");
                 hostTransDisp.setBusinessUnit(hostTrans.getBusinessUnit());
                 hostTransDisp.setQaOrderNumber(hostTrans.getQaOrderNumber());
+                hostTransDisp.setQuantity(request.getTransactionQuantity());
                 hostTransDisp.setHostTransQty(request.getTransactionQuantity());
                 hostTransDisp.setHostOrderNumber(request.getTransactionTypeId());
                 hostTransDisp.setLotCode(material.getLotNumber());
                 hostTransDisp.setSerialNum(material.getSerialnum());
-                hostTransDisp.setShelfLifeExpire(material.getShelfLifeExpirationDate());
+                hostTransDisp.setShelfLifeExpire(material.getExpirationDate());
                 inspectionDAO.saveGHostTransDisp(hostTransDisp);
             }
         }
@@ -3533,7 +3539,7 @@ public class ShopFloorService {
     public SFEClockResponseDTO getClockedInForWOStep(String machine, SFEClockedInForWOStepRequestDTO req) {
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         
-        List<SfeClock> resList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), machine);
+        List<SfeClock> resList = sfeClockDAO.getClockedInForWOStep(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), null);
         
         response.setSfeClockList(resList);
         return response;

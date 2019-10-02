@@ -1,10 +1,11 @@
-// LINT_TAG 32CE49B4D71D88DDADCA2A667DD078E2E35C36810A6790486076524C63DA451B
+// LINT_TAG D59DC11AF3E7BD9D796CD04869AB0D339813C9DD76F2E0F95A8732A5924C748B
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class OutboundRecordCreationNonTcmDTO {
+
     private String subinventory;
     private String unitOfMeasure;
     private String partRevision;
@@ -17,7 +18,7 @@ public class OutboundRecordCreationNonTcmDTO {
     private String lotNumber;
     private String serialnum;
     private BigDecimal transactionQuantity;
-    private Date shelfLifeExpirationDate;
+    private Date expirationDate;
     private String hostOrganization; // it may be of numeric type; but G_HOST_TRANS has the field as alpha and the current G_SN_TRANSACTION has the field as alpha too
     // but as the requirement has G_SN_TRANSACTION.HOST_ORGANIZATION as of type numeric, for safety we should send host organization as string from client side
 
@@ -117,14 +118,6 @@ public class OutboundRecordCreationNonTcmDTO {
         this.transactionQuantity = transactionQuantity;
     }
 
-    public Date getShelfLifeExpirationDate() {
-        return shelfLifeExpirationDate;
-    }
-
-    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
-        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
-    }
-
     public String getHostOrganization() {
         return hostOrganization;
     }
@@ -132,4 +125,20 @@ public class OutboundRecordCreationNonTcmDTO {
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
     }
+
+    public Date getExpirationDate() {
+        return expirationDate;
+    }
+
+    public void setExpirationDate(Date expirationDate) {
+        this.expirationDate = expirationDate;
+    }
+
+    @Override
+    public String toString() {
+        return "OutboundRecordCreationNonTcmDTO{" + "subinventory=" + subinventory + ", unitOfMeasure=" + unitOfMeasure + ", partRevision=" + partRevision + ", warehouse=" + warehouse + ", partNumber=" + partNumber + ", businessUnit=" + businessUnit + ", projectId=" + projectId + ", taskId=" + taskId + ", locatorId=" + locatorId + ", lotNumber=" + lotNumber + ", serialnum=" + serialnum + ", transactionQuantity=" + transactionQuantity + ", expirationDate=" + expirationDate + ", hostOrganization=" + hostOrganization + '}';
+    }
+    
+    
+    
 }

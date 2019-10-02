@@ -1,4 +1,4 @@
-// LINT_TAG A4523EA11BE4BFDB116DB5734D10BC0AEFEC07E2C0EC6715430964517CDEE1F4
+// LINT_TAG 3BAD1C6855C9A004873E55844C89E928ABE000E4AA9E03C14400F23231FBA989
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -15,19 +15,19 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private List<GRouteOperationSteps> operationSteps;
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public GRouteCode getRouteCode() {

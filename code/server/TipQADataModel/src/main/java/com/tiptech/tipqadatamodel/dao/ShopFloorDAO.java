@@ -1,4 +1,4 @@
-// LINT_TAG 5C62C4AD14BC035233170E7403AB3071713000F6C82DA15CA338BDF328DF7D5C
+// LINT_TAG 6D364DB92A37294CADD86928AD3B1DACA88651C963FCEE65167187A320BF68D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -318,7 +318,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setMoistureSensitivityLevel((String) item[57]);
             dto.setUnitOfMeasure((String) item[58]);
             if(item[59]!=null){
-                dto.setPlanApprovalStatus((String)item[59]);
+                dto.setManufacturingPlanRequired((String)item[59]);
             }
             if ( item[60] != null ) {
                 dto.setProjectId(( (BigDecimal) item[60] ).longValue() );
@@ -855,13 +855,13 @@ public class ShopFloorDAO extends BaseDAO {
                 + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
         
         if (Objects.isNull(planNumber)) {
-            sql.append(" AND SIEXT.PLAN_NUMBER IS NULL \n" );
+            sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
         }
         else {
             sql.append(" AND SIEXT.PLAN_NUMBER = :planNumber \n");
         }
         if (Objects.isNull(planRevision)) {
-            sql.append(" AND SIEXT.PLAN_REVISION IS NULL \n" );
+            sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
         }
         else {
             sql.append(" AND SIEXT.PLAN_REVISION = :planRevision \n" );
