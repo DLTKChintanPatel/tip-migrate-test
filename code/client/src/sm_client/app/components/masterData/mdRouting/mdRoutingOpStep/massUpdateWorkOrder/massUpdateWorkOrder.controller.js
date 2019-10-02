@@ -5,13 +5,12 @@ import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
-import ComponentController from "../../../../components.controller";
+import { getDefaultHtmlEditorConfig } from "../../../../components.controller";
 
 let childScope = {};
 let parentScope = {};
-class MassUpdateWorkOrderController extends ComponentController {
+class MassUpdateWorkOrderController {
     constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
-        super($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService);
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -544,7 +543,7 @@ class MassUpdateWorkOrderController extends ComponentController {
 
     getEditorConfigSpecIns() {
         let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
@@ -557,7 +556,7 @@ class MassUpdateWorkOrderController extends ComponentController {
 
     getEditorConfigStepNotes() {
         let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
+        let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
