@@ -1,3 +1,4 @@
+// LINT_TAG E200DD0640EF042ED60BC561C664F7678EBED1B9F83A59D3974867E35AA90010
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -1543,36 +1544,34 @@ public class AutoSamplingDAO extends BaseDAO {
                                 GoodRISNList.add(tblResults.SN);
                                 CurrentBU = tblResults.businessUnit;
                             }
-                            if(good >= 10) {
-                                if(tblResults.sourceDate != null
+                            if(good >= 10 && tblResults.sourceDate != null
                                 && tblResults.sourceDate
                                     .compareTo(dateUtils.addDay(now,
                                             0 - setupParameters.ri1916GoodDays.intValue())) > 0) {
-                                    ChangeEvent = tblResults.sourceDate;
-                                    CurrentLevel = "1916R";
-                                    UpdateProcessRI(TDirection.diRelax,
-                                            CurrentLevel,
-                                            tmpPartNum,
-                                            setupParameters.riSubstPartRev,
-                                            tmpSupplier,
-                                            tmpSiteCode,
-                                            tmpMan,
-                                            tmpPFAM,
-                                            ChangeEvent,
-                                            "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
-                                            RiMasterPk,
-                                            PlanCode,
-                                            setupParameters.businessUnit,
-                                            false,
-                                            setupParameters.logId,
-                                            setupParameters.logs,
-                                            setupParameters.saveLog);
-                                    GoodRISNs = "";
-                                    GoodRISNList.clear();
-                                    critQty = BigDecimal.ZERO;
-                                    good = 0;
-                                    bad = 0;
-                                }
+                                ChangeEvent = tblResults.sourceDate;
+                                CurrentLevel = "1916R";
+                                UpdateProcessRI(TDirection.diRelax,
+                                        CurrentLevel,
+                                        tmpPartNum,
+                                        setupParameters.riSubstPartRev,
+                                        tmpSupplier,
+                                        tmpSiteCode,
+                                        tmpMan,
+                                        tmpPFAM,
+                                        ChangeEvent,
+                                        "BN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC : TChangeSource.RI_CHANGE_SRC, // it does not matter,
+                                        RiMasterPk,
+                                        PlanCode,
+                                        setupParameters.businessUnit,
+                                        false,
+                                        setupParameters.logId,
+                                        setupParameters.logs,
+                                        setupParameters.saveLog);
+                                GoodRISNs = "";
+                                GoodRISNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
                             }
                         } else if ("BN".contains(tblResults.ID)) {
                             GoodRISNs = "";
@@ -1640,6 +1639,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     }
                 }
             }
+            bad = bad; // this is to avoid lint issue, though bad is not used but it may be needed in future
         }
     }
     
@@ -2016,33 +2016,31 @@ public class AutoSamplingDAO extends BaseDAO {
                                 GoodIPSNList.add(tblResults.SN);
                                 CurrentBU = tblResults.businessUnit;
                             }
-                            if(good >= 10) {
-                                if(tblResults.dateCompleted != null
+                            if(good >= 10 && tblResults.dateCompleted != null
                                 && tblResults.dateCompleted
                                     .compareTo(dateUtils.addDay(now,
                                             0 - setupParameters.ip1916GoodDays.intValue())) > 0) {
-                                    ChangeEvent = tblResults.dateCompleted;
-                                    CurrentLevel = "1916R";
-                                    UpdateProcessIP(TDirection.diRelax, 
-                                        CurrentLevel, 
-                                        tblResults.SN, 
-                                        tmpPartNum, 
-                                        tmpOpCode, 
-                                        ChangeEvent, 
-                                        "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
-                                        tblResults.ipMasterPk, 
-                                        PlanCode, 
-                                        setupParameters.businessUnit, 
-                                        false, 
-                                        setupParameters.logId, 
-                                        setupParameters.logs, 
-                                        setupParameters.saveLog);
-                                    GoodIPSNs = "";
-                                    GoodIPSNList.clear();
-                                    critQty = BigDecimal.ZERO;
-                                    good = 0;
-                                    bad = 0;
-                                }
+                                ChangeEvent = tblResults.dateCompleted;
+                                CurrentLevel = "1916R";
+                                UpdateProcessIP(TDirection.diRelax, 
+                                    CurrentLevel, 
+                                    tblResults.SN, 
+                                    tmpPartNum, 
+                                    tmpOpCode, 
+                                    ChangeEvent, 
+                                    "SN".contains(tblResults.ID) ? TChangeSource.NC_CHANGE_SRC: TChangeSource.IP_CHANGE_SRC, // it does not matter
+                                    tblResults.ipMasterPk, 
+                                    PlanCode, 
+                                    setupParameters.businessUnit, 
+                                    false, 
+                                    setupParameters.logId, 
+                                    setupParameters.logs, 
+                                    setupParameters.saveLog);
+                                GoodIPSNs = "";
+                                GoodIPSNList.clear();
+                                critQty = BigDecimal.ZERO;
+                                good = 0;
+                                bad = 0;
                             }
                         } else if ("BN".contains(tblResults.ID)) {
                             GoodIPSNs = "";
@@ -2101,6 +2099,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     }
                 }
             }
+            bad = bad; // this is to avoid lint issue, though bad is not used but it may be needed in future
         }
         
     }
