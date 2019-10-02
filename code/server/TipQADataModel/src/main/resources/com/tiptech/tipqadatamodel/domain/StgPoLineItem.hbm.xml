@@ -7,7 +7,7 @@
         <id name="poLineItemId" type="long">
             <column name="PO_LINE_ITEM_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
-                <param name="sequence">STG_PO_LINE_SEQ</param>
+                <param name="sequence">STG_PO_LINE_ITEM_SEQ</param>
             </generator>
         </id>
         <property name="poNumber" type="string">
