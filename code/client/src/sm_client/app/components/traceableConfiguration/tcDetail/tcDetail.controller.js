@@ -1,4 +1,4 @@
-// LINT_TAG C1F0BE88A9FF931DD2A7DF1C08174AF7FF0D52530CD87784F713438F55A88C5F
+// LINT_TAG 341FB22259D809188756F5DEDA15BA7300B431B4ABAFE6764E56C80A45663121
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1065,7 +1065,7 @@ class TcDetailController extends TraceableConfigurationController {
                     });
                     this.llPartNumberChanged = false;
                 }
-                this.haveChangesBeenMade = this.haveChangesBeenMade || rowData.isModified;
+                this.haveChangesBeenMade = this.haveChangesBeenMade || rowdata.isModified;
             } );
         };
         // gridConfig.onInitNewRow = ( e ) => {
