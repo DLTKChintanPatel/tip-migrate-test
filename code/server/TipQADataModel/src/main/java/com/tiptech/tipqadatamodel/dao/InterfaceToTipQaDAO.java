@@ -1,4 +1,4 @@
-// LINT_TAG 359554AE1ABEEBB06EB7ED24686C285CFE9C3846CD4F96DE04428DB46AD1BC
+// LINT_TAG 5A411C361C5E5FD6FA51971AAF75A180C9102540265B195ED642E2A31C328534
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3245,6 +3245,8 @@ public class InterfaceToTipQaDAO {
                                 op.setOpControlInspection(gOperation.getOpControlInspection());
                                 op.setOpControlManufacturing(gOperation.getOpControlManufacturing());
                                 op.setOpControlOsp(gOperation.getOpControlOsp());
+                                op.setPlanNumber(0L);
+                                op.setPlanRevision(0L);
                             } else {
                                 op.setLaunchExternalType("N");
                                 op.setOpcodeRevision(1L);
@@ -3370,6 +3372,8 @@ public class InterfaceToTipQaDAO {
                         gOperation.setOpControlOsp("F");
                         gOperation.setRevision(0L);
                         gOperation.setReworkStep("F");
+                        gOperation.setPlanNumber(0L);
+                        gOperation.setPlanRevision(0L);
 
                     }
                     else {
