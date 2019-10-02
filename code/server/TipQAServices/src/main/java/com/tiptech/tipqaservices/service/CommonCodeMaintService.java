@@ -5526,7 +5526,7 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGPlanApprTypeApprGrp(DeleteGPlanApprTypeApprGrpRequestDTO request){
         BaseDTO response = new BaseDTO();
-        approvalGroupDAO.deleteObject(request.getPlanApprTypeApprGrp());
+        approvalGroupDAO.deleteObject(request.getGplanApprTypeApprGrp());
         return response;
     }
 
