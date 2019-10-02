@@ -1,4 +1,4 @@
-// LINT_TAG 3F0A4DBF7336AD1868D3E1C800271E22343D1D7E4624A7F7C49C8A954C677494
+// LINT_TAG F5A2B86426E00D30B66F24AA71A17269299676BBA5ABBA6DBCE1099CC4A885C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -2355,7 +2355,7 @@ public class AutoSamplingDAO extends BaseDAO {
             }
         }
     }
-    
+    ///Done...
     /* Level 3 Methods */
     
     public void GetIPNCRecords(QueryClass slNonConform, String businessUnit){
@@ -2537,7 +2537,7 @@ public class AutoSamplingDAO extends BaseDAO {
             }
         }
     }
-    
+   
     public void BuildProcessIPQuery(
             QueryClass slNonConform,
             QueryClass slGoodIP,
@@ -2593,9 +2593,9 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" (ip.PART_NUMBER = IPM.PART_NUMBER)"
                         + " AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
         if("Z14".equals(aSampleType)) {
-            slGoodIP.append(" (ip.USED_IN_Z14_SAMP = 'F') ");
+            slGoodIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') "); // !: = There must be AND ..... After commit 1
         } else if("1916".equals(aSampleType)) {
-            slGoodIP.append(" (ip.USED_IN_1916_SAMP = 'F') ");
+            slGoodIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') "); // !: and must be added ..... After Cimmit 1
         }
         slGoodIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK "
                 + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
@@ -2624,9 +2624,9 @@ public class AutoSamplingDAO extends BaseDAO {
                         + " FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
                 .append(" (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
         if("Z14".equals(aSampleType)) {
-            slScrapIP.append(" (ip.USED_IN_Z14_SAMP = 'F') ");
+            slScrapIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') "); // !: = Needed to append AND .. After Commit 1
         } else if("1916".equals(aSampleType)) {
-            slScrapIP.append(" (ip.USED_IN_1916_SAMP = 'F') ");
+            slScrapIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') "); // !: = Needed to Append AND .. After commit 1
         }
         slScrapIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK"
                 + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
