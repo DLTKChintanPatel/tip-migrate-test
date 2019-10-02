@@ -1,4 +1,4 @@
-// LINT_TAG E13D944DDA99DD7B6AFF3D55B6DBDC0F6877779E09DB20771BF446AD3D99DFFD
+// LINT_TAG FCD39EFECB00F1E068D5D849D4FF2E15763F253DC201161476105763DFE32B3E
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -706,7 +706,6 @@ class GTMasterIdentificationController extends GTMasterController {
             this.setElementState("toolNum", "T", "O", "T");
         }
         this.setElementState("stockRoom", "F", gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", gtType.calStdValidate, "F");
         this.setElementState("location", "F", gtType.locValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
@@ -727,7 +726,6 @@ class GTMasterIdentificationController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         self.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
-        self.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
         self.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
         self.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
         self.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
