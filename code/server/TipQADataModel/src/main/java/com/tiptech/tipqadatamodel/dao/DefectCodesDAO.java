@@ -167,10 +167,8 @@ public class DefectCodesDAO {
                 sql.append("     SELECT DEFECTCODE   \n");
                 sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
-               if("T".equals(snSetup.getUseOperationToDefectRel())){
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
-                }
+                sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
+                sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
                 sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
         }
         //sql.append(" ORDER BY DEFECT_CODE \n");   
