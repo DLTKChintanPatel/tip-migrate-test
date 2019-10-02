@@ -1,4 +1,4 @@
-// LINT_TAG F5A2B86426E00D30B66F24AA71A17269299676BBA5ABBA6DBCE1099CC4A885C8
+// LINT_TAG F1F1D857D6B74F3FFB5D7D356C8F0659C67758AA399A4DF10857194DAE64E86E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -2593,9 +2593,9 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" (ip.PART_NUMBER = IPM.PART_NUMBER)"
                         + " AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
         if("Z14".equals(aSampleType)) {
-            slGoodIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') "); // !: = There must be AND ..... After commit 1
+            slGoodIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') ");
         } else if("1916".equals(aSampleType)) {
-            slGoodIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') "); // !: and must be added ..... After Cimmit 1
+            slGoodIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') ");
         }
         slGoodIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK "
                 + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
@@ -2624,9 +2624,9 @@ public class AutoSamplingDAO extends BaseDAO {
                         + " FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
                 .append(" (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
         if("Z14".equals(aSampleType)) {
-            slScrapIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') "); // !: = Needed to append AND .. After Commit 1
+            slScrapIP.append(" AND (ip.USED_IN_Z14_SAMP = 'F') ");
         } else if("1916".equals(aSampleType)) {
-            slScrapIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') "); // !: = Needed to Append AND .. After commit 1
+            slScrapIP.append(" AND (ip.USED_IN_1916_SAMP = 'F') ");
         }
         slScrapIP.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK"
                 + " AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
@@ -2810,7 +2810,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" AND (RIS.USE_AS_SAMP = 'T') "); // !: = It Should be AND but it was ND..
+                .append(" AND (RIS.USE_AS_SAMP = 'T') ");
         if("Z14".equals(aSampleType)) {
             qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
         } else if("1916".equals(aSampleType)) {
@@ -2842,7 +2842,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" AND (RIS.USE_AS_SAMP = 'T') "); //!:= it should be AND but it was ND
+                .append(" AND (RIS.USE_AS_SAMP = 'T') ");
         if("Z14".equals(aSampleType)) {
             qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
         } else if("1916".equals(aSampleType)) {
@@ -3045,7 +3045,7 @@ public class AutoSamplingDAO extends BaseDAO {
         sb.append(" AND (QTY_REJECTED <> 0) AND (INSP_ORIGIN = 'R') ");
         
         //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU) "); //!: Missing Bracket.. Previous (BUSINESS_UNIT =:BU
+        sb.append(" AND (BUSINESS_UNIT =:BU) ");
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         
