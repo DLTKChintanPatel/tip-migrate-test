@@ -1,4 +1,4 @@
-// LINT_TAG EC079AC79A76F2DD93338247FA1DC2F59C193FD570A91A4A5679F65C7F4BD27A
+// LINT_TAG 7A0C7185D5FE410FE2B249F4ED61AAF4F2CEF450DF6BA009BD3B9EC6E2BFF207
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -63,8 +63,8 @@ public class GOperation  extends DomainBase {
      //extension table parameters
      
      private String reqSfeWitness; // default "N"
-     private Long planNumber;
-     private Long planRevision;
+     private long planNumber;
+     private long planRevision;
      private String planApprovalStatus;
      private String commonOperation;
      private Long approvalMtsn;
@@ -564,11 +564,11 @@ public class GOperation  extends DomainBase {
         this.customDataCaptureEnabled = customDataCaptureEnabled;
     }
 
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
+    public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
     }
 
@@ -588,11 +588,11 @@ public class GOperation  extends DomainBase {
         this.commonOperation = commonOperation;
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
+    public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
 

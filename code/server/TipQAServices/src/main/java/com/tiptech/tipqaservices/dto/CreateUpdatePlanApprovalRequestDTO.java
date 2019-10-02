@@ -1,4 +1,4 @@
-// LINT_TAG 523320D9FA2140C1967F617FC3BA6D74A725FECCDD9CE3D74C12E2050609CC78
+// LINT_TAG 6F4671D5235013638A182BE86D3D24FDFFF84624A68AC92FD4B6F3F8A228D3AF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
@@ -22,19 +22,19 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public String getPlanApprovalStatus() {

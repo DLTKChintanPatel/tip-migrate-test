@@ -27,9 +27,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long specInstRev;
     private String routeCode;
     private Long routeNumber;
-    @Getter @Setter
     private Long planNumber;
-    @Getter @Setter
     private Long planRevision;
     private boolean isFromSFEInstruction;
     
@@ -165,7 +163,23 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     public void setIsFromSFEInstruction(boolean isFromSFEInstruction) {
         this.isFromSFEInstruction = isFromSFEInstruction;
     }
-    
+
+    public Long getPlanNumber() {
+        return (planNumber != null ? planNumber : 0L);
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public Long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {

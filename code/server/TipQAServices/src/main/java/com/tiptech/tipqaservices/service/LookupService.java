@@ -1,4 +1,4 @@
-// LINT_TAG B985D14D914FF3CF82DE1AF01C88CD2448F98E36C79B3CEA32EE3D72BFBBBBB9
+// LINT_TAG 843CF2CAFA5A79DC7A79149BB3B7276A0A16F60AABFDFA3C7CAFDAD47A453912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,7 +233,9 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -487,6 +489,7 @@ public class LookupService {
                 for(GItemMasterExt itemExt : itemMasterExt) {
                     if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
                         item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                        item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
                         break;
                     }
                 }
@@ -991,25 +994,8 @@ public class LookupService {
         OperationCodeQueryRequestDTO opRequest = new OperationCodeQueryRequestDTO();
 //        BeanUtils.copyProperties(opRequest, req);
         PropertyHelper.copyProperties(req, opRequest, PropertyHelper.getNullPropertyNames(req));
-        req.getAppliesTo().stream().forEach((appliesTo) -> {
-            switch (appliesTo) {
-                case "APPLIES_TO_NC":
-                    opRequest.setAppliesToNc("T");
-                    break;
-                case "APPLIES_TO_IP":
-                    opRequest.setAppliesToIp("T");
-                    break;
-                case "APPLIES_TO_ROUTING":
-                    opRequest.setAppliesToRouting("T");
-                    break;
-                case "APPLIES_TO_SPC":
-                    opRequest.setAppliesToSpc("T");
-                    break;
-                default:
-                    break;
-            };
-        });
         
+        opRequest.setrStatus("A");
         
         List<String> businessUnits = new ArrayList<>();
         if(!isNull(req.getOnlyLBURecord()) && req.getOnlyLBURecord() == true){
@@ -1027,8 +1013,17 @@ public class LookupService {
             }
         }
         
-        List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
-        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty() && req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+        List<GOperation> operations = operationDAO.getOperationCodeQueryResult(opRequest, businessUnits).getOperationCodeList();
+        
+        if(isNull(req.getNonUniqueOpcode()) || !req.getNonUniqueOpcode()) {
+            Map<String, GOperation> map = new HashMap<>();
+            for(GOperation opRecord : operations) {
+                map.put(opRecord.getOperationCode(), opRecord);
+            }
+            operations = new ArrayList<>(map.values());
+        }
+        
+        if(req.getAppliesToRouting() != null && "T".equals(req.getAppliesToRouting())){
             SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
             if (snPwadmin.getAllowLimitOpcodeConfigs().equals("F")) {
                 List<GOperation> filteredList = new ArrayList<>();

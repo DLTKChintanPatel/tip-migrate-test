@@ -1,4 +1,4 @@
-// LINT_TAG CCBAE6D6D9206ECBD677B7E4A126FAB73AC00937C9F4AD7C3626BCF8D413B08C
+// LINT_TAG 7FE78A293A9F36A57133758B670AE684319A3B66331ABB0883659C4F9F52311C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -796,9 +796,8 @@ public class DeviceApprovalDAO {
                     "  and  gwo.business_unit = g_work_orders.business_unit\n" +
                     "  and o.use_as_devhist_rec = 'T' \n");
                     sb.append(" and ( ");
-                    sb.append(" (g_work_orders.plan_number is NULL and o.plan_number is NULL ) ");
-                    sb.append("  or (g_work_orders.plan_number is not NULL and o.plan_number = g_work_orders.plan_number and o.plan_revision = g_work_orders.plan_revision )");
-                    sb.append("  or (g_work_orders.plan_number is not NULL and g_operation_ext.common_operation = 'T' and (");
+                    sb.append(" ( o.plan_number = g_work_orders.plan_number and o.plan_revision = g_work_orders.plan_revision )");
+                    sb.append("  or (g_work_orders.plan_number != 0 and g_operation_ext.common_operation = 'T' and (");
                     sb.append("  select count(*) from g_operation op2 ");
                     sb.append("    where op2.operation_code = gwo.operation_code ");
                     sb.append("      and op2.plan_number = g_work_orders.plan_number ");
