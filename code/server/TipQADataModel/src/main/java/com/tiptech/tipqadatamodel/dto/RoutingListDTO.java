@@ -1,4 +1,4 @@
-// LINT_TAG 31744B05BABC849901588DF943B2F5281E3C4CBFC634FED0B6859461DA1DB154
+// LINT_TAG 4E3A2A2F6D154718B85A39F0275890A1853AA54DDED80102C9991F290F9BB510
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +93,7 @@ public class RoutingListDTO {
         if(queryResult[25] != null){
             this.GRouteCodePk = ((BigDecimal)queryResult[25]).longValue();
         }
-        this.planNumber = queryResult[26] == null ? null : ((Number) queryResult[26]).longValue();
+        this.planNumber = queryResult[26] == null ? 0L : ((Number) queryResult[26]).longValue();
         
      }
 
@@ -306,11 +306,11 @@ public class RoutingListDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
     
      

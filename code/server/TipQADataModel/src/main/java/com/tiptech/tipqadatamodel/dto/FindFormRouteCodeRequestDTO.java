@@ -1,4 +1,4 @@
-// LINT_TAG F5E39491CA3578D72A73BBD0E418A3F99BEE88EDFAF3C3F2805C85393E400171
+// LINT_TAG 86D155AB50584239D6749458F31F4FC9D3B5001074DF4AE941AA9F1AF77E4500
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,27 +130,27 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     }
     
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public Long getParentPlanNumber() {
-        return parentPlanNumber;
+        return (parentPlanNumber != null ? parentPlanNumber : 0L);
     }
 
     public void setParentPlanNumber(Long parentPlanNumber) {
-        this.parentPlanNumber = parentPlanNumber;
+        this.parentPlanNumber = (parentPlanNumber != null ? parentPlanNumber : 0L);
     }
 
     @Override

@@ -382,10 +382,6 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("planRevision", request.getPlanRevision()));
         }
         
-        if(!isNull(request.getNullPlanNumber()) && request.getNullPlanNumber()) {
-            cr.add(Restrictions.isNull("planNumber"));
-        }
-
         if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
             cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
         }

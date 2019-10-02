@@ -1,4 +1,4 @@
-// LINT_TAG 52B36B49C825576B95C69603B82E38499DF978AB6271D26E95E5F5172F3B69CD
+// LINT_TAG AF6BC4640C76319DF0AAFCDE39E7E905DD0517A4512FC37FED8341D7D486D91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,19 +33,19 @@ public class OperationSkillAndDefectRelationRequestDTO {
     }    
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG CB4A6618B29DCDE3B4C6DD6F176B284B8004CA71E4496ACED7240D5888D160DB
+// LINT_TAG C4ED0A35F54CE5081ECE538D9A3B818D241323A975C49F4FD93DD644A76A023E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,7 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     private Long planNumber;
     private String commonOperation;
     private Boolean nonUniqueOpcode;
-    private Boolean nullPlanNumber;
+    
 
     public FindOperationRequestDTO() {
     }
@@ -167,11 +167,11 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public String getCommonOperation() {
@@ -190,11 +190,4 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
         this.nonUniqueOpcode = nonUniqueOpcode;
     }
 
-    public Boolean getNullPlanNumber() {
-        return nullPlanNumber;
-    }
-
-    public void setNullPlanNumber(Boolean nullPlanNumber) {
-        this.nullPlanNumber = nullPlanNumber;
-    }
 }
