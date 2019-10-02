@@ -1,4 +1,4 @@
-// LINT_TAG 70494B8F3CE28488F5B902605B94CE93F92FC40F22E649FEF96C9AEE8EF605F6
+// LINT_TAG 614F39A09AEE6FB1851DC4B7D11176F0F8A330416AF7BC1100231E3B0FE6E04A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1977,6 +1977,8 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        self.ncType.ncReleaseValidate = self.lookUpUIElementById.releaseNum.validationType;
+        self.ncType.lockNcReleaseNum = self.lookUpUIElementById.releaseNum.isLocked ? "T" : "F";
 
         self.nctypesetupdomain.saveDataDisable = false;
     }
