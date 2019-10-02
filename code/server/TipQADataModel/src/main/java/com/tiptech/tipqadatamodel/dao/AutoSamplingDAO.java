@@ -1,4 +1,4 @@
-// LINT_TAG 19C03EEDE7E4155202194455E8B55DEDDCC70DA12F55BB7BC7C5D806B5FFA80F
+// LINT_TAG 3F0A4DBF7336AD1868D3E1C800271E22343D1D7E4624A7F7C49C8A954C677494
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -127,13 +127,13 @@ public class AutoSamplingDAO extends BaseDAO {
     }
 
     public void setParamter(NativeQuery query, String sql, String parameterName, Object parameterValue) {
-        if (sql.contains(parameterName)) {
+        if (sql.contains(":"+parameterName)) {
             query.setParameter(parameterName, parameterValue);
         }
     }
 
     public void setDateParameter(NativeQuery query, String sql, String parameterName, Date parameterValue) {
-        if (sql.contains(parameterName)) {
+        if (sql.contains(":"+parameterName)) {
             query.setParameter(parameterName, parameterValue, TemporalType.DATE);
         }
     }
@@ -210,13 +210,43 @@ public class AutoSamplingDAO extends BaseDAO {
             result = new ArrayList<>();
         }
         
+        public int findIndexOfParams(String name) {
+            int index = -1;
+            for(int i=0;i<parameters.size();i++) {
+                if(parameters.get(i).getKey() == null ? name == null : parameters.get(i).getKey().equals(name)) {
+                    index = i;
+                }
+            }
+            return index;
+        }
+        
+        public int findIndexOfDateParams(String name) {
+            int index = -1;
+            for(int i=0;i<dateParameters.size();i++) {
+                if(dateParameters.get(i).getKey() == null ? name == null : dateParameters.get(i).getKey().equals(name)) {
+                    index = i;
+                }
+            }
+            return index;
+        }
+        
         public QueryClass addParameter(String name, Object value) {
-            parameters.add(new Pair<>(name, value));
+            int index = findIndexOfParams(name);
+            if(index == -1){
+                parameters.add(new Pair<>(name, value));
+            } else {
+                parameters.set(index, new Pair<>(name, value));
+            }
             return this;
         }
         
         public QueryClass addDateParameter(String name, Date value) {
-            dateParameters.add(new Pair<>(name, value));
+            int index = findIndexOfDateParams(name);
+            if(index == -1){
+                dateParameters.add(new Pair<>(name, value));
+            } else {
+                dateParameters.set(index, new Pair<>(name, value));
+            }
             return this;
         }
         
