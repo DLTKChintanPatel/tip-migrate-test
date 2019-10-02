@@ -1,4 +1,4 @@
-// LINT_TAG 82C235BCD75A176CCB003A35D9B63B18F240773ADD60CF7A3C70AA49B176A3DB
+// LINT_TAG DE66D19B9A3DA9420045DA95F02B7C55C9C291B0CB52E506BD763B73DBE1AD65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1922,8 +1922,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setComponentDesc((String) queryResult[7]);
                     stgWoPickList.setComponentRev((String) queryResult[8]);
                     stgWoPickList.setOperation((queryResult[9]!=null)? queryResult[9].toString() : null);
-                    stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
-                    stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
+                    stgWoPickList.setQtyRequired((BigDecimal) queryResult[10]);
+                    stgWoPickList.setQtyIssued((BigDecimal) queryResult[11]);
                     stgWoPickList.setBatchLotCode((String) queryResult[14]);
                     stgWoPickList.setSerialNumber((String) queryResult[15]);
                     stgWoPickList.setLlComponentBomConfigId((queryResult[16]!=null)? queryResult[16].toString() : null);

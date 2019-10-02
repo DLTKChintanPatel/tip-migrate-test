@@ -1,4 +1,4 @@
-// LINT_TAG 976C1560E820A77F00B494161FEFDEED8532A441212EC0D4C85A95859C39C49
+// LINT_TAG ACA260A4480111D5F2B385905268F22549E587E9C8908115A24A7724BE16524F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @Getter
 @Setter
@@ -26,8 +28,8 @@ public class StgWoPickList extends StgMasterBase {
     private String operation;
     private String floorStockCode;
     private String stockLocation;
-    private Long qtyRequired;
-    private Long qtyIssued;
+    private BigDecimal qtyRequired;
+    private BigDecimal qtyIssued;
     private String batchLotCode;
     private String dateCode;
     private String receiverNumber;

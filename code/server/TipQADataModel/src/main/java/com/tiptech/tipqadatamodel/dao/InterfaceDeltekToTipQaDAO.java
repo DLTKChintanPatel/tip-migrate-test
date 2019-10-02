@@ -1,4 +1,4 @@
-// LINT_TAG D3137DF6574AA2B29BC1482017407EFBC73F28F564B6B9B0AA970F5112260CBF
+// LINT_TAG 6DC1DA9F07EB0CBB3532481B5FD7F802F078E84FECF20146711C5BFE609969C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1380,8 +1380,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWoPickList.setOperation(StringHelper.getStringValueFromQueryResult(queryResult[6]));
                         stgWoPickList.setFloorStockCode((queryResult[7] != null) ? queryResult[7].toString() : null);
                         stgWoPickList.setStockLocation(StringHelper.getStringValueFromQueryResult(queryResult[8]));
-                        stgWoPickList.setQtyRequired((queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : 0L);
-                        stgWoPickList.setQtyIssued((queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : 0L);
+                        stgWoPickList.setQtyRequired((BigDecimal) queryResult[9]);
+                        stgWoPickList.setQtyIssued((BigDecimal) queryResult[10]);
                         stgWoPickList.setBatchLotCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
                         stgWoPickList.setDateCode((queryResult[12] != null) ? queryResult[12].toString() : null);
                         stgWoPickList.setReceiverNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
