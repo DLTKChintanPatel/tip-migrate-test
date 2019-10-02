@@ -1,4 +1,4 @@
-// LINT_TAG EB5796C68855CE200487E3404EE0ECB26ABD07F0E8ACE17F8B95A7F6280F1A01
+// LINT_TAG AFD092FC83A870FE0B007DB7547D361B8D2F30840F728A2E4A220040A02B5527
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -3173,6 +3173,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.salesOrderLineNumber = data.nonconformanceList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.nonconformanceList[0].workSupervisor;
                 this.lookupPartNumber();
+                this.onSupplierChange();
             }
         });
     }
@@ -3224,6 +3225,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.salesOrderLineNumber = data.correctiveActionList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.correctiveActionList[0].workSupervisor;
                 this.lookupPartNumber();
+                this.onSupplierChange();
             }
         });
     }
@@ -3241,9 +3243,9 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
-    getAmDataForCa() {
+    getAmDataForCa(sequenceNumber) {
         let params = {
-            "amsn":         this.findForm.sequenceNumber,
+            "amsn":         sequenceNumber,
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.getAuditListFindForm(params).then(data => {
@@ -3256,6 +3258,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.fracasIdentifier = data.auditList[0].fracasIdentifier,
                 this.caRecord.caProject = data.auditList[0].project;
                 this.caRecord.caProgramcode = data.auditList[0].programCode;
+                this.onSupplierChange();
             }
         });
     }
