@@ -1,4 +1,4 @@
-// LINT_TAG 7CF17BFE0DFB7D42D5F5C9EFC226DC42656660A1056738792E20C0B2E3DC6DF8
+// LINT_TAG 9A4B036590EB69BA878A3C380F6CC6E53ECC8A40AC38E152CFD7D3EEF105CFD7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2784,25 +2784,25 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public SnBomUpper getUpperBomRecord(String businessUnit, String partRev, String partNumber){
+    public SnBomUpper getUpperBomRecord(String businessUnit, long ulsn, String ulPartNumber, BigDecimal ulRev){
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(200);
+        StringBuilder sql = new StringBuilder(500);
         sql.append("SELECT UL.UL_PART_NUMBER, GI.PART_DESC, UL.ULSN, UL.WORK_ORDER, UL.BUSINESS_UNIT, UL.UL_REV  ");
         sql.append("FROM SN_BOM_UPPER UL, G_ITEM_MASTER GI ");
         sql.append("WHERE UL.UL_PART_NUMBER = GI.PART_NUMBER ");
         sql.append("AND UL.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
         sql.append("AND UL.UL_PART_NUMBER = :partNumber ");
-        sql.append("AND UL.UL_PART_REV = :partRev ");
+        sql.append("AND UL.UL_REV = :ulRev ");
         sql.append("AND UL.R_STATUS = 'A' ");
-//        sql.append("AND SN_BOM_UPPER.ULSN = :ulsn ");
+        sql.append("AND UL.ULSN = :ulsn ");
         sql.append("AND (UL.WORK_ORDER = 'N/A' OR UL.WORK_ORDER IS NULL ) ");
         sql.append("AND  UL.BUSINESS_UNIT = :businessUnit ");
 
         
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("partNumber", partNumber);
-        query.setParameter("partRev", partRev);
-//        query.setParameter("ulsn", ulsn);
+        query.setParameter("partNumber", ulPartNumber);
+        query.setParameter("ulRev", ulRev);
+        query.setParameter("ulsn", ulsn);
         query.setParameter("businessUnit", businessUnit);
         Object[] queryResult = (Object[]) query.uniqueResult();
         SnBomUpper snBomUpper = null;

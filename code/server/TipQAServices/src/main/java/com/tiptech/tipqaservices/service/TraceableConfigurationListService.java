@@ -1,4 +1,4 @@
-// LINT_TAG 5B3B8589A580A076E9D461DBB02E876138039520F9369A8A4D1BA93BDCF2B40
+// LINT_TAG 75140319C8D7F59950AFCCAD2A0C3873EC668E7CF76E7E4B3918AA1FAAE284E0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1948,7 +1948,7 @@ public class TraceableConfigurationListService {
         SnBOMResponseListDTO response = new SnBOMResponseListDTO();
         SnBOMResponse snUpperBomRecord = new SnBOMResponse();
         List<SnBOMResponse> lowerLevelList = new ArrayList<>();
-        SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(req.getBusinessUnit(), req.getPartRev(), req.getUlPartNumber());
+        SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(req.getBusinessUnit(), req.getUlsn(), req.getUlPartNumber(), req.getUlRev());
         if(!isNull(snBomUpper)) {
             snUpperBomRecord.setPartNumber(snBomUpper.getUlPartNumber());
             snUpperBomRecord.setPartDesc(snBomUpper.getPartDesc());
@@ -1970,7 +1970,7 @@ public class TraceableConfigurationListService {
                 snBOMRecord.setPartDesc(snBomLower.getPartDesc());
                 snBOMRecord.setBusinessUnit(snBomLower.getBusinessUnit());
                 response.add(snBOMRecord);
-                SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(snBomLower.getBusinessUnit(), snBomLower.getLlPnRev(), snBomLower.getLlPartNumber());
+                SnBomUpper snBomUpper = itemDAO.getUpperBomRecord(snBomLower.getBusinessUnit(), snBomLower.getLlUlsn(), snBomLower.getLlPartNumber(), snBomLower.getUlRev());
                 if(!isNull(snBomUpper)) {
                     this.getAllLowerPartNumber(snBomUpper, response);
                 }
