@@ -279,11 +279,11 @@ public class OperationCodeQueryRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return (planNumber != null ? planNumber:0L);
+        return planNumber;
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = (planNumber != null ? planNumber:0L);
+        this.planNumber = planNumber;
     }
 
     public String getCommonOperation() {
@@ -295,11 +295,11 @@ public class OperationCodeQueryRequestDTO {
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = (planRevision != null ? planRevision:0L);
+        this.planRevision = planRevision;
     }
 
     public Long getPlanRevision() {
-        return (planRevision != null ? planRevision:0L);
+        return planRevision;
     }
 
 }
