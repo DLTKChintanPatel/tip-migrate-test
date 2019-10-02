@@ -1,4 +1,4 @@
-// LINT_TAG E200DD0640EF042ED60BC561C664F7678EBED1B9F83A59D3974867E35AA90010
+// LINT_TAG 64C84B9CF679DC0481829CAA5CDA0FEF4A2294C3F845FC011C5E1D3B36BE12CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -38,8 +38,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "AutoSamplingDAO")
 @Transactional
 public class AutoSamplingDAO extends BaseDAO {
-
-    final static Logger logger = LogManager.getLogger(InterfaceCronsDAO.class);
+    
+    final static Logger logger = LogManager.getLogger(AutoSamplingDAO.class);
 
     @Autowired
     private AgentLog agentLog;
@@ -2712,9 +2712,9 @@ public class AutoSamplingDAO extends BaseDAO {
             String moduleType, 
             String planCode,
             String businessUnit) {
-        String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM RI_RESULT"
+        String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM RI_RESULT"
                 + " WHERE RISN IN ( :goodSns ) AND (PLAN_CODE = :planCode) "
-                + " AND (BUSINESS_UNIT = :bu ) GROUP BY RISN) A ";
+                + " AND (BUSINESS_UNIT = :bu ) GROUP BY RISN) A "; // !:= There was Double FROM.... 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         setParamter(query, sql, "planCode", planCode);
@@ -2723,7 +2723,7 @@ public class AutoSamplingDAO extends BaseDAO {
         BigDecimal value = (BigDecimal) query.uniqueResult();
         return value == null ? BigDecimal.ZERO : value;
     }
-    
+    /// DONE Testing Under this
     public void BuildProcessRIQuery(String aSampleType,
             QueryClass qTemp,
             String srNcStatusRate,
@@ -2737,7 +2737,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(NCDateFld(srNcStatusRate) + " AS SOURCE_DATE,'N' AS ID, NC.BUSINESS_UNIT , " )
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM NONCONFORM NC INNER JOIN RI_MASTER RM ON ")
-                .append(WCNCKeyRel(relation, siteIsManaged))
+                .append(WCNCKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
@@ -2776,11 +2776,11 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'B' as ID, RI.BUSINESS_UNIT, ")
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(WCRIKeyRel(relation, siteIsManaged))
+                .append(WCRIKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" ND (RIS.USE_AS_SAMP = 'T') ");
+                .append(" AND (RIS.USE_AS_SAMP = 'T') "); // !: = It Should be AND but it was ND..
         if("Z14".equals(aSampleType)) {
             qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
         } else if("1916".equals(aSampleType)) {
@@ -2808,11 +2808,11 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'G' as ID, RI.BUSINESS_UNIT, ")
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(WCRIKeyRel(relation, siteIsManaged))
+                .append(WCRIKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" ND (RIS.USE_AS_SAMP = 'T') ");
+                .append(" AND (RIS.USE_AS_SAMP = 'T') "); //!:= it should be AND but it was ND
         if("Z14".equals(aSampleType)) {
             qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
         } else if("1916".equals(aSampleType)) {
@@ -2836,7 +2836,7 @@ public class AutoSamplingDAO extends BaseDAO {
             qTemp.append(" AND (RI.USED_IN_1916_SAMP  = 'F') ");
         }
     }
-    
+   
     public void UpdateProcessRI(TDirection changeDir,
             String currentLevel,
             String partNumber,
@@ -3016,7 +3016,7 @@ public class AutoSamplingDAO extends BaseDAO {
         sb.append(" AND (QTY_REJECTED <> 0) AND (INSP_ORIGIN = 'R') ");
         
         //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU ");
+        sb.append(" AND (BUSINESS_UNIT =:BU) "); //!: Missing Bracket.. Previous (BUSINESS_UNIT =:BU
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         
@@ -3033,7 +3033,7 @@ public class AutoSamplingDAO extends BaseDAO {
         sb.append(" AND (QTY_REJECTED = 0) AND (INSP_ORIGIN = 'R') ");
         
         //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU ");
+        sb.append(" AND (BUSINESS_UNIT =:BU) "); // != Missing Bracket Previous : (BUSINESS_UNIT =:BU
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         sb.append(" ORDER BY 1 ASC ");
@@ -3195,7 +3195,7 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         switch (relation) {
             case krPNtoSN:
-                result = "(PART_NUMBER = :PN) AND (SUPPLIER = :SN)" + strSiteCode;
+                result = "(PART_NUMBER = :PN) AND (SUPPLIER = :SN)" + strSiteCode; /// ?: no Sapces in the starting and end ... Is that Okay ?
                 break;
             case krPNtoMAN:
                 result = "(PART_NUMBER = :PN) AND (MANUFACTURER = :MAN)";
