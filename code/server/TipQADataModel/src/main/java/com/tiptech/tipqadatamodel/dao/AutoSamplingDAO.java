@@ -1,4 +1,4 @@
-// LINT_TAG 64C84B9CF679DC0481829CAA5CDA0FEF4A2294C3F845FC011C5E1D3B36BE12CD
+// LINT_TAG 19C03EEDE7E4155202194455E8B55DEDDCC70DA12F55BB7BC7C5D806B5FFA80F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -2244,7 +2244,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         GoodDate, BadDate,
                         setupParameters.srNcStatusRate, setupParameters.riAutoSampKeyRel,
                         setupParameters.riAllowAllNcSamp, setupParameters.riAutoSampExcludePn,
-                        setupParameters.siteIsManaged);
+                        setupParameters.siteIsManaged, setupParameters.mbu, setupParameters.businessUnit);
                 PopulateTmpTable(qUnion);
                 qUnion = TrimDoubleDipping(qUnion);
                 List<Object[]> cdsTempList = qUnion.result;
@@ -2714,7 +2714,7 @@ public class AutoSamplingDAO extends BaseDAO {
             String businessUnit) {
         String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM RI_RESULT"
                 + " WHERE RISN IN ( :goodSns ) AND (PLAN_CODE = :planCode) "
-                + " AND (BUSINESS_UNIT = :bu ) GROUP BY RISN) A "; // !:= There was Double FROM.... 
+                + " AND (BUSINESS_UNIT = :bu ) GROUP BY RISN) A ";
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         setParamter(query, sql, "planCode", planCode);
@@ -2723,7 +2723,7 @@ public class AutoSamplingDAO extends BaseDAO {
         BigDecimal value = (BigDecimal) query.uniqueResult();
         return value == null ? BigDecimal.ZERO : value;
     }
-    /// DONE Testing Under this
+
     public void BuildProcessRIQuery(String aSampleType,
             QueryClass qTemp,
             String srNcStatusRate,
@@ -2737,7 +2737,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(NCDateFld(srNcStatusRate) + " AS SOURCE_DATE,'N' AS ID, NC.BUSINESS_UNIT , " )
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM NONCONFORM NC INNER JOIN RI_MASTER RM ON ")
-                .append(WCNCKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
+                .append(WCNCKeyRelSQL(relation, siteIsManaged))
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
@@ -2776,7 +2776,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'B' as ID, RI.BUSINESS_UNIT, ")
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(WCRIKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
+                .append(WCRIKeyRelSQL(relation, siteIsManaged))
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
@@ -2808,7 +2808,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'G' as ID, RI.BUSINESS_UNIT, ")
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
                 .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(WCRIKeyRel(relation, siteIsManaged)) //?: Ambigus Need to specify like NC.
+                .append(WCRIKeyRelSQL(relation, siteIsManaged))
                 .append(templCommon)
                 .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
                 .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
@@ -2975,7 +2975,7 @@ public class AutoSamplingDAO extends BaseDAO {
             Date GDate, Date BDate,
             String srNcStatusRate, RI_AUTO_SAMP_RELATION relation,
             boolean riAllowAllNcSamp, String riAutoSampExcludePn,
-            boolean siteIsManaged
+            boolean siteIsManaged, String MBU, String businessUnit
     ) {
         sb.append("SELECT ")
             .append(NCDateFld(srNcStatusRate))
@@ -2991,7 +2991,6 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" (CAUSE_CODE IN (SELECT CAUSE_CODE FROM G_CAUSE_CODES WHERE ")
                 .append(" (BUSINESS_UNIT in (NONCONFORM.BUSINESS_UNIT, :MBU)) AND (APPLIES_TO_SAMPLING = 'T'))) ")
                 .append(" AND (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT))) ");
-        
         //TODO: mbu condition
         sb.append(" AND (BUSINESS_UNIT =:BU ");
         sb.append(" AND (MOD_LINK_SN = (SELECT RISN FROM RI_RECORD WHERE (RISN = NONCONFORM.MOD_LINK_SN) AND (INSP_ORIGIN = 'R') ")
@@ -3005,7 +3004,7 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         sb.append(" UNION ALL ")
                 .append(" SELECT DATE_COMPLETED as DC, RISN as SN,'RI' as MOD_LINK_FROM , 'B' as ID, BUSINESS_UNIT FROM RI_RECORD ")
-                .append(" WHERE "+ WCRIKeyRel(relation, false));
+                .append(" WHERE "+ WCRIKeyRel(relation, siteIsManaged));
         if(relation == RI_AUTO_SAMP_RELATION.krMANOnly && riAutoSampExcludePn != null && !riAutoSampExcludePn.isEmpty()) {
             sb.append(" AND (PART_NUMBER NOT LIKE :EXPN) ");
             sb.addParameter("EXPN", "%"+riAutoSampExcludePn);
@@ -3037,6 +3036,16 @@ public class AutoSamplingDAO extends BaseDAO {
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         sb.append(" ORDER BY 1 ASC ");
+        
+        sb.addParameter("SC", SC);
+        sb.addParameter("PN", PN);
+        sb.addParameter("SN", SN);
+        sb.addParameter("MAN", MAN);
+        sb.addParameter("PFAM", PFAM);
+        sb.addDateParameter("BDate", BDate);
+        sb.addDateParameter("GDate", GDate);
+        sb.addParameter("MBU", MBU);
+        sb.addParameter("BU", businessUnit);
     }
     
     public void UpdateRI(TDirection changeDir,
@@ -3161,7 +3170,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public String WCNCKeyRel(RI_AUTO_SAMP_RELATION relation, boolean isSiteManaged) {
         String result = "";
         String strSiteCode = "";
-        if (isSiteManaged) { // TODO: need to figure out where to find this isSiteManaged
+        if (isSiteManaged) {
             strSiteCode = " AND (SITE_CODE = :SC) ";
         }
         switch (relation) {
@@ -3186,16 +3195,45 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         return result;
     }
+    
+    public String WCNCKeyRelSQL(RI_AUTO_SAMP_RELATION relation, boolean isSiteManaged) {
+        String result = "";
+        String strSiteCode = "";
+        if (isSiteManaged) {
+            strSiteCode = " AND (NC.SITE_CODE = RM.SITE_CODE) ";
+        }
+        switch (relation) {
+            case krPNtoSN:
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                break;
+            case krPNtoMAN:
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.MANUFACTURER = RM.MANUFACTURER)";
+                break;
+            case krPNtoSNtoMAN:
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER) AND (NC.MANUFACTURER = RM.MANUFACTURER)"
+                        + strSiteCode;
+                break;
+            case krMANOnly:
+                result = "(NC.MANUFACTURER = RM.MANUFACTURER)";
+                break;
+            case krPFAMtoSN:
+                result = "(NC.PART_FAMILY = RM.PART_FAMILY) AND (NC.NC_SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
 
     public String WCRIKeyRel(RI_AUTO_SAMP_RELATION relation, boolean isSiteManaged) {
         String result = "";
         String strSiteCode = "";
-        if (isSiteManaged) { // TODO: need to figure out where to find this isSiteManaged
+        if (isSiteManaged) {
             strSiteCode = " AND (SITE_CODE = :SC) ";
         }
         switch (relation) {
             case krPNtoSN:
-                result = "(PART_NUMBER = :PN) AND (SUPPLIER = :SN)" + strSiteCode; /// ?: no Sapces in the starting and end ... Is that Okay ?
+                result = "(PART_NUMBER = :PN) AND (SUPPLIER = :SN)" + strSiteCode;
                 break;
             case krPNtoMAN:
                 result = "(PART_NUMBER = :PN) AND (MANUFACTURER = :MAN)";
@@ -3209,6 +3247,35 @@ public class AutoSamplingDAO extends BaseDAO {
                 break;
             case krPFAMtoSN:
                 result = "(PART_FAMILY =:PFAM) AND (SUPPLIER = :SN)" + strSiteCode;
+                break;
+            default:
+                break;
+        }
+        return result;
+    }
+    
+    public String WCRIKeyRelSQL(RI_AUTO_SAMP_RELATION relation, boolean isSiteManaged) {
+        String result = "";
+        String strSiteCode = "";
+        if (isSiteManaged) {
+            strSiteCode = " AND (RI.SITE_CODE = RM.SITE_CODE) ";
+        }
+        switch (relation) {
+            case krPNtoSN:
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                break;
+            case krPNtoMAN:
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.MANUFACTURER = RM.MANUFACTURER)";
+                break;
+            case krPNtoSNtoMAN:
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER) AND (RI.MANUFACTURER = RM.MANUFACTURER)"
+                        + strSiteCode;
+                break;
+            case krMANOnly:
+                result = "(RI.MANUFACTURER = RM.MANUFACTURER)";
+                break;
+            case krPFAMtoSN:
+                result = "(RI.PART_FAMILY = RM.PART_FAMILY) AND (RI.SUPPLIER = RM.SUPPLIER)" + strSiteCode;
                 break;
             default:
                 break;
