@@ -1,4 +1,4 @@
-// LINT_TAG 9664904D89176966FC5ADE98E1321B674A4F0E5D6305FA5E238DA02875810767
+// LINT_TAG 843CF2CAFA5A79DC7A79149BB3B7276A0A16F60AABFDFA3C7CAFDAD47A453912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -489,6 +489,7 @@ public class LookupService {
                 for(GItemMasterExt itemExt : itemMasterExt) {
                     if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
                         item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                        item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
                         break;
                     }
                 }
