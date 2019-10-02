@@ -1,4 +1,4 @@
-// LINT_TAG E573705E143FFFE098A49CB64C8BABDF576A6026014E3F540278991AF7AF22A7
+// LINT_TAG 2E57BCF48EADADC601F286584605C492A4B2673F0395FA5BAC4DF9610FF58EDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class RoutingCodeService {
             }
 
             if(StringHelper.isNullorEmpty(response.getMessage())){
-                if(routeNew.getPlanNumber() != null) {
+                if(routeNew.getPlanNumber() != 0) {
                     GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList, null);
                     SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                     plan.setAlternate(routeNew.getAlternate());
@@ -180,7 +180,7 @@ public class RoutingCodeService {
            businessUnitList.add(req.getRouteCode().getBusinessUnit());
             GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A", req.getRouteCode().getRouteNumber());
            
-            if (routeOld.getPlanNumber() != null) {
+            if (routeOld.getPlanNumber() != 0) {
                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
                SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                plan.setAlternate(routeOld.getAlternate());

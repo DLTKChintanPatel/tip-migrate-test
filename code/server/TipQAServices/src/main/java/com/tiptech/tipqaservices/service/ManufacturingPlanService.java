@@ -1,4 +1,4 @@
-// LINT_TAG CB17EFCAD31B8A3B9BBE66A8B9BABF557DD5167D94D80CEB18D467BEF8870CC9
+// LINT_TAG 88C80A6186F15606DCA45DBE70545510DF66B1301FC0A22F19ADF14C66C075D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -414,7 +414,7 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getRouteCode(),
                 businessUnitList, req.getRouteCode().getRoutingSequenceId(),
                 req.getRouteCode().getRouteNumber());
-        if(routeCode.getPlanNumber() != null) {
+        if(routeCode.getPlanNumber() != 0) {
             response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
             return response;
         }
@@ -500,8 +500,8 @@ public class ManufacturingPlanService {
                 captureList.add(customRecords);
             }
         }
-        routeCode.setPlanNumber(req.getPlanNumber());
-        routeCode.setPlanRevision(req.getPlanRevision());
+        routeCode.setPlanNumber(req.getPlanNumber()== null ? 0: req.getPlanNumber().longValue());
+        routeCode.setPlanRevision(req.getPlanRevision()== null ? 0: req.getPlanRevision().longValue());
         routeCode.setPlanApprovalStatus("NEW");
         
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -671,8 +671,8 @@ public class ManufacturingPlanService {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<Object> saveObjectList = new ArrayList<>();
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-        routeCode.setPlanNumber(null);
-        routeCode.setPlanRevision(null);
+        routeCode.setPlanNumber(0);
+        routeCode.setPlanRevision(0);
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
             op.setRStatus("I");
@@ -1379,8 +1379,8 @@ public class ManufacturingPlanService {
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                 workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
-                workOrder.setPlanNumber(planNumber);
-                workOrder.setPlanRevision(planRevision);
+                workOrder.setPlanNumber(planNumber == null ? 0: planNumber.longValue());
+                workOrder.setPlanRevision(planRevision == null ? 0: planRevision.longValue());
                 workOrder.setAlternate(plan.getAlternate());
                 workOrder.setPlanApprovalStatus("APPROVED");
 
