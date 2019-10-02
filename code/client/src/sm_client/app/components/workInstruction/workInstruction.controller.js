@@ -220,7 +220,7 @@ class WorkInstructionController extends ComponentController {
                                     }
                                 });
                         } else {
-                            params.workOrder = null;
+                            params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
                             this.dataService.getWorkInstructionList(params).then(result => result.data)

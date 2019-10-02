@@ -241,7 +241,6 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         "specInstSn":            this.specInstSn,
                         "planItem":              this.planItem,
                         "planNumber":            this.planNumber,
-                        "planRivision":          this.planRevision,
                         "businessUnit":          this.businessUnit,
                         "itemValue":             this.itemValue,
                         "gPlanningApprovalType": this.planApprovalType,

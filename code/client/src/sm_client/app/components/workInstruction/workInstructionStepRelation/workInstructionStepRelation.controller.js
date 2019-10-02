@@ -249,7 +249,9 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
 
     opStepChanged() {
         let dataGrid = getGridInstance( this.opListGridContainer );
-        dataGrid.selectRowsByIndexes(this.domain.workInstructions.selectedOperationStepIndex );
+        if (dataGrid && this.domain.workInstructions) {
+            dataGrid.selectRowsByIndexes(this.domain.workInstructions.selectedOperationStepIndex );
+        }
     }
 
     //navigation

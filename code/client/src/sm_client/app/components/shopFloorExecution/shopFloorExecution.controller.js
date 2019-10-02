@@ -1,4 +1,4 @@
-// LINT_TAG D06DA92DB34C80D2F669626B71FDB49C64C43F23574133C80453FA352EF1EE50
+// LINT_TAG F3DBB58BDDBAE727F74E9A5DC18CE53D358C3AE05098437F4B570B1D4F38EDD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7616,7 +7616,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     dataCollectionClicked(event) {
         if (this.selectedTab == '') {
-            this.loadPromptInventoryGridData(true);
+            var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
+            var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
+            this.loadPromptInventoryGridData(showMaterialExpirationPrompt);
         }
     }
 

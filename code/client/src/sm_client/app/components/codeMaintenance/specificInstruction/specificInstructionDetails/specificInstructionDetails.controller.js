@@ -1,4 +1,4 @@
-// LINT_TAG 7F0BFA71F2D7AEC9EAAE81D15DBB0F63597E9974AFD3EFFC36E427C5D24BA701
+// LINT_TAG 16892DA70AF38403DEDDFD30849A33BB32E0284D2473BCBF6AFF3B4D4E575902
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -141,6 +141,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.partNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.partNumber;
             this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
             this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
+            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
