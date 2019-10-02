@@ -1,4 +1,4 @@
-// LINT_TAG 83E650857C1E6E40A6743F85440E157819724A129FC2E22648841068FAB91AF3
+// LINT_TAG 70F8506B722F4DE4A110703DE480DA88B7BA7612463788633075EDDFFC68C13E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -553,10 +553,8 @@ public class OperationDAO extends BaseDAO {
                 + "FROM G_OPERATION_EXT B\n"
                 + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT, B.PLAN_NUMBER, B.PLAN_REVISION) C\n"
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION "
-                + " AND (A.PLAN_NUMBER = C.PLAN_NUMBER OR "
-                +" (A.PLAN_NUMBER IS NULL AND C.PLAN_NUMBER IS NULL))"
-                + " AND (A.PLAN_REVISION = C.PLAN_REVISION OR "
-                +" (A.PLAN_REVISION IS NULL AND C.PLAN_REVISION IS NULL))"
+                + " AND (A.PLAN_NUMBER = C.PLAN_NUMBER) "
+                + " AND (A.PLAN_REVISION = C.PLAN_REVISION) "
                 + " AND A.BUSINESS_UNIT IN (:businessUnitList)");
         
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
@@ -744,12 +742,12 @@ public class OperationDAO extends BaseDAO {
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
         sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
         if(planNumber == null) {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER IS NULL ");
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = 0 ");
         } else {
             sb.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
         }
         if(planRevision == null) {
-            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION IS NULL ");
+            sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = 0 ");
         } else {
             sb.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
         }
@@ -844,12 +842,12 @@ public class OperationDAO extends BaseDAO {
         sb.append("WHERE G_OPERATION_TO_SN_DEFECT.OPERATION_CODE = :operationCode \n");
         
         if(planNumber == null) {
-            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER IS NULL ");
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = 0 ");
         } else {
             sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
         }
         if(planRevision == null) {
-            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION IS NULL ");
+            sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = 0 ");
         } else {
             sb.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
         }
@@ -1335,13 +1333,13 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(planNumber == null) {
-            sb.append(" AND C.PLAN_NUMBER IS NULL ");
+            sb.append(" AND C.PLAN_NUMBER = 0 ");
         } else {
             sb.append(" AND C.PLAN_NUMBER = :planNumber ");
         }
         
         if(planRevision == null) {
-            sb.append(" AND C.PLAN_REVISION IS NULL ");
+            sb.append(" AND C.PLAN_REVISION = 0 ");
         } else {
             sb.append(" AND C.PLAN_REVISION = :planRevision ");
         }
