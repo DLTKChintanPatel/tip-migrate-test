@@ -16,8 +16,8 @@ public class GOperationExt extends DomainBase{
     private String businessUnit;
     private long revision; //links to gOperation or gOperationHist
     private String reqSfeWitness;
-    private Long planNumber;
-    private Long planRevision;
+    private long planNumber;
+    private long planRevision;
     private String planApprovalStatus;
     private String commonOperation;
     private Long GOperationPk;
@@ -67,11 +67,11 @@ public class GOperationExt extends DomainBase{
         this.reqSfeWitness = reqSfeWitness;
     }
 
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
+    public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
     }
 
@@ -91,11 +91,11 @@ public class GOperationExt extends DomainBase{
         this.commonOperation = commonOperation;
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
+    public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
 

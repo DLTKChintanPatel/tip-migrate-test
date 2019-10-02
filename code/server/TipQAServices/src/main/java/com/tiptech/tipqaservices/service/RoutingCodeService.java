@@ -242,12 +242,12 @@ public class RoutingCodeService {
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
 
        if(req.getPlanNumber() != null && req.getPlanRevision() != null) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == null)) ||
-                   (item.getPlanNumber().equals(req.getPlanNumber()) &&
-                           item.getPlanRevision().equals(req.getPlanRevision()))).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+                   (req.getPlanNumber().equals(item.getPlanNumber()) &&
+                           req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
 
        }else {
-           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == null)).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
        }
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());

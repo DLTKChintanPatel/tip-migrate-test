@@ -796,9 +796,8 @@ public class DeviceApprovalDAO {
                     "  and  gwo.business_unit = g_work_orders.business_unit\n" +
                     "  and o.use_as_devhist_rec = 'T' \n");
                     sb.append(" and ( ");
-                    sb.append(" (g_work_orders.plan_number is NULL and o.plan_number is NULL ) ");
-                    sb.append("  or (g_work_orders.plan_number is not NULL and o.plan_number = g_work_orders.plan_number and o.plan_revision = g_work_orders.plan_revision )");
-                    sb.append("  or (g_work_orders.plan_number is not NULL and g_operation_ext.common_operation = 'T' and (");
+                    sb.append(" ( o.plan_number = g_work_orders.plan_number and o.plan_revision = g_work_orders.plan_revision )");
+                    sb.append("  or (g_work_orders.plan_number != 0 and g_operation_ext.common_operation = 'T' and (");
                     sb.append("  select count(*) from g_operation op2 ");
                     sb.append("    where op2.operation_code = gwo.operation_code ");
                     sb.append("      and op2.plan_number = g_work_orders.plan_number ");

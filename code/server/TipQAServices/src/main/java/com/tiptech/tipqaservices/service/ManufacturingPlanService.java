@@ -963,8 +963,8 @@ public class ManufacturingPlanService {
                                 && !Objects.equals(gOp.getPlanRevision(), manufacturingPlanToCancel.getPlanRevision())) {
                             gOp.setRevision(gOp.getRevision() + 1);
                             gOp.setRStatus("I");
-                            gOp.setPlanNumber(null);
-                            gOp.setPlanRevision(null);
+                            gOp.setPlanNumber(0);
+                            gOp.setPlanRevision(0);
                             gOp.setPlanApprovalStatus(null);
                             gOp.setWhoModified(userInfo.getLoginId());
                             gOp.setDateModified(dateUtils.getCurrentDBDate());
@@ -1140,8 +1140,8 @@ public class ManufacturingPlanService {
         // But in request, the plan number is set and expect the operation code to be updated with this plan number
         Long planNumber = operation.getPlanNumber();
         Long planRevision = operation.getPlanRevision();
-        operation.setPlanRevision(null);
-        operation.setPlanNumber(null);
+        operation.setPlanRevision(0);
+        operation.setPlanNumber(0);
         // plan approval status for updated operation code will be "NEW" since it will be part of plan
         List<Object> saveObjectList = new ArrayList<>();
         List<GUiCustomRecords> captureList = new ArrayList<>();

@@ -63,8 +63,8 @@ public class GOperation  extends DomainBase {
      //extension table parameters
      
      private String reqSfeWitness; // default "N"
-     private Long planNumber;
-     private Long planRevision;
+     private long planNumber;
+     private long planRevision;
      private String planApprovalStatus;
      private String commonOperation;
      private Long approvalMtsn;
@@ -564,11 +564,11 @@ public class GOperation  extends DomainBase {
         this.customDataCaptureEnabled = customDataCaptureEnabled;
     }
 
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
+    public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
     }
 
@@ -588,11 +588,11 @@ public class GOperation  extends DomainBase {
         this.commonOperation = commonOperation;
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
+    public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
 

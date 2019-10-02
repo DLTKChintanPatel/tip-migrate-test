@@ -161,7 +161,7 @@ public class GRouteCodeDAO extends BaseDAO{
         if(req.getPlanNumber() != null){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
         } else if( req.getParentPlanNumber() != -1 ){
-            sql.append(" AND rc.PLAN_NUMBER is null ");
+            sql.append(" AND rc.PLAN_NUMBER = 0 ");
         }
 
         if(req.getPlanRevision() != null){
@@ -732,9 +732,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND ( ");
-        sql.append(" (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NULL AND G_OPERATION.PLAN_NUMBER IS NULL ) ");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+        sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
+        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sql.append("    WHERE OP2.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE ");
         sql.append("      AND OP2.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER ");
