@@ -1,4 +1,4 @@
-// LINT_TAG 6203F8EEB4F67C8205895F64220F220F4A56E8D1E31AA9E491CEA85E7857F3A8
+// LINT_TAG 4C20785CFA14999A8A683A6310129E320E2B5A0678DE76E3CBD412F25F17F010
 'use strict';
 
 class Enums {
@@ -586,6 +586,8 @@ class Enums {
         this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
         this.COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer";
         this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName";
+        this.ASSET_FAMILY_GRID_CONTAINER = "assetFamilyGridContainer";
+        this.ASSET_FAMILY_GRID_GENERIC_NAME = "assetFamilyGridGenericName";
         this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
         this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
         this.WAREHOUSE_LIST_GRID_CONTAINER = "masterDataWarehouseListGridData";

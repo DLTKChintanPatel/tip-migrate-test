@@ -1,4 +1,4 @@
-// LINT_TAG AC5C4FE6DFC44712E2F111FEC2F89826BCAEBFE7D01C68D84000F94F5EEE8C4E
+// LINT_TAG E97D306CD8273D82452FA0CA3C0CC06902DD9AF5AA9D62105358A0A75EC0B0A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6331,9 +6331,19 @@ class DataService {
     updateGtEscalationVoidDocument(params) {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
+
     getAssetFamilyList(params) {
         return this.doPut('cm/getToolFamilyList', params);
     }
+
+    deleteOrReactivateAssetFamilyRecord(params) {
+        return this.doPut('cm/deleteGtToolFamily', params);
+    }
+
+    saveOrUpdateAssetFamily(params) {
+        return this.doPut('cm/updateSaveToolFamily', params);
+    }
+
     getToolFamilyList(params) {
         return this.doPut('gt/getToolFamilyList', params);
     }
