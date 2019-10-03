@@ -195,12 +195,35 @@ public class AutoSamplingDAO extends BaseDAO {
         query.executeUpdate();
     }
     
+    class Pair<K,V>
+    {
+        private K key;
+        private V value;
+        
+        public Pair() {
+            
+        }
+        
+        public Pair(K a, V b) {
+            key = a;
+            value = b;
+        }
+        
+        public K getKey(){
+            return key;
+        }
+        
+        public V getValue(){
+            return value;
+        }
+    }
+    
     /* Query Class */
     
     public class QueryClass {
         public StringBuilder SQL;
-        public List<ImmutablePair<String, Object>> parameters;
-        public List<ImmutablePair<String, Object>> dateParameters;
+        public List<Pair<String, Object>> parameters;
+        public List<Pair<String, Date>> dateParameters;
         public List<Object[]> result;
         
         QueryClass() {
@@ -233,9 +256,9 @@ public class AutoSamplingDAO extends BaseDAO {
         public QueryClass addParameter(String name, Object value) {
             int index = findIndexOfParams(name);
             if(index == -1){
-                parameters.add(new ImmutablePair<>(name, value));
+                parameters.add(new Pair<>(name, value));
             } else {
-                parameters.set(index, new ImmutablePair<>(name, value));
+                parameters.set(index, new Pair<>(name, value));
             }
             return this;
         }
@@ -243,9 +266,9 @@ public class AutoSamplingDAO extends BaseDAO {
         public QueryClass addDateParameter(String name, Date value) {
             int index = findIndexOfDateParams(name);
             if(index == -1){
-                dateParameters.add(new ImmutablePair<>(name, value));
+                dateParameters.add(new Pair<>(name, value));
             } else {
-                dateParameters.set(index, new ImmutablePair<>(name, value));
+                dateParameters.set(index, new Pair<>(name, value));
             }
             return this;
         }
@@ -261,7 +284,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 setParamter(query, sql, condition.getKey(), condition.getValue());
             });
             dateParameters.forEach((condition) -> {
-                setDateParameter(query, sql, condition.getKey(), condition.getRight());
+                setDateParameter(query, sql, condition.getKey(), condition.getValue());
             });
         }
         
