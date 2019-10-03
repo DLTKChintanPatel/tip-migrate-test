@@ -1,4 +1,4 @@
-// LINT_TAG BE0799D8744137BC6E5E8B5C41AE938C20A445FFE0D2F0277F7FA7CEC518A791
+// LINT_TAG 859AC739BDC294E884D184E09D83B0A7494B2442EC118BF874997F7EB83DB739
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7035,11 +7035,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
         var eventGridRows = JSON.parse(eventAttribute);
-        for (var i = 0; i < list.length; i++) {
-            var item = list[i];
-            item.minDuration = eventGridRows[i + 1].minDuration || null;
-            item.maxDuration = eventGridRows[i + 1].maxDuration || null;
-            item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+        if (eventGridRows.length > 1) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                item.minDuration = eventGridRows[i + 1].minDuration || null;
+                item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+                item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+            }
         }
     }
 
@@ -7137,16 +7139,18 @@ class ShopFloorExecutionController extends ComponentController {
         this.timeLapseCommencementGridData = [ dateTimeRow ];
         this.timeLapseWarningData = {};
         this.timeLapseWarningData.currentTime = this.frmtDateToDate(warningData.currentDate);
-        this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
-        var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
-        var maxDurationRow = firstData.gridRows.find(x=> x.maxDuration);
-        var warnMinuteRow = firstData.gridRows.find(x=> x.warnMinutes);
-        this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
-        this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
-        firstData.gridRows.forEach(row => {
-            row.elapsedTime = elapsedTime;
-        });
-        this.timeLapseCompletionGridData = firstData.gridRows;
+        if (firstData.gridRows && firstData.gridRows.length > 0) {
+            this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
+            var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+            var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
+            var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
+            this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+            this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+            firstData.gridRows.forEach(row => {
+                row.elapsedTime = elapsedTime;
+            });
+            this.timeLapseCompletionGridData = firstData.gridRows;
+        }
         angular.element('#timeLapseWarningModal').modal('show');
 
         function getDateAfterDuration(duration) {
