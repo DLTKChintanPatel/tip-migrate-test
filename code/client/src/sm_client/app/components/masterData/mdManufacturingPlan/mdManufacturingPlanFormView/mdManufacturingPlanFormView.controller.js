@@ -1,4 +1,4 @@
-// LINT_TAG 93113093497EACD12623E78A186E26774A083389F82F7DE783037E28E6565917
+// LINT_TAG 71065D49783CEEC174BDABB84BA230A97920316AE8DFF8280B7B970C88ED2A07
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -435,6 +435,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
                     angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
                 }
+                let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             });
     }
 
@@ -443,11 +446,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.vari[0]);
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
         };
         gridConfig.scrolling = {
             "mode": 'virtual'
