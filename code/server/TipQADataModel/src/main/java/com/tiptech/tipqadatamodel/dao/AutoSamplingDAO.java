@@ -23,6 +23,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -198,54 +199,54 @@ public class AutoSamplingDAO extends BaseDAO {
     
     public class QueryClass {
         public StringBuilder SQL;
-        //public List<Pair<String, Object>> parameters;
-        //public List<Pair<String, Date>> dateParameters;
+        public List<ImmutablePair<String, Object>> parameters;
+        public List<ImmutablePair<String, Object>> dateParameters;
         public List<Object[]> result;
         
         QueryClass() {
             SQL = new StringBuilder();
-            //parameters = new ArrayList<>();
-            //dateParameters = new ArrayList<>();
+            parameters = new ArrayList<>();
+            dateParameters = new ArrayList<>();
             result = new ArrayList<>();
         }
         
         public int findIndexOfParams(String name) {
             int index = -1;
-            /*for(int i=0;i<parameters.size();i++) {
+            for(int i=0;i<parameters.size();i++) {
                 if(parameters.get(i).getKey() == null ? name == null : parameters.get(i).getKey().equals(name)) {
                     index = i;
                 }
-            }*/
+            }
             return index;
         }
         
         public int findIndexOfDateParams(String name) {
             int index = -1;
-            /*for(int i=0;i<dateParameters.size();i++) {
+            for(int i=0;i<dateParameters.size();i++) {
                 if(dateParameters.get(i).getKey() == null ? name == null : dateParameters.get(i).getKey().equals(name)) {
                     index = i;
                 }
-            }*/
+            }
             return index;
         }
         
         public QueryClass addParameter(String name, Object value) {
             int index = findIndexOfParams(name);
-            /*if(index == -1){
-                parameters.add(new Pair<>(name, value));
+            if(index == -1){
+                parameters.add(new ImmutablePair<>(name, value));
             } else {
-                parameters.set(index, new Pair<>(name, value));
-            }*/
+                parameters.set(index, new ImmutablePair<>(name, value));
+            }
             return this;
         }
         
         public QueryClass addDateParameter(String name, Date value) {
             int index = findIndexOfDateParams(name);
-            /*if(index == -1){
-                dateParameters.add(new Pair<>(name, value));
+            if(index == -1){
+                dateParameters.add(new ImmutablePair<>(name, value));
             } else {
-                dateParameters.set(index, new Pair<>(name, value));
-            }*/
+                dateParameters.set(index, new ImmutablePair<>(name, value));
+            }
             return this;
         }
         
@@ -256,18 +257,18 @@ public class AutoSamplingDAO extends BaseDAO {
         
         public void setQueryParameter(NativeQuery query) {
             String sql = SQL.toString();
-            /*parameters.forEach((condition) -> {
+            parameters.forEach((condition) -> {
                 setParamter(query, sql, condition.getKey(), condition.getValue());
             });
             dateParameters.forEach((condition) -> {
-                setDateParameter(query, sql, condition.getKey(), condition.getValue());
-            });*/
+                setDateParameter(query, sql, condition.getKey(), condition.getRight());
+            });
         }
         
         public void clear(){
             SQL = new StringBuilder();
-            //parameters = new ArrayList<>();
-            //dateParameters = new ArrayList<>();
+            parameters = new ArrayList<>();
+            dateParameters = new ArrayList<>();
             result = new ArrayList<>();
         }
     }
