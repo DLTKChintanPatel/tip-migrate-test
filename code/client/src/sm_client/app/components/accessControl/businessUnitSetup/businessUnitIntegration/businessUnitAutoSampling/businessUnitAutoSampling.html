@@ -1,0 +1,35 @@
+<div class="white-bk">
+    <div class="main">
+        <div class="Header-drawable-wrapper">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="agentlog" role="presentation" ui-sref-active="active" style="max-width:18em">
+                            <a id="tab_0" ng-attr-title="{{vm.vari[0].LOG}}" class="inner_tab wrap-lablel"
+                                ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration.businessunitautosampling.agentlog"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].LOG}}
+                            </a>
+                        </li>
+                        <li id="options" ng-if="false" role="presentation" ui-sref-active="active"
+                            style="max-width:18em">
+                            <a id="tab_0" ng-attr-title="{{vm.vari[0].OPTIONS}}" class="inner_tab wrap-lablel"
+                                ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration.businessunitautosampling.options"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].OPTIONS}}
+                            </a>
+                        </li>
+                        <li id="schedule" role="presentation" ui-sref-active="active" style="max-width:18em">
+                            <a ng-attr-title="{{vm.vari[0].SCHEDULE}}" class="inner_tab wrap-lablel"
+                                ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration.businessunitautosampling.schedule"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].SCHEDULE}}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>
