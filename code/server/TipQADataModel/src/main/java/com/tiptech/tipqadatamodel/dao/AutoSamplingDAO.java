@@ -1,4 +1,4 @@
-// LINT_TAG 5B45684ECF889FA8B8FD230A81D56A37800CC01EE8D2096298B9519DA7A980D3
+// LINT_TAG 579E2FA0F3A9CF89D69E16E1A07B968714B3287D2A6CDD45CD55BCC9C083AE64
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -570,7 +570,7 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slGoodIP = new QueryClass();
             QueryClass slGoodIPwTight = new QueryClass();
             QueryClass slScrapIP = new QueryClass();
-            BuildIPQuery(slNonConform, slGoodIP, slGoodIPwTight, slScrapIP);
+            BuildIPQuery(slNonConform, slGoodIP, slGoodIPwTight, slScrapIP, setupParameters);
             try {
                 IPAdjustments(setupParameters, slNonConform, slGoodIP, slGoodIPwTight, slScrapIP);
             } catch (Exception ex) {
@@ -786,7 +786,8 @@ public class AutoSamplingDAO extends BaseDAO {
     public void BuildIPQuery(QueryClass slNonConform,
             QueryClass slGoodIP,
             QueryClass slGoodIPwTight,
-            QueryClass slScrapIP) {
+            QueryClass slScrapIP,
+            SetupParameters setupParameters) {
         // parameters: BU, TightDate
         slNonConform.append(" SELECT nc.MOD_LINK_SN AS IPSN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID,");
         slNonConform.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, nc.BUSINESS_UNIT, '1' AS QTY_SCRAP, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
@@ -802,8 +803,17 @@ public class AutoSamplingDAO extends BaseDAO {
         slNonConform.append(" AND (IPM.R_STATUS = 'A') ");
         slNonConform.append(" AND (IPS.BUSINESS_UNIT =:BU) ");
         
-        // TODO: mbu condition
-        slNonConform.append(" AND (IPS.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slNonConform.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "nc.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slNonConform.append(" AND (IPS.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        }
         slNonConform.append(" AND (IPS.USE_AS_SAMP = 'T') ");  //JPC ATS#5426
         slNonConform.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
         
@@ -821,10 +831,19 @@ public class AutoSamplingDAO extends BaseDAO {
         slGoodIP.append("  AND (IPM.R_STATUS = 'A')");
         slGoodIP.append(" AND (IPS.USE_AS_SAMP = 'T')"); //JPC ATS#5426
         slGoodIP.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
-        slGoodIP.append(" AND (IPS.BUSINESS_UNIT =:BU)");
+        slGoodIP.append(" AND (IPS.BUSINESS_UNIT =:BU) ");
         
-        // TODO: mbu condition
-        slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slGoodIP.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "ip.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        }
         
         
         
@@ -852,8 +871,17 @@ public class AutoSamplingDAO extends BaseDAO {
         slGoodIPwTight.append(" AND (IPS.PLAN_CODE = 'AUTO')  ");
         slGoodIPwTight.append(" AND (IPS.BUSINESS_UNIT =:BU)  ");
         
-        // TODO: mbu condition
-        slGoodIPwTight.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slGoodIPwTight.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "ip.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slGoodIPwTight.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        }
         
         
         
@@ -872,8 +900,17 @@ public class AutoSamplingDAO extends BaseDAO {
         slScrapIP.append(" AND (IPS.PLAN_CODE = 'AUTO') ");
         slScrapIP.append(" AND (IPS.Business_Unit =:BU) ");
         
-        // TODO: mbu condition
-        slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slScrapIP.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "ip.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        }
     }
     
     public void IPAdjustments(SetupParameters setupParameters,
@@ -1141,7 +1178,8 @@ public class AutoSamplingDAO extends BaseDAO {
                 setupParameters.riAutoSampKeyRel,
                 setupParameters.riAllowAllNcSamp,
                 setupParameters.riAutoSampExcludePn,
-                setupParameters.siteIsManaged);
+                setupParameters.siteIsManaged,
+                setupParameters);
         
         qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
         qTemp.addParameter("BU", setupParameters.businessUnit);
@@ -1428,7 +1466,8 @@ public class AutoSamplingDAO extends BaseDAO {
                 setupParameters.riAutoSampKeyRel,
                 setupParameters.riAllowAllNcSamp,
                 setupParameters.riAutoSampExcludePn,
-                setupParameters.siteIsManaged);
+                setupParameters.siteIsManaged,
+                setupParameters);
         
         qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
         qTemp.addParameter("BU", setupParameters.businessUnit);
@@ -1685,7 +1724,7 @@ public class AutoSamplingDAO extends BaseDAO {
         QueryClass slGoodIP = new QueryClass();
         QueryClass slScrapIP = new QueryClass();
         
-        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "Z14");
+        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "Z14", setupParameters);
         slNonConform.addParameter("BU", setupParameters.businessUnit);
         slGoodIP.addParameter("BU", setupParameters.businessUnit);
         slScrapIP.addParameter("BU", setupParameters.businessUnit);
@@ -1928,7 +1967,7 @@ public class AutoSamplingDAO extends BaseDAO {
         QueryClass slGoodIP = new QueryClass();
         QueryClass slScrapIP = new QueryClass();
         
-        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "1916");
+        BuildProcessIPQuery(slNonConform, slGoodIP, slScrapIP, "1916", setupParameters);
         slNonConform.addParameter("BU", setupParameters.businessUnit);
         slGoodIP.addParameter("BU", setupParameters.businessUnit);
         slScrapIP.addParameter("BU", setupParameters.businessUnit);
@@ -2234,8 +2273,17 @@ public class AutoSamplingDAO extends BaseDAO {
         
         qTempl.addParameter("BU", setupParameters.businessUnit);
         
-        // TODO: mbu condition
-        qTempl.append(" AND (rir.BUSINESS_UNIT = rim.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            qTempl.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "rir.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            qTempl.append(" AND (rir.BUSINESS_UNIT = rim.BUSINESS_UNIT) ");
+        }
         
         qTempl.addParameter("DFLT_PR", PR);
         qTempl.addDateParameter("RunRange", 
@@ -2280,7 +2328,8 @@ public class AutoSamplingDAO extends BaseDAO {
                         GoodDate, BadDate,
                         setupParameters.srNcStatusRate, setupParameters.riAutoSampKeyRel,
                         setupParameters.riAllowAllNcSamp, setupParameters.riAutoSampExcludePn,
-                        setupParameters.siteIsManaged, setupParameters.mbu, setupParameters.businessUnit);
+                        setupParameters.siteIsManaged, setupParameters.mbu, setupParameters.businessUnit,
+                        setupParameters);
                 PopulateTmpTable(qUnion);
                 List<Object[]> cdsElementList = qUnion.result;
                 List<BuildRIQueryDTO> cdsTempList = new ArrayList<>();
@@ -2554,7 +2603,8 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slNonConform,
             QueryClass slGoodIP,
             QueryClass slScrapIP,
-            String aSampleType) {
+            String aSampleType,
+            SetupParameters setupParameters) {
         
         slNonConform.append(" SELECT nc.MOD_LINK_SN AS SN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED ")
                 .append(" , 'N' as ID, IPS.CURR_LEVEL, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
@@ -2567,8 +2617,17 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" AND (IPS.R_STATUS = 'A') ")
                 .append(" AND (IPS.BUSINESS_UNIT =:BU) ");
         
-        // TODO: mbu condition
-        slNonConform.append(" AND (ips.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slNonConform.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "nc.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slNonConform.append(" AND (ips.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+        }
         
         slNonConform.append(" AND (IPS.USE_AS_SAMP = 'T') ");
         if("Z14".equals(aSampleType)) {
@@ -2625,8 +2684,17 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         slGoodIP.append(" AND (IPS.BUSINESS_UNIT = :BU) ");
         
-        // TODO: mbu condition
-        slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slGoodIP.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "ip.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slGoodIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        }
         
         
         
@@ -2653,8 +2721,17 @@ public class AutoSamplingDAO extends BaseDAO {
         slScrapIP.append(" AND (IPS.DISCONTINUE = 'F') AND (ip.REINSPECT = 'F') ")
                 .append(" AND (IPS.Business_Unit =:BU) ");
         
-        // TODO: mbu condition
-        slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            slScrapIP.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "ip.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
+        }
     }
     
     public List<BuildProcessRIQueryDTO> TrimDoubleDippingForRIProcessQuery(
@@ -2855,7 +2932,8 @@ public class AutoSamplingDAO extends BaseDAO {
             RI_AUTO_SAMP_RELATION relation,
             boolean riAllowAllNcSamp,
             String riAutoSampExcludePn,
-            boolean siteIsManaged
+            boolean siteIsManaged,
+            SetupParameters setupParameters
     ) {
         String templCommon = " AND (RM.PART_REVISION = :DFLT_PR) AND (RM.R_STATUS = 'A') AND (RM.BUSINESS_UNIT =:BU) ";
         qTemp.append(" SELECT MOD_LINK_SN AS SN, NC.NC_PN AS PART_NUMBER, NC.NC_SUPPLIER AS SUPPLIER, NC.SITE_CODE, NC.MANUFACTURER, NC.PART_FAMILY, ")
@@ -2875,8 +2953,17 @@ public class AutoSamplingDAO extends BaseDAO {
         qTemp.append(" AND (RIS.DISCONTINUE = 'F') ")
                 .append(" AND " + NCDateFld(srNcStatusRate) + " > RIS.CHANGE_EVENT ")
                 .append(" AND " + BuildNCStatus(srNcStatusRate));
-        // TODO: mbu condition
-        qTemp.append(" AND (NC.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            qTemp.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "NC.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            qTemp.append(" AND (NC.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        }
         qTemp.append(" AND (NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE WHERE ")
                 .append(" (BUSINESS_UNIT = NC.BUSINESS_UNIT) AND (APPLIES_TO_SAMPLING= ''T''))) ")
                 .append(" AND (NCSN IN (SELECT NCSN FROM NCLINE_D WHERE (CAUSE_CODE IN ")
@@ -2919,8 +3006,17 @@ public class AutoSamplingDAO extends BaseDAO {
         qTemp.append(" AND DATE_COMPLETED > RIS.CHANGE_EVENT ")
                 .append(" AND (RI.QTY_REJECTED <> 0) AND (RI.INSP_ORIGIN = 'R') ")
                 .append(" AND (RI.R_STATUS = 'A') ");
-        // TODO: mbu condition
-        qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            qTemp.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "RI.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        }
         
         qTemp.append(" AND (RI.REINSPECT = 'F') ");
         if("Z14".equals(aSampleType)) {
@@ -2951,8 +3047,17 @@ public class AutoSamplingDAO extends BaseDAO {
         qTemp.append(" AND RI.DATE_COMPLETED > RIS.CHANGE_EVENT ")
                 .append(" AND (RI.QTY_REJECTED = 0) AND (RI.INSP_ORIGIN = 'R') ")
                 .append(" AND (RI.R_STATUS = 'A') ");
-        // TODO: mbu condition
-        qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        if(setupParameters.inMBU) {
+            qTemp.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "RI.",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+        }
         
         qTemp.append(" AND (RI.REINSPECT = 'F') ");
         if("Z14".equals(aSampleType)) {
@@ -3100,7 +3205,8 @@ public class AutoSamplingDAO extends BaseDAO {
             Date GDate, Date BDate,
             String srNcStatusRate, RI_AUTO_SAMP_RELATION relation,
             boolean riAllowAllNcSamp, String riAutoSampExcludePn,
-            boolean siteIsManaged, String MBU, String businessUnit
+            boolean siteIsManaged, String MBU, String businessUnit,
+            SetupParameters setupParameters
     ) {
         sb.append("SELECT ")
             .append(NCDateFld(srNcStatusRate))
@@ -3116,8 +3222,17 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" (CAUSE_CODE IN (SELECT CAUSE_CODE FROM G_CAUSE_CODES WHERE ")
                 .append(" (BUSINESS_UNIT in (NONCONFORM.BUSINESS_UNIT, :MBU)) AND (APPLIES_TO_SAMPLING = 'T'))) ")
                 .append(" AND (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT))) ");
-        //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU ");
+        if(setupParameters.inMBU) {
+            sb.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            sb.append(" AND (BUSINESS_UNIT =:BU ");
+        }
         sb.append(" AND (MOD_LINK_SN = (SELECT RISN FROM RI_RECORD WHERE (RISN = NONCONFORM.MOD_LINK_SN) AND (INSP_ORIGIN = 'R') ")
                 .append(" AND (USED_IN_AUTO_SAMP = 'F') ")
                 .append(" AND (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) ")
@@ -3139,8 +3254,17 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         sb.append(" AND (QTY_REJECTED <> 0) AND (INSP_ORIGIN = 'R') ");
         
-        //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU) ");
+        if(setupParameters.inMBU) {
+            sb.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            sb.append(" AND (BUSINESS_UNIT =:BU) ");
+        }
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         
@@ -3156,8 +3280,17 @@ public class AutoSamplingDAO extends BaseDAO {
         }
         sb.append(" AND (QTY_REJECTED = 0) AND (INSP_ORIGIN = 'R') ");
         
-        //TODO: mbu condition
-        sb.append(" AND (BUSINESS_UNIT =:BU) "); // != Missing Bracket Previous : (BUSINESS_UNIT =:BU
+        if(setupParameters.inMBU) {
+            sb.append(AddBusinessUnit("AND",
+                    setupParameters.businessUnit,
+                    "",
+                    false,
+                    true,
+                    null,
+                    setupParameters.mbu));
+        } else {
+            sb.append(" AND (BUSINESS_UNIT =:BU) "); // != Missing Bracket Previous : (BUSINESS_UNIT =:BU
+        }
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
         sb.append(" ORDER BY 1 ASC ");
