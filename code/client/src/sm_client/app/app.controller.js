@@ -4831,6 +4831,19 @@ class AppController extends ComponentController {
             }, 0);
         }
     }
+
+    getEditorConfigBuConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true'; // Readonly parms or function
+        editorConfig.bindingOptions = {
+            "value":    'vm.buHomeScreenComment',
+            "readOnly": 'true',  // Readonly parms or function
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default AppController;
