@@ -1,4 +1,4 @@
-// LINT_TAG 75140319C8D7F59950AFCCAD2A0C3873EC668E7CF76E7E4B3918AA1FAAE284E0
+// LINT_TAG B4B4D9785A78627F4D4A67D304144D64E71B7A4027EBBE838CA0E616704774E1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -75,12 +75,14 @@ import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigReportListDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
@@ -91,6 +93,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationReportRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
@@ -104,12 +107,18 @@ import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
+import com.tiptech.tipqaservices.util.CSVField;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
-
+import java.io.OutputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -124,6 +133,14 @@ import java.util.Map.Entry;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.text.StrSubstitutor;
 import org.apache.logging.log4j.LogManager;
@@ -223,6 +240,15 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
+    
+    @Autowired
+    CSVFileGenerateService csvFileGenerateService;
 
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
@@ -2733,6 +2759,520 @@ public class TraceableConfigurationListService {
             response.setMessage("RECORD_DELETION_FAILED");
         }
         return response;
+    }
+    
+    public ReportResponseDTO generateTraceableConfigurationReport(String topLevelFolderName, TraceableConfigurationReportRequestDTO request, List<TraceableIndenturedTreeView> printableList) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+//        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "traceableConfigurationReport" + File.separator + "tracebleConfig.jasper";
+        if(request.getTraceableIndenturedTreeView() != null 
+                && request.getTraceableIndenturedTreeView().size() > 0
+                && request.getUpperLevelRecord() != null) {
+            response = this.fillTraceableConfigurationReport(topLevelFolderName, compiledReportFilePath, request, printableList);
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillTraceableConfigurationReport(String topLevelFolderName, String compiledReportFilePath, TraceableConfigurationReportRequestDTO request, 
+            List<TraceableIndenturedTreeView> printableList) throws JRException {
+        ReportResponseDTO reportResponse = new ReportResponseDTO();
+        Map parameters = new HashMap();
+        parameters.put("reportHeader","Traceable Configuration Report");
+        parameters.put("serialNumberLeft", request.getUpperLevelRecord().getUlSerialNumber());
+        parameters.put("partNumber", request.getUpperLevelRecord().getUlPartNumber());
+        parameters.put("lotCode", request.getUpperLevelRecord().getUlLotCode());
+        parameters.put("partRev", request.getUpperLevelRecord().getUlPartRev());
+        parameters.put("description", request.getUpperLevelRecord().getPartDescription());
+        parameters.put("opsCode", request.getUpperLevelRecord().getUlOperation());
+        parameters.put("serialNumberRight", request.getUpperLevelRecord().getCustomerSerialNumber());
+        parameters.put("approved", request.getUpperLevelRecord().getDeviceApproved().equals("T") ? "Yes" : "No");
+        parameters.put("dateRev", request.getUpperLevelRecord().getDateModified()); //Not sure
+        List<TraceableConfigReportListDTO> lowerLevelList = new ArrayList();
+        for(TraceableIndenturedTreeView treeRecord : printableList) {
+            if(treeRecord.getParentId() != 0) {
+                TraceableConfigReportListDTO listRow = new TraceableConfigReportListDTO();
+                listRow.setLevel(findLevelForLowerRecord(treeRecord, printableList)); 
+                listRow.setLlPartNumber(treeRecord.getLlPartNumber());
+                listRow.setLotCode(treeRecord.getLotCode());
+                listRow.setSnNumber(treeRecord.getLlSerialNumber());
+                listRow.setPartNumberDesc(treeRecord.getPartDesc());
+                listRow.setFolderLoc(getPathNameForSpecificSerial(topLevelFolderName, treeRecord, printableList));
+                lowerLevelList.add(listRow);
+            }
+        }
+        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(lowerLevelList);
+        parameters.put("ItemDataSource",itemsJRBean);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        String pdfName = request.getUpperLevelRecord().getUlPartNumber()
+                +"_"
+                +request.getUpperLevelRecord().getUlSerialNumber()
+                +"_"
+                +request.getUpperLevelRecord().getUlLotCode()
+                +".pdf";
+        reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
+        return reportResponse;
+    }
+    
+    public TraceableIndenturedTreeView findSpecificRecordByKeyIdFromTreeList(Long keyId, List<TraceableIndenturedTreeView> treeList) {
+        return treeList
+                .stream()
+                .filter(record -> record.getKeyId().equals(keyId))
+                .collect(Collectors.toList()).get(0);
+    }
+    
+    
+    public ReportResponseDTO traceableConfigurationCsvGenerate(TraceableConfigurationReportRequestDTO request, 
+            List<TraceableIndenturedTreeView> printableList) {
+        ReportResponseDTO reportResponse = new ReportResponseDTO();
+        List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
+        if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
+            List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(request, printableList);
+            String fileName = request.getUpperLevelRecord().getUlPartNumber()
+                +"_"
+                +request.getUpperLevelRecord().getUlSerialNumber()
+                +"_"
+                +request.getUpperLevelRecord().getUlLotCode()
+                +".csv";
+            reportResponse =  csvFileGenerateService.generateCSV(fileName, header, entries);
+        }
+        return reportResponse;
+    }
+    
+    
+    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) {
+        List<CSVField> headers = new ArrayList();
+        headers.add(new CSVField("partNumber", "PART_NUMBER"));
+        headers.add(new CSVField("serialNumber", "SERIAL_NUMBER"));
+        headers.add(new CSVField("partDesc", "PART_DESCRIPTION"));
+        headers.add(new CSVField("ncnumber", "NCNUMBER"));
+        headers.add(new CSVField("ncStatus", "NC_STATUS"));
+        headers.add(new CSVField("dateNcClosed", "DATE_NC_CLOSED"));
+        headers.add(new CSVField("externallyManaged", "EXTERNALLY_MANAGED"));
+        headers.add(new CSVField("partCriticality", "PART_CRITICALITY_CODE"));
+        headers.add(new CSVField("systemVersion", "SYSTEM_VERSION"));
+        headers.add(new CSVField("systemRevision", "SYSTEM_REVISION"));
+        headers.add(new CSVField("isConfigComplete", "UPPER_LEVEL_CONFIGURATION_COMPLETE"));
+        headers.add(new CSVField("deviceApproved", "UPPER_LEVEL_DEVICE_APPROVED"));
+        headers.add(new CSVField("workOrder", "UPPER_LEVEL_WORK_ORDER"));
+        headers.add(new CSVField("ulReceiverNumber", "UPPER_LEVEL_RECEIVER_NUMBER"));
+        headers.add(new CSVField("lineReplaceableUnit", "UPPER_LEVEL_LINE_REPLACEABLE_UNIT"));
+        headers.add(new CSVField("customerReportable", "UPPER_LEVEL_CUSTOMER_REPORTABLE"));
+        headers.add(new CSVField("ulOperation", "UPPER_LEVEL_OPERATION_CODE"));
+        headers.add(new CSVField("ulPartRev", "UPPER_LEVEL_PART_REVISION"));
+        headers.add(new CSVField("ulPartPlanner", "PART_PLANNER"));
+        headers.add(new CSVField("llDesignRevision", "LOWER_LEVEL_DESIGN_REVISION"));
+        headers.add(new CSVField("llPartRevision", "LOWER_LEVEL_BUILD_REVISION"));
+        headers.add(new CSVField("llOrder", "LOWER_LEVEL_DISPLAY_ORDER"));
+        headers.add(new CSVField("llRefDesignator", "LOWER_LEVEL_REFERENCE_DESIGNATOR"));
+        headers.add(new CSVField("receiverNumber", "LOWER_LEVEL_RECEIVER_NUMBER"));
+        headers.add(new CSVField("lotCode", "LOWER_LEVEL_LOT_CODE"));
+        headers.add(new CSVField("dateCode", "LOWER_LEVEL_DATE_CODE"));
+        headers.add(new CSVField("heatCode", "LOWER_LEVEL_HEAT_CODE"));
+        headers.add(new CSVField("traceCode", "LOWER_LEVEL_TRACE_CODE"));
+        headers.add(new CSVField("storedUid", "LOWER_LEVEL_STORED_UID"));
+        headers.add(new CSVField("concatenatedUid", "LOWER_LEVEL_CONCATENATED_UID"));
+        headers.add(new CSVField("rawUid", "LOWER_LEVEL_RAW_UID"));
+        headers.add(new CSVField("llCustCode", "LOWER_LEVEL_CUSTOMER_CODE"));
+        headers.add(new CSVField("traceBySerialNumber", "TRACE_BY_SERIAL_NUMBER"));
+        headers.add(new CSVField("traceByLotCode", "TRACE_BY_LOT_CODE"));
+        headers.add(new CSVField("traceByDateCode", "TRACE_BY_DATE_CODE"));
+        headers.add(new CSVField("traceByReceiverNumber", "TRACE_BY_RECEIVER_NUMBER"));
+        headers.add(new CSVField("traceByHeatCode", "TRACE_BY_HEAT_CODE"));
+        headers.add(new CSVField("traceByTraceCode", "TRACE_BY_TRACE_CODE"));
+        headers.add(new CSVField("traceByWorkOrder", "TRACE_BY_WORK_ORDER"));
+        headers.add(new CSVField("traceByUid", "TRACE_BY_UID"));
+        headers.add(new CSVField("traceByShelfLife", "TRACE_BY_SHELF_LIFE"));
+        headers.add(new CSVField("timeControlledItem", "TIME_CONTROLLED_ITEM"));
+        headers.add(new CSVField("lifeCycleDuration", "LIFE_CYCLE_DURATION"));
+        headers.add(new CSVField("uidConfirmed", "UID_CONFIRMED"));
+        headers.add(new CSVField("dateConfirmed", "DATE_UID_CONFIRMED"));
+        headers.add(new CSVField("whoConfirmed", "UID_CONFIRMED_BY"));
+        headers.add(new CSVField("llQtyType", "QUANTITY_TYPE"));
+        headers.add(new CSVField("llComponentFindNumber", "COMPONENT_FIND_NUMBER"));
+        headers.add(new CSVField("llComponentType", "COMPONENT_TYPE"));
+        headers.add(new CSVField("llMakeBuy", "MAKE_OR_BUY"));
+        headers.add(new CSVField("llComponentRelease", "COMPONENT_RELEASED"));
+        headers.add(new CSVField("llComponentBomConfigId", "BOM_CONFIGURATION_ID"));
+        headers.add(new CSVField("llEffectStartDate", "COMPONENT_EFFECTIVE_START_DATE"));
+        headers.add(new CSVField("llEffectEndDate", "COMPONENT_EFFECTIVE_END_DATE"));
+        headers.add(new CSVField("llComponentReleaseDate", "COMPONENT_RELEASE_DATE"));
+        headers.add(new CSVField("llQuantity", "QUANTITY"));
+        headers.add(new CSVField("llComponentLnNumber", "COMPONENT_LINE_NUMBER"));
+        headers.add(new CSVField("softwareRequired", "SOFTWARE_REQUIRED"));
+        headers.add(new CSVField("softwareType", "SOFTWARE_TYPE"));
+        headers.add(new CSVField("softwareCscName", "SOFTWARE_NAME"));
+        headers.add(new CSVField("softwareVersion", "SOFTWARE_VERSION"));
+        headers.add(new CSVField("itemType", "ITEM_TYPE"));
+        headers.add(new CSVField("drawingRev", "LOWER_LEVEL_DRAWING_REVISION"));
+        headers.add(new CSVField("drawingNumber", "LOWER_LEVEL_DRAWING_NUMBER"));
+        headers.add(new CSVField("whoModified", "REVISED_BY"));
+        headers.add(new CSVField("dateModified", "DATE_REVISED"));
+        headers.add(new CSVField("qaConfirmed", "CONFIRMED"));
+        headers.add(new CSVField("dateQaConfirmed", "DATE_CONFIRMED"));
+        headers.add(new CSVField("whoQaConfirmed", "CONFIRMED_BY"));
+        headers.add(new CSVField("supplier", "SUPPLIER"));
+        headers.add(new CSVField("faiNumber", "FAI_NUMBER"));
+        headers.add(new CSVField("llPartPlanner", "PART_PLANNER"));
+        headers.add(new CSVField("phantomNextAssembly", "PHANTOM_NEXT_ASSEMBLY"));
+        headers.add(new CSVField("ecpNumber", "ECP_NUMBER"));
+        return headers;
+    }
+    
+    public List<Map<String, String>> populateTraceableConfigurationCSVfields(TraceableConfigurationReportRequestDTO request, List<TraceableIndenturedTreeView> printableList) {
+        List<Map<String, String>> entries = new ArrayList();
+        for(TraceableIndenturedTreeView treeRecord: printableList) {
+            Map<String, String> entry = new HashMap();
+            if(treeRecord.getPartNumber() != null) {
+                entry.put("partNumber", treeRecord.getPartNumber());
+            }
+            if(treeRecord.getSerialNumber()!= null) {
+                entry.put("serialNumber", treeRecord.getSerialNumber());
+            }
+            if(treeRecord.getPartDesc()!= null) {
+                entry.put("partDesc", treeRecord.getPartDesc());
+            }
+            if(treeRecord.getNcnumber()!= null) {
+                entry.put("ncnumber", treeRecord.getNcnumber());
+            }
+            if(treeRecord.getNcStatus()!= null) {
+                entry.put("ncStatus", treeRecord.getNcStatus());
+            }
+            if(treeRecord.getExternallyManaged()!= null) {
+                entry.put("externallyManaged", treeRecord.getExternallyManaged());
+            }
+            if(treeRecord.getPartCriticality()!= null) {
+                entry.put("partCriticality", treeRecord.getPartCriticality());
+            }
+            if(treeRecord.getSystemVersion()!= null) {
+                entry.put("systemVersion", treeRecord.getSystemVersion());
+            }
+            if(treeRecord.getSystemRevision()!= null) {
+                entry.put("systemRevision", treeRecord.getSystemRevision());
+            }
+            if(treeRecord.getIsConfigComplete()!= null) {
+                entry.put("isConfigComplete", treeRecord.getIsConfigComplete());
+            }
+            if(treeRecord.getDeviceApproved()!= null) {
+                entry.put("deviceApproved", treeRecord.getDeviceApproved());
+            }
+            if(treeRecord.getWorkOrder()!= null) {
+                entry.put("workOrder", treeRecord.getWorkOrder());
+            }
+            if(treeRecord.getUlReceiverNumber()!= null) {
+                entry.put("ulReceiverNumber", treeRecord.getUlReceiverNumber());
+            }
+            if(treeRecord.getCustomerReportable()!= null) {
+                entry.put("customerReportable", treeRecord.getCustomerReportable());
+            }
+            if(treeRecord.getUlOperation()!= null) {
+                entry.put("ulOperation", treeRecord.getUlOperation());
+            }
+            if(treeRecord.getUlPartRev()!= null) {
+                entry.put("ulPartRev", treeRecord.getUlPartRev());
+            }
+            if(treeRecord.getUlPartPlanner()!= null) {
+                entry.put("ulPartPlanner", treeRecord.getUlPartPlanner());
+            }
+            if(treeRecord.getLlDesignRevision()!= null) {
+                entry.put("llDesignRevision", treeRecord.getLlDesignRevision());
+            }
+            if(treeRecord.getLlPartRevision()!= null) {
+                entry.put("llPartRevision", treeRecord.getLlPartRevision());
+            }
+            entry.put("llOrder", treeRecord.getPartNumber());
+            if(treeRecord.getLlRefDesignator()!= null) {
+                entry.put("llRefDesignator", treeRecord.getLlRefDesignator());
+            }
+            if(treeRecord.getReceiverNumber()!= null) {
+                entry.put("receiverNumber", treeRecord.getReceiverNumber());
+            }
+            if(treeRecord.getLotCode()!= null) {
+                entry.put("lotCode", treeRecord.getLotCode());
+            }
+            if(treeRecord.getDateCode()!= null) {
+                entry.put("dateCode", treeRecord.getDateCode());
+            }
+            if(treeRecord.getHeatCode()!= null) {
+                entry.put("heatCode", treeRecord.getHeatCode());
+            }
+            if(treeRecord.getTraceCode()!= null) {
+                entry.put("traceCode", treeRecord.getTraceCode());
+            }
+            if(treeRecord.getStoredUid()!= null) {
+                entry.put("storedUid", treeRecord.getStoredUid());
+            }
+            if(treeRecord.getConcatenatedUid()!= null) {
+                entry.put("concatenatedUid", treeRecord.getConcatenatedUid());
+            }
+            if(treeRecord.getRawUid()!= null) {
+                entry.put("rawUid", treeRecord.getRawUid());
+            }
+            if(treeRecord.getLlCustCode()!= null) {
+                entry.put("llCustCode", treeRecord.getLlCustCode());
+            }
+            if(treeRecord.getTraceBySerialNumber()!= null) {
+                entry.put("traceBySerialNumber", treeRecord.getTraceBySerialNumber());
+            }
+            if(treeRecord.getTraceByLotCode()!= null) {
+                entry.put("traceByLotCode", treeRecord.getTraceByLotCode());
+            }
+            if(treeRecord.getTraceByDateCode()!= null) {
+                entry.put("traceByDateCode", treeRecord.getTraceByDateCode());
+            }
+            if(treeRecord.getTraceByReceiverNumber()!= null) {
+                entry.put("traceByReceiverNumber", treeRecord.getTraceByReceiverNumber());
+            }
+            if(treeRecord.getTraceByHeatCode()!= null) {
+                entry.put("traceByHeatCode", treeRecord.getTraceByHeatCode());
+            }
+            if(treeRecord.getTraceByTraceCode()!= null) {
+                entry.put("traceByTraceCode", treeRecord.getTraceByTraceCode());
+            }
+            if(treeRecord.getTraceByWorkOrder()!= null) {
+                entry.put("traceByWorkOrder", treeRecord.getTraceByWorkOrder());
+            }
+            if(treeRecord.getTraceByUid()!= null) {
+                entry.put("traceByUid", treeRecord.getTraceByUid());
+            }
+            if(treeRecord.getTraceByShelfLife()!= null) {
+                entry.put("traceByShelfLife", treeRecord.getTraceByShelfLife());
+            }
+            if(treeRecord.getTimeControlledItem()!= null) {
+                entry.put("timeControlledItem", treeRecord.getTimeControlledItem());
+            }
+            if(treeRecord.getLifeCycleDuration()!= null) {
+                entry.put("lifeCycleDuration", treeRecord.getLifeCycleDuration().toString());
+            }
+            if(treeRecord.getUidConfirmed()!= null) {
+                entry.put("uidConfirmed", treeRecord.getUidConfirmed());
+            }
+            if(treeRecord.getDateConfirmed()!= null) {
+                entry.put("dateConfirmed", treeRecord.getDateConfirmed().toString());
+            }
+            if(treeRecord.getWhoConfirmed()!= null) {
+                entry.put("whoConfirmed", treeRecord.getWhoConfirmed());
+            }
+            if(treeRecord.getLlQtyType()!= null) {
+                entry.put("llQtyType", treeRecord.getLlQtyType());
+            }
+            if(treeRecord.getLlComponentFindNumber()!= null) {
+                entry.put("llComponentFindNumber", treeRecord.getLlComponentFindNumber());
+            }
+            if(treeRecord.getLlComponentType()!= null) {
+                entry.put("llComponentType", treeRecord.getLlComponentType());
+            }
+            if(treeRecord.getLlMakeBuy()!= null) {
+                entry.put("llMakeBuy", treeRecord.getLlMakeBuy());
+            }
+            if(treeRecord.getLlComponentRelease()!= null) {
+                entry.put("llComponentRelease", treeRecord.getLlComponentRelease());
+            }
+            if(treeRecord.getLlComponentBomConfigId()!= null) {
+                entry.put("llComponentBomConfigId", treeRecord.getLlComponentBomConfigId());
+            }
+            if(treeRecord.getLlEffectStartDate()!= null) {
+                entry.put("llEffectStartDate", treeRecord.getLlEffectStartDate().toString());
+            }
+            if(treeRecord.getLlEffectEndDate()!= null) {
+                entry.put("llEffectEndDate", treeRecord.getLlEffectEndDate().toString());
+            }
+            if(treeRecord.getLlComponentReleaseDate()!= null) {
+                entry.put("llComponentReleaseDate", treeRecord.getLlComponentReleaseDate().toString());
+            }
+            if(treeRecord.getLlQuantity()!= null) {
+                entry.put("llQuantity", treeRecord.getLlQuantity().toString());
+            }
+            if(treeRecord.getLlComponentLnNumber()!= null) {
+                entry.put("llComponentLnNumber", treeRecord.getLlComponentLnNumber().toString());
+            }
+            if(treeRecord.getSoftwareRequired()!= null) {
+                entry.put("softwareRequired", treeRecord.getSoftwareRequired());
+            }
+            if(treeRecord.getSoftwareType()!= null) {
+                entry.put("softwareType", treeRecord.getSoftwareType());
+            }
+            if(treeRecord.getSoftwareCscName()!= null) {
+                entry.put("softwareCscName", treeRecord.getSoftwareCscName());
+            }
+            if(treeRecord.getSoftwareVersion()!= null) {
+                entry.put("softwareVersion", treeRecord.getSoftwareVersion());
+            }
+            if(treeRecord.getItemType()!= null) {
+                entry.put("itemType", treeRecord.getItemType());
+            }
+            if(treeRecord.getDrawingRev()!= null) {
+                entry.put("drawingRev", treeRecord.getDrawingRev());
+            }
+            if(treeRecord.getDrawingNumber()!= null) {
+                entry.put("drawingNumber", treeRecord.getDrawingNumber());
+            }
+            if(treeRecord.getWhoModified()!= null) {
+                entry.put("whoModified", treeRecord.getWhoModified());
+            }
+            if(treeRecord.getDateModified()!= null) {
+                entry.put("dateModified", treeRecord.getDateModified().toString());
+            }
+            if(treeRecord.getQaConfirmed()!= null) {
+                entry.put("qaConfirmed", treeRecord.getQaConfirmed());
+            }
+            if(treeRecord.getWhoQaConfirmed()!= null) {
+                entry.put("whoQaConfirmed", treeRecord.getWhoQaConfirmed());
+            }
+            if(treeRecord.getSupplier()!= null) {
+                entry.put("supplier", treeRecord.getSupplier());
+            }
+            if(treeRecord.getFaiNumber()!= null) {
+                entry.put("faiNumber", treeRecord.getFaiNumber().toString());
+            }
+            if(treeRecord.getLlPartPlanner()!= null) {
+                entry.put("llPartPlanner", treeRecord.getLlPartPlanner());
+            }
+            if(treeRecord.getPhantomNextAssembly()!= null) {
+                entry.put("phantomNextAssembly", treeRecord.getPhantomNextAssembly());
+            }
+            if(treeRecord.getEcpNumber()!= null) {
+                entry.put("ecpNumber", treeRecord.getEcpNumber());
+            }
+            entries.add(entry);
+        }
+        return entries;
+    }
+    
+    public ReportResponseDTO traceableConfigurationPrintFunction(TraceableConfigurationReportRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String topLevelFolderName = request.getUpperLevelRecord().getUlPartNumber() != null ? request.getUpperLevelRecord().getUlPartNumber() : ""
+                +"_"
+                +request.getUpperLevelRecord().getUlSerialNumber() != null ? request.getUpperLevelRecord().getUlSerialNumber() : ""
+                +"_"
+                +request.getUpperLevelRecord().getUlLotCode() != null ? request.getUpperLevelRecord().getUlLotCode() : "";
+        String lowerLevelFileName = request.getSelectedIndenturedRecord().getLlPartNumber() != null ? request.getSelectedIndenturedRecord().getLlPartNumber() : ""
+                    +"_"
+                    +request.getSelectedIndenturedRecord().getLlSerialNumber() != null ? request.getSelectedIndenturedRecord().getLlSerialNumber() : ""
+                    +"_"
+                    +request.getSelectedIndenturedRecord().getLotCode() != null ? request.getSelectedIndenturedRecord().getLotCode() : "";
+        String finalFolderPath = lowerLevelFileName;
+        List<TraceableIndenturedTreeView> treeList = request.getTraceableIndenturedTreeView();
+        List<Long> acceptedParentIds = new ArrayList();
+        List<Long> directPath = new ArrayList();
+        TraceableIndenturedTreeView currentSerial = request.getSelectedIndenturedRecord();
+        Long currentParentId = currentSerial.getParentId();
+        directPath.add(currentSerial.getKeyId());
+        while(currentParentId !=0) {
+            currentSerial = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
+            directPath.add(currentSerial.getKeyId());
+            if(currentSerial.getParentId() != 0) {
+                String currentFolderName = currentSerial.getLlPartNumber() != null ? currentSerial.getLlPartNumber() : ""
+                        + "_"
+                        + currentSerial.getLlSerialNumber() != null ? currentSerial.getLlSerialNumber() : ""
+                        + "_"
+                        + currentSerial.getLotCode() != null ? currentSerial.getLotCode() : "";
+                finalFolderPath = currentFolderName + File.separator + finalFolderPath;
+            }
+            currentParentId = currentSerial.getParentId();
+            acceptedParentIds.add(currentParentId);
+        }
+        finalFolderPath = topLevelFolderName + File.separator + finalFolderPath;
+        List<File> directoriesToBeCreated = new ArrayList();
+        directoriesToBeCreated.add(new File(finalFolderPath));
+        List<TraceableIndenturedTreeView> printableList = treeList
+                .stream()
+                .filter(record -> acceptedParentIds.contains(record.getParentId()))
+                .collect(Collectors.toList());
+        printableList.add(request.getSelectedIndenturedRecord());
+        for(TraceableIndenturedTreeView record : printableList) {
+            if(!directPath.contains(record.getKeyId())) {
+                directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, printableList)));
+            }
+        }
+        try {
+            boolean folderStructureCreated = true;
+            for(File file : directoriesToBeCreated) {
+                if(!file.mkdirs()) {
+                    folderStructureCreated = false;
+                }
+            }
+            if(folderStructureCreated) {
+                logger.info("Folder Structure created");
+                ReportResponseDTO pdfReport = generateTraceableConfigurationReport(topLevelFolderName, request, printableList);
+                ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(request, printableList);
+                OutputStream pdfOutStream = new FileOutputStream(topLevelFolderName + File.separator + pdfReport.getFilename());
+                pdfOutStream.write(pdfReport.getAttachment());
+                pdfOutStream.close();
+                OutputStream csvOutStream = new FileOutputStream(topLevelFolderName + File.separator + csvReport.getFilename());
+                csvOutStream.write(csvReport.getAttachment());
+                csvOutStream.close();
+                File topLevelDir = new File(topLevelFolderName);
+                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelFolderName+".zip"));
+                convertToZipIncludingSubFolders(topLevelDir, configZip);
+                File zipFile = new File(topLevelFolderName+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(topLevelFolderName+".zip");
+            }
+        } catch (Exception e) {
+            throw e;
+        }
+        return response;
+    }
+    
+    public Long findLevelForLowerRecord(TraceableIndenturedTreeView currentRecord, List<TraceableIndenturedTreeView> treeList) {
+        Long level = new Long(0);
+        Long currentParentId = currentRecord.getParentId();
+        while(currentParentId != 0) {
+            level += 1;
+            currentRecord = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
+            currentParentId = currentRecord.getParentId();
+        }
+        return level;
+    }
+    
+    public String getPathNameForSpecificSerial(String topLevelName, TraceableIndenturedTreeView currentSerial, List<TraceableIndenturedTreeView> treeList) {
+        String pathName = currentSerial.getLlPartNumber() != null ? currentSerial.getLlPartNumber() : ""
+                + "_"
+                + currentSerial.getLlSerialNumber() != null ? currentSerial.getLlSerialNumber() : ""
+                + "_"
+                + currentSerial.getLotCode() != null ? currentSerial.getLotCode() : "";
+        Long currentParentId = currentSerial.getParentId();
+        while(currentParentId !=0) {
+            currentSerial = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
+            if(currentSerial.getParentId() != 0) {
+                pathName = currentSerial.getLlPartNumber() != null ? currentSerial.getLlPartNumber() : ""
+                        + "_"
+                        + currentSerial.getLlSerialNumber() != null ? currentSerial.getLlSerialNumber() : ""
+                        + "_"
+                        + currentSerial.getLotCode() != null ? currentSerial.getLotCode() : ""
+                        + File.separator
+                        + pathName;
+            }
+            currentParentId = currentSerial.getParentId();
+        }
+        pathName = topLevelName + File.separator + pathName;
+        return pathName;
+    }
+    
+    public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut) throws FileNotFoundException, IOException {
+        File[] filesInTopFolder = topLevelDir.listFiles();
+        if(filesInTopFolder.length == 0) {
+            zipOut.putNextEntry(new ZipEntry(topLevelDir.getName()+"/"));
+            return;
+        }
+        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        for(int i=0; i<filesInTopFolder.length; i++) {
+            if(filesInTopFolder[i].isDirectory()) {
+                convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut);
+                continue;
+            }
+            FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getName()));
+            int currentFileLen = fileInputStream.read(fileBuff);
+            while(currentFileLen > 0) {
+                zipOut.write(fileBuff, 0, currentFileLen);
+                currentFileLen = fileInputStream.read(fileBuff);
+            }
+            zipOut.closeEntry();
+            fileInputStream.close();
+        }
     }
 
 }
