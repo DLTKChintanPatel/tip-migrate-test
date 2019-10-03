@@ -217,7 +217,7 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("routeRev", req.getRouteRev());
         }
 
-        if(req.getPlanNumber()!= null){
+        if( req.getParentPlanNumber() == -1 ){
             query.setParameter("planNumber", req.getPlanNumber());
         }
 
