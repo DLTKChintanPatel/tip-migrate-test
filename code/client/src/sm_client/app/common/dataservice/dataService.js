@@ -1,4 +1,4 @@
-// LINT_TAG E97D306CD8273D82452FA0CA3C0CC06902DD9AF5AA9D62105358A0A75EC0B0A1
+// LINT_TAG C3F18DB01060AFF59281E833A9342B5B34BC57938C19E39826B53C5EE5305092
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4416,19 +4416,9 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        let key = JSON.stringify(params);
-        if (this.customElementIdCache[key]) {
-            return new Promise((resolve, reject) => {
-                resolve(angular.copy(this.customElementIdCache[key]));
-            });
-        } else {
-            return this.doPut('dataCapture/getAllElements', params).then(result => {
-                if (!result.data.message) {
-                    this.customElementIdCache[key] = angular.copy(result);
-                }
-                return result;
-            });
-        }
+        return this.doPut('dataCapture/getAllElements', params).then(result => {
+            return result;
+        });
     }
 
     updateRecordsToElementsRelation(params) {
