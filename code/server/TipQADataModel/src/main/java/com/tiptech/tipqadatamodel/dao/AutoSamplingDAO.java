@@ -315,6 +315,7 @@ public class AutoSamplingDAO extends BaseDAO {
         public String businessUnit;
         public String mbu;
         public boolean siteIsManaged;
+        public boolean inMBU;
     }
     
     /* Root Methods */
@@ -396,7 +397,10 @@ public class AutoSamplingDAO extends BaseDAO {
         
         setupParameters.siteIsManaged = "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         setupParameters.mbu = gBusinessUnit.getParentBu();
-        
+        setupParameters.inMBU = (gBusinessUnit.getParentBu() == null
+                || gBusinessUnit.getParentBu().equals(gBusinessUnit.getBusinessUnit()))
+                && "T".equals(gBusinessUnit.getBuIsMasterBu());
+
         ExecuteAutoSamp(setupParameters);
         ExecuteZ14Samp(setupParameters);
         Execute1916Samp(setupParameters);
