@@ -1314,6 +1314,7 @@ class CaIdentificationController extends CorrectiveActionController {
     populateCodes(lookUpArrayIsReady) {
         if (this.caRecord) {
             this.caRecord.supplierList = [];
+            this.caRecord.siteCodeList = [];
             if (this.userData.suppliers) {
                 for (var i = 0; i < this.userData.suppliers.length; i++) {
                     this.caRecord.supplierList.push(this.userData.suppliers[i]);
