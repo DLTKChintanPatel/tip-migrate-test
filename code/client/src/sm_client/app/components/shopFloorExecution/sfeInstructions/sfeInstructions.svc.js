@@ -10,9 +10,13 @@ class sfeInstructionsService {
     getSFEInstructionData(request) {
         return this.dataService.getSFEInstructionData(request).then(result => result.data);
     }
-    
+
     validateUserSkillLevelForOperation(request) {
         return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
+    }
+
+    saveCustomElementDataForSn(request) {
+        return this.dataService.saveCustomElementDataForSn(request).then(result => result.data);
     }
 
     static factory(dataService) {
@@ -20,5 +24,5 @@ class sfeInstructionsService {
     }
 }
 
-sfeInstructionsService.factory.$inject = ['dataService'];
+sfeInstructionsService.factory.$inject = [ 'dataService' ];
 export default sfeInstructionsService;

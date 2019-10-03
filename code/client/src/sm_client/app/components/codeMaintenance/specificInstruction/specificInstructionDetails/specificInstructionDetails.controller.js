@@ -565,10 +565,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 elementIds.push(Number(elements[i].id));
                 elementList[Number(elements[i].id)] = "F";
             }
-            //elements[0].innerHTML = "";
-            // if (elements[i].id != 0) {
-            //     this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( elements[i].innerHTML, "" );
-            // }
         }
         return elementList;
     }
@@ -638,8 +634,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     if (data.elements && data.elements.length > 0) {
                         data.elements.forEach(element => {
                             element.embeddedHtml = true;
+                            element.isVisible = true;
                         });
                         this.customDataCaptureView = data.elements;
+                        this.assignUILayoutDataSources(this.customDataCaptureView);
                         this.buildCustomDataElements();
                     }
                 }
@@ -649,20 +647,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     buildCustomDataElements() {
         let self = this;
-        setTimeout(function () {
-            var elements = document.getElementsByClassName("buildCustomElements");
-            self.buildElementsList = {};
-            for (var i = 0; i < elements.length; i++) {
-                self.buildElementsList[elements[i].id] = elements[i].innerHTML;
+        var fillElements = document.getElementsByClassName("customElement");
+        for (var n = 0; n < fillElements.length; n++) {
+            if (fillElements[n].id != 0) {
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let element = document.getElementById(fillElements[n].id);
+                element = angular.element(element);
+                element.append(html);
+                html = self.$compile(html)(self.$scope);
             }
-            var fillElements = document.getElementsByClassName("customElement");
-            for (var n = 0; n < fillElements.length; n++) {
-                if (fillElements[n].id != 0) {
-                    fillElements[n].innerHTML = self.buildElementsList[fillElements[n].id];
-                    self.$compile(angular.element('.customElement'))(self.$scope);
-                }
-            }
-        }, 1000);
+        }
     }
 
     updateSpecificInstructionGridData () {
@@ -774,11 +768,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
-        if (elementToView.elementType === 'timeControlled') {
-            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
-        } else if (elementToView.elementType === 'timeLapseEvent') {
-            elementToView.width = "col-xs-12 col-sm-12 col-md-12";
-        }
+        // if (elementToView.elementType === 'timeControlled') {
+        //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        // } else if (elementToView.elementType === 'timeLapseEvent') {
+        //     elementToView.width = "col-xs-12 col-sm-12 col-md-12";
+        // }
         //Convert String to JSON object
         if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
@@ -790,21 +784,37 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     createHtml(elementToView) {
         let self = this;
-        this.customDataCaptureView.push(elementToView);
-        self.specificInstructionRef = "";
-        self.specificInstructionRef = angular.copy(self.specificInstructionRecord.specificInstruction);
-        setTimeout(function () {
-            var elements = document.getElementsByClassName("buildCustomElements");
-            for (var i = 0; i < elements.length; i++) {
-                self.buildElementsList[elements[i].id] = elements[i].innerHTML;
+        let allowAdd = true;
+        var fillElements = document.getElementsByClassName("customElement");
+        for (var n = 0; n < fillElements.length; n++) {
+            if (fillElements[n].id != 0 && fillElements[n].id == elementToView.elementId) {
+                allowAdd = false;
             }
-            if (self.buildElementsList[elementToView.id]) {
-                self.specificInstructionRef = self.specificInstructionRef.replace( '<span style="display:none">%&amp;@&amp;%</span>', '<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input">'
-                    + self.buildElementsList[elementToView.id] + '</span>' );
-                self.specificInstructionRecord.specificInstruction = angular.copy(self.specificInstructionRef);
-                self.$compile(angular.element('.customElement'))(self.$scope);
+        }
+        if (allowAdd) {
+            let existsInCapture = false;
+            this.customDataCaptureView.forEach(element => {
+                if (element.elementId == elementToView.elementId) {
+                    existsInCapture = true;
+                }
+            });
+            if (!existsInCapture) {
+                this.customDataCaptureView.push(elementToView);
             }
-        }, 500);
+            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>' );
+            setTimeout(() => {
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let element = document.getElementById(elementToView.elementId);
+                element = angular.element(element);
+                element.append(html);
+                html = self.$compile(html)(self.$scope);
+                self.$scope.$digest();
+            }, 500);
+        } else {
+            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '' );
+            this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
+            angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+        }
     }
 
     cleanup ( eventType, event ) {

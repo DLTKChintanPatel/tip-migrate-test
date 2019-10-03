@@ -118,20 +118,3 @@
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
-
-<!-- <div style="display:none;">
-    <span id="input">
-        <span id="{{vm.element.id}}" class="customElement" contenteditable="false" ng-model="input">
-            <label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="{{vm.element.isRequired}}" class="required">*</span>
-            <input type="text" ng-model="input" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" readonly autocomplete="off"/>
-        </span>
-    </span>
-</div> -->
-
-<div style="display:none;">
-    <div>
-        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}" ng-repeat="element in vm.customDataCaptureView">
-            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-        </div>
-    </div>
-</div>
