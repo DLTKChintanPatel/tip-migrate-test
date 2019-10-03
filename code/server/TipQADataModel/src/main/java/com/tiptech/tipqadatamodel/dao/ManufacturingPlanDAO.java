@@ -1,4 +1,4 @@
-// LINT_TAG D9B9F7E32566301FCED5A7A04F1557C42F54C78B87F318B70F92D90DFE7F436
+// LINT_TAG 5BC21862F5FEC085D4184C8677948D9D847A535AD0F5B933EDDFC8C11EBBB87E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -607,6 +607,29 @@ public class ManufacturingPlanDAO extends BaseDAO{
             for (Object object: objectList) {
                 session.saveOrUpdate(object);
             }
+            
+            List<GManufacturingChangeRecord> changeRecordListOperation = getSummaryChangeEventRecord(
+                        itemList.get(0).getPlanNumber(),
+                        itemList.get(0).getPlanRevision(),
+                        businessUnitList, 
+                        "O");
+            
+            List<GManufacturingChangeRecord> changeRecordListRouting = getSummaryChangeEventRecord(
+                        itemList.get(0).getPlanNumber(),
+                        itemList.get(0).getPlanRevision(),
+                        businessUnitList, 
+                        "R");
+            
+            List<GManufacturingChangeRecord> changeRecordListSpecInst = getSummaryChangeEventRecord(
+                        itemList.get(0).getPlanNumber(),
+                        itemList.get(0).getPlanRevision(),
+                        businessUnitList, 
+                        "S");
+            
+            Boolean isOperationApproved = false;
+            Boolean isRoutingApproved = false;
+            Boolean isSpecInstApproved = false;
+            
             for(GPlanAppr item: itemList) {
                 List<GPlanAppr> count1 = getGPlanApprovalList(item.getPlanItem(),
                         item.getPlanNumber(),
@@ -626,6 +649,59 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         session);
                 if(count1 != null && count2 != null && count1.size() == count2.size()) {
                     processToApproved(item, session, now, whoModified, businessUnitList, workOrder);
+                    if("OPERATION CODE".equals(item.getPlanItem())){
+                        isOperationApproved = true;
+                    } 
+                    else if("INSTRUCTIONS".equals(item.getPlanItem())){
+                        isSpecInstApproved = true;
+                    }
+                    else if("ROUTING".equals(item.getPlanItem())){
+                        isRoutingApproved = true;
+                    }
+                }
+            }
+            if (isOperationApproved) {
+                GManufacturingChangeRecord changeRecord = null;
+                if(changeRecordListOperation != null && changeRecordListOperation.size() > 0) {
+                    try {
+                        changeRecord = changeRecordListOperation.get(0);
+                        changeRecord.setApprovalStatus("APPROVED");
+                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setWhoModified(whoModified);
+                        changeRecord.setChanged("T");
+                        session.merge(changeRecord);
+                    } catch (SQLException ex) {
+                    }
+                }
+            }
+            
+            if (isSpecInstApproved) {
+                GManufacturingChangeRecord changeRecord = null;
+                if(changeRecordListSpecInst != null && changeRecordListSpecInst.size() > 0) {
+                    try {
+                        changeRecord = changeRecordListSpecInst.get(0);
+                        changeRecord.setApprovalStatus("APPROVED");
+                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setWhoModified(whoModified);
+                        changeRecord.setChanged("T");
+                        session.merge(changeRecord);
+                    } catch (SQLException ex) {
+                    }
+                }
+            }
+            
+            if (isRoutingApproved) {
+                GManufacturingChangeRecord changeRecord = null;
+                if(changeRecordListRouting != null && changeRecordListRouting.size() > 0) {
+                    try {
+                        changeRecord = changeRecordListRouting.get(0);
+                        changeRecord.setApprovalStatus("APPROVED");
+                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setWhoModified(whoModified);
+                        changeRecord.setChanged("T");
+                        session.merge(changeRecord);
+                    } catch (SQLException ex) {
+                    }
                 }
             }
             tx.commit();
@@ -658,132 +734,88 @@ public class ManufacturingPlanDAO extends BaseDAO{
             if(oldExt != null) {
                 BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
             }
-            operation.setPlanApprovalStatus("APPROVED");
-            GOperationExt ext = new GOperationExt();
-            GOperationHist hist = new GOperationHist();
-            
-            operation.setRevision(operation.getRevision() + 1);
-            item.setRevision(String.valueOf(operation.getRevision()));
-            operation.setWhoModified(whoModified);
-            operation.setDateModified(now);
-            
-            BeanUtils.copyProperties(operation, ext);
-            BeanUtils.copyProperties(operation, hist);
-            
-            session.saveOrUpdate(operation);
-            operation = operationDAO.getGOperationByPlanNumber(
-                    session,
-                    item.getItemValue(),
-                    item.getPlanNumber(),
-                    item.getPlanRevision(),
-                    item.getBusinessUnit()
-            );
-            ext.setGOperationPk(operation.getGOperationPk());
-            session.save(ext);
-            session.save(hist);
-            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
-                    item.getPlanNumber(),
-                    item.getPlanRevision(),
-                    businessUnitsList, 
-                    "O");
-            GManufacturingChangeRecord changeRecord = null;
-            if(changeRecordList != null && changeRecordList.size() > 0) {
-                try {
-                    changeRecord = changeRecordList.get(0);
-                    changeRecord.setApprovalStatus("APPROVED");
-                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    changeRecord.setWhoModified(whoModified);
-                    changeRecord.setChanged("T");
-                    session.merge(changeRecord);
-                } catch (SQLException ex) {
-                }
+            if(!"APPROVED".equals(operation.getPlanApprovalStatus())) {
+                operation.setPlanApprovalStatus("APPROVED");
+                GOperationExt ext = new GOperationExt();
+                GOperationHist hist = new GOperationHist();
+
+                operation.setRevision(operation.getRevision() + 1);
+                item.setRevision(String.valueOf(operation.getRevision()));
+                operation.setWhoModified(whoModified);
+                operation.setDateModified(now);
+
+                BeanUtils.copyProperties(operation, ext);
+                BeanUtils.copyProperties(operation, hist);
+
+                session.saveOrUpdate(operation);
+                operation = operationDAO.getGOperationByPlanNumber(
+                        session,
+                        item.getItemValue(),
+                        item.getPlanNumber(),
+                        item.getPlanRevision(),
+                        item.getBusinessUnit()
+                );
+                ext.setGOperationPk(operation.getGOperationPk());
+                session.save(ext);
+                session.save(hist);
             }
+            
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
             SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                     item.getSpecInstSn(),
                     item.getBusinessUnit(),
                     session
             );
-            SnSpecInstructions newInstruction = new SnSpecInstructions();
-            BeanUtils.copyProperties(instruction, newInstruction);
-            instruction.setRStatus("I");
-            session.update(instruction);
-            newInstruction.setSnSpecInstructionsPk(0L);
-            newInstruction.setPlanApprovalStatus("APPROVED");
-            newInstruction.setWhoModified(whoModified);
-            newInstruction.setDateModified(now);
-            newInstruction.setRStatus("A");
-            newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
-            item.setRevision(String.valueOf(newInstruction.getSpecInstRev()));
-            
-            SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
-            BeanUtils.copyProperties(newInstruction, ext);
-            session.save(newInstruction);
-            newInstruction = snSpecInstDAO.getSpecificInstructionDetails(
-                    item.getSpecInstSn(),
-                    item.getBusinessUnit(),
-                    session
-            );
-            ext.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
-            session.save(ext);
-            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
-                    item.getPlanNumber(),
-                    item.getPlanRevision(),
-                    businessUnitsList, 
-                    "S");
-            GManufacturingChangeRecord changeRecord = null;
-            if(changeRecordList != null && changeRecordList.size() > 0) {
-                try {
-                    changeRecord = changeRecordList.get(0);
-                    changeRecord.setApprovalStatus("APPROVED");
-                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    changeRecord.setWhoModified(whoModified);
-                    changeRecord.setChanged("T");
-                    session.merge(changeRecord);
-                } catch (SQLException ex) {
-                }
+            if(!"APPROVED".equals(instruction.getPlanApprovalStatus())) {
+                SnSpecInstructions newInstruction = new SnSpecInstructions();
+                BeanUtils.copyProperties(instruction, newInstruction);
+                instruction.setRStatus("I");
+                session.update(instruction);
+                newInstruction.setSnSpecInstructionsPk(0L);
+                newInstruction.setPlanApprovalStatus("APPROVED");
+                newInstruction.setWhoModified(whoModified);
+                newInstruction.setDateModified(now);
+                newInstruction.setRStatus("A");
+                newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
+                item.setRevision(String.valueOf(newInstruction.getSpecInstRev()));
+
+                SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
+                BeanUtils.copyProperties(newInstruction, ext);
+                session.save(newInstruction);
+                newInstruction = snSpecInstDAO.getSpecificInstructionDetails(
+                        item.getSpecInstSn(),
+                        item.getBusinessUnit(),
+                        session
+                );
+                ext.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
+                session.save(ext);
             }
         } else if ("ROUTING".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, session);
-            routeCode.setPlanApprovalStatus("APPROVED");
-            routeCode.setWhoModified(whoModified);
-            routeCode.setDateModified(now);
-            session.update(routeCode);
-            List<GManufacturingChangeRecord> changeRecordList = getSummaryChangeEventRecord(
-                    item.getPlanNumber(),
-                    item.getPlanRevision(),
-                    businessUnitsList, 
-                    "R");
-            GManufacturingChangeRecord changeRecord = null;
-            if(changeRecordList != null && changeRecordList.size() > 0) {
-                try {
-                    changeRecord = changeRecordList.get(0);
-                    changeRecord.setApprovalStatus("APPROVED");
-                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    changeRecord.setWhoModified(whoModified);
-                    changeRecord.setChanged("T");
-                    session.merge(changeRecord);
-                } catch (SQLException ex) {
-                }
+            if(!"APPROVED".equals(routeCode.getPlanApprovalStatus())) {
+                routeCode.setPlanApprovalStatus("APPROVED");
+                routeCode.setWhoModified(whoModified);
+                routeCode.setDateModified(now);
+                session.update(routeCode);
             }
         } else if ("PLAN HEADER".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());
             GManufacturingPlan plan = getManufacturingPlan(item.getPlanNumber(), item.getPlanRevision(), businessUnitList, null, session);
-            
-            plan.setPlanApprovalStatus("APPROVED");
-            plan.setWhoModified(whoModified);
-            plan.setDateModified(now);
-            plan.setAuditRevision(plan.getAuditRevision() + 1);
-            item.setRevision(String.valueOf(plan.getAuditRevision()));
-            
-            GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
-            BeanUtils.copyProperties(plan, hist);
-            session.update(plan);
-            session.save(hist);
-            // apply routing
+            if(!"APPROVED".equals(plan.getPlanApprovalStatus())) {
+                plan.setPlanApprovalStatus("APPROVED");
+                plan.setWhoModified(whoModified);
+                plan.setDateModified(now);
+                plan.setAuditRevision(plan.getAuditRevision() + 1);
+                item.setRevision(String.valueOf(plan.getAuditRevision()));
+
+                GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+                BeanUtils.copyProperties(plan, hist);
+                session.update(plan);
+                session.save(hist);
+            }
         } else if ("WORK ORDER".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(item.getBusinessUnit());

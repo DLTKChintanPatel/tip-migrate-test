@@ -95,5 +95,14 @@ Contributor(s):
         <property name="useAsSamp" type="string">
             <column name="USE_AS_SAMP" not-null="true" length="1" />
         </property>
+        <property name="ncStartDate" type="timestamp">
+            <column length="7" name="NC_START_DATE" />
+        </property>
+        <property name="ipStartDate" type="timestamp">
+            <column length="7" name="IP_START_DATE" />
+        </property>
+        <property name="scrStartDate" type="timestamp">
+            <column length="7" name="SCR_START_DATE" />
+        </property>
     </class>
 </hibernate-mapping>

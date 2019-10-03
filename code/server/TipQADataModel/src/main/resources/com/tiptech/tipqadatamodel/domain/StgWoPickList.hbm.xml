@@ -46,10 +46,10 @@
         <property name="stockLocation" type="string">
             <column name="STOCK_LOCATION" length="7"/>
         </property>
-        <property name="qtyRequired" type="java.lang.Long">
+        <property name="qtyRequired" type="big_decimal">
             <column name="QTY_REQUIRED" precision="14" scale="4"/>
         </property>
-        <property name="qtyIssued" type="java.lang.Long">
+        <property name="qtyIssued" type="big_decimal">
             <column name="QTY_ISSUED" precision="14" scale="4"/>
         </property>
         <property name="batchLotCode" type="string">

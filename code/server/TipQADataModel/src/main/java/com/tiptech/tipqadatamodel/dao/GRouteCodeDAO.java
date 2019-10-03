@@ -1,4 +1,4 @@
-// LINT_TAG 8B4FA4EEE385861AEA2A6278214A4E67DD5F5CFD598BC1C7F265902EEA1AD702
+// LINT_TAG 990D63557BCDF26843BE901EE205410167492B3B1859A069090ED4753086444F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,11 +158,11 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.ROUTE_REV = :routeRev ");
         }
 
-        if(req.getPlanNumber() != null){
+        if( req.getParentPlanNumber() != -1 ) {
+            sql.append(" AND rc.PLAN_NUMBER = 0 ");
+        } else {
             sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
-        } else if( req.getParentPlanNumber() != -1 ){
-            sql.append(" AND rc.PLAN_NUMBER is null ");
-        }
+        } 
 
         if(req.getPlanRevision() != null){
             sql.append(" AND rc.PLAN_REVISION = :planRevision ");
@@ -732,9 +732,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND ( ");
-        sql.append(" (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NULL AND G_OPERATION.PLAN_NUMBER IS NULL ) ");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+        sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
+        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sql.append("    WHERE OP2.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE ");
         sql.append("      AND OP2.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER ");

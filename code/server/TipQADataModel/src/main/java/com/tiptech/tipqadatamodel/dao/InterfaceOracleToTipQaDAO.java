@@ -1,4 +1,4 @@
-// LINT_TAG A631154776A3A93C4B7153A794A8C73364118732EDBDA43160A48850452C60FB
+// LINT_TAG 94CE7DD955AE9B2619B8B4CFE6CFB3EE9DB502CE51A9A1B83E49CBBBCA70CBD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,6 +1018,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             
                             // set the header id
                             stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
+
+                            if (null != stgWorkOrderOperationSteps.getAltOperation()) {
+                                stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+                            }
                              
                             response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
                             
@@ -1918,11 +1922,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setComponentDesc((String) queryResult[7]);
                     stgWoPickList.setComponentRev((String) queryResult[8]);
                     stgWoPickList.setOperation((queryResult[9]!=null)? queryResult[9].toString() : null);
-                    stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
-                    stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
+                    stgWoPickList.setQtyRequired((BigDecimal) queryResult[10]);
+                    stgWoPickList.setQtyIssued((BigDecimal) queryResult[11]);
                     stgWoPickList.setBatchLotCode((String) queryResult[14]);
                     stgWoPickList.setSerialNumber((String) queryResult[15]);
                     stgWoPickList.setLlComponentBomConfigId((queryResult[16]!=null)? queryResult[16].toString() : null);
+                    stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
 
                     Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
 

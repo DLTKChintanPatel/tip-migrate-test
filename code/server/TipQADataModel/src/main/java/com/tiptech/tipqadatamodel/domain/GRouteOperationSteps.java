@@ -1,4 +1,4 @@
-// LINT_TAG 1AF43E911C7D74F975AEEF50F199D1FB87E21D00D93ABAF21792A348177D6E8D
+// LINT_TAG 7476A426FE5A663B6B50C070EBAFF9E716773398D596265F6479CAA3C79EDD9D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -285,19 +285,19 @@ public class GRouteOperationSteps  extends DomainBase {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     @Override

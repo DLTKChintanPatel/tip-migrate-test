@@ -1,4 +1,4 @@
-// LINT_TAG AD0E8ABBE2E641020BDF4CA4E3C3953C950CFCE576756DC2EC832BF7D162D57B
+// LINT_TAG AB4EE200838BF7EA77A7E8D331AC3CB993274A03BFBAF82EE70A429CBCE8DCC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,9 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private PoLineItemDAO poLineItemDAO;
+
+    @Autowired
+    private AutoSamplingDAO autoSamplingDAO;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -816,5 +819,10 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("snTransHistPk", snTransHistPk);
         query.executeUpdate();
+    }
+    
+    public Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
+        autoSamplingDAO.processAutoSampling(agentInfo, logId, logs);
+        return true;
     }
 }

@@ -374,6 +374,12 @@ public class UserDAO extends BaseDAO {
     }
     
     public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId, Long planNumber, Long planRevision) throws SQLException {
+        if (planNumber == null) {
+            planNumber = 0L;
+        }
+        if (planRevision == null) {
+            planRevision = 0L;
+        }
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_OPERATION_TO_SKILL.SKILL_LEVEL,\n" +
                         "  G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
@@ -391,27 +397,18 @@ public class UserDAO extends BaseDAO {
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT\n" +
             "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT = :businessUnit \n" +
             "AND G_OPERATION_TO_SKILL.OPERATION_CODE  = :operationCode ");
-        if(planNumber == null) {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER IS NULL ");
-        } else {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
-        }
-        if(planRevision == null) {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION IS NULL ");
-        } else {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
-        }
+        
+        sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
+        sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("operationCode", operationCode);
         query.setParameter("loginId", loginId);
-        if(planNumber != null) {
-            query.setParameter("planNumber", planNumber);
-        }
-        if(planRevision != null) {
-            query.setParameter("planRevision", planRevision);
-        }
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        
         List<Object[]> queryResult = query.list(); 
         Date today =  dateUtils.getCurrentDBDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();

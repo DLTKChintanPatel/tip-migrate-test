@@ -5,13 +5,13 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 
 public class DeleteGPlanApprTypeApprGrpRequestDTO extends BaseRequestDTO{
-    private GPlanApprTypeApprGrp planApprTypeApprGrp;
+    private GPlanApprTypeApprGrp gplanApprTypeApprGrp;
 
-    public GPlanApprTypeApprGrp getPlanApprTypeApprGrp() {
-        return planApprTypeApprGrp;
+    public GPlanApprTypeApprGrp getGplanApprTypeApprGrp() {
+        return gplanApprTypeApprGrp;
     }
 
-    public void setPlanApprTypeApprGrp(GPlanApprTypeApprGrp planApprTypeApprGrp) {
-        this.planApprTypeApprGrp = planApprTypeApprGrp;
+    public void setGplanApprTypeApprGrp(GPlanApprTypeApprGrp gplanApprTypeApprGrp) {
+        this.gplanApprTypeApprGrp = gplanApprTypeApprGrp;
     }
 }

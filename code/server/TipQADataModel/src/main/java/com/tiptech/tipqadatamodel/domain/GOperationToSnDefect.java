@@ -1,4 +1,4 @@
-// LINT_TAG 57309CB7E3D06C16F6AE28E3D50FACDCE664E310C1B8599FC888BF9F2A05385C
+// LINT_TAG 583AAABF9DAEDB243631B693523BD2B01849E91DB201B2EDFA180A7E65219ECE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -57,19 +57,19 @@ public class GOperationToSnDefect  extends DomainBase {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
 

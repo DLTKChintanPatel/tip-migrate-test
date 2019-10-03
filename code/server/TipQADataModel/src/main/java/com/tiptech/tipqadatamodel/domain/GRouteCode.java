@@ -1,4 +1,4 @@
-// LINT_TAG 6435F6380266995DFBD45C359BF0541B2402D1E2F34877FB278886D17F365889
+// LINT_TAG 90B262C6C81B8FDE73D3CCEFAE9B75627DC5C99D05DDA89D508D02183F71EF64
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -47,8 +47,8 @@ public class GRouteCode  extends DomainBase {
      private long routeNumber;
      private long routingSequenceId;
      private String alternate;
-     private Long planNumber;
-     private Long planRevision;
+     private long planNumber;
+     private long planRevision;
      private String planApprovalStatus;
      private Long approvalMtsn;
      private Long attachGrpAppr;
@@ -134,8 +134,8 @@ public class GRouteCode  extends DomainBase {
         if(queryResult[23] != null){
             this.GRouteCodePk = ((BigDecimal)queryResult[23]).longValue();
         }
-        this.planNumber = queryResult[24] == null ? null : ((Number) queryResult[24]).longValue();
-        this.planRevision = queryResult[25] == null ? null : ((Number) queryResult[25]).longValue();
+        this.planNumber = queryResult[24] == null ? 0: ((Number) queryResult[24]).longValue();
+        this.planRevision = queryResult[25] == null ?  0: ((Number) queryResult[25]).longValue();
         this.planApprovalStatus = (String)queryResult[26];
         this.approvalMtsn = queryResult[27] == null ? null : ((Number) queryResult[27]).longValue();
         this.attachGrpAppr = queryResult[28] == null ? null : ((Number) queryResult[28]).longValue();
@@ -310,19 +310,19 @@ public class GRouteCode  extends DomainBase {
         this.alternate = alternate;
     }
 
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
+    public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
+    public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
 

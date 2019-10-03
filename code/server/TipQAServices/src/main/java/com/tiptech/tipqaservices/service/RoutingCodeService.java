@@ -1,4 +1,4 @@
-// LINT_TAG E573705E143FFFE098A49CB64C8BABDF576A6026014E3F540278991AF7AF22A7
+// LINT_TAG 7141AE5E669E7E400E76EE7CBB72139FB93715821AB3CFA1C901719DBA19A188
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class RoutingCodeService {
             }
 
             if(StringHelper.isNullorEmpty(response.getMessage())){
-                if(routeNew.getPlanNumber() != null) {
+                if(routeNew.getPlanNumber() != 0) {
                     GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList, null);
                     SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                     plan.setAlternate(routeNew.getAlternate());
@@ -180,7 +180,7 @@ public class RoutingCodeService {
            businessUnitList.add(req.getRouteCode().getBusinessUnit());
             GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A", req.getRouteCode().getRouteNumber());
            
-            if (routeOld.getPlanNumber() != null) {
+            if (routeOld.getPlanNumber() != 0) {
                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
                SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
                plan.setAlternate(routeOld.getAlternate());
@@ -241,13 +241,13 @@ public class RoutingCodeService {
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
 
-       if(req.getPlanNumber() != null && req.getPlanRevision() != null) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == null)) ||
-                   (item.getPlanNumber().equals(req.getPlanNumber()) &&
-                           item.getPlanRevision().equals(req.getPlanRevision()))).collect(Collectors.toList());
+       if(req.getPlanNumber() > 0 && req.getPlanRevision() > 0) {
+           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+                   (req.getPlanNumber().equals(item.getPlanNumber()) &&
+                           req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
 
        }else {
-           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == null)).collect(Collectors.toList());
+           operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
        }
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());

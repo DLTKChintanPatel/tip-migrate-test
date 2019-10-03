@@ -1,4 +1,4 @@
-// LINT_TAG 919BDF0A3A3EB85FB93279C775D082F593ED5CDAC4326DAF97884887C40CCF02
+// LINT_TAG 943D1E0E7BE4825D39D47005359866C7BD64D23C059853002FE39A05C669041A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1518,4 +1518,19 @@ public class GtMasterDAO extends BaseDAO {
         long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
         return response;
      }
+     
+    public long getGtMasterAssociatedWithToolFamily(String toolFamily) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( " SELECT COUNT(*) AS CNT  ");
+        sql.append( " FROM GT_MASTER ");
+        sql.append( " WHERE TOOL_FAMILY = :toolFamily ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolFamily", toolFamily);
+        
+        Object queryResponse = query.getSingleResult();
+        long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+    }
 }
