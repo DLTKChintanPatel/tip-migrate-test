@@ -1,4 +1,4 @@
-// LINT_TAG 66F9C6C34B0C69D39367BCF77CB75BDCBF9CFC56C6708E4948E1638810B441F7
+// LINT_TAG 9B177CDB0238079CD89AD785D63C95D2592239DA00161C469C2FDE6E0C507CC6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -215,11 +215,10 @@ class GaApprovalsController extends ComponentController {
                 "specInstSn":            this.specInstSn,
                 "planItem":              this.planItem,
                 "planNumber":            this.planNumber,
-                "planRivision":          this.planRevision,
+                "planRevision":          this.planRevision,
                 "businessUnit":          this.businessUnit,
                 "itemValue":             this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
-                "planRevision":          this.planRevision,
             };
             this.dateCompleted = null;
             this.whoCompleted = null;
@@ -404,7 +403,8 @@ class GaApprovalsController extends ComponentController {
             "planRevision":       this.planRevision,
             "planApprovalStatus": status,
             "businessUnit":       this.businessUnit,
-            "approvalList":       [ this.selectedRowData ]
+            "approvalList":       [ this.selectedRowData ],
+            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params)
             .then(data => {
@@ -591,7 +591,6 @@ class GaApprovalsController extends ComponentController {
         };
         return editorConfig;
     }
-
 }
 
 export default GaApprovalsController;

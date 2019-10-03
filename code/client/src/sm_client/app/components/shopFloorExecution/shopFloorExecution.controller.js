@@ -1,4 +1,4 @@
-// LINT_TAG D06DA92DB34C80D2F669626B71FDB49C64C43F23574133C80453FA352EF1EE50
+// LINT_TAG 55C34D82C17D139E9412E901B72BE6D2CBF5243264BEA4390F7435204D5B1F66
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5718,6 +5718,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.currentLowerRecord = row;
             }
         };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData && e.selectedRowsData.length == 0) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+            let row = this.getSelectedRow();
+            this.currentLowerRecord = row;
+        };
         gridConfig.onEditingStart = (e) => {
             if (e.data.isConfigComplete === 'T') {
                 e.cancel = true;
@@ -7035,11 +7043,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
         var eventGridRows = JSON.parse(eventAttribute);
-        for (var i = 0; i < list.length; i++) {
-            var item = list[i];
-            item.minDuration = eventGridRows[i + 1].minDuration || null;
-            item.maxDuration = eventGridRows[i + 1].maxDuration || null;
-            item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+        if (eventGridRows.length > 1) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                item.minDuration = eventGridRows[i + 1].minDuration || null;
+                item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+                item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+            }
         }
     }
 
@@ -7137,16 +7147,18 @@ class ShopFloorExecutionController extends ComponentController {
         this.timeLapseCommencementGridData = [ dateTimeRow ];
         this.timeLapseWarningData = {};
         this.timeLapseWarningData.currentTime = this.frmtDateToDate(warningData.currentDate);
-        this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
-        var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
-        var maxDurationRow = firstData.gridRows.find(x=> x.maxDuration);
-        var warnMinuteRow = firstData.gridRows.find(x=> x.warnMinutes);
-        this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
-        this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
-        firstData.gridRows.forEach(row => {
-            row.elapsedTime = elapsedTime;
-        });
-        this.timeLapseCompletionGridData = firstData.gridRows;
+        if (firstData.gridRows && firstData.gridRows.length > 0) {
+            this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
+            var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+            var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
+            var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
+            this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+            this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+            firstData.gridRows.forEach(row => {
+                row.elapsedTime = elapsedTime;
+            });
+            this.timeLapseCompletionGridData = firstData.gridRows;
+        }
         angular.element('#timeLapseWarningModal').modal('show');
 
         function getDateAfterDuration(duration) {
@@ -7616,7 +7628,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     dataCollectionClicked(event) {
         if (this.selectedTab == '') {
-            this.loadPromptInventoryGridData(true);
+            var element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
+            var showMaterialExpirationPrompt = element && element.requireInventoryItems == 'T' ? true : false;
+            this.loadPromptInventoryGridData(showMaterialExpirationPrompt);
         }
     }
 
@@ -7835,8 +7849,8 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "transactionTypeId":       this.currentLowerLevelTransactionType.id,
+            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
             "transactionMaterialList": transactionMaterialList

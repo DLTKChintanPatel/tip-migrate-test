@@ -1,4 +1,4 @@
-// LINT_TAG C00768E13E6301E7D1FCC306306C2E78CDA6513A3D955CB5F6067BE018E911BE
+// LINT_TAG D30F6C0D26712D7543B1AA1B3EE36264B242F1CC56336D21A8133B2E028DEADE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -452,6 +452,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } else {
                     this.operationCodeAuditTrailListGridData = [];
                 }
+
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             }
         } );
     }
@@ -578,6 +582,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.isNew = false;
                             this.updateIsApprovalStatus();
                             let formParams = {
+                                "isFromMfgPlan":   this.isFromMfgPlan,
                                 "operationRecord": this.operationRecord
                             };
                             openOperationUpdateForm(this, formParams);

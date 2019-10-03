@@ -475,6 +475,9 @@ class CaListController extends CorrectiveActionController {
         }
         dataGrid.selectRows( this.domain.selectedListRow, preserve );
         this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
+        let caData = this.domain.getCaData();
+        let caRecordRec = caData ? caData.caResults : {};
+        super.setHeaderInfo(caRecordRec, this.parentScope);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {

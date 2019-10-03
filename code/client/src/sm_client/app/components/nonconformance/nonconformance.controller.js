@@ -1,4 +1,4 @@
-// LINT_TAG FB2B65BBBE4A25BF7F28E8A7F3B754B522B7C412F356D6933565967C2D744718
+// LINT_TAG D9CCE565C645AAFB792D6467125D30047DD85CCECE91A01D5F7953957F3F1399
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1345,6 +1345,9 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreateInit = false;
         this.domain.isNcUpdating = false;
         this.domain.ncTypeModified = false;
+        if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+            this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+        }
         if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.refreshData = true;

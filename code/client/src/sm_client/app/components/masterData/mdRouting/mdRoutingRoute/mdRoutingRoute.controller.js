@@ -1,12 +1,12 @@
-// LINT_TAG E27FA488F76B92FEFE51E8A016ADDAFD1FAF29E9417DD650D8122DE8C8C01C8F
+// LINT_TAG 6FC9983AA248C96E0D655F304C064849BAEBCCA1CE0B4F9375AB0079449ECE67
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
 import { openMassUpdateWorkOrder } from '../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class mdRoutingRouteController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;

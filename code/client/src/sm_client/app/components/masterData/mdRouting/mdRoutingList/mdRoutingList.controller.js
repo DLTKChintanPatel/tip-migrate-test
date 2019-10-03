@@ -1,4 +1,4 @@
-// LINT_TAG BEF8595CB1111ACE0523DEDD16B07A8062160251D9A2A3A688552C24B1B720B5
+// LINT_TAG FAC3BCD3D866E8ADA7B97B7CC194D96E42DB8E1314EBF20A0383E883E3F5F693
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
         $scope.name = "mdRoutingList";

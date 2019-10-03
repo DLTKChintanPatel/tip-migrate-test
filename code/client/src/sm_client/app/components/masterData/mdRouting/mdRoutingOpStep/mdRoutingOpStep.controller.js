@@ -1,16 +1,20 @@
-// LINT_TAG B3A632022D66C229FBBC44B240259EE5CDEC5169170BC851911E9838D6B45244
+// LINT_TAG DCDA97C837F7031712F26665D147D3B4B542084177ADE55FF772FC77383661
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openMassUpdateWorkOrder } from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
-        this.Scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
+        this.$timeout = $timeout;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -18,6 +22,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         this.operationCodes = [];
         this.getOperationCodes();
+        this.findFormLoaded = {};
 
         this.opStepListGridData = [];
         this.gridListContainer = 'routingOpStepGridListContainer';
@@ -389,15 +394,9 @@ class mdRoutingOpStepController extends mdRoutingController {
                     };
                 }
                 if ( col.dataField === 'operationCode' ) {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
-                                "store": self.operationCodes
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'operationCode',
-                        "displayExpr": 'operationCode'
+                    col.cellTemplate = (container, options) => {
+                        container.append(`${options.data.operationCode}`);
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
                     };
                 }
             });
@@ -739,6 +738,28 @@ class mdRoutingOpStepController extends mdRoutingController {
 
     openMassUpdate() {
         openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
+    }
+
+    openOperationFindForm(index) {
+        if (this.domain.active) {
+            let datagrid = getGridInstance(this.gridListContainer);
+            this.gridKey = datagrid.getKeyByRowIndex(index);
+            this.findFormLoaded.operationFindForm = true;
+            this.$timeout(() => {
+                let params = {
+                    // nullPlanNumber: true
+                };
+                openOperationFindForm(this, params, false);
+            }, 0);
+        }
+    }
+
+    selectOperationFind (rows) {
+        this.findFormLoaded.operationFindForm = false;
+        if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
+            this.gridKey.operationCode = rows[0].operationCode;
+            this.opRecordedEdited = true;
+        }
     }
 }
 

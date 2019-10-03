@@ -142,9 +142,10 @@ class GTTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = data.data.gtType;
                     this.domain.saveDataDisable = true;
                     this.domain.createNewDisable = false;
+                    this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
                 }
             }
-            this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
+            // this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
         });
     }
 
@@ -152,6 +153,7 @@ class GTTypeController extends ComponentController {
         this.domain.resetGTType();
         this.isGTTypeModuleViewOnly();
         this.dmscope.$broadcast('CANCEL_DATA');
+        this.dmscope.$broadcast('CANCEL_DATA_CHILD');
     }
 
     createNewGTType() {

@@ -753,6 +753,9 @@ class NcListController extends NonconformanceController {
             dataGrid.selectRows(this.domain.getSelectedListRow(), false);
             this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
         }
+        let ncData = this.domain.getNcData();
+        let ncRec = ncData ? ncData.ncRecord : {};
+        super.setHeaderInfo(ncRec, this.parentScope);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

@@ -47,7 +47,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
 
-            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
@@ -74,6 +78,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
@@ -113,6 +122,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
@@ -120,6 +130,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             },
             "receive": () => {
                 this.receiving = true;
@@ -135,6 +146,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsSubTierSupplierView = {
@@ -144,6 +156,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.subTierSupplierView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsCauseDescriptionView = {
@@ -153,6 +166,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.causeDescriptionView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsCorrectiveActionDescView = {
@@ -162,6 +176,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.correctiveActionDescView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsPreventiveActionDescView = {
@@ -171,6 +186,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.preventiveActionDescView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsRootCauseView = {
@@ -180,6 +196,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.rootCauseView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsHumanFactorView = {
@@ -189,6 +206,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.humanFactorView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsPermanentView = {
@@ -198,6 +216,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.permanentView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
 
@@ -788,6 +807,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
             super.lockCa( this.caRecord.casn );
+            super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
 
@@ -1600,6 +1620,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             self.updateCustomElementsValidations(self);
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
+            self.caTypeDomain.recordEdited = true;
+            self.caTypeDomain.saveDataDisable = false;
         }
     }
 
@@ -1617,39 +1639,41 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveCaType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-                let generalView = this.getViewWithoutDataSources(this.generalView);
-                let subTierSupplierView = this.getViewWithoutDataSources(this.subTierSupplierView);
-                let causeDescriptionView = this.getViewWithoutDataSources(this.causeDescriptionView);
-                let correctiveActionDescView = this.getViewWithoutDataSources(this.correctiveActionDescView);
-                let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
-                let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
-                let humanFactorView = this.getViewWithoutDataSources(this.humanFactorView);
-                let permanentView = this.getViewWithoutDataSources(this.permanentView);
+        // this.saveCaType().then(success => {
+        //     if (success) {
+        this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+        this.caType = this.domain.getCaType();
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let subTierSupplierView = this.getViewWithoutDataSources(this.subTierSupplierView);
+        let causeDescriptionView = this.getViewWithoutDataSources(this.causeDescriptionView);
+        let correctiveActionDescView = this.getViewWithoutDataSources(this.correctiveActionDescView);
+        let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
+        let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
+        let humanFactorView = this.getViewWithoutDataSources(this.humanFactorView);
+        let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
-                let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "permanentView": permanentView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "permanentView": permanentView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.caType.type,
-                    "typeRev":      this.caType.typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                        angular.element('#warningMessCaCause').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.caType.type,
+            "typeRev":      this.caType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMessCaCause').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     /** Convert all string date into javascript object to display in UI*/
