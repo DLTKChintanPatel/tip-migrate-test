@@ -290,18 +290,20 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "caption":         this.vari[0].PIECE
             }
         ];
-        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
-            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
-                let column = {
-                    "alignment":          'center',
-                    "dataField":          customDataCaptureView[i].elementId,
-                    "caption":            customDataCaptureView[i].label,
-                    "dataType":           'boolean',
-                    "headerCellTemplate": (columnHeader, headerInfo) => {
-                        columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
-                    }
-                };
-                columns.push(column);
+        if (customDataCaptureView) {
+            for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+                if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                    let column = {
+                        "alignment":          'center',
+                        "dataField":          customDataCaptureView[i].elementId,
+                        "caption":            customDataCaptureView[i].label,
+                        "dataType":           'boolean',
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
+                        }
+                    };
+                    columns.push(column);
+                }
             }
         }
         this.viewPieceGrid = columns.length > 1 ? true : false;
