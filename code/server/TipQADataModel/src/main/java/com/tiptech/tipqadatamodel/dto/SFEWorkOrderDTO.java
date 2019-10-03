@@ -93,11 +93,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
-    @Getter
-    @Setter
     private Long planNumber;
-    @Getter
-    @Setter
     private Long planRevision;
     private long attachmentGrp;
     
@@ -666,4 +662,19 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planningGroup = planningGroup;
     }
     
+    public Long getPlanNumber() {
+        return (planNumber != null ? planNumber : 0L);
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public Long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 340A42DDC5858F703B319AEA0D57B15C0850D54965BD4A4DD3B0C66F57335FDF
+// LINT_TAG 1A79A1059F56E2C6B0BE17497811A29D9B0DC592F68CED19207F5BD9C03079C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,6 +133,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                AND (G_ROUTE_CODE.ROUTE_REV = G_ROUTE_OPERATION_STEPS.ROUTE_REV)\n" +
                     "                AND (G_ROUTE_CODE.BUSINESS_UNIT =\n" +
                     "                         G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT)\n" +
+                    "                AND (G_ROUTE_CODE.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER)\n" +
+                    "                AND (G_ROUTE_CODE.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION)\n" +
                     "   WHERE G_ROUTE_OPERATION_STEPS.OPERATION_CODE = :operationCode \n" +
                     "         AND (G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND G_ROUTE_CODE.R_STATUS = 'A'\n" +

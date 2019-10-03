@@ -1,4 +1,4 @@
-// LINT_TAG F430CC3685E3154DA0402F53D8F901B0FB9A47C845E65C00CEC18C990BB051D6
+// LINT_TAG DE66D19B9A3DA9420045DA95F02B7C55C9C291B0CB52E506BD763B73DBE1AD65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,6 +1018,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             
                             // set the header id
                             stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
+
+                            if (null != stgWorkOrderOperationSteps.getAltOperation()) {
+                                stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+                            }
                              
                             response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
                             
@@ -1918,8 +1922,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setComponentDesc((String) queryResult[7]);
                     stgWoPickList.setComponentRev((String) queryResult[8]);
                     stgWoPickList.setOperation((queryResult[9]!=null)? queryResult[9].toString() : null);
-                    stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
-                    stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
+                    stgWoPickList.setQtyRequired((BigDecimal) queryResult[10]);
+                    stgWoPickList.setQtyIssued((BigDecimal) queryResult[11]);
                     stgWoPickList.setBatchLotCode((String) queryResult[14]);
                     stgWoPickList.setSerialNumber((String) queryResult[15]);
                     stgWoPickList.setLlComponentBomConfigId((queryResult[16]!=null)? queryResult[16].toString() : null);
@@ -3864,7 +3868,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         Date lastRan = null;
         SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
-        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
+        String startDateString = agentInfo.getInterfaceOptions().oracleToQAOptions.startDate;
+        Date startDate = null;
+        if (!("".equals(startDateString))) {
+            startDate = dateFormatter.parse(startDateString);
+        }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate)){
@@ -3954,8 +3962,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                             OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder) throws Exception {
         Boolean response = false;
         Date lastRan = null;
-        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");  
-        Date startDate = dateFormatter.parse(agentInfo.getInterfaceOptions().oracleToQAOptions.startDate);
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+        String startDateString = agentInfo.getInterfaceOptions().oracleToQAOptions.startDate;
+        Date startDate = null;
+        if (!("".equals(startDateString))) {
+            startDate = dateFormatter.parse(startDateString);
+        }
         String tableName = null;
         String viewName = null;
         int salesOrderIndex = 0;

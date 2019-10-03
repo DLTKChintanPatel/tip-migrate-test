@@ -1,4 +1,4 @@
-// LINT_TAG B37E94A79FF82738F66FB57DC1459D74D20A40BE9FF5C044B9DDCB45A2E33487
+// LINT_TAG 990D63557BCDF26843BE901EE205410167492B3B1859A069090ED4753086444F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,11 +158,11 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.ROUTE_REV = :routeRev ");
         }
 
-        if(req.getPlanNumber() != null){
+        if( req.getParentPlanNumber() != -1 ) {
+            sql.append(" AND rc.PLAN_NUMBER = 0 ");
+        } else {
             sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
-        } else if( req.getParentPlanNumber() != -1 ){
-            sql.append(" AND rc.PLAN_NUMBER is null ");
-        }
+        } 
 
         if(req.getPlanRevision() != null){
             sql.append(" AND rc.PLAN_REVISION = :planRevision ");
@@ -679,6 +679,21 @@ public class GRouteCodeDAO extends BaseDAO{
         return routeCodeObj;
     }
     
+    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("RStatus", "I"));
+        cr.addOrder(Order.desc("routeRev"));
+        cr.setMaxResults(1);
+
+        GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
+        return routeCodeObj;
+    }
+    
     public List<GWorkOrderOperationSteps> getOpCodesFromWo(String workOrder, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
@@ -717,9 +732,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND ( ");
-        sql.append(" (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NULL AND G_OPERATION.PLAN_NUMBER IS NULL ) ");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
-        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER IS NOT NULL AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
+        sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
+        sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sql.append("    WHERE OP2.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE ");
         sql.append("      AND OP2.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER ");
@@ -743,20 +757,6 @@ public class GRouteCodeDAO extends BaseDAO{
         return response;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
     
     public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();

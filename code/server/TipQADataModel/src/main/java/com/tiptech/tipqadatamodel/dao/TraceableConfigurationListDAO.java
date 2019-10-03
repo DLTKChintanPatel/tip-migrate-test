@@ -1,10 +1,12 @@
-// LINT_TAG D05FA210EFD3DD9BC1CFC022DA967EA3E5288370A59614FB87780D5CA3129A3B
+// LINT_TAG 48C8F4E959CFBE451968BD029689D767C9C64E054E03BBA9A5BE1A48427CE2F8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
@@ -601,6 +603,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     //Create SnLowerLevel if BOMLover exist
                     if(bomLowerList.size() > 0) {
                         SnLowerLevel snLowerLevel = null;
+                        SnBomLowerExt snBomLowerExt = null;
+                        List<GItemMasterExt> itemMasterExtList = null;
+                        GItemMasterExt itemMasterExt = null;
                         for(SnBomLower bomLower : bomLowerList) {
                             snLowerLevel = new SnLowerLevel();
                             BeanUtils.copyProperties(snLowerLevel, bomLower);
@@ -615,7 +620,18 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setQaConfirmed("F");
                             snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
-                            snLowerLevelExt.setTraceByInventoryItemNumber(bomLower.getSnBomLowerExt().getTraceByInventoryItemNumber());
+                            snBomLowerExt = bomLower.getSnBomLowerExt();
+                            if(snBomLowerExt != null) {
+                                snLowerLevelExt.setTraceByInventoryItemNumber(snBomLowerExt.getTraceByInventoryItemNumber()!= null ? snBomLowerExt.getTraceByInventoryItemNumber() : "F");
+                            } else {
+                                itemMasterExtList = itemDAO.getItemMasterExtList(snLowerLevel.getLlPartNumber(), buList);
+                                if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
+                                itemMasterExt = itemMasterExtList.get(0); //Expectation is you should get only 1 here.
+                                snLowerLevelExt.setTraceByInventoryItemNumber(itemMasterExt.getTraceByInventoryItemNumber() != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
+                                } else {
+                                    snLowerLevelExt.setTraceByInventoryItemNumber("F");
+                                }
+                            }
                             snLowerLevel.setSnLowerLevelExt(snLowerLevelExt);
                             snLowerLevelExt.setSnLowerLevel(snLowerLevel);
                             itemDAO.saveSnLowerLevel(snLowerLevel);

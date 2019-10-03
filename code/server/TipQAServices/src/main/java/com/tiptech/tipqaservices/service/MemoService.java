@@ -242,7 +242,7 @@ public class MemoService {
         return response;
     }
     public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException {
-        return this.saveMemoHtml(moduleType, businessUnit, htmlStringMemo, instMtsn, true);
+        return this.saveMemoHtml(moduleType, businessUnit, htmlStringMemo, instMtsn, false); ///DDD : After talking to NJP, backward compability removed
     }
     
     public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn, boolean isConvertToRTF) throws InvalidParameterException, IOException{
