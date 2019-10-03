@@ -1,4 +1,4 @@
-// LINT_TAG 4C9F8FD677E932B2735440A0992B111E11C24738D0A501A4F7F61D5F97CA2BAA
+// LINT_TAG B12DC31904E7A59BE1B08D93E657B9FA02F3CF2743BFE0E1786B07E6EC6D0A34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2105,11 +2105,13 @@ public class CustomDataCaptureService {
         String jsonString = clob.getSubString(1, (int) clob.length());
         ObjectMapper mapper = new ObjectMapper();
         List<TimeLapseEventAttributesDTO> rows = mapper.readValue(jsonString, mapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
-        TimeLapseEventAttributesDTO timeLapseDataRow = rows.get(1);
-        timeLapseDataRow.setElementsPk(element.getGUiElementsPk());
-        timeLapseDataRow.setElementId(element.getElementId());
-        String attributes = mapper.writeValueAsString(rows);
-        customElementDao.saveOrUpdateGUiElement(element, attributes);
+        if (rows.size() > 1) {
+            TimeLapseEventAttributesDTO timeLapseDataRow = rows.get(1);
+            timeLapseDataRow.setElementsPk(element.getGUiElementsPk());
+            timeLapseDataRow.setElementId(element.getElementId());
+            String attributes = mapper.writeValueAsString(rows);
+            customElementDao.saveOrUpdateGUiElement(element, attributes);
+        }
     }
     
 }

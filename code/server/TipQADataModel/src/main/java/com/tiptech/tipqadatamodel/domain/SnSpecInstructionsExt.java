@@ -1,4 +1,4 @@
-// LINT_TAG 6D622EEB67DC367EE4B7C80C3002618A3BE521B0EF328761B96824362AC5D716
+// LINT_TAG 791BDFA44B3F55A2AD6BCAC388D7F2258E3BC9627FF54DE796E7322CC94356F4
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -38,19 +38,19 @@ public class SnSpecInstructionsExt extends DomainBase {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public String getPlanApprovalStatus() {
