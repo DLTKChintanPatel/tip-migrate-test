@@ -1,4 +1,4 @@
-// LINT_TAG 9800115FE08A685E3D3A8C526CBEA8B9C20A51EC59C990A0FFBD18DC004E27D
+// LINT_TAG 6F9C5D8A93D5306A1E7A05487371FB3700349B3D1547ADC8287F72299C9C621F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,6 +409,17 @@ public class StgWoPickListDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llsn", llsn));
         return (SnLowerLevel) cr.uniqueResult();
+    }
+
+    public void updateRStatus(String workOrder, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE G_WORK_ORDERS_PICK_LIST SET R_STATUS='A' ");
+        sql.append(" WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :bu and R_STATUS = 'P'");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("bu", businessUnit);
+        query.executeUpdate();
     }
 
 
