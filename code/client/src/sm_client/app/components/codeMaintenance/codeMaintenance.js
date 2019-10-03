@@ -1,4 +1,4 @@
-// LINT_TAG DD5CE49CC9802DA5923E48E67896800F1D0F183850321833446B89E39FD0723D
+// LINT_TAG BA4373E3BCC3B71D2A3F1895B543B8503FD6D0E22AC25269AFF3BDB0F723271C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -86,6 +86,7 @@ import repairOrder from './repairOrder/repairOrder';
 import productGroup from './productGroup/productGroup';
 import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
+import assetFamily from './assetFamily/assetFamily';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -163,7 +164,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     dmTaskCode.name,
     productGroup.name,
     productSubgroup.name,
-    popupCodeSetup.name
+    popupCodeSetup.name,
+    assetFamily.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

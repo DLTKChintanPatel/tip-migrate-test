@@ -1,4 +1,4 @@
-// LINT_TAG 1CA2636D17A757AE3239788E342603CCD834AF299736304802E8338CD173DE6D
+// LINT_TAG 89810B42767E3F0DD1F9BF6B3014DD6F979C6399B896D213A6598CCDC5AB62AF
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -548,7 +548,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canAddToPlan() {
-        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.routingData.gRouteCode.planNumber == null && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.routingData.gRouteCode.planNumber == 0 && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     addToPlanClick() {
@@ -677,7 +677,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     goToMfgSpecificCriteria() {
         this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
-}
+    }
 }
 
 export default MdManufacturingPlanRoutingController;

@@ -1,4 +1,4 @@
-// LINT_TAG AC5C4FE6DFC44712E2F111FEC2F89826BCAEBFE7D01C68D84000F94F5EEE8C4E
+// LINT_TAG C3F18DB01060AFF59281E833A9342B5B34BC57938C19E39826B53C5EE5305092
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4416,19 +4416,9 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        let key = JSON.stringify(params);
-        if (this.customElementIdCache[key]) {
-            return new Promise((resolve, reject) => {
-                resolve(angular.copy(this.customElementIdCache[key]));
-            });
-        } else {
-            return this.doPut('dataCapture/getAllElements', params).then(result => {
-                if (!result.data.message) {
-                    this.customElementIdCache[key] = angular.copy(result);
-                }
-                return result;
-            });
-        }
+        return this.doPut('dataCapture/getAllElements', params).then(result => {
+            return result;
+        });
     }
 
     updateRecordsToElementsRelation(params) {
@@ -6331,9 +6321,19 @@ class DataService {
     updateGtEscalationVoidDocument(params) {
         return this.doPut("gt/saveOrUpdateGtPreventMaintenance", params);
     }
+
     getAssetFamilyList(params) {
         return this.doPut('cm/getToolFamilyList', params);
     }
+
+    deleteOrReactivateAssetFamilyRecord(params) {
+        return this.doPut('cm/deleteGtToolFamily', params);
+    }
+
+    saveOrUpdateAssetFamily(params) {
+        return this.doPut('cm/updateSaveToolFamily', params);
+    }
+
     getToolFamilyList(params) {
         return this.doPut('gt/getToolFamilyList', params);
     }

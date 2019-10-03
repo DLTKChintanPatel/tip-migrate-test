@@ -1,4 +1,4 @@
-// LINT_TAG 52E2DFE6D89ECBBD9B4A3C8AB0EF44D74F889975DB0AA2A41F6D67F38D7D94E6
+// LINT_TAG 614F39A09AEE6FB1851DC4B7D11176F0F8A330416AF7BC1100231E3B0FE6E04A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1695,6 +1695,7 @@ class NcIdentificationController extends NonconformanceController {
                             }
                         });
                     }
+                    super.setHeaderInfo( this.ncRecord, this.parentScope );
                 }
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
@@ -1977,6 +1978,8 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        self.ncType.ncReleaseValidate = self.lookUpUIElementById.releaseNum.validationType;
+        self.ncType.lockNcReleaseNum = self.lookUpUIElementById.releaseNum.isLocked ? "T" : "F";
 
         self.nctypesetupdomain.saveDataDisable = false;
     }

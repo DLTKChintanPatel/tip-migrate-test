@@ -807,6 +807,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
             super.lockCa( this.caRecord.casn );
+            super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
 

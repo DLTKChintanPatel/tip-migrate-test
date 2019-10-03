@@ -1,4 +1,4 @@
-// LINT_TAG 276FB8DBE1AAD5F920775ADF4F6693D528429A5F62E4763CB7420C8A079E792B
+// LINT_TAG 43050546A596FDD54F5F9A646A671A24D5718CC6E579A6C768448C3EB70AB9A8
 'use strict';
 
 class dataSegmentDetailService {
@@ -170,6 +170,7 @@ class dataSegmentDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'elementType',
+                "cssClass":           'readonly',
                 "allowEditing":       false,
                 "caption":            lang.SEGMENT_TYPE,
                 "calculateCellValue": function (data) {
