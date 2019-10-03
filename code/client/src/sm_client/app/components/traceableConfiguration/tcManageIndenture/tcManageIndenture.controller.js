@@ -1,4 +1,4 @@
-// LINT_TAG A8419F90D028BF9D46180411A1AB6A418385F8F449D952AF22DE36A7CA0AEA20
+// LINT_TAG 7D0DCDAB45C8412949122D845FF1F31AF192113CC82BDB862D34B271D5E4DD8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -199,6 +199,44 @@ class TcManageIndentureController extends TraceableConfigurationController {
     openPage() {
         this.pageWidth = "col-md-8";
         this.chartWidth = "col-md-4";
+    }
+
+    printTraceableConfigReport() {
+        let params = {
+            "traceableIndenturedTreeView": this.tcIndenturedGridList,
+            "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
+            "selectedIndenturedRecord":    this.traceableconfigurationdomain.manageIndenturedSelectedRow,
+            "businessUnit":                this.userData.businessUnit
+        };
+        this.dataService.traceableConfigurationPrintFunction(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                // fileName = "traceableConfigReports/"+fileName;
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+            });
+        // this.dataService.generateCSVForTraceableConfigReport(params).then(result => {
+        //     var contentDispositionHeader = result.headers('Content-Disposition');
+        //     var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+        //     var file = new Blob([ result.data ], { "type": 'text/csv' });
+        //     let dllink = document.createElement('a');
+        //     dllink.href = window.URL.createObjectURL(file);
+        //     // fileName = "traceableConfigReports/"+fileName;
+        //     dllink.setAttribute("download", fileName);
+        //     document.body.appendChild(dllink);
+        //     dllink.click();
+        //     document.body.removeChild(dllink);
+        // });
+    }
+
+    disablePrintButton() {
+        return this.isNullOrEmpty(this.manageIndenturedSelectedRow);
     }
 }
 
