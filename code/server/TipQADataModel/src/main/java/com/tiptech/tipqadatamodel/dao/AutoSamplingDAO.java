@@ -345,7 +345,7 @@ public class AutoSamplingDAO extends BaseDAO {
     /**
      * Process sampling
      * can be invoked from outside of background process scope
-     * no log will be saved in DB but will be showed in logger
+     * no log will be saved in DB but will be shown in logger
      * @param businessUnit logged in user's current business unit
      */
     public void processAutoSampling(String businessUnit) {
