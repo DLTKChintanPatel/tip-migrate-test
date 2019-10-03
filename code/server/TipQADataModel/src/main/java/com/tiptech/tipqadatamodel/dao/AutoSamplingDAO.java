@@ -1,4 +1,4 @@
-// LINT_TAG D3D679F375634E51E5C20073B05377FE8CE780742C84AA767560D7ACB79B1651
+// LINT_TAG 2B96A65FBA0E1F40E88EA32EFED50C921BC84FBF03399C5DFA9AD0224C9AC6B3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -788,8 +788,8 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slScrapIP,
             SetupParameters setupParameters) {
         // parameters: BU, TightDate
-        slNonConform.append(" SELECT nc.MOD_LINK_SN AS IPSN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID,");
-        slNonConform.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, nc.BUSINESS_UNIT, '1' AS QTY_SCRAP, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
+        slNonConform.append(" SELECT nc.MOD_LINK_SN AS IPSN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, '1' AS QTY_SCRAP, nc.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID,");
+        slNonConform.append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK");
         slNonConform.append(" FROM NONCONFORM nc INNER JOIN IP_MASTER IPM ON  ");
 
         slNonConform.append(" (nc.NC_PN = IPM.PART_NUMBER) AND (nc.OPERATION_CODE = IPM.OPERATION_CODE) ");
@@ -978,7 +978,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                         IPCount++;
                         if(nextNCDate != null && tblResults.dateCompleted != null &&
-                                DateUtils.differenceInDays(tblResults.dateCompleted, tmpIPStartDate)
+                                DateUtils.differenceInDays(tmpIPStartDate, tblResults.dateCompleted)
                                  > setupParameters.ipIpGoodDays) {
                             if(nextIPDate != null) {
                                 IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sGood,
@@ -1033,7 +1033,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         IPCount = 0;
                         ScrCount++;
                         if(tmpSCRStartDate != null && tblResults.scrStartDate != null &&
-                                DateUtils.differenceInDays(tblResults.scrStartDate, tmpSCRStartDate)
+                                DateUtils.differenceInDays(tmpSCRStartDate, tblResults.scrStartDate)
                                  > setupParameters.ipScrBadDays) {
                             if(nextScrDate != null) {
                                 IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sSCR,
@@ -1082,13 +1082,13 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     } else if("N".equals(tblResults.ID)) {
                         if(NCCount == 0) {
-                            tmpNCStartDate = tblResults.scrStartDate;
+                            tmpNCStartDate = tblResults.dateCompleted;
                             nextNCDate = null;
                         }
                         IPCount = 0;
                         NCCount++;
                         if(tmpNCStartDate != null && tblResults.dateCompleted != null &&
-                                DateUtils.differenceInDays(tblResults.dateCompleted, tmpNCStartDate)
+                                DateUtils.differenceInDays(tmpNCStartDate, tblResults.dateCompleted)
                                  > setupParameters.ipNcBadDays) {
                             if(nextNCDate != null) {
                                 IPUpdateStartDate(IP_UPDATE_SAMP_DATE.sNC,
@@ -1233,9 +1233,9 @@ public class AutoSamplingDAO extends BaseDAO {
             tmpMan = riQueryResultList.get(recordIdx).manufacturer;
             tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
 
-            List<Boolean> slidingWindow = new ArrayList<>(riQueryResultList.size()+6);
-            for(int i=0;i<slidingWindow.size();i++) {
-                slidingWindow.set(i, Boolean.FALSE);
+            List<Boolean> slidingWindow = new ArrayList<>();
+            for(int i=0;i<riQueryResultList.size()+6;i++) {
+                slidingWindow.add(Boolean.FALSE);
             }
 
             for(; recordIdx<riQueryResultList.size(); recordIdx++) {
@@ -1393,7 +1393,6 @@ public class AutoSamplingDAO extends BaseDAO {
                             good = 0;
                             bad = 0;
                         } else {
-                            // confusion, why are we using ip setup params
                             if("T".equals(setupParameters.riZ14StopSamp) 
                                     && bad >= setupParameters.riZ14NumStopSamp.intValue()) {
                                 bad = 0;
@@ -1522,9 +1521,9 @@ public class AutoSamplingDAO extends BaseDAO {
             tmpMan = riQueryResultList.get(recordIdx).manufacturer;
             tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
 
-            List<Boolean> slidingWindow = new ArrayList<>(riQueryResultList.size()+6);
-            for(int i=0;i<slidingWindow.size();i++) {
-                slidingWindow.set(i, Boolean.FALSE);
+            List<Boolean> slidingWindow = new ArrayList<>();
+            for(int i=0;i<riQueryResultList.size()+6;i++) {
+                slidingWindow.add(Boolean.FALSE);
             }
 
             for(; recordIdx<riQueryResultList.size(); recordIdx++) {
@@ -1754,9 +1753,9 @@ public class AutoSamplingDAO extends BaseDAO {
             BigDecimal critQty = BigDecimal.ZERO;
             String GoodIPSNs = "";
             List<Long> GoodIPSNList = new ArrayList<>();
-            List<Boolean> slidingWindow = new ArrayList<>(ipQueryResultList.size()+6);
-            for(int i=0;i<slidingWindow.size();i++) {
-                slidingWindow.set(i, Boolean.FALSE);
+            List<Boolean> slidingWindow = new ArrayList<>();
+            for(int i=0;i<ipQueryResultList.size()+6;i++) {
+                slidingWindow.add(Boolean.FALSE);
             }
 
             String tmpPartNum = "";
@@ -1997,9 +1996,9 @@ public class AutoSamplingDAO extends BaseDAO {
             BigDecimal critQty = BigDecimal.ZERO;
             String GoodIPSNs = "";
             List<Long> GoodIPSNList = new ArrayList<>();
-            List<Boolean> slidingWindow = new ArrayList<>(ipQueryResultList.size()+6);
-            for(int i=0;i<slidingWindow.size();i++) {
-                slidingWindow.set(i, Boolean.FALSE);
+            List<Boolean> slidingWindow = new ArrayList<>();
+            for(int i=0;i<ipQueryResultList.size()+6;i++) {
+                slidingWindow.add(Boolean.FALSE);
             }
 
             String tmpPartNum = "";
@@ -2351,7 +2350,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         LastType = cdsTemp.ID;
                     }
                     if("G".equals(cdsTemp.ID)) {
-                        if(setupParameters.riRiGoodRcpts>0 && setupParameters.riRiGoodRcpts == cnt) {
+                        if(setupParameters.riRiGoodRcpts.intValue()>0 && setupParameters.riRiGoodRcpts.intValue() == cnt) {
                             ChangeEvent = cdsTemp.DC;
                             UpdateRI(TDirection.diRelax,
                                     PN,
@@ -2371,7 +2370,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             break;
                         }
                     } else {
-                        if(setupParameters.riNcBadQty>0 && setupParameters.riNcBadQty == cnt) {
+                        if(setupParameters.riNcBadQty.intValue()>0 && setupParameters.riNcBadQty.intValue() == cnt) {
                             ChangeEvent = cdsTemp.DC;
                             UpdateRI(TDirection.diTighten,
                                     PN,
@@ -2816,6 +2815,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     filtered.add(entry);
                 }
             }
+            clonedList = filtered;
         }
         for(BuildProcessIPQueryDTO record: list){
             if("O".equals(record.ID)) {
@@ -2879,7 +2879,9 @@ public class AutoSamplingDAO extends BaseDAO {
             try {
                 IpSampLevel ipSampLevel = new IpSampLevel();
                 BeanUtils.copyProperties(itrIpSampLevel, ipSampLevel);
-
+                if(stop) {
+                    ipSampLevel.setDiscontinue("T");
+                }
                 ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
                 ipSampLevel.setChangeId("system");
                 ipSampLevel.setChangeDate(now);
@@ -2918,9 +2920,11 @@ public class AutoSamplingDAO extends BaseDAO {
             String moduleType, 
             String planCode,
             String businessUnit) {
-        String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM RI_RESULT"
-                + " WHERE RISN IN ( :goodSns ) AND (PLAN_CODE = :planCode) "
-                + " AND (BUSINESS_UNIT = :bu ) GROUP BY RISN) A ";
+        String tableName = moduleType+"_RESULT";
+        String columnName = moduleType+"SN";
+        String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM "+tableName
+                + " WHERE "+columnName+" IN ( :goodSns ) AND (PLAN_CODE = :planCode) "
+                + " AND (BUSINESS_UNIT = :bu ) GROUP BY "+columnName+" ) A ";
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         setParamter(query, sql, "planCode", planCode);
@@ -3154,7 +3158,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     riSampLevel.setChangeSource(TChangeSource.RI_CHANGE_SRC.getValue());
                     riSampLevel.setChangeReason(TChangeReason.RI_GOOD_CHANGE.getValue());
                 } else {
-                    riSampLevel.setCurrLevel(riSampLevel.getCurrLevel());
+                    riSampLevel.setCurrLevel(currentLevel);
                     riSampLevel.setChangeDirection(changeDir.getValue());
                     riSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
                     riSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
@@ -3448,11 +3452,11 @@ public class AutoSamplingDAO extends BaseDAO {
                     mbu);
         } else {
             List<String> inList = new ArrayList<>();
-            inList.add(businessUnit);
+            inList.add("'"+businessUnit+"'");
             if(useMaster && mbu != null) {
-                inList.add(mbu);
+                inList.add("'"+mbu+"'");
             }
-            result = operand + " ( " + tablePrefix+fieldName + " IN ( "+ String.join(" , ", inList) +" ) ";
+            result = operand + " ( " + tablePrefix+fieldName + " IN ( "+ String.join(" , ", inList) +" ) ) ";
         }
         return result;
     }
@@ -3633,18 +3637,18 @@ public class AutoSamplingDAO extends BaseDAO {
             ) {
         String result = "";
         List<String> inList = new ArrayList<>();
-        inList.add(businessUnit);
+        inList.add("'"+businessUnit+"'");
         if(mbu != null && mbu.equals(businessUnit)) {
             List<String> childs = getChildBusinessUnits(businessUnit);
             childs.forEach(bu -> {
-                inList.add(bu);
+                inList.add("'"+bu+"'");
             });
         }
         if(useMaster && mbu != null) {
-            inList.add(mbu);
+            inList.add("'"+mbu+"'");
         }
         if(!inList.isEmpty()) {
-            result = sqlOperator + " ( " + busiessUnitColumnName + " IN ( "+ String.join(" , ", inList) +" ) ";
+            result = sqlOperator + " ( " + busiessUnitColumnName + " IN ( "+ String.join(" , ", inList) +" ) ) ";
         }
         return result;
     }
