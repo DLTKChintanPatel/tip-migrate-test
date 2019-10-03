@@ -759,5 +759,27 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
 
         return response;
+    } 
+
+    @Override
+    Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "AUTOSAMP";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentAutoSamp(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Auto Sampling");
+        }
+
+        return response;
     }
 }

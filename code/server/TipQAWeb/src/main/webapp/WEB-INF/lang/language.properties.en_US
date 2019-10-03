@@ -9268,3 +9268,4 @@ PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
 SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION = Send Planner Material Over-Consumption Notification
 DUPLICATE_ASSET_FAMILY=A duplicate Asset Family already exists in the database.
 CANNOT_DELETE_ASSET_FAMILY=Cannot delete this Asset Family as it is being in the GT Master for one or more Asset Records. Please transfer all Assets to another  Asset Family before deleting the record
+AUTO_SAMPLING = Auto Sampling
