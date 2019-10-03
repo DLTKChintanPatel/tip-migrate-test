@@ -1,4 +1,4 @@
-// LINT_TAG 579E2FA0F3A9CF89D69E16E1A07B968714B3287D2A6CDD45CD55BCC9C083AE64
+// LINT_TAG 19FF3E0A73B36992C9E0DF8C89C9BC27F02AAE7C83F9BACAAE68312170684C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -2223,17 +2223,17 @@ public class AutoSamplingDAO extends BaseDAO {
             case krPNtoMAN:
                 qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
                 qTempl.append(stmp);
-                qTempl.append(" AND (RIR.MANUFACTURER = RIM.MANUFACTURER)  ");
+                qTempl.append(" (RIR.MANUFACTURER = RIM.MANUFACTURER)  "); /// !: Here I removed AND
                 qTempl.append(" AND (RIR.PART_NUMBER = RIM.PART_NUMBER)  ");
                 qTempl.append(" AND (RIM.SUPPLIER = :DFLT)  ");
                 qTempl.append(" AND (RIM.SITE_CODE = :DFLT)  ");
-                qTempl.append(" (RIM.PART_FAMILY =:DFLT) ");
+                qTempl.append(" AND (RIM.PART_FAMILY =:DFLT) "); /// !: There Must be AND in the Begining, As far as I understand It May Or If Logic Differs
                 RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
                 break;
             case krPNtoSNtoMAN:
                 qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY,  ");
                 qTempl.append(stmp);
-                qTempl.append(" AND (RIR.SUPPLIER = RIM.supplier)  ");
+                qTempl.append(" (RIR.SUPPLIER = RIM.supplier)  "); /// !: Here I removed AND
                 qTempl.append(" AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  ");
                 qTempl.append(" AND (RIR.PART_NUMBER = RIM.PART_NUMBER)  ");
                 qTempl.append(" AND (rir.MANUFACTURER = RIM.MANUFACTURER)  ");
@@ -2243,7 +2243,7 @@ public class AutoSamplingDAO extends BaseDAO {
             case krMANOnly:
                 qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
                 qTempl.append(stmp);
-                qTempl.append(" AND (RIR.MANUFACTURER = RIM.MANUFACTURER) ");
+                qTempl.append(" (RIR.MANUFACTURER = RIM.MANUFACTURER) "); /// !: Here I removed AND
                 qTempl.append(" AND (RIM.PART_NUMBER = :DFLT) ");
                 qTempl.append(" AND (RIM.SUPPLIER = :DFLT) ");
                 qTempl.append(" AND (RIM.SITE_CODE = :DFLT) AND (RIM.PART_FAMILY =:DFLT)");
@@ -2253,8 +2253,8 @@ public class AutoSamplingDAO extends BaseDAO {
             case krPFAMtoSN:
                 qTempl.append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ");
                 qTempl.append(stmp);
-                qTempl.append(" AND (RIR.SUPPLIER = RIM.SUPPLIER)  ");
-                qTempl.append(" AND AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  ");
+                qTempl.append(" (RIR.SUPPLIER = RIM.SUPPLIER)  "); /// !: Here I removed AND
+                qTempl.append(" AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  "); /// !: Here there was double AND
                 qTempl.append(" AND (RIR.PART_FAMILY = RIM.PART_FAMILY)  ");
                 qTempl.append(" AND (RIM.MANUFACTURER = :DFLT) AND (RIM.PART_NUMBER =:DFLT) ");
                 RIMovementJoinSubFunction(qTempl, true, setupParameters.riDfltKeyRelVal);
