@@ -1,4 +1,4 @@
-// LINT_TAG F1F1D857D6B74F3FFB5D7D356C8F0659C67758AA399A4DF10857194DAE64E86E
+// LINT_TAG E00E338BF808A3CD63E6B656DAA711371CAD55DECD531A22EEA219E42CB7F15A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -18,6 +18,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 import javafx.util.Pair;
 import javax.persistence.TemporalType;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -1165,7 +1166,7 @@ public class AutoSamplingDAO extends BaseDAO {
             }
             riQueryResultList.add(dto);
         });
-        // TODO: TrimDoubleDipping(qTemp);
+        List<BuildProcessRIQueryDTO> riQueryResultCloneList = TrimDoubleDippingForRIProcessQuery(riQueryResultList);
         
         int recordIdx;
         for(recordIdx = 0; recordIdx<riQueryResultList.size(); recordIdx++){
@@ -1391,7 +1392,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
             }
             if(ChangeEvent != null) {
-                for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+                for(BuildProcessRIQueryDTO tblResults: riQueryResultCloneList) {
                     if (!tmpPartNum.equals(tblResults.partNumber)
                         || !tmpSupplier.equals(tblResults.supplier)
                         || !tmpSiteCode.equals(tblResults.siteCode)
@@ -1453,6 +1454,8 @@ public class AutoSamplingDAO extends BaseDAO {
             riQueryResultList.add(dto);
         });
         
+        List<BuildProcessRIQueryDTO> riQueryResultCloneList = TrimDoubleDippingForRIProcessQuery(riQueryResultList);
+        
         int recordIdx;
         for(recordIdx = 0; recordIdx<riQueryResultList.size(); recordIdx++){
             Date ChangeEvent = null;
@@ -1481,7 +1484,6 @@ public class AutoSamplingDAO extends BaseDAO {
             for(int i=0;i<slidingWindow.size();i++) {
                 slidingWindow.set(i, Boolean.FALSE);
             }
-            // TODO: TrimDoubleDipping(qTemp);
 
             for(; recordIdx<riQueryResultList.size(); recordIdx++) {
                 BuildProcessRIQueryDTO tblResults = riQueryResultList.get(recordIdx);
@@ -1650,7 +1652,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
             }
             if(ChangeEvent != null) {
-                for(BuildProcessRIQueryDTO tblResults: riQueryResultList) {
+                for(BuildProcessRIQueryDTO tblResults: riQueryResultCloneList) {
                     if (!tmpPartNum.equals(tblResults.partNumber)
                         || !tmpSupplier.equals(tblResults.supplier)
                         || !tmpSiteCode.equals(tblResults.siteCode)
@@ -1700,7 +1702,7 @@ public class AutoSamplingDAO extends BaseDAO {
             ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
         });
         
-        // TODO: TrimDoubleDipping(ipQueryResultList);
+        List<BuildProcessIPQueryDTO> ipQueryResultCloneList = TrimDoubleDippingForIPQuery(ipQueryResultList);
         int recordIdx;
         for(recordIdx = 0; recordIdx<ipQueryResultList.size(); recordIdx++){
             Date ChangeEvent = null;
@@ -1894,7 +1896,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
             }
             if(ChangeEvent != null) {
-                for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+                for(BuildProcessIPQueryDTO tblResults: ipQueryResultCloneList) {
                     if(!tmpPartNum.equals(tblResults.partNumber) 
                         || !tmpOpCode.equals(tblResults.operationCode)) {
                         continue;
@@ -1943,7 +1945,7 @@ public class AutoSamplingDAO extends BaseDAO {
             ipQueryResultList.add(new BuildProcessIPQueryDTO(element));
         });
         
-        // TODO: TrimDoubleDipping(ipQueryResultList);
+        List<BuildProcessIPQueryDTO> ipQueryResultCloneList = TrimDoubleDippingForIPQuery(ipQueryResultList);
         int recordIdx = 0;
         for(recordIdx = 0; recordIdx<ipQueryResultList.size(); recordIdx++){
             int good = 0;
@@ -2113,7 +2115,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
             }
             if(ChangeEvent != null) {
-                for(BuildProcessIPQueryDTO tblResults: ipQueryResultList) {
+                for(BuildProcessIPQueryDTO tblResults: ipQueryResultCloneList) {
                     if(!tmpPartNum.equals(tblResults.partNumber) 
                         || !tmpOpCode.equals(tblResults.operationCode)) {
                         continue;
@@ -2276,13 +2278,20 @@ public class AutoSamplingDAO extends BaseDAO {
                         setupParameters.riAllowAllNcSamp, setupParameters.riAutoSampExcludePn,
                         setupParameters.siteIsManaged, setupParameters.mbu, setupParameters.businessUnit);
                 PopulateTmpTable(qUnion);
-                qUnion = TrimDoubleDipping(qUnion);
-                List<Object[]> cdsTempList = qUnion.result;
+                List<Object[]> cdsElementList = qUnion.result;
+                List<BuildRIQueryDTO> cdsTempList = new ArrayList<>();
+                List<BuildRIQueryDTO> cdsCloneList = new ArrayList<>();
+                
+                cdsElementList.forEach((cdsTempElement) -> {
+                    cdsTempList.add(new BuildRIQueryDTO(cdsTempElement));
+                });
+                
+                cdsCloneList = TrimDoubleDippingForRIQuery(cdsTempList);
+                
                 LastType = "";
                 ChangeEvent = null;
                 cnt = 0;
-                for(Object[] cdsTempElement: cdsTempList) {
-                    BuildRIQueryDTO cdsTemp = new BuildRIQueryDTO(cdsTempElement);
+                for(BuildRIQueryDTO cdsTemp: cdsTempList) {
                     if(LastType.equals(cdsTemp.ID)) {
                         cnt++;
                     } else {
@@ -2331,8 +2340,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     }
                 }
                 if(ChangeEvent != null) {
-                    for(Object[] cdsTempElement: cdsTempList) {
-                        BuildRIQueryDTO cdsTemp = new BuildRIQueryDTO(cdsTempElement);
+                    for(BuildRIQueryDTO cdsTemp: cdsCloneList) {
                         if ("RI".equals(cdsTemp.ModLinkFrom) && (cdsTemp.SN != null)
                                 && ChangeEvent != null && cdsTemp.DC != null
                                 && cdsTemp.DC.compareTo(ChangeEvent) <= 0
@@ -2645,8 +2653,91 @@ public class AutoSamplingDAO extends BaseDAO {
         slScrapIP.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
     }
     
-    public QueryClass TrimDoubleDipping(QueryClass query) {
-        return query;
+    public List<BuildProcessRIQueryDTO> TrimDoubleDippingForRIProcessQuery(
+            List<BuildProcessRIQueryDTO> list) {
+        List<BuildProcessRIQueryDTO> clonedList = new ArrayList<>();
+        
+        for(BuildProcessRIQueryDTO record: list){
+             clonedList.add(record);
+        }
+        
+        for(BuildProcessRIQueryDTO cdsSampData: list){
+            if(!"N".equals(cdsSampData.ID) 
+                    || cdsSampData.SN == null 
+                    || cdsSampData.SN == 0L) {
+                continue;
+            }
+            cdsSampData.ID = "O";
+            clonedList = clonedList.stream()
+                    .filter(entry -> ("O".equals(entry.ID)
+                    || (entry.SN == null
+                    || entry.SN != cdsSampData.SN)))
+                    .collect(Collectors.toList());
+        }
+        for(BuildProcessRIQueryDTO record: list){
+            if("O".equals(record.ID)) {
+                record.ID = "N";
+            }
+        }
+        return clonedList;
+    }
+    
+    public List<BuildRIQueryDTO> TrimDoubleDippingForRIQuery(
+            List<BuildRIQueryDTO> list) {
+        List<BuildRIQueryDTO> clonedList = new ArrayList<>();
+        
+        for(BuildRIQueryDTO record: list){
+             clonedList.add(record);
+        }
+        
+        for(BuildRIQueryDTO cdsSampData: list){
+            if(!"N".equals(cdsSampData.ID) 
+                    || cdsSampData.SN == null 
+                    || cdsSampData.SN == 0L) {
+                continue;
+            }
+            cdsSampData.ID = "O";
+            clonedList = clonedList.stream()
+                    .filter(entry -> ("O".equals(entry.ID)
+                    || (entry.SN == null
+                    || entry.SN != cdsSampData.SN)))
+                    .collect(Collectors.toList());
+        }
+        for(BuildRIQueryDTO record: list){
+            if("O".equals(record.ID)) {
+                record.ID = "N";
+            }
+        }
+        return clonedList;
+    }
+    
+    public List<BuildProcessIPQueryDTO> TrimDoubleDippingForIPQuery(
+            List<BuildProcessIPQueryDTO> list) {
+        List<BuildProcessIPQueryDTO> clonedList = new ArrayList<>();
+        
+        for(BuildProcessIPQueryDTO record: list){
+             clonedList.add(record);
+        }
+        
+        for(BuildProcessIPQueryDTO cdsSampData: list){
+            if(!"N".equals(cdsSampData.ID) 
+                    || cdsSampData.SN == null 
+                    || cdsSampData.SN == 0L) {
+                continue;
+            }
+            cdsSampData.ID = "O";
+            clonedList = clonedList.stream()
+                    .filter(entry -> ("O".equals(entry.ID)
+                    || (entry.SN == null
+                    || entry.SN != cdsSampData.SN)))
+                    .collect(Collectors.toList());
+        }
+        for(BuildProcessIPQueryDTO record: list){
+            if("O".equals(record.ID)) {
+                record.ID = "N";
+            }
+        }
+        return clonedList;
     }
     
     public void UpdateProcessIP(TDirection changeDir,
