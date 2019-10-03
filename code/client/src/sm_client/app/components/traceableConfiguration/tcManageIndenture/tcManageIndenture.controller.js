@@ -1,4 +1,4 @@
-// LINT_TAG 7D0DCDAB45C8412949122D845FF1F31AF192113CC82BDB862D34B271D5E4DD8
+// LINT_TAG C27CB46AC7C945F8790E79369FF868BDD7B5912D8517260897265CB326561482
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -48,6 +48,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 self.springlogout();
             }
         } );
+        this.printEvaluateFields = {
+            'ca': true,
+            'ch': true,
+            'ip': true,
+            'nc': true,
+            'ri': true,
+        };
     }
 
     ncNodeView(value) {
@@ -206,6 +213,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "traceableIndenturedTreeView": this.tcIndenturedGridList,
             "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
             "selectedIndenturedRecord":    this.traceableconfigurationdomain.manageIndenturedSelectedRow,
+            "generateCH":                  this.printEvaluateFields.ch,
+            "generateCA":                  this.printEvaluateFields.ca,
+            "generateIP":                  this.printEvaluateFields.ip,
+            "generateNC":                  this.printEvaluateFields.nc,
+            "generateRI":                  this.printEvaluateFields.ri,
             "businessUnit":                this.userData.businessUnit
         };
         this.dataService.traceableConfigurationPrintFunction(params)
@@ -236,7 +248,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     disablePrintButton() {
-        return this.isNullOrEmpty(this.manageIndenturedSelectedRow);
+        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
     }
 }
 
