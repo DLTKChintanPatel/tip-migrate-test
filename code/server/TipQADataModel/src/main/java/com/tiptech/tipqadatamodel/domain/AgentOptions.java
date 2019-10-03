@@ -1,4 +1,4 @@
-// LINT_TAG B63065078290C8A66B472D9B407A3C3385DE497BBE3D735286D2AFA7755864EB
+// LINT_TAG 6CA5B70F2099D3822FA127CC3EE07F916534252A548A29E01180E250896DEBF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,10 +68,14 @@ public class AgentOptions {
     public TDpmResultsOptions getDpmResultOptions() {
         return dpmResultOptions;
     }
+    
+    public TAutoSampOptions getAutoSampOptions() {
+        return autoSampOptions;
+    }
 
     @Override
     public String toString() {
-        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + ", tEmailOptions=" + tEmailOptions + ", tRIRoutingsOptions=" + riRoutingsOptions +", tEscalationOptions=" + tEscalationOptions + ", tRIWarningOptions=" + tRIWarningOptions + '}';
+        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + ", tEmailOptions=" + tEmailOptions + ", tRIRoutingsOptions=" + riRoutingsOptions +", tAutoSampOptions=" + autoSampOptions  +", tEscalationOptions=" + tEscalationOptions + ", tRIWarningOptions=" + tRIWarningOptions + '}';
     }
 
 }

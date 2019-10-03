@@ -1,4 +1,4 @@
-// LINT_TAG 129724C71A76A53553189569901D83B29D8166F891E00D5D4C78BA571680F814
+// LINT_TAG 6F6AD3ED7CE0B59911B81DE55D488E94D9DD7857713DE37201F0A05AE7669A19
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,4 +22,7 @@ public class TAutoSampOptions {
     
     @JsonProperty("NoOfDaysToPurgeLog")
     public Long noOfDaysToPurgeLog;
+    
+    @JsonProperty("NoOfDaysToPurgeSuccRec")
+    public Long noOfDaysToPurgeSuccRec;
 }
