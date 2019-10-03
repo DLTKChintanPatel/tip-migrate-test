@@ -1,4 +1,4 @@
-// LINT_TAG 70F8506B722F4DE4A110703DE480DA88B7BA7612463788633075EDDFFC68C13E
+// LINT_TAG 590ABE8815584DE9E4B88993C0EA88BA24128587BC7EC836A8353AD80B11551D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -455,7 +455,7 @@ public class OperationDAO extends BaseDAO {
 //        return result;
 //    }
     
-    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit,
+    public GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit,
             Long planNumber, Long planRevision,
             long revision){
         Session session = sessionFactory.getCurrentSession();
@@ -1162,9 +1162,8 @@ public class OperationDAO extends BaseDAO {
         }
 
         Long oldOpPk = gOp.getGOperationPk();
-        // If the operation is common then no clone
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
-        if(gOp.getOperationCode() != null && !"T".equals(gOp.getCommonOperation()) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
+        if(gOp.getOperationCode() != null && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
             if(!isRequiredWithPlan){
                 GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
                 if(existingOp != null) {
@@ -1176,7 +1175,11 @@ public class OperationDAO extends BaseDAO {
                     return gOp;
                 }
             }
-            gOp.setRevision(gOp.getRevision() + 1);
+            if("T".equals(gOp.getCommonOperation())){
+                gOp.setRevision(1);
+            }else{
+                gOp.setRevision(gOp.getRevision() + 1);
+            }
             gOp.setPlanNumber(planNumber);
             gOp.setPlanRevision(planRevision);
             gOp.setPlanApprovalStatus("NEW");

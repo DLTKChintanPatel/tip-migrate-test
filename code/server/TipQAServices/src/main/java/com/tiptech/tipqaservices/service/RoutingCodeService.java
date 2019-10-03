@@ -1,4 +1,4 @@
-// LINT_TAG 7141AE5E669E7E400E76EE7CBB72139FB93715821AB3CFA1C901719DBA19A188
+// LINT_TAG E65207E3EFCBC7ECD1445A9750DA450012519DC71B1BE4D7916F133F963D9A43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -42,6 +43,7 @@ import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -240,6 +242,7 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       List<GOperation> operationListResponse = new ArrayList<GOperation>();
 
        if(req.getPlanNumber() > 0 && req.getPlanRevision() > 0) {
            operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
@@ -252,7 +255,15 @@ public class RoutingCodeService {
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
 
-       response.setOperationList(operationList);
+       for(GOperation gOp : operationList){
+           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+           if(ext != null) {
+               BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+           }
+           operationListResponse.add(gOp);
+       }
+
+       response.setOperationList(operationListResponse);
        
        return response;
    }
