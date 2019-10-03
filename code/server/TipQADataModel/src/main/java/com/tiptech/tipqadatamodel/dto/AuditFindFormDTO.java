@@ -1,4 +1,4 @@
-// LINT_TAG B0E485577C247DCEF87C6DDD8C2B9892E1F0611D5D4388F0EBB3650FCAB970F
+// LINT_TAG 60C94AF39D6E46BECB8D89A9CA51FBE587E1B7B0ED0E063019E165C1E2C11A6D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -13,6 +13,7 @@ public class AuditFindFormDTO {
     private long amsn;
     private String auditType;
     private String supplier;
+    private String siteCode;
     private String factoryCode;
     private String location;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -45,6 +46,7 @@ public class AuditFindFormDTO {
         this.customerNumber = (String)element[9];
         this.programCode = (String)element[10];
         this.project = (String)element[11];
+        this.siteCode = (String)element[12];
     }
 
     public void setAmRecordPk(long amRecordPk) {
@@ -141,5 +143,13 @@ public class AuditFindFormDTO {
 
     public String getProject() {
         return project;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 }

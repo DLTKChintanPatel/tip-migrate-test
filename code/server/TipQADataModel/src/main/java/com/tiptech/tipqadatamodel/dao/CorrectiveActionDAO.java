@@ -1,4 +1,4 @@
-// LINT_TAG 14AAE9180403CC030B96C27BA92CB3F090EA2C40D5AC46BCAA0B5DDC71C5D8A0
+// LINT_TAG D92ADD4FDD1802E85FF6A988636F253ABF402ED8006078B0565EAF052AD41075
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,6 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
@@ -216,29 +215,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
     
-    public List<FindFormCorrectiveActionResponseDTO> getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
-        List<FindFormCorrectiveActionResponseDTO> response = new ArrayList<FindFormCorrectiveActionResponseDTO>();
+    public List<Correct> getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
         
+        List<Correct> queryResponse = new ArrayList<>();
+
         if(req.getBusinessUnit() != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT CORRECT.CANUMBER, \n");
-            sql.append("CORRECT.CA_PN, \n");
-            sql.append("CORRECT.CA_REC_NUM, ");
-            sql.append("CORRECT.WORK_ORDER, ");
-            sql.append("CORRECT.CA_SUPPLIER, ");
-            sql.append("CORRECT.CA_SUMMARY, ");
-            sql.append("CORRECT.CA_COMMODITY, ");
-            sql.append("CORRECT.CA_FACTORY_CODE, ");
-            sql.append("CORRECT.CA_LOCATION, ");
-            sql.append("CORRECT.CUSTOMER_NUMBER, ");
-            sql.append("CORRECT.CA_DATE_CREAT, ");
-            sql.append("CORRECT.PROCESS_DATE_CLS, ");
-            sql.append("CORRECT.DATE_MODIFIED, ");
-            sql.append("CORRECT.CA_PROJECT, ");
-            sql.append("CORRECT.CA_PROGRAMCODE, ");
-            sql.append("CORRECT.CA_PART_CRITICALITY, ");
-            sql.append("CORRECT.PRODUCT_GROUP, ");
-            sql.append("CORRECT.BUSINESS_UNIT ");
+            sql.append("SELECT * ");
             sql.append("FROM CORRECT CORRECT ");
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             if(req.getNcTypeToLimitTo() != null) {
@@ -359,34 +342,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             if(req.getProductGroup() != null) {
                 query.setParameter("productGroup", req.getProductGroup());
             }
-            
-            List<Object[]> queryResponse = query.list();
-
-            for (Object item[] : queryResponse) {
-                FindFormCorrectiveActionResponseDTO ca = new FindFormCorrectiveActionResponseDTO();
-                ca.setCaNumber((String)item[0]);
-                ca.setPartNumber((String)item[1]);
-                ca.setReceiverNumber((String)item[2]);
-                ca.setWorkOrder((String)item[3]);
-                ca.setSupplier((String)item[4]);
-                ca.setSummary((String)item[5]);
-                ca.setCommodityCode((String)item[6]);
-                ca.setFactoryCode((String)item[7]);
-                ca.setLocationCode((String)item[8]);
-                ca.setCustomer((String)item[9]);
-                ca.setDateCreated((Date)item[10]);
-                ca.setDateClosed((Date)item[11]);
-                ca.setDateModified((Date)item[12]);
-                ca.setProject((String)item[13]);
-                ca.setProgramCode((String)item[14]);
-                ca.setPartCriticalityCode((String)item[15]);
-                ca.setProductGroup((String)item[16]);
-                ca.setBusinessUnit((String)item[17]);
-                response.add(ca);
-            }
+            query.addEntity(Correct.class);
+            queryResponse = query.list();
         }
-        
-        return response;
+        return queryResponse;
     }
     
     public CorrectiveActionVerifyResponseDTO verifyCorrectiveAction(CorrectiveActionVerifyRequestDTO req) {

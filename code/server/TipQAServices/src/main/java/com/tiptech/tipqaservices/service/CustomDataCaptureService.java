@@ -1,4 +1,4 @@
-// LINT_TAG 4C9F8FD677E932B2735440A0992B111E11C24738D0A501A4F7F61D5F97CA2BAA
+// LINT_TAG 272E364BB4E604739F5091DAAA7EBCAE51347A4D83E322DD01F429218F2CCAEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -572,11 +573,13 @@ public class CustomDataCaptureService {
             session.flush();
             //updateRelation the relation table
             if(success) {
+                //This array is use to determine whether we need to save revision in GUiRecordsToElemets table or not.
+                String[] modulesToSaveRevision = {"SN", "IPS", "IPC", "RIS", "RIC"};
                 response.setCustomRecordDetail(customRecordToSave);
             
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentId : request.getElementIds().keySet()) {
-                    long maxRev = customElementDao.getUiElementByElementId(elmentId).getRevision();
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                     
@@ -589,7 +592,7 @@ public class CustomDataCaptureService {
                 }
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
-                    long maxRev = customElementDao.getUiElementByElementId(element.getElementId()).getRevision();
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
@@ -2105,11 +2108,13 @@ public class CustomDataCaptureService {
         String jsonString = clob.getSubString(1, (int) clob.length());
         ObjectMapper mapper = new ObjectMapper();
         List<TimeLapseEventAttributesDTO> rows = mapper.readValue(jsonString, mapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
-        TimeLapseEventAttributesDTO timeLapseDataRow = rows.get(1);
-        timeLapseDataRow.setElementsPk(element.getGUiElementsPk());
-        timeLapseDataRow.setElementId(element.getElementId());
-        String attributes = mapper.writeValueAsString(rows);
-        customElementDao.saveOrUpdateGUiElement(element, attributes);
+        if (rows.size() > 1) {
+            TimeLapseEventAttributesDTO timeLapseDataRow = rows.get(1);
+            timeLapseDataRow.setElementsPk(element.getGUiElementsPk());
+            timeLapseDataRow.setElementId(element.getElementId());
+            String attributes = mapper.writeValueAsString(rows);
+            customElementDao.saveOrUpdateGUiElement(element, attributes);
+        }
     }
     
 }

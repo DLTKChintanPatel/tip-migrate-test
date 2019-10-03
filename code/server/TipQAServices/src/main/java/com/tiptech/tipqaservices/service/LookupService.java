@@ -1,4 +1,4 @@
-// LINT_TAG 843CF2CAFA5A79DC7A79149BB3B7276A0A16F60AABFDFA3C7CAFDAD47A453912
+// LINT_TAG 4D9B0E7177C22E607DCD310DE90D72B4A69EFE8B7657D273F648A506B30E5034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -117,7 +118,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
@@ -1103,7 +1103,7 @@ public class LookupService {
 
     public FindFormCorrectiveActionListResponseDTO getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
         FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
-        List<FindFormCorrectiveActionResponseDTO> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
+        List<Correct> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
         response.setCorrectiveActionList(correctiveActionList);
         return response;
     }

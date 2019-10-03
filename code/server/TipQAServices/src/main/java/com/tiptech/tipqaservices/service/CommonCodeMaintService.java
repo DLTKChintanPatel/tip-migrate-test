@@ -1,4 +1,4 @@
-// LINT_TAG 799D56111121D33ADE84C22CD3B450622B643634B064330B53E2186157DD7EF0
+// LINT_TAG 6BC0D5AE3BEDB199D27749AA70D4177E0F8EB4A8DEFC22EF00E82B7625939BE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2979,7 +2979,7 @@ public class CommonCodeMaintService {
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
         for(GtToolFamily gtToolFam : gtToolFamily) {
             GtToolFamilyResponseDTO gtToolFamilyResponseDTO = new GtToolFamilyResponseDTO();
-
+            
             gtToolFamilyResponseDTO.setToolFamily(gtToolFam.getToolFamily());
             gtToolFamilyResponseDTO.setStatus(gtToolFam.getRStatus());
             gtToolFamilyResponseDTO.setBusinessUnit(gtToolFam.getBusinessUnit());
@@ -3011,14 +3011,17 @@ public class CommonCodeMaintService {
         gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), req.getStatus(), busineesUnits);
         if(gtToolFamily != null && req.isIsNew()) {
 
-            response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+            response.setMessage("DUPLICATE_ASSET_FAMILY");
         } else {
             if(req.isIsNew()) {
                 gtToolFamily = new GtToolFamily();
                 PropertyHelper.copyProperties(req, gtToolFamily);
                 gtToolFamily.setRStatus("A");
+                gtToolFamily.setDateModified(dateUtils.getCurrentDBDate());
                 gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
             } else {
+                gtToolFamily.setActivateFreqAdj(req.getActivateFreqAdj());
+                gtToolFamily.setRevision(req.getRevision());
                 gtToolFamily.setGtBadCal(req.getGtBadCal());
                 gtToolFamily.setGtGoodCal(req.getGtGoodCal());
                 gtToolFamily.setMaxFreq(req.getMaxFreq());
@@ -3027,10 +3030,12 @@ public class CommonCodeMaintService {
                 gtToolFamily.setPrcntGoodFreq(req.getPrcntGoodFreq());
                 gtToolFamily.setToolFamilyDesc(req.getToolFamilyDesc());
                 gtToolFamily.setReqCalAdjustment(req.getReqCalAdjustment());
+                gtToolFamily.setDateModified(dateUtils.getCurrentDBDate());
                 gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
             }
-
+            
             PropertyHelper.copyProperties(req, response);
+            response.setDateModified(gtToolFamily.getDateModified());
         }
 
         return response;
@@ -3042,13 +3047,18 @@ public class CommonCodeMaintService {
         GtToolFamily gtToolFamily = null;
 
         if(req.getStatus().equals("I")) {
-            gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
-            gtToolFamily.setRStatus("I");
-
-        } else if("A".equals(req.getStatus())) {
             gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "I", businessUnits);
             gtToolFamily.setRStatus("A");
 
+        } else if(req.getStatus().equals("A")) {
+            long associationCount = gtMasterDAO.getGtMasterAssociatedWithToolFamily(req.getToolFamily());
+            if (associationCount > 0) {
+                response.setMessage("CANNOT_DELETE_ASSET_FAMILY");
+                return response;
+            } else {
+                gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), "A", businessUnits);
+                gtToolFamily.setRStatus("I");
+            }
         }
         if(gtToolFamily != null) {
             gtToolFamilyDAO.saveOrUpdateGtToolFamily(gtToolFamily, req.isIsNew());
@@ -5526,7 +5536,7 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGPlanApprTypeApprGrp(DeleteGPlanApprTypeApprGrpRequestDTO request){
         BaseDTO response = new BaseDTO();
-        approvalGroupDAO.deleteObject(request.getPlanApprTypeApprGrp());
+        approvalGroupDAO.deleteObject(request.getGplanApprTypeApprGrp());
         return response;
     }
 

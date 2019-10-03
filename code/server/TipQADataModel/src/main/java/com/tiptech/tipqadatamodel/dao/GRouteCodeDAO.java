@@ -158,11 +158,11 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.ROUTE_REV = :routeRev ");
         }
 
-        if(req.getPlanNumber() != null){
-            sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
-        } else if( req.getParentPlanNumber() != -1 ){
+        if( req.getParentPlanNumber() != -1 ) {
             sql.append(" AND rc.PLAN_NUMBER = 0 ");
-        }
+        } else {
+            sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
+        } 
 
         if(req.getPlanRevision() != null){
             sql.append(" AND rc.PLAN_REVISION = :planRevision ");
@@ -217,7 +217,7 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("routeRev", req.getRouteRev());
         }
 
-        if(req.getPlanNumber()!= null){
+        if( req.getParentPlanNumber() == -1 ){
             query.setParameter("planNumber", req.getPlanNumber());
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG AE7D9F9B9FADFE3D5044AEDDEDE7B43BE09D9E8EF44A9F2B50105BEA33A87387
+// LINT_TAG D0A6588DCE3E63169F49D182A7DA8AC49338672FC176405098A765130ABDCC07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -974,82 +974,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return (obj != null);
     }
 
-    public GHostTrans convertToGHostTrans(Object[] result, Long logId, List<AgentLogDTO> logs) throws Exception {
-        GHostTrans record = new GHostTrans();
-        try {
-            if (notNull(result[0])) {record.setModuleCode((String) result[0]);}
-            if (notNull(result[1])) {record.setQaOrderNumber((String) result[1]);}
-            if (notNull(result[2])) {record.setHostOrderNumber((String) result[2]);}
-            if (notNull(result[3])) {record.setQtyAccepted((BigDecimal) result[3]);}
-            if (notNull(result[4])) {record.setQtyRejected((BigDecimal) result[4]);}
-            if (notNull(result[5])) {record.setQtyScrap((BigDecimal) result[5]);}
-            if (notNull(result[6])) {record.setQtyMrb((BigDecimal) result[6]);}
-            if (notNull(result[7])) {record.setDateCompleted((Date) result[7]);}
-            if (notNull(result[8])) {record.setLocation((String) result[8]);}
-            if (notNull(result[9])) {record.setTranstat((String) result[9]);}
-            if (notNull(result[10])) {record.setTransId(((BigDecimal) result[10]).longValue());}
-            if (notNull(result[11])) {record.setInspId(((BigDecimal) result[11]).longValue());}
-            if (notNull(result[12])) {record.setInspBy((String) result[12]);}
-            if (notNull(result[13])) {record.setBusinessUnit((String) result[13]);}
-            if (notNull(result[14])) {record.setNcsn(((BigDecimal) result[14]).longValue());}
-            if (notNull(result[15])) {record.setPartRevision((String) result[15]);}
-            if (notNull(result[16])) {record.setHostOrganization((String) result[16]);}
-            if (notNull(result[17])) {record.setErrorMsg((String) result[17]);}
-            if (notNull(result[18])) {record.setLineNumber(((BigDecimal) result[20]).longValue());}
-            if (notNull(result[19])) {record.setHostPoKey(((BigDecimal) result[19]).longValue());}
-            if (notNull(result[20])) {record.setLineNumber(((BigDecimal) result[20]).longValue());}
-            if (notNull(result[21])) {record.setUseInvtAbbrv((String) result[21]);}
-            if (notNull(result[22])) {record.setPersonnelId((String) result[22]);}
-            if (notNull(result[23])) {record.setLocationAccept((String) result[23]);}
-            if (notNull(result[24])) {record.setLocationMrb((String) result[24]);}
-            if (notNull(result[25])) {record.setLocationReject((String) result[25]);}
-            if (notNull(result[26])) {record.setReasonCdReject((String) result[26]);}
-            if (notNull(result[27])) {record.setReasonCdScrap((String) result[27]);}
-            if (notNull(result[28])) {record.setQtyDestroyed((BigDecimal) result[28]);}
-            if (notNull(result[29])) {record.setArdNumber((String) result[29]);}
-            if (notNull(result[30])) {record.setHostInspId(((BigDecimal) result[30]).longValue());}
-            if (notNull(result[31])) {record.setOrigLotQty((BigDecimal) result[31]);}
-            if (notNull(result[32])) {record.setOperationCode((String) result[32]);}
-            if (notNull(result[33])) {record.setStepOrder(((BigDecimal) result[33]).longValue());}
-            if (notNull(result[34])) {record.setAutoReceivedMethod((String) result[34]);}
-            if (notNull(result[35])) {record.setNcSummary((String) result[35]);}
-            if (notNull(result[36])) {record.setPartNumber((String) result[36]);}
-            if (notNull(result[37])) {record.setNcnumber((String) result[37]);}
-            if (notNull(result[38])) {record.setHostQtyAccepted((BigDecimal) result[38]);}
-            if (notNull(result[39])) {record.setQtyRejected((BigDecimal) result[39]);}
-            if (notNull(result[40])) {record.setHostQtyScrap((BigDecimal) result[40]);}
-            if (notNull(result[41])) {record.setHostQtyMrb((BigDecimal) result[41]);}
-            if (notNull(result[42])) {record.setHostQtyDestroyed((BigDecimal) result[42]);}
-            if (notNull(result[43])) {record.setCostpointQcInspectId((String) result[43]);}
-            if (notNull(result[44])) {record.setStepOrderSub(((BigDecimal) result[44]).longValue());}
-            if (notNull(result[45])) {record.setNcReferenceDoc((String) result[45]);}
-            if (notNull(result[46])) {record.setInventoryUom((String) result[46]);}
-            if (notNull(result[47])) {record.setReceiptLine(((BigDecimal) result[47]).longValue());}
-            if (notNull(result[48])) {record.setGHostTransPk(((BigDecimal) result[48]).longValue());}
-            if (notNull(result[49])) {record.setOperationStatus((String) result[49]);}
-            if (notNull(result[50])) {record.setOpControlInspection((String) result[50]);}
-            if (notNull(result[51])) {record.setOpControlManufacturing((String) result[51]);}
-            if (notNull(result[52])) {record.setOpControlOsp((String) result[52]);}
-            if (notNull(result[53])) {record.setPaymentDisp((String) result[53]);}
-            if (notNull(result[54])) {record.setLocationScrap((String) result[54]);}
-            if (notNull(result[55])) {record.setLocationDit((String) result[55]);}
-            if (notNull(result[56])) {record.setMfgCageCode((String) result[56]);}
-            if (notNull(result[57])) {record.setLocationAcceptBin((String) result[57]);}
-            if (notNull(result[58])) {record.setLocationRejectBin((String) result[58]);}
-            if (notNull(result[59])) {record.setLocationMrbBin((String) result[59]);}
-            if (notNull(result[60])) {record.setLocationScrapBin((String) result[60]);}
-            if (notNull(result[61])) {record.setLocationDitBin((String) result[61]);}
-            if (notNull(result[62])) {record.setHoldStatus((String) result[62]);}
-            if (notNull(result[63])) {record.setDateModified((Date) result[63]);}
-            if (notNull(result[64])) {record.setInspOrigin((String) result[64]);}
-            if (notNull(result[65])) {record.setPaymentDisp((String) result[65]);}
-        } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
-        }
-        return record;
-    }
-
     public void addSqlAnd(StringBuilder sql, String property, Object value) {
         if (notNull(value)) {
             if (value.getClass().getSimpleName().contains("String")) {
@@ -1092,11 +1016,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             sqlQuery.setParameter("moduleCode", moduleCode);
             sqlQuery.setParameter("transtat", transStat);
-            List<Object[]> queryResult = sqlQuery.list();
-            for (Object[] result: queryResult) {
-                GHostTrans record = convertToGHostTrans(result, logId, logs);
-                gHostTrans.add(record);
-            }
+            sqlQuery.addEntity(GHostTrans.class);
+            gHostTrans = (List<GHostTrans>) sqlQuery.list();
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Error in receiverOut : " + e.getMessage(), logs);
@@ -2010,11 +1931,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" WHERE (MODULE_CODE = 'RI' AND TRANSTAT IN ('R', 'P')) ");
             sql.append(" ORDER BY TRANS_ID ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
-            for (Object[] result: queryResult) {
-                GHostTrans record = convertToGHostTrans(result, logId, logs);
-                response.add(record);
-            }
+            sqlQuery.addEntity(GHostTrans.class);
+            response = sqlQuery.list();
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
@@ -2165,9 +2083,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" ORDER BY TRANS_ID ");
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
+            sqlQuery.addEntity(GHostTrans.class);
+            List<GHostTrans> queryResult = (List<GHostTrans>) sqlQuery.list();
             if (queryResult.size() > 0) {
-                response = convertToGHostTrans(queryResult.get(0), logId, logs);
+                response = queryResult.get(0);
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

@@ -1,4 +1,4 @@
-// LINT_TAG 9E716150A6608677EF73389514EBCC65877C5851A49CCD939F04D67928D4D316
+// LINT_TAG F992D74FAE4F1D4C26394B0F9056F5E08BEBD76EA9B09745B8E15AE337B72ED9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3585,7 +3585,7 @@ public class AuditDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT AM_RECORD.AM_RECORD_PK, AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SUPPLIER, AM_RECORD.FACTORY_CODE,\n");
         sql.append(" AM_RECORD.LOCATION, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.DATE_MODIFIED, AM_RECORD.CUSTOMER_NUMBER,\n");
-        sql.append(" AM_RECORD.PROGRAM_CODE, AM_RECORD.PROJECT FROM AM_RECORD AM_RECORD\n");
+        sql.append(" AM_RECORD.PROGRAM_CODE, AM_RECORD.PROJECT, AM_RECORD.SITE_CODE FROM AM_RECORD AM_RECORD\n");
         
         if(!StringHelper.isNullorEmpty(request.getPartNumber())){
             sql.append(" LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN ON (AM_RECORD.AMSN=AM_AUDIT_TO_PN.AMSN)\n");

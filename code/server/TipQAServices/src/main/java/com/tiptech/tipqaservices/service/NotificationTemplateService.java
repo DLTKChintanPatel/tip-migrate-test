@@ -1,5 +1,5 @@
 
-// LINT_TAG 279413579160BBD937731EF44EAB1C71984A75D3C492ED10D1199285C7F67318
+// LINT_TAG 228E19ECD6D696B84BF35D773D9F4625455C0F55FA85EF32C2401051898EAF19
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1091,6 +1091,7 @@ public class NotificationTemplateService {
         String lotCode = "";
         String totalRequiredQuantity = "";
         String issuedQuantity = "";
+        String lowerPartNumber = "";
         if(lotTransactionDetails != null) {
             planningGroup = lotTransactionDetails.getTransactionRecord().getPlanningGroup() != null ?
                     lotTransactionDetails.getTransactionRecord().getPlanningGroup() : planningGroup;
@@ -1106,6 +1107,9 @@ public class NotificationTemplateService {
                     lotTransactionDetails.getTotalRequiredQuantity().toString() : totalRequiredQuantity;
             issuedQuantity = lotTransactionDetails.getIssuedQuantity() != null ?
                     lotTransactionDetails.getIssuedQuantity().toString() : issuedQuantity;
+            lowerPartNumber = lotTransactionDetails.getLowerLevelPartNumber() != null ?
+                    lotTransactionDetails.getLowerLevelPartNumber() : lowerPartNumber;
+
         } else if(snTransactionDetails != null) {
             planningGroup = snTransactionDetails.getTransactionRecord().getPlanningGroup() != null ?
                     snTransactionDetails.getTransactionRecord().getPlanningGroup() : planningGroup;
@@ -1120,6 +1124,8 @@ public class NotificationTemplateService {
                     snTransactionDetails.getTotalRequiredQuantity().toString() : totalRequiredQuantity;
             issuedQuantity = snTransactionDetails.getIssuedQuantity() != null ?
                     snTransactionDetails.getIssuedQuantity().toString() : issuedQuantity;
+            lowerPartNumber = snTransactionDetails.getLowerLevelPartNumber() != null ?
+                    lotTransactionDetails.getLowerLevelPartNumber() : lowerPartNumber;
         }
         if(text.contains(generateKeyForFields("Planning Group"))) {
             text = text.replace(generateKeyForFields("Planning Group"), planningGroup);
@@ -1141,6 +1147,9 @@ public class NotificationTemplateService {
         }
         if(text.contains(generateKeyForFields("Issued Quantity"))) {
             text = text.replace(generateKeyForFields("Issued Quantity"), issuedQuantity);
+        }
+        if(text.contains(generateKeyForFields("Component"))) {
+            text = text.replace(generateKeyForFields("Component"), lowerPartNumber);
         }
         notificationTemplate.setContentText(text);
         return notificationTemplate;
