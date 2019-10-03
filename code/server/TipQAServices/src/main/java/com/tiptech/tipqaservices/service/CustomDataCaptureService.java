@@ -1,4 +1,4 @@
-// LINT_TAG B12DC31904E7A59BE1B08D93E657B9FA02F3CF2743BFE0E1786B07E6EC6D0A34
+// LINT_TAG 272E364BB4E604739F5091DAAA7EBCAE51347A4D83E322DD01F429218F2CCAEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,7 @@ import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -572,11 +573,13 @@ public class CustomDataCaptureService {
             session.flush();
             //updateRelation the relation table
             if(success) {
+                //This array is use to determine whether we need to save revision in GUiRecordsToElemets table or not.
+                String[] modulesToSaveRevision = {"SN", "IPS", "IPC", "RIS", "RIC"};
                 response.setCustomRecordDetail(customRecordToSave);
             
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentId : request.getElementIds().keySet()) {
-                    long maxRev = customElementDao.getUiElementByElementId(elmentId).getRevision();
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                     
@@ -589,7 +592,7 @@ public class CustomDataCaptureService {
                 }
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
-                    long maxRev = customElementDao.getUiElementByElementId(element.getElementId()).getRevision();
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
