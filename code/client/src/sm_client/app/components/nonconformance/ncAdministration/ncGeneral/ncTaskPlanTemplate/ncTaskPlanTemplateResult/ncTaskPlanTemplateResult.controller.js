@@ -1,4 +1,4 @@
-// LINT_TAG CA4F298D64FAE3B8D0189A48CFBC9960609986217CF9DEF9A5E4A8AC54F29F0
+// LINT_TAG 8079D55DE7CA575EDB09CC2C439D23D57BB8EE14FE18BBDB389B868F3B67C040
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -521,7 +521,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.oldRecord = this.LocationGridkey;
 
         angular.element('#taskCodeQuery').modal('show');
-        this.multiSelectTaskCodeFindForm = true;
+        this.multiSelectTaskCodeFindForm = false;
         openNcTaskCodeFindForm(this, false);
     }
 
