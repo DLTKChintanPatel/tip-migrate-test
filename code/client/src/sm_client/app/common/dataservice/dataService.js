@@ -1,4 +1,4 @@
-// LINT_TAG C3F18DB01060AFF59281E833A9342B5B34BC57938C19E39826B53C5EE5305092
+// LINT_TAG 432E97E2AAD492E275B22EBF0EFFD4DB9FE70EE4F10757AFA57FB48F01E1D451
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2037,6 +2037,10 @@ class DataService {
 
     createLinkedCA(params) {
         return this.doPut('ca/createLinkedCA', params);
+    }
+
+    isTaskPlansCompleted(params) {
+        return this.doPut('ca/isTaskPlansCompleted', params);
     }
 
     //Corrective Action -> Ca Type
