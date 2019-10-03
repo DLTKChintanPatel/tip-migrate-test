@@ -1,4 +1,4 @@
-// LINT_TAG E361230A39C1741783C06B3A41DA6973DC1D61C8190468706133FAF692ED3F86
+// LINT_TAG EF7F93F73970B9E935D133744658941F5713B75D6648104A55E40FDDF3E7EC4D
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -24,6 +24,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opNewRecord = false;
         this.newRec = 0;
         this.continueModel = [];
+        this.isCommaneOperation = false;
+        this.dataWithCommaneOperation = null;
 
         var self = this;
 
@@ -135,6 +137,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRowsByIndexes( this.selectedStepIndex );
+        this.clearCommonOperationCheck(this);
     }
 
     RowValidation(data) {
@@ -187,7 +190,23 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.recordEdited = true;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
+            if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
+                let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
+                warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
+
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if (res != this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.rowCancelChanges();
+                    }
+                });
+                this.clearCommonOperationCheck(this);
+            }
         }
+    }
+
+    clearCommonOperationCheck(self) {
+        self.dataWithCommaneOperation = null;
+        self.isCommaneOperation = false;
     }
 
     rowCancelChanges() {
@@ -213,6 +232,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
+        this.clearCommonOperationCheck(this);
     }
 
     deleteStepRelation() {
@@ -231,11 +251,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             let dataGrid = getGridInstance( this.gridListContainer );
             dataGrid.selectRows(this.selectedStep, false );
         }
+        this.clearCommonOperationCheck(this);
     }
 
     applyRequest() {
         this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
         this.continueModel = this.applyStepRelation;
+        this.clearCommonOperationCheck(this);
         angular.element('#yesRoutingOpWarningModal').modal('show');
     }
 
@@ -305,6 +327,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     cancelRequest() {
         this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
         this.continueModel = this.cancelStepRelation;
+        this.clearCommonOperationCheck(this);
         angular.element('#yesRoutingOpWarningModal').modal('show');
     }
 
@@ -330,6 +353,18 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
+
+            if (keys.length != 0 && ((e.component.getSelectedRowKeys()[0].commonOperation == 'T' || e.component.getSelectedRowKeys()[0].commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
+                self.dataWithCommaneOperation = e.component.getSelectedRowKeys()[0];
+                e.component.columnOption("commonOperation", "allowEditing", true);
+            }
+
+            if (self.dataWithCommaneOperation != null && keys.length != 0) {
+                if (e.component.getSelectedRowKeys()[0].commonOperation == 'F' || e.component.getSelectedRowKeys()[0].commonOperation == false) {
+                    self.isCommaneOperation = true;
+                }
+            }
+
             if ( keys.length == 0 && !self.newRec) {
                 if (this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.operationCode) {
                     let rowToSelect = e.component.getVisibleRows().find(row => {
@@ -378,6 +413,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         };
 
         gridConfig.onCellClick = ( e ) => {
+            if (e.data && ((e.data.commonOperation == 'T' || e.data.commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
+                self.dataWithCommaneOperation = e.data;
+                e.component.columnOption("commonOperation", "allowEditing", true);
+            }
+
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf( e.data );
                 e.component.selectRowsByIndexes( self.newRec );
