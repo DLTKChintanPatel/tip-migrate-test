@@ -1,4 +1,4 @@
-// LINT_TAG 19FF3E0A73B36992C9E0DF8C89C9BC27F02AAE7C83F9BACAAE68312170684C8
+// LINT_TAG D3D679F375634E51E5C20073B05377FE8CE780742C84AA767560D7ACB79B1651
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -18,7 +18,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 import javafx.util.Pair;
 import javax.persistence.TemporalType;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -2372,7 +2371,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             break;
                         }
                     } else {
-                        if(setupParameters.riNcBadDays>0 && setupParameters.riNcBadDays == cnt) {
+                        if(setupParameters.riNcBadQty>0 && setupParameters.riNcBadQty == cnt) {
                             ChangeEvent = cdsTemp.DC;
                             UpdateRI(TDirection.diTighten,
                                     PN,
@@ -2389,6 +2388,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     setupParameters.logId,
                                     setupParameters.logs,
                                     setupParameters.saveLog);
+                            break;
                         }
                     }
                 }
@@ -2748,11 +2748,13 @@ public class AutoSamplingDAO extends BaseDAO {
                 continue;
             }
             cdsSampData.ID = "O";
-            clonedList = clonedList.stream()
-                    .filter(entry -> ("O".equals(entry.ID)
-                    || (entry.SN == null
-                    || entry.SN != cdsSampData.SN)))
-                    .collect(Collectors.toList());
+            List<BuildProcessRIQueryDTO> filtered = new ArrayList<>();
+            for(BuildProcessRIQueryDTO entry : clonedList) {
+                if("O".equals(entry.ID) || (entry.SN == null || !entry.SN.equals(cdsSampData.SN))) {
+                    filtered.add(entry);
+                }
+            }
+            clonedList = filtered;
         }
         for(BuildProcessRIQueryDTO record: list){
             if("O".equals(record.ID)) {
@@ -2777,11 +2779,13 @@ public class AutoSamplingDAO extends BaseDAO {
                 continue;
             }
             cdsSampData.ID = "O";
-            clonedList = clonedList.stream()
-                    .filter(entry -> ("O".equals(entry.ID)
-                    || (entry.SN == null
-                    || entry.SN != cdsSampData.SN)))
-                    .collect(Collectors.toList());
+            List<BuildRIQueryDTO> filtered = new ArrayList<>();
+            for(BuildRIQueryDTO entry : clonedList) {
+                if("O".equals(entry.ID) || (entry.SN == null || !entry.SN.equals(cdsSampData.SN))) {
+                    filtered.add(entry);
+                }
+            }
+            clonedList = filtered;
         }
         for(BuildRIQueryDTO record: list){
             if("O".equals(record.ID)) {
@@ -2806,11 +2810,12 @@ public class AutoSamplingDAO extends BaseDAO {
                 continue;
             }
             cdsSampData.ID = "O";
-            clonedList = clonedList.stream()
-                    .filter(entry -> ("O".equals(entry.ID)
-                    || (entry.SN == null
-                    || entry.SN != cdsSampData.SN)))
-                    .collect(Collectors.toList());
+            List<BuildProcessIPQueryDTO> filtered = new ArrayList<>();
+            for(BuildProcessIPQueryDTO entry : clonedList) {
+                if("O".equals(entry.ID) || (entry.SN == null || !entry.SN.equals(cdsSampData.SN))) {
+                    filtered.add(entry);
+                }
+            }
         }
         for(BuildProcessIPQueryDTO record: list){
             if("O".equals(record.ID)) {
@@ -2964,7 +2969,7 @@ public class AutoSamplingDAO extends BaseDAO {
             qTemp.append(" AND (NC.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
         }
         qTemp.append(" AND (NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE WHERE ")
-                .append(" (BUSINESS_UNIT = NC.BUSINESS_UNIT) AND (APPLIES_TO_SAMPLING= ''T''))) ")
+                .append(" (BUSINESS_UNIT = NC.BUSINESS_UNIT) AND (APPLIES_TO_SAMPLING= 'T'))) ")
                 .append(" AND (NCSN IN (SELECT NCSN FROM NCLINE_D WHERE (CAUSE_CODE IN ")
                 .append(" (SELECT CAUSE_CODE FROM G_CAUSE_CODES WHERE ")
                 .append(" (BUSINESS_UNIT in (NC.BUSINESS_UNIT, :MBU)) AND (APPLIES_TO_SAMPLING = 'T')) ")
@@ -3230,7 +3235,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     null,
                     setupParameters.mbu));
         } else {
-            sb.append(" AND (BUSINESS_UNIT =:BU ");
+            sb.append(" AND (BUSINESS_UNIT =:BU) ");
         }
         sb.append(" AND (MOD_LINK_SN = (SELECT RISN FROM RI_RECORD WHERE (RISN = NONCONFORM.MOD_LINK_SN) AND (INSP_ORIGIN = 'R') ")
                 .append(" AND (USED_IN_AUTO_SAMP = 'F') ")
