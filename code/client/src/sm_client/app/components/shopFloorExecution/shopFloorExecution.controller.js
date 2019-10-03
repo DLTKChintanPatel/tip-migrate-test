@@ -1,4 +1,4 @@
-// LINT_TAG 55C34D82C17D139E9412E901B72BE6D2CBF5243264BEA4390F7435204D5B1F66
+// LINT_TAG F384BE9E2D5C872D430842AD40BBB0047F2A1939A023B2C6F72F9A9EEBEF6219
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7824,7 +7824,8 @@ class ShopFloorExecutionController extends ComponentController {
             "totalRequiredQuantity":         this.currentLowerRecord.totalRequiredQuantity,
             "issuedQuantity":                this.currentLowerRecord.issuedQuantity,
             "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
-            "project":                       transactionRecord.project
+            "project":                       transactionRecord.project,
+            "lowerLevelPartNumber":          this.currentLowerRecord.llPartNumber
         };
         if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
             this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
