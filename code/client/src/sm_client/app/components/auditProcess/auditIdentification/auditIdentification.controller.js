@@ -1155,6 +1155,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
         this.updateViews();
         this.clearRecordChanged();
+        super.setHeaderInfo(data.amRecord, this.parentScope);
     }
 
     assignDataToElements(data) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7ECFC89E2F9E1051163A2E2186D863893837EC3966281E77CA098DDD25D40475
+// LINT_TAG A18A4F5030789E1674C730844B5BCD9490DA89C78B84433AC17443D9EF103DAE
 'use strict';
 import {
     cloneDeep,
@@ -369,7 +369,8 @@ class NotificationTemplateFindFormController {
                 'Subinventory',
                 'Lot Code',
                 'Total Required Quantity',
-                'Issued Quantity'
+                'Issued Quantity',
+                'Component'
             ];
         }
 

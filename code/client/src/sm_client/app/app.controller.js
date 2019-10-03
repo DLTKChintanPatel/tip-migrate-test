@@ -1,4 +1,4 @@
-// LINT_TAG 7D7AF38EBB842E3BF3AB69F36C3697FA0974BF06BC62F7C1AA22815E703EC3E3
+// LINT_TAG E29F42AFBC51DC435CD8E3EC00AAE84634B295D899905859A45499F30399BA53
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1036,7 +1036,10 @@ class AppController extends ComponentController {
 
     userCanViewPage(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return this.userData.menuAccessMap && (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
+        return (this.userData &&
+                this.userData.menuAccessMap &&
+                (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
+                    this.userData.menuAccessMap[menuItem].menuItem != 'N'));
     }
 
     userCanViewPageForGt(menuItem) {
@@ -1687,7 +1690,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858'), 
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWOTravelerRpt858'),
                                         "name":       lang.WORK_ORDER_TRAVELER,
                                         "url":        "app.workordertraveller",
                                         "parentName": "app.workordertraveller",
@@ -1944,7 +1947,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.snprocreporttype",
                                         "accessType": this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
                                     },
-                                    
+
                                 ]
                             }
                         ]
@@ -2050,12 +2053,12 @@ class AppController extends ComponentController {
                         ]
                     }
                     ]
-                }, 
+                },
                 {
                     "menuName": lang.REPORTS,
-                    "ul": [
+                    "ul":       [
                         {
-                            "li":   [
+                            "li": [
                                 {
                                     "isVisible":  this.userCanViewPage('RIfrmRiWarning36'),
                                     "name":       lang.RI_WARNING,
@@ -2080,7 +2083,7 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
                             },
                         ]
-                    } ,
+                    },
                     {
                         "name": lang.GENERAL,
                         "li":   [
@@ -2249,7 +2252,7 @@ class AppController extends ComponentController {
                                     "parentName": "app.tcmworkorderrelation",
                                     "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
                                 },
-                                
+
                             ]
                         } ]
                     },
@@ -2274,7 +2277,7 @@ class AppController extends ComponentController {
                                     "parentName": "app.codemaintenance.inventorystatus",
                                     "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
                                 },
-                                
+
                             ]
                         } ]
                     },
@@ -2662,7 +2665,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.trainingmanagement.tmskilllevel",
                                         "accessType": this.userData.menuAccessMap.TMfrmGInspSkillLevel571 ? this.userData.menuAccessMap.TMfrmGInspSkillLevel571.accessType : "N"
                                     },
-                                    
+
                                 ]
                             }
                         ]
@@ -2697,7 +2700,7 @@ class AppController extends ComponentController {
                                         "parentName": "app.trainingmanagement.tmjobtoskill",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMJobToSkills598 ? this.userData.menuAccessMap.TMfrmTMJobToSkills598.accessType : "N"
                                     },
-                                    
+
                                 ]
                             },
                             {
@@ -3408,6 +3411,13 @@ class AppController extends ComponentController {
                         //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
                         // },
                         {
+                            "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
+                            "name":       lang.ASSET_FAMILY,
+                            "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
+                            "parentName": "app.codemaintenance.assetfamily",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                        },
+                        {
                             "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
                             "name":       lang.GT_TYPE,
                             "url":        "app.gttype.gttypelist",
@@ -3415,7 +3425,7 @@ class AppController extends ComponentController {
                             "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                         }
                     ]
-                } 
+                }
             ]
         });
         menuItemArr.push({
@@ -3633,7 +3643,7 @@ class AppController extends ComponentController {
                                     "parentName": "app.accesscontrol.transactionlog",
                                     "accessType": "E"
                                 }
-                                
+
                                 ]
                             }
                         ]
@@ -4381,7 +4391,7 @@ class AppController extends ComponentController {
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
                                         "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
-                                    }                                    
+                                    }
                                 ]
                             }
                         ]

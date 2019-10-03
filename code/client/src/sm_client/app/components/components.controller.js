@@ -546,9 +546,9 @@ class ComponentController {
         return elementWithoutDataSources;
     }
 
-    loadUILayout(params) {
+    loadUILayout(params, disableCache) {
         let key = JSON.stringify(params);
-        if (this.dataService.uiLayoutCache[key]) {
+        if (this.dataService.uiLayoutCache[key] && !disableCache) {
             return new Promise((resolve, reject) => {
                 resolve(angular.copy(this.dataService.uiLayoutCache[key]));
             });
@@ -1347,8 +1347,8 @@ class ComponentController {
                     "separator",
                     "bold",
                     "italic",
-                    // "strike",
-                    // "underline",
+                    "strike",
+                    "underline",
                     "separator",
                     "alignLeft",
                     "alignCenter",
@@ -1360,18 +1360,18 @@ class ComponentController {
                         "formatValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
-                    // "orderedList",
-                    // "bulletList",
+                    "orderedList",
+                    "bulletList",
                     "separator",
                     "color",
-                    // "background",
+                    "background",
                     "separator",
-                    // "link",
-                    // "image",
+                    "link",
+                    "image",
                     "separator",
                     "clear",
-                    // "codeBlock",
-                    // "blockquote"
+                    "codeBlock",
+                    "blockquote"
                 ]
             }
         };
@@ -1541,8 +1541,8 @@ export function getDefaultHtmlEditorConfig() {
                 "separator",
                 "bold",
                 "italic",
-                // "strike",
-                // "underline",
+                "strike",
+                "underline",
                 "separator",
                 "alignLeft",
                 "alignCenter",
@@ -1554,18 +1554,18 @@ export function getDefaultHtmlEditorConfig() {
                     "formatValues": [ 1, 2, 3, 4, 5, false ]
                 },
                 "separator",
-                // "orderedList",
-                // "bulletList",
+                "orderedList",
+                "bulletList",
                 "separator",
                 "color",
-                // "background",
+                "background",
                 "separator",
-                // "link",
-                // "image",
+                "link",
+                "image",
                 "separator",
                 "clear",
-                // "codeBlock",
-                // "blockquote"
+                "codeBlock",
+                "blockquote"
             ]
         }
     };

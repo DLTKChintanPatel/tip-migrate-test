@@ -1,4 +1,4 @@
-// LINT_TAG B9CB5027E345B712FC7100EA29F3828B2E3EE6A34E6A4FB396FF7BE84907CFDE
+// LINT_TAG A8E2359D47729147DBADA1F40668F0C7F5016F62E6AD98D76AFE6C12885C215F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import businessUnitPoDetail from './businessUnitPoDetail/businessUnitPoDetail';
 import businessUnitRiRoutings from './businessUnitRiRoutings/businessUnitRiRoutings';
 import businessUnitSrMonthlyResult from './businessUnitSrMonthlyResult/businessUnitSrMonthlyResult';
 import businessUnitDpmResults from './businessUnitDpmResults/businessUnitDpmResults';
+import businessUnitAutoSampling from './businessUnitAutoSampling/businessUnitAutoSampling';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
     'ui.router',
@@ -28,7 +29,8 @@ let businessUnitIntegration = angular.module('businessUnitIntegration', [
     businessUnitSrMonthlyResult.name,
     businessUnitRiRoutings.name,
     businessUnitDpmResults.name,
-    businessUnitPoDetail.name
+    businessUnitPoDetail.name,
+    businessUnitAutoSampling.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

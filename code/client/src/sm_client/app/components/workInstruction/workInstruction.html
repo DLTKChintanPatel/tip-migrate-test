@@ -91,7 +91,7 @@
             <div class="col-sm-6  has-feedback">
                 <label>{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id="planApprovalType" type="text" class="form-control input" list="approvalTypeList" ng-model="vm.domain.planningApprovalType" />
+                    <input id="planApprovalType" ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" type="text" class="form-control input" list="approvalTypeList" ng-model="vm.domain.planningApprovalType" />
                     <datalist id="approvalTypeList">
                         <option ng-repeat="approvaltype in vm.planApprovalTypes" value="{{approvaltype}}"></option>
                     </datalist>
@@ -130,7 +130,7 @@
                         {{vm.vari[0].LIST}}
                     </a>
                 </li>
-                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'routing'">
+                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
                     <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation"
                         aria-controls="tab_disposition"
                         role="tab">

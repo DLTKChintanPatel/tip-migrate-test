@@ -1,4 +1,4 @@
-// LINT_TAG ADD66B44A82BA2BB1A4420AB5969753EE6B1F1EC47EB02715C043C479947EFAB
+// LINT_TAG 6F707FD5A841D44D47460A29655046196E26D4E98C53DEA237C2B8393446325C
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -12,8 +12,8 @@ import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skill
 import $log from 'hlog';
 
 class mdRoutingQueryController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
@@ -132,7 +132,8 @@ class mdRoutingQueryController extends mdRoutingController {
 
     openOperation() {
         var params = {
-            "appliesTo": [ "APPLIES_TO_ROUTING" ],
+            "appliesTo":      [ "APPLIES_TO_ROUTING" ],
+            "nullPlanNumber": true
         };
         angular.element('#OperationFind').modal('show');
         openOperationFindForm(this, params);

@@ -119,7 +119,7 @@ class StandardTextFindFormController extends ComponentController {
         return this.dataService.copyAttachments( copyAttachmentsDTO )
             .then( result => {
                 this.attachmentGrp = result.data;
-                if(result.data) {
+                if (result.data) {
                     this.attachmentGrpUpdated = true;
                 }
             } );
@@ -174,7 +174,19 @@ class StandardTextFindFormController extends ComponentController {
         };
         this.setupAttachBars( this.standardTextAttachSettings );
     }
-    
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export function openStandardTextFindForm ( pageScope, businessUnit, module, copyToAttachmentDTO ) {

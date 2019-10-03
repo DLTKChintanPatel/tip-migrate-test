@@ -119,6 +119,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.applyMenuItemAccess();
             this.loadCommentMemoText();
             super.lockCa( this.caRecord.casn );
+            super.setHeaderInfo(this.caRecord, this.parentScope);
         }
 
         if (this.caRecord && this.caRecord.caStatus != "WA") {

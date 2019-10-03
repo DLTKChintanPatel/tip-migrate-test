@@ -97,12 +97,21 @@ class DmParentDocumentController extends dmEvaluationController {
             this.process();
         });
 
+        $scope.$on('RECORD_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
         $scope.$on('DM_SAVE_CHANGES', () => {
             this.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            self.domain.dmData.dmType = self.dmtypedomain.dmType;
+            self.saveConfiguration();
         });
 
         $scope.$on('DM_CANCEL_CHANGES', () => {
@@ -1260,6 +1269,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#parentDocumentId .tipitem',
             "ui-floating": true,
@@ -1267,6 +1277,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 // console.log('After: ' + logEntry);
             },
             "receive": () => {
@@ -1303,6 +1314,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1329,6 +1341,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.projectView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1355,6 +1368,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.classificationView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1381,6 +1395,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.linkView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1407,6 +1422,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.nonconfomView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1461,7 +1477,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "typeRev":      1,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result => {
+            super.loadUILayout(params, true).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1545,6 +1561,10 @@ class DmParentDocumentController extends dmEvaluationController {
         self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
         self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
         self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;
+        self.dmtypedomain.createNewDisable = true;
+        self.dmtypedomain.deleteDisable = true;
+        self.dmtypedomain.saveDataDisable = false;
+        self.dmtypedomain.edited = true;
     }
 
     //

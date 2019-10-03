@@ -1,4 +1,4 @@
-// LINT_TAG 83FC92C9241EE574613BC1225848EDF7BB1DE1CF16D98FF38F64D21DD1215046
+// LINT_TAG C5927422C65CFF4F217BA146BA5097FC6BFAFD51D14A98791F7A00F036EF0C08
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
@@ -37,7 +37,7 @@ class WorkOrderApprovalController extends WorkInstructionController {
 
     refreshWorkOrder(updatedWorkOrder) {
         if (updatedWorkOrder) {
-            this.domain.workInstructions.selectedWo = updatedWorkOrder;
+            Object.assign( this.domain.workInstructions.selectedWo, updatedWorkOrder );
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = updatedWorkOrder;
             this.setHeader();
             this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");

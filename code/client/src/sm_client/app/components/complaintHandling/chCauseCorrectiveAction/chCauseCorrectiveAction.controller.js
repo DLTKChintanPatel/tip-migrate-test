@@ -31,9 +31,14 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
@@ -79,6 +84,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         $scope.$on( 'CH_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.isChUpdating) {
@@ -134,15 +143,22 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#CHCauseParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHCauseParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
@@ -987,8 +1003,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
     /**When user click on validation icons for ChType setup, it doesn't update the actual value in ChType object. So we have to manualy update the ChType in domain object */
     updateChType( scope ) {
-        // let self = scope;
+        let self = scope;
         // self.chType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1007,32 +1024,34 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     saveConfiguration () {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveChType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
-                let generalView = this.getViewWithoutDataSources( this.generalView );
+        // this.saveChType().then( success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = this.getViewWithoutDataSources( this.generalView );
 
-                let uiLayout = { "adminDrawerView": CHDrawerView, "generalView": generalView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "adminDrawerView": CHDrawerView, "generalView": generalView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.chType.chType,
-                    "typeRev":      this.chType.typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result => {
-                    if ( result.message ) {
-                        this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessChCause' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.chType.chType,
+            "typeRev":      this.chType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result => {
+            if ( result.message ) {
+                this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessChCause' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     openTaskPlanning () {
