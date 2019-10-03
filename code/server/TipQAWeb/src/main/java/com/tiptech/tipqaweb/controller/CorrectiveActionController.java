@@ -1,4 +1,4 @@
-// LINT_TAG 9B05A41609D4E065C9E45E38A208A4336C44ECB1F12078249F62CD8306F4E634
+// LINT_TAG A7BAD374547FB887F6B8F8BB4007D787883FF19CFC07D92A81F768A8F2B956EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1459,6 +1460,19 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             response = new CaClsLetterResponseDTO();
             //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/isTaskPlansCompleted", method = RequestMethod.PUT)
+    public @ResponseBody ResponseDTO isTaskPlansCompleted(@RequestBody Correct req) {
+        ResponseDTO response = null;
+        try {
+            response = correctiveActionService.isTaskPlansCompletedForCa(req);
+        } catch (Exception e) {
+            response = new ResponseDTO();
+            response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
         return response;
