@@ -9261,3 +9261,4 @@ IP_GLOBAL_SETUP_PARAMS=IP Global Setup Parameters
 AUDIT_HISTORY = Audit History
 MANUFACTURING_PLAN_HISTORY = Manufacturing Plan History
 PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
+DUPLICATE_CUSTOM_ELEMENT_ADDED = Duplicate Custom Element Exists

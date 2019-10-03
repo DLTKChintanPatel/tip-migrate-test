@@ -85,7 +85,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUp
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
+import com.tiptech.tipqaservices.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
@@ -938,7 +938,12 @@ public class ShopFloorService {
             SFEInstructionDTO inst = new SFEInstructionDTO();
             inst.setAttachmentGrp( temp.getAttachmentGrpViewable() );
             inst.setAttachmentGrpBusinessUnit( temp.getBusinessUnit() );
-
+            inst.setSpecInstSn(temp.getSpecInstSn());
+            inst.setSpecInstRev(temp.getSpecInstRev());
+            
+            CustomElementGetRequestDTO customElements = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", "specificInstructions", temp.getSpecInstSn(), temp.getBusinessUnit());
+            inst.setElements(customDataCaptureService.getElementsByCustomRecord(customElements).getElements());
+            
             if ( temp.getAttachmentGrpViewable() != 0 ) {
                 AttachmentRequestDTO attReq = new AttachmentRequestDTO();
                 attReq.setAtRev( 0 );
