@@ -165,7 +165,7 @@ class RecordLockListController extends RecordLockController {
                         item.lockedForOffline = 'F';
                         item.recordLockedValue = false;
                         item.lockedForOfflineValue = false;
-                        item.lockBy = this.userData.loginId;
+                   //     item.lockBy = this.userData.loginId;
                         if(currentDateTime) {
                             item.lockDateValue = currentDateTime;
                         }
@@ -176,7 +176,7 @@ class RecordLockListController extends RecordLockController {
                         item.lockedForOffline = 'F';
                         item.recordLockedValue = false;
                         item.lockedForOfflineValue = false;
-                        item.lockBy = this.userData.loginId;
+                    //    item.lockBy = this.userData.loginId;
                         if(currentDateTime) {
                             item.lockDateValue = currentDateTime;
                         }

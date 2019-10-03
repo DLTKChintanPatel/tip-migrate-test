@@ -1,4 +1,4 @@
-// LINT_TAG 9E0FD4D548736D47CC338EA2D3438C53235F6FF0C16EE0C64FF84C97DAF2028A
+// LINT_TAG 392D697F0C87BC36C4EBEE6D3AA62446D50E9784B7A68A6BFAA01F7A40C8B0EC
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -331,8 +331,8 @@ class CaVoidQueryController extends CaVoidController {
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.caNumber) {
-            this.query.canumber = row.caNumber;
+        if ( row && row.canumber) {
+            this.query.canumber = row.canumber;
             angular.element( '#correctiveActionQuery' ).modal( 'hide' );
         }
     }

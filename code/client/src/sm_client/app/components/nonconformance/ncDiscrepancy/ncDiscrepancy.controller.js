@@ -1,4 +1,4 @@
-// LINT_TAG D46277CF674608B6A5831670B7A048EEE18D20D09937FCB89F01250DF7E047DE
+// LINT_TAG 63C8ADF21E92AAEBFF17B3F8586EFF39A8E848F6AB6380B0F51B440D4B4B1E94
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -724,8 +724,8 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.caNumber && this.ncLineItem ) {
-            this.ncLineItem.canumber = row.caNumber;
+        if ( row && row.canumber && this.ncLineItem ) {
+            this.ncLineItem.canumber = row.canumber;
             this.caChanged.add( this.scope.currentNumber );
             this.dataModified();
         }
