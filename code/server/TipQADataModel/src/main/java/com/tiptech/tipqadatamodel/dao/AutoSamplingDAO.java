@@ -1,4 +1,4 @@
-// LINT_TAG E00E338BF808A3CD63E6B656DAA711371CAD55DECD531A22EEA219E42CB7F15A
+// LINT_TAG 5B45684ECF889FA8B8FD230A81D56A37800CC01EE8D2096298B9519DA7A980D3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -3286,6 +3286,35 @@ public class AutoSamplingDAO extends BaseDAO {
             }
         }
     }
+    
+    public String AddBusinessUnit(String operand,
+            String businessUnit,
+            String tablePrefix,
+            boolean useMaster,
+            boolean includeChildBU,
+            String fieldName,
+            String mbu
+            ){
+        String result = "";
+        if(fieldName == null) {
+            fieldName = "BUSINESS_UNIT";
+        }
+        if(includeChildBU) {
+            result = GetPBUBusinessUnitINClause(businessUnit,
+                    operand,
+                    tablePrefix+fieldName,
+                    useMaster,
+                    mbu);
+        } else {
+            List<String> inList = new ArrayList<>();
+            inList.add(businessUnit);
+            if(useMaster && mbu != null) {
+                inList.add(mbu);
+            }
+            result = operand + " ( " + tablePrefix+fieldName + " IN ( "+ String.join(" , ", inList) +" ) ";
+        }
+        return result;
+    }
 
     /* Level 4 Methods */
     public String WCNCKeyRel(RI_AUTO_SAMP_RELATION relation, boolean isSiteManaged) {
@@ -3438,6 +3467,43 @@ public class AutoSamplingDAO extends BaseDAO {
             default:
                 result = " (NC_STATUS in ('CLS')) ";
                 break;
+        }
+        return result;
+    }
+    
+    public List<String> getChildBusinessUnits(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select BUSINESS_UNIT from G_BUSINESS_UNIT ");
+        sql.append("where (R_STATUS = 'A') ");
+        sql.append("  and (PARENT_BU = :businessUnit) ");
+        sql.append("  and (BUSINESS_UNIT <> PARENT_BU) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        List<String> response = query.list();
+        return response;
+    }
+    
+    public String GetPBUBusinessUnitINClause(String businessUnit,
+            String sqlOperator,
+            String busiessUnitColumnName,
+            boolean useMaster,
+            String mbu
+            ) {
+        String result = "";
+        List<String> inList = new ArrayList<>();
+        inList.add(businessUnit);
+        if(mbu != null && mbu.equals(businessUnit)) {
+            List<String> childs = getChildBusinessUnits(businessUnit);
+            childs.forEach(bu -> {
+                inList.add(bu);
+            });
+        }
+        if(useMaster && mbu != null) {
+            inList.add(mbu);
+        }
+        if(!inList.isEmpty()) {
+            result = sqlOperator + " ( " + busiessUnitColumnName + " IN ( "+ String.join(" , ", inList) +" ) ";
         }
         return result;
     }
