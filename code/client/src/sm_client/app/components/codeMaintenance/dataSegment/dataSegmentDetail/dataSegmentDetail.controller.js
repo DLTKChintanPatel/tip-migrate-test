@@ -1,4 +1,4 @@
-// LINT_TAG 5A51692DF3B41DC4E6CDA1257E9EF2740EDC0BBDB75DB1B42C89A3A82D9FC5FC
+// LINT_TAG 7653F58968F34F6E6B035E0D18A8580920E548D79E000CC0A4DE4FF5C733D760
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -955,7 +955,7 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.onEditorPreparing =  (e) => {
             var valueChangedSuper;
             if (e.parentType === "dataRow" && e.dataField === "label") {
-                e.editorOptions.readOnly = !this.isTimeLapseNewRow || !e.row.data.isFirstRow;
+                e.editorOptions.readOnly = !e.row.data.isFirstRow;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
@@ -1007,7 +1007,22 @@ class DataSegmentDetailController extends DataSegmentController {
                 });
             }
         };
-        gridConfig['height'] = 400;
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.row &&
+               (e.column.dataField == 'warnPriorToFailure' &&
+               (e.data.isFirstRow || !e.data.maxDuration))) {
+                e.cellElement.addClass('readonly');
+            } else if (e.row &&
+                ((e.column.dataField == 'label' && !e.data.isFirstRow) ||
+                ((e.column.dataField === "warnMinutes" || e.column.dataField === "minDuration" || e.column.dataField === "maxDuration") && e.data.isFirstRow))) {
+                e.cellElement.addClass('readonly');
+                let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
+                e.cellElement.html(fieldHtml);
+            }
+        };
+
+        gridConfig['height'] = 200;
         return gridConfig;
     }
 

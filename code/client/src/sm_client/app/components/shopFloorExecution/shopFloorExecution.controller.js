@@ -1,4 +1,4 @@
-// LINT_TAG F3DBB58BDDBAE727F74E9A5DC18CE53D358C3AE05098437F4B570B1D4F38EDD0
+// LINT_TAG F384BE9E2D5C872D430842AD40BBB0047F2A1939A023B2C6F72F9A9EEBEF6219
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5718,6 +5718,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.currentLowerRecord = row;
             }
         };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData && e.selectedRowsData.length == 0) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+            let row = this.getSelectedRow();
+            this.currentLowerRecord = row;
+        };
         gridConfig.onEditingStart = (e) => {
             if (e.data.isConfigComplete === 'T') {
                 e.cancel = true;
@@ -7035,11 +7043,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
         var eventGridRows = JSON.parse(eventAttribute);
-        for (var i = 0; i < list.length; i++) {
-            var item = list[i];
-            item.minDuration = eventGridRows[i + 1].minDuration || null;
-            item.maxDuration = eventGridRows[i + 1].maxDuration || null;
-            item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+        if (eventGridRows.length > 1) {
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                item.minDuration = eventGridRows[i + 1].minDuration || null;
+                item.maxDuration = eventGridRows[i + 1].maxDuration || null;
+                item.warnMinutes = eventGridRows[i + 1].warnMinutes || null;
+            }
         }
     }
 
@@ -7137,16 +7147,18 @@ class ShopFloorExecutionController extends ComponentController {
         this.timeLapseCommencementGridData = [ dateTimeRow ];
         this.timeLapseWarningData = {};
         this.timeLapseWarningData.currentTime = this.frmtDateToDate(warningData.currentDate);
-        this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
-        var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
-        var maxDurationRow = firstData.gridRows.find(x=> x.maxDuration);
-        var warnMinuteRow = firstData.gridRows.find(x=> x.warnMinutes);
-        this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
-        this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
-        firstData.gridRows.forEach(row => {
-            row.elapsedTime = elapsedTime;
-        });
-        this.timeLapseCompletionGridData = firstData.gridRows;
+        if (firstData.gridRows && firstData.gridRows.length > 0) {
+            this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
+            var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+            var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
+            var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
+            this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+            this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+            firstData.gridRows.forEach(row => {
+                row.elapsedTime = elapsedTime;
+            });
+            this.timeLapseCompletionGridData = firstData.gridRows;
+        }
         angular.element('#timeLapseWarningModal').modal('show');
 
         function getDateAfterDuration(duration) {
@@ -7812,7 +7824,8 @@ class ShopFloorExecutionController extends ComponentController {
             "totalRequiredQuantity":         this.currentLowerRecord.totalRequiredQuantity,
             "issuedQuantity":                this.currentLowerRecord.issuedQuantity,
             "workOrder":                     this.domain.selectedWorkOrderData.workOrder,
-            "project":                       transactionRecord.project
+            "project":                       transactionRecord.project,
+            "lowerLevelPartNumber":          this.currentLowerRecord.llPartNumber
         };
         if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
             this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
@@ -7837,8 +7850,8 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "transactionTypeId":       this.currentLowerLevelTransactionType.id,
+            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
             "transactionMaterialList": transactionMaterialList

@@ -1,4 +1,4 @@
-// LINT_TAG AFD092FC83A870FE0B007DB7547D361B8D2F30840F728A2E4A220040A02B5527
+// LINT_TAG EFE8FFF39920B8C1DD359CFF2A18441C6014986D5EF117FB2DA9AE0160A3C762
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -3385,7 +3385,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     correctiveActionFindFormGridClickOK(row) {
         if (row) {
-            this.updateModLinkNumForFindForm(row.caNumber);
+            this.updateModLinkNumForFindForm(row.canumber);
         }
     }
 

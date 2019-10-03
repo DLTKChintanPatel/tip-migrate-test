@@ -1,4 +1,4 @@
-// LINT_TAG F238A170759ADBF65876D219667387AEE13EF6511AD0E6D331AA069380EC55B
+// LINT_TAG D3F7F94A031027AAF6ADAA6A81850E772BE4F0C7A0CE56CB0EB0BEF483F2BC4E
 'use strict';
 import $log from 'hlog';
 
@@ -502,6 +502,7 @@ class OperationCustomDataCaptureService {
             {
                 "alignment":    'center',
                 "dataField":    'label',
+                "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.SEGMENT_NAME,
             },
@@ -509,6 +510,7 @@ class OperationCustomDataCaptureService {
                 "alignment":          'center',
                 "dataField":          'elementType',
                 "allowEditing":       false,
+                "cssClass":           'readonly',
                 "caption":            lang.SEGMENT_TYPE,
                 "calculateCellValue": function (data) {
                     let cellvalue = null;
@@ -524,6 +526,7 @@ class OperationCustomDataCaptureService {
                 "alignment":          'center',
                 "dataField":          'warnPriorToFailure',
                 "caption":            lang.WARN_PRIOR_TO_FAILURE,
+                "cssClass":           'readonly',
                 "allowEditing":       false,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
@@ -535,6 +538,7 @@ class OperationCustomDataCaptureService {
                 "alignment":          'center',
                 "dataField":          'warnMinutes',
                 "dataType":           'number',
+                "cssClass":           'readonly',
                 "caption":            lang.WARN_MINUTES,
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
@@ -546,6 +550,7 @@ class OperationCustomDataCaptureService {
                 "alignment":          'center',
                 "dataField":          'minDuration',
                 "dataType":           'number',
+                "cssClass":           'readonly',
                 "caption":            lang.MINIMUM_DURATION,
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
@@ -557,6 +562,7 @@ class OperationCustomDataCaptureService {
                 "alignment":          'center',
                 "dataField":          'maxDuration',
                 "dataType":           'number',
+                "cssClass":           'readonly',
                 "caption":            lang.MAXIMUM_DURATION,
                 "allowEditing":       false,
                 "calculateCellValue": function (data) {
@@ -587,6 +593,7 @@ class OperationCustomDataCaptureService {
                 "alignment":    'center',
                 "dataField":    'operationCodeEvaluated',
                 "dataType":     'text',
+                "cssClass":     'readonly',
                 "caption":      lang.OPERATION_CODE_EVALUATED,
                 "allowEditing": false
             }

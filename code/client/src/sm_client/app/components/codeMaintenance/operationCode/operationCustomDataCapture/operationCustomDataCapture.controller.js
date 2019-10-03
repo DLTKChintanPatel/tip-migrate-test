@@ -1,4 +1,4 @@
-// LINT_TAG D846AAE8CBED5AF5B9D7D36D43CD004B8812A2EEE180A6A8A6A464386A9099DC
+// LINT_TAG FF3894E3FB3416BD8043A37B097642852F495CE26CD1F15C48F0B8ED4B00C8B6
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -290,18 +290,20 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "caption":         this.vari[0].PIECE
             }
         ];
-        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
-            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
-                let column = {
-                    "alignment":          'center',
-                    "dataField":          customDataCaptureView[i].elementId,
-                    "caption":            customDataCaptureView[i].label,
-                    "dataType":           'boolean',
-                    "headerCellTemplate": (columnHeader, headerInfo) => {
-                        columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
-                    }
-                };
-                columns.push(column);
+        if (customDataCaptureView) {
+            for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+                if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                    let column = {
+                        "alignment":          'center',
+                        "dataField":          customDataCaptureView[i].elementId,
+                        "caption":            customDataCaptureView[i].label,
+                        "dataType":           'boolean',
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
+                        }
+                    };
+                    columns.push(column);
+                }
             }
         }
         this.viewPieceGrid = columns.length > 1 ? true : false;
@@ -452,7 +454,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             //Update the Piece Level grid
             let updatedColumns = this.generateColumnsFromElements();
             let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            dataGrid.option("columns", updatedColumns);
+            if (dataGrid) {
+                dataGrid.option("columns", updatedColumns);
+            }
             this.dataModified();
         } else {
             this.elemetToDelete = element;
@@ -852,6 +856,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             }
         };
 
+        gridConfig.onCellPrepared = (e) => {
+            if (e.row && e.column.dataField == 'label' && e.data.elementType == 'timeLapseEvent') {
+                e.cellElement.addClass('readonly');
+                let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
+                e.cellElement.html(fieldHtml);
+            }
+        };
+
         gridConfig.onRowUpdating = e => {
             console.log(e);
             selectedRow.isDataModified = true;
@@ -871,6 +883,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.customDataCaptureView[i].isDataModified = false;
             }
         }
+
+        var isModified = false;
+        this.originalTimeLapseEvents.forEach(event => {
+            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+                if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
+                    isModified = true;
+                }
+            }
+        });
+
+        this.isDataModified = isModified || this.isDataModified;
     }
 
     checkValidity(customDataCaptureView) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4FE992F039F66BE0252D52FF1E0B28F22C887D8712A1CE5E4A5B2EE6F1158895
+// LINT_TAG E29F42AFBC51DC435CD8E3EC00AAE84634B295D899905859A45499F30399BA53
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3409,6 +3409,13 @@ class AppController extends ComponentController {
                         //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
                         //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
                         // },
+                        {
+                            "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
+                            "name":       lang.ASSET_FAMILY,
+                            "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
+                            "parentName": "app.codemaintenance.assetfamily",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                        },
                         {
                             "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
                             "name":       lang.GT_TYPE,
