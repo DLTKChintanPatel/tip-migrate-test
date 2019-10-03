@@ -1,4 +1,4 @@
-// LINT_TAG 8692C9990325A4BF710A1A6D4806D10B4FAE1D3B1F6CC7BDD96FB126118A6264
+// LINT_TAG 58206D652E71DFCE5414BB20A5A7489DD93182F0D909C8759988EFBA77BE4A76
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1119,11 +1119,17 @@ class CaFollowUpController extends CorrectiveActionController {
         this.dataModified();
     }
 
-    setResetVerified () {
-        let today = new Date();
-        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = today : this.caRecord.caFlwDate = null;
-        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
-        this.dataModified();
+    async setResetVerified () {
+        if ( this.caRecord.caFlwOk == 'T' && await this.isTaskPlansCompleted() ) {
+            let today = new Date();
+            this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = today : this.caRecord.caFlwDate = null;
+            this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
+            this.dataModified();
+        } else if ( this.caRecord.caFlwOk == 'T' ) {
+            this.caRecord.caFlwOk = 'F';
+            this.warningMessage = this.vari[0].CAN_NOT_VERIFY_CA;
+            angular.element( '#warningMessCaFlw' ).modal( 'show' );
+        }
     }
 
     setResetPca () {
@@ -1162,6 +1168,34 @@ class CaFollowUpController extends CorrectiveActionController {
             this.saveData().then( () => {
                 this.processToWCL(reassignTo);
             } );
+        }
+    }
+
+    async isTaskPlansCompleted() {
+        if (this.caData && this.caData.calineCaCo && this.caData.calineCaCo.length > 0) {
+            let cont = false;
+            for (let caLine of this.caData.calineCaCo) {
+                if (caLine.detailTaskPlanReq == 'T') {
+                    cont = true;
+                    break;
+                }
+            }
+            if (cont) {
+                let params = {
+                    "businessUnit": this.caRecord.businessUnit,
+                    "casn":         this.caRecord.casn
+                };
+                let data = await this.caFollowUpService.isTaskPlansCompleted( params );
+                if ( data && data.data ) {
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return true;
+            }
+        } else {
+            return false;
         }
     }
 
