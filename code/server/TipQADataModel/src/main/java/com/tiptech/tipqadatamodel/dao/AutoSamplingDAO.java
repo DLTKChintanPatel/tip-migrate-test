@@ -1240,7 +1240,7 @@ public class AutoSamplingDAO extends BaseDAO {
             }
 
             for(; recordIdx<riQueryResultList.size(); recordIdx++) {
-                // Following code is replacing KeyEval; need to clarify about this
+                // Following code is replacing KeyEval
                 BuildProcessRIQueryDTO tblResults = riQueryResultList.get(recordIdx);
                 if (!tmpPartNum.equals(tblResults.partNumber)
                         || !tmpSupplier.equals(tblResults.supplier)
@@ -1530,7 +1530,7 @@ public class AutoSamplingDAO extends BaseDAO {
 
             for(; recordIdx<riQueryResultList.size(); recordIdx++) {
                 BuildProcessRIQueryDTO tblResults = riQueryResultList.get(recordIdx);
-                // Following code is replacing KeyEval; need to clarify about this
+                // Following code is replacing KeyEval
                 if (!tmpPartNum.equals(tblResults.partNumber)
                         || !tmpSupplier.equals(tblResults.supplier)
                         || !tmpSiteCode.equals(tblResults.siteCode)
@@ -2416,7 +2416,6 @@ public class AutoSamplingDAO extends BaseDAO {
             }
         }
     }
-    ///Done...
     /* Level 3 Methods */
     
     public void GetIPNCRecords(QueryClass slNonConform, String businessUnit){
@@ -2639,7 +2638,7 @@ public class AutoSamplingDAO extends BaseDAO {
         
         // in the s/w requirement there was a variable stmpUsedInSamp which was used
         // but no value assigned to it in earlier
-        // assigning some possible string to the variable; need to clarify
+        // assigning some possible string to the variable
         String stmpUsedInSamp = "";
         if("Z14".equals(aSampleType)) {
             stmpUsedInSamp = " (USED_IN_Z14_SAMP = 'F') ";
@@ -3289,7 +3288,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     null,
                     setupParameters.mbu));
         } else {
-            sb.append(" AND (BUSINESS_UNIT =:BU) "); // != Missing Bracket Previous : (BUSINESS_UNIT =:BU
+            sb.append(" AND (BUSINESS_UNIT =:BU) ");
         }
         
         sb.append(" AND (USED_IN_AUTO_SAMP = 'F') ");
