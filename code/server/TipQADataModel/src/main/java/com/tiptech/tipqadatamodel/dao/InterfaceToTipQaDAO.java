@@ -3604,7 +3604,7 @@ public class InterfaceToTipQaDAO {
                         gOperation.setOpControlInspection("F");
                         gOperation.setOpControlManufacturing("F");
                         gOperation.setOpControlOsp("F");
-                        gOperation.setRevision(0L);
+                        gOperation.setRevision(1L);
                         gOperation.setReworkStep("F");
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
