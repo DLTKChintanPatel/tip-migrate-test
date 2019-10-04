@@ -1,4 +1,4 @@
-// LINT_TAG E6826D07AE4F35E357B901BC3B98C8FE1087E21F27FB9C300E09111F1ED8A392
+// LINT_TAG 8F132FAA1485A097DB990517598686E0F928B08C6D2BAE6CCFA270136989F34F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -29,7 +29,7 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.isFirstLoad = false;
-        this.isTaskPlanEnable = false;
+        this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
@@ -242,20 +242,20 @@ class ncClosureController extends NonconformanceController {
     checkIfTaskPlanExist () {
         if ( !this.isFromNcUIConfig && this.ncData && ( ( this.ncType.activateDis == 'F' && this.ncData.nclines ) || ( this.ncType.activateDis == 'T' && this.ncData.nclinesD ) ) ) {
             if ( this.ncType.activateDispositionManager == 'T' ) {
-                this.isTaskPlanEnable = false;
+                if (this.ncLineItem) {
+                    this.ncLineItem.isTaskPlanEnable = false;
+                }
             } else {
                 if ( this.ncType.activateDis == 'F' ) {
                     for ( let i = 0;i < this.ncData.nclines.length;i++ ) {
-                        if ( this.ncData.nclines[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
+                        if ( this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                            this.ncData.nclinesCls[i].isTaskPlanEnable = true;
                         }
                     }
                 } else {
                     for ( let i = 0;i < this.ncData.nclinesD.length;i++ ) {
-                        if ( this.ncData.nclinesD[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
+                        if ( this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i] ) {
+                            this.ncData.nclinesCls[i].isTaskPlanEnable = true;
                         }
                     }
                 }
