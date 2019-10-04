@@ -1,4 +1,4 @@
-// LINT_TAG 58206D652E71DFCE5414BB20A5A7489DD93182F0D909C8759988EFBA77BE4A76
+// LINT_TAG 7EC2CC56BE229534D47381276A4CE0F99B6724A85B4AA40842F963BC127CC320
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1120,15 +1120,21 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     async setResetVerified () {
-        if ( this.caRecord.caFlwOk == 'T' && await this.isTaskPlansCompleted() ) {
+        if ( this.caRecord.caFlwOk == 'F' || (this.caRecord.caFlwOk == 'T' && await this.isTaskPlansCompleted()) ) {
             let today = new Date();
             this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = today : this.caRecord.caFlwDate = null;
             this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
             this.dataModified();
+            setTimeout(() => {
+                this.cascope.$apply();
+            });
         } else if ( this.caRecord.caFlwOk == 'T' ) {
             this.caRecord.caFlwOk = 'F';
             this.warningMessage = this.vari[0].CAN_NOT_VERIFY_CA;
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
+            setTimeout(() => {
+                this.cascope.$apply();
+            });
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG AEFF7342DE288C69FE95609678B9EFE4CA64465ECF90FC904B2EB11CBAA00676
+// LINT_TAG 4616A339614A22955BBF66817D570930C55EE6CD5FF7EDD5C4D8AEF4C876608C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -589,10 +589,26 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            this.ncLineItem.deleteTaskPlans = false;
+            this.dataModified();
         } else {
-            this.taskPlanEnable = false;
+            if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
+                let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.taskPlanEnable = false;
+                            this.ncLineItem.deleteTaskPlans = true;
+                            this.dataModified();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.ncLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            } else {
+                this.taskPlanEnable = false;
+                this.dataModified();
+            }
         }
-        this.dataModified();
     }
 
     dataModified () {
