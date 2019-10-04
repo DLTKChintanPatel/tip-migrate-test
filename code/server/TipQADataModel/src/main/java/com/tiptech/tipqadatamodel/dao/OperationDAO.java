@@ -1,4 +1,4 @@
-// LINT_TAG F717EF51B67D0B4AE0EAD7DC5ED7CBE5EB7AE29AEFEF33B58192E1114F924117
+// LINT_TAG 2901DACF94C4CCEE9B628CF09E1FFE34D34853DDB27A1B01C1FC23E83861FC93
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -69,8 +69,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0));
-        cr.add(Restrictions.eq("planRevision", 0));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
@@ -164,8 +164,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0));
-        cr.add(Restrictions.eq("planRevision", 0));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
@@ -465,13 +465,13 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("operationCode",operationCode));
         if (planNumber == null) {
-            cr.add(Restrictions.eq("planNumber", 0));
+            cr.add(Restrictions.eq("planNumber", 0L));
 
         } else {
             cr.add(Restrictions.eq("planNumber", planNumber));
         }
         if (planRevision == null) {
-            cr.add(Restrictions.eq("planRevision", 0));
+            cr.add(Restrictions.eq("planRevision", 0L));
         } else {
             cr.add(Restrictions.eq("planRevision", planRevision));
         }

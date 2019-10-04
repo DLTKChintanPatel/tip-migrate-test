@@ -1,4 +1,4 @@
-// LINT_TAG 36CCCC0EECF906B7A0EF788A8A2419E0A92BB0CEEC213FA95A19BE9357A87552
+// LINT_TAG E3759472C5AA52F82A839FF8B52DB6310BDE1CA95C66EF6F6A883A21287CF45
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -606,8 +606,8 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("planNumber", 0));
-        cr.add(Restrictions.eq("planRevision", 0));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GOperation factoryOperationData = (GOperation) cr.uniqueResult();
         return factoryOperationData;

@@ -1,4 +1,4 @@
-// LINT_TAG 40670A38BB6BB03DB664C3EBB09639534DFD57DF9AD15085ADCC0A85ABD8E53A
+// LINT_TAG D71B37A1B51B4BF08A027E9E1758307748F5F923CEBA69B36AF894A0A8C8946F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,8 +59,8 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("operationCode", operationCode));
         // plan details do not exist in bg process yet
-        cr.add(Restrictions.eq("planNumber", 0));
-        cr.add(Restrictions.eq("planRevision", 0));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
 //        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
