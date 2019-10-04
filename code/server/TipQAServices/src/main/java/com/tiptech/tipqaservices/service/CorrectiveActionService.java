@@ -1,4 +1,4 @@
-// LINT_TAG 4041694602C6212D039BE8653D2040B8CA42262189E963C2B6211B6B5A52C82A
+// LINT_TAG 6260F7456138A70C89C18BBDD844FB64606070CF56198183D706FFC0C89C0A88
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -163,6 +163,7 @@ import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
@@ -2373,6 +2374,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return true;
+    }
+    
+    public ResponseDTO isTaskPlansCompletedForCa(Correct caRecrod) throws Exception {
+        ResponseDTO response = new ResponseDTO();
+        boolean isTaskPlanCompleted = this.isTaskPlansCompleted(caRecrod);
+        response.setData(isTaskPlanCompleted);
+        return response;
     }
 
     public CAApprovalCommentsResponseDTO saveUpdateApprovalComments(CAApprovalCommentsRequestDTO req) throws Exception {
