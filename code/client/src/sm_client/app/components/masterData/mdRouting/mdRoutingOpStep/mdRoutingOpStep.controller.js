@@ -761,7 +761,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     selectOperationFind (rows) {
-        this.findFormLoaded.operationFindForm = false;
+        // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             this.gridKey.operationCode = rows[0].operationCode;
             this.opRecordedEdited = true;
