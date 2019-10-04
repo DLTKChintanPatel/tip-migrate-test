@@ -225,6 +225,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     trueToT(obj) {
+        obj.operationCode = obj.operationCode ? obj.operationCode.toUpperCase() :  obj.operationCode;
         obj.opControlManufacturing = obj.opControlManufacturing === true || obj.opControlManufacturing == 'T' ? 'T' : 'F';
         obj.opControlInspection = obj.opControlInspection === true || obj.opControlInspection == 'T' ? 'T' : 'F';
         obj.opControlOsp = obj.opControlOsp === true || obj.opControlOsp == 'T' ? 'T' : 'F';
