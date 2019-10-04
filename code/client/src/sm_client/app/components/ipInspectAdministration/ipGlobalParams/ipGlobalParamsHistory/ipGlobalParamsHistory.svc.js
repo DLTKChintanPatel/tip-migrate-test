@@ -26,7 +26,7 @@ class ipGlobalParamsHistoryService {
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.REVISED_BY
             }, 
         ];
 
