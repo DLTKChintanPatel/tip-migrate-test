@@ -1,4 +1,4 @@
-// LINT_TAG A1CF98B38A38F672FB58CDD22B8D195EEB45F11C9B95D72814216373FDA39FCB
+// LINT_TAG E6B44F9983181E00A603C9F34153D4F26AFE7EF68D047DD27FF7723F4002E0D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3373,6 +3373,12 @@ public class NonconformanceService {
                 }
                 if (!found) {
                     nonconformanceDAO.deleteNcLetter(nclineFromDb);
+                    nclineFromDb.setDeleteTaskPlans(true);
+                    try {
+                        this.deleteTaskIfNotRequiredInNcLine(nclineFromDb);
+                    } catch (Exception ex) {
+                        java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
                 }
             });
         }
@@ -3443,6 +3449,9 @@ public class NonconformanceService {
                     nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
                 }
                 nclineListResponse.add(nclineUpdate);
+                
+                //Delete the task plan if user choose to not to use task planning for the letter
+                this.deleteTaskIfNotRequiredInNcLine(nclineUpdate);
             }
         }
 
@@ -4461,6 +4470,12 @@ public class NonconformanceService {
                 }
                 if (!found) {
                     nonconformanceDAO.deleteNcLetterFromNclineD(nclineDFromDb);
+                    nclineDFromDb.setDeleteTaskPlans(true);
+                    try {
+                        this.deleteTaskIfNotRequiredInNcLineD(nclineDFromDb);
+                    } catch (Exception ex) {
+                        java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
                 }
             });
         }
@@ -4541,22 +4556,39 @@ public class NonconformanceService {
             nclineDListResponse.add(nclineDUpdate);
             
             //Delete the task plan if user choose to not to use task planning for the letter
-            if(nclineDUpdate.isDeleteTaskPlans()) {
-                List<String> letters = new ArrayList<>();
-                letters.add(nclineDUpdate.getNcLetter());
-                long[] lineNumbers = { nclineDUpdate.getLineNumber() };
-                List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), letters, lineNumbers);
-                for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
-                    nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
-                }  
-                nclineDUpdate.setDeleteTaskPlans(false);
-            }
+            this.deleteTaskIfNotRequiredInNcLineD(nclineDUpdate);
         }
         for(NclineD nclineD :nclineDListResponse){
             nclineD.setLetterAndLine(nclineD.getNcLetter()+String.valueOf(nclineD.getLineNumber()));
         }
         response.setNcLineDList(nclineDListResponse);
         return response;
+    }
+    
+    private void deleteTaskIfNotRequiredInNcLineD(NclineD nclineDUpdate) throws Exception{
+        if(nclineDUpdate.isDeleteTaskPlans()) {
+            List<String> letters = new ArrayList<>();
+            letters.add(nclineDUpdate.getNcLetter());
+            long[] lineNumbers = { nclineDUpdate.getLineNumber() };
+            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineDUpdate.getBusinessUnit(), nclineDUpdate.getNcsn(), letters, lineNumbers);
+            for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
+                nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+            }  
+            nclineDUpdate.setDeleteTaskPlans(false);
+        }
+    }
+    
+    private void deleteTaskIfNotRequiredInNcLine(Ncline nclineUpdate) throws Exception{
+        if(nclineUpdate.isDeleteTaskPlans()) {
+            List<String> letters = new ArrayList<>();
+            letters.add(nclineUpdate.getNcLetter());
+            long[] lineNumbers = { 1 };
+            List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineUpdate.getBusinessUnit(), nclineUpdate.getNcsn(), letters, lineNumbers);
+            for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
+                nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+            }  
+            nclineUpdate.setDeleteTaskPlans(false);
+        }
     }
 
     public NclineClsListDTO saveNclinesClsForNc(NclineClsListDTO req) throws Exception{
