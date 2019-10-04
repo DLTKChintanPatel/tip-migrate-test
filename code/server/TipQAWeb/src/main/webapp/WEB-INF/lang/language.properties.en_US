@@ -9270,3 +9270,4 @@ DUPLICATE_ASSET_FAMILY=A duplicate Asset Family already exists in the database.
 CANNOT_DELETE_ASSET_FAMILY=Cannot delete this Asset Family as it is being in the GT Master for one or more Asset Records. Please transfer all Assets to another  Asset Family before deleting the record
 AUTO_SAMPLING = Auto Sampling
 CAN_NOT_VERIFY_CA = Cannot verify this Corrective Action document. The Task Plan is not yet complete. Please complete the Task Plan before Continuing.
+WARN_CLEAR_TASK_PLANS = Any Nonconformance Task Plan records previously entered will be cleared out. Do you wish to continue?
