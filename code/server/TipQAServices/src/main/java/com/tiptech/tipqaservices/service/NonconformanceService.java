@@ -1,4 +1,4 @@
-// LINT_TAG 77BF782786F1758C202BB6EEFB728F41082F8D69797B589C0CEBDC38C31EB049
+// LINT_TAG A1CF98B38A38F672FB58CDD22B8D195EEB45F11C9B95D72814216373FDA39FCB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
@@ -4538,6 +4539,18 @@ public class NonconformanceService {
                 nonconformanceDAO.updateNcLineD(nclineDUpdate);
             }
             nclineDListResponse.add(nclineDUpdate);
+            
+            //Delete the task plan if user choose to not to use task planning for the letter
+            if(nclineDUpdate.isDeleteTaskPlans()) {
+                List<String> letters = new ArrayList<>();
+                letters.add(nclineDUpdate.getNcLetter());
+                long[] lineNumbers = { nclineDUpdate.getLineNumber() };
+                List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), letters, lineNumbers);
+                for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
+                    nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
+                }  
+                nclineDUpdate.setDeleteTaskPlans(false);
+            }
         }
         for(NclineD nclineD :nclineDListResponse){
             nclineD.setLetterAndLine(nclineD.getNcLetter()+String.valueOf(nclineD.getLineNumber()));
