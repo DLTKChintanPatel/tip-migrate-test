@@ -167,11 +167,11 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return (planNumber != null ? planNumber : 0L);
+        return planNumber; //(planNumber != null ? planNumber : 0L); DDD: Need to just pass as it is because logic is filtering out records with plancode 0 
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = (planNumber != null ? planNumber : 0L);
+        this.planNumber = planNumber; //(planNumber != null ? planNumber : 0L) DDD: Need to just pass as it is because logic is filtering out records with plancode 0
     }
 
     public String getCommonOperation() {
