@@ -100,7 +100,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             "opControlManufacturing": 'F',
             "opControlOsp":           'F',
             "fromHost":               'F',
-            "reworkStep":             'F'
+            "reworkStep":             'F',
+            "operationCode":          "",
+            "planNumber":             0,
+            "planRevision":           0,
 
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
@@ -205,6 +208,8 @@ class mdRoutingOpStepController extends mdRoutingController {
                 }
                 let dataGrid = getGridInstance( this.gridListContainer );
                 dataGrid.selectRows(this.selectedStep, false );
+                this.domain.applyOrCancelShow = true;
+            } else {
                 this.domain.applyOrCancelShow = true;
             }
         } else {
