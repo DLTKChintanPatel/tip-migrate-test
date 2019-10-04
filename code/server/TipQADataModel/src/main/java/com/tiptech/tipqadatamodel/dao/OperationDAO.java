@@ -1,4 +1,4 @@
-// LINT_TAG 70F8506B722F4DE4A110703DE480DA88B7BA7612463788633075EDDFFC68C13E
+// LINT_TAG F717EF51B67D0B4AE0EAD7DC5ED7CBE5EB7AE29AEFEF33B58192E1114F924117
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -69,8 +69,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.isNull("planNumber"));
-        cr.add(Restrictions.isNull("planRevision"));
+        cr.add(Restrictions.eq("planNumber", 0));
+        cr.add(Restrictions.eq("planRevision", 0));
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
@@ -164,8 +164,8 @@ public class OperationDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.isNull("planNumber"));
-        cr.add(Restrictions.isNull("planRevision"));
+        cr.add(Restrictions.eq("planNumber", 0));
+        cr.add(Restrictions.eq("planRevision", 0));
         if(!StringHelper.isNullorEmpty(rStatus)) {
             cr.add(Restrictions.eq("RStatus", rStatus));
         }
@@ -464,14 +464,15 @@ public class OperationDAO extends BaseDAO {
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("operationCode",operationCode));
-        if(planNumber == null) {
-            cr.add(Restrictions.isNull("planNumber"));
-        } else {            
+        if (planNumber == null) {
+            cr.add(Restrictions.eq("planNumber", 0));
+
+        } else {
             cr.add(Restrictions.eq("planNumber", planNumber));
         }
-        if(planRevision == null) {
-            cr.add(Restrictions.isNull("planRevision"));
-        } else {            
+        if (planRevision == null) {
+            cr.add(Restrictions.eq("planRevision", 0));
+        } else {
             cr.add(Restrictions.eq("planRevision", planRevision));
         }
         cr.add(Restrictions.eq("revision", revision));
