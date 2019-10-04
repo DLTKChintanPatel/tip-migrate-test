@@ -2,8 +2,7 @@
 'use strict';
 import $log from 'hlog';
 
-class AuditObjectiveCommentsListService
-{
+class AuditObjectiveCommentsListService {
     constructor (dataService) {
         this.dataService = dataService;
     }
@@ -15,25 +14,25 @@ class AuditObjectiveCommentsListService
     getAOCListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.DESCRIPTION
+            },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            }, 
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'datetime',
-                caption: lang.DATE_REVISED
-            }, 
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang.DATE_REVISED
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -44,6 +43,6 @@ class AuditObjectiveCommentsListService
     }
 }
 
-AuditObjectiveCommentsListService.factory.$inject = ['dataService'];
+AuditObjectiveCommentsListService.factory.$inject = [ 'dataService' ];
 
 export default AuditObjectiveCommentsListService;
