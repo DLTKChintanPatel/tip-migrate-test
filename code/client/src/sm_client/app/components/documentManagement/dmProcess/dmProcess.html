@@ -553,11 +553,10 @@
     </div>
 </div>
 
-<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform> -->
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
-<tipauditfindform lang="vm.vari[0]" pagescope="vm"></tipauditfindform>
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiploginidfindform'></tiploginidfindform>
+<tipauditfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipauditfindform'></tipauditfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipreceiverfindform'></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipponumberfindform'></tipponumberfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tiplocationfindform"></tiplocationfindform>

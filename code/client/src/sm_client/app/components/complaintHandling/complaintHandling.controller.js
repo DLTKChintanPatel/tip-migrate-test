@@ -1,4 +1,4 @@
-// LINT_TAG 977DC4BB90C063F84DE8AF2981972D38AE6B574323EB1607255CF4AB2B1E535C
+// LINT_TAG BC682DD7EF2101DE3818C30E227D0AA29FB6A8E20AB0C964933D8AD3C22D2AEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,9 @@ class ComplaintHandlingController extends ComponentController {
     constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
         super( name, dataService, $state, $q, $scope, complainthandlingdomain );
         this.domain = complainthandlingdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
         this.complainthandlingservice = complainthandlingservice;
         this.dataService = dataService;
         this.chscope = $scope;

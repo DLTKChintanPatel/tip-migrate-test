@@ -1,13 +1,13 @@
-// LINT_TAG A279273718816278F36B287C8B2437E83F4B1B8FB027D6501117F084A32102BF
+// LINT_TAG E2E99A75229E8BF7A186B15D2F7461C599F3413B5AB6B4A8E4AD4BB8B8883BA0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+// import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+// import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+// import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openProgramFindForm } from '../../../../common/programFindForm/programFindForm.controller';
@@ -244,11 +244,14 @@ class DmParentDocumentController extends dmEvaluationController {
     // }
 
     openProjectFindForm() {
-        let findFormParams = {};
-        // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        this.domain.findFormLoaded.tipprojectfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
 
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, findFormParams);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -260,28 +263,37 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
-        this.domain.dmData.dmRecord.project = selectedRow[0].project;
-        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
-        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
-        this.recordEdited();
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('hide');
+            this.domain.dmData.dmRecord.project = selectedRow[0].project;
+            this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
+            this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+            this.recordEdited();
+        }, 0);
     }
 
     openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "";
-        findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
-        findFormParams.contract = this.domain.dmData.dmRecord.contract;
-        findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
-        findFormParams.project = this.domain.dmData.dmRecord.project;
+        this.domain.findFormLoaded.tipprogramfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            findFormParams.moduleType = "";
+            findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
+            findFormParams.contract = this.domain.dmData.dmRecord.contract;
+            findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
+            findFormParams.project = this.domain.dmData.dmRecord.project;
 
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -291,8 +303,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openLocationForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, null); // Need to discuss for this param//enums.MODULE_NAME_NC
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, null); // Need to discuss for this param//enums.MODULE_NAME_NC
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -302,8 +317,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this); // Need to discuss for this param //"DM"
+        this.domain.findFormLoaded.tipfactoryfindform = true;
+        this.timeout(() => {
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this); // Need to discuss for this param //"DM"
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRow) {
@@ -313,8 +331,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openDepartmentFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.domain.findFormLoaded.tipdepartmentfindform = true;
+        this.timeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(selectedRow) {
@@ -324,20 +345,29 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openAuthorFindForm() {
-        this.idSwitch = 'author';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.idSwitch = 'author';
+            openLoginIdFindForm(this);
+            angular.element('#loginIdQuery').modal('show');
+        }, 0);
     }
 
     openOwnerFind() {
-        this.idSwitch = 'owner';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.idSwitch = 'owner';
+            openLoginIdFindForm(this);
+            angular.element('#loginIdQuery').modal('show');
+        }, 0);
     }
 
     openProductSubgroup() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.domain.findFormLoaded.tipproductsubgroupfindform = true;
+        this.timeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -349,8 +379,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openFracasIdentifierFind() {
-        angular.element('#fracasIdentifierQuery').modal('show');
-        openFracasIdentifierFindForm(this);
+        this.domain.findFormLoaded.tipfracasidentifierfindform = true;
+        this.timeout(() => {
+            angular.element('#fracasIdentifierQuery').modal('show');
+            openFracasIdentifierFindForm(this);
+        }, 0);
     }
 
     fracasIdentifierFindFormGridClickOK(rows) {
@@ -362,8 +395,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openProductgroup() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.domain.findFormLoaded.tipproductgroupfindform = true;
+        this.timeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -375,8 +411,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openDmCategory() {
-        angular.element('#dmCategoryQuery').modal('show');
-        openDMCategoryFindForm(this);
+        this.domain.findFormLoaded.tipdmcategoryfindform = true;
+        this.timeout(() => {
+            angular.element('#dmCategoryQuery').modal('show');
+            openDMCategoryFindForm(this);
+        }, 0);
     }
 
     dmCategoryFindFormGridClickOK(selectedRows) {
@@ -402,8 +441,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openKeyword() {
-        angular.element('#keywordQueryDm').modal('show');
-        openkeywordFindForm(this);
+        this.domain.findFormLoaded.tipkeywordfindform = true;
+        this.timeout(() => {
+            angular.element('#keywordQueryDm').modal('show');
+            openkeywordFindForm(this);
+        }, 0);
     }
 
     keywordFindFormGridClickOK(selectedRows) {
@@ -1140,7 +1182,10 @@ class DmParentDocumentController extends dmEvaluationController {
             "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":      false,
         };
-        openLinkedNcCreationPrompt( self, params);
+        this.domain.findFormLoaded.tiplinkednccreationprompt = true;
+        this.timeout(() => {
+            openLinkedNcCreationPrompt( self, params);
+        }, 0);
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -2471,8 +2516,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openAuditFindForm() {
-        angular.element('#auditQuery').modal('show');
-        openAuditFindForm(this, false);
+        this.domain.findFormLoaded.tipauditfindform = true;
+        this.timeout(() => {
+            angular.element('#auditQuery').modal('show');
+            openAuditFindForm(this, false);
+        },  0);
     }
 
     auditFindFormGridClickOK(rows) {
@@ -2485,8 +2533,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.domain.findFormLoaded.tipreceiverfindform = true;
+        this.timeout(() => {
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(row) {
@@ -2499,8 +2550,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openPoNumberFindForm() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this);
+        this.domain.findFormLoaded.tipponumberfindform = true;
+        this.timeout(() => {
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(rows) {

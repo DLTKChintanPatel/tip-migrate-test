@@ -1,4 +1,4 @@
-// LINT_TAG FC34657D9E86FD76AF9BF6092A3C57E0ACB37E6FF4BD79C6F208F46E541DC454
+// LINT_TAG 13F7CCF57AAA13AF6BF0FAF179B7EA24DBE582DEA12BE9F4ED71CB2159D4AA14
 'use strict';
 
 import $log from 'hlog';
@@ -13,7 +13,7 @@ import {
 } from '../../../../grid/grid.controller';
 
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class DmAssociatedChildDocumentController extends dmEvaluationController {
     constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -223,10 +223,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     openLocationCodeFindForm(index) {
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this);
-        }
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+                angular.element('#locationQuery').modal('show');
+                openLocationFindForm(this);
+            }
+        }, 0);
     }
 
     locationFindFormGridClickOK (selectedRows) {
@@ -238,10 +241,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     openDepartmentFindForm(index) {
-        this.selectMultipleRelation = false;
-        this.isAddingApprovalGroupRelation = true;
-        angular.element( '#dmNumberQuery' ).modal( 'show' );
-        openDmNumberFindForm( this );
+        this.domain.findFormLoaded.tipdmnumberfindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            this.isAddingApprovalGroupRelation = true;
+            angular.element('#dmNumberQuery').modal('show');
+            openDmNumberFindForm( this );
+        }, 0);
     }
 
     dmNumberFindFormGridClickOK(data) {

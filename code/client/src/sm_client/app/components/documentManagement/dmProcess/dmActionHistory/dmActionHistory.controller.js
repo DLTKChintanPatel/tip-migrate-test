@@ -1,4 +1,4 @@
-// LINT_TAG D6DA06E3272BF852B0B545663CD660112EBFCDC9C93D2A8ECD6729F3511DC16E
+// LINT_TAG 67B15752453C5381DD371845D4B1BEE9FB44109E547D74909E1690B2B7501FB8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -80,7 +80,7 @@ class dmActionHistoryController extends dmProcessController {
                         this.dmActionHistoryData = data.dmDocumentActionList;
                     } else {
                         this.dmActionHistoryData = [];
-                    } 
+                    }
                     this.firstLoad = true;
                     this.repaintGrid = true;
                 }
@@ -143,7 +143,7 @@ class dmActionHistoryController extends dmProcessController {
         };
         return gridConfig;
     }
-    
+
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.dmActionHistoryGridContainer);
         dataGrid.selectRows(this.selectedListRow, false);
@@ -161,7 +161,6 @@ class dmActionHistoryController extends dmProcessController {
     }
 
     getActionHistoryComments ( rowData ) {
-
         this.currentDmHistRecordIndex = this.domain.dmResults.indexOf(rowData);
         this.domain.selectedListRow = this.domain.dmResults[this.currentDmHistRecordIndex];
         this.domain.setSelectedListRow(rowData);
@@ -176,7 +175,7 @@ class dmActionHistoryController extends dmProcessController {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
-                }else{
+                } else {
                     this.currentActionHistoryComments = data.text;
                 }
             } );
@@ -187,7 +186,10 @@ class dmActionHistoryController extends dmProcessController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -195,15 +197,15 @@ class dmActionHistoryController extends dmProcessController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -211,7 +213,7 @@ class dmActionHistoryController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -234,7 +236,6 @@ class dmActionHistoryController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -242,8 +243,8 @@ class dmActionHistoryController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
