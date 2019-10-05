@@ -213,34 +213,34 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     loadMenuItemAccessList() {
-        if (this.domain.currentSelectedModule == 'GT' && this.domain.gtTool.menuGtAccessRecord) {
-            let params = {
-                "businessUnit":  this.userData.businessUnit,
-                "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-                "moduleType":    this.domain.currentSelectedModule,
-                "acGtsn":        this.domain.gtTool.menuGtAccessRecord.acGtsn ?
-                    this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
-            };
-            this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.menuItemAccessList) {
-                        this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
-                        this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
-                        this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
-                    } else {
-                        this.menuItemAccessGridData = [];
-                    }
-                }
-            });
-        } else {
+        if (this.domain.currentSelectedModule == 'GT' && !this.domain.gtTool.menuGtAccessRecord) {
             this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
             angular.element('#warningNoToolStockroom').modal('show');
             this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
             this.menuItemAccessGridData = [];
+            return;
         }
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "moduleType":    this.domain.currentSelectedModule,
+            "acGtsn":        this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
+        };
+        this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.menuItemAccessList) {
+                    this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
+                    this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
+                    this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
+                } else {
+                    this.menuItemAccessGridData = [];
+                }
+            }
+        });
     }
 
     listGetGridConfig(self) {
