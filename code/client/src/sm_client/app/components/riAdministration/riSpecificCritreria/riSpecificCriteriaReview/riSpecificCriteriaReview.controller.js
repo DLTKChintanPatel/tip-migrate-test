@@ -90,6 +90,9 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
             this.domain.modifiedCritRecord.isApprovedByModified = "T";
             this.isDataModified = true;
             this.saveRecord();
+            setTimeout(() => {
+                this.scope.$apply();
+            });
         }
     }
 
