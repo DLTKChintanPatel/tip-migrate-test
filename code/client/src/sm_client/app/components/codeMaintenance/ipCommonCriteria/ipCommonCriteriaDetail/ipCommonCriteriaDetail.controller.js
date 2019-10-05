@@ -679,6 +679,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
