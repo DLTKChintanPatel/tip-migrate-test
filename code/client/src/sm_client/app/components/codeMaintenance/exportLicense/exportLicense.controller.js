@@ -79,6 +79,7 @@ class ExportLicenseController extends ComponentController {
         this.domain.currentSelectedRecord.exportLicense = "";
         this.domain.currentSelectedRecord.exportLicenseDesc = "";
         this.domain.currentSelectedRecord.exportCommentMtsn = 0;
+        this.domain.exportLicenseRelations = [];
         this.$state.go( 'app.exportlicense.exportlicenseformview', {}, { "reload": 'app.exportlicense.exportlicenseformview' } );
         // this.scope.$broadcast('CREATE_EXPORT_LICENSE_DATA');
     }
@@ -171,6 +172,7 @@ class ExportLicenseController extends ComponentController {
             this.$state.go( 'app.exportlicense.exportlicensegridview', {}, { "reload": 'app.exportlicense.exportlicensegridview' } );
         } else if (params.isNew) {
             this.domain.exportLicenseListGridData.push(result.exportLicenseRecord);
+            this.domain.currentRecordIndex = this.domain.exportLicenseListGridData.length - 1;
         } else if (params.isDeleting) {
             this.domain.exportLicenseListGridData.splice(this.domain.exportLicenseListGridData.indexOf(params.exportLicenseRecord), 1);
             this.$state.go( 'app.exportlicense.exportlicensegridview', {}, { "reload": 'app.exportlicense.exportlicensegridview' } );

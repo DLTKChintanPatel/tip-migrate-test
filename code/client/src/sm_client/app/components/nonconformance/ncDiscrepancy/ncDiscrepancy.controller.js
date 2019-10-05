@@ -1,4 +1,4 @@
-// LINT_TAG 63C8ADF21E92AAEBFF17B3F8586EFF39A8E848F6AB6380B0F51B440D4B4B1E94
+// LINT_TAG FF29895640A86F85C22818BDF24FB596210127A949EE11F4EC891E2B5B3E56D8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -838,14 +838,28 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     enableDisableTaskPlanButton () {
-        this.taskPlanEnable = true;
-        // if ( this.ncType.activateDis == 'F' ) {
-        if ( ( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F' ) ) {
-            this.taskPlanEnable = false;
-        } else if ( this.ncLineItem.detailTaskPlanReq == 'T' ) {
+        if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            this.ncLineItem.deleteTaskPlans = false;
+            this.dataModified();
+        } else {
+            if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
+                let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.taskPlanEnable = false;
+                            this.ncLineItem.deleteTaskPlans = true;
+                            this.dataModified();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.ncLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            } else {
+                this.taskPlanEnable = false;
+                this.dataModified();
+            }
         }
-        // }
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {

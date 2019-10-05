@@ -460,9 +460,9 @@ class AuditIdentificationController extends AuditProcessController {
         //     if (success) {
         //         let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
         //         let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
-                this.updateRecordsToElementsRelation();
-                let auditType = this.domain.getAmType();
-                this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
+        this.updateRecordsToElementsRelation();
+        let auditType = this.domain.getAmType();
+        this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
         //     }
         // });
     }
@@ -1603,6 +1603,7 @@ class AuditIdentificationController extends AuditProcessController {
                 for (let i = 0; i < selectedRows.length; i++) {
                     let element = {
                         "commRefNum":       selectedRows[i].commRefNum,
+                        "description":      selectedRows[i].commDesc,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,
                         "amsn":             this.auditIdentificationData.amRecord.amsn,
@@ -1712,6 +1713,7 @@ class AuditIdentificationController extends AuditProcessController {
                 for (let i = 0;i < selectedRows.length;i++) {
                     let element = {
                         "partNumber":       selectedRows[i].partNumber,
+                        "description":      selectedRows[i].partDesc,
                         "partRevision":     selectedRows[i].partRevision,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,
@@ -1820,6 +1822,7 @@ class AuditIdentificationController extends AuditProcessController {
                     let element = {
                         "amsn":             this.auditIdentificationData.amRecord.amsn,
                         "partGroup":        selectedRows[i].partGroup,
+                        "description":      selectedRows[i].partGroupDesc,
                         "businessUnit":     this.userData.businessUnit,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,
@@ -1916,6 +1919,7 @@ class AuditIdentificationController extends AuditProcessController {
                     let element = {
                         "amsn":             this.auditIdentificationData.amRecord.amsn,
                         "processCode":      selectedRows[i].processCode,
+                        "description":      selectedRows[i].processDesc,
                         "businessUnit":     this.userData.businessUnit,
                         "whoModified":      this.userData.loginId,
                         "dateModified":     null,

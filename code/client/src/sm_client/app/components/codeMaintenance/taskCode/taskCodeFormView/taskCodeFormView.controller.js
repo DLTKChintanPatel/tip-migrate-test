@@ -174,7 +174,7 @@ class TaskCodeFormViewController extends TaskCodeController {
     }
 
     isMemoViewOnly() {
-        return this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
+        return this.domain.viewOnly || !this.record || this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
     }
 }
 

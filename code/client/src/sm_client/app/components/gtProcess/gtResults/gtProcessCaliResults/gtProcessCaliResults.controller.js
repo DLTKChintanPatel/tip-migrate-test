@@ -825,7 +825,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isUpdating":               !isComplete,
             "gtCalRecordDTO":           currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
-            "gtType":                   this.domain.gtType,
+            "gtType":                   this.domain.gtType.gtype,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,
             "gtsn":                     this.domain.gtSelectRow.gtsn,
             "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,

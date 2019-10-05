@@ -100,7 +100,10 @@ class mdRoutingOpStepController extends mdRoutingController {
             "opControlManufacturing": 'F',
             "opControlOsp":           'F',
             "fromHost":               'F',
-            "reworkStep":             'F'
+            "reworkStep":             'F',
+            "operationCode":          "",
+            "planNumber":             0,
+            "planRevision":           0,
 
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
@@ -206,6 +209,8 @@ class mdRoutingOpStepController extends mdRoutingController {
                 let dataGrid = getGridInstance( this.gridListContainer );
                 dataGrid.selectRows(this.selectedStep, false );
                 this.domain.applyOrCancelShow = true;
+            } else {
+                this.domain.applyOrCancelShow = true;
             }
         } else {
             this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
@@ -220,6 +225,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     trueToT(obj) {
+        obj.operationCode = obj.operationCode ? obj.operationCode.toUpperCase() :  obj.operationCode;
         obj.opControlManufacturing = obj.opControlManufacturing === true || obj.opControlManufacturing == 'T' ? 'T' : 'F';
         obj.opControlInspection = obj.opControlInspection === true || obj.opControlInspection == 'T' ? 'T' : 'F';
         obj.opControlOsp = obj.opControlOsp === true || obj.opControlOsp == 'T' ? 'T' : 'F';
@@ -755,9 +761,10 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     selectOperationFind (rows) {
-        this.findFormLoaded.operationFindForm = false;
+        // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             this.gridKey.operationCode = rows[0].operationCode;
+            this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.opRecordedEdited = true;
         }
     }

@@ -213,6 +213,13 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     loadMenuItemAccessList() {
+        if (this.domain.currentSelectedModule == 'GT' && !this.domain.gtTool.menuGtAccessRecord) {
+            this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
+            angular.element('#warningNoToolStockroom').modal('show');
+            this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
+            this.menuItemAccessGridData = [];
+            return;
+        }
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
