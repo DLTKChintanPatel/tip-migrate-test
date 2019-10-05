@@ -1,4 +1,4 @@
-// LINT_TAG 9A4FBEC62814510CE3E322D0479650ADFFF10E28A70D8028A96744C7724D5669
+// LINT_TAG BCE4C851E5ABE50FA7C9B1E1B57291384F5D03C8250B55C731FA4D1F1E00BC2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -872,8 +872,8 @@ public class SnProcDAO extends BaseDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
         // could not test since there is no way to invoke this function
-        cr.add(Restrictions.isNull("planNumber"));
-        cr.add(Restrictions.isNull("planRevision"));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.add( Restrictions.eq( "RStatus", "A" ) );
 
         return (GOperation) cr.uniqueResult();

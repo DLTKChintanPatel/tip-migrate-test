@@ -1,4 +1,4 @@
-// LINT_TAG 57AD9F8CD941D65F4C4EA2757868F0B12397CB9E69E1C98112A3B5B84CBBD26C
+// LINT_TAG F1A12CAA774E421AEE488B21F2BE31AD5F9A68E34A2C7B187F78E93338E2BAF4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -402,7 +402,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             logger.log(Level.DEBUG, "The query information is: " + sql.toString());
             logger.log(Level.DEBUG,
-                    " BUSINESS_UNITS = " + businessUnits.toString() + " orderNum=" + orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
+                    " BUSINESS_UNITS = " + businessUnits.toString() + ", orderNum=" + orderNum + ", operation=" + operation + ", stepOrder=" + stepOrder + ", subStepOrder=" + subStepOrder);
 
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse) {
