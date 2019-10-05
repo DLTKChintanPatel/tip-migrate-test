@@ -764,6 +764,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             this.gridKey.operationCode = rows[0].operationCode;
+            this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.opRecordedEdited = true;
         }
     }
