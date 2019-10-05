@@ -1,4 +1,4 @@
-// LINT_TAG 11162EE0F519820C4CC8AABC964F3452831C56058A6EE47FB05DD20D7734A8DC
+// LINT_TAG 57AD9F8CD941D65F4C4EA2757868F0B12397CB9E69E1C98112A3B5B84CBBD26C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -563,7 +563,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.STEP_ORDER, \n");
             sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
-            sql.append("NONCONFORM.BUSINESS_UNIT \n");
+            sql.append("NONCONFORM.BUSINESS_UNIT, \n");
+            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -717,11 +719,13 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
                 ncRecord.setWorkCenterDesc((String) item[70]);
                 ncRecord.setBusinessUnit((String) item[71]);
+                ncRecord.setProprietary((String) item[72]);
+                ncRecord.setCountryCode((String) item[73]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 71;
+                    int i = 73;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

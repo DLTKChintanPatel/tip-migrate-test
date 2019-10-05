@@ -1,4 +1,4 @@
-// LINT_TAG 595CA30F0E4AED86E700319A7F98729FDAB318CD504B5048D238D80501A54D18
+// LINT_TAG 27E790166C5B954B8C384F1377F292D204368A7862158F73CD0809F5AA3A3FE5
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -102,7 +102,24 @@ public class ExportLicenseDAO extends BaseDAO {
 
         return qryResult;
     }
-
+    
+    public List<AcExportLicenseDetail> getExportLicenses(List<String> exportLicense, List<String> businessUnits) {
+        if(!exportLicense.isEmpty()) {
+            StringBuilder sql = new StringBuilder(512);
+            sql.append(exportLicenseString());  
+            sql.append(" AND AC_EXPORT_LICENSE.EXPORT_LICENSE IN (:exportLicense) \n");
+            
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("businessUnitList", businessUnits);
+            query.setParameterList("exportLicense", exportLicense);
+            query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+            return query.list();        
+        } else {
+            return new ArrayList<>();
+        }
+    }
+    
     public boolean doesExportLicenseRelationExist(List<String> exportLicense, List<String> businessUnits, String partNumber, String countryCode) {
         boolean isExportLicenseRelationExist = false;
 
