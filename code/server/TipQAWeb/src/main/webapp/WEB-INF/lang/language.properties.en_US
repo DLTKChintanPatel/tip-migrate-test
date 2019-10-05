@@ -9271,3 +9271,4 @@ CANNOT_DELETE_ASSET_FAMILY=Cannot delete this Asset Family as it is being in the
 AUTO_SAMPLING = Auto Sampling
 CAN_NOT_VERIFY_CA = Cannot verify this Corrective Action document. The Task Plan is not yet complete. Please complete the Task Plan before Continuing.
 WARN_CLEAR_TASK_PLANS = Any Nonconformance Task Plan records previously entered will be cleared out. Do you wish to continue?
+WARNING_STOCKROOM_TOOLTYPE_RELATION = There are no tool/stockroom relations set up for this security group.\n Edit Admin>Access Control>Security Group Maintentance - StockRoom / Tooltype relation tabsheet.
