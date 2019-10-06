@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
@@ -146,6 +147,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.text.StrSubstitutor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -256,6 +258,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private NonconformanceReportService nonconformanceReportService;
+    
+    @Autowired
+    private ReceivingInspectionCodeMaintenanceService receivingInspectionCodeMaintenanceService;
 
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
@@ -2804,7 +2809,7 @@ public class TraceableConfigurationListService {
                 listRow.setLotCode(treeRecord.getLotCode());
                 listRow.setSnNumber(treeRecord.getLlSerialNumber());
                 listRow.setPartNumberDesc(treeRecord.getPartDesc());
-                listRow.setFolderLoc(getPathNameForSpecificSerial(topLevelFolderName, treeRecord, printableList));
+                listRow.setFolderLoc(getPathNameForSpecificSerial(topLevelFolderName, treeRecord, printableList, true));
                 lowerLevelList.add(listRow);
             }
         }
@@ -3163,7 +3168,9 @@ public class TraceableConfigurationListService {
         List<Long> acceptedParentIds = new ArrayList();
         List<Long> directPath = new ArrayList();
         TraceableIndenturedTreeView currentSerial = request.getSelectedIndenturedRecord();
+        Long selectedIndentureLevel = findLevelForLowerRecord(currentSerial, treeList);
         Long currentParentId = currentSerial.getParentId();
+        
         directPath.add(currentSerial.getKeyId());
         while(currentParentId !=0) {
             currentSerial = findSpecificRecordByKeyIdFromTreeList(currentParentId, treeList);
@@ -3178,22 +3185,39 @@ public class TraceableConfigurationListService {
         finalFolderPath = topLevelFolderName + File.separator + finalFolderPath;
         List<File> directoriesToBeCreated = new ArrayList();
         directoriesToBeCreated.add(new File(finalFolderPath));
-        List<TraceableIndenturedTreeView> printableList = treeList
-                .stream()
-                .filter(record -> acceptedParentIds.contains(record.getParentId()))
-                .collect(Collectors.toList());
+        List<TraceableIndenturedTreeView> printableList = new ArrayList();
         printableList.add(request.getSelectedIndenturedRecord());
-        for(TraceableIndenturedTreeView record : printableList) {
-            if(!directPath.contains(record.getKeyId())) {
-                directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, printableList)));
+        for(TraceableIndenturedTreeView record : treeList) {
+            if (findLevelForLowerRecord(record, treeList) < selectedIndentureLevel) {
+                printableList.add(record);
+                if (record.getParentId() != 0) {
+                    directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, treeList, false)));
+                }
             }
         }
+//        List<TraceableIndenturedTreeView> printableList = treeList
+//                .stream()
+//                .filter(record -> acceptedParentIds.contains(record.getParentId()))
+//                .collect(Collectors.toList());
+//        printableList.add(request.getSelectedIndenturedRecord());
+//        for(TraceableIndenturedTreeView record : printableList) {
+//            if(!directPath.contains(record.getKeyId())) {
+//                directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, printableList)));
+//            }
+//        }
         try {
+            File topLevelFolder = new File(topLevelFolderName);
+            if (topLevelFolder.exists()) {
+                FileUtils.cleanDirectory(topLevelFolder);
+                FileUtils.forceDelete(topLevelFolder);
+            }
             boolean folderStructureCreated = true;
             for(File file : directoriesToBeCreated) {
-                if(!file.mkdirs()) {
-                    folderStructureCreated = false;
-                }
+//                if (file.exists()) {
+//                    FileUtils.cleanDirectory(file);
+//                    FileUtils.forceDelete(file);
+//                }
+                FileUtils.forceMkdir(file);
             }
             if(folderStructureCreated) {
                 logger.info("Folder Structure created");
@@ -3231,7 +3255,7 @@ public class TraceableConfigurationListService {
         return level;
     }
     
-    public String getPathNameForSpecificSerial(String topLevelName, TraceableIndenturedTreeView currentSerial, List<TraceableIndenturedTreeView> treeList) {
+    public String getPathNameForSpecificSerial(String topLevelName, TraceableIndenturedTreeView currentSerial, List<TraceableIndenturedTreeView> treeList, Boolean forHlink) {
         String pathName = currentSerial.getLlPartNumber() != null ? currentSerial.getLlPartNumber() : ""
                 + "_"
                 + currentSerial.getLlSerialNumber() != null ? currentSerial.getLlSerialNumber() : ""
@@ -3247,7 +3271,15 @@ public class TraceableConfigurationListService {
             }
             currentParentId = currentSerial.getParentId();
         }
-        pathName = topLevelName + File.separator + pathName;
+        if (isNullorEmpty(pathName)) {
+            pathName = topLevelName;
+        }
+        else if (forHlink){
+            pathName = pathName;
+        }
+        else {
+            pathName = topLevelName + File.separator + pathName;
+        }
         return pathName;
     }
     
@@ -3272,7 +3304,7 @@ public class TraceableConfigurationListService {
                 continue;
             }
             FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
-            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getName()));
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath()));
             int currentFileLen = fileInputStream.read(fileBuff);
             while(currentFileLen > 0) {
                 zipOut.write(fileBuff, 0, currentFileLen);
@@ -3298,30 +3330,35 @@ public class TraceableConfigurationListService {
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
                         String filePath = file.getAbsolutePath()+ File.separator + nc.getNcPn() + "_" + nc.getNcnumber() + ".pdf";
-                        moveFile(response.getFilename(), filePath);
+                        OutputStream pdfOutStream = new FileOutputStream(filePath);
+                        pdfOutStream.write(response.getAttachment());
+                        pdfOutStream.close();
+//                        moveFile(response.getFilename(), filePath);
                     }
                 }
                 if(request.isGenerateRI()) {
-//                    List<Nonconform> ncList = nonconformanceDAO.getNcList(printableItem.getLlPartNumber(), printableItem.getLlSerialNumber(), printableItem.getLotCode(), printableItem.getHeatCode(), printableItem.getDateCode(), printableItem.getBusinessUnit());
-//                    for(Nonconform nc : ncList) {
-//                        NcBaseDTO ncReq = new NcBaseDTO();
-//                        ncReq.setNcsn(nc.getNcsn());
-//                        ncReq.setNcType(nc.getNcType());
-//                        ncReq.setBusinessUnit(request.getBusinessUnit());
-//                        ReportResponseDTO response = nonconformanceReportService.generateNcReport(ncReq);
-//                        String folderName = getCurrentFolderNameForReport(printableItem);
-//                        File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
-//                        String filePath = file.getAbsolutePath()+ File.separator + nc.getNcPn() + "_" + nc.getNcnumber() + ".pdf";
-//                        moveFile(response.getFilename(), filePath);
-//                    }
+                    List<RiRecord> riList  = itemDAO.getRiRecordsForTraceeableConfigurationReport(printableItem.getLlPartNumber(), printableItem.getLlSerialNumber(), printableItem.getLotCode(), printableItem.getHeatCode(), printableItem.getDateCode(), printableItem.getBusinessUnit());
+                    for(RiRecord ri : riList) {
+                        ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
+                        riReportRequest.setRisn(ri.getRisn());
+                        riReportRequest.setBusinessUnit(request.getBusinessUnit());
+                        ReportResponseDTO response = receivingInspectionCodeMaintenanceService.generateRiReport(riReportRequest);
+                        String folderName = getCurrentFolderNameForReport(printableItem);
+                        File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
+                        String filePath = file.getAbsolutePath()+ File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum()+ ".pdf";
+                        OutputStream pdfOutStream = new FileOutputStream(filePath);
+                        pdfOutStream.write(response.getAttachment());
+                        pdfOutStream.close();
+                        //moveFile(response.getFilename(), filePath);
+                    }
                 }
             }
         }
     }
     
-    private void moveFile(String fromFilePath, String toFilePath) throws IOException {
-        Path fromPath = Paths.get(fromFilePath);
-        Path toPath = Paths.get(toFilePath);
-        Files.move(fromPath, toPath, StandardCopyOption.REPLACE_EXISTING);
-    }
+//    private void moveFile(String fromFilePath, String toFilePath) throws IOException {
+//        Path fromPath = Paths.get(fromFilePath);
+//        Path toPath = Paths.get(toFilePath);
+//        Files.move(fromPath, toPath, StandardCopyOption.REPLACE_EXISTING);
+//    }
 }
