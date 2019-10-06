@@ -1,4 +1,4 @@
-// LINT_TAG BD9A2836D83972ADA7071B333A4036D1C2B19E59603AEDA4CA444DC07B947252
+// LINT_TAG 9D52E2DAC09E5C57446094A08AF1D106778CD62DE092161BD96C2A575EECC05F
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -679,6 +679,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );

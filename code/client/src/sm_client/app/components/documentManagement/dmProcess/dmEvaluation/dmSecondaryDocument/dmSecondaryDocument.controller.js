@@ -1,4 +1,4 @@
-// LINT_TAG B0B570F46578E41931A4C95D215184D33EFBB1736587DAE6094ABCBC63334AED
+// LINT_TAG EAC765259BF1DE7DA889448D8585A78DCC4C333B5FB6F46255A985031769604E
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -191,7 +191,10 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
     drilldownAssignedTo() {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoModifiedSecondary) {
-            this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoModifiedSecondary, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.domain.findFormLoaded.tipinfodrilldownform = true;
+            this.timeout(() => {
+                this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoModifiedSecondary, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
         }
     }
 

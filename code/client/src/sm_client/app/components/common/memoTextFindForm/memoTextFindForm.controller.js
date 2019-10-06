@@ -1,9 +1,10 @@
-// LINT_TAG 88F0D26992C2AF55611277D18D366B7591B8635D6EC54E6306023798D5D1767F
+// LINT_TAG 1E674D1C9CB4F60EA6B6A90C768BB0104126BBFF7047259B5B6AD198A21F80C9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
 
 var parentScope = {};
 var moduleType;
@@ -176,6 +177,19 @@ class MemoTextFindFormController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoTextTextArea',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

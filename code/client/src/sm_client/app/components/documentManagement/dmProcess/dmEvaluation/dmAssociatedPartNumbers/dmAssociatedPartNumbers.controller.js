@@ -1,4 +1,4 @@
-// LINT_TAG 4F18C24B93CC4EBD7BA613917456A469A7978EB74A698248A2D15621BAD56D91
+// LINT_TAG 8F9A6BF322D1791A955FA05988C5219708404A73A343AFD2EADD82A302D9DD63
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -11,7 +11,7 @@ import {
     gridDoubleClick
 } from './../../../../grid/grid.controller';
 
-import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
+// import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 class DmAssociatedPartNumbersController extends dmEvaluationController {
     constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -176,8 +176,11 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     }
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, true);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            angular.element('#partNumberQuery').modal('show');
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(res) {
@@ -223,8 +226,11 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     }
 
     insertMultipleRelation() {
-        angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, false);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            angular.element('#partNumberQuery').modal('show');
+            openPartNumberFindForm(this, false);
+        }, 0);
     }
 
     addRelation() {

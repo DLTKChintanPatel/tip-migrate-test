@@ -1,4 +1,4 @@
-// LINT_TAG 8E11C02F00E8969F05F3042998649967F403915E173F27ADC8A4FE939946F049
+// LINT_TAG D1C0E5A68C5787E32A6EDCDB40BD4D0366760B133369595C0AFA23A4762DF23E
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -16,6 +16,12 @@ class dmProcessController extends ComponentController {
         super( name, dataService, $state, $q, $scope, dmprocessdomain );
         this.dmProcessService = dmProcessService;
         this.domain = dmprocessdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
+        if (!this.domain.findFormLoaded) {
+            this.domain.findFormLoaded = {};
+        }
         this.dataService = dataService;
         this.$compile = $compile;
         this.$state = $state;
@@ -235,8 +241,11 @@ class dmProcessController extends ComponentController {
     }
 
     openAuditFindForm() {
-        angular.element('#auditQuery').modal('show');
-        openAuditFindForm(this, false);
+        this.domain.findFormLoaded.tipauditfindform = true;
+        this.timeout(() => {
+            angular.element('#auditQuery').modal('show');
+            openAuditFindForm(this, false);
+        }, 0);
     }
 
     auditFindFormGridClickOK(rows) {
@@ -249,8 +258,11 @@ class dmProcessController extends ComponentController {
     }
 
     openReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.domain.findFormLoaded.tipreceiverfindform = true;
+        this.timeout(() => {
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(row) {
@@ -263,8 +275,11 @@ class dmProcessController extends ComponentController {
     }
 
     openPoNumberFindForm() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this);
+        this.domain.findFormLoaded.tipponumberfindform = true;
+        this.timeout(() => {
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(rows) {
@@ -657,9 +672,12 @@ class dmProcessController extends ComponentController {
 
     openAuthorFindForm() {
         if (this.createDm.type.autoAssignDocAuthor != "T") {
-            openLoginIdFindForm(this, false);
-            angular.element( '#loginIdQuery' ).modal( 'show' );
-            this.loginIdFindForm = "author";
+            this.domain.findFormLoaded.tiploginidfindform = true;
+            this.timeout(() => {
+                openLoginIdFindForm(this, false);
+                angular.element( '#loginIdQuery' ).modal( 'show' );
+                this.loginIdFindForm = "author";
+            }, 0);
         }
     }
 
@@ -688,9 +706,12 @@ class dmProcessController extends ComponentController {
 
     openAutoFillOwnerFindForm() {
         if (this.createDm.type.autoAssignDocOwner == null) {
-            openLoginIdFindForm(this, false);
-            angular.element( '#loginIdQuery' ).modal( 'show' );
-            this.loginIdFindForm = "owner";
+            this.domain.findFormLoaded.tiploginidfindform = true;
+            this.timeout(() => {
+                openLoginIdFindForm(this, false);
+                angular.element( '#loginIdQuery' ).modal( 'show' );
+                this.loginIdFindForm = "owner";
+            }, 0);
         }
     }
 
@@ -1168,8 +1189,11 @@ class dmProcessController extends ComponentController {
     }
 
     assigneeLoginIdFindForm() {
-        angular.element("#findAssigneeModel").modal("show");
-        openReassignModal("DM", this, "DM");
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            angular.element("#findAssigneeModel").modal("show");
+            openReassignModal("DM", this, "DM");
+        }, 0);
     }
 
     approvalGroupFindFormGridClickOK(resp) {
@@ -1178,9 +1202,12 @@ class dmProcessController extends ComponentController {
     }
 
     emailIdFindForm() {
-        angular.element("#loginIdQuery").modal("show");
-        this.loginIdFindForm = "email";
-        openLoginIdFindForm(this, false);
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            angular.element("#loginIdQuery").modal("show");
+            this.loginIdFindForm = "email";
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     reassignCommentsClick() {
@@ -1446,9 +1473,12 @@ class dmProcessController extends ComponentController {
     }
 
     openLoginIdFindForm(index) {
-        this.loginIdFindForm = "sub";
-        openLoginIdFindForm(this, false);
-        angular.element( '#loginIdQuery' ).modal( 'show' );
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.loginIdFindForm = "sub";
+            openLoginIdFindForm(this, false);
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+        }, 0);
     }
 
     addSubRelation() {
@@ -1525,7 +1555,10 @@ class dmProcessController extends ComponentController {
 
     drilldownAssignedTo() {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp) {
-            this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.domain.findFormLoaded.tipinfodrilldownform = true;
+            this.timeout(() => {
+                this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
         }
     }
 

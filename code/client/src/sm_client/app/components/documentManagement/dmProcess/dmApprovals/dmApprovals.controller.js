@@ -1,4 +1,4 @@
-// LINT_TAG B06CCD99C8B166A2D522E105BE49BC86AB9A4CD37AD81877F671D9AFC6A28952
+// LINT_TAG 40D6C07230531997FE3D3B72C858D5FF60EF94B9902E4307621187C0C108A9CA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -159,8 +159,11 @@ class DmApprovalsController extends dmProcessController {
     }
 
     addRequirement() {
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        }, 0);
     }
 
     //add requirement click ok
@@ -400,8 +403,7 @@ class DmApprovalsController extends dmProcessController {
                         };
                         this.noApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
-                            this.clearChangeAppr()
-                            ;
+                            this.clearChangeAppr();
                         };
                         angular.element('#warningMessYesNoDmAppr').modal('show');
                     } else {
@@ -477,11 +479,10 @@ class DmApprovalsController extends dmProcessController {
                             };
                             this.noApprAction = () => {
                                 angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                this.clearChangeAppr()
-                                ;
+                                this.clearChangeAppr();
                             };
                             angular.element('#warningMessYesNoDmAppr').modal('show');
-                        } else if (this.changeAppr.from = "REJ") {
+                        } else if (this.changeAppr.from == "REJ") {
                             //current user is allowed to reject
                             this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
@@ -613,7 +614,10 @@ class DmApprovalsController extends dmProcessController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

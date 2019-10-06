@@ -1,13 +1,13 @@
-// LINT_TAG 692FD4B6FCD3991E1722F6CA684E970D21BFC80A9619DCACB4B4CC3B4D22932E
+// LINT_TAG 759B47F5BCBEF232BF41DDD6132A58EB2D0B2FCC2D36010EB0710E447F754B70
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowKeys } from '../../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+// import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+// import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class dmReleaseController extends dmProcessController {
     constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
@@ -109,6 +109,10 @@ class dmReleaseController extends dmProcessController {
 
     loadData(self) {
         self.dataLoading = true;
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
+            this.isStatusViewOnly = true;
+            return;
+        }
         if (this.domain.dmData.dmRecord.dmStatus === 'OBS') {
             this.isStatusViewOnly = true;
             this.domain.setProcessEnabled(true);
@@ -235,7 +239,10 @@ class dmReleaseController extends dmProcessController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     enableDisableTaskPlanButton() {
@@ -836,7 +843,10 @@ class dmReleaseController extends dmProcessController {
     }
 
     openDmCategoryFormView() {
-        openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        }, 0);
     }
 
     displayErrorMessage(message) {
@@ -845,9 +855,12 @@ class dmReleaseController extends dmProcessController {
     }
 
     drilldownAssignedTo(fieldValue) {
-        if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
-            this.viewInfoDrilldown(fieldValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO, this.Scope.$id);
-        }
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
+                this.viewInfoDrilldown(fieldValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }
+        }, 0);
     }
 }
 

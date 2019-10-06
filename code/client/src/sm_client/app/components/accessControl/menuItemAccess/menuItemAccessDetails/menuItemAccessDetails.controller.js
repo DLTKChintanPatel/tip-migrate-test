@@ -1,4 +1,4 @@
-// LINT_TAG 3909BA03AE4F9744A17A4E46F16E52ACF16CC4E58A99726DC8F0A0327B2E6C40
+// LINT_TAG 1799DD25ADB88A9A130E72F7BEB231A66C9BA61618201D7EE60BAD7F3AD82C75
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -213,6 +213,13 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     loadMenuItemAccessList() {
+        if (this.domain.currentSelectedModule == 'GT' && !this.domain.gtTool.menuGtAccessRecord) {
+            this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
+            angular.element('#warningNoToolStockroom').modal('show');
+            this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
+            this.menuItemAccessGridData = [];
+            return;
+        }
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,

@@ -1,11 +1,11 @@
-// LINT_TAG 21135702D92B7A898BBBAA5620A0E049C630532488E3A534089306DC35ACE0F7
+// LINT_TAG C122ECB41EF686ADEDE5A742976C1A70F556493B254D077022AA723FFDAA4E0A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance } from './../../../../grid/grid.controller';
-import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+// import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class DmAssociatedSuppliersController extends dmEvaluationController {
@@ -179,12 +179,15 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     openSupplierFindForm(index) {
-        //this.selectMultipleRelation=false;
-        this.userData.restrictSupplier = false;
-        // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
-        //}
+        this.domain.findFormLoaded.tipsupplierfindform = true;
+        this.timeout(() => {
+            //this.selectMultipleRelation=false;
+            this.userData.restrictSupplier = false;
+            // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+            // }
+        }, 0);
     }
 
     validateSupplierAndGetSiteCodes() {

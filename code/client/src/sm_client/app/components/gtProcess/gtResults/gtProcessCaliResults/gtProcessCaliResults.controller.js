@@ -1,4 +1,4 @@
-// LINT_TAG BF021CED4AE601A3BD9C170A7AC2CAC174D7C197F6972CD82F66D4657496D05E
+// LINT_TAG B4A94E4415F8B90DDB651D60E755A4AAC141D659BEAA5219CCC6A94536BA336A
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -825,7 +825,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isUpdating":               !isComplete,
             "gtCalRecordDTO":           currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
-            "gtType":                   this.domain.gtType,
+            "gtType":                   this.domain.gtType.gtype,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,
             "gtsn":                     this.domain.gtSelectRow.gtsn,
             "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,

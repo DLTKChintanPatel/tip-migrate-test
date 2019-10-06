@@ -1,4 +1,4 @@
-// LINT_TAG DCDA97C837F7031712F26665D147D3B4B542084177ADE55FF772FC77383661
+// LINT_TAG CFC77DAFF07759DA7D717B3A3AC8C55A7337E7F87CB1D76123335C3E68D4D8E8
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -761,9 +761,10 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     selectOperationFind (rows) {
-        this.findFormLoaded.operationFindForm = false;
+        // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             this.gridKey.operationCode = rows[0].operationCode;
+            this.gridKey.launchExternalType = rows[0].launchExternalType;
             this.opRecordedEdited = true;
         }
     }

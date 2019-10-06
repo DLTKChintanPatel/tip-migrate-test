@@ -1,4 +1,4 @@
-// LINT_TAG CCD96A46221604E54287B89264A016783881AF15845525EC845018F8CC287166
+// LINT_TAG 1A53B5A0F3C96A77AB66233AB33C946085B3631FEBCB64E632B070A4C47F3CC0
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -90,6 +90,9 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
             this.domain.modifiedCritRecord.isApprovedByModified = "T";
             this.isDataModified = true;
             this.saveRecord();
+            setTimeout(() => {
+                this.scope.$apply();
+            });
         }
     }
 

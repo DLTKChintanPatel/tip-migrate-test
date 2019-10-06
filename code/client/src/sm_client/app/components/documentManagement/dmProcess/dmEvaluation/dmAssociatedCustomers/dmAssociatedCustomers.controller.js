@@ -1,4 +1,4 @@
-// LINT_TAG 7D043C98F0962798AF1518510F87044B99934F67FFBB9A77B09230D8C14CEAB8
+// LINT_TAG 62669F4247F853EBDC58BAEF3814D00B936327C85607BE2B310B88FE69C5C829
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -195,9 +195,12 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         return gridConfig;
     }
     openCustomerFindForm(index) {
-        this.selectMultipleRelation = false;
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.domain.findFormLoaded.tipcustomerfindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
     customerFindFormGridClickOK(res) {
         angular.element('#customerQuery').modal('hide');
@@ -216,10 +219,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.domain.relationDataEdited = true;
     }
     openGridTaskPlanTemplateFindForm(index) {
-        this.selectMultipleRelation = false;
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
-        }
+        this.domain.findFormLoaded.tipcataskplantemplatefindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+                openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
+            }
+        }, 0);
     }
 
     caTaskPlanTemplateFindFormGridClickOK(selectedRow) {
