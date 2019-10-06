@@ -1,4 +1,4 @@
-// LINT_TAG 9FFF66F4F4B95ACFAFEF6D2D43F5B03A578D96D0C93CD8C0E8A9FAD9486E0666
+// LINT_TAG 5E8BA9707B6CA5B387F5E104FDB0C5E4D759DCC05D617AC520EA6DC4F69F60D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -373,6 +373,11 @@ class OperationCodeController extends ComponentController {
 
     refreshList() {
         this.opCodeScope.$broadcast('REFRESH_OPERATION_CODE_LIST');
+    }
+
+    toggleShowCurrentOperation() {
+        this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
+        this.opCodeScope.$broadcast('CHANGE_CURRENT_PLAN');
     }
 }
 
