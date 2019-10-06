@@ -48,7 +48,7 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    // 'linkedcacreationprompt',
+    'linkedcacreationprompt',
     'reassigneefindform',
     'sfeclock'
 ])
