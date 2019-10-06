@@ -1,4 +1,4 @@
-// LINT_TAG 7141AE5E669E7E400E76EE7CBB72139FB93715821AB3CFA1C901719DBA19A188
+// LINT_TAG 333ADEF5F30AB13F69C0F62D8BCE2AAEE6FAD44A3B0E96EBD14AD77BD2BC7C62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -305,7 +305,7 @@ public class RoutingCodeService {
        return response;
    }
    
-    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList) throws SQLException {
+    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, boolean cloneRouteCode) throws SQLException {
         Date now = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
@@ -315,8 +315,11 @@ public class RoutingCodeService {
                 req.getRouteCode().getRoutingSequenceId(),
                 businessUnitList,
                 "A");
-        routeOld.setRStatus("I");
-        saveObjectList.add(routeOld);
+        
+        if(!cloneRouteCode) {
+            routeOld.setRStatus("I");
+            saveObjectList.add(routeOld);
+        }
         
         GRouteCode routeLatest = routeCodeDAO.getLatestRouteCode(req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteNumber(),
@@ -325,7 +328,11 @@ public class RoutingCodeService {
         
         GRouteCode routeNew = req.getRouteCode();
         routeNew.setDateModified(now);
-        routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
+        if(cloneRouteCode) {
+            routeNew.setRouteRev(1);
+        } else {
+            routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
+        }
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);
 

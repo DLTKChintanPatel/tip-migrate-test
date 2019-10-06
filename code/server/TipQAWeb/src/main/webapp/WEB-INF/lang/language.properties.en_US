@@ -9272,3 +9272,4 @@ AUTO_SAMPLING = Auto Sampling
 CAN_NOT_VERIFY_CA = Cannot verify this Corrective Action document. The Task Plan is not yet complete. Please complete the Task Plan before Continuing.
 WARN_CLEAR_TASK_PLANS = Any Nonconformance Task Plan records previously entered will be cleared out. Do you wish to continue?
 WARNING_STOCKROOM_TOOLTYPE_RELATION = There are no tool/stockroom relations set up for this security group.\n Edit Admin>Access Control>Security Group Maintentance - StockRoom / Tooltype relation tabsheet.
+ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?

@@ -1,4 +1,4 @@
-// LINT_TAG A1EC2B4FA7A830598B705E16E44B9093BD672D2CB7D2CDB060145169F0D1C060
+// LINT_TAG 8B9F57A362E78B3320F1095843E7E36D7D9E9F364EC7CFDFC57E4E99F37C3651
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,6 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -168,6 +167,7 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -704,15 +704,15 @@ public class LookupService {
         return response;
     }
 
-    public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req) {
+    public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        if(req.isCurrentBusinessUnitOnly() == true) {            
+        if(req.isCurrentBusinessUnitOnly() == true) {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnits.add(req.getBusinessUnit());
         }
-        List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
+        List<RouteCodeDTO> routeCodeList = routeCodeDAO.getRouteCodeFindFormList(req, businessUnits);
         response.setRouteCodeList(routeCodeList);
         return response;
     }

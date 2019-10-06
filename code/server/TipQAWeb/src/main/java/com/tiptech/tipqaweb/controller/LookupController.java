@@ -1,4 +1,4 @@
-// LINT_TAG 1E7BBF1931907A0654CF6FFDE0A2D93ACCA117F51462ECEDDBE03111987BFA07
+// LINT_TAG 36F5123575C2FC6EAE6C26AC981F8E651AD2DC82AC8E1DE63CDC16D93BACEA58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,11 +531,11 @@ public class LookupController {
     }
     
     @RequestMapping(value = "/find/getRouteCodes", method = RequestMethod.PUT)
-    public FindFormRouteCodeResponseDTO getRouteCodeList(@RequestBody FindFormRouteCodeRequestDTO req) {
+    public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(@RequestBody FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = lookupService.getRouteCodeList(req);
+                response = lookupService.getRouteCodeFindFormList(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
