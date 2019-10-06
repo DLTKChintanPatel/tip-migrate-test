@@ -1290,7 +1290,7 @@ class NcTaskPlanController extends NonconformanceController {
                     super.unlockNc(this.ncRecord.ncsn, true);
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                    this.saveTaskPlans( true, false );
+                    this.saveTaskPlans( true, false, true );
                 }
                 this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

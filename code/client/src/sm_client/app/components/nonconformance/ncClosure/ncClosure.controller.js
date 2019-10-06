@@ -551,6 +551,7 @@ class ncClosureController extends NonconformanceController {
                         self.ncData.nclinesCls = data.ncLineClsList;
                         super.ncDataWasSaved();
                         self.dataLoading = true;
+                        self.checkIfTaskPlanExist();
                         self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                         self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
                         self.domain.setNcData(self.ncData);
