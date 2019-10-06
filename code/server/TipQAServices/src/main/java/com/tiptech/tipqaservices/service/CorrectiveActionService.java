@@ -1,4 +1,4 @@
-// LINT_TAG 4041694602C6212D039BE8653D2040B8CA42262189E963C2B6211B6B5A52C82A
+// LINT_TAG 4681AC330F2D64B4501559FA57572C9C357D34F8AF9437137262C1657A6179A8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -163,6 +163,8 @@ import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
@@ -399,15 +401,16 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
-        List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
-
-        //Filtering with export license
+        
+        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
+        
         for (CAListResultDTO caRecord : tempCaRecords) {
-            if (!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)) {
-                caRecordsWithCauseCode.add(caRecord);
-            }
+            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
         }
+        
+        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
+
         //Filter those which doesn't have cause code
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
@@ -628,15 +631,16 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
 
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
-        List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
 
-        //Filtering with export license
+        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
+        
         for (CAListResultDTO caRecord : tempCaRecords) {
-            if (!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)) {
-                caRecordsWithCauseCode.add(caRecord);
-            }
+            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
         }
+        
+        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
+        
         //Filter those which doesn't have cause code
         for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
@@ -2373,6 +2377,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return true;
+    }
+    
+    public ResponseDTO isTaskPlansCompletedForCa(Correct caRecrod) throws Exception {
+        ResponseDTO response = new ResponseDTO();
+        boolean isTaskPlanCompleted = this.isTaskPlansCompleted(caRecrod);
+        response.setData(isTaskPlanCompleted);
+        return response;
     }
 
     public CAApprovalCommentsResponseDTO saveUpdateApprovalComments(CAApprovalCommentsRequestDTO req) throws Exception {

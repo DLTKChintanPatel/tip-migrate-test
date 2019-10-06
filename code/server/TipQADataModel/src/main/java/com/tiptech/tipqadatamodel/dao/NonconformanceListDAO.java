@@ -1,4 +1,4 @@
-// LINT_TAG 11162EE0F519820C4CC8AABC964F3452831C56058A6EE47FB05DD20D7734A8DC
+// LINT_TAG F1A12CAA774E421AEE488B21F2BE31AD5F9A68E34A2C7B187F78E93338E2BAF4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -402,7 +402,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             logger.log(Level.DEBUG, "The query information is: " + sql.toString());
             logger.log(Level.DEBUG,
-                    " BUSINESS_UNITS = " + businessUnits.toString() + " orderNum=" + orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
+                    " BUSINESS_UNITS = " + businessUnits.toString() + ", orderNum=" + orderNum + ", operation=" + operation + ", stepOrder=" + stepOrder + ", subStepOrder=" + subStepOrder);
 
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse) {
@@ -563,7 +563,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.STEP_ORDER, \n");
             sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
-            sql.append("NONCONFORM.BUSINESS_UNIT \n");
+            sql.append("NONCONFORM.BUSINESS_UNIT, \n");
+            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -717,11 +719,13 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
                 ncRecord.setWorkCenterDesc((String) item[70]);
                 ncRecord.setBusinessUnit((String) item[71]);
+                ncRecord.setProprietary((String) item[72]);
+                ncRecord.setCountryCode((String) item[73]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 71;
+                    int i = 73;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

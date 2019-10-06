@@ -1,4 +1,4 @@
-// LINT_TAG 3B74C7B79095B27ACA045681906C76A5A92F45DBD094A1D2E877800D61DC14A8
+// LINT_TAG 50F1D530796FC874F36B6216E374A535D07FB91423ABCD25E41741AEBCB20D0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1334,8 +1334,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
         sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
         sql.append("  RI_RECORD_EXT.CERT_NUM, \n");
-        sql.append(" G_VENDOR.SR_CATEGORY, \n");
-        sql.append(" RI_RECORD.RI_RECORD_PK");
+        sql.append("  G_VENDOR.SR_CATEGORY, \n"); // 90
+        sql.append("  RI_RECORD.RI_RECORD_PK, \n");
+        sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
+        sql.append("  G_ITEM_MASTER.COUNTRY_CODE \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1592,7 +1594,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 89;
+                int i = 93;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1604,6 +1606,8 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setAdditionalFields(addFields);
             dto.setSrCategory((String) item[90]);
+            dto.setProprietary((String) item[92]);
+            dto.setCountryCode((String) item[93]);
 
             results.add(dto);
         }

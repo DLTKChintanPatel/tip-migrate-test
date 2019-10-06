@@ -1,4 +1,4 @@
-// LINT_TAG FD7A06FB20496F974650E7C037EA0880447E6C3A98AFEE7630122964EA6EDF8D
+// LINT_TAG 4CCAE11F579A97BAA37787BA6871CCC57E27EE78EF820A182033E02565EF1B7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
@@ -871,6 +872,8 @@ public class NonconformanceListService {
     private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace, Boolean limitToLevelOne) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
+        if(!isNull(ignoreSupplierRestriction)) {}
+        
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -901,17 +904,27 @@ public class NonconformanceListService {
         }
 
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
-        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
         //Filtering with export license
         logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
-        for(NcSQMListDTO ncRecord : tempNcRecords){
-            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
-                ncRecordsWithCauseCode.add(ncRecord);
-            }
+        
+        List<ExportItemDTO<NcSQMListDTO>> expitems = new ArrayList<>();
+        
+        for(NcSQMListDTO ncRecord : tempNcRecords) {
+            expitems.add(new ExportItemDTO<>(ncRecord.getNcPartNumber(), ncRecord.getProprietary(), ncRecord.getCountryCode(), ncRecord));
         }
+        
+        List<NcSQMListDTO> ncRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
        
+//        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
+//
+//        for(NcSQMListDTO ncRecord : tempNcRecords) {
+//            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", true)) {
+//                ncRecordsWithCauseCode.add(ncRecord);
+//            }
+//        }
+
         //Filter those which doesn't have cause code
         logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
         if(isNullorEmpty(userInfo.getRestrictSupplier())){

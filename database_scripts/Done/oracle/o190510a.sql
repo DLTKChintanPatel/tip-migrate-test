@@ -14,4 +14,4 @@ alter table SN_CUSTOM_DATA add SERIAL_NUM varchar2(40 char);
 alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN number(10, 0);
 UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0;
 alter table SN_CUSTOM_DATA modify (SN_TRANS_HIST_SNSN not null);
-drop index SN_CUSTOM_DATA.SN_CUSTOM_DATA001;
+drop index SN_CUSTOM_DATA001;

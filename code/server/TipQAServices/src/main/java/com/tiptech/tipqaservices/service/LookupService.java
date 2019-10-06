@@ -1,4 +1,4 @@
-// LINT_TAG 4D9B0E7177C22E607DCD310DE90D72B4A69EFE8B7657D273F648A506B30E5034
+// LINT_TAG A1EC2B4FA7A830598B705E16E44B9093BD672D2CB7D2CDB060145169F0D1C060
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
@@ -474,27 +475,30 @@ public class LookupService {
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
+        List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
-            if (!exportLicenseSvc.exportRestricted(item, "", true)) {
-                System.out.println("part number: " + item.getPartNumber());
-                item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
-                item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
-                item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
-                item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
-                //Item Type besides "E" needs to display
-                if (item.getItemType().equals("E")) {
-                    item.setItemTypeFullName("Engineering");
-                }
-                
-                for(GItemMasterExt itemExt : itemMasterExt) {
-                    if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
-                        item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
-                        item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
-                        break;
-                    }
-                }
-                filteredItemMaster.add(item);
+            expitems.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
+        }
+        gItemMasterList = exportLicenseSvc.filterExportUnrestricted(expitems);
+        for (GItemMaster item : gItemMasterList) {
+            System.out.println("part number: " + item.getPartNumber());
+            item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
+            item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
+            item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
+            item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
+            //Item Type besides "E" needs to display
+            if (item.getItemType().equals("E")) {
+                item.setItemTypeFullName("Engineering");
             }
+
+            for (GItemMasterExt itemExt : itemMasterExt) {
+                if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
+                    item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                    item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+		    break;
+                }
+            }
+            filteredItemMaster.add(item);
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
