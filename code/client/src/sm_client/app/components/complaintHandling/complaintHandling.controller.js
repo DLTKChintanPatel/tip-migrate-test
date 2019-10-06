@@ -1,4 +1,4 @@
-// LINT_TAG 1E5413E04F1A006B240FB171239D328E792F7A96ABA81427179ECFDB8D2DB1AB
+// LINT_TAG B74DCFE9E30BF187DC248D02A6864421FC95E02CDF279857EB23D48D59904E0F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,6 +20,9 @@ class ComplaintHandlingController extends ComponentController {
         this.domain = complainthandlingdomain;
         if (!this.domain.startMs) {
             this.domain.startMs = dataService.getStartMs();
+        }
+        if (!this.domain.findFormLoaded) {
+            this.domain.findFormLoaded = {};
         }
         this.complainthandlingservice = complainthandlingservice;
         this.dataService = dataService;
@@ -927,8 +930,11 @@ class ComplaintHandlingController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCh' ).modal( 'show' );
             } else {
-                angular.element( '#reassignModel' ).modal( 'show' );
-                openReassignModal( this.chType, this, "CH" );
+                this.domain.findFormLoaded.tipreassigneefindform = true;
+                this.timeout(() => {
+                    angular.element( '#reassignModel' ).modal( 'show' );
+                    openReassignModal( this.chType, this, "CH" );
+                }, 0);
             }
         }
     }
@@ -1816,18 +1822,27 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     openLoginIdFindForm (rowIndex) {
         if (!this.chSubscriptionModified || this.getFilteredChSubscriptionData()[rowIndex].chSubscriptionRelationPk == this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            this.domain.findFormLoaded.tiploginidfindform = true;
+            this.timeout(() => {
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
@@ -2301,7 +2316,10 @@ class ComplaintHandlingController extends ComponentController {
             "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
             "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
         };
-        openLinkedCaCreationPrompt( this, params);
+        this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
+        this.timeout(() => {
+            openLinkedCaCreationPrompt( this, params);
+        }, 0);
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -2431,7 +2449,10 @@ class ComplaintHandlingController extends ComponentController {
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
             };
-            openLinkedNcCreationPrompt( self, params);
+            this.domain.findFormLoaded.tiplinkednccreationprompt = true;
+            this.timeout(() => {
+                openLinkedNcCreationPrompt( self, params);
+            }, 0);
         } );
     }
 

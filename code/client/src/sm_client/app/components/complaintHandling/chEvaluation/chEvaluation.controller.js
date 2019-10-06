@@ -1,4 +1,4 @@
-// LINT_TAG 7D67438959F9DE22E4EB090DF08EA6AB9D8BC5B9E6CF55559F81858A3F69F120
+// LINT_TAG E676C94F74331E7FD5A975DE5848FAF7865E645859464AD2B7DF2555618B354A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -351,7 +351,10 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.chEvaluation.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown( this.chEvaluation.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     defaultUiFields () {
@@ -1123,8 +1126,11 @@ class ChEvaluationController extends ComplaintHandlingController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        this.domain.findFormLoaded.tipreassigneefindform = true;
+                        this.timeout(() => {
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -1919,8 +1925,11 @@ class ChEvaluationController extends ComplaintHandlingController {
             "businessUnit":  this.commentAttachSettings.businessUnit,
             "attachmentGrp": this.commentAttachSettings.attachmentGrp
         };
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation", copyToAttachmentDTO );
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            angular.element( '#standardTextQuery' ).modal( 'show' );
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation", copyToAttachmentDTO );
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
@@ -1938,10 +1947,13 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     openDefectFindFindForm() {
-        angular.element('#defectCodeFindForm').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "CH";
-        openDefectCodeFindForm(this, findFormParams);
+        this.domain.findFormLoaded.tipdefectcodefindform = true;
+        this.timeout(() => {
+            angular.element('#defectCodeFindForm').modal('show');
+            let findFormParams = {};
+            findFormParams.moduleType = "CH";
+            openDefectCodeFindForm(this, findFormParams);
+        }, 0);
     }
 
     defectCodeFindFormGridClickOK ( selectedRow ) {

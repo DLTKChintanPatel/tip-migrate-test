@@ -1,4 +1,4 @@
-// LINT_TAG 67F6D649D70291C359CC18B1DD3531A5F0D85AC20B26C051A7ADA9CAE1022507
+// LINT_TAG F74A2FD9B087DD9E21A62E6B5F3F24C626602A7F6E486C92EA7BD70391B78309
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -7,27 +7,26 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import CorrectiveActionFindForm from '../../common/correctiveActionFindForm/correctiveActionFindForm';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import chEvaluationService from './chEvaluation.svc';
 import chEvaluationComponent from './chEvaluation.component';
-import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
+// import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
+import DefectCodeFindForm from '../../common/defectCodeFindForm/defectCodeFindForm';
 
 let chEvaluation = angular.module('chEvaluation', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform', 'infodrilldownform', 'workorderfindform', 'partnumberfindform', 'locationfindform', 'contractfindform', 'projectfindform', 'alternatepartfindform', 'programfindform', 'standardtextfindform'
+    // 'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform', 'infodrilldownform', 'workorderfindform', 'partnumberfindform', 'locationfindform', 'contractfindform', 'projectfindform', 'alternatepartfindform', 'programfindform', 'standardtextfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform', DefectCodeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.complainthandling.chevaluation', {
-                url: '/chevaluation',
-                template: '<chevaluation></chevaluation>'
+                "url":      '/chevaluation',
+                "template": '<chevaluation></chevaluation>'
             });
     })
-.directive('chevaluation', chEvaluationComponent)
-.factory('chEvaluationService', chEvaluationService.factory);
+    .directive('chevaluation', chEvaluationComponent)
+    .factory('chEvaluationService', chEvaluationService.factory);
 
 export default chEvaluation;

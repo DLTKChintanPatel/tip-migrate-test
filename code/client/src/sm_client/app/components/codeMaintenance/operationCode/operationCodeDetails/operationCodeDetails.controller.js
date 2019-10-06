@@ -195,7 +195,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.launchExternalType = "N";
         this.operationRecord.opControlFromHost = "F";
         this.operationRecord.opControlInspection = "F";
-        this.operationRecord.opControlManufacturing = "F";
+        this.operationRecord.opControlManufacturing = "T";
         this.operationRecord.opControlOsp = "F";
         this.operationRecord.revision = 0;
         this.operationRecord.customPopupRevision = null;
@@ -512,6 +512,8 @@ class OperationCodeDetailsController extends OperationCodeController {
     operationMethodChanged () {
         if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
+        } else {
+            this.operationRecord.opControlManufacturing = "T";
         }
     }
 

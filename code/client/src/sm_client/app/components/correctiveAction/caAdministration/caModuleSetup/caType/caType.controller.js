@@ -276,7 +276,7 @@ class CaTypeController extends ComponentController {
             "editFactoryWoReverseValue":       false,
             "editFlwCommOnFlwTabValue":        false,
             "editFracasWoReverseValue":        false,
-            "editLocationCodeWoReverseValue":  true,
+            "editLocationCodeWoReverseValue":  false, // DDD: Changed to false for 37679
             "editPartWoReverseValue":          false,
             "editPopupWoReverseDiscValue":     false,
             "editPopupWoReverseFlwValue":      false,
