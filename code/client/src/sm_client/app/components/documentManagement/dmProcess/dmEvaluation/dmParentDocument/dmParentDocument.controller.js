@@ -60,8 +60,10 @@ class DmParentDocumentController extends dmEvaluationController {
             this.domain.dmData.dmRecord = {};
             this.isFromUIConfiguration = true;
             this.dmtypedomain = dmtypedomain;
-            this.domain.dmData.dmType = dmtypedomain.dmType;
-            this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            if (this.dmtypedomain) {
+                this.domain.dmData.dmType = dmtypedomain.dmType;
+                this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            }
         } else {
             this.isFromUIConfiguration = false;
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
