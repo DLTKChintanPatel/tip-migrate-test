@@ -1,4 +1,4 @@
-// LINT_TAG E65207E3EFCBC7ECD1445A9750DA450012519DC71B1BE4D7916F133F963D9A43
+// LINT_TAG E3D5D1058CABF4977A0ED99C4E4F349401A922C76D1EB55E7BC500B44975C03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,9 +245,20 @@ public class RoutingCodeService {
        List<GOperation> operationListResponse = new ArrayList<GOperation>();
 
        if(req.getPlanNumber() > 0 && req.getPlanRevision() > 0) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+           List<GOperation> newOperationList = operationList.stream().filter(item ->
                    (req.getPlanNumber().equals(item.getPlanNumber()) &&
                            req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
+           List<String> sList = new ArrayList<>();
+           newOperationList.forEach(operation -> {
+               sList.add(operation.getOperationCode());
+           });
+           operationList.forEach(operation -> {
+               if(!sList.contains(operation.getOperationCode())) {
+                   newOperationList.add(operation);
+                   sList.add(operation.getOperationCode());
+               }
+           });
+           operationList = newOperationList;
 
        }else {
            operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
