@@ -1,4 +1,4 @@
-// LINT_TAG C27CB46AC7C945F8790E79369FF868BDD7B5912D8517260897265CB326561482
+// LINT_TAG 2512D7DB50BD6B44DF006625A34AFE79401A0F2A18980CD71AB3D70E73B58244
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -59,7 +59,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
 
     ncNodeView(value) {
         if (value == "show") {
-            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
+            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true, this);
             //$(".hasNc").css("background-color", "#ff3333");
             $(".isNcButOpen").css("background-color", "#ff3333");
             $(".isNcButClosed").css("background-color", "#33ff33");
@@ -75,7 +75,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     removeNcNode(listData) {
         let temp = angular.copy(listData);
         let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
-        this.nodeView.nodeViewConfig(temp, this.state, true);
+        this.nodeView.nodeViewConfig(temp, this.state, true, this.scope);
     }
 
     removeNcFromChild(nodes) {
@@ -209,6 +209,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     printTraceableConfigReport() {
+        let self = this;
+        if (this.showChartView == 'false') {
+            this.traceableconfigurationdomain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === self.traceableconfigurationdomain.selectedChartNodePartNumber);
+        }
         let params = {
             "traceableIndenturedTreeView": this.tcIndenturedGridList,
             "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
@@ -248,7 +252,11 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     disablePrintButton() {
-        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow) && this.isNullOrEmpty(this.traceableconfigurationdomain.selectedChartNodePartNumber);
+    }
+
+    setSelectedChartNodePartNumber(partNumber) {
+        this.traceableconfigurationdomain.selectedChartNodePartNumber = partNumber;
     }
 }
 
