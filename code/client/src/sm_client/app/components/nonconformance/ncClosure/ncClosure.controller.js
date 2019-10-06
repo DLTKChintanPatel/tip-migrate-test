@@ -1,4 +1,4 @@
-// LINT_TAG 3EEA3DA27D05A5AAF5A4ECFACC0E295B98C2848BE0836A590121E896740CA5A5
+// LINT_TAG 7E33A42292DDDFA8FA6F87E37FB1DB70554B9DEC03469F37877F7D09B56C3E8C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,6 +23,7 @@ class ncClosureController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.currentNumber = $stateParams.currentNumber;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
@@ -393,7 +394,11 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                this.ncLineItem = this.getNCLine( 0 );
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( this.currentNumber );
+                } else {
+                    this.ncLineItem = this.getNCLine( 0 );
+                }
                 this.scope.currentNumber = 0;
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
@@ -979,7 +984,8 @@ class ncClosureController extends NonconformanceController {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
                 "recordIsViewOnly": this.getIsStatusViewOnly(),
-                "lineNumber":       this.ncLineItem.lineNumber
+                "lineNumber":       this.ncLineItem.lineNumber,
+                "currentNumber":    this.scope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
                 this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);

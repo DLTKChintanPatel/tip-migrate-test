@@ -1,4 +1,4 @@
-// LINT_TAG 96403ACF563BD2D8365D8237C6679C0BF52689C684329E9BE5A630F9865D4384
+// LINT_TAG AE388D05102088EC354F3F833219C24BF26D2FD5EE938FE920A4FFB98C0AA684
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -31,7 +31,7 @@ class NcTaskPlanController extends NonconformanceController {
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
-
+        this.currentNumber = $stateParams.currentNumber;
         let self = this;
         if ( this.vari ) {
             this.activate( self );
@@ -571,11 +571,17 @@ class NcTaskPlanController extends NonconformanceController {
                             this.domain.setNcData( result );
                             this.updateWithNcRecord(result.ncRecord);
                             // this.$state.go('app.nonconformance.ncclosure');
-                            super.navigateToPage( 'ncclosure' );
+                            let params = {
+                                "currentNumber": this.currentNumber
+                            };
+                            super.navigateToPage( 'ncclosure', params );
                         } );
                     } else {
                         angular.element( '#warningMessNcTask' ).modal( 'hide' );
-                        this.$state.go( this.fromState );
+                        let params = {
+                            "currentNumber": this.currentNumber
+                        };
+                        this.$state.go( this.fromState, params );
                     }
                 }
             } );

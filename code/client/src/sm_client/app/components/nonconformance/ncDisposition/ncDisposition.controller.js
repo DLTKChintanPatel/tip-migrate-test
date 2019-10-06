@@ -1,4 +1,4 @@
-// LINT_TAG 4616A339614A22955BBF66817D570930C55EE6CD5FF7EDD5C4D8AEF4C876608C
+// LINT_TAG 6CC6B5A0C2EF22BDCF80F2AC8891E1C73710CA25DABEFD64EA1B7F3B2679208D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -66,7 +66,7 @@ class ncDispositionController extends NonconformanceController {
         this.fromWOStatus = $stateParams.linkFromWO;
         this.fromNCList = $stateParams.linkFromNCList;
         this.ipStateData = $stateParams.ipStateData;
-
+        this.currentNumber = $stateParams.currentNumber;
         this.dispositionManagerIsIncomplete = true;
         this.ncDescriptionMemoIsReadOnly = true;
         this.actionNeededMemoIsReadOnly = true;
@@ -911,7 +911,11 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
-                this.ncLineItem = this.getNCLine( 0 );
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( this.currentNumber );
+                } else {
+                    this.ncLineItem = this.getNCLine( 0 );
+                }
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
@@ -1092,7 +1096,8 @@ class ncDispositionController extends NonconformanceController {
                 "currentLetter":    self.ncLineItem.ncLetter,
                 "fromState":        self.$state.current.name,
                 "recordIsViewOnly": !self.domain.userHasEditAccess,
-                "lineNumber":       self.ncLineItem.lineNumber
+                "lineNumber":       self.ncLineItem.lineNumber,
+                "currentNumber":    this.scope.currentNumber
             };
             // this.$state.go('app.nonconformance.nctaskplan', params);
             super.navigateToPage( 'nctaskplan', params );
