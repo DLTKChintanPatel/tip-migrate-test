@@ -1,4 +1,4 @@
-// LINT_TAG 8F132FAA1485A097DB990517598686E0F928B08C6D2BAE6CCFA270136989F34F
+// LINT_TAG 561F72FE4242EACB55631916AEF10F0CC319ABFCE629C06082D9919AF5EA6BBA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -451,6 +451,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     validateNclinesData ( continueWithEmptyComments ) {
+        let self = this;
         this.origIdx = this.scope.currentNumber;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             this.scope.currentNumber = i;
@@ -460,14 +461,19 @@ class ncClosureController extends NonconformanceController {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
                     this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.ncData.nclinesCls[i].letterAndLine;
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     return false;
                 } else if ( this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
                     angular.element( '#warnOnEmptyComment' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     return false;
                 }
             }
-            let self = this;
             this.validData = true;
             this.focusId = "";
             /* Custom Element validation starts */
@@ -485,6 +491,9 @@ class ncClosureController extends NonconformanceController {
                 angular.element('#warningMessNcClose').modal('show');
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.updateViews(self);
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 return false;
             }
             /* Custom Element validation ends */
@@ -497,6 +506,9 @@ class ncClosureController extends NonconformanceController {
         if ( physicalQty != this.ncRecord.ncQtyNc ) {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
+            setTimeout(function() {
+                self.ncscope.$apply();
+            });
             return false;
         }
         if ( this.scope.currentNumber != this.origIdx ) {
