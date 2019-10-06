@@ -1,4 +1,4 @@
-// LINT_TAG 7141AE5E669E7E400E76EE7CBB72139FB93715821AB3CFA1C901719DBA19A188
+// LINT_TAG E3D5D1058CABF4977A0ED99C4E4F349401A922C76D1EB55E7BC500B44975C03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -42,6 +43,7 @@ import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -240,11 +242,23 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       List<GOperation> operationListResponse = new ArrayList<GOperation>();
 
        if(req.getPlanNumber() > 0 && req.getPlanRevision() > 0) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+           List<GOperation> newOperationList = operationList.stream().filter(item ->
                    (req.getPlanNumber().equals(item.getPlanNumber()) &&
                            req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
+           List<String> sList = new ArrayList<>();
+           newOperationList.forEach(operation -> {
+               sList.add(operation.getOperationCode());
+           });
+           operationList.forEach(operation -> {
+               if(!sList.contains(operation.getOperationCode())) {
+                   newOperationList.add(operation);
+                   sList.add(operation.getOperationCode());
+               }
+           });
+           operationList = newOperationList;
 
        }else {
            operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
@@ -252,7 +266,15 @@ public class RoutingCodeService {
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
 
-       response.setOperationList(operationList);
+       for(GOperation gOp : operationList){
+           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+           if(ext != null) {
+               BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+           }
+           operationListResponse.add(gOp);
+       }
+
+       response.setOperationList(operationListResponse);
        
        return response;
    }
@@ -305,7 +327,7 @@ public class RoutingCodeService {
        return response;
    }
    
-    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList) throws SQLException {
+    public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, boolean cloneRouteCode) throws SQLException {
         Date now = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
@@ -315,8 +337,11 @@ public class RoutingCodeService {
                 req.getRouteCode().getRoutingSequenceId(),
                 businessUnitList,
                 "A");
-        routeOld.setRStatus("I");
-        saveObjectList.add(routeOld);
+        
+        if(!cloneRouteCode) {
+            routeOld.setRStatus("I");
+            saveObjectList.add(routeOld);
+        }
         
         GRouteCode routeLatest = routeCodeDAO.getLatestRouteCode(req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteNumber(),
@@ -325,7 +350,11 @@ public class RoutingCodeService {
         
         GRouteCode routeNew = req.getRouteCode();
         routeNew.setDateModified(now);
-        routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
+        if(cloneRouteCode) {
+            routeNew.setRouteRev(1);
+        } else {
+            routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
+        }
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);
 

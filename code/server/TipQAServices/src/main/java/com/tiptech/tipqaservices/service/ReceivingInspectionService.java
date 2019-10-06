@@ -1,4 +1,4 @@
-// LINT_TAG 3EC11A1A0CDA5E98F4840857970DF8005DE49E80AD28052F5092A9307F443DE
+// LINT_TAG C9BC6866B87346A3D74D3BE1A2BB06D09D602293BBFF830A6171F6F2D87FA317
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -94,6 +94,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
@@ -1065,18 +1066,17 @@ public class ReceivingInspectionService {
         }
 
         List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev());
-
-        List<ReceivingInspectionRecordDTO> reslist = new ArrayList<>();
+        
+        List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
+        
         for(ReceivingInspectionRecordDTO rec : tlist) {
             if(skippable != null && !skippable.equals(rec.getSkippable())) {
                 continue;
             }
-            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-                reslist.add(rec);
-            }
+            explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
         }
-
-        response.setRiRecords(reslist);
+        
+        response.setRiRecords(exportLicenseSvc.filterExportUnrestricted(explist));
 
         return response;
     }
@@ -2764,7 +2764,7 @@ public class ReceivingInspectionService {
                 recordStatus);
         List<ReceivingInspectionDTO> receivingInspectionDTOList = new ArrayList(receivingInspection.size());
         for(RiRecord rirecord : receivingInspection) {
-            if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
+            if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) { // Leaving this in here because this code appears to not be used
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
                 copyProperties(rirecord, receivingInspectionDTO);
                 receivingInspectionDTOList.add(receivingInspectionDTO);

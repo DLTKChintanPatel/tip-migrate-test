@@ -1,4 +1,4 @@
-// LINT_TAG D92ADD4FDD1802E85FF6A988636F253ABF402ED8006078B0565EAF052AD41075
+// LINT_TAG 8F8598F38403EBABAC1B144B32E84663051C7B3406E843F9993BE6BAB4611919
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,7 +617,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("SUPREC.TOTAL_COST_INCURRED, \n");
             sql.append("SUPREC.TOTAL_COST_RECOVERED, \n");
             sql.append("SUPREC.RECOVERY_PCT, \n");
-            sql.append("G_WORK_CENTER.WC_DESC \n");
+            sql.append("G_WORK_CENTER.WC_DESC, \n");
+            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE \n");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -829,10 +831,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setTotalCostRecovered(!isNull(item[134]) ? new BigDecimal(((Number)item[134]).toString()) : null);
                 ca.setRecoveryPct(!isNull(item[135]) ? new BigDecimal(((Number)item[135]).toString()) : null);
                 ca.setWorkCenterDesc((String) item[136]);
+                ca.setProprietary((String) item[137]);
+                ca.setCountryCode((String) item[138]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 136;
+                    int i = 138;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

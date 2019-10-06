@@ -1,4 +1,4 @@
-// LINT_TAG 86D155AB50584239D6749458F31F4FC9D3B5001074DF4AE941AA9F1AF77E4500
+// LINT_TAG F864701D6E424A1D8EDC4E718DC1F261C15C9E01761A526869A90C97A6603C2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,9 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private Long planNumber;
     private Long planRevision;
     private Long parentPlanNumber;
-
+    private String partNumber;
+    private String partRevision;
+    
     public FindFormRouteCodeRequestDTO(){
         this.parentPlanNumber = -1L;
     }
@@ -130,7 +132,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     }
     
     public Long getPlanNumber() {
-        return (planNumber != null ? planNumber : 0L);
+        return planNumber;
     }
 
     public void setPlanNumber(Long planNumber) {
@@ -138,7 +140,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     }
 
     public Long getPlanRevision() {
-        return (planRevision != null ? planRevision : 0L);
+        return planRevision;
     }
 
     public void setPlanRevision(Long planRevision) {
@@ -153,6 +155,22 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
         this.parentPlanNumber = (parentPlanNumber != null ? parentPlanNumber : 0L);
     }
 
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+    
     @Override
     public String toString() {
         return "FindFormRouteCodeRequestDTO{" + "routeCode=" + routeCode + ", routingNumber=" + routingNumber + ", description=" + description + ", mrpRevision=" + mrpRevision + ", alternate=" + alternate + ", hostOrganization=" + hostOrganization + ", orgRouteCode=" + orgRouteCode + ", ncNumber=" + ncNumber + ", routingType=" + routingType + ", routingReleased=" + routingReleased + ", routeRev=" + routeRev + ", planNumber=" + planNumber + ", planRevision=" + planRevision + '}';

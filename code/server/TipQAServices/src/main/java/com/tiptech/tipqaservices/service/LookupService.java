@@ -1,4 +1,4 @@
-// LINT_TAG 4D9B0E7177C22E607DCD310DE90D72B4A69EFE8B7657D273F648A506B30E5034
+// LINT_TAG 8B9F57A362E78B3320F1095843E7E36D7D9E9F364EC7CFDFC57E4E99F37C3651
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,6 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -110,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
@@ -167,6 +167,7 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -474,27 +475,30 @@ public class LookupService {
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
+        List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
-            if (!exportLicenseSvc.exportRestricted(item, "", true)) {
-                System.out.println("part number: " + item.getPartNumber());
-                item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
-                item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
-                item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
-                item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
-                //Item Type besides "E" needs to display
-                if (item.getItemType().equals("E")) {
-                    item.setItemTypeFullName("Engineering");
-                }
-                
-                for(GItemMasterExt itemExt : itemMasterExt) {
-                    if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
-                        item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
-                        item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
-                        break;
-                    }
-                }
-                filteredItemMaster.add(item);
+            expitems.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
+        }
+        gItemMasterList = exportLicenseSvc.filterExportUnrestricted(expitems);
+        for (GItemMaster item : gItemMasterList) {
+            System.out.println("part number: " + item.getPartNumber());
+            item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
+            item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
+            item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
+            item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
+            //Item Type besides "E" needs to display
+            if (item.getItemType().equals("E")) {
+                item.setItemTypeFullName("Engineering");
             }
+
+            for (GItemMasterExt itemExt : itemMasterExt) {
+                if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
+                    item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                    item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+		    break;
+                }
+            }
+            filteredItemMaster.add(item);
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
@@ -700,15 +704,15 @@ public class LookupService {
         return response;
     }
 
-    public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req) {
+    public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        if(req.isCurrentBusinessUnitOnly() == true) {            
+        if(req.isCurrentBusinessUnitOnly() == true) {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnits.add(req.getBusinessUnit());
         }
-        List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
+        List<RouteCodeDTO> routeCodeList = routeCodeDAO.getRouteCodeFindFormList(req, businessUnits);
         response.setRouteCodeList(routeCodeList);
         return response;
     }

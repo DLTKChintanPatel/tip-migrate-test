@@ -1,4 +1,4 @@
-// LINT_TAG 907BCA34743F3401DE01DF235BFCC21AB0A71EAC8B34CC5B41A865F83BC671AF
+// LINT_TAG 1949258E6F683B1B572AB38D29B9490BD4BE58250F1E61260FD85CC4088D01C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2588,7 +2588,7 @@ public class ShopFloorService {
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
-            List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeFindForm(routeCodeRequest, businessUnitList);
+            List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
             if(gRouteCodes == null || gRouteCodes.isEmpty()) {
                 logger.error("Route codes did not exist for the route code request : "+routeCodeRequest);
                 continue;
