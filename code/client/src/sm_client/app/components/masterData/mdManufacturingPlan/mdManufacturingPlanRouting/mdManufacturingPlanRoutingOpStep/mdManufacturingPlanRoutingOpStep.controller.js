@@ -1,9 +1,10 @@
-// LINT_TAG EF7F93F73970B9E935D133744658941F5713B75D6648104A55E40FDDF3E7EC4D
+// LINT_TAG C9B75445500521D5A11B451857A6757459E35A388BB00D0C95E09E388C4DE092
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
 import { gridAddRow, getGridInstance } from '../../../../grid/grid.controller';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, mdManufacturingPlanRoutingOpStepService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -98,13 +99,14 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getRoutingOpCodes(params)
+        return this.dataService.getRoutingOpCodes(params)
             .then(data => {
                 console.log(data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingModal').modal('show');
                 } else {
+                    this.updateValueMap = true;
                     this.operationCodes = data.data.operationList ? data.data.operationList : [];
                     this.calculateGOperationPks();
                     this.gridListConfig = this.getListGridConfigs(this);
@@ -224,7 +226,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 dataGrid.selectRows(this.selectedStep, false );
             }
         } else {
-            if (selectedStepCopy) {
+            if (this.selectedStepCopy) {
                 this.selectedStep = this.selectedStepCopy;
                 this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
             }
@@ -280,12 +282,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         if (allowSave == true) {
             let params = {
-                "businessUnit":   this.userData.businessUnit,
-                "isNew":          false,
-                "planNumber":     this.domain.currentSelectedRecord.planNumber,
-                "planRevision":   this.domain.currentSelectedRecord.planRevision,
-                "routeCode":      this.domain.routingData.gRouteCode,
-                "operationSteps": this.opStepListGridData
+                "businessUnit":            this.userData.businessUnit,
+                "isNew":                   false,
+                "planNumber":              this.domain.currentSelectedRecord.planNumber,
+                "planRevision":            this.domain.currentSelectedRecord.planRevision,
+                "routeCode":               this.domain.routingData.gRouteCode,
+                "operationSteps":          this.opStepListGridData,
+                "forceCloneOperationList": lodash.get(this, "opStepListGridData", []).filter(r => r.commonOperation == false).map(r => r.operationCode)
             };
             this.domain.oldRouteCode = angular.copy(this.domain.routingData.gRouteCode);
             this.dataService.applyRoutingOperationStepsForMfg(params)
@@ -315,6 +318,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         this.domain.currentScreenName = this.name;
                         this.newRec = this.selectedStepIndex;
                         this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+                        this.$timeout(() => {
+                            this.getOperationCodes();
+                        }, 0);
                     }
                 });
         }
@@ -352,6 +358,14 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            if (self.updateValueMap && e.component) {
+                this.$timeout(() => {
+                    e.component.columnOption("goperationPk").lookup.update();
+                    e.component.columnOption("goperationPk").lookup.updateValueMap();
+                    self.updateValueMap = false;
+                    e.component.refresh();
+                }, 0);
+            }
             var keys = e.component.getSelectedRowKeys();
 
             if (keys.length != 0 && ((e.component.getSelectedRowKeys()[0].commonOperation == 'T' || e.component.getSelectedRowKeys()[0].commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
@@ -413,11 +427,14 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if (e.data && ((e.data.commonOperation == 'T' || e.data.commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
-                self.dataWithCommaneOperation = e.data;
-                e.component.columnOption("commonOperation", "allowEditing", true);
+            if (lodash.get(e, "column.dataField", "") == "commonOperation") {
+                if (e.data && ((e.data.commonOperation == 'T' || e.data.commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
+                    self.dataWithCommaneOperation = e.data;
+                    e.component.columnOption("commonOperation", "allowEditing", true);
+                } else {
+                    e.component.columnOption("commonOperation", "allowEditing", false);
+                }
             }
-
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf( e.data );
                 e.component.selectRowsByIndexes( self.newRec );
@@ -504,6 +521,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
                             e.row.data.commonOperation = self.operationCodes[i].commonOperation;
                             e.row.data.operationCode = self.operationCodes[i].operationCode;
+                            e.row.data.planNumber = self.operationCodes[i].planNumber;
+                            e.row.data.planRevision = self.operationCodes[i].planRevision;
                         }
                     }
 
