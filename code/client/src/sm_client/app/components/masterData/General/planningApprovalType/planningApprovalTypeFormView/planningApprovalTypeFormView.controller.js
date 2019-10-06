@@ -1,4 +1,4 @@
-// LINT_TAG 7E7E9DDF79E148CAC2EE5EB0C87AE5DB4929BBAAC0AD6BA6E5087F1EAACC9566
+// LINT_TAG CC9C72730558480991E2D70198CB4DD40E461D36E5D2B91BE79D3BFEA1390C9B
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -425,7 +425,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let record = this.currentSelectedRecord;
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
-                if (response.message != 'RECORD_DELETED') {
+                if (response.message && response.message != 'RECORD_DELETED') {
                     let warningMessage = response.message;
                     this.messageDialogBoxService.show(warningMessage,
                         this.enums.MESSAGE_DIALOG_BOX.OK);

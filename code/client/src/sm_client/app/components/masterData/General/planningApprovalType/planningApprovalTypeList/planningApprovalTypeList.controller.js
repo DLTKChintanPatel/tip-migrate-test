@@ -1,4 +1,4 @@
-// LINT_TAG B095421D1A9EEAE73D7D3EA8202C80340FF7DF9255F8B590413A7780B0D15249
+// LINT_TAG D9121C3767A100E77F31519D338AE5B8F61FF008DDBD6BBA7DB771A7C0E43ACA
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -10,9 +10,8 @@ import {
     gridDoubleClick
 } from '../../../../grid/grid.controller';
 
-class PlanningApprovalTypeListController extends PlanningApprovalTypeController
-{
-    constructor(planningApprovalTypeListService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope, $location, $timeout, planningApprovalTypeService, messageDialogBoxService){
+class PlanningApprovalTypeListController extends PlanningApprovalTypeController {
+    constructor(planningApprovalTypeListService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope, $location, $timeout, planningApprovalTypeService, messageDialogBoxService) {
         super("planningApprovalTypeList", planningApprovalTypeService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -21,16 +20,16 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController
         this.domain = planningApprovalTypeDomain;
 
         this.gridParameters = {
-            containerName: this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
-            stateGenericName: this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
-            lang: this.vari[0],
-            securityGroups: this.securityGroups,
-            savestate: this.saveGridConfigOkClick,
-            deletestate: this.onGridConfigDeleteClick,
-            selectedgridlayoutconfig:
+            "containerName":            this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
+            "stateGenericName":         this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
+            "lang":                     this.vari[0],
+            "securityGroups":           this.securityGroups,
+            "savestate":                this.saveGridConfigOkClick,
+            "deletestate":              this.onGridConfigDeleteClick,
+            "selectedgridlayoutconfig":
                 this.selectedGridLayoutConfig[
-                this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER]
-        }
+                    this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER]
+        };
         let self = this;
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);
@@ -66,38 +65,36 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 450;
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.stateStoring = initGridStateStoring(self,
             self.gridParameters.containerName,
             self.gridParameters.stateGenericName);
 
-
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self,
                 self.gridParameters.containerName,
                 self.gridParameters.stateGenericName,
                 self.gridConfigList,
-                self.vari[0])
+                self.vari[0]);
         };
 
         gridConfig.onRowClick = (e) => {
-
             self.updateFocusedRow(e.data);
 
             if (gridDoubleClick(e)) {
                 this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
             }
-        }
+        };
 
         //Focus row in the grid, when visiting the tab
         let superOnContentReady = gridConfig.onContentReady;
@@ -111,22 +108,19 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController
             if (visibleItems.length > 0) {
                 if (self.domain.currentRecordIndex == -1) {
                     self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                }
-                else {
+                } else {
                     //There is already some data
                     let row = self.domain.currentSelectedRecord;
 
                     if (visibleItems.indexOf(row) == -1) {
                         //Selected row not in visible list
                         self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                    }
-                    else {
+                    } else {
                         //Found the selected row
                         self.updateFocusedRow(row);
                     }
                 }
-            }
-            else {
+            } else {
                 self.domain.currentSelectedRecord = {};
                 self.domain.currentRecordIndex = -1;
             }

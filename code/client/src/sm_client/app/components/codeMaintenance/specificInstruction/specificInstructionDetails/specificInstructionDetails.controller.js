@@ -1,4 +1,4 @@
-// LINT_TAG 16892DA70AF38403DEDDFD30849A33BB32E0284D2473BCBF6AFF3B4D4E575902
+// LINT_TAG 28911B7BC1B6D91935C6EE1DB8DC3FAE618F6B7A428646EE7CC75C850F5932F5
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -153,6 +153,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
         } else if (this.domain.operationStepFromRouting) {
+            this.specificInstructionRecord.routeCode = this.domain.operationStepFromRouting.routeCode;
             this.specificInstructionRecord.operationCode = this.domain.operationStepFromRouting.operationCode;
             this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
