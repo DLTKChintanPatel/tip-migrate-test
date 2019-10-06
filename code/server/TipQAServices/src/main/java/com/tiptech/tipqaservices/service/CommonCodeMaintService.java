@@ -1,4 +1,4 @@
-// LINT_TAG 6BC0D5AE3BEDB199D27749AA70D4177E0F8EB4A8DEFC22EF00E82B7625939BE0
+// LINT_TAG 8547770927F538AC6C1EEDF4BF62BE6ACA04B4BF732F4E07F1C4E94EF5F350A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5536,7 +5536,7 @@ public class CommonCodeMaintService {
 
     public BaseDTO deleteGPlanApprTypeApprGrp(DeleteGPlanApprTypeApprGrpRequestDTO request){
         BaseDTO response = new BaseDTO();
-        approvalGroupDAO.deleteObject(request.getGplanApprTypeApprGrp());
+        approvalGroupDAO.deleteObject(request.getgPlanApprTypeApprGrp());
         return response;
     }
 
