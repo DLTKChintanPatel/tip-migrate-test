@@ -1,4 +1,4 @@
-// LINT_TAG D8FC79113AD5AFCFF02F515C4BB4C11CE03782DFE8323DFE7EED7FF37B183CBC
+// LINT_TAG F0930838812508409334AE17ABB62E82766E643A7EC3CF630B5DBCA911A04D51
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,6 +98,10 @@ public class GWorkOrders  extends DomainBase {
     @Getter
     @Setter
     private String planApprovalStatus;
+    
+    @Getter
+    @Setter
+    private String planningApprovalType;
 
     public GWorkOrders() {
         super();

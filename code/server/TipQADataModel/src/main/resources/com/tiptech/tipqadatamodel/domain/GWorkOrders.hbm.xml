@@ -238,6 +238,9 @@
         <property name="taskId" type="java.lang.Long">
             <column name="TASK_ID" precision="10" scale="0"/>
         </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50"/>
+        </property>
         
     </class>
 </hibernate-mapping>
