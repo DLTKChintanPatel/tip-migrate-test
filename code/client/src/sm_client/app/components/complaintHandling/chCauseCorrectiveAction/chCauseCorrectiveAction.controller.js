@@ -1,4 +1,4 @@
-// LINT_TAG C1B70AE7D55AB555DD350A3296A3D27E1983E9039A61754DD2AF31D5999FAE8E
+// LINT_TAG 60EBF2EC0359433E543E581BD66718B65780653F8952AF60A20D00C1597B6F2F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -223,7 +223,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -834,8 +837,11 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( this, "CH_APPROVALS" );
+                        this.domain.findFormLoaded.tipreassigneefindform = true;
+                        this.timeout(() => {
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( this, "CH_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -1235,35 +1241,38 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     }
 
     openStandardTextFind(insertCauseText, inserCaText, insertPaText) {
-        this.insertCauseText = insertCauseText;
-        this.inserCaText = inserCaText;
-        this.insertPaText = insertPaText;
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        if (insertCauseText) {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.causeAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.causeAttachSettings.businessUnit,
-                "attachmentGrp": this.causeAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
-        } else if (inserCaText) {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.correctiveActionAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.correctiveActionAttachSettings.businessUnit,
-                "attachmentGrp": this.correctiveActionAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
-        } else {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.preventiveActionAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.preventiveActionAttachSettings.businessUnit,
-                "attachmentGrp": this.preventiveActionAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO );
-        }
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            this.insertCauseText = insertCauseText;
+            this.inserCaText = inserCaText;
+            this.insertPaText = insertPaText;
+            angular.element('#standardTextQuery').modal('show');
+            if (insertCauseText) {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.causeAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.causeAttachSettings.businessUnit,
+                    "attachmentGrp": this.causeAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO);
+            } else if (inserCaText) {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.correctiveActionAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.correctiveActionAttachSettings.businessUnit,
+                    "attachmentGrp": this.correctiveActionAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO);
+            } else {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.preventiveActionAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.preventiveActionAttachSettings.businessUnit,
+                    "attachmentGrp": this.preventiveActionAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChCause", copyToAttachmentDTO);
+            }
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {

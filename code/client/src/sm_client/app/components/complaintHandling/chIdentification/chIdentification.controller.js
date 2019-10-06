@@ -1,4 +1,4 @@
-// LINT_TAG E86E84F6A5895FCC79E4EF2BF9A71AEF7EFBD8B3620A423F59912A79D9F1E54B
+// LINT_TAG B14BB66AC944787221E36B694697DC17A38EDBA6F842278B32BAB74178A0995E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -2244,8 +2244,11 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.domain.findFormLoaded.tipcustomerfindform = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -2256,16 +2259,29 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     drilldownAuthor() {
-        this.viewInfoDrilldown(this.chRecord.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.chAuthor, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            // this.viewInfoDrilldown(this.chRecord.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownSupervisor() {
-        this.viewInfoDrilldown(this.chRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.chRecord.chBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.chBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        }, 0);
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.chRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }, 0);
     }
 
     //for RI modal
