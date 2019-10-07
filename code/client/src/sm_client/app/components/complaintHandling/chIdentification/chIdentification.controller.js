@@ -1,4 +1,4 @@
-// LINT_TAG B14BB66AC944787221E36B694697DC17A38EDBA6F842278B32BAB74178A0995E
+// LINT_TAG 17F6A07735543E7F7857B438034197FE7AAD7D2DD336BEA3CB724669C35ADA57
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1428,7 +1428,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.reportedByView = [
             {
                 "id":                      "reportedByName",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "NAME",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1444,7 +1444,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByOccup",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "TITLE_OCCUPATION",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1460,7 +1460,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr1",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_1",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1476,7 +1476,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr2",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_2",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1492,7 +1492,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr3",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_3",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1508,7 +1508,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByPhone",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "PHONE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1524,7 +1524,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByFax",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "FAX",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1540,7 +1540,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByEmail",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "EMAIL",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1556,7 +1556,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByCity",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CITY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1572,7 +1572,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByState",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "STATE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1588,7 +1588,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByZip",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ZIP_CODE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
