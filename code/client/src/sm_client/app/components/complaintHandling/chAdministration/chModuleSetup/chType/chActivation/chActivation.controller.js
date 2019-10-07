@@ -1,6 +1,5 @@
-// LINT_TAG 3452FB651B487D7AA160E678509863A1B2882704C365309641C1C62F02601CFA
+// LINT_TAG F1DD6513FF2CCBF70B25DB7349713057EF8B3BDE088D69CCE839FC67C1F041A5
 'use strict';
-import $log from 'hlog';
 import ChTypeController from '../chType.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -39,9 +38,14 @@ class ChActivationController extends ChTypeController {
 
     approvalGroupFindFormGridClickOK(selectedRows) {
         angular.element('#reassignModel').modal('hide');
-        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
-            this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].loginId;
-            this.dataModified();
+        if (selectedRows && selectedRows[0]) {
+            if (selectedRows[0].apprGrp || selectedRows[0].description) {
+                this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].apprGrp;
+                this.dataModified();
+            } else if (selectedRows[0].loginId) {
+                this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].loginId;
+                this.dataModified();
+            }
         }
     }
 
