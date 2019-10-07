@@ -1,4 +1,4 @@
-// LINT_TAG E5C1E894A66850E6BAE7A12E4AB3971C11106A549B15347B6AD4E59588F857A3
+// LINT_TAG 3F3D88CEF13EACF3D5D3C6216716941D4164D60025D0807875569007CDA58F6B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -356,6 +356,9 @@ public class ManufacturingPlanService {
         List<GOperation> operationList = new ArrayList<>();
         List<GOperation> oldOperationList = new ArrayList<>();
         List<List<GUiCustomRecords> > captureList = new ArrayList<>();
+        if(req.getForceCloneOperationList() == null) {
+            req.setForceCloneOperationList(new ArrayList<>());
+        }
         
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
@@ -373,9 +376,17 @@ public class ManufacturingPlanService {
             if(continueClone == false) {
                 continue;
             }
-            GOperation gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
-                    req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
-                    true, saveObjectList, customRecords);
+            
+            GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            
+            GOperation gOp = new GOperation();
+            if(gOperationByPlanCheck == null) {
+                gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
+                        req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
+                        true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()));
+            } else {
+                gOp = gOperationByPlanCheck;
+            }
             if(gOp != null) {
                 GOperation oldOperation = new GOperation();
                 oldOperation.setOperationCode(step.getOperationCode());
@@ -387,7 +398,9 @@ public class ManufacturingPlanService {
                 step.setOpcodeRevision(gOp.getRevision());
                 step.setPlanNumber(gOp.getPlanNumber());
                 step.setPlanRevision(gOp.getPlanRevision());
-                operationList.add(gOp);
+                if(gOperationByPlanCheck == null) {
+                    operationList.add(gOp);
+                }
                 captureList.add(customRecords);
             }
         }
@@ -397,7 +410,7 @@ public class ManufacturingPlanService {
         applyReqDto.setOperationSteps(opSteps);
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList);
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
@@ -414,10 +427,12 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getRouteCode(),
                 businessUnitList, req.getRouteCode().getRoutingSequenceId(),
                 req.getRouteCode().getRouteNumber());
-        if(routeCode.getPlanNumber() != 0) {
-            response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
-            return response;
-        }
+        boolean cloneRouteCode = routeCode.getPlanNumber() != 0;
+        //TQ-902 Now user can add routing from another Manufacturing Plan
+//        if(routeCode.getPlanNumber() != 0) {
+//            response.setMessage("A_PLAN_EXISTS_FOR_THIS_ROUTE");
+//            return response;
+//        }
         
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         plan.setAlternate(routeCode.getAlternate());
@@ -510,7 +525,7 @@ public class ManufacturingPlanService {
         applyReqDto.setRouteCode(routeCode);
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, cloneRouteCode);
         
         plan.setAuditRevision(plan.getAuditRevision() + 1);
         saveObjectList.add(plan);
@@ -636,7 +651,7 @@ public class ManufacturingPlanService {
         applyReqDto.setOperationSteps(steps);
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
@@ -696,7 +711,7 @@ public class ManufacturingPlanService {
         applyReqDto.setOperationSteps(steps);
         applyReqDto.setRouteCode(routeCode);
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList);
+        routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         gRouteCodeDAO.saveOrUpdateObjects(saveObjectList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, "A"));
@@ -1739,17 +1754,23 @@ public class ManufacturingPlanService {
         GPlanAppr gPlanAppr = new GPlanAppr();
         GPlanAppr responsePlanAppr = new GPlanAppr();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(3000);
+            
             String responseMessage = null;
 
             GManufacturingPlan gManufactoringPlanResponse
-                    = manufacturingPlanDAO.UpdateGManufactoringPlan(
+                    = manufacturingPlanDAO.getManufacturingPlan(
                     request.planNumber,
                     request.planRevision,
-                    userInfo.getLoginId(),
-                    request.businessUnit,
+                    businessUnitList,
+                    null,
                     session);
-            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
+            
+            gManufactoringPlanResponse.setWhoModified(userInfo.getLoginId());
+            revision = String.valueOf(gManufactoringPlanResponse.getAuditRevision() + 1);
             gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
             gPlanAppr.setTransactedBy(gManufactoringPlanResponse.getWhoModified());
             gPlanAppr.setItemValue(String.valueOf(gManufactoringPlanResponse.getPartNumber()));
@@ -1765,7 +1786,6 @@ public class ManufacturingPlanService {
             if(routingResponse != null 
                     && routingResponse.getgRouteCode() != null 
                     && "NEW".equals(routingResponse.getgRouteCode().getPlanApprovalStatus())) {
-                responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
                 UpdateReadyForApprovalStatusRequestDTO routingReadyRequest = new UpdateReadyForApprovalStatusRequestDTO();
                 routingReadyRequest.setPlanItem("ROUTING");
                 routingReadyRequest.setPlanNumber(request.getPlanNumber());
@@ -1774,7 +1794,10 @@ public class ManufacturingPlanService {
                 routingReadyRequest.setBusinessUnit(request.getBusinessUnit());
                 routingReadyRequest.setSpecInstSn(0);
                 routingReadyRequest.setgPlanningApprovalType(request.getgPlanningApprovalType());
-                UpdateReadyForApprovalStatus(routingReadyRequest);
+                UpdateReadyForApprovalStatusResponseDTO resp = UpdateReadyForApprovalStatus(routingReadyRequest);
+                if(resp != null && resp.getgPlanApprResponse() != null && !"APPROVED".equals(resp.getgPlanApprResponse().getPlanApprovalStatus())) {
+                     responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
+                }
             }
 
             //Setting operation records ready for approval
@@ -1790,7 +1813,6 @@ public class ManufacturingPlanService {
                 List<GOperation> operationCodesForPlan = operationResponse.getOperationCodeList();
                 for(GOperation operationRecord : operationCodesForPlan) {
                     if("NEW".equals(operationRecord.getPlanApprovalStatus())) {
-                       responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
                        UpdateReadyForApprovalStatusRequestDTO operationReadyRequest = new UpdateReadyForApprovalStatusRequestDTO();
                        operationReadyRequest.setPlanItem("OPERATION CODE");
                        operationReadyRequest.setPlanNumber(request.getPlanNumber());
@@ -1799,7 +1821,10 @@ public class ManufacturingPlanService {
                        operationReadyRequest.setBusinessUnit(request.getBusinessUnit());
                        operationReadyRequest.setSpecInstSn(0);
                        operationReadyRequest.setgPlanningApprovalType(request.getgPlanningApprovalType());
-                       UpdateReadyForApprovalStatus(operationReadyRequest);
+                       UpdateReadyForApprovalStatusResponseDTO resp = UpdateReadyForApprovalStatus(operationReadyRequest);
+                       if(resp != null && resp.getgPlanApprResponse() != null && !"APPROVED".equals(resp.getgPlanApprResponse().getPlanApprovalStatus())) {
+                            responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
+                       }
                     }
                 }
             }
@@ -1817,7 +1842,6 @@ public class ManufacturingPlanService {
                 List<SnSpecInstructions> specInstructionsForPlan = specificInstResponse.getSpecificInstructionList();
                 for(SnSpecInstructions specInstRecord : specInstructionsForPlan) {
                     if("NEW".equalsIgnoreCase(specInstRecord.getPlanApprovalStatus())) {
-                       responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
                        UpdateReadyForApprovalStatusRequestDTO specificInstReadyRequest = new UpdateReadyForApprovalStatusRequestDTO();
                        specificInstReadyRequest.setPlanItem("INSTRUCTIONS");
                        specificInstReadyRequest.setPlanNumber(request.getPlanNumber());
@@ -1827,7 +1851,10 @@ public class ManufacturingPlanService {
                        specificInstReadyRequest.setBusinessUnit(request.getBusinessUnit());
                        specificInstReadyRequest.setSpecInstSn(specInstRecord.getSpecInstSn());
                        specificInstReadyRequest.setgPlanningApprovalType(request.getgPlanningApprovalType());
-                       UpdateReadyForApprovalStatus(specificInstReadyRequest);
+                       UpdateReadyForApprovalStatusResponseDTO resp = UpdateReadyForApprovalStatus(specificInstReadyRequest);
+                       if(resp != null && resp.getgPlanApprResponse() != null && !"APPROVED".equals(resp.getgPlanApprResponse().getPlanApprovalStatus())) {
+                            responseMessage = "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST";
+                       }
                     }
                 }
             }
@@ -1853,7 +1880,7 @@ public class ManufacturingPlanService {
             
             List<GPlanApprTypeApprGrp> objectList = manufacturingPlanDAO.getGPlanApprTypeApprGrp(request.gPlanningApprovalType, request.businessUnit, session);
             
-            if(objectList.isEmpty()){
+            if(objectList.isEmpty() && isNullorEmpty(responseMessage)){
                 
                 GPlanAppr gPlanApprov = new GPlanAppr();
                 gPlanApprov.setItemValue(request.itemValue);
@@ -1871,6 +1898,14 @@ public class ManufacturingPlanService {
                 responsePlanAppr.setBusinessUnit(request.businessUnit);
                 responsePlanAppr.setSpecInstSn(request.specInstSn);
             } else {
+                gManufactoringPlanResponse.setPlanApprovalStatus("WAITING");
+                gManufactoringPlanResponse.setDateModified(dateUtils.getCurrentDBDate());
+                gManufactoringPlanResponse.setWhoModified(userInfo.getLoginId());            
+                gManufactoringPlanResponse.setAuditRevision(gManufactoringPlanResponse.getAuditRevision() + 1);
+                GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+                BeanUtils.copyProperties(gManufactoringPlanResponse, hist);
+                session.saveOrUpdate(gManufactoringPlanResponse);
+                session.saveOrUpdate(hist);
                 responsePlanAppr.setPlanApprovalStatus("WAITING");
                 responsePlanAppr.setItemValue(request.itemValue);
                 responsePlanAppr.setPlanNumber(request.planNumber);
@@ -1895,8 +1930,12 @@ public class ManufacturingPlanService {
                 session.saveOrUpdate(obj);
                
             }
+            tx.commit();
         } catch (Exception e) {
-            
+            if(tx != null) {
+                tx.rollback();
+            }
+            System.err.println(e);
         }
         List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), 
                         request.getPlanNumber(), 

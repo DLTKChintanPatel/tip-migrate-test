@@ -1,4 +1,4 @@
-// LINT_TAG 38F00EACB9286C3B440EEA538D58521A1208E69F82C329D7975F6E0B0481C215
+// LINT_TAG B31A4310C4E9F6D6A0EBC4BA154DCDF23EE98471AA53EA15F54EC0876E1D596
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2593,7 +2593,7 @@ public class ShopFloorService {
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
-            List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeFindForm(routeCodeRequest, businessUnitList);
+            List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
             if(gRouteCodes == null || gRouteCodes.isEmpty()) {
                 logger.error("Route codes did not exist for the route code request : "+routeCodeRequest);
                 continue;
@@ -3239,7 +3239,9 @@ public class ShopFloorService {
             GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
             if (element != null && operation != null) {
                 if (Objects.equals(element.getElementType(), "datetime")) {
-                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), row.getStepOrder(), row.getSubStepOrder(), element.getGUiElementsPk()));
+                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(),
+                            request.getBusinessUnit(), operation.getOperationCode(),
+                            row.getStepOrder(), row.getSubStepOrder(), element.getElementId()));
                 }
 
                 TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
@@ -3294,7 +3296,7 @@ public class ShopFloorService {
             if (customRecord != null) {
                 List<GUiElements> timeLapseElements = customElementDao.getTimeLapseEvents(customRecord.getGUiCustomRecordsPk());
                 for (GUiElements element : timeLapseElements) {
-                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getGUiElementsPk());
+                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getElementId());
                     TimeLapseOperationDataRequestDTO dataRequest = new TimeLapseOperationDataRequestDTO();
                     dataRequest.setBusinessUnit(request.getBusinessUnit());
                     dataRequest.setWorkOrder(request.getWorkOrder());
@@ -3420,15 +3422,15 @@ public class ShopFloorService {
                 GHostTrans hostTrans = new GHostTrans();
                 hostTrans.setModuleCode("TCM");
                 hostTrans.setQaOrderNumber(request.getWorkOrder());
-//                if("P".equals(request.getTransactionType()) 
-//                        && request.getTransactionQuantity() != null
-//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
-//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
-//                } else if("N".equals(request.getTransactionType()) 
-//                        && request.getTransactionQuantity() != null
-//                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
-//                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
-//                }
+                if("P".equals(request.getTransactionType()) 
+                        && request.getTransactionQuantity() != null
+                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) > 0) {
+                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+                } else if("N".equals(request.getTransactionType()) 
+                        && request.getTransactionQuantity() != null
+                        && request.getTransactionQuantity().compareTo(BigDecimal.ZERO) < 0) {
+                    request.setTransactionQuantity(BigDecimal.ZERO.subtract(request.getTransactionQuantity()));
+                }
                 hostTrans.setQtyAccepted(request.getTransactionQuantity());
                 hostTrans.setStepOrder(request.getStepOrder());
                 hostTrans.setHostOrderNumber(request.getTransactionTypeId());

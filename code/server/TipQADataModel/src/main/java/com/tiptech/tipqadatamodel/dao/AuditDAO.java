@@ -299,7 +299,12 @@ public class AuditDAO extends BaseDAO{
                 }
             }
             if(!StringHelper.isNullorEmpty(typeDesc)){
-                cr.add(Restrictions.in("typeDesc", typeDesc));
+                if(typeDesc.contains("%") || typeDesc.contains("_")){
+                    cr.add(Restrictions.like("typeDesc", typeDesc));   
+                } else {
+                    cr.add(Restrictions.eq("typeDesc", typeDesc));   
+                }
+//                cr.add(Restrictions.in("typeDesc", typeDesc));
             }
 
             amTypeRecord = cr.list();

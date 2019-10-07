@@ -18,12 +18,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import javafx.util.Pair;
 import javax.persistence.TemporalType;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -195,12 +195,35 @@ public class AutoSamplingDAO extends BaseDAO {
         query.executeUpdate();
     }
     
+    class Pair<K,V>
+    {
+        private K key;
+        private V value;
+        
+        public Pair() {
+            
+        }
+        
+        public Pair(K a, V b) {
+            key = a;
+            value = b;
+        }
+        
+        public K getKey(){
+            return key;
+        }
+        
+        public V getValue(){
+            return value;
+        }
+    }
+    
     /* Query Class */
     
     public class QueryClass {
         public StringBuilder SQL;
-        public List<Pair<String, Object> > parameters;
-        public List<Pair<String, Date> > dateParameters;
+        public List<Pair<String, Object>> parameters;
+        public List<Pair<String, Date>> dateParameters;
         public List<Object[]> result;
         
         QueryClass() {

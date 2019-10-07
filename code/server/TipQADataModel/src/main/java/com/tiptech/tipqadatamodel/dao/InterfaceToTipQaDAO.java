@@ -1,4 +1,4 @@
-// LINT_TAG 26A089F56B078415C5B459BD4CA0DB81016FB1151AE739DAF578283C70AAB460
+// LINT_TAG 97F55E0123899A9DBBEBD2D5002B303BC7D9E00919DAA65D3007D7C1507EB0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3604,7 +3604,7 @@ public class InterfaceToTipQaDAO {
                         gOperation.setOpControlInspection("F");
                         gOperation.setOpControlManufacturing("F");
                         gOperation.setOpControlOsp("F");
-                        gOperation.setRevision(0L);
+                        gOperation.setRevision(1L);
                         gOperation.setReworkStep("F");
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
@@ -3627,6 +3627,7 @@ public class InterfaceToTipQaDAO {
                     gOperation.setHostMrpType(agentInfo.getMrpType());
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
                     gOperation.setHostOrganization(stgOperation.getOrganizationId());
+                    gOperation.setCommonOperation("T");
 
                         Boolean saveResult = true;
                         try {

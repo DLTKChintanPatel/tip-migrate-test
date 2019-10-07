@@ -1,4 +1,4 @@
-// LINT_TAG D06DB76645E7961E2809A8256E695BBF2DCA0C669616E9C3B723CBB245A87A9E
+// LINT_TAG A6273DA5CFDE2527E6BFE1B623EBF849C234AC1E70BEA752E203B898786434E2
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
@@ -83,13 +83,14 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         
         Criteria cr = session.createCriteria(GOperationToSkill.class);
         cr.add(Restrictions.eq("operationCode", operation));
-        if(planNumber == null) {
-            cr.add(Restrictions.isNull("planNumber"));
+        if (planNumber == null) {
+            cr.add(Restrictions.eq("planNumber", 0L));
+
         } else {
             cr.add(Restrictions.eq("planNumber", planNumber));
         }
-        if(planNumber == null) {
-            cr.add(Restrictions.isNull("planRevision"));
+        if (planNumber == null) {
+            cr.add(Restrictions.eq("planRevision", 0L));
         } else {
             cr.add(Restrictions.eq("planRevision", planRevision));
         }
