@@ -1685,9 +1685,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AB.BUSINESS_UNIT \n");
         sql.append(" FROM AC_IDS AC \n");
         sql.append(" JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID \n");
-        sql.append(" RIGHT JOIN G_DEPARTMENTS GD ON AB.DEPT_NUM = GD.DEPT_NUMBER \n");
+        sql.append(" LEFT JOIN G_DEPARTMENTS GD ON (AB.DEPT_NUM = GD.DEPT_NUMBER AND GD.BUSINESS_UNIT IN (:businessUnitList)) \n");
         sql.append(" WHERE AB.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" AND GD.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(" AND AB.ALLOW_BU_ACCESS = 'T' \n");
         sql.append(" AND AC.R_STATUS = 'A' \n");
 
