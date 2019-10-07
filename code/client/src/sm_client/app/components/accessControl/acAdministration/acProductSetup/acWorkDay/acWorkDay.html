@@ -1,6 +1,9 @@
 <div class="white-bk">
     <div class="row ">
-        <div class="col-md-12">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].WORK_DAY}}</h4>
+        </div>
+        <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
