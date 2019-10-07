@@ -1,4 +1,4 @@
-// LINT_TAG AA5130567527CB883482504AD030E260B6205F0320324D6EE5DFBE67FD683EE1
+// LINT_TAG 49DEC9E7DE565162D24EA151259017E294F7B603C80C6255CC3A2850ECA24393
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -268,16 +267,16 @@ public class TCMInventoryMasterService {
             String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision" };
             PropertyHelper.copyProperties(reqInventory, inventory, exclude);
             
-            if (isNullorEmpty(inventory.getContainerOpened())) {
+            if (StringHelper.isNullorEmpty(inventory.getContainerOpened())) {
                 inventory.setContainerOpened("F");
             }
-            if (isNullorEmpty(inventory.getMslLevel())) {
+            if (StringHelper.isNullorEmpty(inventory.getMslLevel())) {
                 inventory.setMslLevel("1");
             }
             
             if(req.isIsNew()){
                 this.checkRiRelatedInfo(session, response, inventory);
-                if(!isNullorEmpty(response.getMessage())){
+                if(!StringHelper.isNullorEmpty(response.getMessage())){
                     return response;
                 }
             }
@@ -341,7 +340,7 @@ public class TCMInventoryMasterService {
     }
     
     private void checkRiRelatedInfo(Session session, TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory){
-        if(!isNullorEmpty(tcmInventory.getReceiverNumber())){
+        if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
             List<String> buList = businessUnitService.getBusinessUnitList(session, tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(session, tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
@@ -361,7 +360,7 @@ public class TCMInventoryMasterService {
     }
     
     public void performRiRelatedUpdates(TCMInventorySaveOrUpdateResponseDTO response, TcmInventory tcmInventory) throws Exception, Throwable{
-        if(!isNullorEmpty(tcmInventory.getReceiverNumber())){
+        if(!StringHelper.isNullorEmpty(tcmInventory.getReceiverNumber())){
 //            List<String> buList = businessUnitService.getBusinessUnitList(tcmInventory.getBusinessUnit());
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(tcmInventory.getReceiverNumber(), tcmInventory.getBusinessUnit(), "A");
             if(!isNull(riRecord)){
@@ -464,7 +463,7 @@ public class TCMInventoryMasterService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
+	TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
         TcmPwadmin tcmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TcmPwadmin.class);
         
         if(workOrder != null && inventory != null) {
@@ -579,7 +578,7 @@ public class TCMInventoryMasterService {
                 throw new Exception("RECORD_NOT_FOUND");
             }
             tcmInventoryDAO.deleteObject(materialAllocation);
-        } else if(!isNullorEmpty(request.getWorkOrder())) {
+        } else if(!StringHelper.isNullorEmpty(request.getWorkOrder())) {
             List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
             tcmInventoryDAO.deleteObjects(materialAllocations);
         } 

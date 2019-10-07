@@ -1,4 +1,4 @@
-// LINT_TAG 5E382DCDC5A9A4BC6DD5984CF0D89CA7D9131CC868DD3E495FF655121285E45D
+// LINT_TAG 2C7D551385CC71A380260ABC791FF39742D1E2CD422EA114012BC4EB39D5296C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -344,6 +344,19 @@ public class TcmInventoryDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        if (!isNullOrEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
+        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
+        return inventory;
+    }
+    
+    
+    @Transactional
+    public TcmInventory getTCMInventory(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
         if (!isNullOrEmpty(rStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
