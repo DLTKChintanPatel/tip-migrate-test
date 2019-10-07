@@ -1,4 +1,4 @@
-// LINT_TAG 13A53E580C8CC3C3866F55F53BB40D20E77D61E657FA2D2D56CDF7DD0571F8B6
+// LINT_TAG 820A70A11543E596153CDC829107A426CB0DC769D104FC44D2A340E4E72F6A29
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -424,7 +424,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
+    }
+
+    drilldownSupervisor () {
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown( this.chProductComplaint.product.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR );
+        }, 0);
     }
 
     defaultUiFields () {
@@ -1185,12 +1195,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
     // }
 
     handleCaSearch () {
-        angular.element( '#correctiveActionQuery' ).modal( 'show' );
-        if ( this.chType.useTypeToCaTypeRel === 'T' ) {
-            openCorrectiveActionFindForm( this, 'CH', this.chType.typeCode );
-        } else {
-            openCorrectiveActionFindForm( this, 'CH', null );
-        }
+        this.domain.findFormLoaded.tipcorrectiveactionfindform = true;
+        this.timeout(() => {
+            angular.element('#correctiveActionQuery').modal('show');
+            if (this.chType.useTypeToCaTypeRel === 'T') {
+                openCorrectiveActionFindForm(this, 'CH', this.chType.typeCode);
+            } else {
+                openCorrectiveActionFindForm(this, 'CH', null);
+            }
+        }, 0);
     }
 
     loadCHProductComplaintData () {
@@ -1881,8 +1894,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        this.domain.findFormLoaded.tipreassigneefindform = true;
+                        this.timeout(() => {
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -3170,8 +3186,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.domain.findFormLoaded.tipworkorderfindform = true;
+        this.timeout(() => {
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -3184,7 +3203,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -3198,8 +3220,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, this.enums.MODULE_NAME.CH);
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, this.enums.MODULE_NAME.CH);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -3208,8 +3233,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.domain.findFormLoaded.tipprojectfindform = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -3218,8 +3246,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -3228,15 +3259,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openSupPartFindForm() {
-        this.focusId = 'supplierPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        this.domain.findFormLoaded.tipalternatepartfindform = true;
+        this.timeout(() => {
+            this.focusId = 'supplierPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        }, 0);
     }
 
     openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        this.domain.findFormLoaded.tipalternatepartfindform = true;
+        this.timeout(() => {
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
@@ -3251,12 +3288,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "CH";
-        findFormParams.useChTypeToProgram = this.chType.useTypeToProgramRel;
-        findFormParams.chType = this.chType.chType;
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+        this.domain.findFormLoaded.tipprogramfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            findFormParams.moduleType = "CH";
+            findFormParams.useChTypeToProgram = this.chType.useTypeToProgramRel;
+            findFormParams.chType = this.chType.chType;
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -3356,24 +3396,27 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openStandardTextFind() {
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        if (this.complaintVisible) {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.problemAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.problemAttachSettings.businessUnit,
-                "attachmentGrp": this.problemAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChComplaint", copyToAttachmentDTO );
-        } else {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.commentAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.commentAttachSettings.businessUnit,
-                "attachmentGrp": this.commentAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChProduct", copyToAttachmentDTO );
-        }
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            angular.element('#standardTextQuery').modal('show');
+            if (this.complaintVisible) {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.problemAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.problemAttachSettings.businessUnit,
+                    "attachmentGrp": this.problemAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChComplaint", copyToAttachmentDTO);
+            } else {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.commentAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.commentAttachSettings.businessUnit,
+                    "attachmentGrp": this.commentAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChProduct", copyToAttachmentDTO);
+            }
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
@@ -3404,8 +3447,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openworkSupervisorFindForm() {
-        angular.element( '#loginIdQuery' ).modal( 'show' );
-        openLoginIdFindForm(this);
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {

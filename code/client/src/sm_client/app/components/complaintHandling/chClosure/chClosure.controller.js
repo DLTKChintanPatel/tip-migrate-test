@@ -1,4 +1,4 @@
-// LINT_TAG B06CD82BCAB176F8B3F84B2CE292E1D9B8CB0DFFEC86C389E279AB19E072C39A
+// LINT_TAG E66DA3EA2D523A3544E9E866D3DCE4BAB69E09203B752EB95D77C888011C824D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -231,7 +231,10 @@ class chClosureController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -962,8 +965,11 @@ class chClosureController extends ComplaintHandlingController {
             "businessUnit":  this.clsAttachSettings.businessUnit,
             "attachmentGrp": this.clsAttachSettings.attachmentGrp
         };
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            angular.element( '#standardTextQuery' ).modal( 'show' );
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {

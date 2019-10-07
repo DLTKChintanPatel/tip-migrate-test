@@ -1,4 +1,4 @@
-// LINT_TAG FF29895640A86F85C22818BDF24FB596210127A949EE11F4EC891E2B5B3E56D8
+// LINT_TAG 8CE3CE5F2A20C81B10BD3500E4C8B7752D38822A454D1F3F5F09BF7F9D3B82F6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -47,6 +47,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
         this.processClick = false;
+        this.currentNumber = $stateParams.currentNumber;
         // this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
@@ -790,11 +791,19 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.ncLineItem = this.getNCLine( 0 );
+            if (this.currentNumber && this.currentNumber > -1) {
+                this.ncLineItem = this.getNCLine( this.currentNumber );
+            } else {
+                this.ncLineItem = this.getNCLine( 0 );
+            }
             this.checkModifyNcline();
             // this.formatDate();
             if ( !this.objectIsEmpty( this.ncLineItem ) ) {
-                this.scope.currentNumber = 0;
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.scope.currentNumber = this.currentNumber;
+                } else {
+                    this.scope.currentNumber = 0;
+                }
                 this.scope.letterHighest = this.getHighestNCLine().ncLetter;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.getAllocatedBasedOnLetter();
@@ -1047,7 +1056,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     "currentLetter":    this.ncLineItem.ncLetter,
                     "fromState":        this.$state.current.name,
                     "recordIsViewOnly": this.getIsStatusViewOnly(),
-                    "lineNumber":       1
+                    "lineNumber":       1,
+                    "currentNumber":    this.scope.currentNumber
                 };
                 // this.$state.go('app.nonconformance.nctaskplan', params);
                 super.navigateToPage( 'nctaskplan', params );

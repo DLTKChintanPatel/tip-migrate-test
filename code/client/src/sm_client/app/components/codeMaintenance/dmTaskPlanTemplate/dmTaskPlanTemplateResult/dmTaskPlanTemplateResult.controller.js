@@ -1,4 +1,4 @@
-// LINT_TAG 75BF3C9EBE9A497CD907D62A05E030874FBDFDD6A0D77FE80630EB571ED6D321
+// LINT_TAG F9E3A30E25AAECB56E045E253BB9084C70C3A30B4B5EEBD5E4BEEE9293DE99F4
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -286,6 +286,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
             } else {
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
@@ -301,6 +302,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else {
                 this.domain.currentSelectedRelation = row.data;
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
@@ -491,11 +493,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     dmTaskInsertMultiple(relationList) {
+        let taskSequence = 1;
         relationList = relationList.map(row => {
             row.taskCode = row.taskCode;
             row.templateULSN = this.domain.currentSelectedRecord.templateULSN;
             row.businessUnit = this.userData.businessUnit;
-            row.taskSequence = 1;
+            row.taskSequence = taskSequence++;
             return row;
         });
         let params = {

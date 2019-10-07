@@ -1,4 +1,4 @@
-// LINT_TAG 3EEA3DA27D05A5AAF5A4ECFACC0E295B98C2848BE0836A590121E896740CA5A5
+// LINT_TAG D1E7CB5BA76FC0E05D53E88E289FA0FA6CF0C45ED4EDE07BD557DE96505AAD4A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,6 +23,7 @@ class ncClosureController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.currentNumber = $stateParams.currentNumber;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
@@ -393,8 +394,13 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                this.ncLineItem = this.getNCLine( 0 );
-                this.scope.currentNumber = 0;
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( this.currentNumber );
+                    this.scope.currentNumber = this.currentNumber;
+                } else {
+                    this.ncLineItem = this.getNCLine( 0 );
+                    this.scope.currentNumber = 0;
+                }
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
@@ -551,6 +557,7 @@ class ncClosureController extends NonconformanceController {
                         self.ncData.nclinesCls = data.ncLineClsList;
                         super.ncDataWasSaved();
                         self.dataLoading = true;
+                        self.checkIfTaskPlanExist();
                         self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                         self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
                         self.domain.setNcData(self.ncData);
@@ -978,7 +985,8 @@ class ncClosureController extends NonconformanceController {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
                 "recordIsViewOnly": this.getIsStatusViewOnly(),
-                "lineNumber":       this.ncLineItem.lineNumber
+                "lineNumber":       this.ncLineItem.lineNumber,
+                "currentNumber":    this.scope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
                 this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
