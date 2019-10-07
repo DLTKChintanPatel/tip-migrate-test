@@ -1,4 +1,4 @@
-// LINT_TAG B8525FE84C67A15BB7084A1B12A2BBEFD5FCE48A5CEF54ADABD5689EA195AB83
+// LINT_TAG 8CE3CE5F2A20C81B10BD3500E4C8B7752D38822A454D1F3F5F09BF7F9D3B82F6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -799,7 +799,11 @@ class ncDiscrepancyController extends NonconformanceController {
             this.checkModifyNcline();
             // this.formatDate();
             if ( !this.objectIsEmpty( this.ncLineItem ) ) {
-                this.scope.currentNumber = 0;
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.scope.currentNumber = this.currentNumber;
+                } else {
+                    this.scope.currentNumber = 0;
+                }
                 this.scope.letterHighest = this.getHighestNCLine().ncLetter;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.getAllocatedBasedOnLetter();

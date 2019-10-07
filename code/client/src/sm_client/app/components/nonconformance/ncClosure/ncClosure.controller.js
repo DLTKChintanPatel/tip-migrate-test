@@ -1,4 +1,4 @@
-// LINT_TAG 7E33A42292DDDFA8FA6F87E37FB1DB70554B9DEC03469F37877F7D09B56C3E8C
+// LINT_TAG D1E7CB5BA76FC0E05D53E88E289FA0FA6CF0C45ED4EDE07BD557DE96505AAD4A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -396,10 +396,11 @@ class ncClosureController extends NonconformanceController {
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
                 if (this.currentNumber && this.currentNumber > -1) {
                     this.ncLineItem = this.getNCLine( this.currentNumber );
+                    this.scope.currentNumber = this.currentNumber;
                 } else {
                     this.ncLineItem = this.getNCLine( 0 );
+                    this.scope.currentNumber = 0;
                 }
-                this.scope.currentNumber = 0;
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
