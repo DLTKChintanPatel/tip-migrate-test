@@ -1,4 +1,4 @@
-// LINT_TAG 1949258E6F683B1B572AB38D29B9490BD4BE58250F1E61260FD85CC4088D01C
+// LINT_TAG B31A4310C4E9F6D6A0EBC4BA154DCDF23EE98471AA53EA15F54EC0876E1D596
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3234,7 +3234,9 @@ public class ShopFloorService {
             GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
             if (element != null && operation != null) {
                 if (Objects.equals(element.getElementType(), "datetime")) {
-                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), row.getStepOrder(), row.getSubStepOrder(), element.getGUiElementsPk()));
+                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(),
+                            request.getBusinessUnit(), operation.getOperationCode(),
+                            row.getStepOrder(), row.getSubStepOrder(), element.getElementId()));
                 }
 
                 TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
@@ -3289,7 +3291,7 @@ public class ShopFloorService {
             if (customRecord != null) {
                 List<GUiElements> timeLapseElements = customElementDao.getTimeLapseEvents(customRecord.getGUiCustomRecordsPk());
                 for (GUiElements element : timeLapseElements) {
-                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getGUiElementsPk());
+                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getElementId());
                     TimeLapseOperationDataRequestDTO dataRequest = new TimeLapseOperationDataRequestDTO();
                     dataRequest.setBusinessUnit(request.getBusinessUnit());
                     dataRequest.setWorkOrder(request.getWorkOrder());

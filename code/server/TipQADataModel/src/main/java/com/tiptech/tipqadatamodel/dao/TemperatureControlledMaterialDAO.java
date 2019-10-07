@@ -1,4 +1,4 @@
-// LINT_TAG 8CB9A0156DBC4EF49CCA754BA80B6BA27F9645B1971D77C1FB890CC290D31B56
+// LINT_TAG 6799DA7D943D668D775036C484FFF8289ABF3228EF8974B923B31E69FB1BCC40
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -159,7 +159,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return result;
     }
     
-    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList) {
+    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList, String workOrder) {
         StringBuilder sql = new StringBuilder();
 
         sql.append("SELECT          SN_BOM_LOWER.TRACE_BY_LOT_CODE, ");
@@ -194,10 +194,18 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("WHERE          G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM = 'T' ");
         sql.append("               AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)");
+        if (workOrder != null && !workOrder.equals("")) {
+            sql.append("               AND SN_BOM_LOWER.WORK_ORDER LIKE :workOrder");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if (workOrder != null && !workOrder.equals("")) {
+            String tmp = "%";
+            workOrder = tmp + workOrder + tmp;
+            query.setParameter("workOrder", workOrder);
+        }
         List<Object[]> records = query.list();
         
         List<TcmFilteredWorkOrderBomDTO> response = new ArrayList<>();

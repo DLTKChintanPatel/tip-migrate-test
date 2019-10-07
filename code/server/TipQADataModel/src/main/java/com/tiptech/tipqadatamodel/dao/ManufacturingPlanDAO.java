@@ -1,4 +1,4 @@
-// LINT_TAG 9905BC21FB5AE107698FE22D411CB5F1C3D9B98BB557426E740931832F250ABE
+// LINT_TAG 5BC21862F5FEC085D4184C8677948D9D847A535AD0F5B933EDDFC8C11EBBB87E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -877,7 +877,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public GWorkOrders updateGWorkOrders(String workOrder, Long planNumber, Long planRevision,String businessUnit, String planningApprovalType, String loginId, Session session) throws Exception {
+    public GWorkOrders updateGWorkOrders(String workOrder, Long planNumber, Long planRevision,String businessUnit, String loginId, Session session) throws Exception {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -897,7 +897,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
-            gWorkOrders.setPlanningApprovalType(planningApprovalType);
             session.saveOrUpdate(gWorkOrders);
             response = querySingle(session, GWorkOrders.class, conditions);
 

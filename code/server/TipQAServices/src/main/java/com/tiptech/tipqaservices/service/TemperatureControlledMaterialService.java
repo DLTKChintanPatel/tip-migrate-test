@@ -1,4 +1,4 @@
-// LINT_TAG A5B18738B8FA59470C2F88DF8EC216DDA391615668F250194AA4D0A26385A130
+// LINT_TAG 7C652A2168ED7864F3AA0CF969F5D350B0FF4E51D4594F07CCBAA83E59799B35
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -369,7 +369,7 @@ public class TemperatureControlledMaterialService {
     public TcmFilteredWorkOrderBomResponseDTO getTcmFilteredWorkOrderBomList(TcmFilteredWorkOrderBomRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         TcmFilteredWorkOrderBomResponseDTO response = new TcmFilteredWorkOrderBomResponseDTO();
-        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList));
+        response.setTcmFilteredWorkOrderBomList(temperatureControlledMaterialDAO.getTcmFilteredWorkOrderBomList(businessUnitList, request.getWorkOrder()));
         return response;
     }
     
