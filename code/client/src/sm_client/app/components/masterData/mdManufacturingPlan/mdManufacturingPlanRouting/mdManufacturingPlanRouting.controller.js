@@ -1,4 +1,4 @@
-// LINT_TAG 61A452CBF9D98E4CAF89599126487663360591A265381AE6683ED1C5B96BA4BC
+// LINT_TAG 2C7E6B88FE89C3146EE3BF1548CECBDEC8DD6007ADA7BAB7137A5F1C858F5D88
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -595,6 +595,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
+                            if (data.routeCode) {
+                                this.domain.currentSelectedRecord.routeCode = data.routeCode.routeCode;
+                                this.domain.currentSelectedRecord.routeNumber = data.routeCode.routeNumber;
+                            }
                             this.domain.routingData.gRouteCode = data.routeCode;
                             this.domain.routingData.operationSteps = data.operationSteps;
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
@@ -636,6 +640,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.domain.routingData = {
                         "gRouteCode": data.routeCode
                     };
+                    this.domain.currentSelectedRecord.routeCode = null;
+                    this.domain.currentSelectedRecord.routeNumber = null;
                     this.domain.fromRemoveRouting = true;
                     this.domain.clonedRoutingData = {};
                     this.scope.$broadcast('ROUTING_CHANGED');

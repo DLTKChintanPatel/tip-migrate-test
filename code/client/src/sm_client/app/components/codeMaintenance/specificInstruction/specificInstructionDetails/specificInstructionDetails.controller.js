@@ -1,4 +1,4 @@
-// LINT_TAG 9B28F5738BD320B8A39CFC5023713C9201B5D6AAA3C4F3D928920190E3E39AE7
+// LINT_TAG 7EBF245125CA1C77D8C7233A4E3E17644AB6F80CC9FF73F3D4C60E39719E119F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -142,6 +142,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.partRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.partRevision;
             this.specificInstructionRecord.routeCode = this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode;
             this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
+            if (!this.specificInstructionRecord.routeCode) {
+                this.specificInstructionRecord.routeNumber = "";
+            }
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
@@ -153,11 +156,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
         } else if (this.domain.operationStepFromRouting) {
-            this.specificInstructionRecord.routeCode = this.domain.operationStepFromRouting.routeCode;
             this.specificInstructionRecord.operationCode = this.domain.operationStepFromRouting.operationCode;
             this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
-            this.specificInstructionRecord.routeNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.routeNumber;
             this.domain.operationStepFromRouting = null;
         } else {
             this.specificInstructionRecord.stepOrder = null;
