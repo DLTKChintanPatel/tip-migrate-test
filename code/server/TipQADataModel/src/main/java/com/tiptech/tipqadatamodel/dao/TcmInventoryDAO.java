@@ -1,4 +1,4 @@
-// LINT_TAG 5E382DCDC5A9A4BC6DD5984CF0D89CA7D9131CC868DD3E495FF655121285E45D
+// LINT_TAG 577F088CF7AE0CAC58A30B73B2DC7BC5013ECD72558C1D584FED07BD4D54680D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -350,6 +350,7 @@ public class TcmInventoryDAO extends BaseDAO{
         TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
         return inventory;
     }
+    
     
     @Transactional
     public TcmInventory getTCMInventoryRecord(Session session, List<String> businessUnitList, String partNumber, String inventoryItemNumber, String rStatus) {
