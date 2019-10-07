@@ -3970,6 +3970,7 @@ class ShopFloorExecutionController extends ComponentController {
             "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
             "moduleRev":  this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
             "moduleName": "SN",
+            "screenName": "shopData"
         };
         this.customDataCaptureView = [];
         this.pieceLevelDataCaptureView = [];
@@ -4664,6 +4665,7 @@ class ShopFloorExecutionController extends ComponentController {
                         break;
                     }
                 }
+                data.screenName = "shopData";
                 customElementDataDTO.push(data);
             });
         }
@@ -4757,6 +4759,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     if (data) {
+                        data.screenName = "shopData";
                         customElementDataDTO.push(data);
                     }
                 }

@@ -19,6 +19,18 @@ class sfeInstructionsService {
         return this.dataService.saveCustomElementDataForSn(request).then(result => result.data);
     }
 
+    getSavedCustomElementDataForSn(request) {
+        return this.dataService.getSavedCustomElementDataForSn(request).then(result => result.data);
+    }
+
+    getMinStepSn(request) {
+        return this.dataService.getMinStepSn(request).then(result => result.data);
+    }
+
+    startWorkOrderOperation(request) {
+        return this.dataService.startWorkOrderOperation(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new sfeInstructionsService(dataService);
     }

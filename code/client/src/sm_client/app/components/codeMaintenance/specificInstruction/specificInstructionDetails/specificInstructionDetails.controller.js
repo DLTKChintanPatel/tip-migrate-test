@@ -30,6 +30,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.buildElementsList = {};
 
         this.stateParams = $stateParams;
+
+        // $('#summernote').summernote('disable');
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -110,7 +113,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    //self.updateSpecificInstructionText();
+                    self.updateSpecificInstructionText();
                 }
             },
         };
@@ -211,6 +214,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = true;
         this.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+        // $('#summernote').summernote('enable');
     }
 
     cancelChanges () {
@@ -500,9 +504,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         self.isSpecificInstructionCommentUpdated = false;
                         self.specificInstructionRecord.specificInstruction = data.memoHtml;
                         self.loadElements();
+                        self.domain.cancelDataModified();
                     } );
             } else {
                 self.specificInstructionRecord.specificInstruction = '';
+                self.domain.cancelDataModified();
+            }
+            if (this.screenIsViewOnly) {
+                // $('#summernote').summernote('disable');
+            } else {
+                // $('#summernote').summernote('enable');
             }
         }
     }
@@ -548,6 +559,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         //this.loadSpecificInstrucion();
                         this.saveUpdateElementsRelation(elementIds);
                         this.checkForEditable();
+                        this.domain.cancelDataModified();
                     }
                 } );
             }
@@ -636,11 +648,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         data.elements.forEach(element => {
                             element.embeddedHtml = true;
                             element.isVisible = true;
+                            element.isReadOnly = true;
                         });
                         this.customDataCaptureView = data.elements;
                         this.assignUILayoutDataSources(this.customDataCaptureView);
                         this.buildCustomDataElements();
                     }
+                    this.domain.cancelDataModified();
                 }
             });
         }
@@ -657,7 +671,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
             }
+            self.domain.cancelDataModified();
         }
+        this.domain.cancelDataModified();
     }
 
     updateSpecificInstructionGridData () {
@@ -737,10 +753,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     addDataSegment() {
-        // let htmlCode = '<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}"> Description </label> <input class="customElement" style="color: #555;background-color: #fff;background-image: none;border: 1px solid #ccc;border-radius: 4px;" type="text" maxlength="120" ng-model="vm.segmentDesc" autocomplete="off" name="none"/>';
-        // $('#summernote').summernote('pasteHTML', htmlCode);
-        // var markupStr = $('#summernote').summernote('code');
-        // console.log(document.getElementsByClassName("customElement"));
         let htmlCode = '<span style="display:none">%&@&%</span>';
         $('#summernote').summernote('pasteHTML', htmlCode);
         let findFormParams = {
@@ -769,6 +781,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
+        elementToView.isReadOnly = true;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
