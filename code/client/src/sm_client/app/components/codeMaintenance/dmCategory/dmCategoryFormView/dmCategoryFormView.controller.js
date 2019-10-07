@@ -1,4 +1,4 @@
-// LINT_TAG 5E1299921D4A5AD86A3E6BB285915ACC3976BA24BB96BFEBD74DEE7FC21226E0
+// LINT_TAG A62BDC3BBDF63BAF5B2EEE2E13EB738C560CC0BCFD98DB5BA82817AC965F6EA9
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -507,7 +507,9 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     deleteRecord() {
         let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.deleteRow(this.currentRecordIndex);
+        datagrid.saveEditData().done((e) => {
+            datagrid.deleteRow(this.currentRecordIndex);
+        });
     }
 
     delete() {
@@ -729,7 +731,7 @@ class DMCategoryFormViewController extends DMCategoryController {
 
     /* Button States*/
     setApprovalsBrowseModeBtnState() {
-        this.formMode == this.enums.FROM_MODE_BROWSE;
+        this.formMode = this.enums.FROM_MODE_BROWSE;
 
         let index = this.currentRecordIndex;
 
