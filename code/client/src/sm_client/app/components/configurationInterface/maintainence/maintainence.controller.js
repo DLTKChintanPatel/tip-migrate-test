@@ -1,4 +1,4 @@
-// LINT_TAG 7166203DA36BBC47F61C7C2B463202BFD514DCD4F8D531093F8442EE9C4D64FD
+// LINT_TAG FEA4C683C11A270534682BCDDD13D2B6F1AA44B61F31B8738F788426A3575D5D
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -524,8 +524,8 @@ class maintainenceController extends configurationInterface {
                             rows[j].transtat = 'R';
                         }
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'A')
-                        || (rows[j].transtat && rows[j].transtat == 'R'))) {
+                    } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
+                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
                         if (rows[j].rStatus) {
                             rows[j].rStatus = 'C';
                         } else if (rows[j].transtat) {
@@ -655,7 +655,7 @@ class maintainenceController extends configurationInterface {
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
                 rows.forEach(row => {
-                    if ((row.rStatus && row.rStatus == 'A') || (row.transtat && row.transtat == 'R')) {
+                    if ((row.rStatus && row.rStatus == 'E') || (row.transtat && row.transtat == 'E')) {
                         disableFlag = false;
                     }
                 });
