@@ -1,4 +1,4 @@
-// LINT_TAG A0EAC75F1547BE2C33B6AF96D4F833439600D2628C87A866C844C3BF66E98307
+// LINT_TAG 3F3D88CEF13EACF3D5D3C6216716941D4164D60025D0807875569007CDA58F6B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1595,7 +1595,6 @@ public class ManufacturingPlanService {
                                  request.planNumber,
                                  request.planRevision,
                                  request.businessUnit,
-                                 request.getgPlanningApprovalType(),
                                  userInfo.getLoginId(),
                                  session);
                          rivision = String.valueOf(gWorkOrderResponse.getRouteRev());
