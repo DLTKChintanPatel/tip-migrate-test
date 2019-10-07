@@ -1,4 +1,4 @@
-// LINT_TAG 3BAD1C6855C9A004873E55844C89E928ABE000E4AA9E03C14400F23231FBA989
+// LINT_TAG 188D5970F682DD6A49D5D64DF495617986C53CCCDAC2BF403571F0D4655CE51B
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -13,6 +13,7 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private String operationCode;
     private GRouteCode routeCode;
     private List<GRouteOperationSteps> operationSteps;
+    private List<String> forceCloneOperationList;
 
     public Long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
@@ -60,6 +61,14 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
+    }
+
+    public List<String> getForceCloneOperationList() {
+        return forceCloneOperationList;
+    }
+
+    public void setForceCloneOperationList(List<String> forceCloneOperationList) {
+        this.forceCloneOperationList = forceCloneOperationList;
     }
     
     @Override

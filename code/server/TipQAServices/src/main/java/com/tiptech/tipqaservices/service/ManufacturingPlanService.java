@@ -1,4 +1,4 @@
-// LINT_TAG 44B0CDDB280D06DD5F277DC4A4B76DC20303D779CF26F1C6B0CD0527375B89F4
+// LINT_TAG A0EAC75F1547BE2C33B6AF96D4F833439600D2628C87A866C844C3BF66E98307
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -356,6 +356,9 @@ public class ManufacturingPlanService {
         List<GOperation> operationList = new ArrayList<>();
         List<GOperation> oldOperationList = new ArrayList<>();
         List<List<GUiCustomRecords> > captureList = new ArrayList<>();
+        if(req.getForceCloneOperationList() == null) {
+            req.setForceCloneOperationList(new ArrayList<>());
+        }
         
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
@@ -373,9 +376,17 @@ public class ManufacturingPlanService {
             if(continueClone == false) {
                 continue;
             }
-            GOperation gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
-                    req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
-                    true, saveObjectList, customRecords);
+            
+            GOperation gOperationByPlanCheck = operationDAO.getOperation(step.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            
+            GOperation gOp = new GOperation();
+            if(gOperationByPlanCheck == null) {
+                gOp = operationDAO.cloneOperationCodeForPlan(step, businessUnitList,
+                        req.getPlanNumber(), req.getPlanRevision(), userInfo.getLoginId(),
+                        true, saveObjectList, customRecords, req.getForceCloneOperationList().contains(step.getOperationCode()));
+            } else {
+                gOp = gOperationByPlanCheck;
+            }
             if(gOp != null) {
                 GOperation oldOperation = new GOperation();
                 oldOperation.setOperationCode(step.getOperationCode());
@@ -387,7 +398,9 @@ public class ManufacturingPlanService {
                 step.setOpcodeRevision(gOp.getRevision());
                 step.setPlanNumber(gOp.getPlanNumber());
                 step.setPlanRevision(gOp.getPlanRevision());
-                operationList.add(gOp);
+                if(gOperationByPlanCheck == null) {
+                    operationList.add(gOp);
+                }
                 captureList.add(customRecords);
             }
         }
@@ -1582,6 +1595,7 @@ public class ManufacturingPlanService {
                                  request.planNumber,
                                  request.planRevision,
                                  request.businessUnit,
+                                 request.getgPlanningApprovalType(),
                                  userInfo.getLoginId(),
                                  session);
                          rivision = String.valueOf(gWorkOrderResponse.getRouteRev());

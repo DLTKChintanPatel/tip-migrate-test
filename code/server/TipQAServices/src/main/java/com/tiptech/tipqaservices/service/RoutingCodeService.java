@@ -1,4 +1,4 @@
-// LINT_TAG 333ADEF5F30AB13F69C0F62D8BCE2AAEE6FAD44A3B0E96EBD14AD77BD2BC7C62
+// LINT_TAG E3D5D1058CABF4977A0ED99C4E4F349401A922C76D1EB55E7BC500B44975C03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -42,6 +43,7 @@ import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -240,11 +242,23 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       List<GOperation> operationListResponse = new ArrayList<GOperation>();
 
        if(req.getPlanNumber() > 0 && req.getPlanRevision() > 0) {
-           operationList = operationList.stream().filter(item -> ((item.getPlanNumber() == 0)) ||
+           List<GOperation> newOperationList = operationList.stream().filter(item ->
                    (req.getPlanNumber().equals(item.getPlanNumber()) &&
                            req.getPlanRevision().equals(item.getPlanRevision()))).collect(Collectors.toList());
+           List<String> sList = new ArrayList<>();
+           newOperationList.forEach(operation -> {
+               sList.add(operation.getOperationCode());
+           });
+           operationList.forEach(operation -> {
+               if(!sList.contains(operation.getOperationCode())) {
+                   newOperationList.add(operation);
+                   sList.add(operation.getOperationCode());
+               }
+           });
+           operationList = newOperationList;
 
        }else {
            operationList = operationList.stream().filter(item -> (item.getPlanNumber() == 0)).collect(Collectors.toList());
@@ -252,7 +266,15 @@ public class RoutingCodeService {
 
        operationList = operationList.stream().filter(ListUtils.distinctByKey(GOperation::getOperationCode)).collect(Collectors.toList());
 
-       response.setOperationList(operationList);
+       for(GOperation gOp : operationList){
+           GOperationExt ext = operationDAO.getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getPlanNumber(), gOp.getPlanRevision(), gOp.getRevision());
+           if(ext != null) {
+               BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+           }
+           operationListResponse.add(gOp);
+       }
+
+       response.setOperationList(operationListResponse);
        
        return response;
    }
