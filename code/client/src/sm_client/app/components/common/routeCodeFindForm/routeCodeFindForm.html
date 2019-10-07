@@ -146,7 +146,23 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.planRevision" />
                         </div>
-                    </div>      
+                    </div>     
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" capitalize="true" />
+                        </div>
+                    </div>    
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PART_REVISION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" capitalize="true" />
+                        </div>
+                    </div>     
                 </div>
                 <div id="findRouteCodeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG A5F4246FD7168E10EAF3B7E6D813C2616D7F8FED7DD019AC346F0F6FA44A874A
+// LINT_TAG EB73C996420AD6EAE232909D03778FFCB9F91DC7A60D0615BEBB0D643C70F04E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -264,7 +264,7 @@ class SpecificInstructionController extends ComponentController {
     }
 
     disableAddToPlan () {
-        return angular.equals(this.domain.currentSelectedSpecificInstructionRecord, {})
+        return this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
         || this.domain.currentSelectedSpecificInstructionRecord.planNumber != null
         || this.objectIsEmpty(this.mdManufacturingPlanDomain)
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)

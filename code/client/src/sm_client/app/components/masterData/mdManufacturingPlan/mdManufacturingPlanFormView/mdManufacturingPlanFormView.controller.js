@@ -79,13 +79,15 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let tempSummaryChanges = data.summeryChanges.map(item => {
-                        if (item.changed === 'F') {
-                            item.businessUnit = null;
-                        }
-                        return item;
-                    });
-                    this.domain.summeryChanges = tempSummaryChanges;
+                    if (data.summeryChanges) {
+                        let tempSummaryChanges = data.summeryChanges.map(item => {
+                            if (item.changed === 'F') {
+                                item.businessUnit = null;
+                            }
+                            return item;
+                        });
+                        this.domain.summeryChanges = tempSummaryChanges;
+                    }
                     if (data.dateModified) {
                         this.domain.currentSelectedRecord.dateModified =  this.frmtDateDetailedToDate(data.dateModified, true);
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG AEA8E0F7D3B39D111CF81EBA775B89316FEDF207A2B2C1307CF756D353C3F18A
+// LINT_TAG 7C8A6E6F5331485C2D59F006DBEA3DAEB270195F43ACCE0E4DF21A5865A1BA5B
 'use strict';
 import $log from 'hlog';
 import StandardDispositionController from '../standardDisposition.controller';
@@ -202,7 +202,7 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
     }
 
     isMemoViewOnly() {
-        return this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
+        return this.domain.viewOnly || !this.record ||  this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
     }
 }
 

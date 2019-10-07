@@ -1,4 +1,4 @@
-// LINT_TAG E6826D07AE4F35E357B901BC3B98C8FE1087E21F27FB9C300E09111F1ED8A392
+// LINT_TAG D1E7CB5BA76FC0E05D53E88E289FA0FA6CF0C45ED4EDE07BD557DE96505AAD4A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,13 +23,14 @@ class ncClosureController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.currentNumber = $stateParams.currentNumber;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.isFirstLoad = false;
-        this.isTaskPlanEnable = false;
+        this.ncLineItem.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.screenPerm = this.userData.menuAccessMap.NCtsClosure349 && this.userData.menuAccessMap.NCtsClosure349.accessType == 'E';
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
@@ -242,20 +243,20 @@ class ncClosureController extends NonconformanceController {
     checkIfTaskPlanExist () {
         if ( !this.isFromNcUIConfig && this.ncData && ( ( this.ncType.activateDis == 'F' && this.ncData.nclines ) || ( this.ncType.activateDis == 'T' && this.ncData.nclinesD ) ) ) {
             if ( this.ncType.activateDispositionManager == 'T' ) {
-                this.isTaskPlanEnable = false;
+                if (this.ncLineItem) {
+                    this.ncLineItem.isTaskPlanEnable = false;
+                }
             } else {
                 if ( this.ncType.activateDis == 'F' ) {
                     for ( let i = 0;i < this.ncData.nclines.length;i++ ) {
-                        if ( this.ncData.nclines[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
+                        if ( this.ncData.nclines[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i]) {
+                            this.ncData.nclinesCls[i].isTaskPlanEnable = true;
                         }
                     }
                 } else {
                     for ( let i = 0;i < this.ncData.nclinesD.length;i++ ) {
-                        if ( this.ncData.nclinesD[i].detailTaskPlanReq == 'T' ) {
-                            this.isTaskPlanEnable = true;
-                            break;
+                        if ( this.ncData.nclinesD[i].detailTaskPlanReq == 'T' && this.ncData.nclinesCls[i] ) {
+                            this.ncData.nclinesCls[i].isTaskPlanEnable = true;
                         }
                     }
                 }
@@ -393,8 +394,13 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                this.ncLineItem = this.getNCLine( 0 );
-                this.scope.currentNumber = 0;
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( this.currentNumber );
+                    this.scope.currentNumber = this.currentNumber;
+                } else {
+                    this.ncLineItem = this.getNCLine( 0 );
+                    this.scope.currentNumber = 0;
+                }
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
@@ -451,6 +457,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     validateNclinesData ( continueWithEmptyComments ) {
+        let self = this;
         this.origIdx = this.scope.currentNumber;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             this.scope.currentNumber = i;
@@ -460,14 +467,19 @@ class ncClosureController extends NonconformanceController {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
                     this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.ncData.nclinesCls[i].letterAndLine;
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     return false;
                 } else if ( this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
                     angular.element( '#warnOnEmptyComment' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     return false;
                 }
             }
-            let self = this;
             this.validData = true;
             this.focusId = "";
             /* Custom Element validation starts */
@@ -485,6 +497,9 @@ class ncClosureController extends NonconformanceController {
                 angular.element('#warningMessNcClose').modal('show');
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.updateViews(self);
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 return false;
             }
             /* Custom Element validation ends */
@@ -497,6 +512,9 @@ class ncClosureController extends NonconformanceController {
         if ( physicalQty != this.ncRecord.ncQtyNc ) {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
+            setTimeout(function() {
+                self.ncscope.$apply();
+            });
             return false;
         }
         if ( this.scope.currentNumber != this.origIdx ) {
@@ -539,6 +557,7 @@ class ncClosureController extends NonconformanceController {
                         self.ncData.nclinesCls = data.ncLineClsList;
                         super.ncDataWasSaved();
                         self.dataLoading = true;
+                        self.checkIfTaskPlanExist();
                         self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                         self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
                         self.domain.setNcData(self.ncData);
@@ -966,7 +985,8 @@ class ncClosureController extends NonconformanceController {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
                 "recordIsViewOnly": this.getIsStatusViewOnly(),
-                "lineNumber":       this.ncLineItem.lineNumber
+                "lineNumber":       this.ncLineItem.lineNumber,
+                "currentNumber":    this.scope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
                 this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);

@@ -1,4 +1,4 @@
-// LINT_TAG 1BB38AC5F19BDF11898FFBDDF736D1FDB8FBFEB9AF307C979C1D9D017F64FF87
+// LINT_TAG D918134B381F6E274D60DFA040E9ACF46121DFC9F06B36F3F36BEBBAC62DC0EC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -26,9 +26,11 @@ import dmTaskPlan from './dmTaskPlan/dmTaskPlan';
 
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
-import  AuditFindForm from '../../common/auditFindForm/auditFindForm';
-import  ReceiverFindForm from '../../common/receiverFindForm/receiverFindForm';
-import  PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
+import AuditFindForm from '../../common/auditFindForm/auditFindForm';
+import ReceiverFindForm from '../../common/receiverFindForm/receiverFindForm';
+import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
+import LocationFindForm from '../../common/locationFindForm/locationFindForm';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 
 let dmProcess = angular.module('dmProcess', [
     'ui.router', 'dx', 'ngSanitize', 'app.common',
@@ -51,6 +53,8 @@ let dmProcess = angular.module('dmProcess', [
     AuditFindForm.name,
     ReceiverFindForm.name,
     PoNumberFindForm.name,
+    LocationFindForm.name,
+    ReassigneeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

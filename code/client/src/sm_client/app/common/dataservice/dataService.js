@@ -1,4 +1,4 @@
-// LINT_TAG E97D306CD8273D82452FA0CA3C0CC06902DD9AF5AA9D62105358A0A75EC0B0A1
+// LINT_TAG 432E97E2AAD492E275B22EBF0EFFD4DB9FE70EE4F10757AFA57FB48F01E1D451
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2037,6 +2037,10 @@ class DataService {
 
     createLinkedCA(params) {
         return this.doPut('ca/createLinkedCA', params);
+    }
+
+    isTaskPlansCompleted(params) {
+        return this.doPut('ca/isTaskPlansCompleted', params);
     }
 
     //Corrective Action -> Ca Type
@@ -4416,19 +4420,9 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        let key = JSON.stringify(params);
-        if (this.customElementIdCache[key]) {
-            return new Promise((resolve, reject) => {
-                resolve(angular.copy(this.customElementIdCache[key]));
-            });
-        } else {
-            return this.doPut('dataCapture/getAllElements', params).then(result => {
-                if (!result.data.message) {
-                    this.customElementIdCache[key] = angular.copy(result);
-                }
-                return result;
-            });
-        }
+        return this.doPut('dataCapture/getAllElements', params).then(result => {
+            return result;
+        });
     }
 
     updateRecordsToElementsRelation(params) {

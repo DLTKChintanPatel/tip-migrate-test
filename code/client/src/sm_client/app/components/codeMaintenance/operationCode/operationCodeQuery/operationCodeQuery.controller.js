@@ -1,4 +1,4 @@
-// LINT_TAG 90BB4624BD7098EF244B01C2D535C1F7431DAF231A9438A973973F53B475BE7C
+// LINT_TAG D8428DB4DD5E3F2EC00CE9F07FA1C9796207FA909BCB5EC99819266E9992C1FE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -104,6 +104,7 @@ class OperationCodeQueryController extends OperationCodeController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
+                this.domain.showCurrentOperationSelected = false;
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                     this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
                 } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG 53405E9F042D4762A3645B78DCA13A665E56D9E2CF0FC1EE610540E85EB1DBDB
+// LINT_TAG 84FA46A92C1F37071FF76875B9D8B9A96CD67C66589CFA330B3C88E74BCDA6B9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -234,8 +234,18 @@ class RouteCodeFindFormController {
                 "dataField": 'planRevision',
                 "caption":   lang.PLAN_REVISION,
             },
-           
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION,
+            }
+
+        ];
 
         return this.columns;
     }
@@ -380,7 +390,8 @@ class RouteCodeFindFormController {
 
     isPlanNumberDisabled() {
         if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
-            return true;
+            // return true;
+            return false;
         } else {
             return false;
         }

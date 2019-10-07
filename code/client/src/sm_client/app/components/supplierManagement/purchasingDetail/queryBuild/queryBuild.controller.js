@@ -69,6 +69,7 @@ class QueryBuildController extends PurchasingDetailController {
     }
 
     clearFields() {
+        this.purchaseData = {};
         this.queryBuildService.resetPurchaseDataFilters();
     }
 

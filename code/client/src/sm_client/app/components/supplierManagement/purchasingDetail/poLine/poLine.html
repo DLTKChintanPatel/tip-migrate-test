@@ -165,6 +165,24 @@
                 <div class="col-sm-7">
                     <input type="text" readonly class="form-control input-sm" id="dateProcessed" ng-model="vm.poLineService.currentPOLine.dateProcessed" name="none" autocomplete="off">
                 </div>
+                <div class="col-sm-5">
+                    <label for="contractHeader" style="float:right">{{vm.vari[0].CONTRACT_HEADER}}</label>
+                </div>
+                <div class="col-sm-7">
+                    <input type="text" readonly class="form-control input-sm" id="contractHeader" ng-model="vm.poLineService.currentPOLine.contractHeader" name="none" autocomplete="off">
+                </div>
+                <div class="col-sm-5">
+                    <label for="contractLineItem" style="float:right">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
+                </div>
+                <div class="col-sm-7">
+                    <input type="text" readonly class="form-control input-sm" id="contractLineItem" ng-model="vm.poLineService.currentPOLine.contractLineItem" name="none" autocomplete="off">
+                </div>
+                <div class="col-sm-5">
+                    <label for="purchaseType" style="float:right">{{vm.vari[0].PURCHASE_TYPE}}</label>
+                </div>
+                <div class="col-sm-7">
+                    <input type="text" readonly class="form-control input-sm" id="purchaseType" ng-model="vm.poLineService.currentPOLine.purchaseType" name="none" autocomplete="off">
+                </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-6">

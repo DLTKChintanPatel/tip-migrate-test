@@ -1,4 +1,4 @@
-// LINT_TAG 30822D55600E27E0F55E68FC21CCFA19411DB0ECCCB9529C141CE19B495A907B
+// LINT_TAG B2B62964A1299B52B19268237B21E3851D50541BEFAB3826C2B8BB4B3718A2F6
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller';
@@ -201,7 +201,7 @@ class StandardClosureFormViewController extends StandardClosureController {
     }
 
     isMemoTextViewOnly() {
-        return this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
+        return this.domain.viewOnly || !this.record ||  this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
     }
 }
 

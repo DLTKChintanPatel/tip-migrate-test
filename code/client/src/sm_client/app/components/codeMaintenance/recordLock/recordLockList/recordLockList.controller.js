@@ -155,34 +155,8 @@ class RecordLockListController extends RecordLockController {
 
         this.recordLockListService.unlockRecordLocks(params).then(data => {
             if(data.success) {
-                let currentDateTime = null;
-                this.dataService.getCurrentDBTime().then(result =>{
-                    if(!result.data.message) {
-                        currentDateTime = this.dateToFrmtDateDetailed(result.data.currentDate);
-                    }
-                    this.domain.originalGridData = this.domain.originalGridData.filter(item => item.businessUnit == this.userData.businessUnit).map(item => {
-                        item.recordLocked = 'F';
-                        item.lockedForOffline = 'F';
-                        item.recordLockedValue = false;
-                        item.lockedForOfflineValue = false;
-                        item.lockBy = this.userData.loginId;
-                        if(currentDateTime) {
-                            item.lockDateValue = currentDateTime;
-                        }
-                        return item;
-                    });
-                    this.domain.currentRecordLockGridResults = this.domain.currentRecordLockGridResults.filter(item => item.businessUnit == this.userData.businessUnit).map(item => {
-                        item.recordLocked = 'F';
-                        item.lockedForOffline = 'F';
-                        item.recordLockedValue = false;
-                        item.lockedForOfflineValue = false;
-                        item.lockBy = this.userData.loginId;
-                        if(currentDateTime) {
-                            item.lockDateValue = currentDateTime;
-                        }
-                        return item;
-                    });
-                });
+                this.recordLockGridData = [];
+                this.domain.originalGridData = [];
             } else {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

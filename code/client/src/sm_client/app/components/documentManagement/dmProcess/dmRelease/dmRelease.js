@@ -1,4 +1,4 @@
-// LINT_TAG B20F5DB8C7ADD938966B8A9848DFAC25A0793F6EC72EDA67BB4EAC295BB606F6
+// LINT_TAG 4DB0D073E0012A7846DE663FB67A8EB5E77129BF6A901E62E8D84E3B946FC93D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,13 +9,17 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import CorrectiveActionFindForm from '../../../common/correctiveActionFindForm/correctiveActionFindForm';
+// import CorrectiveActionFindForm from '../../../common/correctiveActionFindForm/correctiveActionFindForm';
 // import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import dmReleaseService from './dmRelease.svc';
 import dmReleaseComponent from './dmRelease.component';
-import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
+// import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 let dmRelease = angular.module('dmRelease', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', 'zoommemoform', 'reassigneefindform', 'correctiveactionfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    // 'partnumberfindform',
+    'zoommemoform',
+    // 'reassigneefindform',
+    // 'correctiveactionfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

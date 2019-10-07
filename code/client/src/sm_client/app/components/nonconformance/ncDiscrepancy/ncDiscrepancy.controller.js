@@ -1,4 +1,4 @@
-// LINT_TAG D46277CF674608B6A5831670B7A048EEE18D20D09937FCB89F01250DF7E047DE
+// LINT_TAG 8CE3CE5F2A20C81B10BD3500E4C8B7752D38822A454D1F3F5F09BF7F9D3B82F6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -47,6 +47,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
         this.processClick = false;
+        this.currentNumber = $stateParams.currentNumber;
         // this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
@@ -724,8 +725,8 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.caNumber && this.ncLineItem ) {
-            this.ncLineItem.canumber = row.caNumber;
+        if ( row && row.canumber && this.ncLineItem ) {
+            this.ncLineItem.canumber = row.canumber;
             this.caChanged.add( this.scope.currentNumber );
             this.dataModified();
         }
@@ -790,11 +791,19 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
-            this.ncLineItem = this.getNCLine( 0 );
+            if (this.currentNumber && this.currentNumber > -1) {
+                this.ncLineItem = this.getNCLine( this.currentNumber );
+            } else {
+                this.ncLineItem = this.getNCLine( 0 );
+            }
             this.checkModifyNcline();
             // this.formatDate();
             if ( !this.objectIsEmpty( this.ncLineItem ) ) {
-                this.scope.currentNumber = 0;
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.scope.currentNumber = this.currentNumber;
+                } else {
+                    this.scope.currentNumber = 0;
+                }
                 this.scope.letterHighest = this.getHighestNCLine().ncLetter;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.getAllocatedBasedOnLetter();
@@ -838,14 +847,28 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     enableDisableTaskPlanButton () {
-        this.taskPlanEnable = true;
-        // if ( this.ncType.activateDis == 'F' ) {
-        if ( ( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F' ) ) {
-            this.taskPlanEnable = false;
-        } else if ( this.ncLineItem.detailTaskPlanReq == 'T' ) {
+        if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            this.ncLineItem.deleteTaskPlans = false;
+            this.dataModified();
+        } else {
+            if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
+                let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.taskPlanEnable = false;
+                            this.ncLineItem.deleteTaskPlans = true;
+                            this.dataModified();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.ncLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            } else {
+                this.taskPlanEnable = false;
+                this.dataModified();
+            }
         }
-        // }
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
@@ -1033,7 +1056,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     "currentLetter":    this.ncLineItem.ncLetter,
                     "fromState":        this.$state.current.name,
                     "recordIsViewOnly": this.getIsStatusViewOnly(),
-                    "lineNumber":       1
+                    "lineNumber":       1,
+                    "currentNumber":    this.scope.currentNumber
                 };
                 // this.$state.go('app.nonconformance.nctaskplan', params);
                 super.navigateToPage( 'nctaskplan', params );

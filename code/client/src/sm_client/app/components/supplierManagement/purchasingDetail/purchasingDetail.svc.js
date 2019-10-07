@@ -1,4 +1,4 @@
-// LINT_TAG 86A575E7E279FF50A45B897B0AA81F167C35249C41ECF5E18F165424FD65CC15
+// LINT_TAG F6C94B9B841211D1ACEA9FE77BC9121EA120C414EA80FE1AC3532580A22CA0B7
 'use strict';
 import $log from 'hlog';
 
@@ -422,6 +422,26 @@ class PurchasingDetailService {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
                 "caption":   lang.QUANTITY_CANCELED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspStatus',
+                "caption":   lang.INSPECTION_STATUS,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption":   lang.HOST_LAST_IMPORT_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption":   lang.HOST_MRP_TYPE,
             }
         ];
         return columns;

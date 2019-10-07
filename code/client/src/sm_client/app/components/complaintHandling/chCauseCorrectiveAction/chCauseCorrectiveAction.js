@@ -1,4 +1,4 @@
-// LINT_TAG D8BFC61D84652FD1EC97087434ED621431068E99825A23CBBDF57F2033BE98B3
+// LINT_TAG 6246D4A6D1FBDA24E172B03CA17AEDB8C916F63039B6921371928B7613996466
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,21 +11,21 @@ import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import chCauseCorrectiveActionService from './chCauseCorrectiveAction.svc';
 import chCauseCorrectiveActionComponent from './chCauseCorrectiveAction.component';
-import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
 
 let chCauseCorrectiveAction = angular.module('chCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform', 'standardtextfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform',
+    // 'standardtextfindform', 'infodrilldownform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.complainthandling.chcausecorrectiveaction', {
-                url: '/chcausecorrectiveaction',
-                template: '<chcausecorrectiveaction></chcausecorrectiveaction>'
+                "url":      '/chcausecorrectiveaction',
+                "template": '<chcausecorrectiveaction></chcausecorrectiveaction>'
             });
     })
-.directive('chcausecorrectiveaction', chCauseCorrectiveActionComponent)
-.factory('chCauseCorrectiveActionService', chCauseCorrectiveActionService.factory);
+    .directive('chcausecorrectiveaction', chCauseCorrectiveActionComponent)
+    .factory('chCauseCorrectiveActionService', chCauseCorrectiveActionService.factory);
 
 export default chCauseCorrectiveAction;

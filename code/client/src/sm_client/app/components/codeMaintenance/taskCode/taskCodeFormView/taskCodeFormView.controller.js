@@ -1,4 +1,4 @@
-// LINT_TAG 8C56E611C28A59BB89D67218887AFDEB48827520DD957C2ACAC08717304C7888
+// LINT_TAG 52FBEF065085249EDA6A4A8C781451A69D42C45CB428C0CEAD2BE650974479C7
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -174,7 +174,7 @@ class TaskCodeFormViewController extends TaskCodeController {
     }
 
     isMemoViewOnly() {
-        return this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
+        return this.domain.viewOnly || !this.record || this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
     }
 }
 

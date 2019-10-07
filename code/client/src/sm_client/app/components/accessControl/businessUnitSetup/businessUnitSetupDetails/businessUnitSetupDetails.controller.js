@@ -26,6 +26,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.initAttachmentBars();
         this.loadData();
 
@@ -137,15 +138,16 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
     // }
 
     setBuImage() {
+        this.domain.buHeaderImage = null;
         if (this.domain.currentBuRecord.reportHeaderImage && this.domain.currentBuRecord.reportHeaderImage != null) {
-            this.buHeaderImage = this.domain.currentBuRecord.reportHeaderImage;
+            this.domain.buHeaderImage = this.domain.currentBuRecord.reportHeaderImage;
         } else {
-            this.buHeaderImage = TRANSPARENT_IMAGE;
+            this.domain.buHeaderImage = TRANSPARENT_IMAGE;
         }
     }
 
     removeImage() {
-        this.buHeaderImage = TRANSPARENT_IMAGE;
+        this.domain.buHeaderImage = TRANSPARENT_IMAGE;
         this.domain.currentBuRecord.reportHeaderImage = null;
         this.domain.currentBuRecord.reportImageFilename = null;
         this.dataModified();
@@ -174,8 +176,8 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         let reader = new FileReader();
         let self = this;
         reader.onload = (function(evt) {
-            self.buHeaderImage = window.btoa( evt.target.result );
-            self.domain.currentBuRecord.reportHeaderImage = self.buHeaderImage;
+            self.domain.buHeaderImage = window.btoa( evt.target.result );
+            self.domain.currentBuRecord.reportHeaderImage = self.domain.buHeaderImage;
             self.dataModified();
             self.timeout( () => {
                 // just a sync
@@ -185,8 +187,9 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         let filenameSplit = file.name.split(".");
         let fileExtention = filenameSplit[filenameSplit.length - 1];
         if (this.allowedFileTypes.indexOf(fileExtention) == -1) {
-            this.warningMessage = this.vari[0].INVALID_FILE_TYPE;
-            angular.element('#businessSetupWarningModal').modal('show');
+            // self.warningMessage = self.vari[0].INVALID_FILE_TYPE;
+            // angular.element('#businessSetupWarningModal1').modal('show');
+            this.messageDialogBoxService.show(self.vari[0].INVALID_FILE_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.domain.currentBuRecord.reportImageFilename = file.name;
             reader.readAsBinaryString(file);

@@ -1,4 +1,4 @@
-// LINT_TAG 8A0AAE5E67DE40AFA4B7D2D3D0D943D4BCA3403C3A84B58A09A57A56BFF8596
+// LINT_TAG F00DEBCA57326E553E3D7BEA71D8FFB79C8386CD1A77A6B834495DD002629B6A
 'use strict';
 import $log from 'hlog';
 
@@ -10,121 +10,142 @@ class dmListService {
     getListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'dmsn',
-                caption: lang.DM_NUMBER
+                "alignment": 'center',
+                "dataField": 'dmsn',
+                "dataType":  'number',
+                "caption":   lang.DM_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'documentIdentifier',
-                caption: lang.IDENTIFIER
+                "alignment": 'center',
+                "dataField": 'documentIdentifier',
+                "dataType":  'string',
+                "caption":   lang.IDENTIFIER
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.DM_REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "dataType":  'number',
+                "caption":   lang.DM_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DOCUMENT
+                "alignment": 'center',
+                "dataField": 'parentDocument',
+                "dataType":  'string',
+                "caption":   lang.PARENT_DOCUMENT
             },
             {
-                alignment: 'center',
-                dataField: 'dmStatus',
-                caption: lang.STATUS
+                "alignment": 'center',
+                "dataField": 'dmStatus',
+                "dataType":  'string',
+                "caption":   lang.STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'whoResp',
-                caption: lang.ASSIGNED_TO
+                "alignment": 'center',
+                "dataField": 'whoResp',
+                "dataType":  'string',
+                "caption":   lang.ASSIGNED_TO
             },
             {
-                alignment: 'center',
-                dataField: 'docTitle',
-                caption: lang.TITLE
+                "alignment": 'center',
+                "dataField": 'docTitle',
+                "dataType":  'string',
+                "caption":   lang.TITLE
             },
             {
-                alignment: 'center',
-                dataField: 'docAuthor',
-                caption: lang.AUTHOR
+                "alignment": 'center',
+                "dataField": 'docAuthor',
+                "dataType":  'string',
+                "caption":   lang.AUTHOR
             },
             {
-                alignment: 'center',
-                dataField: 'owner',
-                caption: lang.OWNER
+                "alignment": 'center',
+                "dataField": 'owner',
+                "dataType":  'string',
+                "caption":   lang.OWNER
             },
             {
-                alignment: 'center',
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
+                "alignment": 'center',
+                "dataField": 'dmCategory',
+                "dataType":  'string',
+                "caption":   lang.DM_CATEGORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dmTypeCode',
-                caption: lang.DM_TYPE_CODE
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "dataType":  'string',
+                "caption":   lang.DM_TYPE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'deptNumber',
+                "dataType":  'string',
+                "caption":   lang.DEPARTMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'checkedoutBy',
-                caption: lang.CHECKED_OUT_BY
+                "alignment": 'center',
+                "dataField": 'checkedoutBy',
+                "dataType":  'string',
+                "caption":   lang.CHECKED_OUT_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateCheckedin',
-                dataType : 'date',
-                caption: lang.DATE_CHECKED_IN
+                "alignment": 'center',
+                "dataField": 'dateCheckedin',
+                "dataType":  'date',
+                "caption":   lang.DATE_CHECKED_IN
             },
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "dataType":  'string',
+                "caption":   lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'location',
+                "dataType":  'string',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dmReferenceDoc',
-                caption: lang.REFERENCE_DOCUMENT
+                "alignment": 'center',
+                "dataField": 'dmReferenceDoc',
+                "dataType":  'string',
+                "caption":   lang.REFERENCE_DOCUMENT
             },
             {
-                alignment: 'center',
-                dataField: 'documentRevision',
-                caption: lang.DOCUMENT_REVISION
+                "alignment": 'center',
+                "dataField": 'documentRevision',
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'docSuperseded',
-                caption: lang.DOCUMENT_SUPERSEDED
+                "alignment": 'center',
+                "dataField": 'docSuperseded',
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT_SUPERSEDED
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'docReviewDate',
-                caption: lang.DOCUMENT_REVIEW_DATE
+                "alignment": 'center',
+                "dataField": 'docReviewDate',
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT_REVIEW_DATE
             },
             // {
             //     alignment: 'center',
             //     dataField: '',
             //     caption: lang.OWNED_BY_PARENT
             // },
-            {
-                alignment: 'center',
-                dataField: 'parentDocument',
-                caption: lang.PARENT_DM_NUMBER
-            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'parentDocument',
+            //     dataType:  'string',
+            //     caption: lang.PARENT_DM_NUMBER
+            // },
             // {
             //     alignment: 'center',
             //     dataField: '',
@@ -141,87 +162,99 @@ class dmListService {
             //     caption: lang.SEQUENCE_NUMBER
             // },
             {
-                alignment: 'center',
-                dataField: 'nextEscDate',
-                dataType : 'date',
-                caption: lang.DATE_NEXT_ESCALATION_DUE
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_ESCALATION_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'lastEscLoginid',
-                caption: lang.LAST_ESCALATION_ID
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "dataType":  'string',
+                "caption":   lang.LAST_ESCALATION_ID
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "dataType":  'string',
+                "caption":   lang.PO_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.RELEASE_NUMBER
+                "alignment": 'center',
+                "dataField": 'releaseNum',
+                "dataType":  'number',
+                "caption":   lang.RELEASE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'poLine',
-                caption: lang.PO_LINE
+                "alignment": 'center',
+                "dataField": 'poLine',
+                "dataType":  'number',
+                "caption":   lang.PO_LINE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCreate',
-                dataType : 'date',
-                caption: lang.DATE_CREATED
+                "alignment": 'center',
+                "dataField": 'dateCreate',
+                "dataType":  'date',
+                "caption":   lang.DATE_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "dataType":  'string',
+                "caption":   lang.CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "dataType":  'string',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "dataType":  'string',
+                "caption":   lang.PRIORITY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'dateReleased',
-                dataType : 'date',
-                caption: lang.DATE_RELEASED
+                "alignment": 'center',
+                "dataField": 'dateReleased',
+                "dataType":  'date',
+                "caption":   lang.DATE_RELEASED
+            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'releaseNum',
+            //     caption: lang.DOCUMENT_RELEASED
+            // },
+            {
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.DOCUMENT_RELEASED
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCT_SUB_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP
+                "alignment": 'center',
+                "dataField": 'fracasIdentifier',
+                "dataType":  'string',
+                "caption":   lang.FRACAS_IDENTIFIER
             },
             {
-                alignment: 'center',
-                dataField: 'productSubgroup',
-                caption: lang.PRODUCT_SUB_GROUP
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "dataType":  'string',
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'fracasIdentifier',
-                caption: lang.FRACAS_IDENTIFIER
-            },
-            {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'detailTaskPlanReq',
-                caption: lang.TASK_PLAN_REQUIRED
+                "alignment": 'center',
+                "dataField": 'detailTaskPlanReq',
+                "dataType":  'string',
+                "caption":   lang.TASK_PLAN_REQUIRED
             }
         ];
         return columns;
@@ -232,5 +265,5 @@ class dmListService {
     }
 }
 
-dmListService.factory.$inject = ['dataService'];
+dmListService.factory.$inject = [ 'dataService' ];
 export default dmListService;

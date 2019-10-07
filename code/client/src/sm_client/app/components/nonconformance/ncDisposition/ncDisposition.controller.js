@@ -1,4 +1,4 @@
-// LINT_TAG AEFF7342DE288C69FE95609678B9EFE4CA64465ECF90FC904B2EB11CBAA00676
+// LINT_TAG 6CC6B5A0C2EF22BDCF80F2AC8891E1C73710CA25DABEFD64EA1B7F3B2679208D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -66,7 +66,7 @@ class ncDispositionController extends NonconformanceController {
         this.fromWOStatus = $stateParams.linkFromWO;
         this.fromNCList = $stateParams.linkFromNCList;
         this.ipStateData = $stateParams.ipStateData;
-
+        this.currentNumber = $stateParams.currentNumber;
         this.dispositionManagerIsIncomplete = true;
         this.ncDescriptionMemoIsReadOnly = true;
         this.actionNeededMemoIsReadOnly = true;
@@ -589,10 +589,26 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            this.ncLineItem.deleteTaskPlans = false;
+            this.dataModified();
         } else {
-            this.taskPlanEnable = false;
+            if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
+                let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.taskPlanEnable = false;
+                            this.ncLineItem.deleteTaskPlans = true;
+                            this.dataModified();
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.ncLineItem.detailTaskPlanReq = "T";
+                        }
+                    });
+            } else {
+                this.taskPlanEnable = false;
+                this.dataModified();
+            }
         }
-        this.dataModified();
     }
 
     dataModified () {
@@ -895,7 +911,11 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
-                this.ncLineItem = this.getNCLine( 0 );
+                if (this.currentNumber && this.currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( this.currentNumber );
+                } else {
+                    this.ncLineItem = this.getNCLine( 0 );
+                }
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
@@ -1076,7 +1096,8 @@ class ncDispositionController extends NonconformanceController {
                 "currentLetter":    self.ncLineItem.ncLetter,
                 "fromState":        self.$state.current.name,
                 "recordIsViewOnly": !self.domain.userHasEditAccess,
-                "lineNumber":       self.ncLineItem.lineNumber
+                "lineNumber":       self.ncLineItem.lineNumber,
+                "currentNumber":    this.scope.currentNumber
             };
             // this.$state.go('app.nonconformance.nctaskplan', params);
             super.navigateToPage( 'nctaskplan', params );
