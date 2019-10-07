@@ -1,4 +1,4 @@
-// LINT_TAG 75BF3C9EBE9A497CD907D62A05E030874FBDFDD6A0D77FE80630EB571ED6D321
+// LINT_TAG 70AC305F857C1C94AB638A9256C29C3B949860A9325AD124CE3FCAC7D4D07845
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -491,11 +491,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     dmTaskInsertMultiple(relationList) {
+        let taskSequence = 1;
         relationList = relationList.map(row => {
             row.taskCode = row.taskCode;
             row.templateULSN = this.domain.currentSelectedRecord.templateULSN;
             row.businessUnit = this.userData.businessUnit;
-            row.taskSequence = 1;
+            row.taskSequence = taskSequence++;
             return row;
         });
         let params = {
