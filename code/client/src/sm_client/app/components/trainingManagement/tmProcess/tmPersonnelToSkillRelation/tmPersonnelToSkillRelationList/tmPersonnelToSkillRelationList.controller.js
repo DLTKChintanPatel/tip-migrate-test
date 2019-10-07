@@ -1,4 +1,4 @@
-// LINT_TAG 84ECDA58D8A7CC36408030CF1E427D8327C5297C4696F8C83EFE41D90B013D1D
+// LINT_TAG 198495B932102121487FE1E84069CB9252032E47CC48A277603D69117C4F4270
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -121,6 +121,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
@@ -174,6 +175,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                     dataGrid.repaint();
                 }
             }
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -199,7 +201,9 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
     }
 
     performQuery(params) {
+        $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).then(data =>{
+            $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#tmPersonnelToSkillRelationListWarningModal").modal("show");

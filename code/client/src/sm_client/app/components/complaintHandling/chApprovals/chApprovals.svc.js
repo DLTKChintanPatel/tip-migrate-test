@@ -1,4 +1,4 @@
-// LINT_TAG 2195F366C19F59E57225D5D7316A13BC64B262B0A219FE9AAB81D81EE6BD51D2
+// LINT_TAG F29E919E63AE80D20F5C2C94087C3BA23FF0D8E6317D3306ACEF8F079A4C9443
 'use strict';
 import $log from 'hlog';
 
@@ -19,19 +19,19 @@ class chApprovalsService {
         return this.dataService.updateCHApprovalComment(request).then(result => result.data);
     }
 
-    sortApprovals(request){
+    sortApprovals(request) {
         return this.dataService.sortChApprovals(request).then(result => result.data);
     }
 
-    createOrUpdateChApproval(param){
+    createOrUpdateChApproval(param) {
         return this.dataService.createOrUpdateChApproval(param).then(result => result.data);
     }
 
-    validateApprovedGrp(param){
+    validateApprovedGrp(param) {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
-	processToNextChStatus(request){
+    processToNextChStatus(request) {
         return this.dataService.processToNextChStatus(request).then(result => result.data);
     }
 
@@ -39,62 +39,68 @@ class chApprovalsService {
         return this.dataService.getChRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "dataType":  'number',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
+                "alignment": 'center',
+                "dataField": 'presp',
+                "dataType":  'string',
+                "caption":   lang.RESPONSIBLE_APPRO
             },
             {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                caption: lang.TRANSACTION_COMPLETED
+                "alignment": 'center',
+                "dataField": 'datetimeAppr',
+                "dataType":  'string',
+                "caption":   lang.TRANSACTION_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'approvedby',
-                caption: lang.TRANSACTED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.approvedby) {
+                "alignment":    'center',
+                "dataField":    'approvedby',
+                "dataType":     'string',
+                "caption":      lang.TRANSACTED_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                caption: lang.APPROVAL_STATUS,
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "dataType":  'string',
+                "caption":   lang.APPROVAL_STATUS,
             },
             {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "dataType":  'number',
+                "caption":   lang.TASK_SEQUENCE,
+                "sortOrder": 'asc',
+                "visible":   false
             }
         ];
         return columns;
     }
-    
+
     static factory(dataService) {
         return new chApprovalsService(dataService);
     }
 }
 
-chApprovalsService.factory.$inject = ['dataService'];
+chApprovalsService.factory.$inject = [ 'dataService' ];
 export default chApprovalsService;

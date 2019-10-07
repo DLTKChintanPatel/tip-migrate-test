@@ -1,4 +1,4 @@
-// LINT_TAG 322E773E8039BF66BD1162304EAE2BA259F5D1EFD74D4DAE9AC1BD1B8D8B2900
+// LINT_TAG 2F09671FB0D0C124B0C41D6B31FB09A45720F45FF8DEBF018D004DAB706D74F5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1215,12 +1215,14 @@ class DmParentDocumentController extends dmEvaluationController {
                 "alignment":    'center',
                 "dataField":    'keyword',
                 "caption":      lang.KEYWORD,
+                "dataType":     'string',
                 "allowEditing": true,
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "dataType":     'string',
                 "allowEditing": false,
                 "cssClass":     'readonly',
             }
@@ -1234,12 +1236,15 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "dmsn",
                 "caption":   lang.DOC_NUM,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
-                "dataField":    "docRev",
-                "caption":      lang.DM_REVISION,
-                "alignment":    "center",
+                "dataField": "docRev",
+                "caption":   lang.DM_REVISION,
+                "alignment": "center",
+
+                "dataType":     'string',
                 "cellTemplate": function (container, options) {
                     if (options.data.docSuperseded == 'T') {
                         container.addClass('tip-yellow-background');
@@ -1252,21 +1257,25 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "dmStatus",
                 "caption":   lang.DOC_STATUS,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docTitle",
                 "caption":   lang.DOC_TITLE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "filename",
                 "caption":   lang.DOCUMENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "ownedByParent",
                 "caption":   lang.OWNED_BY_PARENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
@@ -1282,26 +1291,31 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "documentRevision",
                 "caption":   lang.DOCUMENT_REVISION,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmCategory",
                 "caption":   lang.DM_CATEGORY_CODE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmTypeCode",
                 "caption":   lang.DM_TYPE_CODE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmReferenceDoc",
                 "caption":   lang.REFERENCE_DOCUMENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "documentIdentifier",
                 "caption":   lang.IDENTIFIER,
+                "dataType":  'string',
                 "alignment": "center",
             }
         ];
