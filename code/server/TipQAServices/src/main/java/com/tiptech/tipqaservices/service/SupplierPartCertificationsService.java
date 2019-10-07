@@ -1,4 +1,4 @@
-// LINT_TAG ABC018E77C113BCE97089242238546A1C6CB0E95C1460546FA5FC33A49FC0DD0
+// LINT_TAG 1292FF2D1A2FEA4090B1D01D9E9561F204FBE03BB3A7A682FF61CFD4D05F60F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,7 +95,7 @@ public class SupplierPartCertificationsService {
     public SrPnCertListDTO getSupplierPartCertifications(BaseSupplierRequestDTO aRequest) {
         SrPnCertListDTO response = new SrPnCertListDTO();
         if ( aRequest.isManageSupplierBySiteCode() && StringUtils.isEmpty(aRequest.getSiteCode()) ) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("MANAGE_BY_SITE_ERR");
             return response;
         }
@@ -116,7 +116,7 @@ public class SupplierPartCertificationsService {
      public SrPnCertListDTO updateSupplierPartCertifications(SupplierPartCertificationListDTO req) throws Exception {
         SrPnCertListDTO response = new SrPnCertListDTO();
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty(req.getSiteCode()) ) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("MANAGE_BY_SITE_ERR");
             return response;
         }

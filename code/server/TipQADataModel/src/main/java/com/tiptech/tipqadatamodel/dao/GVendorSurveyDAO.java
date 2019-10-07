@@ -1,4 +1,4 @@
-// LINT_TAG A1FF20345DD3EDB274D694D27C601AEB475A2ECBCFCDCAC6DAFE160BCDA76119
+// LINT_TAG 41FCA883B3AB5664EC574DCB1FAF077F2DEF352E0119E43CC1CB54615DDC8F00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -76,13 +77,13 @@ public class GVendorSurveyDAO {
         } else {
             cr.add(Restrictions.eq("siteCode", "N/A"));
         }
-        GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
-        if ( surveyList == null ) {
+        GVendorSurvey survey = (GVendorSurvey) cr.uniqueResult();
+        if ( survey == null ) {
             logger.debug("GVendorSurvey: null");
         } else {
-            logger.debug("GVendorSurvey: " + surveyList.toString());
+            logger.debug("GVendorSurvey: " + survey.toString());
         }
-        return surveyList;
+        return survey;
     }
     
     public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
@@ -106,6 +107,14 @@ public class GVendorSurveyDAO {
             session.close(); 
         }
         return isSuccess;
+    }
+    
+    public void processSurvey(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
+        GVendorSurvey survey = getGVendorSurvey(vendorNum, defaultSiteCode, businessUnit, false);
+        if (!isNull(survey) && !isNull(getGVendorSurvey(vendorNum, siteCode, businessUnit, true))) {
+            survey.setSiteCode(siteCode);
+            session.save(survey);
+        }
     }
     
 }
