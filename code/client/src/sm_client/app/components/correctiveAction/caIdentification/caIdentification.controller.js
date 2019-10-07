@@ -3528,7 +3528,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     if ( parentLines[j].nclineMtsn && parentLines[j].nclineMtsn > 0) {
                         calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
                         calineD.discrepSourceBU = parentLines[j].businessUnit;
-                        calineD.discrepSourceModule = this.parentModule;
+                        calineD.discrepSourceModule = this.stateParams.fromModule;
                     }
                     caLineDList.push(calineD);
                 }
