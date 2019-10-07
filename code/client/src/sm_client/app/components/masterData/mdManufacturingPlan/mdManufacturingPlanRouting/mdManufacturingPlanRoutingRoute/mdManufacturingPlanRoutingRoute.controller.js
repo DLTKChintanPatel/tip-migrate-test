@@ -1,4 +1,4 @@
-// LINT_TAG E6F9024D3C8F3CBAC022AEAF083B4CA6109C59A00805B81337D78932AD719EEC
+// LINT_TAG F15EE16F74E9DADD48C72959BDD5B0E597BFEAFDDF57B61AC3CA93EA282F9A5
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -66,7 +66,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
     }
 
     doFocus () {
-        if ( this.focusId ) { 
+        if ( this.focusId ) {
             $( '#' + this.focusId ).focus();
             this.focusId = "";
         }
@@ -108,11 +108,15 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     }
                 } else {
+                    if (data.data.routeCode) {
+                        this.domain.currentSelectedRecord.routeCode = data.data.routeCode.routeCode;
+                        this.domain.currentSelectedRecord.routeNumber = data.data.routeCode.routeNumber;
+                    }
                     this.domain.routingData.gRouteCode = data.data.routeCode;
                     this.domain.routingData.operationSteps = data.data.operationSteps;
                     this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                     this.gRouteCode = data.data.routeCode;
-                    if(!this.domain.newRouteRecord) {
+                    if (!this.domain.newRouteRecord) {
                         this.domain.currentScreenName = this.name;
                         this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
                     }
