@@ -1468,7 +1468,7 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData) {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData, String serialnum) {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
@@ -1481,6 +1481,7 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setRevision(1);
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
+                        snCustomDataTrans.setSerialNum(serialnum);
                         customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
                         if(clearData) {
                             //Clear all value to prepare for next transaction

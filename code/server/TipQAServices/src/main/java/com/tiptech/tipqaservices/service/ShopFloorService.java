@@ -85,7 +85,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUp
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEInstructionDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
@@ -175,6 +175,7 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDT
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
@@ -364,7 +365,7 @@ public class ShopFloorService {
     
     @Autowired
     private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
-
+    
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
@@ -938,12 +939,7 @@ public class ShopFloorService {
             SFEInstructionDTO inst = new SFEInstructionDTO();
             inst.setAttachmentGrp( temp.getAttachmentGrpViewable() );
             inst.setAttachmentGrpBusinessUnit( temp.getBusinessUnit() );
-            inst.setSpecInstSn(temp.getSpecInstSn());
-            inst.setSpecInstRev(temp.getSpecInstRev());
-            
-            CustomElementGetRequestDTO customElements = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", "specificInstructions", temp.getSpecInstSn(), temp.getBusinessUnit());
-            inst.setElements(customDataCaptureService.getElementsByCustomRecord(customElements).getElements());
-            
+
             if ( temp.getAttachmentGrpViewable() != 0 ) {
                 AttachmentRequestDTO attReq = new AttachmentRequestDTO();
                 attReq.setAtRev( 0 );
@@ -967,6 +963,10 @@ public class ShopFloorService {
             if(temp.getAttachmentGrp() != 0) {
                 nonViewableAttachments.add(temp.getAttachmentGrp());
             }
+            
+            //get custom element data
+            CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
+            inst.setCustomElementsData(customDataCaptureService.getSnCustomElementsData(custElementRequest).getCustomElementsData());
 
             response.setInstructionData( inst );
         }
@@ -2233,7 +2233,7 @@ public class ShopFloorService {
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
                     boolean clearData = (i == request.getSerialNumbers().size() - 1) && !request.getWorkOrderOperationStep().getOperationStatus().equals("C");
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData, serialNumber);
                 }
             }
         }
@@ -2259,7 +2259,7 @@ public class ShopFloorService {
             if(request.getWorkOrderOperationStep().getOperationStatus() != null && request.getWorkOrderOperationStep().getOperationStatus().equals("C")) {
                 clearFlag = false;
             }
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag);
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag, null);
         }
         response = performCompletionUpdates(request);
         return response;

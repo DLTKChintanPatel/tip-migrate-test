@@ -186,7 +186,9 @@ public class OperationCodeService {
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
-                                changeEvent.setDateModified(dateModified);
+                                if(!isNull(changeEvent)) {
+                                    changeEvent.setDateModified(dateModified);
+                                }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 response.setOperationRecord(request.getOperationRecord());                                
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 

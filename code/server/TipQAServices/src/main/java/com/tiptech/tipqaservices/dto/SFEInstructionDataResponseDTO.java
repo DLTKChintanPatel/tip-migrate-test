@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import java.util.ArrayList;
 import java.util.List;
 
