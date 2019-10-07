@@ -1,4 +1,4 @@
-// LINT_TAG 2C7D551385CC71A380260ABC791FF39742D1E2CD422EA114012BC4EB39D5296C
+// LINT_TAG 577F088CF7AE0CAC58A30B73B2DC7BC5013ECD72558C1D584FED07BD4D54680D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -351,18 +351,6 @@ public class TcmInventoryDAO extends BaseDAO{
         return inventory;
     }
     
-    
-    @Transactional
-    public TcmInventory getTCMInventory(List<String> businessUnitList, String inventoryItemNumber, String rStatus) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
-        if (!isNullOrEmpty(rStatus)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        }
-        TcmInventory inventory = (TcmInventory) querySingle(TcmInventory.class, conditions);
-        return inventory;
-    }
     
     @Transactional
     public TcmInventory getTCMInventoryRecord(Session session, List<String> businessUnitList, String partNumber, String inventoryItemNumber, String rStatus) {
