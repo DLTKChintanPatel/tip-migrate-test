@@ -1,4 +1,4 @@
-// LINT_TAG 548E56AFFA7D045F1EC618B3622A0F129D2EB5CA42A9944F1FB2FAA3C02FE5ED
+// LINT_TAG 74B1075667A52F1BA4BB15C1065D0B0F656B080FABE486121412F656E96C68C4
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -6,9 +6,9 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
-class PoLineController extends PurchasingDetailController{
-    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
-        super(poLineService, dataService, suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class PoLineController extends PurchasingDetailController {
+    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.domain = suppliermanagementdomain;
         this.dataService = dataService;
         this.poLineService = poLineService;
@@ -19,11 +19,15 @@ class PoLineController extends PurchasingDetailController{
         this.clauseNotesAttachSettings = {};
         this.selectedClauseNote = "";
         this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
-
+        this.purchaseType = {
+            "":  this.vari[0].BLANK,
+            "O": this.vari[0].PURCHASE_ORDER,
+            "S": this.vari[0].PURCHASE_SCHEDULE,
+        };
         $log.info('this.poLineService.currentPOLine.clauses :' + this.poLineService.currentPOLine.clauses);
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.poLineService.currentPOLine.clauses,
-            paginate: false
+            "store":    this.poLineService.currentPOLine.clauses,
+            "paginate": false
         });
         $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList);
 
@@ -36,7 +40,7 @@ class PoLineController extends PurchasingDetailController{
         this.gridcanedit = false;
 
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -48,7 +52,7 @@ class PoLineController extends PurchasingDetailController{
             }, 0);
         });
 
-        if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
+        if ( !this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
             var params =
             {
                 "businessUnit": this.userData.businessUnit
@@ -66,33 +70,33 @@ class PoLineController extends PurchasingDetailController{
 
         this.purchaseOrderLineNotes = [
             {
-                id: "purchaseOrderLineNotes",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "PURCHASE_ORDER_LINE_NOTES",
-                isVisible: true,
-                isReadOnly: !this.poLineService.canEditAndIsActivePO,
-                dataSourceName: "poLineService.currentPOLine",
-                bindValue: "poLineNotes",
-                attachmentSettingsName: "poLineNoteAttachSettings",
-                attachmentSaveEventName: "savePOLineNoteAttachments",
-                ngChangeEventName: "needUpdate",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      "purchaseOrderLineNotes",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "PURCHASE_ORDER_LINE_NOTES",
+                "isVisible":               true,
+                "isReadOnly":              !this.poLineService.canEditAndIsActivePO,
+                "dataSourceName":          "poLineService.currentPOLine",
+                "bindValue":               "poLineNotes",
+                "attachmentSettingsName":  "poLineNoteAttachSettings",
+                "attachmentSaveEventName": "savePOLineNoteAttachments",
+                "ngChangeEventName":       "needUpdate",
+                "zoomMemoEventName":       "openZoomMemoForm"
             }
         ];
 
         this.clauseNotes = [
             {
-                id: "clauseNotes",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "CLAUSE_ID_NOTES",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "selectedClauseNote",
-                bindValue: "descriptionText",
-                attachmentSettingsName: "clauseNotesAttachSettings",
-                attachmentSaveEventName: "",
-                ngChangeEventName: "",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      "clauseNotes",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CLAUSE_ID_NOTES",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "selectedClauseNote",
+                "bindValue":               "descriptionText",
+                "attachmentSettingsName":  "clauseNotesAttachSettings",
+                "attachmentSaveEventName": "",
+                "ngChangeEventName":       "",
+                "zoomMemoEventName":       "openZoomMemoForm"
             }
         ];
 
@@ -125,32 +129,31 @@ class PoLineController extends PurchasingDetailController{
 
     initAttachmentBars() {
         this.poLineNoteAttachSettings = {
-            isViewOnly: !this.poLineService.canEditAndIsActivePO,
-            moduleType: "RI",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: this.poLineService.currentPOLine.attachmentGrp,
-            viewingDoc: false
+            "isViewOnly":          !this.poLineService.canEditAndIsActivePO,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.poLineService.currentPOLine.attachmentGrp,
+            "viewingDoc":          false
         };
 
         this.clauseNotesAttachSettings = {
-            isViewOnly: true,
-            moduleType: "RI",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.poLineNoteAttachSettings);
         this.setupAttachBars(this.clauseNotesAttachSettings);
-
     }
 
     savePOLineNoteAttachments(attachmentGrp) {
@@ -159,7 +162,7 @@ class PoLineController extends PurchasingDetailController{
         this.needUpdate();
     }
 
-    listGridConfig(){
+    listGridConfig() {
         let self = this;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -167,83 +170,81 @@ class PoLineController extends PurchasingDetailController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superCustomizeColumns = gridConfig['customizeColumns'];
-        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+        gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'clauseCode') {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.poLineService.clauseList
+                                "store": self.poLineService.clauseList
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'clauseCode',
-                        displayExpr: 'clauseCode'
-                    }
+                        "valueExpr":   'clauseCode',
+                        "displayExpr": 'clauseCode'
+                    };
                 }
             });
-        }
+        };
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.mapSource.load();
             $log.info('onContentReady', e);
-        }
+        };
 
         gridConfig['onSelectionChanged'] = (e) => {
             this.getClauseNote(e.selectedRowsData[0]);
             $log.info('onSelectionChanged', e);
-        }
+        };
 
         /** adding the onValueChanged call back to onEditorPreparing event so that we get an event to process
          *  in a new row dropdown (when dropdown value changes onValueChanged is called) */
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == "clauseCode") {
-
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     self.selectClause(args.value);
-                }
+                };
             }
-        }
+        };
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             self.selectClauseRow();
-        }
+        };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchasePOLineGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
     }
 
-    getClauseNote(rowData){
-        if (rowData.clauseMtsn && rowData.clauseMtsn != 0){
+    getClauseNote(rowData) {
+        if (rowData.clauseMtsn && rowData.clauseMtsn != 0) {
             this.poLineService.getSpecificRemarks(rowData.clauseMtsn).then(data => {
                 $log.info('selectedClauseNote return data', data);
                 this.selectedClauseNote = data.text;
             });
-
         }
     }
 
-    getParamBase(){
+    getParamBase() {
         let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
-        }
+            "loginId":      userData.loginId,
+            "businessUnit": userData.businessUnit,
+            "partNumber":   this.partNumber
+        };
     }
 
-    deleteClause(){
+    deleteClause() {
         let self = this;
         //
         var dataGrid = getGridInstance(this.gridContainer);
@@ -251,7 +252,7 @@ class PoLineController extends PurchasingDetailController{
         $log.info('cdata length: ' + cdata.length);
         var keys = dataGrid.getSelectedRowKeys();
         $log.info("keys length: " + keys.length);
-        if (cdata.length === 1){
+        if (cdata.length === 1) {
             var pk = cdata[0].riPoLineItemClausePk;
             $log.info('delete pk: ' + pk);
 
@@ -261,7 +262,7 @@ class PoLineController extends PurchasingDetailController{
             $log.info("delete params: " + params);
             self.poLineService.deleteClause(params).then(response => {
                 if (response != null) {
-                    $log.info("delete response: " + response.completed)
+                    $log.info("delete response: " + response.completed);
 
                     // delete from model
                     var idx = dataGrid.getRowIndexByKey(keys[0]);
@@ -288,10 +289,9 @@ class PoLineController extends PurchasingDetailController{
                 }
             });
         }
-
     }
 
-    newClause(){
+    newClause() {
         var dataGrid = getGridInstance(this.gridContainer);
         dataGrid.deselectAll();
         dataGrid.addRow();
@@ -302,7 +302,7 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService.activeCancel = true;
     }
 
-    selectClause(val){
+    selectClause(val) {
         var dataGrid = getGridInstance(this.gridContainer);
         let self = this;
         for (var i = 0; i < self.poLineService.clauseList.length; i++) {
@@ -337,7 +337,7 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService.activeCancel = false;
     }
 
-    saveClause(){
+    saveClause() {
         let self = this;
         var dataGrid = getGridInstance(this.gridContainer);
         // save to db
@@ -351,7 +351,7 @@ class PoLineController extends PurchasingDetailController{
         params.shipmentNum = dataGrid.cellValue(0, "shipmentNumber");
         self.poLineService.createClause(params).then(response => {
             if (response != null) {
-                if(response.message) {
+                if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // save to model
@@ -375,7 +375,7 @@ class PoLineController extends PurchasingDetailController{
         });
     }
 
-    cancelClause(){
+    cancelClause() {
         var dataGrid = getGridInstance(this.gridContainer);
         $log.info('cancelClause');
         dataGrid.cancelEditData();
@@ -387,10 +387,9 @@ class PoLineController extends PurchasingDetailController{
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
     }
-
 }
 
 export default PoLineController;
