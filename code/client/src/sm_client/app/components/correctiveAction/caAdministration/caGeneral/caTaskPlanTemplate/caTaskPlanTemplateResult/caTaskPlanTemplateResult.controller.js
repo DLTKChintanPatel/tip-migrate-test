@@ -1,4 +1,4 @@
-// LINT_TAG 42FB2A88D8E84EC5E701306D29358C15AC375D0F688D7F2C8CB79ED0F4070151
+// LINT_TAG 2844A144BBD017B9C02DE3E8DA15CB086FF2D3FEF93DCCA218B24F1640898203
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -395,7 +395,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             "dateModified":            this.getCurrentDate(),
             "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
             "memoText":                this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null,
-            "textEdited":              this.selectedCaCode.textEdited ? true : false
+            "textEdited":              this.selectedCaCode.textEdited ? true : false,
+            "codeEdited":              this.selectedCaCode.codeEdited ? true : false,
         };
         data.push(param);
         if (!this.multiSelectCaCodeFindForm) {
@@ -528,8 +529,9 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         };
 
         gridConfig.onRowUpdating = (e) => {
-            if (e.oldData.correctCode !== e.newData.correctCode) {
+            if (e.newData.correctCode && e.oldData.correctCode !== e.newData.correctCode) {
                 e.newData.correctCode = e.newData.correctCode.toUpperCase();
+                e.newData.codeEdited = true;
             }
         };
 
@@ -541,6 +543,14 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.correctCode = args.value ? args.value.toUpperCase() : null;
+                    e.row.data.codeEdited = true;
+                    self.domain.caCodeDataEdited = true;
+                };
+            }
+
+            if (e.dataField == "taskSequence") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.taskSequence = args.value ? args.value : 0;
                     self.domain.caCodeDataEdited = true;
                 };
             }
@@ -591,6 +601,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.LocationGridkey.whoModified = data.whoModified;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data.businessUnit;
+            this.LocationGridkey.codeEdited = true;
             this.selectedCaCode = this.LocationGridkey;
             this.domain.caCodeDataEdited = true;
             this.templateNameNewRecord = true;
@@ -600,13 +611,13 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     caCodeFindFormGridMutipleClickOK(data) {
         angular.element('#caCodeQuery').modal('hide');
         if (this.multiSelectCaCodeFindForm) {
-            this.saveCaCodeTemplateData(data);
+            this.saveCaCodeTemplateData(data, true);
         }
     }
 
     //Find Form End
 
-    saveCaCodeTemplateData(data) {
+    saveCaCodeTemplateData(data, codeEdited) {
         this.newRec = this.selectedCaCodeIndex;
 
         let params = {
@@ -645,7 +656,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 "assignTo":                data[i].assignTo,
                 "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
                 "memoText":                data[i].memoText,
-                "textEdited":              data[i].textEdited
+                "textEdited":              data[i].textEdited,
+                "codeEdited":              codeEdited ? codeEdited : data[i].codeEdited
             };
             params.taskPlanTemplateLowerData.push(taskPlanCaCodeTemplateLower);
             // if (this.oldRecord) {
