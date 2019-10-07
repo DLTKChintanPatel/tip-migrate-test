@@ -1,4 +1,4 @@
-// LINT_TAG 1C26D1D207D8F2685C820516751EE93EE8671C789E177C1016D87A5274ABF7C4
+// LINT_TAG E13764D66D1D25B19CB3B33A48645B08FBE361FE7EF2C76618B02973000569F8
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -21,6 +21,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.$compile = $compile;
         var self = this;
+        this.findFormLoaded = {};
 
         this.gridCanEdit = !this.isTmSkillLevelViewOnly();
 
@@ -691,8 +692,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         if (!this.isTmSkillLevelViewOnly()) {
             let datagrid = getGridInstance(this.preqSkillsReqListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            angular.element("#skillLevelQuery").modal("show");
-            openSkillLevelFindForm(this);
+            this.findFormLoaded.tipskilllevelfindform = true;
+            this.timeout(() => {
+                angular.element("#skillLevelQuery").modal("show");
+                openSkillLevelFindForm(this);
+            }, 0);
         }
     }
 
@@ -723,8 +727,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     openTrainingTypeModal() {
         if (!this.isTmSkillLevelViewOnly()) {
-            angular.element("#trainingTypeQuery").modal("show");
-            openTrainingTypeFindForm(this, false);
+            this.findFormLoaded.tiptrainingtypefindform = true;
+            this.timeout(() => {
+                angular.element("#trainingTypeQuery").modal("show");
+                openTrainingTypeFindForm(this, false);
+            }, 0);
         }
     }
 
@@ -738,8 +745,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
 
     openSkillClassModal() {
         if (!this.isTmSkillLevelViewOnly()) {
-            angular.element("#skillClassificationQuery").modal("show");
-            openSkillClassificationFindForm(this, false);
+            this.findFormLoaded.tipskillclassificationfindform = true;
+            this.timeout(() => {
+                angular.element("#skillClassificationQuery").modal("show");
+                openSkillClassificationFindForm(this, false);
+            }, 0);
         }
     }
 
@@ -755,8 +765,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         if (!this.isTmSkillLevelViewOnly()) {
             let datagrid = getGridInstance(this.courseTempListGridContainer);
             this.gridDataKey2 = datagrid.getKeyByRowIndex(index);
-            angular.element("#courseTemplateQuery").modal("show");
-            openCourseTemplateFindForm(this, false);
+            this.findFormLoaded.tipcourestemplatefindform = true;
+            this.timeout(() => {
+                angular.element("#courseTemplateQuery").modal("show");
+                openCourseTemplateFindForm(this, false);
+            }, 0);
         }
     }
 
