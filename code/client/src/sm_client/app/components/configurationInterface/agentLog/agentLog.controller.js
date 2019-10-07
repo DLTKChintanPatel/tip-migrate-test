@@ -29,7 +29,7 @@ class agentLogController extends configurationInterface {
         });
     }
     refreshLogs() {
-        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
+        var lastLogId = lodash.max(this.agentLogList.map(function(o) {
             return o.agentLogDetailId;
         }));
 
