@@ -1,4 +1,4 @@
-// LINT_TAG 6D1CCDE7755D708009E8DE3809F2D5106C7E11774DC52A6DA4C6AF5777F6402E
+// LINT_TAG 2568EF9D9E25DC49339B06804850FCF7243F03D8FF182EB9249C0F426B9DD06B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2357,9 +2357,11 @@ class IpInspectInspectController extends IpInspectController {
                 "caption":      lang.TOLERANCE_MAX
             },
             {
-                "alignment": 'center',
-                "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "alignment":    'center',
+                "dataField":    'formula',
+                "caption":      lang.FORMULA,
+                "cssClass":     'readonly',
+                "allowEditing": false
             }
         ];
         return columns;
