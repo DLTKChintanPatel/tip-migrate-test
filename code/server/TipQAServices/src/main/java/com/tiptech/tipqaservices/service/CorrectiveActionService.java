@@ -1,4 +1,4 @@
-// LINT_TAG 4681AC330F2D64B4501559FA57572C9C357D34F8AF9437137262C1657A6179A8
+// LINT_TAG 6ED4DAD3F0D55F1343D4364EFB7FFE8E419AC0B2C5D2A3EFC2EB2BBC2B2AC9A1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2913,7 +2913,7 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNull(caCodeData)) {
                 List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
                 List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
-                if(existingRecs.size() > 0 && (request.getTaskPlanTemplateLowerData().get(i).getTextEdited() == null || !request.getTaskPlanTemplateLowerData().get(i).getTextEdited())){
+                if(existingRecs.size() > 0 && request.getTaskPlanTemplateLowerData().get(i).isCodeEdited()){
                     response = new CaTaskPlanTemplateNameResponseDTO();
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
