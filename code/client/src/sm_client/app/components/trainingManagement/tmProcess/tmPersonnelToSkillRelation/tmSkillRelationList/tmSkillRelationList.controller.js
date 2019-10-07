@@ -495,6 +495,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     // Test Result
 
     openTestResultModal() {
+        this.currentDate = this.getCurrentDate();
         this.testModalRecord = {};
         this.testModalRecord.testScore = this.selectedSkillRowData.testScore;
         this.testModalRecord.newTestScore = null;
@@ -503,6 +504,12 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.testModalRecord.dateTested = this.dateToFrmtDateDetailed(this.selectedSkillRowData.dateTested);
         this.testModalRecord.newDateTested = null;
         angular.element("#testResultModal").modal("show");
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateYyyyMmDd(currentDate);
+        return currentDate;
     }
 
     testResultModalClickOk() {
