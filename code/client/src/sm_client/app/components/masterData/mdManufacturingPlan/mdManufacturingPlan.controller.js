@@ -281,7 +281,9 @@ class MdManufacturingPlanController extends masterDataController {
         this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.updatePlanRevision();
+                this.updatePlanRevision().then(()=>{
+                    this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                });
             }
         });
     }
@@ -292,7 +294,7 @@ class MdManufacturingPlanController extends masterDataController {
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.updateManufacturingPlanForMfg(params)
+        return this.dataService.updateManufacturingPlanForMfg(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
