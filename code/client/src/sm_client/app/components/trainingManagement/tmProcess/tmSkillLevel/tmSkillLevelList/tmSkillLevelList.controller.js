@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG 373FDF519BADEA52002EDD744C496A6D85282BD137E7ADDB56E038B561211B8C
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class TmSkillLevelListController extends TmSkillLevelController {
     constructor(tmSkillLevelListService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmSkillLevelList', dataService, tmskillleveldomain,tmSkillLevelListService, $state, $stateParams, $q, $scope, $timeout);
+        super('tmSkillLevelList', dataService, tmskillleveldomain, tmSkillLevelListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -17,11 +17,11 @@ class TmSkillLevelListController extends TmSkillLevelController {
         this.tmSkillLevelListService = tmSkillLevelListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.tmSkillLevelListGridContainer = this.enums.TM_SKILL_LEVEL_LIST_GRID_CONTAINER;
         this.tmSkillLevelListGenericName = this.enums.TM_SKILL_LEVEL_LIST_GENERIC_NAME;
-        this.tmSkillLevelList = []
+        this.tmSkillLevelList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -53,30 +53,27 @@ class TmSkillLevelListController extends TmSkillLevelController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
-
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.tmSkillLevelList = this.domain.tmSkillLevelGridData? this.domain.tmSkillLevelGridData: [];
+    loadListData() {
+        this.tmSkillLevelList = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.tmSkillLevelList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.tmSkillLevelList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -86,7 +83,7 @@ class TmSkillLevelListController extends TmSkillLevelController {
         gridConfig.columns = this.tmSkillLevelListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -106,8 +103,9 @@ class TmSkillLevelListController extends TmSkillLevelController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -143,7 +141,7 @@ class TmSkillLevelListController extends TmSkillLevelController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -161,6 +159,7 @@ class TmSkillLevelListController extends TmSkillLevelController {
                     dataGrid.repaint();
                 }
             }
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -173,9 +172,8 @@ class TmSkillLevelListController extends TmSkillLevelController {
                 this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                 this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex];
                 this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -209,11 +207,10 @@ class TmSkillLevelListController extends TmSkillLevelController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.trainingmanagement.tmskilllevel.tmskillleveldetail' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.trainingmanagement.tmskilllevel.tmskillleveldetail' );
     }
-  
 }
 
 export default TmSkillLevelListController;

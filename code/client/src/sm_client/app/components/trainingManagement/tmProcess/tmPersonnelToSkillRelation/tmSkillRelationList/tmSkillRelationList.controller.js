@@ -1,4 +1,4 @@
-// LINT_TAG 5DFEDA2F68EEB15CB67E34D69E57283DB76773B5D76EF99645BE824BF8C1A5D8
+// LINT_TAG 3434EE4AF5956AB00EA1D60FB9A8F9B2986B6C1D6076F690B0E2E41E2A66D697
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -21,6 +21,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.dataService = dataService;
         this.$compile = $compile;
 
+        this.findFormLoaded = {};
         this.tmSkillRelationListGridContainer = this.enums.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER;
         this.tmSkillRelationListGenericName = this.enums.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME;
         this.tmSkillRelationListGridData = [];
@@ -381,8 +382,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
-                angular.element("#skillLevelQuery").modal("show");
-                openSkillLevelFindForm(this);
+                this.findFormLoaded.tipskilllevelfindform = true;
+                this.timeout(() => {
+                    angular.element("#skillLevelQuery").modal("show");
+                    openSkillLevelFindForm(this);
+                }, 0);
             }
         }
     }
