@@ -1,4 +1,4 @@
-// LINT_TAG F7BB0C6D35D6C3CDEBB29FDE70A592064ECD41909911E7F10EAF27F1521517AD
+// LINT_TAG 129976F7216D4BF03A1589B52EC52B2EF07AEC59C7D6F86A15321BA3CEBEC79C
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -241,24 +241,28 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'jobCode',
+                "dataType":     'string',
                 "caption":      lang.JOB_CODE
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'jobCodeDesc',
+                "dataType":     'string',
                 "caption":      lang.DESCRIPTION
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
+                "dataType":     'string',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
+                "dataType":     'string',
                 "caption":      lang.BUSINESS_UNIT
             },
 

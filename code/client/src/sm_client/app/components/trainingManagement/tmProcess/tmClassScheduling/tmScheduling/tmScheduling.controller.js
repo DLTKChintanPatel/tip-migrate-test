@@ -1,4 +1,4 @@
-// LINT_TAG 7B2A432B5AA6235936EB7FE7ECE8563570743D24F6423780B52BC6281A6CA4FF
+// LINT_TAG A1AD3CDF8C06F6D51A6DAF03D850F538C31C7ED49BD49AF81062B1623E5FA44B
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -456,18 +456,21 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
+                "dataType":  'string',
                 "caption":   lang.PERSONNEL_ID
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'lastname',
+                "dataType":     'string',
                 "caption":      lang.LAST_NAME
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'firstname',
+                "dataType":     'string',
                 "caption":      lang.FIRST_NAME
             },
             {
@@ -480,22 +483,26 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'scheduled',
+                "dataType":  'string',
                 "caption":   lang.SCHEDULED
             },
             {
                 "alignment": 'center',
                 "dataField": 'confirmed',
+                "dataType":  'string',
                 "caption":   lang.CONFIRM
             },
             {
                 "alignment": 'center',
                 "dataField": 'attendance',
+                "dataType":  'string',
                 "caption":   lang.ATTENDANCE
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'reasonForAbsence',
+                "dataType":     'string',
                 "caption":      lang.REASON_FOR_ABSENCE
             },
             {
@@ -507,6 +514,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'testScore',
+                "dataType":  'string',
                 "caption":   lang.TEST_SCORE
             },
             {
@@ -518,12 +526,14 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'testResults',
+                "dataType":  'string',
                 "caption":   lang.TEST_RESULTS
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'supervisor',
+                "dataType":     'string',
                 "caption":      lang.SUPERVISOR
             },
             {
@@ -551,6 +561,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
+                "dataType":     'string',
                 "caption":      lang.BUSINESS_UNIT,
             }
         ];

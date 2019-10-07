@@ -1,4 +1,4 @@
-// LINT_TAG 9EA2C00E0FC3CF5642305EFA2D18E2C6E2FC3597FC102AA2E60BCE596F158199
+// LINT_TAG 69064C69C8ACFE868988C3C2CF923AC409B0A3CCF777F2BED9B6B74290B2C9DF
 'use strict';
 
 class dmReleasedDocumentService {
@@ -10,7 +10,6 @@ class dmReleasedDocumentService {
         return this.dataService.getDmType(params);
     }
 
-
     getDMFamilyViewerList(request) {
         return this.dataService.getDMFamilyViewerList(request).then(result => result.data);
     }
@@ -18,19 +17,22 @@ class dmReleasedDocumentService {
     getIndentureGridColumns(lang) {
         let columns = [
             {
-                dataField: "dmsn",
-                caption: lang.DM_NUMBER,
-                alignment: "center",
+                "dataField": "dmsn",
+                "dataType":  'number',
+                "caption":   lang.DM_NUMBER,
+                "alignment": "center",
             },
             {
-                dataField: "documentIdentifier",
-                caption: lang.IDENTIFIER,
-                alignment: "center",
+                "dataField": "documentIdentifier",
+                "dataType":  'string',
+                "caption":   lang.IDENTIFIER,
+                "alignment": "center",
             },
             {
-                dataField: "docRev",
-                caption: lang.DM_REVISION,
-                alignment: "center",
+                "dataField":    "docRev",
+                "dataType":     'string',
+                "caption":      lang.DM_REVISION,
+                "alignment":    "center",
                 "cellTemplate": function (container, options) {
                     if (options.data.docSuperseded == 'T') {
                         container.addClass('tip-yellow-background');
@@ -41,80 +43,87 @@ class dmReleasedDocumentService {
                 },
             },
             {
-                dataField: "filename",
-                caption: lang.DOCUMENT,
-                alignment: "center",
+                "dataField": "filename",
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT,
+                "alignment": "center",
             },
             {
-                alignment: "center",
-                dataField: 'dateReleased',
-                caption: lang.DOCUMENT_RELEASED
+                "alignment": "center",
+                "dataType":  'string',
+                "dataField": 'dateReleased',
+                "caption":   lang.DOCUMENT_RELEASED
             },
             {
-                dataField: "docSuperseded",
-                caption: lang.DOC_SUPERESED,
-                alignment: "center",
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
+                "dataField":          "docSuperseded",
+                "caption":            lang.DOC_SUPERESED,
+                "alignment":          "center",
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                dataField: "revSupersedesPreRev",
-                caption: lang.SUPERSEDES_PREVIOUS,
-                alignment: "center",
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
+                "dataField":          "revSupersedesPreRev",
+                "caption":            lang.SUPERSEDES_PREVIOUS,
+                "alignment":          "center",
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.revSupersedesPreRev == 'T' || data.revSupersedesPreRev == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                dataField: "factoryCode",
-                caption: lang.FACTORY_CODE,
-                alignment: "center",
+                "dataField": "factoryCode",
+                "dataType":  'string',
+                "caption":   lang.FACTORY_CODE,
+                "alignment": "center",
             },
             {
-                alignment: "center",
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
+                "alignment": "center",
+                "dataField": 'location',
+                "dataType":  'string',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                dataField: "dmReferenceDoc",
-                caption: lang.REFERENCE_DOCUMENT,
-                alignment: "center",
+                "dataField": "dmReferenceDoc",
+                "dataType":  'string',
+                "caption":   lang.REFERENCE_DOCUMENT,
+                "alignment": "center",
             },
             {
-                dataField: "documentRevision",
-                caption: lang.DOCUMENT_REVISION,
-                alignment: "center",
+                "dataField": "documentRevision",
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT_REVISION,
+                "alignment": "center",
             },
             {
-                alignment: "center",
-                dataField: 'dmrsn',
-                caption: lang.DMRSN
+                "alignment": "center",
+                "dataType":  'number',
+                "dataField": 'dmrsn',
+                "caption":   lang.DMRSN
             },
             {
-                alignment: "center",
-                dataField: 'ncsn',
-                caption: lang.NCSN
+                "alignment": "center",
+                "dataType":  'number',
+                "dataField": 'ncsn',
+                "caption":   lang.NCSN
             },
             {
-                dataField: "documentStoredAs",
-                caption: lang.DOCUMENT_RELEASED,
-                alignment: "center",
+                "dataField": "documentStoredAs",
+                "dataType":  'string',
+                "caption":   lang.DOCUMENT_RELEASED,
+                "alignment": "center",
             }
-        ]
+        ];
         return columns;
     }
-
-
 
     static factory(dataService) {
         return new dmReleasedDocumentService(dataService);
     }
 }
 
-dmReleasedDocumentService.factory.$inject = ['dataService'];
+dmReleasedDocumentService.factory.$inject = [ 'dataService' ];
 export default dmReleasedDocumentService;
