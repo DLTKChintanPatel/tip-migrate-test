@@ -1,4 +1,4 @@
-// LINT_TAG DB6B4C3E0B2BCCD85535F6ABEBA2247E5D74B131B2E16AB9849DB1E194D4B7CB
+// LINT_TAG 226A2A2D0AC6F9A4B11F0F2B1C59366BB1784B0D95D40CD39391ED36AD0ACDB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -191,6 +191,7 @@ public class AgentLogDAO {
         query.setParameter("processType", processType);
         query.setParameter("agentType", agentType);
         query.setParameter("lastLogId", lastLogId);
+        query.setMaxResults(100000);
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
