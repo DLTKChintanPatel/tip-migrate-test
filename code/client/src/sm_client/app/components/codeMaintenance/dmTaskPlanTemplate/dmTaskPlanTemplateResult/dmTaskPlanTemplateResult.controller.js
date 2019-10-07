@@ -1,4 +1,4 @@
-// LINT_TAG 70AC305F857C1C94AB638A9256C29C3B949860A9325AD124CE3FCAC7D4D07845
+// LINT_TAG F9E3A30E25AAECB56E045E253BB9084C70C3A30B4B5EEBD5E4BEEE9293DE99F4
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -286,6 +286,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
             } else {
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
@@ -301,6 +302,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else {
                 this.domain.currentSelectedRelation = row.data;
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
