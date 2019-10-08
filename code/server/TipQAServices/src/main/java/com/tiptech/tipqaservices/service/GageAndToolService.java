@@ -1,4 +1,4 @@
-// LINT_TAG E4FAB2168B2AFA433BE5878B8B50D7F99576375D510D386B192449254AA8598C
+// LINT_TAG 90FF5CBD95923052221F6E03900D85BCF83FE370FBDAF1D8348E04E81265281F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2533,6 +2533,7 @@ public class GageAndToolService {
                                 }
                             }
                             gtCalRecordFromReq.setNextCalDate(newNextCalDue);
+                            gtMaster.setLastCalDate(baseDate);
                             gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
                             if(!isNull(gtType.getEscNotifyCalib())){
                                 gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
@@ -2912,7 +2913,7 @@ public class GageAndToolService {
                 return response;
             }
             else{
-                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());
+                this.insertGtStdUsedToGtCalStdUsed(calRecord.getGtsn(), calRecord.getBusinessUnit(), calRecord.getToolNum());  
             }
         } else {
             if(!isNull(req.getToolCriteria())){
