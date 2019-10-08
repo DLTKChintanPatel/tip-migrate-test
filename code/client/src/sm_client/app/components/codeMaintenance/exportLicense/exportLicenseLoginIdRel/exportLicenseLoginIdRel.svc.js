@@ -1,4 +1,4 @@
-// LINT_TAG AF100AFDB787FEAEC6D2994936ED1CDFD1C81F7C873D72D316D3382F935A8259
+// LINT_TAG 4982211D85CDA6A4CBBAD10F9C979EBDF492C559CD65D99E7768BD6822F7C991
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -39,7 +39,7 @@ class exportLicenseLoginIdRelService {
                     return cellvalue;
                 },
                 "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? true : false);
+                    var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 "allowEditing": false
