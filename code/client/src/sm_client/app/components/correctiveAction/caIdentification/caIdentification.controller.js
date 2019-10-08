@@ -2536,7 +2536,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.workOrder = selectedRow.workOrder;
             this.caRecord.caPn = selectedRow.partNumber;
             this.caRecord.caProject = selectedRow.project;
-            this.caRecord.caQtyNc = selectedRow.orderQty;
+            // this.caRecord.caQtyNc = selectedRow.orderQty;
             this.lookupPartNumber();
             this.focusId = "workOrder";
             this.doFocus();
