@@ -2566,7 +2566,7 @@ public class ComplaintHandlingService {
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
-        if (!"CLS".equals(fetched.getChStatus()) && !previousResp.equals(fetched.getChWhoResp())) {
+        if (!"CLS".equals(fetched.getChStatus()) /*&& !previousResp.equals(fetched.getChWhoResp())*/) {
             this.createChEmail(fetched, previousStatus, subscriptionNotificationType);
         }
         return fetched;
@@ -2644,7 +2644,7 @@ public class ComplaintHandlingService {
             //chRecord.setNcWhoResp(acIdsBumObj.getSupervisor());
         }
         else{
-            response.setMessage("NC_NOT_CREATED_FOR_CH_LETTER");
+            response.setMessage(PropertyUtil.getString("NC_NOT_CREATED_FOR_CH_LETTER"));
         }
         return chRecord;
     }
