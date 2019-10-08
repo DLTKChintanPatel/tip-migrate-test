@@ -948,12 +948,12 @@ class AuditResultController extends AuditProcessController {
 
     saveConfiguration() {
         // this.updateSaveAmType().then(success =>{
-            // if (success) {
-            //     let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
-            //     let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
-                this.updateRecordsToElementsRelation();
-                let auditType = this.domain.getAmType();
-                this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
+        // if (success) {
+        //     let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
+        //     let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
+        this.updateRecordsToElementsRelation();
+        let auditType = this.domain.getAmType();
+        this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
         //     }
         // });
     }
@@ -1333,6 +1333,8 @@ class AuditResultController extends AuditProcessController {
         let totalWeighted = 0;
         let totalPassed = 0;
         let totalFailed = 0;
+        let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'N' || element.pfCodeStaus == "P").map(row => row.pfCode);
+        let statusFailfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'F').map(row => row.pfCode);
         for (let row of this.auditCriteriaGridData) {
             let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
             let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
@@ -1342,17 +1344,23 @@ class AuditResultController extends AuditProcessController {
             totalScore += score;
             totalPosWeighted += maxScore * weight;
             totalWeighted += score * weight;
-            if (row.amResult.pfCode == 'PASS') {
+            // if (row.amResult.pfCode == 'PASS') {
+            //     totalPassed++;
+            // } else if (row.amResult.pfCode == 'FAIL') {
+            //     totalFailed++;
+            // } else {
+            //     if (row.amResult.pfCode) {
+
+            //         if (statusNPfCode.length > 0) {
+            //             totalPassed++;
+            //         }
+            //     }
+            // }
+
+            if (statusNPfCode.includes(row.amResult.pfCode)) {
                 totalPassed++;
-            } else if (row.amResult.pfCode == 'FAIL') {
+            } else if (statusFailfCode.includes(row.amResult.pfCode)) {
                 totalFailed++;
-            } else {
-                if (row.amResult.pfCode) {
-                    let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element => element.pfCode == row.amResult.pfCode && element.pfCodeStaus == 'N');
-                    if (statusNPfCode.length > 0) {
-                        totalPassed++;
-                    }
-                }
             }
         }
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
