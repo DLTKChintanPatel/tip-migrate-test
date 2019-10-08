@@ -53,6 +53,8 @@
                     <div class="col-md-5 col-sm-10">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}">{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supervisor" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" capitalize="true" name="none" autocomplete="off">
+                        <span ng-hide="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)" ng-click="!vm.isScreenReadOnly() && vm.personalMasterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-hide="vm.domain.recordEdited || vm.domain.accessType != 'E'" ng-click="vm.showInfoDrilldownFrom(vm.record.supervisor, vm.vari[0].SUPERVISOR_INFORMATION, vm.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top:20px" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                     </div>
                 </div>
                 <div class="row">
@@ -150,4 +152,5 @@
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiplocationfindform"></tiplocationfindform>
 <tipjobcodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipjobcodefindform"></tipjobcodefindform>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsupplierfindform"></tipsupplierfindform>
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
 

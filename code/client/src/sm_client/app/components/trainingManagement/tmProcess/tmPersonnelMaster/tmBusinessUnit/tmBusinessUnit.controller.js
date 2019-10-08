@@ -6,6 +6,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openJobCodeFindForm } from '../../../../common/jobCodeFindForm/jobCodeFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
     constructor ( tmBusinessUnitService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -424,6 +426,31 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     instructorChanged() {
         this.domain.recordIsEdited();
         this.record.instructor == 'F' ? this.record.supplier = '' : true;
+    }
+
+    personalMasterFindForm() {
+        angular.element('#personnelIdQuery').modal('show');
+        openPersonnelIdFindForm(this);
+    }
+
+    personnelIdFindFormGridClickOK(row) {
+        if (row.personnelId) {
+            this.record.supervisor = row.personnelId;
+            this.domain.recordIsEdited();
+        }
+        angular.element('#personnelIdQuery').modal('hide');
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  "",
+                "drilldownValue2": fieldData,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 
