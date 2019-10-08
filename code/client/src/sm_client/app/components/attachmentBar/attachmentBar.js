@@ -529,9 +529,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             return;
         } else {
             attachmentUploadDTO.proprietary = "F";
-            thisScope.$apply( () => {
-                thisScope.canDoUpload = true;
-            } );
+            thisScope.canDoUpload = true;
+            setTimeout(()=>{
+                thisScope.$apply();
+            });
         }
     };
 
