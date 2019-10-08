@@ -1,4 +1,4 @@
-// LINT_TAG B74DCFE9E30BF187DC248D02A6864421FC95E02CDF279857EB23D48D59904E0F
+// LINT_TAG E0B14329ED32B49482604256A66A35375598D9F50C89D078E77A5E0F98A5E790
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2090,23 +2090,25 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData ( chLetter ) {
-        let dataToSave = this.createCustomElemenetDataDto();
-        if (this.chRecord.chsn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.chRecord.chsn,
-                "screenName":         this.name,
-                "chLetter":           chLetter
-            };
-            this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
+        if (chLetter) {
+            let dataToSave = this.createCustomElemenetDataDto();
+            if (this.chRecord.chsn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "chsn":               this.chRecord.chsn,
+                    "screenName":         this.name,
+                    "chLetter":           chLetter
+                };
+                this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                } );
+            }
         }
     }
 
