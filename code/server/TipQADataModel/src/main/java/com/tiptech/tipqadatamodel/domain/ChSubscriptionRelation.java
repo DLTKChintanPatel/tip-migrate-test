@@ -88,10 +88,6 @@ public class ChSubscriptionRelation  extends DomainBase {
     public void setSubscriptionIdent(String subscriptionIdent) {
         this.subscriptionIdent = subscriptionIdent;
     }
-
-
-
-
 }
 
 

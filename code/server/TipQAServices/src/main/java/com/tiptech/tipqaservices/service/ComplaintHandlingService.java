@@ -2566,7 +2566,7 @@ public class ComplaintHandlingService {
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
-        if (!"CLS".equals(fetched.getChStatus()) && !previousResp.equals(fetched.getChWhoResp())) {
+        if (!"CLS".equals(fetched.getChStatus()) /*&& !previousResp.equals(fetched.getChWhoResp())*/) {
             this.createChEmail(fetched, previousStatus, subscriptionNotificationType);
         }
         return fetched;
