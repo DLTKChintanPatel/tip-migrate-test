@@ -429,8 +429,11 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     }
 
     personalMasterFindForm() {
-        angular.element('#personnelIdQuery').modal('show');
-        openPersonnelIdFindForm(this);
+        this.findFormLoaded.tippersonnelidfindform = true;
+        this.timeout(() => {
+            angular.element('#personnelIdQuery').modal('show');
+            openPersonnelIdFindForm(this);
+        }, 0);
     }
 
     personnelIdFindFormGridClickOK(row) {
@@ -442,15 +445,18 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
-                "drilldownValue":  "",
-                "drilldownValue2": fieldData,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
-            };
-            showInfoDrilldown(this, caption, params);
-        }
+        this.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            if (!this.isNullOrEmpty(fieldData) && type != null) {
+                let params = {
+                    "drilldownValue":  "",
+                    "drilldownValue2": fieldData,
+                    "businessUnit":    this.userData.businessUnit,
+                    "drilldownType":   type
+                };
+                showInfoDrilldown(this, caption, params);
+            }
+        }, 0);
     }
 }
 
