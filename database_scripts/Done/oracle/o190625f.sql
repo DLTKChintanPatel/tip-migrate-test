@@ -9,4 +9,4 @@
  New Fields: Create SPC_WECO_SETUP_EXT table
 */
 
-alter table SPC_WECO_SETUP add WECO_9_SUCC_IN_ZONE_C varchar2(1 char) NOT NULL;
+alter table SPC_WECO_SETUP add WECO_9_SUCC_IN_ZONE_C varchar2(1 char) DEFAULT 'F' NOT NULL;
