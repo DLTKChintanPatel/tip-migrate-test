@@ -1,4 +1,4 @@
-// LINT_TAG 2F09671FB0D0C124B0C41D6B31FB09A45720F45FF8DEBF018D004DAB706D74F5
+// LINT_TAG 65A8E01255E6EFDE2CE2AEA96D1BD5385E7158E910745F727A0DD573DEDEA02A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1068,19 +1068,27 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowCheckIn() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
+        return (
+            !this.screenIsViewOnly &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T'
+                && !this.domain.screenViewOnly);
     }
 
     allowCheckOut() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
+        return (
+            !this.screenIsViewOnly &&
+            this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout &&
+            this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' &&
+            !this.domain.screenViewOnly);
     }
 
     allowUndoCheckout() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
-    }
-
-    allowViewFamily() {
-
+        return (
+            !this.screenIsViewOnly &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.pwAdmin && this.domain.pwAdmin.allowUndochkout == 'T' &&
+                !this.domain.screenViewOnly);
     }
 
     allowTaskPlanning() {
