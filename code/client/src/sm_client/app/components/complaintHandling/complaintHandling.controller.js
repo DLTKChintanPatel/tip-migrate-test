@@ -1,4 +1,4 @@
-// LINT_TAG 2A4489DF88A6C06B759037C698352FE14856DA03A0923674CFFAA9594668B700
+// LINT_TAG 83FD811FAE18F6C49FF927F15ABDC4B0EC8A639DBDA6A118C8C87BB4420FD5D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -615,9 +615,9 @@ class ComplaintHandlingController extends ComponentController {
         } else if ( this.checkCurrentPage('productcomplaint') ) {
             return 'NEW';
         } else if ( this.checkCurrentPage('evaluation') ) {
-            return 'WCA';
+            return 'WE';
         } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
-            return 'WD';
+            return 'WCA';
         } else if ( this.checkCurrentPage('approvals') ) {
             return 'WA';
         } else if ( this.checkCurrentPage('closure') ) {
@@ -2319,9 +2319,9 @@ class ComplaintHandlingController extends ComponentController {
             "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
         };
         this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
-        this.timeout(() => {
+        setTimeout(() => {
             openLinkedCaCreationPrompt( this, params);
-        }, 0);
+        });
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -2451,10 +2451,11 @@ class ComplaintHandlingController extends ComponentController {
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
             };
-            this.domain.findFormLoaded.tiplinkednccreationprompt = true;
-            this.timeout(() => {
+            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
+
+            setTimeout(() => {
                 openLinkedNcCreationPrompt( self, params);
-            }, 0);
+            }, 500);
         } );
     }
 

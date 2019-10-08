@@ -1,4 +1,4 @@
-// LINT_TAG B058725A8D5796BF2FEC2C444861AD8D7CA6D8AD8A1440954DF9391DEE48EF15
+// LINT_TAG 70151D2E8985B030F72B3BDD8895D63470324514E545288C627EF0928229E80D
 /**
  * Base controller class
  */
@@ -547,19 +547,19 @@ class ComponentController {
     }
 
     loadUILayout(params, disableCache) {
-        let key = JSON.stringify(params);
-        if (this.dataService.uiLayoutCache[key] && !disableCache) {
-            return new Promise((resolve, reject) => {
-                resolve(angular.copy(this.dataService.uiLayoutCache[key]));
-            });
-        } else {
-            return this.dataService.loadUILayout(params).then(result => {
-                if (!result.data.message) {
-                    this.dataService.uiLayoutCache[key] = angular.copy(result.data);
-                }
-                return result.data;
-            });
-        }
+        // let key = JSON.stringify(params);
+        // if (this.dataService.uiLayoutCache[key] && !disableCache) {
+        //     return new Promise((resolve, reject) => {
+        //         resolve(angular.copy(this.dataService.uiLayoutCache[key]));
+        //     });
+        // } else {
+        return this.dataService.loadUILayout(params).then(result => {
+            // if (!result.data.message) {
+            //     this.dataService.uiLayoutCache[key] = angular.copy(result.data);
+            // }
+            return result.data;
+        });
+        // }
     }
 
     saveUILayout(params) {

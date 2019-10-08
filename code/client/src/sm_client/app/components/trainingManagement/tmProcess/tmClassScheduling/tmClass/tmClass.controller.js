@@ -1,4 +1,4 @@
-// LINT_TAG 8863951400D03EBA98EDE84DFF1C8BB5375116AD68C6806447028D296F493457
+// LINT_TAG C37104AF595AD1CDFC51A6C735D3FAC3238CD7916918D81C9D64F176195D7082
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -41,8 +41,11 @@ class TmClassController extends TmClassSchedulingController {
             self.convertDate(self.record);
             self.loadAttachmentsAndMemoText();
         } );
-        $scope.$on( 'SAVE_DATA', function ( ) {
-            self.saveData(self.record);
+        $scope.$on( 'SAVE_DATA', async function ( ) {
+            self.useTemplate = true;
+            if (await self.validCourseId()) {
+                await self.askToUseTemplate(self);
+            }
         } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
@@ -221,9 +224,9 @@ class TmClassController extends TmClassSchedulingController {
     openLoginIdForm(contact) {
         this.findFormLoaded.tiploginidfindform = true;
         this.timeout(() => {
-            this.contactLoginFind = contact;
-            angular.element("#loginIdQuery").modal("show");
-            openLoginIdFindForm(this);
+        this.contactLoginFind = contact;
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this);
         }, 0);
     }
 
@@ -273,8 +276,8 @@ class TmClassController extends TmClassSchedulingController {
     openSkillLevelFindFormModal() {
         this.findFormLoaded.tipskilllevelfindform = true;
         this.timeout(() => {
-            angular.element("#skillLevelQuery").modal("show");
-            openSkillLevelFindForm(this, "TM", false);
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this, "TM", false);
         }, 0);
     }
 
@@ -288,8 +291,8 @@ class TmClassController extends TmClassSchedulingController {
     openCourseTemplateFindFormModal() {
         this.findFormLoaded.tipcoursetemplatefindform = true;
         this.timeout(() => {
-            angular.element("#courseTemplateQuery").modal("show");
-            openCourseTemplateFindForm(this, false);
+        angular.element("#courseTemplateQuery").modal("show");
+        openCourseTemplateFindForm(this, false);
         }, 0);
     }
 
@@ -300,11 +303,138 @@ class TmClassController extends TmClassSchedulingController {
         }
     }
 
+    async validCourseId() {
+        if (!this.record.tmTrainingClassPk || (this.record.tmTrainingClassPk && this.record.courseId != this.domain.currentSelectedRecord.courseId)) {
+            let params = {
+                "courseId":     this.record.courseId,
+                "businessUnit": this.userData.businessUnit
+            };
+            let courseTemplate = await this.dataService.getTmCourseTemplateList(params);
+            if (courseTemplate.data && courseTemplate.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessTmClass').modal('show');
+                return false;
+            } else {
+                let courseTemplateListGridData = courseTemplate.data.tmCourseTemplateList;
+                if (courseTemplateListGridData && courseTemplateListGridData.length == 1) {
+                    this.courseTemplateData = courseTemplateListGridData[0];
+                    return true;
+                } else {
+                    this.warningMessage = this.vari[0].ENTER_VALID_COURSE_ID;
+                    angular.element('#warningMessTmClass').modal('show');
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
+                    return false;
+                }
+            }
+        } else {
+            this.useTemplate = false;
+            return true;
+        }
+    }
+
+    async askToUseTemplate(self) {
+        //Skip the step if course id is not changed
+        if (self.useTemplate) {
+            let msg = self.vari[0].DO_YOU_LIKE_TO_USE_COURSE_TEMPLATE;
+            self.showWarningMessage(msg, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(async res => {
+                if (res == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                    self.record.trainingClassDesc = self.domain.currentSelectedRecord.trainingClassDesc;
+                    self.record.courseId = self.courseTemplateData.courseId;
+                    self.record.skillLevel = self.courseTemplateData.skillLevel;
+                    self.record.courseDurationType = self.courseTemplateData.courseDurationType;
+                    self.record.courseDuration = self.courseTemplateData.courseDuration;
+                    self.record.trainingMethod = self.courseTemplateData.trainingMethod;
+                    self.record.roomSetup = self.courseTemplateData.roomSetup;
+                    self.record.trainingLocation = self.courseTemplateData.trainingLocation;
+                    self.record.instructorId = self.courseTemplateData.instructorId;
+                    self.record.startTime = self.courseTemplateData.startTime;
+                    self.record.endTime = self.courseTemplateData.endTime;
+                    self.record.minAttendees = self.courseTemplateData.minAttendees;
+                    self.record.maxAttendees = self.courseTemplateData.maxAttendees;
+                    self.record.surveyReq = self.courseTemplateData.surveyReq;
+                    self.record.followupSurveyReq = self.courseTemplateData.followupSurveyReq;
+                    self.record.surveyFreq = self.courseTemplateData.surveyFreq;
+                    self.record.courseBudget = self.courseTemplateData.courseBudget;
+                    self.record.budgetApproved = self.courseTemplateData.budgetApproved;
+                    self.record.actualCost = self.courseTemplateData.actualCost;
+                    self.record.testingReq = self.courseTemplateData.testingReq;
+                    self.record.gradeReq = self.courseTemplateData.gradeReq;
+                    self.record.certificateReq = self.courseTemplateData.certificateReq;
+                    self.record.refresherCourseOnly = self.courseTemplateData.refresherCourseOnly;
+                    self.record.gradeParams = self.courseTemplateData.gradeParams;
+                    if ( self.courseTemplateData.attachmentGrp ) {
+                        let attachmentGroup = await self.copyAttachmentGroup(self.courseTemplateData.attachmentGrp);
+                        if (attachmentGroup) {
+                            self.record.attachmentGrp = attachmentGroup;
+                            self.classPurposeAttachSettings.attachmentGrp = attachmentGroup;
+                        }
+                    }
+                    if ( self.courseTemplateData.ctMtsn ) {
+                        let classPurpose = await self.getMemoText(self.courseTemplateData.ctMtsn, self.courseTemplateData.businessUnit);
+                        if (classPurpose) {
+                            self.record.classPurpose = classPurpose;
+                            $("#classPurpose").html(classPurpose);
+                            self.record.isClassPurposeRevised = 'T';
+                        }
+                    }
+                    self.saveData(self.record);
+                } else if (res == self.enums.MESSAGE_DIALOG_BOX.NO) {
+                    self.record.courseId = self.courseTemplateData.courseId;
+                    self.record.trainingClassDesc = self.domain.currentSelectedRecord.trainingClassDesc;
+                    self.saveData(self.record);
+                }
+            });
+        } else {
+            self.saveData(self.record);
+        }
+    }
+
+    async copyAttachmentGroup(attachmentGrp) {
+        let copyToAttachmentDTO = {
+            "moduleType":    this.classPurposeAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.classPurposeAttachSettings.businessUnit,
+            "attachmentGrp": 0
+        };
+        var copyAttachmentsDTO = {
+            "copyFromAttachmentDTO": {},
+            "copyToAttachmentDTO":   copyToAttachmentDTO
+        };
+        copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.classPurposeAttachSettings.moduleType;
+        copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+        copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.classPurposeAttachSettings.businessUnit;
+        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = attachmentGrp;
+
+        let result = await this.dataService.copyAttachments( copyAttachmentsDTO );
+        if (result) {
+            if (result.data) {
+                return result.data;
+            } else {
+                return 0;
+            }
+        }
+    }
+
+    async getMemoText(mtsn, businessUnit) {
+        let params = {};
+        params.moduleType = "TM";
+        params.rStatus = "A";
+        params.mtsn = mtsn;
+        params.businessUnit = businessUnit;
+        let self = this;
+        let data = await self.tmClassService.getMemoText( params );
+        if (data) {
+            return data.memoHtml;
+        }
+    }
+
     openPersonnelIdFindFormModal() {
         this.findFormLoaded.tippersonnelidfindform = true;
         this.timeout(() => {
-            angular.element("#personnelIdQuery").modal("show");
-            openPersonnelIdFindForm(this, false);
+        angular.element("#personnelIdQuery").modal("show");
+        openPersonnelIdFindForm(this, false);
         }, 0);
     }
 
