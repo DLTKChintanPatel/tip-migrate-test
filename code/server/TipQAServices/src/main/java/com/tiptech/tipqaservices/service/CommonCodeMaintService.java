@@ -1663,7 +1663,7 @@ public class CommonCodeMaintService {
         } else {
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
             if(request.isIsNew()) {
-                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk() + 1);
+                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk());
             }
             response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
         }
