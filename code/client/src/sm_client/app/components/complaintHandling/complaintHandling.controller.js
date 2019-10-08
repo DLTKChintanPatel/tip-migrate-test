@@ -1,4 +1,4 @@
-// LINT_TAG DDF20FB97F19312A670FE2E37F46EE4E1C3621D120A3138B4008196624D278E2
+// LINT_TAG D36337E102A5903819A5EEBB0966B81367FD4777A4B4AF54917914B8C6229753
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2453,7 +2453,7 @@ class ComplaintHandlingController extends ComponentController {
             };
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 
-            this.timeout(() => {
+            self.timeout(() => {
                 openLinkedNcCreationPrompt( self, params);
             }, 0);
         } );
