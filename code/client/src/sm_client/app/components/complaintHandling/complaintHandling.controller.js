@@ -1,4 +1,4 @@
-// LINT_TAG E0B14329ED32B49482604256A66A35375598D9F50C89D078E77A5E0F98A5E790
+// LINT_TAG 2A4489DF88A6C06B759037C698352FE14856DA03A0923674CFFAA9594668B700
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1109,7 +1109,7 @@ class ComplaintHandlingController extends ComponentController {
             }
         });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0] );
+        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0], self );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
