@@ -1,4 +1,4 @@
-// LINT_TAG C9BC6866B87346A3D74D3BE1A2BB06D09D602293BBFF830A6171F6F2D87FA317
+// LINT_TAG 45E544EB23615220D8B1E075DDDCBD87ABA0E148963578E3605899256E60D9BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1440,7 +1440,7 @@ public class ReceivingInspectionService {
             riMaster.setRStatus("A");
             riMaster.setPartNumber(rimastRequest.getPartNumber());
             riMaster.setBusinessUnit(rimastRequest.getBusinessUnit());
-            riMaster.setPartRevision(rimastRequest.getPartRevision());
+            riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : "N/A");
             riMaster.setPartFamily(rimastRequest.getPartFamily());
             riMaster.setManufacturer(rimastRequest.getManufacturer());
             riMaster.setSupplier(rimastRequest.getSupplier());
@@ -1747,12 +1747,16 @@ public class ReceivingInspectionService {
 
         String planCode = dto.getPlanCode();
         riResult.setPlanCode(planCode);
-        RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
-        boolean discontinueSampling = fromInitiation
-                && sl != null
-                && "T".equals(sl.getDiscontinue())
-                && ("Z14".equals(planCode)
-                || "1916".equals(planCode));
+        boolean discontinueSampling = false;
+        
+        if(!isNull(riMaster)) {
+            RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
+            discontinueSampling = fromInitiation
+                    && sl != null
+                    && "T".equals(sl.getDiscontinue())
+                    && ("Z14".equals(planCode)
+                    || "1916".equals(planCode));
+        }
         
         String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
         
