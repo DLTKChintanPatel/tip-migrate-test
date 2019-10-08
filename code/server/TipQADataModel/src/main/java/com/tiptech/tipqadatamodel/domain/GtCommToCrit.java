@@ -31,6 +31,7 @@ public class GtCommToCrit extends DomainBase {
     private String critCode;
     private Long critCodeOrder;
     private String businessUnit;
+    private String critCodeDesc;
 
     public GtCommToCrit() {
     }
@@ -89,6 +90,16 @@ public class GtCommToCrit extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public String getCritCodeDesc() {
+        return critCodeDesc;
+    }
+
+    public void setCritCodeDesc(String critCodeDesc) {
+        this.critCodeDesc = critCodeDesc;
+    }
+    
+    
 
      public  List<GtCommToCrit> readGtCommToCritFromCSV(String fileName) {
         
