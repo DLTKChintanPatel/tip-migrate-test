@@ -221,8 +221,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.multiSelectFindForm = false;
         this.findFormLoaded.tipjobcodefindform = true;
         this.timeout(() => {
-        angular.element("#jobCodeQuery").modal('show');
-        openJobCodeFindForm(this);
+            angular.element("#jobCodeQuery").modal('show');
+            openJobCodeFindForm(this);
         }, 0);
     }
 
@@ -390,10 +390,10 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     openLocationCodeFindForm() {
         this.findFormLoaded.tiplocationfindform = true;
         this.timeout(() => {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "TM";
-        openLocationFindForm(this, findFormParams, false);
+            angular.element('#locationQuery').modal('show');
+            let findFormParams = {};
+            findFormParams.moduleType = "TM";
+            openLocationFindForm(this, findFormParams, false);
         }, 0);
     }
 
@@ -406,8 +406,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     openSupplierFindForm() {
         this.findFormLoaded.tipsupplierfindform = true;
         this.timeout(() => {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
         }, 0);
     }
 
