@@ -1,4 +1,4 @@
-// LINT_TAG 2A4489DF88A6C06B759037C698352FE14856DA03A0923674CFFAA9594668B700
+// LINT_TAG DDF20FB97F19312A670FE2E37F46EE4E1C3621D120A3138B4008196624D278E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -615,9 +615,9 @@ class ComplaintHandlingController extends ComponentController {
         } else if ( this.checkCurrentPage('productcomplaint') ) {
             return 'NEW';
         } else if ( this.checkCurrentPage('evaluation') ) {
-            return 'WCA';
+            return 'WE';
         } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
-            return 'WD';
+            return 'WCA';
         } else if ( this.checkCurrentPage('approvals') ) {
             return 'WA';
         } else if ( this.checkCurrentPage('closure') ) {
@@ -2451,7 +2451,8 @@ class ComplaintHandlingController extends ComponentController {
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
             };
-            this.domain.findFormLoaded.tiplinkednccreationprompt = true;
+            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
+
             this.timeout(() => {
                 openLinkedNcCreationPrompt( self, params);
             }, 0);
