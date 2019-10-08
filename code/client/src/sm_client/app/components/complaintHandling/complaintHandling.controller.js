@@ -1,4 +1,4 @@
-// LINT_TAG D36337E102A5903819A5EEBB0966B81367FD4777A4B4AF54917914B8C6229753
+// LINT_TAG 83FD811FAE18F6C49FF927F15ABDC4B0EC8A639DBDA6A118C8C87BB4420FD5D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2319,9 +2319,9 @@ class ComplaintHandlingController extends ComponentController {
             "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
         };
         this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
-        this.timeout(() => {
+        setTimeout(() => {
             openLinkedCaCreationPrompt( this, params);
-        }, 0);
+        });
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -2453,9 +2453,9 @@ class ComplaintHandlingController extends ComponentController {
             };
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 
-            self.timeout(() => {
+            setTimeout(() => {
                 openLinkedNcCreationPrompt( self, params);
-            }, 0);
+            }, 500);
         } );
     }
 
