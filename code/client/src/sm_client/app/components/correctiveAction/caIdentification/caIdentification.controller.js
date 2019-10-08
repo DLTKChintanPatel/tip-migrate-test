@@ -1941,6 +1941,9 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
+                    setTimeout(() => {
+                        this.cascope.$apply();
+                    });
                 } else {
                     this.defaultUiFields();
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
