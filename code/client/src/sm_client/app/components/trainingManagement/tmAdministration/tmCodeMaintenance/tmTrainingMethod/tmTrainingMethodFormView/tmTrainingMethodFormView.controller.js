@@ -1,14 +1,15 @@
-// LINT_TAG A533CCF35CA40696F911453C477290DC2EB9C681C57D84ECE638852F4E4FF565
+// LINT_TAG 553232FC439AB279DC396696E2BFDFEA3244986D355FC4E6538907F9F31F9706
 'use strict';
 import $log from 'hlog';
-import TmTrainingMethodController from '../tmTrainingMethod.controller'
+import TmTrainingMethodController from '../tmTrainingMethod.controller';
 
 class TmTrainingMethodFormViewController extends TmTrainingMethodController {
     constructor(tmTrainingMethodFormViewService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingmethodservice) {
-        super(tmTrainingMethodFormViewService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope)
+        super(tmTrainingMethodFormViewService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmTrainingMethodFormViewService = tmTrainingMethodFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -16,11 +17,11 @@ class TmTrainingMethodFormViewController extends TmTrainingMethodController {
         this.domain = tmtrainingmethoddomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
         }
 
@@ -30,10 +31,10 @@ class TmTrainingMethodFormViewController extends TmTrainingMethodController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.trainingMethod && self.record.trainingMethod != ""){
+            if (self.record.trainingMethod && self.record.trainingMethod != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_VALID_TRAINING_METHOD);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_VALID_TRAINING_METHOD);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -43,23 +44,23 @@ class TmTrainingMethodFormViewController extends TmTrainingMethodController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default TmTrainingMethodFormViewController;

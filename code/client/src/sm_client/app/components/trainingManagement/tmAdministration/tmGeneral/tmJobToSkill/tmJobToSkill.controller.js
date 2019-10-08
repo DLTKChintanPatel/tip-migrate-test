@@ -1,4 +1,4 @@
-// LINT_TAG AC0330C32360832ED363CFE0DA751761FB34C2C0CA4B722B97451CA74ACE3BC3
+// LINT_TAG D22C156D20EDCD7537632337941F410DE8E3D35481500F585CFB820B96339155
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -8,6 +8,7 @@ class TmJobToSkillController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = tmJobToSkillDomain;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -40,7 +41,6 @@ class TmJobToSkillController extends ComponentController {
         if (this.userData.menuAccessMap["TMfrmTMJobToSkills598"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -135,7 +135,6 @@ class TmJobToSkillController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default TmJobToSkillController;

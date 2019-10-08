@@ -2536,7 +2536,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.workOrder = selectedRow.workOrder;
             this.caRecord.caPn = selectedRow.partNumber;
             this.caRecord.caProject = selectedRow.project;
-            this.caRecord.caQtyNc = selectedRow.orderQty;
+            // this.caRecord.caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
             this.lookupPartNumber();
             this.focusId = "workOrder";
             this.doFocus();
@@ -3528,7 +3528,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     if ( parentLines[j].nclineMtsn && parentLines[j].nclineMtsn > 0) {
                         calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
                         calineD.discrepSourceBU = parentLines[j].businessUnit;
-                        calineD.discrepSourceModule = this.parentModule;
+                        calineD.discrepSourceModule = this.stateParams.fromModule;
                     }
                     caLineDList.push(calineD);
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG A651F1CFDC0F1A7F3A95D0DC74A841195079D913A56CB6827F81A3E29944568D
+// LINT_TAG A171F1D5BA9BAC7AEFFB6505668A93742136B1437E878BAA9337970DD8ADCD5F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -384,11 +384,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
+                "dataType":  'string',
                 "caption":   lang.CUSTOMER,
             },
             {
                 "alignment":    'center',
                 "dataField":    'customerName',
+                "dataType":     'string',
                 "caption":      lang.CUSTOMER_NAME,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -396,6 +398,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'siteId',
+                "dataType":     'string',
                 "caption":      lang.SITE_ID,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -403,6 +406,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'institution',
+                "dataType":     'string',
                 "caption":      lang.INSTITUTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -410,6 +414,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'state',
+                "dataType":     'string',
                 "caption":      lang.STATE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -417,6 +422,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address1',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_1,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -424,6 +430,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address2',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_2,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -431,6 +438,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address3',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_3,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -438,6 +446,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address4',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_4,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -456,6 +465,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

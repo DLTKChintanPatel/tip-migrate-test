@@ -1,4 +1,4 @@
-// LINT_TAG 820A70A11543E596153CDC829107A426CB0DC769D104FC44D2A340E4E72F6A29
+// LINT_TAG 96D4331815F86F67B7B77189450429A26B27832FE3BD29D0814C32338159C0D2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -16,6 +16,7 @@ import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/al
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class ChProductComplaintController extends ComplaintHandlingController {
     constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
@@ -1446,7 +1447,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
+        this.saveCustomElementsData(this.chProductComplaint.product ? this.chProductComplaint.product.chLetter : null);
         this.validateChProductComplaintData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -3216,7 +3217,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openManufacturingSiteFindForm() {
-        //TODO - Need to create manufacturer site find form
+        if (!this.domain.isScreenReadOnly) {
+            this.domain.findFormLoaded.tipmanufacturesitefindform = true;
+            this.timeout(() => {
+                angular.element('#manufacturerQuery').modal('show');
+                openManufacturerFindForm(this);
+            }, 0);
+        }
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if (rows.length > 0) {
+            this.chProductComplaint.product.manufactureSite = rows[0].manufacturer;
+            this.dataModified();
+        }
     }
 
     openLocationFindForm() {

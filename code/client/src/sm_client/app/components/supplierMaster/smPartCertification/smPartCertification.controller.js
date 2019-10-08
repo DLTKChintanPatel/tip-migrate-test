@@ -415,8 +415,11 @@ class SmListController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { "data": self.vari[0][data.message] });
-                }else {
+                    //this.$state.go('error', { "data": self.vari[0][data.message] });
+                    this.warningMessage = self.vari[0][data.message];
+                    angular.element('#warningMess').modal('show');
+                
+                } else {
                     this.smPartCertificationGridData = data.pnCertifications;
                     // this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView);
                 }

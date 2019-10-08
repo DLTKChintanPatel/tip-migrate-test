@@ -1,9 +1,10 @@
-// LINT_TAG 3C2BF1C056515EE5DFC101275A2BB85B3559990538CA5B0A9A2C1E41AB950FE2
+// LINT_TAG A1AD3CDF8C06F6D51A6DAF03D850F538C31C7ED49BD49AF81062B1623E5FA44B
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
 import GridController from './../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
+import { openBinLocationFindForm } from '../../../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
 
 class TmSchedulingController extends TmClassSchedulingController {
@@ -27,6 +28,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.clickOkAction = null;
         this.$scope = $scope;
         this.selectedRelationOriginalData = {};
+        this.findFormLoaded = {};
         console.log(`$compile ${JSON.stringify($compile)}`);
 
         this.loadData();
@@ -288,8 +290,11 @@ class TmSchedulingController extends TmClassSchedulingController {
         let binKey = grid.getKeyByRowIndex(rowIndex);
         if (!this.domain.recordEdited || binKey == this.selectedRelationKey) {
             this.binKey = binKey;
-            angular.element("#binLocationQuery").modal("show");
-            openBinLocationFindForm(this);
+            this.findFormLoaded.tipbinlocationfindform = true;
+            this.timeout(() => {
+                angular.element("#binLocationQuery").modal("show");
+                openBinLocationFindForm(this);
+            }, 0);
         }
     }
 
@@ -451,18 +456,21 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
+                "dataType":  'string',
                 "caption":   lang.PERSONNEL_ID
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'lastname',
+                "dataType":     'string',
                 "caption":      lang.LAST_NAME
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'firstname',
+                "dataType":     'string',
                 "caption":      lang.FIRST_NAME
             },
             {
@@ -475,22 +483,26 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'scheduled',
+                "dataType":  'string',
                 "caption":   lang.SCHEDULED
             },
             {
                 "alignment": 'center',
                 "dataField": 'confirmed',
+                "dataType":  'string',
                 "caption":   lang.CONFIRM
             },
             {
                 "alignment": 'center',
                 "dataField": 'attendance',
+                "dataType":  'string',
                 "caption":   lang.ATTENDANCE
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'reasonForAbsence',
+                "dataType":     'string',
                 "caption":      lang.REASON_FOR_ABSENCE
             },
             {
@@ -502,6 +514,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'testScore',
+                "dataType":  'string',
                 "caption":   lang.TEST_SCORE
             },
             {
@@ -513,12 +526,14 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'testResults',
+                "dataType":  'string',
                 "caption":   lang.TEST_RESULTS
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'supervisor',
+                "dataType":     'string',
                 "caption":      lang.SUPERVISOR
             },
             {
@@ -546,6 +561,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
+                "dataType":     'string',
                 "caption":      lang.BUSINESS_UNIT,
             }
         ];
@@ -564,8 +580,11 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     openExpiredSkillSearchFormModal() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.skillLevel) {
-            angular.element("#expiredSkillSearchQuery").modal("show");
-            openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, false);
+            this.findFormLoaded.tipexpiredskillsearchform = true;
+            this.timeout(() => {
+                angular.element("#expiredSkillSearchQuery").modal("show");
+                openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, false);
+            }, 0);
         } else {
             this.warningMessage = this.vari[0].SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB;
             angular.element("#tmClassSchedulingWarningModal").modal("show");
