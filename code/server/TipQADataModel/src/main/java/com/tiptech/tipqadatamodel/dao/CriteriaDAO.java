@@ -865,7 +865,7 @@ public class CriteriaDAO extends BaseDAO{
             record.setWhoModified((String)element[7]);
             record.setDateModified(element[8] != null ? (Date)element[8] : null);
 //            record.setrStatus((String)element[8]);
-//            record.setCritDesc((String)element[9]);
+            record.setCritDesc((String)element[9]);
             response.add(record);
         }
         return response;

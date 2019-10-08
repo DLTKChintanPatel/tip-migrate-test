@@ -1,4 +1,4 @@
-// LINT_TAG A5286CE9EAE5E3DBB4A71A5DD464466925A713B701F4355388D93AF3CDDE144E
+// LINT_TAG 715F17517452DD0F523760996A5C07653AF9FA4DEE755DEA38104FE28D1F75EF
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -26,6 +27,8 @@ import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -83,6 +86,9 @@ public class InfoDrilldownService {
     
     @Autowired
     private SpcDAO spcDAO;
+    
+    @Autowired
+    private TmPersonnelDAO tmPersonnelDAO;
     
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
@@ -229,18 +235,49 @@ public class InfoDrilldownService {
     
     private Map<String, String> getSupervisorInfo(InfoDrilldownRequestDTO request) {
         Map<String,String> response = new LinkedHashMap();
-        FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
+        //login id
+        if(!isNullorEmpty(request.getDrilldownValue())) {
+            FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
 
-        req.setBusinessUnit(request.getBusinessUnit());
-        req.setLoginId(request.getDrilldownValue());
-        response.put("WORK_SUPERVISOR", request.getDrilldownValue());
-        
-        Map<String, String> info = getLoginAndResponse(req);
-        Set<String> keys = info.keySet();
-        keys.forEach((k) -> {
-            response.put(k, info.get(k));
-        });        
+            req.setBusinessUnit(request.getBusinessUnit());
+            req.setLoginId(request.getDrilldownValue());
+            response.put("WORK_SUPERVISOR", request.getDrilldownValue());
+
+            Map<String, String> info = getLoginAndResponse(req);
+            Set<String> keys = info.keySet();
+            keys.forEach((k) -> {
+                response.put(k, info.get(k));
+            });      
+        } else if(!isNullorEmpty(request.getDrilldownValue2())) {
+           //personal id 
+           response.put("PERSONNEL_ID", request.getDrilldownValue2());
+           Map<String, String> info = getPersonalAndResponse(request.getDrilldownValue2(),request.getBusinessUnit());
+            Set<String> keys = info.keySet();
+            keys.forEach((k) -> {
+                response.put(k, info.get(k));
+            }); 
+        }
                 
+        return response;
+    }
+    
+    private Map<String, String> getPersonalAndResponse(String personalId, String businessUnit) {
+        Map<String,String> response = new LinkedHashMap();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        PersonnelIdFindFormResponseListDTO tempList = tmPersonnelDAO.getTmPersonnelRecordList(buList, "A", null, personalId, null, null, null, null, null, null, null, null);
+        if(tempList.getPersonnelIdList().size() == 0){
+            response.put("RECORD_NOT_FOUND", "");
+        } else {
+        PersonnelIdResponseDTO temp = tempList.getPersonnelIdList().get(0);
+            if (temp == null) {
+                response.put("RECORD_NOT_FOUND", "");
+            } else {
+                response.put("LOGIN_ID", temp.getLoginId());
+                response.put("NAME", temp.getFirstname() + " " + temp.getLastname());
+                response.put("PHONE_NUMBER", temp.getPhone());
+                response.put("DEPARTMENT", temp.getDeptNum());
+            }
+        }
         return response;
     }
     
