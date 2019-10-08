@@ -1,4 +1,4 @@
-// LINT_TAG C316C855418166CF2C009B29A8BBCE35F52E00ED509B8F42DFBF03D2AA20E144
+// LINT_TAG 97D62AE0AC42AA4243E861B03AC9D0CFC95EB7A9B57F25110CD21374F43695E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -78,6 +79,14 @@ public class GVendorReportSetupDAO extends BaseDAO {
         cr.add(Restrictions.eq("supplier", supplier));
         cr.add(Restrictions.eq("siteCode", siteCode));
         return (GVendorReportSetup) cr.uniqueResult();
+    }
+    
+    public void processReportSetup(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
+        GVendorReportSetup reportSetup = getReportSetupRecord(businessUnit, vendorNum, defaultSiteCode, "A", true);
+        if (!isNull(reportSetup) && !isNull(getReportSetupRecord(businessUnit, vendorNum, siteCode, "A", true))) {
+            reportSetup.setSiteCode(siteCode);
+            session.save(reportSetup);
+        }
     }
     
 }

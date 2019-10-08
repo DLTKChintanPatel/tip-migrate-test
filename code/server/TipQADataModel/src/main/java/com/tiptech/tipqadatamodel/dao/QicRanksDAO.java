@@ -1,4 +1,4 @@
-// LINT_TAG DFA29DA89F0ACC07BB31E04F51256642B3AF17EB740BC64318746D754C3E75ED
+// LINT_TAG 4F484915512873A2A99CD0662910E5491E736B944F743199747F681CACA671AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,11 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -170,4 +172,28 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("siteCode", siteCode);
         query.executeUpdate();
     }
+    
+    private SrPartNumberStatus getRecordByQicCode(String businessUnit, String srCategory, String qicCode, String supplierNumber, String siteCode) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(SrPartNumberStatus.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("srCategory", srCategory));
+       cr.add(Restrictions.eq("qicCode", qicCode));
+       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       SrPartNumberStatus response = (SrPartNumberStatus) cr.uniqueResult();
+       return response;
+    }
+    
+    public void processQicRanks(Session session, String srCategory, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrQicRanks> qicRanks = getSrQICRankList(srCategory, businessUnit, defaultSiteCode, supplierNumber);
+        for (SrQicRanks qicRank : qicRanks) {
+            String qicCode = qicRank.getQicCode();
+            if (!isNull(getRecordByQicCode(businessUnit, srCategory, qicCode, supplierNumber, siteCode))) {
+                qicRank.setSiteCode(siteCode);
+                session.save(qicRank);
+            }
+        }
+    }
+    
 }

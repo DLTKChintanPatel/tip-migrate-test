@@ -2822,9 +2822,9 @@ public class CorrectiveActionService extends BaseDAO {
         CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
         copyProperties(request, caHumanFactorCategory);
         boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
-
+        
         response.setSuccess(isSuccess);
-
+        response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
         return response;
     }
 

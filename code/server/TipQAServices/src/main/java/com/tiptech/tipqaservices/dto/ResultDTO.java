@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class ResultDTO extends BaseDTO {
 
     private boolean success;
+    private Long pkValue;
 
     public ResultDTO() {
     }
@@ -27,4 +28,12 @@ public class ResultDTO extends BaseDTO {
         this.success = success;
     }
 
+    public Long getPkValue() {
+        return pkValue;
+    }
+
+    public void setPkValue(Long pkValue) {
+        this.pkValue = pkValue;
+    }
+    
 }
