@@ -1,4 +1,4 @@
-// LINT_TAG FA062E7BA4C7DAF758483C1982828A25C85C305417A69B5457C81D9604CEE956
+// LINT_TAG AF100AFDB787FEAEC6D2994936ED1CDFD1C81F7C873D72D316D3382F935A8259
 'use strict';
 
 class exportLicenseLoginIdRelService {
@@ -10,16 +10,10 @@ class exportLicenseLoginIdRelService {
         let self = this;
         let columns = [
             {
-                "alignment":       'center',
-                "dataField":       'loginid',
-                "caption":         lang.LOGIN_ID,
-                "allowEditing":    false,
-                "validationRules": [
-                    {
-                        "type":    "required",
-                        "message": lang.LOGINID_REQUIRED
-                    }
-                ]
+                "alignment":    'center',
+                "dataField":    'loginid',
+                "caption":      lang.LOGIN_ID,
+                "allowEditing": false
             },
             {
                 "alignment":    'center',
