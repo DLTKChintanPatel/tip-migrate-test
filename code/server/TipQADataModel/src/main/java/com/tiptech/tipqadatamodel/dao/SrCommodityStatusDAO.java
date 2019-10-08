@@ -1,4 +1,4 @@
-// LINT_TAG 31C481947789BBA2D9ECFBE36D2160B67D1C5E1521DD0A40CEA1A2AB9BDEC377
+// LINT_TAG 98A3687450ADD87D45059C463E1240329AECCBD4C9A89701744048A7C45A736
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 /**
  * @author jmc
@@ -215,6 +216,38 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return response;
     }
 
+    private List<SrCommodityStatus> getCommodityStatuses(String supplierNumber, String siteCode, String businessUnit) { 
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrCommodityStatus.class);
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        List response = cr.list();
+        return response;
+    }
+    
+    private SrCommodityStatus getRecordByCommodityStatus(String businessUnit, String commRefNum, String supplierNumber, String siteCode) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(SrCommodityStatus.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("commRefNum", commRefNum));
+       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       SrCommodityStatus response = (SrCommodityStatus) cr.uniqueResult();
+       return response;
+    }
+    
+    public void processCommodityStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrCommodityStatus> commodityStatuses = getCommodityStatuses(supplierNumber, defaultSiteCode, businessUnit);
+        for (SrCommodityStatus commodityStatus : commodityStatuses) {
+            String commRefNum = commodityStatus.getCommRefNum();
+            if (!isNull(getRecordByCommodityStatus(businessUnit, commRefNum, supplierNumber, siteCode))) {
+                commodityStatus.setSiteCode(siteCode);
+                session.save(commodityStatus);
+            }
+        }
+    }
+    
     private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);

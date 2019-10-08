@@ -1,3 +1,4 @@
+// LINT_TAG 102723CC6A74991405FAE2F8D342ED10FE401F1AA5BE741699CBA794446FC9C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -42,6 +44,9 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private SrPnCertDAO srPnCertDAO;
+
     public List<SrPnCert> getPartCertifications(String supplierNumber, String siteCode, String businessUnit, boolean manageSupplierBySiteCode) { 
         Session session = sessionFactory.getCurrentSession();
         
@@ -173,6 +178,34 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public void processPnCerts(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrPnCert> pnCerts = getPartCertifications(vendorNum, defaultSiteCode, businessUnit, true);
+        for (SrPnCert pnCert : pnCerts) {
+            String partNumber = pnCert.getPartNumber();
+            if (!isNull(srPnCertDAO.getRecordByPN(businessUnit, partNumber, vendorNum, siteCode))) {
+                pnCert.setSiteCode(siteCode);
+                session.save(pnCert);
+            }
+        }
+    }
+    
+    /**
+     *DELETE FROM SR_PN_CERT WHERE
+     *  BUSINESS_UNIT = 'DEM'
+     *   AND SITE_CODE = DEFAULT_SITE_CODE
+     *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
+     */ 
+    public void deletePnCerts(Session session, String defaultSiteCode, String businessUnit) {
+        String sql = "delete from SR_PN_CERT "
+                + " where BUSINESS_UNIT = :businessUnit "
+                + " and SITE_CODE = :defaultSiteCode "
+                + " and SUPPLIER_NUMBER in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("defaultSiteCode", defaultSiteCode);
+        query.executeUpdate();
     }
     
     public GHostVendorPncert getGHostVendorPnCert(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization){

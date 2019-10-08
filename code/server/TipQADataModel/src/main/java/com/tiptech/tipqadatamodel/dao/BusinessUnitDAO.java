@@ -1,4 +1,4 @@
-// LINT_TAG A5851B19D96BE70510F8F1F7A9994D9018E5431C8B0A1E07B0729848FE827252
+// LINT_TAG 3E17CDCD395AAE670CA9C948B0D76A017B0BDC258ECA8803ECCDA584685EBFBB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -55,7 +55,10 @@ public class BusinessUnitDAO extends BaseDAO {
     
     @Autowired
     private UtilDAO utilDAO;
-
+    
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
+    
     @Transactional
     public AcIdsBum getAcIdsBum(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -548,5 +551,9 @@ public class BusinessUnitDAO extends BaseDAO {
         List<GtType> response = cr.list();
         return response;
     }
-}
+    
+    public boolean migrateSupplierSiteData(String businessUnit) {
+        return supplierMasterDAO.migrateSupplierSiteData(businessUnit);
+    }
 
+}

@@ -1,4 +1,4 @@
-// LINT_TAG CA74DD9A5BA8BADB29499D766BCB04126796D3943C22C2FA8B54C83CF12DADC8
+// LINT_TAG 22BE2927E02C01CF9820F19E1C37197419E43845E6B397256DC5F2101FAB541A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1229,7 +1229,7 @@ public class SupplierMasterService {
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
         logger.debug( "getSupplierStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
-            response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
             response.setMessage( "MANAGE_BY_SITE_ERR" );
             return response;
         }
