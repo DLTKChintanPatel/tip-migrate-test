@@ -1,4 +1,4 @@
-// LINT_TAG A9A79CF5D503268E741E45A8FCF3BFE2A712ED1A418A3F60A6703EA1166AB9A3
+// LINT_TAG E5CB883F7FC8EC57F4A6B5C42B1C28350BA62F71AA01DACFA33C6A3E6856279F
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -258,9 +258,10 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     e.data.loginid = "";
                     e.cancel = true;
                 }
-            } else {
-                e.cancel = true;
-            }
+            } 
+            // else {
+            //     e.cancel = true;
+            // }
         };
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -299,6 +300,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
     addRow() {
         let dataGrid = getGridInstance(this.loginIdRelationListGridContainer);
         dataGrid.addRow();
+        dataGrid.saveEditData();
         this.dataChangedInGrid();
     }
 
@@ -352,13 +354,11 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         if (selectedRowData && !this.selectMultiple) {
             if (selectedRowData && selectedRowData[0].loginId) {
                 if (!this.checkIfSameRecordExist(selectedRowData[0].loginId)) {
-                    let idx = this.gridDataKey.dataRowIndex;
-                    let datagrid = getGridInstance(this.loginIdRelationListGridContainer);
-                    datagrid.cellValue(idx, 'loginid', selectedRowData[0].loginId);
-                    datagrid.cellValue(idx, 'firstname', selectedRowData[0].firstName);
-                    datagrid.cellValue(idx, 'lastname', selectedRowData[0].lastName);
+                    this.gridDataKey.loginid = selectedRowData[0].loginId;
+                    this.gridDataKey.firstname = selectedRowData[0].firstName;
+                    this.gridDataKey.lastname = selectedRowData[0].lastName;
                     this.dataChangedInGrid();
-                    this.updateDomainRelationRecords();
+                    // this.updateDomainRelationRecords();
                     this.selectMultiple = false;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST;
