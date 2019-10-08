@@ -258,10 +258,9 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     e.data.loginid = "";
                     e.cancel = true;
                 }
-            } 
-            // else {
-            //     e.cancel = true;
-            // }
+            } else {
+                e.cancel = true;
+            }
         };
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
