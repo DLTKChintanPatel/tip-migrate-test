@@ -4324,7 +4324,7 @@ THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_
 ASSOCIATED_CUSTOMER_CAN_BE_ADDED_AFTER_A_DOCUMENT_HAS_BEEN_RELEASED=Note\: Associated Customer can be added after a document has been released
 LOGIN_ID_NOT_CONFIGURED=The following Login ID(s) do not have a corresponding email address and/or are not setup to receive document assignment emails from the (%1%) Module\:
 PRIORITY_NONE=N - None
-ALLOW_UNDO_OF_CHECK_IN_OUT=Allow Undo of Check In / Out
+ALLOW_UNDO_OF_CHECK_OUT=Allow Undo of Check Out
 CA_LINE_GROUP=- CA Line Item -
 CLASS = Class
 PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP=Prevent Processing If Prior Criteria Code(s) Incomplete
