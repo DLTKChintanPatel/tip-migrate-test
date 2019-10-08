@@ -1,4 +1,4 @@
-// LINT_TAG 9387D5149884808012D664F74B19D5ED54C43DB722AC9A372ED4499A8912579A
+// LINT_TAG C668EFE170AD444A8142BB043D288DA9E047414A9DF22178AA355A28766C5E79
 'use strict';
 import $log from 'hlog';
 
@@ -23,11 +23,11 @@ class chProductComplaintService {
         return this.dataService.getChLetterList(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignToCh(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
@@ -43,23 +43,23 @@ class chProductComplaintService {
     //     return this.dataService.loadProductSubGroupBasedOnChTypeForCh(request).then(result => result.data);
     // }
 
-    reassignCh(request){
+    reassignCh(request) {
         return this.dataService.reassignCh(request).then(result => result.data);
     }
 
-    getChSerialMaster(request){
+    getChSerialMaster(request) {
         return this.dataService.getChSerialMaster(request).then(result => result.data);
     }
 
-    getAllocatedBasedOnLetterForProduct(request){
+    getAllocatedBasedOnLetterForProduct(request) {
         return this.dataService.getAllocatedBasedOnLetterForProduct(request).then(result => result.data);
     }
 
-    saveChSerialProductPerLetterPerTracebility(request){
+    saveChSerialProductPerLetterPerTracebility(request) {
         return this.dataService.saveChSerialProductPerLetterPerTracebility(request).then(result => result.data);
     }
 
-    deleteChSerialProduct(request){
+    deleteChSerialProduct(request) {
         return this.dataService.deleteChSerialProduct(request).then(result => result.data);
     }
 
@@ -67,20 +67,19 @@ class chProductComplaintService {
         return this.dataService.saveChProductComplaint(request).then(result => result.data);
     }
 
-    getDefectCodesBasedOnProcCodeForCh(request){
-         return this.dataService.getDefectCodesBasedOnProcCodeForCh(request).then(result => result.data);
+    getDefectCodesBasedOnProcCodeForCh(request) {
+        return this.dataService.getDefectCodesBasedOnProcCodeForCh(request).then(result => result.data);
     }
 
-
-    validatePartNum(request){
+    validatePartNum(request) {
         return this.dataService.validatePartNum(request).then(result => result.data);
     }
 
-    validateSerialAllotment(request){
+    validateSerialAllotment(request) {
         return this.dataService.validateSerialAllotment(request).then(result => result.data);
     }
 
-    processToNextChStatus(request){
+    processToNextChStatus(request) {
         return this.dataService.processToNextChStatus(request).then(result => result.data);
     }
 
@@ -100,130 +99,148 @@ class chProductComplaintService {
         return this.dataService.getWorkOrder( params ).then( result => result.data );
     }
 
-    getSerialAssignGridColumns(lang){
+    getSerialAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sn',
-                caption: lang.SERIAL_NUMBER
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER
             }
         ];
         return columns;
     }
 
-    getTraceGridColumns(lang){
+    getTraceGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sn',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             }
         ];
         return columns;
     }
 
-    getLetterListGridColumns(lang){
+    getLetterListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'chLetter',
-                caption: lang.LETTER,
+                "alignment": 'center',
+                "dataField": 'chLetter',
+                "dataType":  'string',
+                "caption":   lang.LETTER,
             },
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "dataType":  'number',
+                "caption":   lang.QUANTITY,
             },
             {
-                alignment: 'center',
-                dataField: 'complaintCode',
-                caption: lang.COMPLAINT_CODE,
+                "alignment": 'center',
+                "dataField": 'complaintCode',
+                "dataType":  'string',
+                "caption":   lang.COMPLAINT_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'complaintCodeDescription',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'complaintCodeDescription',
+                "dataType":  'string',
+                "caption":   lang.DESCRIPTION
             }
         ];
         return columns;
     }
 
-    getAssignGridColumns(lang){
+    getAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sn',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             }
         ];
         return columns;
     }
 
-     getStandardDispoGridColumns(lang) {
+    getStandardDispoGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.STANDARD_TEXT_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "dataType":  'string',
+                "caption":   lang.STANDARD_TEXT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.STANDARD_TEXT_CODE
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "dataType":  'string',
+                "caption":   lang.STANDARD_TEXT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "dataType":  'number',
+                "visible":   false
             },
             {
-                alignment: 'center',
-                dataField: 'attachmentGrp',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'attachmentGrp',
+                "dataType":  'number',
+                "visible":   false
             },
             {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "dataType":  'number',
+                "visible":   false
             }
 
         ];
         return columns;
     }
 
-    getLoginIdGridColumns(lang){
+    getLoginIdGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "dataType":  'string',
+                "caption":   lang.APPROVAL_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "dataType":  'string',
+                "caption":   lang.LOGIN_ID
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType":  'string',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
@@ -270,5 +287,5 @@ class chProductComplaintService {
     }
 }
 
-chProductComplaintService.factory.$inject = ['dataService'];
+chProductComplaintService.factory.$inject = [ 'dataService' ];
 export default chProductComplaintService;

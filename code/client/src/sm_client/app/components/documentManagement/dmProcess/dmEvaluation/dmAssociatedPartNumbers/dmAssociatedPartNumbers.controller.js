@@ -1,4 +1,4 @@
-// LINT_TAG 903512DCEEAB49AD308276B165F5FA799E13C478276AAFB7672117125B097D53
+// LINT_TAG 48124868D479C9BE0C3565337583DB7827EBBF4F9436CC2DA91238A483D4A35F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -361,11 +361,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
+                "dataType":  'string',
                 "caption":   lang.PART_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'description',
+                "dataType":     'string',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -373,6 +375,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'designAuthority',
+                "dataType":     'string',
                 "caption":      lang.DESIGN_AUTHORITY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -380,6 +383,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'partGroup',
+                "dataType":     'string',
                 "caption":      lang.PART_GROUP,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -387,6 +391,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'partCriticalityCode',
+                "dataType":     'string',
                 "caption":      lang.PART_CRITICALITY_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -394,6 +399,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'comodityCode',
+                "dataType":     'string',
                 "caption":      lang.COMMODITY_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -401,6 +407,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'buyer',
+                "dataType":     'string',
                 "caption":      lang.BUYER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -408,6 +415,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'planner',
+                "dataType":     'string',
                 "caption":      lang.PLANNER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -426,6 +434,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

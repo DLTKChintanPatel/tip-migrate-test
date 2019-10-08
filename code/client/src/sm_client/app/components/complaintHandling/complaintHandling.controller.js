@@ -1,4 +1,4 @@
-// LINT_TAG B74DCFE9E30BF187DC248D02A6864421FC95E02CDF279857EB23D48D59904E0F
+// LINT_TAG 2A4489DF88A6C06B759037C698352FE14856DA03A0923674CFFAA9594668B700
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1109,7 +1109,7 @@ class ComplaintHandlingController extends ComponentController {
             }
         });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0] );
+        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0], self );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
@@ -2090,23 +2090,25 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData ( chLetter ) {
-        let dataToSave = this.createCustomElemenetDataDto();
-        if (this.chRecord.chsn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.chRecord.chsn,
-                "screenName":         this.name,
-                "chLetter":           chLetter
-            };
-            this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
+        if (chLetter) {
+            let dataToSave = this.createCustomElemenetDataDto();
+            if (this.chRecord.chsn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "chsn":               this.chRecord.chsn,
+                    "screenName":         this.name,
+                    "chLetter":           chLetter
+                };
+                this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                } );
+            }
         }
     }
 
