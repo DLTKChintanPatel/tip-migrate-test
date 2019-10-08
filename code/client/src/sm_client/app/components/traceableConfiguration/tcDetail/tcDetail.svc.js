@@ -1,4 +1,4 @@
-// LINT_TAG 5DB3BB5F50B4EE8EB338ECE9CCCDDEDCBDA7558F8B1DCB6777BEEFC911B7B8AA
+// LINT_TAG 16672A809ABDA51FD2F6D58B9D10BCF894401D1E1E1FC28031744FF626B809DF
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -94,6 +94,23 @@ class tcDetailService {
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let serialNumberLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let lotCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let dateCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let heatCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
         let columns = [
             {
                 "alignment":    'center',
@@ -107,10 +124,7 @@ class tcDetailService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -234,20 +248,14 @@ class tcDetailService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.LOT_CODE : lang.LOWER_LEVEL_LOT_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.DATE_CODE : lang.LOWER_LEVEL_DATE_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -260,10 +268,7 @@ class tcDetailService {
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.HEAT_CODE : lang.LOWER_LEVEL_HEAT_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined
             },
             {
                 "alignment":    'center',
