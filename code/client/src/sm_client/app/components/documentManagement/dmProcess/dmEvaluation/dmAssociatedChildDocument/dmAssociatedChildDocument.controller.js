@@ -1,4 +1,4 @@
-// LINT_TAG 6B09D6C0859B16A9E0F9DB53B85C6710F62BF6B2DCC3EED096C92AE6B3D4899B
+// LINT_TAG AAECF6DD55D78AF5F81443407DF758763C488E1813EA722A56A01E89FD26578E
 'use strict';
 
 import $log from 'hlog';
@@ -436,11 +436,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'childDmsn',
+                "dataType":  'number',
                 "caption":   lang.CHILD_DM_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'childDocRev',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_REVISION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -448,6 +450,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'childTitile',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_TITLE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -455,6 +458,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'childDmStaus',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -462,6 +466,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'dmsn',
+                "dataType":     'number',
                 "caption":      lang.PARENT_DM_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -469,6 +474,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'docRev',
+                "dataType":     'string',
                 "caption":      lang.PARENT_DM_REVISION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -476,6 +482,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'dmStaus',
+                "dataType":     'string',
                 "caption":      lang.PARENT_DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -493,6 +500,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -500,6 +508,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'fileName',
+                "dataType":     'string',
                 "caption":      lang.DOCUMENT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -507,6 +516,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.OWNED_BY_PARENT,
                 "allowEditing": false,
                 "cssClass":     'readonly'

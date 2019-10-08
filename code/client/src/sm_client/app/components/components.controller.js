@@ -989,6 +989,28 @@ class ComponentController {
             return null;
         }
     }
+    
+    //Convert date object into yyyy-mm-dd
+    dateToFrmtDateYyyyMmDd(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = "" + date.getDate();
+            if (day.length < 2) {
+                day = '0' + day;
+            }
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (year + '-' + month + '-' + day);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
 
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
     dateToFrmtDateDetailed(dateObj) {

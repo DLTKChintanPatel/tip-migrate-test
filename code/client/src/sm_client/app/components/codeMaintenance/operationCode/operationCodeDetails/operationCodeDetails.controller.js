@@ -545,6 +545,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
+            } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
+                this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU;
+                angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
                     this.operationRecord.commonOperation = this.operationRecord.commonOperation == false ? "F" : "T";

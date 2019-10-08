@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
 import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
@@ -18,6 +19,7 @@ class TmClassController extends TmClassSchedulingController {
         this.domain = tmclassschedulingdomain;
         this.warningMessOkClickAction = null;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.findFormLoaded = {};
         this.initializeAttachmentSetting();
 
         this.record = {};
@@ -220,9 +222,12 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     openLoginIdForm(contact) {
+        this.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
         this.contactLoginFind = contact;
         angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(selectedRow) {
@@ -269,8 +274,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     openSkillLevelFindFormModal() {
+        this.findFormLoaded.tipskilllevelfindform = true;
+        this.timeout(() => {
         angular.element("#skillLevelQuery").modal("show");
         openSkillLevelFindForm(this, "TM", false);
+        }, 0);
     }
 
     skillLevelFindFormGridClickOK(selectedRowData) {
@@ -281,8 +289,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     openCourseTemplateFindFormModal() {
+        this.findFormLoaded.tipcoursetemplatefindform = true;
+        this.timeout(() => {
         angular.element("#courseTemplateQuery").modal("show");
         openCourseTemplateFindForm(this, false);
+        }, 0);
     }
 
     courseTemplateFindFormGridClickOK(selectedRow) {
@@ -420,8 +431,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     openPersonnelIdFindFormModal() {
+        this.findFormLoaded.tippersonnelidfindform = true;
+        this.timeout(() => {
         angular.element("#personnelIdQuery").modal("show");
         openPersonnelIdFindForm(this, false);
+        }, 0);
     }
 
     personnelIdFindFormGridClickOK(selectedRow) {

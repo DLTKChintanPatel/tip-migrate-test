@@ -1,16 +1,17 @@
-// LINT_TAG ED0A83F5E91A1A44751982AF89A7EB22C50D470C1C820DA23E49E5798DE48D7C
+// LINT_TAG C7CCEA2BDF351034C6DEABA6C252266DA240EFD89B2265BB7E7A672B4694124B
 'use strict';
 import $log from 'hlog';
-import TmSetupController from '../tmSetup.controller'
+import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class TmSetupListController extends TmSetupController {
     constructor(tmSetupListService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
-        super(tmSetupListService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope)
+        super(tmSetupListService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmSetupListService = tmSetupListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -20,17 +21,17 @@ class TmSetupListController extends TmSetupController {
         this.gridListContainer = 'gridListContainer';
         this.listGridData = [];
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
-        if($stateParams && $stateParams.module){
+        if ($stateParams && $stateParams.module) {
             this.domain.module = $stateParams.module;
         }
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.$state.previousState.name.includes("tmsetup")){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.$state.previousState.name.includes("tmsetup")) {
             this.listGridData = this.domain.originalGridData;
             this.gridListConfig = this.getListGridConfigs(this);
         } else {
@@ -61,19 +62,18 @@ class TmSetupListController extends TmSetupController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    getSetupList(){
+    getSetupList() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.getTmParametersList( params )
             .then( data => {
                 $log.info( 'getTmParametersList: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.listGridData = data.data.setupList;
@@ -83,7 +83,7 @@ class TmSetupListController extends TmSetupController {
             } );
     }
 
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -96,47 +96,45 @@ class TmSetupListController extends TmSetupController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.headerFilter = { "visible": false }
+        gridConfig.headerFilter = { "visible": false };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
-                if(self.domain.currentRecordIndex > -1){
+                if (self.domain.currentRecordIndex > -1) {
                     self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
-                }
-                else{
-                    self.domain.originalRecord = null
+                } else {
+                    self.domain.originalRecord = null;
                 }
                 this.detailedRevisionDate();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToValidationTab(); 
+                self.navToValidationTab();
                 this.detailedRevisionDate();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
-                if(self.domain.currentRecordIndex > -1){
+                if (self.domain.currentRecordIndex > -1) {
                     self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
-                }
-                else{
-                    self.domain.originalRecord = null
+                } else {
+                    self.domain.originalRecord = null;
                 }
                 this.detailedRevisionDate();
             }
@@ -144,30 +142,30 @@ class TmSetupListController extends TmSetupController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'tmsetupSn',
-               caption: lang.REVISION
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'revisionDate',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'tmsetupSn',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'revisionDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
 
@@ -178,7 +176,7 @@ class TmSetupListController extends TmSetupController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.currentSelectedRecord){
+                if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("tmsetup")) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -198,8 +196,7 @@ class TmSetupListController extends TmSetupController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default TmSetupListController;

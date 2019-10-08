@@ -10,7 +10,11 @@ class TmClassSchedulingController extends ComponentController {
         //super('tmClassScheduling', dataService, tmclassschedulingdomain, $state, $stateParams, $q, $scope, $compile);
         super( name, dataService, $state, $q, $scope );
         this.domain = tmclassschedulingdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
