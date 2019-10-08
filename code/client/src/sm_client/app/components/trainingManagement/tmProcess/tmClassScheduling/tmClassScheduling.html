@@ -24,7 +24,7 @@
                 <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassSn" readonly name="none" autocomplete="off">
             </div>
             <div class="col-md-6 col-sm-12">
-                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassDesc" readonly name="none" autocomplete="off">
+                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassDesc" ng-readonly="vm.domain.currentSelectedRecord.tmTrainingClassPk ? true : false" name="none" autocomplete="off">
             </div>
             <div class="col-md-3 col-sm-12">
                 <label class="wrap-lablel">{{vm.vari[0].BUSINESS_UNIT}}</label>
