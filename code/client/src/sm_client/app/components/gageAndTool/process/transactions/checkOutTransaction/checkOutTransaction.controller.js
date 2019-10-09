@@ -1,4 +1,4 @@
-// LINT_TAG 3EBC40725D4F4D6ADAE45E740ACBA6E6F5B87CEA26D73F4ADB121CD3106CC505
+// LINT_TAG BA3F2ED4EB49CC4A89E4DA6A7F55EEF3BF6B3058D4D1598FAC2FA7B6624413D0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -562,6 +562,9 @@ class CheckOutTransactionController extends ComponentController {
     removeTransactionFromCheckOut() {
         if (this.domain.screenName == 'OutByEmployee') {
             this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
+            for (var i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
+                this.domain.employeeCheckedOutList[i].locationCode = this.domain.outByEmployeeInfo.locationCode;
+            }
         }
         let toolList = this.domain.selectedRows.map(row => row.toolNum);
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));

@@ -1,11 +1,10 @@
-// LINT_TAG A1AD3CDF8C06F6D51A6DAF03D850F538C31C7ED49BD49AF81062B1623E5FA44B
+// LINT_TAG 5EB07DDE35B050531885CCA8192DE477F29DBD34CF02338F772073F760EFA0F2
 'use strict';
 import $log from 'hlog';
-import TmClassSchedulingController from '../tmClassScheduling.controller';
-import GridController from './../../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
-import { openBinLocationFindForm } from '../../../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
+import TmClassSchedulingController from '../tmClassScheduling.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridDeleteRow, gridGetRowIndexByKey, initGridStateStoring } from './../../../../grid/grid.controller';
 
 class TmSchedulingController extends TmClassSchedulingController {
     constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -17,7 +16,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.domain.firstLoad = false;
         this.qyeryButton = false;
         this.tmClassSchedulingListGridContainer = this.enums.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER;
-        this.tmClassSchedulingListGenericName = this.enums.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME;
+        this.tmClassSchedulingListGenericName = this.enums.TM_SCHEDULING_LIST_GENERIC_NAME;
         this.tmClassSchedulingListData = [];
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -30,7 +29,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.selectedRelationOriginalData = {};
         this.findFormLoaded = {};
         console.log(`$compile ${JSON.stringify($compile)}`);
-
+        this.$compile = $compile;
         this.loadData();
         let self_ = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -104,15 +103,25 @@ class TmSchedulingController extends TmClassSchedulingController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if (col.dataField === 'binLocationCode') {
+                if (col.dataField === 'personnelId') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.binLocationCode) {
-                            container.append(`${options.data.binLocationCode} `);
+                        if (options.data.personnelId) {
+                            container.append(`${options.data.personnelId} `);
                         } else {
-                            container.append(` `);
+                            container.append(`${""} `);
                         }
-                        let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited)" ng-click="vm.openPersonnelIdFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                    };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited )" style="padding-top: 10px;" ng-click="vm.openPersonnelIdFindFormModal(${cellInfo.rowIndex})"></i>`)(self.$scope));
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.personnelId,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                },
+                            })
+                            .appendTo(cellElement);
                     };
                 }
                 if ( col.dataField === 'attendance' ) {
@@ -211,16 +220,16 @@ class TmSchedulingController extends TmClassSchedulingController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            if ( e.dataField == "binLocationCode" ) {
+            if ( e.dataField == "personnelId" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data.binLocationCode = args.value;
+                    e.row.data.personnelId = args.value;
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
                 };
             }
 
             if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'binLocationCode' ) {
+                if ( e.dataField == 'personnelId' ) {
                     e.editorElement.addClass( "uppercase" );
                 }
             }
@@ -285,27 +294,27 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.updateHeaderData();
     }
 
-    openBinLocationFindForm(rowIndex) {
-        let grid = getGridInstance(this.tmClassSchedulingListGridContainer);
-        let binKey = grid.getKeyByRowIndex(rowIndex);
-        if (!this.domain.recordEdited || binKey == this.selectedRelationKey) {
-            this.binKey = binKey;
-            this.findFormLoaded.tipbinlocationfindform = true;
-            this.timeout(() => {
-                angular.element("#binLocationQuery").modal("show");
-                openBinLocationFindForm(this);
-            }, 0);
-        }
-    }
+    // openBinLocationFindForm(rowIndex) {
+    //     let grid = getGridInstance(this.tmClassSchedulingListGridContainer);
+    //     let binKey = grid.getKeyByRowIndex(rowIndex);
+    //     if (!this.domain.recordEdited || binKey == this.selectedRelationKey) {
+    //         this.binKey = binKey;
+    //         this.findFormLoaded.tipbinlocationfindform = true;
+    //         this.timeout(() => {
+    //             angular.element("#binLocationQuery").modal("show");
+    //             openBinLocationFindForm(this);
+    //         }, 0);
+    //     }
+    // }
 
-    binLocFindFormGridClickOK(selectedRow) {
-        angular.element('#binLocationQuery').modal('hide');
-        if (selectedRow && selectedRow[0].binLocationCode) {
-            let grid = getGridInstance(this.tmClassSchedulingListGridContainer);
-            let rows = grid.getVisibleRows();
-            rows[grid.getRowIndexByKey(this.binKey)].data.binLocationCode = selectedRow[0].binLocationCode;
-        }
-    }
+    // binLocFindFormGridClickOK(selectedRow) {
+    //     angular.element('#binLocationQuery').modal('hide');
+    //     if (selectedRow && selectedRow[0].binLocationCode) {
+    //         let grid = getGridInstance(this.tmClassSchedulingListGridContainer);
+    //         let rows = grid.getVisibleRows();
+    //         rows[grid.getRowIndexByKey(this.binKey)].data.binLocationCode = selectedRow[0].binLocationCode;
+    //     }
+    // }
 
     createNewRelation (record) {
         let entry = {
@@ -371,7 +380,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                         }
                     });
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
+                    this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
                 }
             });
@@ -441,10 +450,6 @@ class TmSchedulingController extends TmClassSchedulingController {
         if (action) {
             action();
         }
-    }
-
-    listLocationCodeBinLocations(params) {
-        return this.dataService.listLocationCodeBinLocations(params).then(result => result.data);
     }
 
     saveUpdateClassScheduling(params) {
@@ -575,6 +580,27 @@ class TmSchedulingController extends TmClassSchedulingController {
         if (this.tmClassSchedulingListData) {
             this.numRegisted = this.tmClassSchedulingListData.length;
             this.numScheduled = this.tmClassSchedulingListData.filter(row => row.scheduled == 'T').length;
+        }
+    }
+
+    openPersonnelIdFindFormModal(index) {
+        this.findFormLoaded.tippersonnelidfindform = true;
+        this.timeout(() => {
+            let datagrid = getGridInstance(this.tmClassSchedulingListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+
+            angular.element("#personnelIdQuery").modal("show");
+            openPersonnelIdFindForm(this, false);
+        }, 0);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.gridDataKey.personnelId = selectedRow.personnelId;
+            this.gridDataKey.firstname = selectedRow.firstname;
+            this.gridDataKey.lastname = selectedRow.lastname;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;        
         }
     }
 

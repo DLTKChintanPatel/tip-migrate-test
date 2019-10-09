@@ -1,4 +1,4 @@
-// LINT_TAG 87B4F5538665719A7635FA74FD8C2646E68B1D0BA262836CCDE0BB7ADE6B4518
+// LINT_TAG FD63020DF3722690887B74751648A09D9E0C1C69BB04081FC993A9FE6F5A447
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -25,7 +25,7 @@ class TcmTransactionOutController extends ComponentController {
         this.$timeout = $timeout;
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;
-        this.showInventoryItemNumber = true;
+        this.showInventoryItemNumber = false;
         this.visibleItems = [];
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -112,6 +112,7 @@ class TcmTransactionOutController extends ComponentController {
     hideLocateMaterialModal() {
         //this.islocateMaterialDisabled = true;
         this.currentRecord.workOrder = null;
+        this.islocateMaterialDisabled = true;
         this.showInventoryItemNumber = false;
         angular.element("#tcmFilteredWorkOrderBomModal").modal("hide");
     }
@@ -531,8 +532,10 @@ class TcmTransactionOutController extends ComponentController {
         if (fieldName == 'workOrder') {
             if (this.currentRecord.workOrder == null || this.currentRecord.workOrder.length == 0) {
                 this.islocateMaterialDisabled = true;
+                this.showInventoryItemNumber = false;
             } else {
                 this.islocateMaterialDisabled = false;
+                this.showInventoryItemNumber = true;
             }
         }
         if (this.currentRecord[fieldName]) {
