@@ -1,4 +1,4 @@
-// LINT_TAG 8B7F6CD70825E9A1D33D5FB45E372AF2A1EE896F898271102F2842D8165A8C35
+// LINT_TAG A1DC1FEA7DBC2707F30B481A316CD9ACC3CD34100E1F78D0128472807F382E0E
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -537,6 +537,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
+                    this.domain.currentSelectedRecord.dateModified = data2.approvalType.dateModified;
                     this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
