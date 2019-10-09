@@ -842,11 +842,20 @@ class dmReleaseController extends dmProcessController {
         openZoomMemoForm(this);
     }
 
-    openDmCategoryFormView() {
+    openDmCategoryFormView(index) {
+        let datagrid = getGridInstance( this.dmReleaseGridContainer );
+        // let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+        this.gridKey = this.dmReleaseGridData[index];
         this.domain.findFormLoaded.tipreassigneefindform = true;
         this.timeout(() => {
-            openPersonApprovalGroupModal(this, "DM_APPROVALS");
+            openPersonApprovalGroupModal(this, "DM_RELEASE");
         }, 0);
+    }
+
+    approvalGroupClickOk(newResp) {
+        if (newResp) {
+            this.gridKey.approvalGroup = newResp;
+        }
     }
 
     displayErrorMessage(message) {

@@ -39,7 +39,7 @@ class dmActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                "dataType":  'datetime',
+                // "dataType":  'datetime',
                 "caption":   lang.DATE_OF_ACTION
             },
             {
