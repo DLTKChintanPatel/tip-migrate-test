@@ -3077,9 +3077,10 @@ public class CommonCodeMaintService {
         for(GtCommToCrit toCrit : gtCommToCrit) {
 
             GtCommToCritResponseDTO gtCommToCritResponseDTO = new GtCommToCritResponseDTO();
-
+            GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
+            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -3110,6 +3111,7 @@ public class CommonCodeMaintService {
                     response.setMessage("ENTER_A_VALID_CRITERIA_CODE");
                     return response;
                 }
+                gtCommToCritRequest.setCritCodeDesc(comCrit.getCritDesc());
                 if(gtCommToCritRequest.isIsNew()) {
                     gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());

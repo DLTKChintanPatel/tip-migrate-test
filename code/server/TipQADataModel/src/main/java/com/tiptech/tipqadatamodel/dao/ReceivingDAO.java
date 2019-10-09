@@ -1,4 +1,4 @@
-// LINT_TAG 50F1D530796FC874F36B6216E374A535D07FB91423ABCD25E41741AEBCB20D0C
+// LINT_TAG 1D4210FA6D93456F2C9D655BF92A97FC82CEEB9169547C242138FAAA04414B78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1142,87 +1142,87 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" AND (RIC.R_STATUS = 'A') \n");
             sql.append(" AND (RIC.CRIT_CODE = 'DFLT') \n");
 
-            if(!isNullorEmpty(request.getPartNumber())) {
-                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
-                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
-            }
-
-            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
-                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getSupplier())) {
-                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
-                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getSiteCode())) {
-                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
-                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getPoNumber())) {
-                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
-                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
-            }
-
-            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
-                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
-            }
-
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
-            }
-
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
-            }
+//            if(!isNullorEmpty(request.getPartNumber())) {
+//                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
+//                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
+//            }
+//
+//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
+//                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
+//                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getSupplier())) {
+//                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
+//                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getSiteCode())) {
+//                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
+//                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getPoNumber())) {
+//                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
+//                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
+//            }
+//
+//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
+//                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
+//                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
+//            }
+//
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
+//                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
+//            }
+//
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
+//                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
+//            }
             
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
-            }
-            
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
-            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+//                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
+//            }
+//            
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+//                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
+//            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
             query.setParameter("parentBU", parentBU);
-            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-                query.setParameter("partRevision", request.getPartRev());
-            }
-            if(!isNullorEmpty(request.getSupplier())) {
-                query.setParameter("supplier", request.getSupplier());
-            }
-            if(!isNullorEmpty(request.getSiteCode())) {
-                query.setParameter("siteCode", request.getSiteCode());
-            }
-            if(!isNullorEmpty(request.getPoNumber())) {
-                query.setParameter("poNumber", request.getPoNumber());
-            }
-            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-                query.setParameter("poLine", request.getPoLine());
-            }
-            if(!isNullorEmpty(request.getPartNumber())) {
-                query.setParameter("partNumber", request.getPartNumber());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-                query.setParameter("mfg", request.getManufacturer());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-                query.setParameter("customer", request.getCustomer());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-                query.setParameter("commRefNum", request.getCommodity());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-                query.setParameter("partGroup", request.getPartGroup());
-            }
+//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
+//                query.setParameter("partRevision", request.getPartRev());
+//            }
+//            if(!isNullorEmpty(request.getSupplier())) {
+//                query.setParameter("supplier", request.getSupplier());
+//            }
+//            if(!isNullorEmpty(request.getSiteCode())) {
+//                query.setParameter("siteCode", request.getSiteCode());
+//            }
+//            if(!isNullorEmpty(request.getPoNumber())) {
+//                query.setParameter("poNumber", request.getPoNumber());
+//            }
+//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
+//                query.setParameter("poLine", request.getPoLine());
+//            }
+//            if(!isNullorEmpty(request.getPartNumber())) {
+//                query.setParameter("partNumber", request.getPartNumber());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
+//                query.setParameter("mfg", request.getManufacturer());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
+//                query.setParameter("customer", request.getCustomer());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+//                query.setParameter("commRefNum", request.getCommodity());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+//                query.setParameter("partGroup", request.getPartGroup());
+//            }
 
             List<Object[]> qryResponse = query.list();
 
