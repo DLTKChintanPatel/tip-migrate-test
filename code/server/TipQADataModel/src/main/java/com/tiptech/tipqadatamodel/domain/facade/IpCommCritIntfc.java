@@ -1,4 +1,4 @@
-// LINT_TAG BFEE4A827407C59023C4AAB053173A87C4D29F00F2EB0F3A86BC19AFFE4D8AD5
+// LINT_TAG EC3E61DF2B486311868875A70B89C227EAF74C6D13CAE1B76C1DF11C1744ECCF
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -69,4 +69,8 @@ public interface IpCommCritIntfc extends CommCritIntfc {
     public String getMachineDataDeviceId();
 
     public void setMachineDataDeviceId(String machineDataDeviceId);
+    
+    public String getReferenceLocation();
+    
+    public void setReferenceLocation(String referenceLocation);
 }
