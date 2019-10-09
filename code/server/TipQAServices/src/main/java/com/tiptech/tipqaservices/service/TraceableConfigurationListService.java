@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
@@ -261,6 +262,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private ReceivingInspectionCodeMaintenanceService receivingInspectionCodeMaintenanceService;
+    
+    @Autowired
+    private InspectionService inspectionService;
 
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
@@ -3346,6 +3350,19 @@ public class TraceableConfigurationListService {
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
                         String filePath = file.getAbsolutePath()+ File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum()+ ".pdf";
+                        OutputStream pdfOutStream = new FileOutputStream(filePath);
+                        pdfOutStream.write(response.getAttachment());
+                        pdfOutStream.close();
+                        //moveFile(response.getFilename(), filePath);
+                    }
+                }
+                if(request.isGenerateIP()) {
+                    List<Long> ipList = itemDAO.getIp(printableItem.getLlPartNumber(), printableItem.getLlSerialNumber(), printableItem.getLotCode(), printableItem.getHeatCode(), printableItem.getDateCode(), printableItem.getBusinessUnit());
+                    for(Long ipsn : ipList) {
+                        ReportResponseDTO response = inspectionService.generateRiReport(ipsn, printableItem.getBusinessUnit());
+                        String folderName = getCurrentFolderNameForReport(printableItem);
+                        File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
+                        String filePath = file.getAbsolutePath()+ File.separator + printableItem.getLlPartNumber() + "_" + ipsn + ".pdf";
                         OutputStream pdfOutStream = new FileOutputStream(filePath);
                         pdfOutStream.write(response.getAttachment());
                         pdfOutStream.close();

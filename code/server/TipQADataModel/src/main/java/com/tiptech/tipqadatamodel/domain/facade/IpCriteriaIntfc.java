@@ -30,5 +30,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getMachineDataDeviceId();
 
     public void setMachineDataDeviceId(String machineDataDeviceId);
+    
+    public String getReferenceLocation();
+    
+    public void setReferenceLocation(String referenceLocation);
 }
 

@@ -69,4 +69,8 @@ public interface IpCommCritIntfc extends CommCritIntfc {
     public String getMachineDataDeviceId();
 
     public void setMachineDataDeviceId(String machineDataDeviceId);
+    
+    public String getReferenceLocation();
+    
+    public void setReferenceLocation(String referenceLocation);
 }

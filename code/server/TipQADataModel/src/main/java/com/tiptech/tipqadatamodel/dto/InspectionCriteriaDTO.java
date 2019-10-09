@@ -84,6 +84,9 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String machineCapable;
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
+    private BigDecimal rejectQty;
+    private String causeCode;
+    private String referenceLocation;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -623,7 +626,31 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     public void setMachineDataDeviceId(String machineDataDeviceId) {
         this.machineDataDeviceId = machineDataDeviceId;
     }
-  
+
+    public BigDecimal getRejectQty() {
+        return rejectQty;
+    }
+
+    public String getCauseCode() {
+        return causeCode;
+    }
+
+    public void setRejectQty(BigDecimal rejectQty) {
+        this.rejectQty = rejectQty;
+    }
+
+    public void setCauseCode(String causeCode) {
+        this.causeCode = causeCode;
+    }
+
+    public String getReferenceLocation() {
+        return referenceLocation;
+    }
+
+    public void setReferenceLocation(String referenceLocation) {
+        this.referenceLocation = referenceLocation;
+    }
+    
     @Override
     public String toString() {
         StringBuilder strBuilder = new StringBuilder(100);
