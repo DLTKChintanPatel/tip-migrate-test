@@ -1,4 +1,4 @@
-// LINT_TAG BB19C4C8902869FF93CDBD7088664F657591D26C223261E387CB2B203C91CE07
+// LINT_TAG 1A8D743C33767C16D394BC2D40CD5A17CF720025C61B03ED5D9D94B6B06CF09C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -3371,5 +3372,62 @@ public class ItemDAO extends BaseDAO {
             response.setPartCriticalityDesc((String)queryResponseList[3]);
         }
         return response;
+    }
+    
+    @Transactional
+    public List<RiRecord> getRiRecordsForTraceeableConfigurationReport(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT r.RISN, r.RECEIVER_NUM, r.PART_NUMBER  \n");
+        sb.append("FROM ri_record r, ri_transact rsm  \n");
+        sb.append("WHERE r.business_unit = :businessUnit  \n");
+        sb.append("AND r.business_unit = rsm.business_unit  \n");
+        sb.append("AND r.receiver_num = rsm.receiver_num  \n");
+        
+        sb.append("AND r.part_number = :pn  \n");  
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND rsm.beginning_sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND rsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND rsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND rsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.setParameter("pn", pn); 
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+        List <Object[]> resultList = query.getResultList();
+        
+        List<RiRecord> recordList = new ArrayList();
+        
+        for (Object[] result : resultList) {
+            int i = 0;
+            RiRecord record = new RiRecord();
+            record.setRisn((result[i] != null)?((BigDecimal)result[i]).longValueExact() : 0);
+            i++;
+            record.setReceiverNum((String) result[i++]);
+            record.setPartNumber((String) result[i++]);
+            recordList.add(record);
+        }
+        
+        return recordList;
     }
 }

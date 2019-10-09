@@ -1,4 +1,4 @@
-// LINT_TAG D750010112CB827A7F32EEADE6EF98F7129817B5BC8221AD07CAD1FE7F3FC8FF
+// LINT_TAG AF4C7E9DFA155824AA0BDCF062FD7C1A333FD38534D37AC14C35CF3826074A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -23,15 +23,58 @@ public class GLotTransactionsDAO {
     public GLotTransactions getGLotTransactionFromStg(StgLotTransactions stgLotTransactions) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLotTransactions.class);
-        cr.add(Restrictions.eq("lotNumber",stgLotTransactions.getLotNumber()));
-        cr.add(Restrictions.eq("warehouse",stgLotTransactions.getWarehouse()));
+        if(stgLotTransactions.getLotNumber() != null) {
+            cr.add(Restrictions.eq("lotNumber", stgLotTransactions.getLotNumber()));
+        }
+        else {
+            cr.add(Restrictions.isNull("lotNumber"));
+        }
+        if(stgLotTransactions.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", stgLotTransactions.getWarehouse()));
+        }
+        else {
+            cr.add(Restrictions.isNull("warehouse"));
+        }
         cr.add(Restrictions.eq("partNumber",stgLotTransactions.getPartNumber()));
-        cr.add(Restrictions.eq("subinventory",stgLotTransactions.getSubinventory()));
-        cr.add(Restrictions.eq("row",stgLotTransactions.getRow()));
-        cr.add(Restrictions.eq("rack",stgLotTransactions.getRack()));
-        cr.add(Restrictions.eq("bin",stgLotTransactions.getBin()));
-        cr.add(Restrictions.or( Restrictions.eq("projectId",stgLotTransactions.getProjectId()),
-                Restrictions.eq("taskId",stgLotTransactions.getTaskId())));
+        if(stgLotTransactions.getSubinventory() != null) {
+            cr.add(Restrictions.eq("subinventory", stgLotTransactions.getSubinventory()));
+        }
+        else {
+            cr.add(Restrictions.isNull("subinventory"));
+        }
+        if(stgLotTransactions.getRow() != null) {
+            cr.add(Restrictions.eq("row", stgLotTransactions.getRow()));
+        }
+        else {
+            cr.add(Restrictions.isNull("row"));
+        }
+        if(stgLotTransactions.getRack() != null) {
+            cr.add(Restrictions.eq("rack", stgLotTransactions.getRack()));
+        }  else {
+            cr.add(Restrictions.isNull("rack"));
+        }
+        if(stgLotTransactions.getBin() != null) {
+            cr.add(Restrictions.eq("bin", stgLotTransactions.getBin()));
+        }  else {
+            cr.add(Restrictions.isNull("bin"));
+        }
+
+        if(stgLotTransactions.getProjectId() != null && stgLotTransactions.getTaskId() != null) {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
+                    Restrictions.eq("taskId", stgLotTransactions.getTaskId())));
+        }
+        else if(stgLotTransactions.getProjectId() == null && stgLotTransactions.getTaskId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.isNull("taskId")));
+        }
+        else if(stgLotTransactions.getProjectId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.eq("taskId", stgLotTransactions.getTaskId())));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
+                    Restrictions.isNull("taskId")));
+        }
 
         GLotTransactions gLotTransactions =  (GLotTransactions) cr.uniqueResult();
         if(gLotTransactions == null) {

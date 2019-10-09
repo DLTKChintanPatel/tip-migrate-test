@@ -1,4 +1,4 @@
-// LINT_TAG 3B67DDDD2712E3A022CEFF7DD0CAA2D4023C1B2BBF4CDA94E80554C41DB34382
+// LINT_TAG C5BAA9C2999F1F9D1C135CEE29FAB9204617B54360E24832A90211818318C5C6
 package com.tiptech.tipqadatamodel.domain.facade;
 
 public interface IpCriteriaIntfc extends CriteriaIntfc{   
@@ -30,5 +30,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getMachineDataDeviceId();
 
     public void setMachineDataDeviceId(String machineDataDeviceId);
+    
+    public String getReferenceLocation();
+    
+    public void setReferenceLocation(String referenceLocation);
 }
 
