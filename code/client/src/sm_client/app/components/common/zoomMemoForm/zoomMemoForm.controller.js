@@ -35,7 +35,7 @@ class ZoomMemoFormController extends ComponentController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.zoomElement.ngChangeEvent();
+                    self.zoomElement.ngChangeEvent(self.zoomElement.dataSource);
                 }
             });
         };
