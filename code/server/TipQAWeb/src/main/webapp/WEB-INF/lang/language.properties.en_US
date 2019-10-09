@@ -9282,3 +9282,10 @@ ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PAR
 ACTIVATE_SUPPLIER_MANAGEMENT_WARNING=You have selected to Activate Supplier Management by Site Code. Once this parameter is checked, it cannot be unchecked. During this activation process, all existing Supplier data that is managed at the Site Level will be copied to each Site Code. This process may take a few minutes. The Data Migration will be done on Post. Press Yes to continue.
 OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU = An Operation Code with Operation Method set to Normal Manufacturing must have a Operation Type Manufacturing SelectedADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?
 SUPERVISOR_INFORMATION = SUPERVISOR INFORMATION
+EXTENDED_BY = Extended By
+NEXT_ESC_DATE = Next Escalation Date
+LAST_ESC_LOGINID = Last Escalation Login ID
+IS_TASK_PLAN_TEXT_REVISED = Is Disposition Task Instructions Text Revised?
+IS_RESULT_TEXT_REVISED = Is Results Text Revised?
+PREVENT_PRIOR_TASK_EDIT_SEQ = Prevent Task Editing if Prior Tasks are incomplete at NC Status
+
