@@ -1,4 +1,4 @@
-// LINT_TAG 45E544EB23615220D8B1E075DDDCBD87ABA0E148963578E3605899256E60D9BB
+// LINT_TAG 725FD4B1DE10B6DEFBA325629CA365E868B7EB9C0943A4AD9779888BAAFCB5F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4314,7 +4314,7 @@ public class ReceivingInspectionService {
         }
 
         // open NC hold?
-        if("T".equals(riSetup.getHoldOpenInMrb()) && BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) {
+        if("T".equals(riSetup.getHoldOpenInMrb()) && !isNull(riRecord.getQtyMrb()) &&  BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
             resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY");
@@ -5397,30 +5397,35 @@ public class ReceivingInspectionService {
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );
 //        gHostTrans.setOrigLotQty(riRecord.getLotQty());
+        BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
         if(!isNull(oldRecord.getQtyAccepted())) {
-        gHostTrans.setQtyAccepted(riRecord.getQtyAccepted().subtract(oldRecord.getQtyAccepted()));
+            gHostTrans.setQtyAccepted(riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted()));
         } else {
-            gHostTrans.setQtyAccepted(riRecord.getQtyAccepted());
+            gHostTrans.setQtyAccepted(riRecordQtyAccepted);
         }
         if(!isNull(oldRecord.getQtyRejected())) {
-        gHostTrans.setQtyRejected(riRecord.getQtyRejected().subtract(oldRecord.getQtyRejected()));
+            gHostTrans.setQtyRejected(riRecordQtyRejected.subtract(oldRecord.getQtyRejected()));
         } else {
-            gHostTrans.setQtyRejected(riRecord.getQtyRejected());
+            gHostTrans.setQtyRejected(riRecordQtyRejected);
         }
         if(!isNull(oldRecord.getQtyMrb())) {
-        gHostTrans.setQtyMrb(riRecord.getQtyMrb().subtract(oldRecord.getQtyMrb()));
+            gHostTrans.setQtyMrb(riRecordQtyMrb.subtract(oldRecord.getQtyMrb()));
         } else {
-            gHostTrans.setQtyMrb(riRecord.getQtyMrb());
+            gHostTrans.setQtyMrb(riRecordQtyMrb);
         }
         if(!isNull(oldRecord.getQtyScrap())) {
-        gHostTrans.setQtyScrap(riRecord.getQtyScrap().subtract(oldRecord.getQtyScrap()));
+            gHostTrans.setQtyScrap(riRecordQtyScrap.subtract(oldRecord.getQtyScrap()));
         } else {
-            gHostTrans.setQtyScrap(riRecord.getQtyScrap());
+            gHostTrans.setQtyScrap(riRecordQtyScrap);
         }
         if(!isNull(oldRecord.getQtyDestroyed())) {
-        gHostTrans.setQtyDestroyed(riRecord.getQtyDestroyed().subtract(oldRecord.getQtyDestroyed()));
+            gHostTrans.setQtyDestroyed(riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed()));
         } else {
-            gHostTrans.setQtyDestroyed(riRecord.getQtyDestroyed());
+            gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
         }
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         gHostTrans.setInspId( riRecord.getRisn() );
@@ -5481,6 +5486,7 @@ public class ReceivingInspectionService {
                 gHostReceiverStatus.setQtyReject(gHostTrans.getQtyRejected());
                 gHostReceiverStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
                 gHostReceiverStatus.setDateModified(dateUtils.getCurrentSQLDate());
+                gHostReceiverStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostReceiverStatus(gHostReceiverStatus);
                 
                 GHostTransactStatus gHostTransactStatus = new GHostTransactStatus();
@@ -5494,6 +5500,7 @@ public class ReceivingInspectionService {
                     gHostTrans.getQtyRejected().add(
                     gHostTrans.getQtyScrap().add(
                     gHostTrans.getQtyDestroyed())))));
+                gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
             }
         } else if ("ORACLE".equals(bu.getInterfaceType())) {
@@ -6057,7 +6064,7 @@ public class ReceivingInspectionService {
         List<TcmInventory> result = new ArrayList<>();
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), 0, req.getReceiverNum());
 
-        if(itemMaster.getWarnDaysPastManufacture() > 0 && riRecord.getDateRec() != null) {
+        if(!isNull(itemMaster.getWarnDaysPastManufacture()) && itemMaster.getWarnDaysPastManufacture() > 0 && riRecord.getDateRec() != null) {
             List<RiTransactDTO> transList = riTransactDAO.getRiTransactList(session, req.getBusinessUnit(), req.getReceiverNum());
 
             List<String> invNameList = transList.stream().filter(trans -> StringUtils.isNotEmpty(trans.getInventoryItemNumber()))

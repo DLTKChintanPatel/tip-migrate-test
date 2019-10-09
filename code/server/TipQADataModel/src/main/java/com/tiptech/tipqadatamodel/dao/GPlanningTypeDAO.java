@@ -1,4 +1,4 @@
-// LINT_TAG B78043C98CBE8FF62994D0EE98F0BA5BABDF47B5F2DD28E847C25C6B6F54B8AB
+// LINT_TAG 42657ED30D1D53B0D3A3AB738CEBBC0365AC573696E9132995BD9758A482A45D
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -52,6 +52,8 @@ public class GPlanningTypeDAO extends BaseDAO{
                 predicates.add(builder.equal(root.get("planningDesc"), planningDesc));
             }
         }
+        
+        //criteria.orderBy(builder.asc(root.get("planningType")));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GPlanningType> gPlanningTypesList = session.createQuery(criteria).getResultList();

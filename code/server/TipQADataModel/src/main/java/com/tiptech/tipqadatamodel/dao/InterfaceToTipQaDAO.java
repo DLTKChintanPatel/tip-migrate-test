@@ -1,4 +1,4 @@
-// LINT_TAG 97F55E0123899A9DBBEBD2D5002B303BC7D9E00919DAA65D3007D7C1507EB0D
+// LINT_TAG 2DD5664129366F41A03670D1428F87D4E936F9ABEBDF5E248A6FFE5101B48000
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3444,6 +3444,9 @@ public class InterfaceToTipQaDAO {
                                     .toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
                                         new HashMap<>(), propertiesToSkip);
+                            if(gRouting.getWorkOrder() == null) {
+                                gRouting.setWorkOrder("N/A");
+                            }
                             Boolean saveResult = true;
                             try {
                                 gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
@@ -3498,7 +3501,8 @@ public class InterfaceToTipQaDAO {
                             } else {
                                 op.setRouteRev(op.getRouteRev() + 1);
                             }
-
+                            op.setDeptCode(stgRouting.getDeptCode());
+                            op.setStepOrderDesc(stgRouting.getStepOrderDesc());
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
@@ -3628,6 +3632,7 @@ public class InterfaceToTipQaDAO {
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
                     gOperation.setHostOrganization(stgOperation.getOrganizationId());
                     gOperation.setCommonOperation("T");
+                    gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
                         Boolean saveResult = true;
                         try {
