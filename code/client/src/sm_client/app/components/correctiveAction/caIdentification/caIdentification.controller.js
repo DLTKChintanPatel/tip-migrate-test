@@ -2556,7 +2556,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (data.workOrder) {
                     this.caRecord.caPn = data.workOrder.partNumber;
                     this.caRecord.caProject = data.workOrder.project;
-                    this.caRecord.caQtyNc = data.workOrder.orderQty;
+                    // this.caRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
                     this.lookupPartNumber();
                 }
             });
