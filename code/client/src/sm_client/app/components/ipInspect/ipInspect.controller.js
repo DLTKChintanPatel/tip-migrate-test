@@ -1,4 +1,4 @@
-// LINT_TAG DFF7FB12BED4ABC3B4BEB79C5F718587D69F8673D0BC359B4A4888B6226EFE3E
+// LINT_TAG 9672B8AD30FB779B18C16F189BABF8AF295FD9AE48C003A20C91B1E76A62FD92
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3016,7 +3016,6 @@ class IpInspectController extends ComponentController {
                     serialsList.push(serialNumObj);
                     this.disOkRemoveSerialBtn = false;
                 }
-
                 this.traceBySerialGridData = angular.copy(serialsList);
                 this.numberOfSn = this.traceBySerialGridData.length;
             }
@@ -3122,10 +3121,7 @@ class IpInspectController extends ComponentController {
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true',
-            'editing.allowDeleting': 'true',
-            'editing.allowAdding':   'true',
+            "dataSource": 'vm.results'
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
