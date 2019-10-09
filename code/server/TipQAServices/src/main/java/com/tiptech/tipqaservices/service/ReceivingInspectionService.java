@@ -1,4 +1,4 @@
-// LINT_TAG 725FD4B1DE10B6DEFBA325629CA365E868B7EB9C0943A4AD9779888BAAFCB5F9
+// LINT_TAG 7D39CF540B248C3AF40851C0B577407EEAE48638414FFC5B8D9FFBC6C5E80359
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3882,7 +3882,7 @@ public class ReceivingInspectionService {
             for (RiTransact rtAdd : req.getTransactList()) {
                 for(int i = 0; i < tlist.size(); i++) {
                     RiTransactDTO rtOrig = tlist.get(i);
-                    if (rtAdd.getBusinessUnit().equals(rtOrig.getBusinessUnit()) && rtAdd.getRiTransactSn() == rtOrig.getRiTransactSn()) {
+                    if (rtOrig.getBusinessUnit().equals(rtAdd.getBusinessUnit()) && rtAdd.getRiTransactSn() == rtOrig.getRiTransactSn()) {
                         tlist.remove(i);
                         i--;
                     }
