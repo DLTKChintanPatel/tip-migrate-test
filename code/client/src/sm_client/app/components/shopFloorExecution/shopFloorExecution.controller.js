@@ -1,4 +1,4 @@
-// LINT_TAG F384BE9E2D5C872D430842AD40BBB0047F2A1939A023B2C6F72F9A9EEBEF6219
+// LINT_TAG 2552262603263BF53E60468C92FEFEA30F2061FE0D8EA784D48D00914059BF13
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4823,10 +4823,16 @@ class ShopFloorExecutionController extends ComponentController {
                 element.dataSource[element.bindValue] = "";
             }
         } else if (element.elementType == 'timeLapseEvent') {
-            this.dataService.getCurrentDBTime().then(result => {
-                this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
-                this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
-            });
+            if (!this.customElementData[element.id]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
+                });
+            } else {
+                //Un-Stamp
+                this.customElementData[element.id] = "";
+            }
         } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
