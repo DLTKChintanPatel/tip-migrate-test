@@ -1,4 +1,4 @@
-// LINT_TAG 4C20785CFA14999A8A683A6310129E320E2B5A0678DE76E3CBD412F25F17F010
+// LINT_TAG C62C5698FF8654540716A8C1FE4D62DA0C49D3A3E18F4505AE9CBBE55D0A4203
 'use strict';
 
 class Enums {
@@ -612,6 +612,7 @@ class Enums {
         this.EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification";
         this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
         this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
+        this.TM_SCHEDULING_LIST_GENERIC_NAME = "tmSchedulingListGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
