@@ -9289,3 +9289,4 @@ IS_TASK_PLAN_TEXT_REVISED = Is Disposition Task Instructions Text Revised?
 IS_RESULT_TEXT_REVISED = Is Results Text Revised?
 PREVENT_PRIOR_TASK_EDIT_SEQ = Prevent Task Editing if Prior Tasks are incomplete at NC Status
 
+CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED=CA generated from an SPC session where one or more "Control" Rules were violated
