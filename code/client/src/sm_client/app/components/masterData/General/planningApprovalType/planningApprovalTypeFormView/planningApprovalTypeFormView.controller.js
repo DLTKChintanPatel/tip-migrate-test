@@ -1,4 +1,4 @@
-// LINT_TAG CC9C72730558480991E2D70198CB4DD40E461D36E5D2B91BE79D3BFEA1390C9B
+// LINT_TAG 8B7F6CD70825E9A1D33D5FB45E372AF2A1EE896F898271102F2842D8165A8C35
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -254,7 +254,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
                         let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
-                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
+                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()" capitalize="true"`;
                         templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
                         templtet += `</div><div class="col-sm-2" text-center">`;
                         templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
