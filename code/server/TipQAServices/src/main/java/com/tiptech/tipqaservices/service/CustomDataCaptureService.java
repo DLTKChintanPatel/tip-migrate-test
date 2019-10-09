@@ -1,4 +1,4 @@
-// LINT_TAG 272E364BB4E604739F5091DAAA7EBCAE51347A4D83E322DD01F429218F2CCAEE
+// LINT_TAG 72B1F7718510B330646F10A4A7B563922387C010C0FA142808034381514B7451
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1312,18 +1312,6 @@ public class CustomDataCaptureService {
             SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, elementData.getSerialNum(), businessUnit);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
-                if((StringHelper.isNullorEmpty(snCustomDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : snCustomDataOld.getTextValue().equals(elementData.getTextValue()))
-                && ((snCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (snCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
-                && ((snCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : snCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
-                && ((snCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : snCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((snCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (snCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((snCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (snCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
-                && ((snCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (snCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
-                && ((snCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (snCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
-                    //skip the iteration without saving data if data is not being modified
-                    continue;
-                }
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
                 snCustomData.setSnCustomDataPk(0);
                 snCustomData.setRevision(snCustomData.getRevision() + 1);
