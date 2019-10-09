@@ -1,4 +1,4 @@
-// LINT_TAG 83FD811FAE18F6C49FF927F15ABDC4B0EC8A639DBDA6A118C8C87BB4420FD5D9
+// LINT_TAG E71F823093764B436D72CCE168EC53F1EB0DD7A9F182BB8ADBA6C597A5149306
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -790,7 +790,7 @@ class ComplaintHandlingController extends ComponentController {
             let chList = this.domain.getChList();
             chList.push(row);
             this.domain.setChList(chList);
-            this.domain.currentGridResults.push(row);
+            // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }

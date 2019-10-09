@@ -1,4 +1,4 @@
-// LINT_TAG 432E97E2AAD492E275B22EBF0EFFD4DB9FE70EE4F10757AFA57FB48F01E1D451
+// LINT_TAG 8226C8231594FFD1AC5423B9943D75FC7B05BE46FC035B36627557328B42C411
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8262,6 +8262,9 @@ class DataService {
         return this.doPut("gd/getManufacturingPlanAuditList", params);
     }
 
+    traceableConfigurationPrintFunction(params) {
+        return this.doPut("tc/traceableConfigurationPrintFunction", params, undefined, { "responseType": "arraybuffer" });
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
