@@ -1,4 +1,4 @@
-// LINT_TAG 493126AE87E64883FD1337F32DE3DAA869F480992F127F42D4C692E89374682
+// LINT_TAG 5BE79118FF58D0B4F24100D5EF9EBA1FB91D07F3D9D1833C9F0C30268BB9D013
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -84,6 +84,7 @@ public class TCMWORelationsService {
 
     public TCMWORelationDTO validate(String parent, String child, boolean active) {
         final List<String> units = getBusinessUnits();
+        units.removeAll(java.util.Collections.singleton(null));
 
         Transaction transaction;
         TCMWORelationDTO result = new TCMWORelationDTO();
