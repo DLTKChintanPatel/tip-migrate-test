@@ -1,4 +1,4 @@
-// LINT_TAG 8547770927F538AC6C1EEDF4BF62BE6ACA04B4BF732F4E07F1C4E94EF5F350A8
+// LINT_TAG BD0613D74FED7105AF827F8325C1333B1F88A4AD2F0C2817CD6E177524DD086E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5502,8 +5502,10 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO saveUpdateGPlanApprTypeApprGrp(SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
-        BaseDTO response = new BaseDTO();
+    public SaveUpdateGPlanningApprovalTypeRequestDTO saveUpdateGPlanApprTypeApprGrp(
+            SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
+        SaveUpdateGPlanningApprovalTypeRequestDTO response = 
+                new SaveUpdateGPlanningApprovalTypeRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
         if(gPlanApprTypeApprGrpList != null && gPlanApprTypeApprGrpList.size() > 0) {
@@ -5530,6 +5532,17 @@ public class CommonCodeMaintService {
                     gPlanApprTypeApprGrp.setDateModified(currentDate);
                     saveObjectList.add(gPlanApprTypeApprGrp);
                 }
+                //Also update the Approval type
+                GPlanApprTypeApprGrp item = gPlanApprTypeApprGrpList.get(0);
+                GPlanningApprovalType gPlanningApprovalType = 
+                        planningApprovalTypeDAO.getGPlanningApprovalType(
+                                item.getPlanningApprovalType(), 
+                                request.getBusinessUnit());
+                
+                 gPlanningApprovalType.setWhoModified(loginId);
+                 gPlanningApprovalType.setDateModified(currentDate);
+                planningApprovalTypeDAO.saveOrUpdate(gPlanningApprovalType);
+                response.setApprovalType(gPlanningApprovalType);
                 approvalGroupDAO.saveOrUpdateObjects(saveObjectList);
             }
         }

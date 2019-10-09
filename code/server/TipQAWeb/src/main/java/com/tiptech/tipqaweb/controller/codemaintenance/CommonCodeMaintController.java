@@ -1,4 +1,4 @@
-// LINT_TAG F989DCDF2F811E4606832D0208412D8AA73849DE0508E439AD69D2E111D1EBF3
+// LINT_TAG 18426AA11C230737BA2E62189FD7782DE48ACB580CFC36CF654D8699249EA62C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3632,14 +3632,15 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "cm/saveUpdateGPlanApprovalGroup", method = RequestMethod.PUT)
-    public BaseDTO saveUpdateGPlanApprTypeApprGrp(@RequestBody SaveUpdateGPlanApprTypeApprGrpRequestDTO request) {
-        BaseDTO response = null;
+    public SaveUpdateGPlanningApprovalTypeRequestDTO saveUpdateGPlanApprTypeApprGrp(
+            @RequestBody SaveUpdateGPlanApprTypeApprGrpRequestDTO request) {
+        SaveUpdateGPlanningApprovalTypeRequestDTO response = null;
         try {
             if(request != null && request.validate()) {
                 response = commonCodeMaintService.saveUpdateGPlanApprTypeApprGrp(request);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new SaveUpdateGPlanningApprovalTypeRequestDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
