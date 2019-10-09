@@ -1,4 +1,4 @@
-// LINT_TAG FEC9217C85D5E34DC65CF88153DF094D83B5499240C4805992531D474BD87D2D
+// LINT_TAG E6ABCF85D86DDA810FD9BC35B93428766DA8817E43530BE4E2289A09F80E0CBC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -20,7 +20,9 @@ public class GWorkOrdersWithPartDescription extends GWorkOrders {
         setGWorkOrdersPk(((BigDecimal) el[1]).longValue());
         setPartNumber((String) el[2]);
         setPartDescription((String) el[3]);
-        setOrderQty(BigDecimal.valueOf((Double) el[4]));
+        if (!Objects.isNull(el[4])) {
+            setOrderQty(BigDecimal.valueOf((Double) el[4]));
+        }
         if (!Objects.isNull(el[5])) {
             setSchCompleteDate(new Date(((Timestamp) el[5]).getTime()));
         }

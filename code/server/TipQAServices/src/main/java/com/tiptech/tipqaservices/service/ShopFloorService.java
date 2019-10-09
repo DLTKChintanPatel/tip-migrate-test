@@ -1,4 +1,4 @@
-// LINT_TAG B31A4310C4E9F6D6A0EBC4BA154DCDF23EE98471AA53EA15F54EC0876E1D596
+// LINT_TAG 2BC3AEEAACBCB9A40C3883DE713983051BA75AC8CCA3E14DF132A97583CC8D7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2224,6 +2224,9 @@ public class ShopFloorService {
                 snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
                 snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
                 snTransCurrRecord.setDateCodeQuantity(1L);
+                snTransCurrRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+                snTransCurrRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
+                snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
@@ -2460,6 +2463,7 @@ public class ShopFloorService {
     private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
+        specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
