@@ -40,9 +40,9 @@ class dmActionHistoryController extends dmProcessController {
                 } );
             }
             this.loadData();
-            $scope.$on( 'NC_RECORD_CHANGED', function () {
+            $scope.$on('SELECTED_ROW_CHANGED', () => {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            } );
+            });
         }
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
