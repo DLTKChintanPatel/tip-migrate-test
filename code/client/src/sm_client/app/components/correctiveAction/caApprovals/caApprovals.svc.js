@@ -37,7 +37,8 @@ class caApprovalsService {
                 "alignment": 'center',
                 "dataField": 'revision',
                 "dataType":  'string',
-                "caption":   lang.REVISION
+                "caption":   lang.REVISION,
+                "sortOrder": "desc"
             },
             {
                 "alignment": 'center',

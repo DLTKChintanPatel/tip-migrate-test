@@ -28,7 +28,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.procedureToCommonRelationGridData = this.domain.programCodeNcrApprovalData;
         } else if (this.domain.selectedProgram) {
-            this.loadProgramToNcrApprovalData();
+            this.getCommonRelationList();
         }
 
         this.relationDataEdited = false;
@@ -45,13 +45,14 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
 
         var self = this;
         $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
-            self.procedureToCommonRelationGridData = self.domain.programCodeNcrApprovalData;
-            if (self.procedureToCommonRelationGridData && self.procedureToCommonRelationGridData.length > 0) {
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.procedureToCommonRelationGridData[self.selectedRelationIndex];
-                let dataGrid = getGridInstance(self.gridListContainer);
-                dataGrid.selectRows(self.selectedRelation, false);
-            }
+            // self.procedureToCommonRelationGridData = self.domain.programCodeNcrApprovalData;
+            // if (self.procedureToCommonRelationGridData && self.procedureToCommonRelationGridData.length > 0) {
+            //     self.selectedRelationIndex = 0;
+            //     self.selectedRelation = self.procedureToCommonRelationGridData[self.selectedRelationIndex];
+            //     let dataGrid = getGridInstance(self.gridListContainer);
+            //     dataGrid.selectRows(self.selectedRelation, false);
+            // }
+            self.getCommonRelationList();
             self.relationDataEdited = false;
         });
 
@@ -78,7 +79,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         });
     }
 
-    loadProgramToNcrApprovalData() {
+    getCommonRelationList() {
         let param = {
             "commRefNum":   this.domain.selectedProgram.commRefNum,
             "businessUnit": this.domain.selectedProgram.businessUnit
@@ -112,8 +113,8 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
             "businessUnit":  this.userData.businessUnit,
             "critCode":      "",
             "critCodeOrder": 0,
-            "isNew":         true
-
+            "isNew":         true,
+            "commRefNum":    this.domain.selectedProgram.commRefNum
         };
         this.procedureToCommonRelationGridData.push(params);
         this.selectedRelationIndex = this.procedureToCommonRelationGridData.length - 1;
