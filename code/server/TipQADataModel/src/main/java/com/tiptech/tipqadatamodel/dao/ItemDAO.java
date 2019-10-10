@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -3173,6 +3174,47 @@ public class ItemDAO extends BaseDAO {
         } else {
             cr.add(Restrictions.eq("RStatus", "A")); 
         }
+        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        return upper;
+    }
+    
+    @Transactional
+    public SnBomUpper getBomUpper(TcBOMRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
+        
+        if(request.getRev() != null){
+           cr.add(Restrictions.eq("ulRev",  request.getRev())); 
+        } 
+        
+        if(request.getBomConfigId() != null){
+           cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId())); 
+        }
+        
+        if(request.getBomRevision()!= null){
+           cr.add(Restrictions.eq("bomRevision",  request.getBomRevision())); 
+        } 
+        
+        if(request.getUlPartNumber()!= null){
+           cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber())); 
+        }
+        
+        if(request.getUlPartRev()!= null){
+           cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev())); 
+        } 
+        
+        if(request.getWorkOrder()!= null){
+           cr.add(Restrictions.eq("workOrder",  request.getWorkOrder())); 
+        }
+         
+        if(request.getrStatus() == null){
+            cr.add(Restrictions.eq("RStatus", "A")); 
+        } else {
+            cr.add(Restrictions.eq("RStatus", request.getrStatus())); 
+        }
+        
         SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
         return upper;
     }
