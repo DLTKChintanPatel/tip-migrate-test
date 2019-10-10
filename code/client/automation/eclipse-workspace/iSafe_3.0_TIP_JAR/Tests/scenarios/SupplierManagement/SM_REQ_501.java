@@ -31,65 +31,29 @@ public class SM_REQ_501 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		surveyPage= new SurveyResultsPage(obj);
 		
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		
 		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnModalTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
 		
 		queryPage.clickOnDropdownBox("-3");
 		queryPage.selectDropdownValueinSuppilerManagement("-3","SR Category");
-		waitLoadingSpinExist();
 		queryPage.clickOnDropdownBox("-2");
 		queryPage.selectDropdownValueinSuppilerManagement("-2","Contained in List");
-		queryPage.selectDescriptionDropDownForSRCategory("MACHINE SHOPS");
+		queryPage.selectDescriptionDropDownForSRCategory("DEFAULT");
 		
 		clickOnButton("Find");
-		waitLoadingSpinExist();
 		clickOnTab("Survey Results");
 		navigatedTabCheck("Survey Results");
 		
 		surveyPage.retrieveValueFieldLabelsName("Sequence Number");
 		surveyPage.retrieveValueFieldLabelsName("% of Max Weighted Score");
-		surveyPage.retrieveValueFieldLabelsName("% of Quality Passed");
+		surveyPage.retrieveValueFieldLabelsName("% Quantity Passed");
 		
 		if(accessControl.testFailure || queryPage.testFailure || surveyPage.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-	
+	}	
 }

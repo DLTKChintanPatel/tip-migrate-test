@@ -30,7 +30,7 @@ public class SM_REQ_540 extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
+		clickOnAccessControlTab("LogIn Id");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		

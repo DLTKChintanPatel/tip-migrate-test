@@ -1,5 +1,5 @@
 /***
- * The Application shall populate the read only Date Created field using current date when portal user is creating a NC
+ * [TQ-114][SM_REQN_1606] The Application shall populate the read only Date Created field using current date when portal user is creating a NC
  */
 package scenarios.Nonconformance;
 
@@ -32,13 +32,12 @@ public class SM_REQN_1606 extends ApplicationKeywords {
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
 		String currentDate = getCurrentDate("yyyy-MM-dd");
-		
-		waitTime(20);						
+								
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "Date Created", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("Date Created", "lock");
 		
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
 		clickOnSideTab("Nonconformance");
@@ -51,40 +50,18 @@ public class SM_REQN_1606 extends ApplicationKeywords {
 		
 		clickOnConfigurationButton("Save","ncPageContainer");
 		nonConformance.clickOnPopupSave();
-		
-		
+
+		//Reset the Configuration for PO Line number field
+		reLogin();
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab(" NC Type Setup ");
+		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
+		clickOnTab("UI Configuration");
+		ncSetup.deSelectLabelUIConfigurationMIcons("Date Created", "lock");
+		nonConformance.clickOnSaveConfigButton("Save Configuration");
+
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

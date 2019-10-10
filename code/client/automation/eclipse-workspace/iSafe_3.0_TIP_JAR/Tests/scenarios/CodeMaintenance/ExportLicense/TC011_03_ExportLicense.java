@@ -4,13 +4,11 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC011_03_ExportLicense extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC011_03_ExportLicense(BaseClass obj) 
@@ -25,16 +23,16 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
 		String comments = retrieve("Comments");
 		String partNumber=retrieve("PartNumber");
 		String countryCode=retrieve("CountryCode");
 		String exportLicense = retrieve("ExportLicense");
 		String popupHeaderName=retrieve("popupHeaderName");
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Export License");
@@ -43,11 +41,11 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.verifyTabMayPresent("Export License");
 		//WR-V-35484-0420.02
 		testStepInfo("WR-V-35484-0420.02");
-		administration.clickOnTabs("Query");
+		administration.clickOnTab("Query");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
 		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
-		administration.doubleClickOnElement("Export License",exportLicense);
+		administration.clickOnTab("Export License");
 		administration.verifyExportLicenseTabisDisplayed("reporting","Export License");
 		//WR-V-35484-0420.03
 		testStepInfo("WR-V-35484-0420.03");
@@ -102,12 +100,12 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.verifyModifyData("Export License", "Save", "AUTOMATION");
 				
 		testStepInfo("WR-V-35484-0420.32");
-		administration.clickOnTabs("Export License");
+		administration.clickOnTab("Export License");
 		administration.enterDatainInputBox("Export License","Sample","reporting");
 		clickOnConfigurationButton("Cancel","pageContent");
 		administration.verifyModifyData("Export License", "Cancel", exportLicense);
 		
-		/*//WR-V-35484-0420.34
+		//WR-V-35484-0420.34
 		testStepInfo("WR-V-35484-0420.34");
 		//clickOnButton("Audit Trail");
 		administration.verifyRevisionNo("Revision","Save","pageContent","Ok","auditTrailExportLicense","Audit Trail","AUTOMATION1");
@@ -140,6 +138,7 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.enterDatainInputBox("Export License","AUTOMATION1","reporting");
 		administration.verifyHeaderButtoninEditMode("Save");
 		administration.verifyHeaderButtoninEditMode("Cancel");
+		clickOnConfigurationButton("Cancel","pageContent");
 		
 		
 		//WR-V-35484-0420.26
@@ -147,21 +146,25 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		administration.enterDatainCommentInputBox("Comments",comments);
 		clickOnConfigurationButton("Save","pageContent");
 		//clickOnButton("Audit Trail");
-		administration.verifyCommentBox("resultInstructionsContainer",comments);
+		administration.verifyCommentBox("reporting",comments);
 		
 		//WR-V-35484-0420.20//No data avaliable
 		testStepInfo("WR-V-35484-0420.20");
-		clickOnTab("Part Number Relation");
+		clickOnTab("Part Number Relation");		
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Part Number",partNumber);
-		clickOnButton("QUERY");
+		clickOnButton("Query");
 		//administration.selectMultipleFromFindForm("findPartNumberQueryResult","Login Id",partNumber,"findPartNumberQueryResult");
-		administration.clickOnpopupOkButton("OK","findPartNumberRelationQueryResult");
+		administration.clickOnpopupOkButton("Ok","findPartNumberQueryResult");
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Export License");
 		clickOnButton("Audit Trail");
-	    administration.clickOnTabs("Part Number Relation");
-		administration.verifyBeforeStatusInPartNumber("Upper Part Number","Save","pageContent", "F50020","Ok","auditTrailExportLicense","Audit Trail");
+	    administration.clickOnTabs("Part Number Relation", "partNumberRelTab");
+		administration.verifyBeforeStatusInPartNumber("Upper Part Number", partNumber);
+		clickOnTab("Part Number Relation");	
+		clickOnGridRow("elPn", "", true);
+		clickOnConfigurationButton("Delete","elPn");
+		administration.clickonDeletePopupButton("Do you want to Delete the Record","Yes");
 		
 		//WR-V-35484-0420.24
 		testStepInfo("WR-V-35484-0420.24");
@@ -175,75 +178,29 @@ public class TC011_03_ExportLicense extends ApplicationKeywords{
 		//administration.clickOnpopupOkButton("OK","countryCodeRelWarningMess");
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Export License");
-		clickOnButton("Audit Trail");
-		administration.verifyBeforeStatusInCountryCode("Country Code","Save","pageContent", "CAN","Ok","auditCountryCodeRelationListGridContainer","Audit Trail");
-		
-		//WR-V-35484-0420.27
-		testStepInfo("WR-V-35484-0420.27");
-		administration.uploadAttachments("Insert File", "Ok", "Yes");
-		administration.verifyFileMayInsert("Automation Test");
-		
-		//WR-V-35484-0420.28
-		testStepInfo("WR-V-35484-0420.28");
-		administration.deleteAttachment("Remove Attachment", "Ok", "Yes");
-		administration.verifyFileMayDelete("Automation Test");
-		
-		//WR-V-35484-0420.29
-		testStepInfo("WR-V-35484-0420.29");
-		clickOnConfigurationButton("New","pageContent");
-		administration.enterDatainInputBox("Export License","Test","reporting");
-		clickOnConfigurationButton("Cancel","pageContent");
-		clickOnConfigurationButton("New","pageContent");
-		administration.enterDatainInputBox("Export License","Test","reporting");
-		clickOnConfigurationButton("Save","pageContent");
-		
-		//WR-V-35484-0420.30
-		testStepInfo("WR-V-35484-0420.30");
-		administration.enterDatainInputBox("Export License","Test1","reporting");
-		clickOnConfigurationButton("Save","pageContent");
-		administration.enterDatainInputBox("Export License","Test","reporting");
-		clickOnConfigurationButton("Cancel","pageContent");
-		clickOnConfigurationButton("Save","pageContent");
 		
 		//WR-V-35484-0420.16 need to script
 		testStepInfo("WR-V-35484-0420.16");
 		clickOnButton("Audit Trail");
 		administration.verifyPopUpWindow(popupHeaderName);
-		administration.clickOnpopupOkButton("Ok","auditTrailExportLicense");
-*/	
+
+		administration.verifyBeforeStatusInCountryCode("Country Code", countryCode);
+		
+		//WR-V-35484-0420.27
+		testStepInfo("WR-V-35484-0420.27");
+		administration.uploadAttachments("Insert File", "Ok", "Yes");
+		administration.verifyFileMayInsert("Automation_Test");
+		
+		//WR-V-35484-0420.28
+		testStepInfo("WR-V-35484-0420.28");
+		administration.deleteAttachment("Remove Attachment", "Ok", "Yes");
+		administration.verifyFileMayDelete("Automation_Test");
+		
+		//WR-V-35484-0420.29		
+		//WR-V-35484-0420.30
+				
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

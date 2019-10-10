@@ -4305,6 +4305,127 @@ class ncDispositionController extends NonconformanceController {
     //     }
     //     return true;
     // }
+
+    getEditorConfigForStandardDisp() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardDispoModalValue',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForNcDesc() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.isNcUpdating = true;
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.ncDescriptionMemoIsReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncDescription',
+            "readOnly": 'vm.ncDescriptionMemoIsReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForActionNeededMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.isNcUpdating = true;
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.actionNeededMemoIsReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.actionNeededMemo',
+            "readOnly": 'vm.actionNeededMemoIsReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForActionTakenMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.isNcUpdating = true;
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.actionTakenMemoIsReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.actionTakenMemo',
+            "readOnly": 'vm.actionTakenMemoIsReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForAddLetterNcDescription() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.addLetterNcDescription',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForActionNeededMemoAudit() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.actionNeededMemoTextAudit',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForActionTakenMemoAudit() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.actionTakenMemoTextAudit',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default ncDispositionController;

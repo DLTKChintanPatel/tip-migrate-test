@@ -1,12 +1,16 @@
 package automationFramework;
 
+import iSAFE.GOR;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import utilities.DataDriver;
 import utilities.PropertiesFile;
 import utilities.TransferFiles;
 import utilities.XMLReport;
+import utilities.ZapSecurityTest;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -49,6 +53,7 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.UnreachableBrowserException;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.Proxy;
 
 import baseClass.BaseClass;
 
@@ -148,7 +153,7 @@ public class GenericKeywords extends DataDriver
 	}
 
 	public void testResultsFolder(String machineName, String host, String port, String browser, String os,
-			String browserVersion, String osVersion) {
+								  String browserVersion, String osVersion) {
 
 		suiteResultsDir = GenericKeywords.outputDirectory + "/" + machineName.replace(" ", "") + "-" + os + "("
 				+ osVersion + ")" + "-" + browser + "-" + browserVersion;
@@ -256,7 +261,7 @@ public class GenericKeywords extends DataDriver
 	}
 
 	public void openBrowser(String machineName, String host, String port, String browser, String os,
-			String browserVersion, String osVersion) {
+							String browserVersion, String osVersion) {
 
 		platFormName platformName = platFormName.valueOf(os.toUpperCase().trim());
 		browserType browserNamee = browserType.valueOf(browser.toUpperCase().trim());
@@ -266,244 +271,250 @@ public class GenericKeywords extends DataDriver
 		writeToLogFile("INFO", "Opening " + browser + " Browser...");
 
 		try {
-
+			/* Set proxy for ZAP Security Testing*/
+			if(getConfigProperty("RunSecurityTest").equalsIgnoreCase("Yes")) {
+				String proxyAddress = ZapSecurityTest.ZAP_PROXYHOST + ":" + ZapSecurityTest.ZAP_PROXYPORT;
+				Proxy proxy = new Proxy();
+				proxy.setHttpProxy(proxyAddress).setSslProxy(proxyAddress);
+				capability.setCapability("proxy", proxy);
+			}
 			capability.setCapability("newCommandTimeout", getConfigProperty("AppiumTimeOut").toString().trim());
 
 			switch (platformName) {
 
-			case LINUX: /**
-			 * Desired capability configurations for LINUX systems
-			 */
+				case LINUX: /**
+				 * Desired capability configurations for LINUX systems
+				 */
 
-				ChromeOptions options = new ChromeOptions();
-				options.addArguments("test-type");
-				capability.setCapability(ChromeOptions.CAPABILITY, options);
-				capability.setBrowserName("chrome");
-				if (gridExecution.contains("yes")) {
-					driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
-				}
-				break;
-
-			case IOS: /** Desired capability configurations for IOS systems */
-
-				if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING")) {
-
-					capability.setCapability("browser_api_name", "Mbl" + browser + browserVersion);
-					capability.setCapability("os_api_name",
-							machineName.replace(" ", "") + "-" + os + osVersion + "sim");
-					capability.setCapability("record_video", "true");
-
-				} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) {
-
-					if (machineName.toLowerCase().contains("iphone")) {
-						capability.setCapability("browserName", "iPhone");
-
-					} else if (machineName.toLowerCase().contains("ipad")) {
-						capability.setCapability("browserName", "iPad");
-					}
-
-					capability.setCapability("platform", os.toUpperCase());
-					capability.setCapability("device", machineName.toLowerCase());
-
-				} else if (port.trim().toUpperCase().contains("SAUCELABS")) 
-				{
-					capability.setBrowserName("iexplore");
-					capability.setCapability("version", browserVersion);
-					if (os.trim().toUpperCase().contains("LINUX")) {
-						capability.setCapability("platform", os.trim().toUpperCase());
-					} else {
-						capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
-					}
-
-				} else {
-
-					capability.setCapability("platformName", "iOS");
-					capability.setCapability("platformVersion", osVersion);
-					capability.setCapability("deviceName", machineName);
-					capability.setCapability("nativeEvents", false);
-				}
-				driver = new IOSDriver<>(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
-				break;
-
-			case ANDROID: /** Desired capability configurations for Android systems */
-
-				if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING"))
-				{
-					capability.setCapability("browser_api_name", "Mbl" + browser + browserVersion.replace(".0", ""));
-					capability.setCapability("os_api_name",
-							machineName.replace(" ", "") + "-And" + osVersion.replace(".", ""));
-					capability.setCapability("record_video", "true");
-
-				} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) 
-				{
-
-					capability.setCapability("browserName", os.toLowerCase());
-					capability.setCapability("platform", os.toUpperCase());
-					capability.setCapability("device", machineName);
-
-				} else if (port.trim().toUpperCase().contains("SAUCELABS")) 
-				{
-
+					ChromeOptions options = new ChromeOptions();
+					options.addArguments("test-type");
+					capability.setCapability(ChromeOptions.CAPABILITY, options);
 					capability.setBrowserName("chrome");
-					capability.setCapability("version", browserVersion);
-					if (os.trim().toUpperCase().contains("LINUX")) {
-						capability.setCapability("platform", os.trim().toUpperCase());
-					} else {
-						capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
+					if (gridExecution.contains("yes")) {
+						driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
 					}
+					break;
 
-				} else {
+				case IOS: /** Desired capability configurations for IOS systems */
 
-					capability.setCapability("platformName", os.trim().toUpperCase());
-					capability.setCapability("deviceName", "Android");
-					capability.setCapability("udid", udid);
-					capability.setCapability("recreateChromeDriverSessions", true);
-					capability.setCapability("chromedriverExecutable", getConfigProperty("Chrome Driver Path"));
+					if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING")) {
 
-					if (getConfigProperty("AppType").equalsIgnoreCase("web")) {
-						capability.setCapability(CapabilityType.BROWSER_NAME, "chrome");
-					} else {
-						capability.setCapability("appPackage", getConfigProperty("AppPackage1"));
-						capability.setCapability("appActivity", getConfigProperty("AppActivity1"));
-					}
+						capability.setCapability("browser_api_name", "Mbl" + browser + browserVersion);
+						capability.setCapability("os_api_name",
+								machineName.replace(" ", "") + "-" + os + osVersion + "sim");
+						capability.setCapability("record_video", "true");
 
-				}
+					} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) {
 
-				driver = new AndroidDriver<>(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
-				break;
+						if (machineName.toLowerCase().contains("iphone")) {
+							capability.setCapability("browserName", "iPhone");
 
-			case WINDOWS: /** Desired capability configurations for Windows systems */
+						} else if (machineName.toLowerCase().contains("ipad")) {
+							capability.setCapability("browserName", "iPad");
+						}
 
-				if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING")) 
-				{
-					if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
+						capability.setCapability("platform", os.toUpperCase());
+						capability.setCapability("device", machineName.toLowerCase());
 
-						capability.setCapability("browser_api_name", "IE" + browserVersion.replace(".0", ""));
-
-					} else if (browserNamee.toString().equalsIgnoreCase("Firefox")) {
-
-						capability.setCapability("browser_api_name", "FF" + browserVersion.replace(".0", ""));
+					} else if (port.trim().toUpperCase().contains("SAUCELABS"))
+					{
+						capability.setBrowserName("iexplore");
+						capability.setCapability("version", browserVersion);
+						if (os.trim().toUpperCase().contains("LINUX")) {
+							capability.setCapability("platform", os.trim().toUpperCase());
+						} else {
+							capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
+						}
 
 					} else {
 
-						capability.setCapability("browser_api_name", browser + browserVersion.replace(".0", "").trim());
-					}
-					capability.setCapability("os_api_name", "Win" + osVersion);
-					capability.setCapability("record_video", "true");
-
-				} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) 
-				{
-					capability.setCapability("os", os.trim().toUpperCase());
-					capability.setCapability("os_version", osVersion.trim());
-
-					if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
-						capability.setCapability("browser", "IE");
-					} else {
-						capability.setCapability("browser", browser);
-					}
-
-					capability.setCapability("browserVersion", browserVersion);
-
-				} else if (port.trim().toUpperCase().contains("SAUCELABS")) 
-				{
-
-					capability.setBrowserName("chrome");
-					capability.setCapability("version", browserVersion);
-					if (os.trim().toUpperCase().contains("LINUX")) {
-						capability.setCapability("platform", os.trim().toUpperCase());
-					} else {
-						capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
-					}
-
-				} else {
-
-					capability.setCapability("platform", os.trim().toUpperCase());
-
-					if (browserNamee.toString().equalsIgnoreCase("CHROME")) {
-
-						options = new ChromeOptions();
-						options.addArguments("test-type");
-						options.addArguments("disable-infobars");
-						Map<String, Object> chromePrefs = new Hashtable<String, Object>();
-						chromePrefs.put("download.default_directory", getConfigProperty("Download directory"));
-						chromePrefs.put("download.prompt_for_download", true);
-						options.setExperimentalOption("prefs", chromePrefs);
-						capability.setCapability(ChromeOptions.CAPABILITY, options);
-						capability.setBrowserName("chrome");
-
-					} else if (browserNamee.toString().equalsIgnoreCase("FIREFOX")) {
-
-						capability.setBrowserName("firefox");
-
-					} else if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
-
-						capability.setBrowserName("internet explorer");
+						capability.setCapability("platformName", "iOS");
+						capability.setCapability("platformVersion", osVersion);
+						capability.setCapability("deviceName", machineName);
 						capability.setCapability("nativeEvents", false);
-						capability.setCapability("ie.ensureCleanSession", true);
-
-					} else if (browserNamee.toString().equalsIgnoreCase("Edge")) {
-
-						capability.setBrowserName("MicrosoftEdge");
-						capability.setPlatform(Platform.WIN10);
-
 					}
+					driver = new IOSDriver<>(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
+					break;
 
-				}
+				case ANDROID: /** Desired capability configurations for Android systems */
 
-				if (gridExecution.contains("yes")) {
-					driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
-				}
+					if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING"))
+					{
+						capability.setCapability("browser_api_name", "Mbl" + browser + browserVersion.replace(".0", ""));
+						capability.setCapability("os_api_name",
+								machineName.replace(" ", "") + "-And" + osVersion.replace(".", ""));
+						capability.setCapability("record_video", "true");
 
-				maximiseWindow();
-				break;
+					} else if (port.trim().toUpperCase().contains("BROWSERSTACK"))
+					{
 
-			case MAC:
+						capability.setCapability("browserName", os.toLowerCase());
+						capability.setCapability("platform", os.toUpperCase());
+						capability.setCapability("device", machineName);
 
-				if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING")) // (targetExecution.trim().equalsIgnoreCase("Browserstack"))
-				{
-					capability.setCapability("browser_api_name", browser + browserVersion.replace(".0", "").trim());
-					capability.setCapability("os_api_name", "Mac" + osVersion.trim());
-					capability.setCapability("record_video", "true");
+					} else if (port.trim().toUpperCase().contains("SAUCELABS"))
+					{
 
-				} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) // (targetExecution.trim().equalsIgnoreCase("Browserstack"))
-				{
-					capability.setCapability("os", "OS X");
-					capability.setCapability("os_version", osVersion.trim());
-					capability.setCapability("browser", browser);
-					capability.setCapability("browser_version", browserVersion);
-
-				} else if (port.trim().toUpperCase().contains("SAUCELABS")) // (targetExecution.trim().equalsIgnoreCase("SauceLabs"))
-				{
-					capability.setBrowserName("chrome");
-					capability.setCapability("version", browserVersion);
-					if (os.trim().toUpperCase().contains("LINUX")) {
-						capability.setCapability("platform", os.trim().toUpperCase());
-					} else {
-						capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
-					}
-
-				} else {
-
-					capability.setCapability("platform", os.trim().toUpperCase());
-
-					if (browserNamee.toString().equalsIgnoreCase("CHROME")) {
-
-						options = new ChromeOptions();
-						options.addArguments("test-type");
-						capability.setCapability(ChromeOptions.CAPABILITY, options);
 						capability.setBrowserName("chrome");
+						capability.setCapability("version", browserVersion);
+						if (os.trim().toUpperCase().contains("LINUX")) {
+							capability.setCapability("platform", os.trim().toUpperCase());
+						} else {
+							capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
+						}
 
-					} else if (browserNamee.toString().equalsIgnoreCase("SAFARI")) {
+					} else {
 
-						capability.setBrowserName("safari");
+						capability.setCapability("platformName", os.trim().toUpperCase());
+						capability.setCapability("deviceName", "Android");
+						capability.setCapability("udid", udid);
+						capability.setCapability("recreateChromeDriverSessions", true);
+						capability.setCapability("chromedriverExecutable", getConfigProperty("Chrome Driver Path"));
+
+						if (getConfigProperty("AppType").equalsIgnoreCase("web")) {
+							capability.setCapability(CapabilityType.BROWSER_NAME, "chrome");
+						} else {
+							capability.setCapability("appPackage", getConfigProperty("AppPackage1"));
+							capability.setCapability("appActivity", getConfigProperty("AppActivity1"));
+						}
 
 					}
 
-				}
-				if (gridExecution.contains("yes")) {
-					driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
-				}
-				break;
+					driver = new AndroidDriver<>(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
+					break;
+
+				case WINDOWS: /** Desired capability configurations for Windows systems */
+
+					if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING"))
+					{
+						if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
+
+							capability.setCapability("browser_api_name", "IE" + browserVersion.replace(".0", ""));
+
+						} else if (browserNamee.toString().equalsIgnoreCase("Firefox")) {
+
+							capability.setCapability("browser_api_name", "FF" + browserVersion.replace(".0", ""));
+
+						} else {
+
+							capability.setCapability("browser_api_name", browser + browserVersion.replace(".0", "").trim());
+						}
+						capability.setCapability("os_api_name", "Win" + osVersion);
+						capability.setCapability("record_video", "true");
+
+					} else if (port.trim().toUpperCase().contains("BROWSERSTACK"))
+					{
+						capability.setCapability("os", os.trim().toUpperCase());
+						capability.setCapability("os_version", osVersion.trim());
+
+						if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
+							capability.setCapability("browser", "IE");
+						} else {
+							capability.setCapability("browser", browser);
+						}
+
+						capability.setCapability("browserVersion", browserVersion);
+
+					} else if (port.trim().toUpperCase().contains("SAUCELABS"))
+					{
+
+						capability.setBrowserName("chrome");
+						capability.setCapability("version", browserVersion);
+						if (os.trim().toUpperCase().contains("LINUX")) {
+							capability.setCapability("platform", os.trim().toUpperCase());
+						} else {
+							capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
+						}
+
+					} else {
+
+						capability.setCapability("platform", os.trim().toUpperCase());
+
+						if (browserNamee.toString().equalsIgnoreCase("CHROME")) {
+
+							options = new ChromeOptions();
+							options.addArguments("test-type");
+							options.addArguments("disable-infobars");
+							Map<String, Object> chromePrefs = new Hashtable<String, Object>();
+							chromePrefs.put("download.default_directory", getConfigProperty("Download directory"));
+							chromePrefs.put("download.prompt_for_download", true);
+							options.setExperimentalOption("prefs", chromePrefs);
+							capability.setCapability(ChromeOptions.CAPABILITY, options);
+							capability.setBrowserName("chrome");
+
+						} else if (browserNamee.toString().equalsIgnoreCase("FIREFOX")) {
+
+							capability.setBrowserName("firefox");
+
+						} else if (browserNamee.toString().equalsIgnoreCase("InternetExplorer")) {
+
+							capability.setBrowserName("internet explorer");
+							capability.setCapability("nativeEvents", false);
+							capability.setCapability("ie.ensureCleanSession", true);
+
+						} else if (browserNamee.toString().equalsIgnoreCase("Edge")) {
+
+							capability.setBrowserName("MicrosoftEdge");
+							capability.setPlatform(Platform.WIN10);
+
+						}
+
+					}
+
+					if (gridExecution.contains("yes")) {
+						driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
+					}
+
+					maximiseWindow();
+					break;
+
+				case MAC:
+
+					if (port.trim().toUpperCase().contains("CROSSBROWSERTESTING")) // (targetExecution.trim().equalsIgnoreCase("Browserstack"))
+					{
+						capability.setCapability("browser_api_name", browser + browserVersion.replace(".0", "").trim());
+						capability.setCapability("os_api_name", "Mac" + osVersion.trim());
+						capability.setCapability("record_video", "true");
+
+					} else if (port.trim().toUpperCase().contains("BROWSERSTACK")) // (targetExecution.trim().equalsIgnoreCase("Browserstack"))
+					{
+						capability.setCapability("os", "OS X");
+						capability.setCapability("os_version", osVersion.trim());
+						capability.setCapability("browser", browser);
+						capability.setCapability("browser_version", browserVersion);
+
+					} else if (port.trim().toUpperCase().contains("SAUCELABS")) // (targetExecution.trim().equalsIgnoreCase("SauceLabs"))
+					{
+						capability.setBrowserName("chrome");
+						capability.setCapability("version", browserVersion);
+						if (os.trim().toUpperCase().contains("LINUX")) {
+							capability.setCapability("platform", os.trim().toUpperCase());
+						} else {
+							capability.setCapability("platform", os.trim().toUpperCase() + " " + osVersion);
+						}
+
+					} else {
+
+						capability.setCapability("platform", os.trim().toUpperCase());
+
+						if (browserNamee.toString().equalsIgnoreCase("CHROME")) {
+
+							options = new ChromeOptions();
+							options.addArguments("test-type");
+							capability.setCapability(ChromeOptions.CAPABILITY, options);
+							capability.setBrowserName("chrome");
+
+						} else if (browserNamee.toString().equalsIgnoreCase("SAFARI")) {
+
+							capability.setBrowserName("safari");
+
+						}
+
+					}
+					if (gridExecution.contains("yes")) {
+						driver = new RemoteWebDriver(new URL("http://" + host + ":" + port + "/wd/hub"), capability);
+					}
+					break;
 			}
 
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
@@ -586,35 +597,35 @@ public class GenericKeywords extends DataDriver
 		WebElement webElement = null;
 		identifierType i = identifierType.valueOf(identifier);
 		switch (i) {
-		case xpath:
-			webElement = driver.findElement(By.xpath(locator));
-			break;
-		case id:
-			webElement = driver.findElement(By.id(locator));
-			break;
-		case name:
-			webElement = driver.findElement(By.name(locator));
-			break;
-		case lnktext:
-			webElement = driver.findElement(By.linkText(locator));
-			break;
-		case partiallinktext:
-			webElement = driver.findElement(By.partialLinkText(locator));
-			break;
-		case classname:
-			webElement = driver.findElement(By.className(locator));
-			break;
-		case cssselector:
-			webElement = driver.findElement(By.cssSelector(locator));
-			break;
-		case tagname:
-			webElement = driver.findElement(By.tagName(locator));
-			break;
-		case androiduiautomator:
-			webElement = ((AndroidDriver<WebElement>) driver).findElementByAndroidUIAutomator(locator);
-			break;
-		default:
-			writeToLogFile("Error", "Element not found '" + locator + "'");
+			case xpath:
+				webElement = driver.findElement(By.xpath(locator));
+				break;
+			case id:
+				webElement = driver.findElement(By.id(locator));
+				break;
+			case name:
+				webElement = driver.findElement(By.name(locator));
+				break;
+			case lnktext:
+				webElement = driver.findElement(By.linkText(locator));
+				break;
+			case partiallinktext:
+				webElement = driver.findElement(By.partialLinkText(locator));
+				break;
+			case classname:
+				webElement = driver.findElement(By.className(locator));
+				break;
+			case cssselector:
+				webElement = driver.findElement(By.cssSelector(locator));
+				break;
+			case tagname:
+				webElement = driver.findElement(By.tagName(locator));
+				break;
+			case androiduiautomator:
+				webElement = ((AndroidDriver<WebElement>) driver).findElementByAndroidUIAutomator(locator);
+				break;
+			default:
+				writeToLogFile("Error", "Element not found '" + locator + "'");
 		}
 		return webElement;
 	}
@@ -623,32 +634,32 @@ public class GenericKeywords extends DataDriver
 		WebElement webElement = null;
 		identifierType i = identifierType.valueOf(identifier);
 		switch (i) {
-		case xpath:
-			webElement = driverElement.findElement(By.xpath("."+locator));
-			break;
-		case id:
-			webElement = driverElement.findElement(By.id(locator));
-			break;
-		case name:
-			webElement = driverElement.findElement(By.name(locator));
-			break;
-		case lnktext:
-			webElement = driverElement.findElement(By.linkText(locator));
-			break;
-		case partiallinktext:
-			webElement = driverElement.findElement(By.partialLinkText(locator));
-			break;
-		case classname:
-			webElement = driverElement.findElement(By.className(locator));
-			break;
-		case cssselector:
-			webElement = driverElement.findElement(By.cssSelector(locator));
-			break;
-		case tagname:
-			webElement = driverElement.findElement(By.tagName(locator));
-			break;       
-		default:
-			writeToLogFile("Error", "Element not found '" + locator     + "'");
+			case xpath:
+				webElement = driverElement.findElement(By.xpath("."+locator));
+				break;
+			case id:
+				webElement = driverElement.findElement(By.id(locator));
+				break;
+			case name:
+				webElement = driverElement.findElement(By.name(locator));
+				break;
+			case lnktext:
+				webElement = driverElement.findElement(By.linkText(locator));
+				break;
+			case partiallinktext:
+				webElement = driverElement.findElement(By.partialLinkText(locator));
+				break;
+			case classname:
+				webElement = driverElement.findElement(By.className(locator));
+				break;
+			case cssselector:
+				webElement = driverElement.findElement(By.cssSelector(locator));
+				break;
+			case tagname:
+				webElement = driverElement.findElement(By.tagName(locator));
+				break;
+			default:
+				writeToLogFile("Error", "Element not found '" + locator     + "'");
 		}
 		return webElement;
 	}
@@ -657,32 +668,32 @@ public class GenericKeywords extends DataDriver
 		List<WebElement> webElements = new ArrayList<WebElement>();
 		identifierType i = identifierType.valueOf(identifier);
 		switch (i) {
-		case xpath:
-			webElements = driverElement.findElements(By.xpath("."+locator));
-			break;
-		case id:
-			webElements = driverElement.findElements(By.id(locator));
-			break;
-		case name:
-			webElements = driverElement.findElements(By.name(locator));
-			break;
-		case lnktext:
-			webElements = driverElement.findElements(By.linkText(locator));
-			break;
-		case partiallinktext:
-			webElements = driverElement.findElements(By.partialLinkText(locator));
-			break;
-		case classname:
-			webElements = driverElement.findElements(By.className(locator));
-			break;
-		case cssselector:
-			webElements = driverElement.findElements(By.cssSelector(locator));
-			break;
-		case tagname:
-			webElements = driverElement.findElements(By.tagName(locator));
-			break;       
-		default:
-			writeToLogFile("Error", "Element not found '" + locator     + "'");
+			case xpath:
+				webElements = driverElement.findElements(By.xpath("."+locator));
+				break;
+			case id:
+				webElements = driverElement.findElements(By.id(locator));
+				break;
+			case name:
+				webElements = driverElement.findElements(By.name(locator));
+				break;
+			case lnktext:
+				webElements = driverElement.findElements(By.linkText(locator));
+				break;
+			case partiallinktext:
+				webElements = driverElement.findElements(By.partialLinkText(locator));
+				break;
+			case classname:
+				webElements = driverElement.findElements(By.className(locator));
+				break;
+			case cssselector:
+				webElements = driverElement.findElements(By.cssSelector(locator));
+				break;
+			case tagname:
+				webElements = driverElement.findElements(By.tagName(locator));
+				break;
+			default:
+				writeToLogFile("Error", "Element not found '" + locator     + "'");
 		}
 		return webElements;
 	}
@@ -691,32 +702,32 @@ public class GenericKeywords extends DataDriver
 		List<WebElement> webElements = new ArrayList<WebElement>();
 		identifierType i = identifierType.valueOf(identifier);
 		switch (i) {
-		case xpath:
-			webElements = driver.findElements(By.xpath(locator));
-			break;
-		case id:
-			webElements = driver.findElements(By.id(locator));
-			break;
-		case name:
-			webElements = driver.findElements(By.name(locator));
-			break;
-		case lnktext:
-			webElements = driver.findElements(By.linkText(locator));
-			break;
-		case partiallinktext:
-			webElements = driver.findElements(By.partialLinkText(locator));
-			break;
-		case classname:
-			webElements = driver.findElements(By.className(locator));
-			break;
-		case cssselector:
-			webElements = driver.findElements(By.cssSelector(locator));
-			break;
-		case tagname:
-			webElements = driver.findElements(By.tagName(locator));
-			break;       
-		default:
-			writeToLogFile("Error", "Element not found '" + locator     + "'");
+			case xpath:
+				webElements = driver.findElements(By.xpath(locator));
+				break;
+			case id:
+				webElements = driver.findElements(By.id(locator));
+				break;
+			case name:
+				webElements = driver.findElements(By.name(locator));
+				break;
+			case lnktext:
+				webElements = driver.findElements(By.linkText(locator));
+				break;
+			case partiallinktext:
+				webElements = driver.findElements(By.partialLinkText(locator));
+				break;
+			case classname:
+				webElements = driver.findElements(By.className(locator));
+				break;
+			case cssselector:
+				webElements = driver.findElements(By.cssSelector(locator));
+				break;
+			case tagname:
+				webElements = driver.findElements(By.tagName(locator));
+				break;
+			default:
+				writeToLogFile("Error", "Element not found '" + locator     + "'");
 		}
 		return webElements;
 	}
@@ -732,7 +743,7 @@ public class GenericKeywords extends DataDriver
 		}
 	}
 
-	public void waitForElement(WebElement driverElement, String objectLocator,int timeout) 
+	public void waitForElement(WebElement driverElement, String objectLocator,int timeout)
 	{
 		try {
 			driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
@@ -743,7 +754,7 @@ public class GenericKeywords extends DataDriver
 						findWebElement(objectLocator);
 					}else {
 						findWebElementFrom(driverElement, objectLocator);
-					}					
+					}
 					break;
 				} catch (InvalidSelectorException e) {
 					testStepFailed("Invalid Selector Exception occured for locator [" + locator
@@ -780,7 +791,7 @@ public class GenericKeywords extends DataDriver
 			// Re-setting the implicit wait is set for the life of the WebDriver
 			// object instance
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
-		}	
+		}
 	}
 
 	public void waitForElement(String objectLocator, int timeout){
@@ -949,7 +960,7 @@ public class GenericKeywords extends DataDriver
 				} catch (StaleElementReferenceException e) {
 					writeToLogFile("Info", "StaleElementReferenceException occured. Retrying..............");
 					waitTimeForException(1);
-				} catch (NoSuchElementException e) {	
+				} catch (NoSuchElementException e) {
 					writeToLogFile("Info", "NoSuchElementException occured. Retrying..............");
 					waitTimeForException(1);
 				} catch (ElementNotVisibleException e) {
@@ -989,7 +1000,7 @@ public class GenericKeywords extends DataDriver
 				} catch (StaleElementReferenceException e) {
 					writeToLogFile("Info", "StaleElementReferenceException occured. Retrying..............");
 					waitTimeForException(1);
-				} catch (NoSuchElementException e) {	
+				} catch (NoSuchElementException e) {
 					writeToLogFile("Info", "NoSuchElementException occured. Retrying..............");
 					waitTimeForException(1);
 				} catch (ElementNotVisibleException e) {
@@ -1070,7 +1081,7 @@ public class GenericKeywords extends DataDriver
 				} catch (StaleElementReferenceException e) {
 					writeToLogFile("Info", "StaleElementReferenceException occured. Retrying..............");
 					waitTimeForException(1);
-				} catch (NoSuchElementException e) {	
+				} catch (NoSuchElementException e) {
 					writeToLogFile("Info", "NoSuchElementException occured. Retrying..............");
 					waitTimeForException(1);
 				} catch (ElementNotVisibleException e) {
@@ -1183,7 +1194,7 @@ public class GenericKeywords extends DataDriver
 		catch (Exception E) {
 			return false;
 		}
-	}	
+	}
 
 	public void verifyElementIsDisplayed(String objLocator) {
 
@@ -1213,7 +1224,7 @@ public class GenericKeywords extends DataDriver
 				} catch (StaleElementReferenceException e) {
 					writeToLogFile("Info", "StaleElementReferenceException occured. Retrying..............");
 					waitTimeForException(1);
-				} catch (NoSuchElementException e) {	
+				} catch (NoSuchElementException e) {
 					writeToLogFile("Info", "NoSuchElementException occured. Retrying..............");
 					waitTimeForException(1);
 				} catch (ElementNotVisibleException e) {
@@ -1255,7 +1266,7 @@ public class GenericKeywords extends DataDriver
 				} catch (StaleElementReferenceException e) {
 					writeToLogFile("Info", "StaleElementReferenceException occured. Retrying..............");
 					waitTimeForException(1);
-				} catch (NoSuchElementException e) {	
+				} catch (NoSuchElementException e) {
 					writeToLogFile("Info", "NoSuchElementException occured. Retrying..............");
 					waitTimeForException(1);
 				} catch (ElementNotVisibleException e) {
@@ -1498,7 +1509,7 @@ public class GenericKeywords extends DataDriver
 					testStepFailed("Unable to retrieve value for the attribute["+attributeName+"] from "+locatorDescription+" element within "+elementLoadWaitTime+" seconds", "");
 
 				}
-			}			
+			}
 		}finally {
 			// Re-setting the implicit wait is set for the life of the WebDriver
 			// object instance
@@ -1715,7 +1726,7 @@ public class GenericKeywords extends DataDriver
 				if (i == elementLoadWaitTime) {
 					testStepFailed("Switching to frame " + locatorDescription +" did not happen within "+elementLoadWaitTime+" seconds", "");
 				}
-			}			
+			}
 		}finally{
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
 		}
@@ -1737,15 +1748,17 @@ public class GenericKeywords extends DataDriver
 		}
 	}
 
-	public void clearEditBox(String objLocator)	{	
+	public void clearEditBox(String objLocator)	{
+		testStepInfo("[Start]: "+getMethodName());
 		try{
 			driver.manage().timeouts().implicitlyWait(0,TimeUnit.SECONDS);
 			for (int i = 1; i <= elementLoadWaitTime; i++) {
 				try {
-
-					webElement = findWebElement(objLocator);
-					webElement.click();
-					webElement.clear();
+					findWebElement(objLocator).click();
+					if(objLocator.contains("input"))
+						findWebElement(objLocator).clear();
+					else
+						findWebElement(objLocator + "//input").clear();
 					writeToLogFile("INFO", locatorDescription+" text field is cleared");
 					break;
 				} catch (InvalidSelectorException e) {
@@ -1777,7 +1790,8 @@ public class GenericKeywords extends DataDriver
 			}
 		}finally{
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
-		}		  
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 
 	public void rightClick(String objLocator) {
@@ -1861,7 +1875,7 @@ public class GenericKeywords extends DataDriver
 			}
 		}finally{
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
-		}		
+		}
 	}
 
 	public boolean isElementPresent(String objectLocator) {
@@ -2108,7 +2122,7 @@ public class GenericKeywords extends DataDriver
 		try {
 			driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
 			for (int i = 1; i <= timeout; i++) {
-				try {	
+				try {
 					if (isElementDisplayed(driverElement,objectLocator)) {
 						break;
 					} else {
@@ -2148,7 +2162,7 @@ public class GenericKeywords extends DataDriver
 			// Re-setting the implicit wait is set for the life of the WebDriver
 			// object instance
 			driver.manage().timeouts().implicitlyWait(implicitlyWaitTime, TimeUnit.SECONDS);
-		}	
+		}
 	}
 
 	public void waitForElementToDisplay(String objectLocator, int timeout){
@@ -2340,7 +2354,7 @@ public class GenericKeywords extends DataDriver
 			locator = identifyByAndLocator.substring(identifyByAndLocator.indexOf("=", 0) + 1);
 			writeToLogFile("INFO", currentExecutionMachineName + " - Locator Description : " + locatorDescription);
 			writeToLogFile("INFO", currentExecutionMachineName + " - Identify Type: " + identifier);
-			writeToLogFile("INFO", currentExecutionMachineName + " - Locator: " + locator);	
+			writeToLogFile("INFO", currentExecutionMachineName + " - Locator: " + locator);
 			GenericKeywords.idType = identifierType.valueOf(identifier);
 		}
 	}
@@ -2526,5 +2540,235 @@ public class GenericKeywords extends DataDriver
 		GenericKeywords.writeToLogFile("INFO", "############# Start of Test Case["+currentTestCaseName+"] : " + testCaseDescription + " #############");
 		XmlReport(testCaseDescription, currentExecutionMachineName, currentTestCaseName);
 
+	}
+	/***
+	 * assertEquals with string for pass fail
+	 *
+	 * @param actualValue
+	 * @param expectedValue
+	 * @param message
+	 */
+	public void assertEquals(String actualValue, String expectedValue, String message) {
+		testStepInfo("[Start]: "+getMethodName());
+		if (!actualValue.equals(expectedValue)){
+			testStepFailed(message+". Actual value: "+ actualValue + " is not same as expected value: " + expectedValue);
+		}else {
+			testStepPassed( "Actual value: "+ actualValue + " is same as expected value: " + expectedValue);
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	/***
+	 * assertEquals with boolean for pass fail
+	 *
+	 * @param actualValue
+	 * @param expectedValue
+	 * @param message
+	 */
+	public void assertEquals(boolean actualValue, boolean expectedValue, String message) {
+		testStepInfo("[Start]: "+getMethodName());
+		if (actualValue != expectedValue){
+			testStepFailed(message+". Actual value: " + actualValue+ " is not same as expected value: " + expectedValue);
+		}
+		else{
+			testStepPassed( "Actual value: " + actualValue+ " is same as expected value: " + expectedValue);
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	/***
+	 * Wait and get element by presence
+	 * @param locator
+	 * @param timeout
+	 * @return  WebElement
+	 */
+	public WebElement waitAndGetElementByPresence(String locator, int timeout){
+
+		WebElement element = null;
+		if (timeout > 0) {
+			timeout = timeout;
+		} else {
+			timeout = elementLoadWaitTime;
+		}
+		WebDriverWait wait = new WebDriverWait(driver, timeout);
+		element = wait.until(ExpectedConditions.refreshed(ExpectedConditions.presenceOfElementLocated(formLocatorBy(locator))));
+		return element;
+	}
+
+	/***
+	 * Wait and get element by visibility
+	 * @param locator
+	 * @param timeout
+	 * @return  WebElement
+	 */
+	public WebElement waitAndGetElementByVisibility(String locator, int timeout){
+		WebElement element = null;
+		if (timeout > 0) {
+			timeout = timeout;
+		} else {
+			timeout = elementLoadWaitTime;
+		}
+		WebDriverWait wait = new WebDriverWait(driver, timeout);
+		element = wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfElementLocated(formLocatorBy(locator))));
+		return element;
+	}
+
+	/***
+	 * Wait and get by clickable element
+	 * @param locator
+	 * @param timeout
+	 * @return  WebElement
+	 */
+	public WebElement waitAndGetElementByClickable(String locator, int timeout){
+		WebElement element = null;
+		if (timeout > 0) {
+			timeout = timeout;
+		} else {
+			timeout = elementLoadWaitTime;
+		}
+		WebDriverWait wait = new WebDriverWait(driver, timeout);
+		element = wait.until(ExpectedConditions.refreshed(ExpectedConditions.elementToBeClickable(formLocatorBy(locator))));
+		return element;
+	}
+
+	/***
+	 * Form locator using By functionality
+	 * @param fullLocator
+	 * @return  formed locator using By
+	 */
+	public By formLocatorBy(String fullLocator) {
+		By formedLocator = null;
+		parseidentifyByAndlocator(fullLocator);
+		identifierType i = identifierType.valueOf(identifier);
+		switch (i) {
+			case xpath:
+				formedLocator = By.xpath(locator);
+				break;
+			case id:
+				formedLocator = By.id(locator);
+				break;
+			case name:
+				formedLocator = By.name(locator);
+				break;
+			case lnktext:
+				formedLocator = By.linkText(locator);
+				break;
+			case partiallinktext:
+				formedLocator = By.partialLinkText(locator);
+				break;
+			case classname:
+				formedLocator = By.className(locator);
+				break;
+			case cssselector:
+				formedLocator = By.cssSelector(locator);
+				break;
+			case tagname:
+				formedLocator = By.tagName(locator);
+				break;
+		}
+		return formedLocator;
+	}
+
+	/***
+	 * Click on element
+	 * @param locator
+	 * @param condition
+	 * @param scriptExecutor
+	 * @param timeout
+	 */
+	public void clickElement(String locator, String condition, boolean scriptExecutor, boolean loadingSpinner, int timeout) {
+		WebElement element = null;
+
+		if (timeout > 0) {
+			timeout = timeout;
+		}
+		else{
+			timeout = elementLoadWaitTime;
+		}
+
+		if (condition.equalsIgnoreCase("visible")) {
+			element = waitAndGetElementByVisibility(locator, timeout);
+		} else if (condition.equalsIgnoreCase("present")) {
+			element = waitAndGetElementByPresence(locator, timeout);
+		} else {
+			element = waitAndGetElementByClickable(locator, timeout);
+		}
+
+		Actions hover = new Actions(driver);
+		hover.moveToElement(element).build().perform();
+
+		if (scriptExecutor){
+			driver.executeScript("arguments[0].click();", element);
+		} else {
+			element.click();
+		}
+
+		if (loadingSpinner){
+			waitForLoadingSpinner(elementLoadWaitTime);
+		}
+	}
+
+	/***
+	 * Wait for loading spinner visibility in application
+	 * @param timeout
+	 */
+	public void waitForLoadingSpinner(long timeout) {
+		List<WebElement> spinner_control = null;
+		try {
+			WebDriverWait wait=new WebDriverWait(driver, 5);
+			spinner_control  = wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfAllElementsLocatedBy(formLocatorBy(GOR.loadingSpin))));
+			long end_time = System.currentTimeMillis() + timeout*1000;
+			while (spinner_control.size() > 0) {
+				spinner_control  = wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfAllElementsLocatedBy(formLocatorBy(GOR.loadingSpin))));
+				if (System.currentTimeMillis() > end_time) {
+					break;
+				}
+			}
+		}
+		catch(Exception e) {
+		}
+	}
+
+	/***
+	 * assertNotEquals with string for pass fail
+	 *
+	 * @param actualValue
+	 * @param expectedValue
+	 * @param message
+	 */
+	public void assertNotEquals(String actualValue, String expectedValue, String message) {
+		testStepInfo("[Start]: "+getMethodName());
+		if (!actualValue.equals(expectedValue)){
+			testStepPassed( "Actual value: "+ actualValue + " is not same as expected value: " + expectedValue);
+		}else {
+			testStepFailed(message+". Actual value: "+ actualValue + " is same as expected value: " + expectedValue);
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	/***
+	 * assertNotEquals with boolean for pass fail
+	 *
+	 * @param actualValue
+	 * @param expectedValue
+	 * @param message
+	 */
+	public void assertNotEquals(boolean actualValue, boolean expectedValue, String message) {
+		testStepInfo("[Start]: "+getMethodName());
+		if (actualValue != expectedValue){
+			testStepPassed( "Actual value: " + actualValue+ " is not same as expected value: " + expectedValue);
+		}
+		else{
+			testStepFailed(message+". Actual value: "+ actualValue + " is same as expected value: " + expectedValue);
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+	/***
+	 * Get current method name
+	 * @return current method name
+	 */
+	public String getMethodName(){
+		StackTraceElement[] stackTrace = new Throwable().getStackTrace();
+		return stackTrace[1].getMethodName();
 	}
 }

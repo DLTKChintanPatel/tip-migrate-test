@@ -45,35 +45,17 @@ public class SM_REQN_1573 extends ApplicationKeywords {
 		//String suppilerName = retrieve("SuppilerName");
 
 
-		login(username,password);
-		
-		clickOnSideTab("Access Control");
-		
-		clickOnAccessControlTab("LogIn Id");
-		
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		
-		clickOnButton("Ok");
-		
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		
 		clickOnAccessControlTab("Supplier Master");
-		
-		waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 20);
-		
-		//waitTime(20);
-		
-		SupplierManagement.selectSupplierCategory("Supplier Number");
-		
-		SupplierManagement.selectSupplierCategorySearchOptions("Which is not blank");
-		
 		clickOnButton("Find");
-		
+		clickOnButton("Find");
 		SupplierManagement.verifyitNavigatedTocorrespondingSupplierSubTiers();
-		
-		logout();
-		
-		if ( accessControl.testFailure || SupplierManagement.testFailure) {
+
+		if ( obj.testFailure || SupplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 	}	

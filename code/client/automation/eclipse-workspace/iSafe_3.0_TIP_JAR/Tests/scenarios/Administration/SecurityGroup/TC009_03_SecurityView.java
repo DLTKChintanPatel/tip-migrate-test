@@ -35,18 +35,17 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		String securityGroup = retrieve("SecurityGroup");
 		String securityGroupDescription = retrieve("Description");
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
 		String val=retrieve("value");
 		String val1=retrieve("value1");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
+		clickOnAccessControlTab("Security Group");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		//administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		waitTime(3);
 		//WR-V-35484-0110.01
 		testStepInfo("WR-V-35484-0110.01");
 		clickOnTab("Security View");
@@ -124,25 +123,25 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 //		testStepInfo("WR-V-35484-0110.25");
 //		administration.verifyCheckboxDefaultingtoFalse("Allow viewing of archive data");
 //		//WR-V-35484-0110.26
-		testStepInfo("WR-V-35484-0110.27");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
+//		testStepInfo("WR-V-35484-0110.27");
+//		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
 		//WR-V-35484-0110.27
-		testStepInfo("WR-V-35484-0110.28");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
+//		testStepInfo("WR-V-35484-0110.28");
+//		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
 		//WR-V-35484-0110.29
-		testStepInfo("WR-V-35484-0110.29");
-		administration.verifyCheckboxDefaultingtoFalse("Allow user to Query Local Business Unit data from the Master Business Unit");
+//		testStepInfo("WR-V-35484-0110.29");
+//		administration.verifyCheckboxDefaultingtoFalse("Allow user to Query Local Business Unit data from the Master Business Unit");
 
 		//WR-V-35484-0110.30
-		testStepInfo("WR-V-35484-0110.30");
-		accessControl.verifycheckboxDisabled("Allow user to Query Local Business Unit data from the Master Business Unit");
+//		testStepInfo("WR-V-35484-0110.30");
+//		accessControl.verifycheckboxDisabled("Allow user to Query Local Business Unit data from the Master Business Unit");
 		//WR-V-35484-0110.26
-		testStepInfo("WR-V-35484-0110.31");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
-		//WR-V-35484-0110.27
-		testStepInfo("WR-V-35484-0110.32");
-		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
-		
+//		testStepInfo("WR-V-35484-0110.31");
+//		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
+//		//WR-V-35484-0110.27
+//		testStepInfo("WR-V-35484-0110.32");
+//		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow viewing of archive data");
+
 		//WR-V-35484-0110.33
 		testStepInfo("WR-V-35484-0110.33");
 		administration.verifyCheckboxHeaderLabel("Item Master Control");
@@ -215,7 +214,7 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		//administration.verifyCheckboxDefaultingtoFalseProcess("IP");
 		//WR-V-35484-0110.55
 		//testStepInfo("WR-V-35484-0110.55");
-	
+
 		//WR-V-35484-0110.56
 		testStepInfo("WR-V-35484-0110.49");
 		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("IP");
@@ -227,7 +226,7 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		//administration.verifyCheckboxDefaultingtoFalseProcess("RI");
 		//WR-V-35484-0110.59
 		//testStepInfo("WR-V-35484-0110.54");
-	
+
 		//WR-V-35484-0110.60
 		testStepInfo("WR-V-35484-0110.50");
 		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("RI");
@@ -257,9 +256,8 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
-		waitTime(10);
 		clickOnTab("Security View");
-		administration.verifyCheckboxDefaultingtoFalse("Allow viewing of archive data");
+//		administration.verifyCheckboxDefaultingtoFalse("Allow viewing of archive data");
 		//In this we can uncheck Allow viewing of archiving data because we can further run it may conflicts
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Business Unit");
@@ -268,45 +266,8 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		setup.deselectCheckbox("Enable Data Archiving");
 		accessControl.clickOnConfigurationButton("Save","pageContent");
 
-
-
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

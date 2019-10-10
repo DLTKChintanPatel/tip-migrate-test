@@ -3,6 +3,7 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.PartStatus;
@@ -12,12 +13,9 @@ import pages.SupplierManagementModule.*;
 public class SM_REQ_548 extends ApplicationKeywords {
 
 	BaseClass obj;
-	AccessControl accessControl;
-	Login_Logout login_logout;
-	Setup setup;
+	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
-	GeneralTabPage gt;
-	PartStatus partstatus;
+	Nonconformance nonconformance;
 
 	public SM_REQ_548(BaseClass obj) {
 		super(obj);
@@ -29,70 +27,35 @@ public class SM_REQ_548 extends ApplicationKeywords {
 	public void tC_SM_REQ_548() 
 	{
 		obj.driver = driver;
-		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
-		supplierManagement =new SupplierManagement(obj);
-		gt = new GeneralTabPage(obj);
-		partstatus = new PartStatus(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
-		String loginId = retrieve("LoginId");
+		supplierMaster = new SupplierMaster(obj);
+		nonconformance = new Nonconformance(obj);
+		supplierManagement = new SupplierManagement(obj);
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
-		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnConfigurationButton("Create", "pageContent");
+		String supplierNameValue = getConfigProperty("TestDataPrefix") + getRandomString(4).toUpperCase();
+		nonconformance.setValueInSpecificField("Supplier", supplierNameValue);
+		selectDropDownValue("SR Category", "", true, false);
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Query", false);
+		supplierManagement.selectSupplierFindType("Supplier Number", false);
+		supplierManagement.selectSupplierFilterType("Equals", false);
+		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", supplierNameValue);
+		clickOnButton("Find", false);
+		clickOnGridRow(supplierMaster.divIDsmListGridContainer, supplierNameValue, false);
+		clickOnTab("Address", false);
+		clickOnButton("New", false);
+		nonconformance.setValueInSpecificField("Site Code", "100");
+		clickOnConfigurationButton("Save", "pageContent");
 		clickOnTab("Part Status");
-		supplierManagement.navigatedTabCheck("Part Status");
-		supplierManagement.deleteDetailsinGrid(); 
-		clickOnTab("General");
-		clickOnTab("Part Status");
-		partstatus.manipulation();
+		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
 		clickOnButton("Query");
-		supplierManagement.multiselectPartyStatus(3);
-		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.datasizeVerification("dx-datagrid-rowsview",4);
+		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDpartNumberListGridContainer, true);
+		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
 
-
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (supplierMaster.testFailure || supplierManagement.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7EC2CC56BE229534D47381276A4CE0F99B6724A85B4AA40842F963BC127CC320
+// LINT_TAG A788E5889B8F7980AC303E3F124C57057183A061AEBB6200FABE42EBD5B49E68
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -677,6 +677,8 @@ class CaFollowUpController extends CorrectiveActionController {
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
             this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
+            this.setElementState( "effectVerified", "F", "O", this.caType.effectiveness, "F" );
+            this.setElementState( "effectivenessText", "F", "O", this.caType.mustEnterEffectivenessText, "F");
             $('#followupText').attr('contenteditable', !this.lookUpUIElementById["followupText"].isReadOnly);
             $('#effectivenessText').attr('contenteditable', !this.lookUpUIElementById["effectivenessText"].isReadOnly);
         }
@@ -714,7 +716,6 @@ class CaFollowUpController extends CorrectiveActionController {
         if ( this.lookUpUIElementById.followupText.isRequired && this.isNullOrEmpty( this.caRecord.followupText ) ) {
             this.warningMessage = this.vari[0].FOLLOW_UP_COMMENTS_REQUIRED;
         }
-
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
             return false;
@@ -1233,10 +1234,20 @@ class CaFollowUpController extends CorrectiveActionController {
             self.isElementValid(element);
         });
 
+        this.lookUpUIElementById.effectVerified.drawRedBorder = false;
+        if ( this.lookUpUIElementById.effectVerified.isRequired && (this.isNullOrEmpty( this.caRecord.effectVerified ) || this.caRecord.effectVerified == "F") ) {
+            this.lookUpUIElementById.effectVerified.drawRedBorder = true;
+        }
+        this.lookUpUIElementById.effectivenessText.drawRedBorder = false;
+        if ( this.lookUpUIElementById.effectivenessText.isRequired && this.isNullOrEmpty( this.caRecord.effectivenessText ) ) {
+            this.lookUpUIElementById.effectivenessText.drawRedBorder = true;
+        }
+
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
-            self.cascope.$apply(function () {
-                self.warningMessage = self.warningMessage + "";
+            self.warningMessage = self.warningMessage + "";
+            setTimeout(() => {
+                self.cascope.$apply();
             });
             return false;
         }

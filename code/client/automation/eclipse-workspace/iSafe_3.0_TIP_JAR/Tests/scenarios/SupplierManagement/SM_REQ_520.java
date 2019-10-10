@@ -23,69 +23,26 @@ public class SM_REQ_520 extends ApplicationKeywords{
 		this.obj=obj;
 	}
 	
-
-
 	public void sM_REQ_520() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster =  new SupplierMaster(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		//String expected = retrieve("Expected");
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
 		clickOnButton("Find");
-		waitTime(5);
-		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", "Norris Precision Manufacturing", "smListGridContainer");
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver
-				.findElement(By.xpath("//a[@title='Rating History']"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
+		waitForLoadingSpinner();
+		
+		clickOnGridRow("smListGridContainer", "4");
 		clickOnTab("Rating History");
-		supplierMaster.tableListCheck("//div[@id='SMRatingHistoryParentId']//tr[contains(@class,'dx-data-row')]");
-	
-	
-	
-	if(accessControl.testFailure || supplierMaster.testFailure) {
-		this.testFailure = true;
-	}
-
-
-
-}
-
-public void login() {
-
-
-	try {
-		login_logout = new Login_Logout(obj);
-		login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		if(login_logout.testFailure) {
+		supplierMaster.tableListCheck();
+		
+		if(accessControl.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-	} catch (Exception e) {
-		testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-		e.printStackTrace();
 	}
-
-}
-
-public void logout() {
-	try {
-		login_logout = new Login_Logout(obj);
-		login_logout.logout();
-		if(login_logout.testFailure) {
-			this.testFailure = true;
-		}
-	} catch (Exception e) {
-		testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-		e.printStackTrace();
-	}
-
-}
-
 }

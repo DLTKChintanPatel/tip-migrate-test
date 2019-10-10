@@ -18,105 +18,70 @@ public class TC002_02 extends ApplicationKeywords {
 	}
 
 	public void fillAndValidateQueryDetails() {
-	
-			obj.driver = driver;
 
-			accessControl = new AccessControl(obj);
-			administration = new Administration(obj);
-			String loginGridId = "accessControlLoginIdListGridContainer";
-			//String fieldName=retrieve("FieldName");
-			String inactiveLoginId = retrieve("InactiveLoginId");
-			String activeLoginId = retrieve("ActiveLoginId");
-			String partialSearchTerm = retrieve("PartialSearchTerm");
-			//String fullSearchTerm = retrieve("FullSearchTerm");
-			String fromDate = retrieve("FromDate");
-			String toDate = retrieve("ToDate");
-			
-			
-			//WR-V-35484-0002.25
-			testStepInfo("WR-V-35484-0002.25");
-			accessControl.verifyDateFieldisDisplayed("Date Last Logged In");			
-			
-			//WR-V-35484-0002.26 & WR-V-35484-0002.27
-			testStepInfo("WR-V-35484-0002.26 & WR-V-35484-0002.27");
-			accessControl.enterDateinInputBox("To:", toDate, "pageContent");
-			accessControl.enterDateinInputBox("From:", fromDate, "pageContent");
-			clickOnButton("Ok");
-			accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
-			
+		obj.driver = driver;
+
+		accessControl = new AccessControl(obj);
+		administration = new Administration(obj);
+		String loginGridId = "accessControlLoginIdListGridContainer";
+		//String fieldName=retrieve("FieldName");
+		String inactiveLoginId = "inactive";
+		String activeLoginId = getConfigProperty("UserName");
+		String partialSearchTerm = retrieve("PartialSearchTerm");
+		//String fullSearchTerm = retrieve("FullSearchTerm");
+		String fromDate = retrieve("FromDate");
+		String toDate = getCurrentDate("M/dd/yyyy");
+
+		//WR-V-35484-0002.25
+		testStepInfo("WR-V-35484-0002.25");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login Id");
+		accessControl.verifyDateFieldisDisplayed("Date Last Logged In");
+
+		//WR-V-35484-0002.26 & WR-V-35484-0002.27
+		testStepInfo("WR-V-35484-0002.26 & WR-V-35484-0002.27");
+		accessControl.enterDateinInputBox("To:", toDate, "pageContent");
+		accessControl.enterDateinInputBox("From:", fromDate, "pageContent");
+		clickOnButton("Ok");
+		accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
+
 		//WR-V-35484-0002.31
-			testStepInfo("WR-V-35484-0002.31");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-			administration.validateDivCheckboxDisplayed("Active");
-			//administration.verifyDivCheckboxEnabled("Active");
-			administration.verifyDivCheckboxState("Active", "checked");
-				
-			//WR-V-35484-0002.32
-			testStepInfo("WR-V-35484-0002.32");
-			clickOnButton("Ok");
-			accessControl.clickOnLoginIdExistingRow("Login ID", activeLoginId, loginGridId);
-			//administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
-			administration.verifyTableContains("Login ID", activeLoginId, loginGridId);
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-			administration.clickOnTab("Query");
-			clickOnButton("Clear");
-			
-		//WR-V-35484-0002.33
-			testStepInfo("WR-V-35484-0002.33");
-			administration.clickOnActiveCheckboxtoMakeInactive("Active");
-			administration.verifyDivCheckboxState("Active", "false");
-			clickOnButton("Ok");
-			//accessControl.clickOnLoginIdExistingRow("Login ID", inactiveLoginId, loginGridId);
-			//administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
-			administration.verifyTableContains("Login ID", inactiveLoginId, loginGridId);
-			
-		
-			//WR-V-35484-0002.34
-			testStepInfo("WR-V-35484-0002.34");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-			administration.clickOnTab("Query");
-			clickOnButton("Clear");
-			administration.verifyDivCheckboxState("Active","checked");
-			administration.enterDatainInputBox("Login ID", partialSearchTerm);
-			clickOnButton("Ok");
-			accessControl.verifyListofDetaisDisplayed();
-			
-		
-			
+		testStepInfo("WR-V-35484-0002.31");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login Id");
+		administration.validateDivCheckboxDisplayed("Active");
+		administration.verifyDivCheckboxState("Active", "checked");
 
-		if (login_logout.testFailure || accessControl.testFailure) {
+		//WR-V-35484-0002.32
+		testStepInfo("WR-V-35484-0002.32");
+		clickOnButton("Ok");
+		filterGridColumn("Login Id", inactiveLoginId);
+		administration.verifyTableDoesNotContain("Login Id", inactiveLoginId, loginGridId);
+		filterGridColumn("Login Id", activeLoginId);
+		administration.verifyTableContains("Login Id", activeLoginId, loginGridId);
+		administration.clickOnTab("Query");
+		clickOnButton("Clear");
+
+		//WR-V-35484-0002.33
+		testStepInfo("WR-V-35484-0002.33");
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
+		administration.verifyDivCheckboxState("Active", "false");
+		clickOnButton("Ok");
+		filterGridColumn("Login Id", inactiveLoginId);
+		administration.verifyTableContains("Login Id", inactiveLoginId, loginGridId);
+
+
+		//WR-V-35484-0002.34
+		testStepInfo("WR-V-35484-0002.34");
+		administration.clickOnTab("Query");
+		clickOnButton("Clear");
+		administration.verifyDivCheckboxState("Active","checked");
+		administration.enterDatainInputBox("Login Id", partialSearchTerm);
+		clickOnButton("Ok");
+		accessControl.verifyListofDetaisDisplayed();
+
+		if (obj.testFailure || accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-	
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			accessControl = new AccessControl(obj);
-			
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

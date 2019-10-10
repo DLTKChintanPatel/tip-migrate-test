@@ -20,6 +20,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	Nonconformance nonConformance;
+	NC_Type_Setup ncSetup;
 	
 
 
@@ -35,6 +36,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
 		nonConformance =new Nonconformance(obj);
+		ncSetup =new NC_Type_Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
@@ -55,7 +57,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		clickOnAccessControlTab("NC Type Setup");
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		nonConformance.SelectLabelUIConfigurationMIcons("StandardView","Manufacturer","lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("Manufacturer","lock");
 		clickOnButton("Save Configuration");
 		logout();
 		login("presup1", "presup1");
@@ -73,7 +75,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		clickOnAccessControlTab("NC Type Setup");
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		nonConformance.deSelectLabelUIConfigurationMIcons("StandardView","Manufacturer","lock");
+		ncSetup.deSelectLabelUIConfigurationMIcons("Manufacturer","lock");
 		clickOnButton("Save Configuration");
 		logout();
 		login("presup1", "presup1");
@@ -91,7 +93,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		nonConformance.clickOnSaveButton("Save");
 		
 		
-		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure ) {
+		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
 
