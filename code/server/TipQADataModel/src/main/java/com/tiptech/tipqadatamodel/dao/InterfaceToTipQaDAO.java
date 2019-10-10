@@ -1,4 +1,4 @@
-// LINT_TAG 632E6EBBB7C087D223DE362C31A14700DB3171CDA31AFAC813BF004E2397D87C
+// LINT_TAG 42E54013ECE24D3F93098BBC9EE3D495310209936618E766EF64E65300071CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1503,6 +1503,10 @@ public class InterfaceToTipQaDAO {
                     repairOrder.setDateModified(dateUtils.getDateTime());
                     applyOverwriteSettings(logId, agentInfo, stgRepairOrder, repairOrder, newRecord,
                             new HashMap<>(), getNullPropertyNames(stgRepairOrder));
+
+                    repairOrder.setQtyReceived(stgRepairOrder.getQuantityRcvd());
+                    repairOrder.setQtyInWip(stgRepairOrder.getQuantityInWip());
+                    repairOrder.setQtyShipped(stgRepairOrder.getQuantityShipped());
 
                     Boolean saveResult = false;
                     try {
