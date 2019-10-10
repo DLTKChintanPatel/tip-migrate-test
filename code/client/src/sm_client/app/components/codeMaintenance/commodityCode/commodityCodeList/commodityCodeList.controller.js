@@ -50,13 +50,13 @@ class CommodityCodeListController extends CommodityCodeController {
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            'mode': 'infinite'
+            'mode': 'virtual'
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             let grid = getGridInstance(self.gridListContainer);
-            grid.getDataSource().paginate(false);
+            // grid.getDataSource().paginate(false);
             self.domain.visibleItems = grid.getDataSource().items();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
