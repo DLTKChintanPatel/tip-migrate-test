@@ -1,4 +1,4 @@
-// LINT_TAG 8226C8231594FFD1AC5423B9943D75FC7B05BE46FC035B36627557328B42C411
+// LINT_TAG 2BBDAE7EBFAD07FA559CCFB7B8DEB913EF35B249389E257BCBE75ED6B7B3C2DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8265,6 +8265,15 @@ class DataService {
     traceableConfigurationPrintFunction(params) {
         return this.doPut("tc/traceableConfigurationPrintFunction", params, undefined, { "responseType": "arraybuffer" });
     }
+
+    getGVendorRecord(params) {
+        return this.doPut("supplierMaster/getGVendor", params);
+    }
+
+    saveRiSubtierSuppliers(params) {
+        return this.doPut("ri/saveRiSubtierSuppliers", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

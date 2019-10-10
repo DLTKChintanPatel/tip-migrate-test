@@ -4,13 +4,11 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC011_01_Query extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC011_01_Query(BaseClass obj) 
@@ -25,11 +23,9 @@ public class TC011_01_Query extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
 		String exportLicense = retrieve("ExportLicense");
 		String exportLicenseDescription = retrieve("Description");
-		String exportLicenseMBU = retrieve("ExportLicenseMBU");
 		String registrantCode = retrieve("PM/DDTCApplicant/Registrant Code");
 		String datePreparedLesserThan = retrieve("DatePreparedLesserThan");
 		String datePreparedGreaterThan = retrieve("DatePreparedGreaterThan");
@@ -38,16 +34,18 @@ public class TC011_01_Query extends ApplicationKeywords{
 		String issuingAgency = retrieve("IssuingAgency");
 		String businessUnit = retrieve("BusinessUnit");
 		String destinationCountry = retrieve("DestinationCountry");
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 
 		//WR-V-35484-0400.01
-/*		testStepInfo("WR-V-35484-0400.01");
+		/*testStepInfo("WR-V-35484-0400.01");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
@@ -55,8 +53,19 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		
+		clickOnAccessControlTab("Menu Item Access");
+		filterGridColumn("Security Group", "ENGINEER");
+        accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Export License");
 
@@ -64,7 +73,8 @@ public class TC011_01_Query extends ApplicationKeywords{
 		//WR-V-35484-0400.02
 		testStepInfo("WR-V-35484-0400.02");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
@@ -72,8 +82,19 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		
+		clickOnAccessControlTab("Menu Item Access");
+		filterGridColumn("Security Group", "ENGINEER");
+        accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Export License");
 		clickOnAccessControlTab("Export License");
@@ -83,7 +104,8 @@ public class TC011_01_Query extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0400.03");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
@@ -91,8 +113,20 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
 		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		filterGridColumn("Security Group", "ENGINEER");
+        accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Export License","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		clickOnAccessControlButton("Save","tab_identification");
+		
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Export License");
 		clickOnAccessControlTab("Export License");
@@ -106,7 +140,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		clickOnConfigurationButton( "Save","pageContent");
 		clickOnAccessControlTab("List");
-		administration.verifyuserMayCreateRecord("tab_secGrpToNcType", exportLicense);
+		administration.verifyuserMayCreateRecord("tab_secGrpToNcType", exportLicense, "Export License");
 
 		//WR-V-35484-0400.05
 		//WR-V-35484-0400.20
@@ -115,7 +149,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","pageContent");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxI1("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
@@ -125,12 +159,10 @@ public class TC011_01_Query extends ApplicationKeywords{
 		clickOnButton("Reactivate");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxI1("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification"); */
 		clickOnAccessControlTab("Export License");
-
-
 
 		//WR-V-35484-0400.07
 		testStepInfo("WR-V-35484-0400.07");
@@ -206,9 +238,9 @@ public class TC011_01_Query extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0400.18");
 		administration.clickOnExportLicenseTabs("Query");
 		administration.clickOnInActiveCheckboxtoMakeActive("Active");
-		administration.enterDatainInputBox("Export License",exportLicenseMBU,"reporting");
+		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
 		clickOnButton("Ok");
-		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", businessUnit);
+		administration.verifyeExportLicenseMBUColumnData("gridListContainer","Business Unit", businessUnit);
 
 		//WR-V-35484-0400.09
 		testStepInfo("WR-V-35484-0400.09");
@@ -250,21 +282,29 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.22
 		testStepInfo("WR-V-35484-0400.22");
-		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.clickOnExportLicenseTabs("Query");
+		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
+		clickOnButton("Ok");
+		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.verifyExportLicenseScreenHeaderData("exportLicense", "Export License",exportLicense);
 
 		//WR-V-35484-0400.23
 		testStepInfo("WR-V-35484-0400.23");
+		administration.clickOnExportLicenseTabs("Query");
+		administration.enterDatainInputBox("PM/DDTC Applicant/Registrant Code",registrantCode,"reporting");
+		clickOnButton("Ok");
 		administration.verifyExportLicenseScreenHeaderData("exportLicenseDesc", "Export License Description",exportLicenseDescription);
 
 		//WR-V-35484-0400.24
 		testStepInfo("WR-V-35484-0400.24");
 		selectFromSettingsDropDown("Change Business Unit");
 		administration.clickOnExistingBusinessUnitRow("Business Unit","Submit","submitBU");
+		
+		reLogin();
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Export License");
@@ -272,47 +312,11 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.25
 		testStepInfo("WR-V-35484-0400.25");
-		administration.clickOnInActiveCheckboxtoMakeActive("Include Child BU");
+		administration.clickOnInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
-
-
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

@@ -11,6 +11,7 @@ public class SM_REQN_1619 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
+	NC_Type_Setup ncSetup;
 
 	public SM_REQN_1619(BaseClass obj) {
 		super(obj);
@@ -22,6 +23,7 @@ public class SM_REQN_1619 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
+		ncSetup = new NC_Type_Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		clickOnSideTab("Access Control");
@@ -33,8 +35,8 @@ public class SM_REQN_1619 extends ApplicationKeywords {
 		nonconformance.clickOnNonConformanceExistingRow("NC Type", "VR", "tab_identification");		
 		clickOnTab("UI Configuration");
 		nonconformance.clickOnSubTab("autoAssign");
-		nonconformance.SelectLabelUIConfigurationMIcons("GeneralView", "Defect Quantity", "registered");
-		nonconformance.clickOnSpecialButton("Save");
+		ncSetup.SelectLabelUIConfigurationMIcons("Defect Quantity", "registered");
+		clickOnConfigurationButton("Save","pageContent");
 		logout();
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
@@ -72,7 +74,7 @@ public class SM_REQN_1619 extends ApplicationKeywords {
 		
 		
 
-		if (accessControl.testFailure || nonconformance.testFailure) {
+		if (accessControl.testFailure || nonconformance.testFailure || ncSetup.testFailure) {
 			this.testFailure = true;
 		}
 

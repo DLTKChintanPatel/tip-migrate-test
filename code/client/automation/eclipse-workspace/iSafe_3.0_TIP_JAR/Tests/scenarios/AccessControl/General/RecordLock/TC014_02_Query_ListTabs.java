@@ -17,25 +17,21 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 	public TC014_02_Query_ListTabs(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
-
 	}
-
 
 	public void queryListTabs() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
+
 		String loginId = retrieve("LoginId");
-		String mbu = retrieve("MBU");
-		String cbu = retrieve("CBU");
-		String lockedRecord = retrieve("LockedRecordSequenceNumber");
 		String nonexistentRecord = retrieve("NonexistentRecord");
 		String recordLockGridId = "recordLockListGridData";
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login ID", loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Record Lock");
@@ -80,12 +76,6 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		administration.VerifyACRecordLockCheckboxstatusisMixed("Locked For Offline");
 		clickOnButton("Clear");
 
-/*		//WR-AC/NC-JMW0002.05
-		testStepInfo("WR-AC/NC-JMW0002.05");
-		clickOnButton("OK");
-		administration.verifyTableContains("Business Unit", mbu, recordLockGridId);
-		administration.verifyTableContains("Business Unit", cbu, recordLockGridId);
-*/
 		//WR-AC/NC-JMW0002.06
 		testStepInfo("WR-AC/NC-JMW0002.06");
 		clickOnButton("Ok");
@@ -122,14 +112,12 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
 		clickOnButton("Ok");
-		waitTime(2);
 		administration.verifyHeaderButtoninEditMode("Beginning");
 		administration.verifyHeaderButtoninEditMode("Back");
 		administration.verifyHeaderButtoninEditMode("Forward");
 		administration.verifyHeaderButtoninEditMode("End");
 		administration.verifyFirstRowIsSelected();
 		clickOnConfigurationButton("Forward", "pageContent");
-		
 
 		//WR-AC/NC-JMW0002.09 - Out of Scope
 		testStepInfo("WR-AC/NC-JMW0002.09 - Out of Scope");
@@ -137,37 +125,5 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

@@ -42,6 +42,8 @@ public class Administration extends ApplicationKeywords {
 	private static final String table_CountryCodegrid = "Country Code Table Rows#xpath=//div[@id='countryCodeExportRelListGridContainer']";
 	private static final String table_CountryCodeFormGrid = "Country Code form Table Rows#xpath=//div[@id='countryCodeQuery']";
 	private static final String securityGrouptable = "Table Rows#xpath=//div[@id='gridListContainer']";
+	private static final String approvalGroupGridTotalCountLocator = "Approval Group Grid total count locator #xpath=//div[@id='gridListContainer']//div[@class='dx-datagrid-content']//tbody/tr[contains(@class, 'dx-row dx-data-row')]/td[@tabindex='0'] |//div[@id='gridListContainer']//div[@class='dx-datagrid-content']//tbody/tr[contains(@class, 'dx-row dx-data-row')]/td";
+	private static final String approvalGroupGridTrTotalCountLocator = "Approval Group Grid total count locator #xpath=//div[@id='gridListContainer']//div[@class='dx-datagrid-content']//tbody/tr";
 	public Administration(BaseClass obj) {
 
 		super(obj);
@@ -60,11 +62,12 @@ public class Administration extends ApplicationKeywords {
 	 */
 
 	public void clickonGridButton(String id, String buttonName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='" + id + "']//button[text()='" + buttonName
 				+ "']";
 		clickOn(buttonXpath);
-
+		waitForLoadingSpinner();
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickonGridAddOrDeleteButton(String class2) {
@@ -85,8 +88,8 @@ public class Administration extends ApplicationKeywords {
 				testStepFailed(fieldName + " input field is not displayed.");
 			}
 		} catch (Exception e) {
-					e.printStackTrace();
-					testStepFailed("Failed to verify"+fieldName);
+			e.printStackTrace();
+			testStepFailed("Failed to verify"+fieldName);
 		}
 
 	}
@@ -132,7 +135,7 @@ public class Administration extends ApplicationKeywords {
 			if (!fieldDisabled.equalsIgnoreCase("disabled")) {
 				testStepPassed(fieldName+  " field is enabled.");
 			}
-			 else {
+			else {
 				testStepFailed(fieldName + " field is disabled.");
 			}
 		} catch (Exception e) {
@@ -141,7 +144,9 @@ public class Administration extends ApplicationKeywords {
 		}
 	}
 	public void verifyTabMayPresent(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String fieldName = "tab name#xpath=//a[contains(text(),'" + tabName + "')]";
 			if (isElementDisplayed(fieldName)) {
 				testStepPassed(tabName + " tab is present");
@@ -151,37 +156,43 @@ public class Administration extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed("Verify tab functionality failed" + e.getClass());
 			e.printStackTrace();
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyCodeMaintainanceTabMayPresent(String tabName, String id) {
 		try
 		{
-		String fieldName = "tab name#xpath=//div[@id='" + id + "']//a[contains(text(),'" + tabName + "')]";
-		if (isElementDisplayed(fieldName)) {
-			testStepPassed(tabName + "tab is present");
-		} else {
-			testStepFailed(tabName + "tab is not present");
-		}
-	
-	} catch (Exception e) {
-		testStepFailed("Verify tab functionality failed" + e.getClass());
-		e.printStackTrace();
+			testStepInfo("[Start]: "+getMethodName());
+			String fieldName = "tab name#xpath=//div[@id='" + id + "']//a[contains(text(),'" + tabName + "')]";
+			if (isElementDisplayed(fieldName)) {
+				testStepPassed(tabName + "tab is present");
+			} else {
+				testStepFailed(tabName + "tab is not present");
+			}
 
-	}
+		} catch (Exception e) {
+			testStepFailed("Verify tab functionality failed" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 
 	public void verifyGridMayPresent(String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		String fieldName = "tab name#xpath=//div[@id='" + id + "']";
 		if (isElementDisplayed(fieldName)) {
 			testStepPassed("Grid is displayed in this tab");
 		} else {
 			testStepFailed("Grid is not displayed in this tab");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyQueryTabByDefault(String tabName, String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String FieldLabelTextBox = "Input Box#xpath=//div[@class=' white-bk']//label[text()='" + fieldName+ "']/following-sibling::input[@type='text']";
 			if (isElementDisplayed(FieldLabelTextBox)) {
@@ -193,25 +204,32 @@ public class Administration extends ApplicationKeywords {
 			testStepFailed("Exception occured in verifyQueryTabByDefault method");
 			e.printStackTrace();
 		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 
 	public void clickOnfindFormCheckBox(String checkBox) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkboxs = "Checkbox#xpath=//div[@id='loginIdListGridContainer']//div[@class='dx-datagrid-headers']//tr//td[@aria-label='"
 				+ checkBox + "']";
 		clickOn(checkboxs);
+		waitForLoadingSpinner();
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickOnActiveCheckboxtoMakeInactive(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@role='checkbox']";
+					+ "']/..//div[@ng-model='vm.domain.active']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 			explicitWait(checkBox);
 			if (activeCheckbox.equals("true")) {
 				clickOn(checkBox);
 			}
-			
+
 			else {
 				testStepInfo("Already Checkbox is unchecked");
 			}
@@ -223,12 +241,14 @@ public class Administration extends ApplicationKeywords {
 			if (activeCheckbox.equals("false")) {
 				testStepInfo("Already Checkbox is unchecked");
 			}
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
-	
+
 	public void clickOnCountryCodeActiveCheckboxtoMakeInactive(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkboxs = "checkbox#xpath=//span[@class='dx-checkbox-text'][text()='"+fieldName+"']/ancestor::div[@role='checkbox']";
 		String checkBox = " Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName +"']/parent::div/span[@class='dx-checkbox-icon']";
 		try {
@@ -245,17 +265,16 @@ public class Administration extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepInfo(fieldName+" is not displayed");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 
-	
+
 	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@role='checkbox']";
+					+ "']/..//div[@ng-model='vm.domain.active']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
@@ -266,23 +285,25 @@ public class Administration extends ApplicationKeywords {
 
 		} catch (Exception e) {
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@role='checkbox']";
+					+ "']/..//div[@ng-model='vm.domain.active']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("true")) {
 				testStepInfo("Already Checkbox is checked");
 			}
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void clickOnCountryCodeInActiveCheckboxtoMakeActive(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkboxs = "checkbox#xpath=//span[@class='dx-checkbox-text'][text()='"+fieldName+"']/ancestor::div[@role='checkbox']";
 		String checkBox = " Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName +"']/parent::div/span[@class='dx-checkbox-icon']";
 		try {
 
 			String activeCheckbox = findWebElement(checkboxs).getAttribute("aria-checked");
-			
+
 			if (activeCheckbox.equals("false")) {
 				clickOn(checkBox);
 			}else {
@@ -293,11 +314,13 @@ public class Administration extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed(fieldName+" checkbox is not displayed");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
-	
+
 	public String clickOnExistingColumn(String id,String headerName, String expectedResult) {
 		String ColumnField = null;
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			int rowIndex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
@@ -319,8 +342,10 @@ public class Administration extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+			return actualResult;
 		}
-return actualResult;
 	}
 	public void verifyActiveCheckboxisActive(String fieldName) {
 
@@ -338,17 +363,20 @@ return actualResult;
 	}
 
 	public void enterDatainInputBox(String fieldName, String inputValues) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldLabel = "Text Box#xpath=//div[contains(@class,'white-bk')]//label[text()='" + fieldName
 					+ "']/../input[@type='text']";
 			moveToElement(fieldLabel);
 			typeIn(fieldLabel, inputValues);
 		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 			e.printStackTrace();
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
-	
+
 	public void enterDatainLoginsInputBox(String fieldName, String inputValues) {
 		try {
 			String fieldLabel = fieldName+" Text Box#xpath=(//div[@id='modifyPassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1] | (//div[@id='reporting']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
@@ -356,7 +384,7 @@ return actualResult;
 				//waitTime(2);
 				typeIn(fieldLabel, inputValues);
 			}
-			
+
 			else {
 				testStepFailed("No any "+fieldName+" field is present");
 			}
@@ -364,8 +392,9 @@ return actualResult;
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void verifyInputFieldisEditable(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputBoxFields = "Text Box#xpath=//div[contains(@class,'white-bk')]//label[text()='" + fieldName+ "']/../input[@type='text']";
 		try {
 			WebElement inputBox = findWebElement(inputBoxFields);
@@ -378,12 +407,11 @@ return actualResult;
 			} else {
 				testStepFailed(fieldName + " is not editable");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyQueryDataisSameasinListTab(String headerName, String expectedResult, String id) {
@@ -470,24 +498,24 @@ return actualResult;
 	public void enterDatainInputBox(String fieldName, String inputValues, String id) {
 		try
 		{
-		String fieldLabel = "Text Box#xpath=//div[@id='" + id + "']//label[text()='" + fieldName
-				+ "']/parent::div/input[@type='text']";
-		
-		//moveToElement(fieldLabel);
-		scrollToTop();
-		
-		typeIn(fieldLabel, inputValues);
-
-	}
+			testStepInfo("[Start]: "+getMethodName());
+			String fieldLabel = "Text Box#xpath=//div[@id='" + id + "']//label[text()='" + fieldName
+					+ "']/parent::div/input[@type='text']";
+			scrollToTop();
+			typeIn(fieldLabel, inputValues);
+		}
 		catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
 			e.printStackTrace();
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 
 	public void enterQueryDetailsfindForm(String fieldName, String inputData) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldXpath = "" + fieldName + " Field Name#xpath=//label[text()='" + fieldName
 					+ "']/../following-sibling::div//input[@type='text']";
@@ -496,39 +524,46 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void enterDatainCommentInputBox(String fieldName, String inputValues) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String fieldLabel = "Text Box#xpath=//label[text()='" + fieldName + "']/../..//textarea";
 			waitTime(10);
 			typeIn(fieldLabel, inputValues);
 		} catch (Exception e) {
 			testStepFailed("Failed to insert comment in comment box :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyListRecords(String fieldName, String id) {
 		String tableID = "Table#xpath=//div[@id='" + id+ "']";
-
+		testStepInfo("[Start]: "+getMethodName());
 		//String gridRow = "grid data is present#xpath=//div[@id='" + id+ "']//div[@class='dx-scrollable-content']//tr[@role='row']";
 		try {
 			List<WebElement> tableRows = getTableRows(tableID, tableRow);
 			if (!tableRows.isEmpty()) {
-	
+
 				testStepPassed(fieldName + " allow user to query records");
 
 			} else {
 				testStepFailed("No any "+fieldName+" record is present in grid");
 
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(fieldName + " shall not allow user to query records");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 	}
 
 	public void verifySecurityGroupListColumnHeader(String headerName) {
@@ -565,6 +600,7 @@ return actualResult;
 	}
 
 	public void verifySecurityGroupColumnHeader(String headerName) {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		try {
@@ -594,10 +630,11 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxHeaderLabel(String fieldLabel) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldNames = "Field labels#xpath=//legend[text()='" + fieldLabel + "']";
 			moveToElement(fieldNames);
@@ -606,11 +643,11 @@ return actualResult;
 			} else {
 				testStepFailed(fieldLabel + " Label is not displayed");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxisIntermediate(String fieldLabel, String optionValues) {
@@ -623,11 +660,11 @@ return actualResult;
 			} else {
 				testStepFailed(fieldLabel + " checkbox is not defaulting to intermediate option");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 
 	}
 
@@ -645,7 +682,7 @@ return actualResult;
 	}
 
 	public void verifyListTabisDisplayed(String id, String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldLabel = "List Tab#xpath=//div[@id='" + id + "']//div[text() = '" + fieldName + "']";
 			if (isElementDisplayed(fieldLabel)) {
@@ -656,11 +693,13 @@ return actualResult;
 		} catch (Exception e) {
 			e.printStackTrace();
 			testStepFailed(" List Tab is not displayed when query tab is executed");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
-	
+
 	public void verifyTabisDisplayed(String id, String fieldName) {
 
 		try {
@@ -676,8 +715,9 @@ return actualResult;
 		}
 
 	}
-	
+
 	public void verifyScreenHeaderData(String fieldClassName, String inputFields) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputBox = "Security Group input box#xpath=//div[@class='" + fieldClassName + "']//input[@type='text']";
 		WebElement securityGroupInputBox = findWebElement(inputBox);
 		String inputText = securityGroupInputBox.getAttribute("value");
@@ -689,11 +729,11 @@ return actualResult;
 		} else {
 			testStepFailed(inputFields + " is not Displayed in header field");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxDefaultingtoTrue(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox #xpath=//label[normalize-space() ='" + fieldName
 				+ "']/preceding-sibling::input[@type='checkbox']";
 		moveToElement(checkBox);
@@ -703,11 +743,11 @@ return actualResult;
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to True for New record");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxDefaultingtoTrue1(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox #xpath=//label[contains(text(),'" + fieldName
 				+ "')]/preceding-sibling::input[@type='checkbox']";
 		moveToElement(checkBox);
@@ -717,11 +757,11 @@ return actualResult;
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to True for New record");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxDefaultingtoFalse(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox#xpath=//label[normalize-space() ='" + fieldName
 				+ "']/preceding-sibling::input[@type='checkbox']";
 		try {
@@ -737,10 +777,11 @@ return actualResult;
 			testStepFailed(e.getMessage());
 
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyUserMayAllowtoChangeCheckboxOption(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String checkBox = "Checkbox#xpath=//label[normalize-space() ='" + fieldName
 					+ "']/preceding-sibling::input[@type='checkbox']";
@@ -766,9 +807,11 @@ return actualResult;
 			testStepFailed("User is not allow to select " + fieldName + " Checkbox");
 			e.printStackTrace();
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyUserMayAllowtoChangeCheckboxOption1(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox #xpath=//label[contains(text(),'" + fieldName
 				+ "')]/preceding-sibling::input[@type='checkbox']";
 		moveToElement(checkBox);
@@ -789,10 +832,11 @@ return actualResult;
 				testStepFailed("User is not allow to select " + fieldName + " Checkbox");
 			}
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyUserMayAllowtoChangeCheckboxOptionProcess(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox#xpath=//label[text()='" + fieldName + "']/../../..//input[@type='checkbox']";
 		moveToElement(checkBox);
 		WebElement checkboxs = findWebElement(checkBox);
@@ -812,11 +856,11 @@ return actualResult;
 				testStepFailed("User is not allow to select " + fieldName + " Checkbox");
 			}
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxDefaultingtoFalseProcess(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox#xpath=//label[text()='" + fieldName + "']/../../..//input[@type='checkbox']";
 		moveToElement(checkBox);
 		WebElement checkboxs = findWebElement(checkBox);
@@ -826,10 +870,11 @@ return actualResult;
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to False for New record");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCheckboxLocatedBelow(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox#xpath=//label[text()='" + fieldName + "']/../../..//input[@type='checkbox']";
 		moveToElement(checkBox);
 		if (isElementDisplayed(checkBox)) {
@@ -837,6 +882,7 @@ return actualResult;
 		} else {
 			testStepFailed("Checkbox Shall not display below the " + fieldName + "");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	/*
@@ -857,16 +903,17 @@ return actualResult;
 	 * testStepFailed("" + headerName
 	 * +"is not displayed in the list table, Instead we get [" + actualResult +
 	 * "]"); }
-	 * 
+	 *
 	 * } catch (Exception e) {
 	 * testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :"
 	 * + e.getClass()); e.printStackTrace(); }
-	 * 
+	 *
 	 * }
 	 */
 
 	public void verifyGridContainingCheckboxDefaultValue(String headerName, String value) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			List<WebElement> tableRows = getTableRows(table_List, tableRow);
@@ -874,9 +921,9 @@ return actualResult;
 				actualResult = "CheckBox Value#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')][1]//td["
 						+ coloumnheaderIndex + "]//div[@aria-checked='" + value + "']";
 				if (isElementPresent(actualResult)) {
-					testStepPassed(headerName + " checkbox is defaulting to false");
+					testStepPassed(headerName + " checkbox is defaulting to " + value);
 				} else {
-					testStepFailed(headerName + " checkbox is not defaulting to false");
+					testStepFailed(headerName + " checkbox is not defaulting to " + value);
 				}
 
 			} else {
@@ -886,12 +933,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void verifySecurityGroupGridConfigurationButton(String title) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String button = "Checkbox#xpath=//div[@role='tabpanel']//button[@title='" + title + "']";
 		try {
 			if (isElementDisplayed(button)) {
@@ -899,15 +948,18 @@ return actualResult;
 			} else {
 				testStepFailed("'" + title + "' Security Group grid configuration button is not displayed.");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 	}
 
 	public void verifyUserMaytoChangeGridCheckboxValue(String headerName) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			List<WebElement> tableRows = getTableRows(table_List, tableRow);
@@ -938,12 +990,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void verifyNewRowMayInserted(String headerName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
@@ -966,11 +1020,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickonColumn(String headerName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String dropdownColumn = null;
 		String actualResult = null;
 		try {
@@ -986,7 +1043,7 @@ return actualResult;
 									+ rowSize + "]//td[" + coloumnheaderIndex + "]"))
 							.getText();
 					if (actualResult.contains(" ")) {
-						clickOn(dropdownColumn);
+						clickOnElement(dropdownColumn, false, true);
 						break;
 					} else {
 						testStepFailed("The field is already contains some data");
@@ -998,11 +1055,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickonDropdownIcon(String headerName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String dropdownColumn = null;
 		String actualResult = null;
 		try {
@@ -1021,7 +1081,7 @@ return actualResult;
 						WebElement dropdownIcon = findWebElement(dropdownColumn);
 						dropdownIcon.click();
 						testStepPassed("Dropdown icon is clicked");
-
+						waitForLoadingSpinner();
 						break;
 					} else {
 						testStepFailed("The field is already contains some data");
@@ -1033,6 +1093,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally{
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -1047,6 +1109,7 @@ return actualResult;
 	}
 
 	public void scrollUpMenuItemAccess() {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			WebElement element = driver.findElement(By.xpath("//div[@id='pageContent']//label[text()='Module']"));
 			((JavascriptExecutor) driver).executeScript(
@@ -1054,7 +1117,9 @@ return actualResult;
 			Thread.sleep(500);
 		} catch (Exception e) {
 			e.printStackTrace();
+			testStepFailed(e.getMessage());
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public int getMenuItemAccessTableRowValues(String id, String itemType, String fieldName) {
@@ -1068,7 +1133,8 @@ return actualResult;
 	}
 
 	public void clickonMenuItemAccessDropdownIcon(String headerName, String expectedResult, String id,
-			String itemType) {
+												  String itemType) {
+		testStepInfo("[Start]: "+getMethodName());
 		String dropdownColumn = null;
 		List<WebElement>tableRows;
 		try {
@@ -1110,10 +1176,11 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickonDropdownOption(String headerName, String dropdownValue) {
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		int index = 1;
 		try {
@@ -1127,8 +1194,7 @@ return actualResult;
 					actualResult = findWebElement(dropdownOptions).getText().trim();
 
 					if (actualResult.equals(dropdownValue)) {
-						waitTime(2);
-						clickOn(dropdownOptions);
+						clickOnElement(dropdownOptions, true, true);
 						testStepPassed(dropdownValue + " Dropdown Option is clicked");
 						break;
 					} else if (actualResult.equals("")) {
@@ -1140,7 +1206,7 @@ return actualResult;
 						clickonDropdownIcon("NC Type");
 						actualResult = findWebElement(dropdownOptions).getText().trim();
 						if (actualResult.equals(dropdownValue)) {
-							clickOn(actualResult);
+							clickOnElement(actualResult, true, true);
 							testStepPassed(dropdownValue + " Dropdown Option is clicked");
 							break;
 						} else {
@@ -1157,11 +1223,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickonMenuItemAccessDropdownOption(String headerName, String dropdownValue) {
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		try {
 			List<WebElement> tableRows = getTableRows(menuItemAccesstable_List, tableRow);
@@ -1181,61 +1250,70 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateDropdownValues(String optionName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 
-		String dropdownOptions = "Dropdown Options#xpath=//select[contains(@class,'form-control input-sm ng-pristine')]//option[text()='" + optionName + "']";
-		clickOn(dropdown_SecurityGroup);
-		if (isElementDisplayed(dropdownOptions)) {
-			testStepPassed(optionName + " Dropdown Option is displayed ");
-		} else {
-			testStepFailed(optionName + " Dropdown Option is not displayed");
-		}
+			String dropdownOptions = "Dropdown Options#xpath=//select[contains(@class,'form-control input-sm ng-pristine')]//option[text()='" + optionName + "']";
+			clickOnElement(dropdown_SecurityGroup, false, true);
+			if (isElementDisplayed(dropdownOptions)) {
+				testStepPassed(optionName + " Dropdown Option is displayed ");
+			} else {
+				testStepFailed(optionName + " Dropdown Option is not displayed");
+			}
 		}catch (Exception e) {
 			testStepFailed(optionName +"  dropdown is not available in the tab. ");
 
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 	public void selectTypeAccessDropdownValue(String optionName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String dropdownoption = "Dropdown Box value " + optionName
 				+ "#xpath=//select[contains(@class,'form-control input-sm')]//option[text()='" + optionName + "']";
 		try {
-			clickOn(dropdownoption);
+			clickOnElement(dropdownoption, true, true);
 
 		} catch (Exception e) {
 			testStepFailed("Could not click on Type Access dropdown option due to error: " + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void validateDropdownDefaultValue(String optionName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-		WebElement pageContent = findWebElement(SecurityGroup);
-		List < WebElement > dropdownAbbrevationxpath = findWebElementsFrom(pageContent, dropdownOptionsValues);
-		for (WebElement element: dropdownAbbrevationxpath) {
-			String dropdownvalue = element.getText();
-			if (dropdownvalue.equalsIgnoreCase(optionName)) {
+			WebElement pageContent = findWebElement(SecurityGroup);
+			List < WebElement > dropdownAbbrevationxpath = findWebElementsFrom(pageContent, dropdownOptionsValues);
+			for (WebElement element: dropdownAbbrevationxpath) {
+				String dropdownvalue = element.getText();
+				if (dropdownvalue.equalsIgnoreCase(optionName)) {
 
-				testStepPassed(optionName + " is Displayed as default value");
+					testStepPassed(optionName + " is Displayed as default value");
 
 
-			} else {
-				testStepFailed(optionName + " is not Displayed as default value");
+				} else {
+					testStepFailed(optionName + " is not Displayed as default value");
+				}
+
 			}
-
+		}catch (Exception e) {
+			testStepFailed(optionName +"  dropdown is not available in the tab. ");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-	}catch (Exception e) {
-		testStepFailed(optionName +"  dropdown is not available in the tab. ");
-	}
 
 	}
 
 	public void validateDropdownOptionNotPresent(String headerName, String dropdownValue) {
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		try {
 			List<WebElement> tableRows = getTableRows(table_List, tableRow);
@@ -1252,6 +1330,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -1259,7 +1339,7 @@ return actualResult;
 	/*
 	 * public void SecurityGroupdropdownvalueAbbrevation(String expansionName,
 	 * String id) {
-	 * 
+	 *
 	 * WebElement pageContent = findWebElement(SecurityGroup); String
 	 * dropdownAbbrevation = "Dropdown Abbrevation#xpath==//div[@id='"
 	 * +id+"']//div[contains(@class,'col-md-9 col-xs-12')]"; List < WebElement >
@@ -1267,19 +1347,20 @@ return actualResult;
 	 * for (WebElement element: dropdownAbbrevationxpath) { String
 	 * dropdownAbbrevations = element.getText(); if
 	 * (dropdownAbbrevations.contains(expansionName)) {
-	 * 
+	 *
 	 * testStepPassed(expansionName + " is Displayed under Dropdown Box ");
-	 * 
-	 * 
+	 *
+	 *
 	 * } else { testStepFailed(expansionName +
 	 * " is not Displayed under Dropdown Box "); }
-	 * 
+	 *
 	 * } }
 	 */
 	public void SecurityGroupdropdownvalueAbbrevation(String expansionName, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-		String dropdownAbbrevation = "Dropdown Abbrevation#xpath=//div[@id='"+id+"']//div[contains(@class,'col-md-9 col-xs-12')]";
-		 WebElement dropdownAbbrevationxpath = findWebElement(dropdownAbbrevation);
+			String dropdownAbbrevation = "Dropdown Abbrevation#xpath=//div[@id='"+id+"']//div[contains(@class,'col-md-9 col-xs-12')]";
+			WebElement dropdownAbbrevationxpath = findWebElement(dropdownAbbrevation);
 			String dropdownAbbrevations = dropdownAbbrevationxpath.getText();
 			if (dropdownAbbrevations.contains(expansionName)) {
 
@@ -1291,7 +1372,8 @@ return actualResult;
 			}
 		}catch (Exception e) {
 			testStepFailed(expansionName +"  dropdown is not available in the tab. ");
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -1435,12 +1517,14 @@ return actualResult;
 	}
 
 	public void clickonDeletePopupButton(String popupText, String value) {
-
+		testStepInfo("[Start]: "+getMethodName());
+		waitForLoadingSpinner();
 		String popupOkButton = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='"
 				+ value + "'] | //div[contains(text(),'" + popupText + "')]/..//button/div[text()='" + value + "']";
 
 		if (isElementPresent(popupOkButton)) {
 			clickOnSpecialElement(popupOkButton);
+			waitForLoadingSpinner();
 			testStepPassed("Record has been sucessfully deleted");
 		}
 
@@ -1448,6 +1532,7 @@ return actualResult;
 			testStepFailed("Record has not yet been deleted");
 
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyApprovalGroupListColumnHeader(String headerName, String id) {
@@ -1550,6 +1635,7 @@ return actualResult;
 	}
 
 	public void verifyACTabMayNotPresent(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName
 					+ "')]";
@@ -1562,9 +1648,11 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("The " + tabName + " is present in this list");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyACTabMayPresent(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName
 					+ "')]";
@@ -1578,6 +1666,7 @@ return actualResult;
 
 			testStepFailed("The " + tabName + " tab is not present in this list");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyInputFieldisDisplayed(String fieldName) {
@@ -1597,6 +1686,7 @@ return actualResult;
 	}
 
 	public void verifyDateLastLoggedIn(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputfieldValue = null;
 		try {
 			String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/..//input[@type='text'] | (//label[text()='" + fieldName + "']/parent::div/following-sibling::div//input[@type='text'])[1]";
@@ -1611,12 +1701,10 @@ return actualResult;
 				testStepFailed(fieldName + " Incorrectly contains: " + inputfieldValue + "");
 			}
 		} catch (Exception e) {
-
 			testStepPassed(e.getMessage());
 		}
-	
-			
-		}
+		testStepInfo("[End]: "+getMethodName());
+	}
 	public void verifyuserMayCreateRecord(String id, String expectedResult, String headerName) {
 		String actualResult = null;
 		List<WebElement> tableRows =null;
@@ -1663,12 +1751,15 @@ return actualResult;
 	}
 
 	public void clickOnApprovalGroupTab(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String btn_tabName = "" + tabName + " Tab name#xpath=//li[@id='caList']//a[contains(text(),'" + tabName + "')]";
 		clickOn(btn_tabName);
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickonRightScopeIcon(String headerName) {
 		String rightScope = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			List<WebElement> tableRows = getTableRows(table_List, tableRow);
@@ -1690,24 +1781,35 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 
 	}
 
 	public void verifyElipseIcon(String headerName, String style) {
 		String elipseIcon = null;
-
-		int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
-		elipseIcon = "Right Scope#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-header-row')]//td["
-				+ coloumnheaderIndex + "]//div[contains(@style,'" + style + "')]";
-		if (isElementDisplayed(elipseIcon)) {
-			testStepPassed("Elipse(Spyglass) are displayed at " + style + " of " + headerName + "");
-		} else {
-			testStepFailed("Elipse(Spyglass) are not displayed at " + style + " of " + headerName + "");
+		testStepInfo("[Start]: "+getMethodName());
+		try{
+			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
+			elipseIcon = "Right Scope#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-header-row')]//td["
+					+ coloumnheaderIndex + "]//div[contains(@style,'" + style + "')]";
+			if (isElementDisplayed(elipseIcon)) {
+				testStepPassed("Elipse(Spyglass) are displayed at " + style + " of " + headerName + "");
+			} else {
+				testStepFailed("Elipse(Spyglass) are not displayed at " + style + " of " + headerName + "");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public String verifyApprovedGroupGridData(String headerName, String expectedResult) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		int index = 1;
 		String[] loginID = expectedResult.split(",");
 
@@ -1746,18 +1848,21 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+			return actualResult;
 		}
-		return actualResult;
-
 	}
 
 	public void verifyFindFormPresent(String findFormName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String findForm = "find form name#xpath=//div[@id='" + findFormName + "']";
 		if (isElementDisplayed(findForm)) {
 			testStepPassed(findFormName + " find form is present");
 		} else {
 			testStepFailed(findFormName + " find form is not present");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickOnApprovalGroupFindFormRadioButton(String radioButtonName) {
@@ -1803,7 +1908,7 @@ return actualResult;
 	}
 
 	public void verifyButtonisDisplayed(String buttonName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String buttonTitleXpath = "" + buttonName + " Button#xpath=//button[contains(@title,'" + buttonName + "')] | //button[contains(text(),'" + buttonName + "')]";
 			moveToElement(buttonTitleXpath);
@@ -1812,10 +1917,11 @@ return actualResult;
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyButtonIsNotDisplayed(String elementXpath, String buttonName) {
@@ -1829,11 +1935,11 @@ return actualResult;
 			} else {
 				testStepPassed("[" + buttonName + "] button is not available");
 			}
-			
+
 		} catch (Exception e) {
-				testStepFailed(e.getMessage());
-			}
-		
+			testStepFailed(e.getMessage());
+		}
+
 	}
 
 	public int getTableRowValues(String fieldName) {
@@ -1843,9 +1949,9 @@ return actualResult;
 			WebElement rowIndex = findWebElement(row);
 
 			inputValue = new Integer(rowIndex.getAttribute("aria-rowindex"));
-			
+
 		} catch (Exception e) {
-				testStepFailed(e.getMessage());
+			testStepFailed(e.getMessage());
 		}
 		return inputValue;
 
@@ -1855,14 +1961,14 @@ return actualResult;
 
 		String row = "Rows#xpath=//div[@id='" + id + "']//tr//td[contains(text(),'" + fieldName + "')]/..";
 		int inputValue =  0;
-		
+
 		try {
 			WebElement rowIndex = findWebElement(row);
 
 			inputValue = new Integer(rowIndex.getAttribute("aria-rowindex"));
-			
+
 		} catch (Exception e) {
-				testStepFailed(e.getMessage());
+			testStepFailed(e.getMessage());
 		}
 		return inputValue;
 
@@ -1922,6 +2028,7 @@ return actualResult;
 
 	public void verifyApprovalRevisedByField(String headerName, String expectedResult) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			int rowheaderIndex = getTableColumnIndex(table_List, tableHeader, expectedResult);
@@ -1952,12 +2059,15 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickOnelipseIcon(String headerName, String style) {
 		String elipseIcon = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			elipseIcon = "Right Scope#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-header-row')]//td["
@@ -1970,21 +2080,25 @@ return actualResult;
 
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickOnFindFormelipseIcon(String headerName, String style) {
+		testStepInfo("[Start]: "+getMethodName());
 		String BeforeelipseIcon = null;
 		String table = "Table#xpath=//div[@id='findLoginIdQueryResult']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
 			BeforeelipseIcon = "Elipse Icon#xpath=//div[@id='findLoginIdQueryResult']//tr[contains(@class,'dx-header-row')]//td["+coloumnheaderIndex+"]//div[@class='dx-column-indicators']//span[contains(@class,'dx-header-filter')]";
 
-				
+
 			if (isElementPresent(BeforeelipseIcon)) {
 				waitTime(5);
 				clickOnSpecialElement(BeforeelipseIcon);
+				waitForLoadingSpinner();
 				//clickOn(BeforeelipseIcon);
 
 			} else {
@@ -1993,11 +2107,14 @@ return actualResult;
 
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyDataMayPresentinElipse(String headerName, String expectedResult) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String expectedResults = null;
 			String elipseXpath = "Elipse #xpath=//div[@class='dx-popup-content']";
 			String elipseData = "Elipse Rows#xpath=//div[@class='dx-item-content dx-list-item-content']";
@@ -2025,15 +2142,18 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate elipse failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void clickonElipseOkButton(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String elipseOkButton = "Elipse Ok button#xpath=//div[@class='dx-button-content']//span[text()='" + fieldName
 				+ "']";
 		clickOn(elipseOkButton);
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateColumnDetailsinLoginId(String headerName1, String firstName1, String firstName2) {
@@ -2091,6 +2211,7 @@ return actualResult;
 
 	public void verifyeExportLicenseColumnData(String headerName, String expectedResult) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			int columnIndex = getExportTableRowIndexs(expectedResult);
@@ -2117,6 +2238,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -2163,7 +2286,7 @@ return actualResult;
 	public void verifyFileInsertIsDelete(String fileName) {
 
 		String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
-		if (!(isElementPresent(fileSource))) {
+		if (!(waitForElementToBePresent(fileSource,1))) {
 			testStepPassed(fileName + " file delete successfully");
 		} else {
 			testStepFailed(fileName + " file fail to delete");
@@ -2174,7 +2297,7 @@ return actualResult;
 	public void verifyeExportLicenseMBUColumnData(String id, String headerName, String expectedResult) {
 		String actualResult = null;
 		try {
-
+			testStepInfo("[Start]: "+getMethodName());
 			int coloumnheaderIndex = getTableColumnIndexs(id, table_List, tableHeader, headerName);
 			int rowIndex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
 
@@ -2198,16 +2321,21 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void clickOnExportLicenseTabs(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
 		clickOn(btn_tabName);
+		waitForLoadingSpinner();
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void enterDateinInputBox(String fieldName, String inputValues, String id, String dateID) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String[] date = inputValues.split("/");
 		String inputField = "input Field#xpath=//div[@id='"+ id +"']//label[text()='" + fieldName +"']/..//following-sibling::div//input[@id='" + dateID +"']";
 		try {
@@ -2221,14 +2349,16 @@ return actualResult;
 			}
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 
 	}
 
 	public void verifyGridDataMayPresent(String queryingDetails, String fieldLabel) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
 			WebElement table = findWebElement(table_List);
 			List<WebElement> tableRows = table.findElements(By.xpath(".//tr"));
 			if (!tableRows.isEmpty()) {
@@ -2236,29 +2366,32 @@ return actualResult;
 			} else {
 				testStepFailed(
 						"Query tab is not allow user to query using " + queryingDetails + " for " + fieldLabel + "");
-
 			}
 
 		} catch (Exception e) {
 			testStepFailed(queryingDetails+"is ot displayed in field"+e.getMessage());
 
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyRadioButtonisDefaultlySelected(String LegendText, String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String radioButton = " Radio Button#xpath=//legend[text()='" + LegendText
-				+ "']/..//input[@type='radio']/..//label[text()='" + fieldName + "']";
+				+ "']/..//input[@type='radio']/..//label[text()='" + fieldName + "']/..//input";
 		WebElement radioButtons = findWebElement(radioButton);
 
-		if (radioButtons.isSelected()) {
+		if (radioButtons.getAttribute("class").contains("ng-valid-parse")) {
 			testStepPassed("" + fieldName + " radio button is Defaultly Selected");
 		} else {
 			testStepFailed("" + fieldName + " radio button is not Defaultly Selected");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyHeaderButton(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String headerButton = "Header button#xpath=//button[@title='" + fieldName + "']";
 
 		String headerButtons = findWebElement(headerButton).getAttribute("disabled");
@@ -2268,10 +2401,11 @@ return actualResult;
 		} else {
 			testStepFailed(fieldName + " button is not been defaultly inactive");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyExportLicenseScreenHeaderData(String modelName, String inputFields, String data) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputBox = "Security Group input box#xpath=//label[text()='" + inputFields
 				+ "']/../following-sibling::div//input[@ng-model='vm.domain.currentSelectedRecord." + modelName + "']";
 		WebElement securityGroupInputBox = findWebElement(inputBox);
@@ -2284,38 +2418,38 @@ return actualResult;
 		} else {
 			testStepFailed(data + " is not Displayed in header field");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	/*
 	 * public void verifyExportLicenseheaderisDisabled(String modelName1, String
 	 * inputFields1,String modelName2, String inputFields2) {
-	 * 
+	 *
 	 * String[]firstName = {firstName1,firstName2};
-	 * 
+	 *
 	 * String inputBox
 	 * ="Security Group input box#xpath=//label[text()='"+inputFields+
 	 * "']/../following-sibling::div//input[@ng-model='vm.domain.currentSelectedRecord."
 	 * +modelName+"']"; WebElement securityGroupInputBox=findWebElement(inputBox);
-	 * 
+	 *
 	 * if (!securityGroupInputBox.isEnabled()) {
-	 * 
+	 *
 	 * testStepPassed("In "+inputFields+" we cant be change any data");
-	 * 
-	 * 
+	 *
+	 *
 	 * } else { testStepFailed("In "+inputFields+" we can be change any data"); }
-	 * 
-	 * 
+	 *
+	 *
 	 * }
-	 * 
-	 * 
+	 *
+	 *
 	 * String[]firstName = {firstName1,firstName2}; try { for(String firstNames :
 	 * firstName) { int columnIndex = getTableColumnIndex(table_LoginId,
 	 * tableHeader, headerName1);
-	 * 
+	 *
 	 * int rowIndex = getTableRowValues(firstNames ); List<WebElement> tableRows =
 	 * getTableRows(table_LoginId, tableHeader);
-	 * 
+	 *
 	 * String checkBox =
 	 * "Checkbox#xpath=//div[@id='loginIdListGridContainer']//tr[@aria-rowindex='"+
 	 * rowIndex+"']//td[1]"; if(!tableRows.isEmpty()) { for (WebElement tableRow :
@@ -2323,13 +2457,14 @@ return actualResult;
 	 * "//div[@id='loginIdListGridContainer']//tr[@aria-rowindex='"+rowIndex+
 	 * "']//td["+columnIndex+"]")).getText().trim(); if
 	 * (actualResult.equals(firstNames)) { clickOn(checkBox); flag = true; break; }
-	 * 
+	 *
 	 * }
 	 */
 
 	public void verifyExportlicenseListColumnHeader(String id, String headerName) {
 		boolean flag = false;
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndexs(id, table_List, tableHeader, headerName);
 			List<WebElement> tableRows = getTableRows(table_List, tableHeader);
@@ -2356,18 +2491,23 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void scrollUp(String fieldName) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			WebElement element = driver.findElement(By.xpath("//button[@title='" + fieldName + "']"));
 			((JavascriptExecutor) driver).executeScript(
 					"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", element);
 			Thread.sleep(500);
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -2417,6 +2557,7 @@ return actualResult;
 
 	public void doubleClickOnElement(String headerName, String expectedResult) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			int columnIndex = getExportTableRowIndexs(expectedResult);
@@ -2445,6 +2586,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -2487,48 +2630,71 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-		return actualResult;
+		if (actualResult.trim().length() == 0)
+			return actualResult = actualResult.trim();
+		else
+			return actualResult;
 	}
 
 	public void verifyExportLicenseTabisDisplayed(String id, String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try
 		{
-
-		String fieldLabel = "Export License Tab#xpath=//div[@id='" + id + "']//label[text() = '" + fieldName + "']";
-		if (isElementDisplayed(fieldLabel)) {
-			testStepPassed(" Export License is displayed when list tab is executed or Modifying the data");
-		} else {
-			testStepFailed(" Export License tab is not displayed when list tab is executed or modifying the data");
-		}
+			String fieldLabel = "Export License Tab#xpath=//div[@id='" + id + "']//label[text() = '" + fieldName + "']";
+			if (isElementDisplayed(fieldLabel)) {
+				testStepPassed(" Export License is displayed when list tab is executed or Modifying the data");
+			} else {
+				testStepFailed(" Export License tab is not displayed when list tab is executed or modifying the data");
+			}
 		}
 		catch (Exception e) {
 			testStepFailed("Failed to dispaly" + fieldName );
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void clickOnTabs(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
+			String btn_tabNameId = "" + tabName + " Tab name#xpath=//li[@id='partNumberRelTab']//a[contains(text(),'" + tabName + "')]";
 			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'" + tabName + "')]";
 			explicitWait(btn_tabName);
-			clickOnSpecialElement(btn_tabName);
+			if(isElementPresent(btn_tabNameId))
+				clickOnSpecialElement(btn_tabNameId);
+			else
+				clickOnSpecialElement(btn_tabName);
 		} catch (Exception e) {
 			testStepFailed("Failed to click the tabname" + tabName);
 			e.printStackTrace();
 		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+	
+	public void clickOnTabs(String tabName, String id) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String btn_tabNameId = "" + tabName + " Tab name#xpath=//li[@id='" + id +"']//a[contains(text(),'" + tabName + "')]";
+			if(isElementPresent(btn_tabNameId))
+				clickOnSpecialElement(btn_tabNameId);
+		} catch (Exception e) {
+			testStepFailed("Failed to click the tabname" + tabName);
+			e.printStackTrace();
+		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyTextboxFieldData(String id, String fieldNames) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String listData = null;
-			clickOnTabs("List");
+			clickOnTab("List");
 
 			listData = getListElement(id, fieldNames);
 			if (!listData.equals("")) {
 
-				clickOnTabs("Export License");
+				clickOnTab("Export License");
 				String fieldLabel = driver
 						.findElement(By.xpath(
 								"//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='text']"))
@@ -2541,9 +2707,7 @@ return actualResult;
 				}
 
 			} else {
-				listData = getListElement(id, fieldNames);
-
-				clickOnTabs("Export License");
+				clickOnTab("Export License");
 				String fieldLabel = driver
 						.findElement(By.xpath(
 								"//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='text']"))
@@ -2558,31 +2722,53 @@ return actualResult;
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyDateTextboxFieldLabels(String id, String fieldNames) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String listData = null;
-			clickOnTabs("List");
+			clickOnTab("List");
 
 			listData = getListElement(id, fieldNames);
-			if (!listData.equals("")) {
-
-				clickOnTabs("Export License");
-				String fieldLabel = driver
-						.findElement(By.xpath(
-								"//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
+			if (!listData.equals("")) {				
+				String fieldLabel = null;
+				String date= null;
+				clickOnTab("Export License");
+				if(isElementPresent("#xpath=//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
+					fieldLabel = driver.findElement(By.xpath("//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
 						.getAttribute("value");
-
-				String[] dateParts = fieldLabel.split("-");
-				String day = dateParts[2];
-				String month = dateParts[1];
-				String year = dateParts[0];
-
-				String date = month + "/" + day + "/" + year;
-
+				else
+					fieldLabel = driver.findElement(By.xpath("//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='text']"))
+					.getAttribute("value");
+				
+				if(fieldLabel.contains("-")) {
+					String[] dateParts = fieldLabel.split("-");
+					String day = dateParts[2];
+					String month = dateParts[1];
+					String year = dateParts[0];
+					if(day.startsWith("0"))
+						day = day.replace("0", "");
+					if(month.startsWith("0"))
+						month = month.replace("0", "");
+					date = month + "/" + day + "/" + year;
+				}
+				else
+				{
+					String[] dateParts = fieldLabel.split("/");
+					String year = dateParts[2];
+					String day = dateParts[1];
+					String month = dateParts[0];
+					if(day.startsWith("0"))
+						day = day.replace("0", "");
+					if(month.startsWith("0"))
+						month = month.replace("0", "");
+					date = month + "/" + day + "/" + year;
+				}
+				
 				if (date.contains(listData)) {
 					testStepPassed("" + fieldLabel + " is same as that we are entered");
 				} else {
@@ -2591,12 +2777,14 @@ return actualResult;
 
 			} else {
 				listData = getListElement(id, fieldNames);
-
-				clickOnTabs("Export License");
-				String fieldLabel = driver
-						.findElement(By.xpath(
-								"//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
+				String fieldLabel = null;
+				clickOnTab("Export License");
+				if(isElementPresent("#xpath=//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
+					fieldLabel = driver.findElement(By.xpath("//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='date']"))
 						.getAttribute("value");
+				else
+					fieldLabel = driver.findElement(By.xpath("//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='text']"))
+					.getAttribute("value");
 
 				if (listData.equals(fieldLabel)) {
 					testStepPassed("" + fieldLabel + " is same as that we are entered");
@@ -2607,31 +2795,35 @@ return actualResult;
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void clickOnpopupOkButton(String fieldName, String id) {
 		try
 		{
+			testStepInfo("[Start]: "+getMethodName());
+			String okButton = "" + fieldName + " button#xpath=//div[@id='"+id+"']//button[@title='"+fieldName+"']";
+			if (isElementDisplayed(okButton)) {
+				clickOn(okButton);
+				testStepPassed("Ok button clicked successfully");
 
-		String okButton = "" + fieldName + " button#xpath=//div[@id='"+id+"']//button[@title='"+fieldName+"']";
-		if (isElementDisplayed(okButton)) {
-		clickOn(okButton);
-		testStepPassed("Ok button clicked successfully");
+			} else {
+				testStepFailed("Ok button not clicked ");
 
-		} else {
-			testStepFailed("Ok button not clicked ");
+			}
+		} catch (Exception e) {
 
+			testStepFailed("Failed to click the Ok button.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-	} catch (Exception e) {
-
-		testStepFailed("Failed to click the Ok button.ERROR :" + e.getClass());
-		e.printStackTrace();
 	}
-}
 
 	public void verifyqueryMayAlreadyExist(String fieldLabel, String popupText, String pageID, String titleName,
-			String securityGroup, String securityFieldValue, String tabname) {
+										   String securityGroup, String securityFieldValue, String tabname) {
 		String duplicateQuery = "Duplicate Query dialog box#xpath=//div[contains(text(),'" + popupText + "')]/..";
 		if (!isElementPresent(duplicateQuery)) {
 			testStepPassed("New Query is created");
@@ -2648,6 +2840,7 @@ return actualResult;
 
 	public void verifyLicenseTypeRadioGroup(String radioButton) {
 		String radioButtonLabel = null;
+		testStepInfo("[Start]: "+getMethodName());
 		String radiobutton = radioButton+" radio button#xpath=//legend[text()='License Type']/..//input[@type='radio']/..//label[text()='" + radioButton + "']";
 		try {
 
@@ -2660,15 +2853,17 @@ return actualResult;
 				testStepFailed("" + radioButtonLabel + " radio button  is not diplayed in license type tab");
 
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("" + radioButtonLabel + " radio button  is not present in license type tab."+e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 	}
 
 	public void verifyModifyData(String fieldNames, String processType, String fieldValue) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String fieldLabel = driver
 				.findElement(
 						By.xpath("//div[@id='reporting']//label[text()='" + fieldNames + "']/..//input[@type='text']"))
@@ -2679,7 +2874,7 @@ return actualResult;
 		} else {
 			testStepFailed("" + fieldLabel + " is not modify based on " + processType + "");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyExportLicenseTabMayPresent(String textLabel) {
@@ -2726,6 +2921,7 @@ return actualResult;
 
 	public void verifyRevisionIncrement(int beforeApply, int afterApply) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			if (afterApply == beforeApply + 1) {
 				testStepPassed("Revision is incremented the Audit Trail when the user selects the 'Apply' button");
 			} else {
@@ -2734,14 +2930,16 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Revison field is not present :" + e.getMessage());
 			e.printStackTrace();
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyBeforeStatus(String headerName, String titleName, String id, String expectedResult,
-			String okButton, String OkButtonId, String AuditTrailButton) {
+								   String okButton, String OkButtonId, String AuditTrailButton) {
 		String actualResult = null;
 		String btn_audit="Audit Trail Button#xpath=//button[text()='"+AuditTrailButton+"']";
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			//clickOn(btn_audit);
 			int coloumnheaderIndex = getTableColumnIndex(table_Audit, tableHeader, headerName);
@@ -2757,23 +2955,6 @@ return actualResult;
 				}
 			}
 
-			for (int index = 0; index < 1; index++) {
-				clickOnpopupOkButton(okButton, OkButtonId);
-				enterDatainInputBox(headerName, "SAMPLE", "reporting");
-				clickOnConfigurationButton("Save","pageContent");
-			}
-			clickOn(btn_audit);
-
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(
-							By.xpath("//div[@id='auditExportLicense']//tr[contains(@class,'dx-data-row')][2]/td["
-									+ coloumnheaderIndex + "]"))
-							.getText();
-					break;
-				}
-			}
-
 			if (actualResult.equals(expectedResult)) {
 				testStepPassed(
 						" Export License Audit Trail Export License tab shall display the 'before status' for each field on the Export License tab");
@@ -2788,101 +2969,28 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
-		}
-	}
-	
-	public void verifyBeforeStatusInPartNumber(String headerName, String titleName, String id, String expectedResult,
-			String okButton, String OkButtonId, String AuditTrailButton) {
-		String actualResult = null;
-		// String buttonXpath = "" + titleName + " Button#xpath=//div[@id='" + id +
-		// "']//button[@title='" + titleName + "']";
-		try {
-			clickOnTab("Part Number Relation");
-			int coloumnheaderIndex = getTableColumnIndex(table_Audit, tableHeader, headerName);
-
-			List<WebElement> tableRows = getTableRows(table_Audit, tableHeader);
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(
-							By.xpath("//div[@id='auditExportLicense']//tr[contains(@class,'dx-data-row')][1]/td["
-									+ coloumnheaderIndex + "]"))
-							.getText();
-					break;
-				}
-			}
-			clickOn(okButton);
-			clickOnTab("Part Number Relation");
-			clickonGridButton("pageContent", "Insert Multiple");
-			clickOnButton("Query");
-			selectMultipleFindFormdata("findPartNumberQueryResult", "Part Number", "WM233",
-					"findPartNumberQueryResult");
-			clickOnButton("OK");
-			clickOnTab("Export License");
-			clickOnButton(AuditTrailButton);
-
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(
-							By.xpath("//div[@id='auditExportLicense']//tr[contains(@class,'dx-data-row')][2]/td["
-									+ coloumnheaderIndex + "]"))
-							.getText();
-					break;
-				}
-			}
-
-			if (actualResult.equals(expectedResult)) {
-				testStepPassed(
-						" Export License Audit Trail Export License tab shall display the 'before status' for each field on the Export License tab");
-
-			} else {
-				testStepFailed(
-						" Export License Audit Trail Export License tab shall not display the 'before status' for each field on the Export License tab");
-
-			}
-			clickOnpopupOkButton(okButton, OkButtonId);
-
-		} catch (Exception e) {
-			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
-	public void verifyBeforeStatusInCountryCode(String headerName, String titleName, String id, String expectedResult,
-			String okButton, String OkButtonId, String AuditTrailButton) {
+	public void verifyBeforeStatusInPartNumber(String headerName, String expectedResult) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			clickOnTab("Part Number Relation");
-			int coloumnheaderIndex = getTableColumnIndex(table_Audit, tableHeader, headerName);
+			int coloumnheaderIndex = getTableColumnIndex("#xpath=//div[@id='auditTrailPartNumRel']", tableHeader, headerName);
 
-			List<WebElement> tableRows = getTableRows(table_Audit, tableHeader);
+			List<WebElement> tableRows = getTableRows("#xpath=//div[@id='auditTrailPartNumRel']", tableHeader);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
 					actualResult = tableRow.findElement(
-							By.xpath("//div[@id='auditExportLicense']//tr[contains(@class,'dx-data-row')][1]/td["
+							By.xpath("//div[@id='auditTrailPartNumRel']//tr[contains(@class,'dx-data-row')][1]/td["
 									+ coloumnheaderIndex + "]"))
 							.getText();
 					break;
 				}
 			}
-			clickOn(okButton);
-			clickOnTab("Country Code relation");
-			clickonGridButton("pageContent", "Insert Multiple");
-			clickOnButton("Query");
-			selectMultipleFindFormdata("findCountryCodeQueryResult", "Country Code", "UK",
-					"findCountryCodeQueryResult");
-			clickOnButton("OK");
-			clickOnTab("Export License");
-			clickOnButton(AuditTrailButton);
-
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(
-							By.xpath("//div[@id='auditExportLicense']//tr[contains(@class,'dx-data-row')][2]/td["
-									+ coloumnheaderIndex + "]"))
-							.getText();
-					break;
-				}
-			}
+			clickOnpopupOkButton("Ok","auditTrailExportLicense");
 
 			if (actualResult.equals(expectedResult)) {
 				testStepPassed(
@@ -2893,29 +3001,67 @@ return actualResult;
 						" Export License Audit Trail Export License tab shall not display the 'before status' for each field on the Export License tab");
 
 			}
-			clickOnpopupOkButton(okButton, OkButtonId);
 
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
+	public void verifyBeforeStatusInCountryCode(String headerName, String expectedResult) {
+		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			clickOnTabs("Country Code Relation", "countryCodeRelTab");
+			int coloumnheaderIndex = getTableColumnIndex("#xpath=//div[@id='auditTrailCountryCodeRel']", tableHeader, headerName);
+
+			List<WebElement> tableRows = getTableRows("#xpath=//div[@id='auditTrailCountryCodeRel']", tableHeader);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(
+							By.xpath("//div[@id='auditTrailCountryCodeRel']//tr[contains(@class,'dx-data-row')][1]/td["
+									+ coloumnheaderIndex + "]"))
+							.getText();
+					break;
+				}
+			}
+			clickOnpopupOkButton("Ok","auditTrailExportLicense");
+
+			if (actualResult.equals(expectedResult)) {
+				testStepPassed(
+						" Export License Audit Trail Export License tab shall display the 'before status' for each field on the Export License tab");
+
+			} else {
+				testStepFailed(
+						" Export License Audit Trail Export License tab shall not display the 'before status' for each field on the Export License tab");
+
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyHeaderButtoninEditMode(String fieldName) {
-
 		String headerButton = "Header button#xpath=//button[@title='" + fieldName + "']";
-
+		testStepInfo("[Start]: "+getMethodName());
 		WebElement headerButtons = findWebElement(headerButton);
 		if (headerButtons.isEnabled()) {
 			testStepPassed(fieldName + " button is been active in edit mode");
 		} else {
 			testStepFailed(fieldName + " button is been not active in edit mode");
 		}
+		testStepInfo("[End]: "+getMethodName());
 
 	}
 
 	public void verifyCommentBox(String id, String expectedResult) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String actualResult = driver.findElement(By.xpath("//div[@id='" + id + "']//textarea"))
 					.getAttribute("value");
@@ -2929,6 +3075,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Failed to enter the comment in the comment box");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -2954,7 +3102,7 @@ return actualResult;
 		String okButton = "" + fieldValue
 				+ " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'"
 				+ fieldValue + "')]";
-	//	String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
+		//	String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
 		String configButton = " Configuration button#xpath=//div[@id='homeScreenComments']/parent::fieldset//button[@id='attachment-management' and @title='Maintain Attachments']";
 
 		try {
@@ -2974,8 +3122,8 @@ return actualResult;
 	}
 
 	public void verifyFileMayInsert(String fileName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
 			String fileSource = "" + fileName + " file#xpath=//button[contains(@title,'" + fileName + "')]";
 			if (isElementPresent(fileSource)) {
 				testStepPassed(fileName + " file is inserted");
@@ -2987,6 +3135,7 @@ return actualResult;
 			testStepFailed("Failed to insert a file");
 			e.printStackTrace();
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyFileInsert(String id, String fileName) {
@@ -3018,15 +3167,18 @@ return actualResult;
 				+ " button#xpath=//div[@class='btn-group dropdown open']//div//button[contains(text(),'" + fieldValue
 				+ "')]";
 		String configButton = " Configuration button#xpath=//div[@id='print-view-container']//div[@class='slimAttachmentBar col-md-12 col-sm-12']//button[@title='Maintain Attachments']";
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickOn(configButton);
 			clickOn(radioButton);
 			clickOn(okButton);
 			clickOn(deleteOkButton);
+			waitForLoadingSpinner();
 
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -3117,7 +3269,7 @@ return actualResult;
 	}
 
 	public void verifyFindFormDataNotPresent() {
-
+		testStepInfo("[Start]: "+getMethodName());
 		WebElement table = findWebElement(table_LoginId);
 		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 		if (tableRows.isEmpty()) {
@@ -3127,12 +3279,13 @@ return actualResult;
 			testStepFailed("Data is displayed in the list table, so it can be shown inactive login id.");
 
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyUserCanEditExistingRow(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_Approvalgrid, tableHeader, headerName);
 			WebElement table = findWebElement(table_Approvalgrid);
@@ -3166,6 +3319,8 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -3174,12 +3329,13 @@ return actualResult;
 	 * private boolean isAttributePresent(WebElement element, String attribute) {
 	 * Boolean result = false; try { String value = element.getAttribute(attribute);
 	 * if (value != null){ result = true; } } catch (Exception e) {}
-	 * 
+	 *
 	 * return result; }
 	 */
 
 	public void validateDateRevisedWithTime(String headerName, String PrjectLabel) {
 		boolean flag = false;
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		int value = 12;
 		DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
@@ -3233,12 +3389,14 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void verifyEmailIdMayNotHave(String fieldName, String cancelButton, String id) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String mailpopupBox = "Duplicate security group dialog box#xpath=//div[@id='" + id
 				+ "']//div[contains(text(),'The following Login ID(s) do not have a corresponding email address and/or are not setup')]/..";
 		String mailpopupOkButton = "Mail Not Contain Id Ok Button#xpath=//div[@id='" + id
@@ -3249,16 +3407,19 @@ return actualResult;
 
 		if (isElementPresent(mailpopupBox)) {
 			clickOn(mailpopupOkButton);
+			waitForLoadingSpinner();
 			testStepPassed("This login id doesn't contain mail id");
 			clickOn(cancelButtons);
+			waitForLoadingSpinner();
 		} else {
 			testStepFailed("This login id contain mail id");
 
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void deleteExistingGridRow(String headerName, String id, String deleteFieldName, String popup,
-			String popupButton) {
+									  String popupButton) {
 		List<WebElement> tableRows;
 		List<String> loginIdList = new ArrayList<String>();
 		try {
@@ -3338,10 +3499,11 @@ return actualResult;
 	}
 
 	public void verifyApprovedGroupRelationGridData(String id, String loginIDheaderName, String loginIdLabel,
-			String headerName, String expectedResult) {
+													String headerName, String expectedResult) {
 		String loginIDs = null;
 		String actualResult = null;
 		String tables = "Table#xpath=//div[@id='" + id + "']";
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int loginIdIndex = validateColumnIndex(id, loginIDheaderName, loginIdLabel);
 			int coloumnheaderIndex = getTableColumnIndex(tables, tableHeader, headerName);
@@ -3439,11 +3601,14 @@ return actualResult;
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyGridContainingCheckbox(String id, String headerName) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			int coloumnheaderIndex = getTableColumnIndex(table_Approvalgrid, tableHeader, headerName);
 
 			if (coloumnheaderIndex >= 14) {
@@ -3483,11 +3648,13 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void validateInputFieldDisplayed(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input | (//label[text()='"+fieldName+"']/parent::div/following-sibling::div//input)[1]";
 		try {
 			moveToElement(inputField);
@@ -3500,10 +3667,11 @@ return actualResult;
 			testStepFailed(fieldName + "input field is Present.");
 
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateLabelDisplayed(String labelName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String label = "Input field#xpath=//label[normalize-space(text()) ='" + labelName + "']";
 
@@ -3514,12 +3682,13 @@ return actualResult;
 				testStepFailed(labelName + " is not displayed.");
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			testStepFailed(e.getMessage());
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateDivCheckboxDisplayed(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String checkBox = "Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 					+ "']/../parent::div | //div[@id='reporting']//label[text()='"+fieldName+"']/../parent::div";
@@ -3532,14 +3701,12 @@ return actualResult;
 			}
 
 		}
-
 		catch (Exception e) {
 			testStepFailed(fieldName + " is not displayed.");
-
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
-	
+
 	public void verifyFailedToChangePasswordPopupisAppear(String inputField, String popupMessages) {
 		try {
 			String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
@@ -3549,12 +3716,12 @@ return actualResult;
 			else {
 				testStepFailed(" Login ID "+"Set Password"+" form shall not require the user to enter their password in the '"+inputField+"' field");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
+
 	public void clickOnFailedLoginOkButton(String popUpMessage) {
 		try {
 			String okButton = "Ok Button#xpath=//div[@id='pwChangeFailed']//div[normalize-space()='"+popUpMessage+"']/..//div[text()='Ok'] | //div[@id='forceChangeFailed']//div[normalize-space()='"+popUpMessage+"']/..//div[text()='Ok']";
@@ -3570,7 +3737,7 @@ return actualResult;
 			testStepFailed(e.getMessage());
 		}
 	}
-	
+
 	public void clickOnconformationButton(String popUpMessage, String buttonName) {
 		try {
 			String button = "Ok Button#xpath=(//div[normalize-space()='"+popUpMessage+"'])[1]/parent::div//div[text()='"+buttonName+"']";
@@ -3649,7 +3816,7 @@ return actualResult;
 			testStepFailed(fieldName + " checkbox is not present.");
 		}
 	}
-	
+
 	public void verifyDivCheckboxsDisabled(String fieldName) {
 		try {
 
@@ -3675,6 +3842,7 @@ return actualResult;
 
 
 	public void verifyDivCheckboxisActive(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String checkBox = "Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 					+ "']/../parent::div/input";
@@ -3690,7 +3858,7 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed(fieldName + " checkbox is not been defaultly Checked");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyDivCheckboxisActive1(String fieldName) {
@@ -3736,7 +3904,7 @@ return actualResult;
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void verifyDivCheckboxState1(String fieldName) {
 		String checkboxStatus = "CheckBox Value Status#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 				+ "']/../parent::div";
@@ -3775,11 +3943,11 @@ return actualResult;
 			} else {
 				testStepFailed(fieldLabel + " checkbox is not defaulting to intermediate option");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("checkbox is not present"+e.getMessage());
 		}
-		
+
 	}
 
 	public void clickOnDivCheckbox(String fieldName) {
@@ -3787,7 +3955,7 @@ return actualResult;
 			String checkBox = "Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 					+ "']/parent::div/span[@class='dx-checkbox-icon']";
 			if(isElementDisplayed(checkBox)) {
-				clickOn(checkBox);							
+				clickOn(checkBox);
 			}
 			else {
 				testStepFailed("checkbox is not displayed");
@@ -3795,24 +3963,24 @@ return actualResult;
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 	}
 
 	public void clickOnDivCheckbox1(String fieldName) {
 		String checkBox = "Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName
 				+ "']/preceding-sibling::span[contains(@class,checkbox)]";
 		try {
-		if(isElementDisplayed(checkBox)) {
-			clickOn(checkBox);							
+			if(isElementDisplayed(checkBox)) {
+				clickOn(checkBox);
+			}
+			else {
+				testStepFailed("checkbox is not displayed");
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-		else {
-			testStepFailed("checkbox is not displayed");
-		}
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
 	}
-	}
-	
+
 	public void clickOnForceChangeNextLoginCheckbox(String fieldName) {
 		try {
 			/*String checkbox = fieldName+" checkbox #xpath=//label[text()='User Access Control']/parent::div//label[text()='"+fieldName+"']/parent::div/div[@aria-checked='"+checkboxStatus+"']";
@@ -3824,7 +3992,7 @@ return actualResult;
 			}*/
 			String checkboxs = fieldName+" checkbox#xpath=//label[text()='"+fieldName+"']/ancestor::div[@class='modal-content']//following-sibling::div[@role='checkbox']/input";
 			WebElement checkbox  = findWebElement(checkboxs);
-					
+
 			if(!checkbox.isSelected()) {
 				clickOnSpecialElement(checkboxs);
 				testStepPassed(fieldName+" Checkbox is Checked");
@@ -3839,6 +4007,7 @@ return actualResult;
 	}
 
 	public void clickOnExistingRow(String headerName, String expectedResult, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		String desiredCell = null;
@@ -3860,7 +4029,7 @@ return actualResult;
 						flag = true;
 						break;
 					}
-	
+
 					else {
 						flag = false;
 						scrolltoGivenData(GridRow);
@@ -3885,16 +4054,18 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyTableContains(String headerName, String expectedResult, String id) {
+        testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		List<WebElement> tableRows = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
- 			tableRows = getTableRows(table, tableRow);
+			tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
 				for (int index =1; index<=tableRows.size();index++) {
 					String gridRow = "TableRow#xpath=//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]";
@@ -3922,10 +4093,11 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+        testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyAllBusinessUnitShallContainsUserAssignData(String businessUnitHeaderName,String businessUnit, String expectedResultHeaderName, String expectedResult, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		String businessUnitText = null;
@@ -3966,17 +4138,18 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
-	
+
 	public void verifyTableDoesNotContain(String headerName, String expectedResult, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		int index =1;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex("Table#xpath=//div[@id='" + id + "']", tableHeader,
 					headerName);
-			
+
 			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableRow);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
@@ -4003,10 +4176,11 @@ return actualResult;
 			testStepFailed("Validate Grid Does Not Cointain details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyColumnHeader(String headerName, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
@@ -4034,10 +4208,11 @@ return actualResult;
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyCurrentTab(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String tabClass = driver.findElement(By.xpath("//a[contains(text(),'" + tabName + "')]/parent::li")).getAttribute("class");
 		String tabXpath=tabName+" tab#xpath=//a[contains(text(),'" + tabName + "')]/parent::li";
 		explicitWait(tabXpath);
@@ -4046,6 +4221,20 @@ return actualResult;
 		} else {
 			testStepFailed("" + tabName + " is not the currently selected tab.");
 		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	public boolean verifyIsCurrentTabSelected(String tabName) {
+		boolean status;
+		String tabClass = driver.findElement(By.xpath("//a[contains(text(),'" + tabName + "')]/parent::li")).getAttribute("class");
+		String tabXpath=tabName+" tab#xpath=//a[contains(text(),'" + tabName + "')]/parent::li";
+		explicitWait(tabXpath);
+		if (tabClass.equalsIgnoreCase("active")) {
+			status = true;
+		} else {
+			status = false;
+		}
+		return status;
 	}
 
 	public void verifyCurrentTab1(String tabName) {
@@ -4061,28 +4250,29 @@ return actualResult;
 	}
 
 	public void verifyInputFieldDisabled(String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input";
 		boolean fieldReadOnly = false;
-try {
-	String fieldDisabled = findWebElement(fieldPath).getAttribute("readonly");
-	if (findWebElement(fieldPath).getAttribute("readonly") != null) {
-		fieldReadOnly = true;
-	}
+		try {
+			String fieldDisabled = findWebElement(fieldPath).getAttribute("readonly");
+			if (findWebElement(fieldPath).getAttribute("readonly") != null) {
+				fieldReadOnly = true;
+			}
 
-	if (fieldDisabled.equals("readonly") || fieldDisabled.equals("true") || fieldReadOnly == true) {
-		testStepPassed(fieldName + " field is disabled.");
-	} else {
-		testStepFailed(fieldName + " field is not disabled.");
-	}
+			if (fieldDisabled.equals("readonly") || fieldDisabled.equals("true") || fieldReadOnly == true) {
+				testStepPassed(fieldName + " field is disabled.");
+			} else {
+				testStepFailed(fieldName + " field is not disabled.");
+			}
 
-} catch (Exception e) {
-	testStepFailed(fieldName + " is not displayed.");
-}
-		
+		} catch (Exception e) {
+			testStepFailed(fieldName + " is not displayed.");
+		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyInputFieldEnabled(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input";
 
@@ -4100,9 +4290,11 @@ try {
 		} catch (Exception e) {
 			testStepPassed(fieldName + " field is enabled.");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateInputFieldContains(String fieldName, String fieldValue) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/..//input[@type='text'] | (//label[text()='" + fieldName + "']/parent::div/following-sibling::div//input[@type='text'])[1]";
 		try {
 			//String value = findWebElement(inputField).getText().trim();
@@ -4113,15 +4305,15 @@ try {
 			} else {
 				testStepFailed(fieldName + " incorrectly contains: " + value + "");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validateInputFieldContainsAlphaNumeric(String fieldName, String fieldValue) {
+		testStepInfo("[Start]: "+getMethodName());
 		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/..//input[@type='text'] | (//label[text()='" + fieldName + "']/parent::div/following-sibling::div//input[@type='text'])[1]";
 		try {
 			//String value = findWebElement(inputField).getText().trim();
@@ -4132,12 +4324,11 @@ try {
 			} else {
 				testStepFailed(fieldName + " not contains alphanumeric value");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void validatedateInputFieldContains(String fieldName, String fieldValue) {
@@ -4151,41 +4342,42 @@ try {
 			} else {
 				testStepFailed(fieldName + " incorrectly contains: " + value + "");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 
 	}
-	
-	
-	
+
+
+
 	public void verifyButtonDisabled(String fieldName) {
 
 		String fieldPath = "Button#xpath=//button[text()='" + fieldName + "']";
 		try {
-			
-		String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
-		Boolean fieldReadOnly = false;
-		if (findWebElement(fieldPath).getAttribute("readonly") != null) {
-			fieldReadOnly = true;
-		}
 
-		if (fieldDisabled.equals("disabled") || fieldDisabled.equals("true") || fieldReadOnly == true) {
-			testStepPassed(fieldName + " field is disabled.");
-		} else {
-			testStepFailed(fieldName + " field is not disabled.");
-		}
+			String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
+			Boolean fieldReadOnly = false;
+			if (findWebElement(fieldPath).getAttribute("readonly") != null) {
+				fieldReadOnly = true;
+			}
 
-			
+			if (fieldDisabled.equals("disabled") || fieldDisabled.equals("true") || fieldReadOnly == true) {
+				testStepPassed(fieldName + " field is disabled.");
+			} else {
+				testStepFailed(fieldName + " field is not disabled.");
+			}
+
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 	}
 
 	public void clickonPopupButton(String popupText, String buttonName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String button = "" + buttonName + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[@title='"+ buttonName + "']";
 			explicitWait(button);
@@ -4198,6 +4390,7 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Pop up with desired text and button could not be found.");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public int getExportTableRowValues(String fieldName, String id) {
@@ -4207,7 +4400,7 @@ try {
 			WebElement rowIndex = findWebElement(row);
 
 			inputValue = new Integer(rowIndex.getAttribute("aria-rowindex"));
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
@@ -4216,10 +4409,10 @@ try {
 	}
 
 	public void verifyExportLicenseGridContainingData(String headerName, String formHeaderName, String expectedResult,
-			String gridId, String formId) {
+													  String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickonGridButton("pageContent", "Insert Multiple");
 			enterQueryDetailsfindForm(headerName, expectedResult);
@@ -4261,21 +4454,22 @@ try {
 			} else {
 				testStepFailed(headerName + " can't contain the user declare " + gridActualResult + " that are " + gridActualResult + "");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-		
+
 		finally {
-			clickOnExistingGridColumns("Login ID", expectedResult, "loginIdExportRelListGridContainer");
+			clickOnExistingGridColumns("Login Id", expectedResult, "loginIdExportRelListGridContainer");
 			clickOnConfigurationButton("Delete", "print-view-container");
 			clickonPopupButton("Do you want to Delete the Record?", "Yes");
+			testStepInfo("[End]: "+getMethodName());
 		}
-	}	
-	
+	}
+
 	public void verifyExportLicenseGridContainDataWithLoginIdRelation(String headerName, String formHeaderName,
-			String expectedResult, String gridId, String formId) {
+																	  String expectedResult, String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
 		try {
@@ -4351,6 +4545,7 @@ try {
 	}
 
 	public void verifyScreenHeader(String model, String inputFields, String headerName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String inputBox = "Security Group input box#xpath=//input[@ng-model='" + model + "']";
 			WebElement inputBoxs = findWebElement(inputBox);
@@ -4369,11 +4564,11 @@ try {
 			e.printStackTrace();
 			testStepFailed("exception in verifyScreenHeader method");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyExportLicenseGridContainDataWithCountryCodeRelation(String headerName, String formHeaderName,
-			String expectedResult, String gridId, String formId) {
+																		  String expectedResult, String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
 		try {
@@ -4426,6 +4621,7 @@ try {
 	}
 
 	public void isInsertMultipleButtonPresentinGridHeader(String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		String insertMultipleButton = "Insert Multiple Button#xpath=//div[@id='" + id
 				+ "']/..//preceding-sibling::div//button[contains(text(),'Insert Multiple')]";
 
@@ -4434,12 +4630,14 @@ try {
 		} else {
 			testStepFailed("Insert Multiple button is not present.");
 		}
+		testStepInfo("[End]: "+getMethodName());
 
 	}
 
 	public void verifyExportLicenseGridContainingCheckboxisDefaultValue(String headerName, String value, String loginId,
-			String id) {
+																		String id) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_Exportgrid, tableHeader, headerName);
 			int rowIndex = getExportTableRowValues(loginId, id);
@@ -4460,10 +4658,12 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
-	
+
 	public void verifyTableIsNotEmpty(String tabName) {
 		String tableID = tableIDGetter();
 		String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
@@ -4474,16 +4674,17 @@ try {
 				testStepPassed("As expected, the table not empty. Application shall populate the '"+tabName+"' Listing tab with the results of the query");
 			} else {
 				testStepFailed("Table is empty");
-			}	
+			}
 		} catch (Exception e) {
 			testStepFailed("Table is Not Present "+e.getMessage());
 
 		}
 	}
-		
+
 
 	public void verifyTableIsEmpty(String id) {
 		String tableXpath = "Table#xpath=//div[@id='" + id + "']";
+		testStepInfo("[Start]: "+getMethodName());
 		WebElement table = findWebElement(tableXpath);
 		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 		if (tableRows.isEmpty()) {
@@ -4491,9 +4692,11 @@ try {
 		} else {
 			testStepFailed("Table should be empty, but is displaying data.");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyFirstRowIsSelected() {
+		testStepInfo("[Start]: "+getMethodName());
 		boolean flag = false;
 		String selectionValue = null;
 		String gridRow = null;
@@ -4511,7 +4714,7 @@ try {
 				}
 				else {
 					flag = false;
-				}						
+				}
 			} else {
 				testStepFailed("No data present in the column");
 			}
@@ -4521,6 +4724,7 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void selectRowCheckboxInGrid(String id, String headerName, String expectedResult) {
@@ -4609,7 +4813,7 @@ try {
 			e.printStackTrace();
 		}
 	}
-   
+
 	public String getFieldValue(String fieldName) {
 		String inputField = "Input field#xpath= //label[text()='"+fieldName+"']/following-sibling::input	";
 		String value = findWebElement(inputField).getAttribute("value");
@@ -4669,7 +4873,7 @@ try {
 	}
 
 	public void verifyButtonIsEnabled(String id, String titleName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String buttonXpath = "" + titleName + " Button#xpath=//div[@id='" + id + "']//button[@title='" + titleName
 				+ "']";
 		try {
@@ -4682,11 +4886,11 @@ try {
 			} else {
 				testStepFailed(titleName + " field is disabled.User can't be editable.");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyHeaderButtonisInactive(String fieldName) {
@@ -4711,8 +4915,41 @@ try {
 
 	}
 
+	/***
+	 * Delete existing approval group existing row
+	 */
+	public void deleteExistingApprovalGroupGridRow() {
+		testStepInfo("[Start]: "+getMethodName());
+		try {			
+			if (waitForElementToBePresent(approvalGroupGridTotalCountLocator, 10)){				
+				if(!iSExpectedGridRowSelected("gridListContainer")) {
+					clickOnGridColumnFirstRowIcon("gridListContainer", "Login Id", true);
+				}
+				if(iSExpectedGridRowSelected("gridListContainer")) {
+					while (waitForElementToBePresent(approvalGroupGridTotalCountLocator, 3)) {
+						clickonApprovalGridAddOrDeleteButton("reporting", "Delete");
+						clickonDeletePopupButtoninApprovalGroup("Delete Record", "Yes");
+						if (findWebElements(approvalGroupGridTrTotalCountLocator).size() <= 1){
+							testStepPassed("Successfully deleted all rows from approval group grid");
+							break;
+						}
+					}
+				}
+			}else{
+				testStepInfo("There is no data in the approval group grid");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to delete rows from approval group grid");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
 	public void deleteApprovalGroupExistingGridRow(String headerName, String id, String deleteFieldName, String popup,
-			String popupOkbutton) {
+												   String popupOkbutton) {
 		List<String> loginIdList = new ArrayList<String>();
 		int index = 0;
 		try {
@@ -4751,6 +4988,7 @@ try {
 
 	public void verifyGridContainingApprovalCheckboxisDefaultValue(String loginID3, String headerName, String value) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
 			int rowValues = getMenuItemAccessTableRowValues(loginID3, "gridListContainer");
@@ -4771,6 +5009,8 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -4778,6 +5018,7 @@ try {
 	public void clickOnExistingBusinessUnitRow(String headerName, String fieldLabel, String id) {
 		String ColumnField = null;
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		String Buttonxpath = "Grid button#xpath=//button[@id='" + id + "']//div[contains(text(),'" + fieldLabel + "')]";
 		try {
 			List<WebElement> tableRows = getTableRows(table_ChangeBusinessUnit, tableRow);
@@ -4804,13 +5045,15 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void verifyCheckboxDefaultingtoFalsedorBusinessunit(String fieldName) {
-
-		String checkBox = "Checkbox#xpath=//label[text()='" + fieldName + "']/../..//div";
+		testStepInfo("[Start]: "+getMethodName());
+		String checkBox = "Checkbox#xpath=//span[text()='" + fieldName + "']/../..//div";
 
 		WebElement acCheckboxs = findWebElement(checkBox);
 
@@ -4819,25 +5062,30 @@ try {
 		} else {
 			testStepFailed(fieldName + " checkbox is not been defaulting to False");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickonLeftMostSideButton(String id, String headerName, String fieldValues) {
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
-		int rowIndex = getTableRowIndexs(id, tableBussinessUnitHeader, headerName, fieldValues);
-		List<WebElement> tableRows = getTableRows(table, tableRow);
-		if (!tableRows.isEmpty()) {
-			actualResult = "Button Value Status#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-					+ rowIndex + "]//td[1]//div[contains(@class,'dx-datagrid-group-closed')]";
+		try {
+			int rowIndex = getTableRowIndexs(id, tableBussinessUnitHeader, headerName, fieldValues);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				actualResult = "Button Value Status#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+						+ rowIndex + "]//td[1]//div[contains(@class,'dx-datagrid-group-closed')]";
+			}
+			if (isElementDisplayed(actualResult)) {
+				clickOn(actualResult);
+			} else {
+				testStepFailed("No left mose side button may have");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed(e.getMessage());
 		}
-		if (isElementDisplayed(actualResult)) {
-			clickOn(actualResult);
-		} else {
-			testStepFailed("No left mose side button may have");
-
-		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public int getMBUTableRowIndex(String id, String fieldName) {
@@ -4901,11 +5149,11 @@ try {
 			} else {
 				testStepFailed(inputFields + " is not entered in the Enter your Password field");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 
 	}
 
@@ -4917,11 +5165,11 @@ try {
 			} else {
 				testStepFailed("Password Change Required Model Box is notdisplayed");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
-		
+
 	}
 
 	public void clickOnButtonInCountryCodeGroup(String groupName, String buttonName) {
@@ -4931,7 +5179,7 @@ try {
 		try {
 			moveToElement(buttonXpath);
 			clickOnSpecialElement(buttonXpath);
-			
+
 		} catch (Exception e) {
 			testStepFailed(buttonName+" button is not displayed");
 		}
@@ -4969,44 +5217,46 @@ try {
 	}
 
 	public void validateTypeAccessDropDownOption(String fieldLabel, String expectedResult) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-		String actualResult = null;
-		int index = 1;
-		int dropdownOptionSize = 0;
-		String[] dropDownValue = expectedResult.split(",");
-		for (String expectedDropdownValue: dropDownValue) {
+			String actualResult = null;
+			int index = 1;
+			int dropdownOptionSize = 0;
+			String[] dropDownValue = expectedResult.split(",");
+			for (String expectedDropdownValue: dropDownValue) {
 
-			String dropdownElement = "Dropdown Options#xpath=//select[contains(@class,'form-control input-sm')]";
-			WebElement dropdown = findWebElement(dropdownElement);
-			List < WebElement > dropdownOptions = dropdown.findElements(By.xpath(".//option"));
-			dropdownOptionSize = dropdownOptions.size();
-			if (!dropdownOptions.isEmpty()) {
-				actualResult = driver.findElement(By.xpath("//select[contains(@class,'form-control input-sm')]//option[" + index + "]")).getText();
+				String dropdownElement = "Dropdown Options#xpath=//select[contains(@class,'form-control input-sm')]";
+				WebElement dropdown = findWebElement(dropdownElement);
+				List < WebElement > dropdownOptions = dropdown.findElements(By.xpath(".//option"));
+				dropdownOptionSize = dropdownOptions.size();
+				if (!dropdownOptions.isEmpty()) {
+					actualResult = driver.findElement(By.xpath("//select[contains(@class,'form-control input-sm')]//option[" + index + "]")).getText();
 
-				if (expectedDropdownValue.equals(actualResult)) {
-					testStepPassed("" + actualResult + " dropdown value is displayed in " + fieldLabel + " dropdown");
-				} else {
-					testStepFailed("" + actualResult + " dropdown value is not displayed in " + fieldLabel + " dropdown");
+					if (expectedDropdownValue.equals(actualResult)) {
+						testStepPassed("" + actualResult + " dropdown value is displayed in " + fieldLabel + " dropdown");
+					} else {
+						testStepFailed("" + actualResult + " dropdown value is not displayed in " + fieldLabel + " dropdown");
+					}
+
 				}
+				index++;
 
 			}
-			index++;
+			if (index - 1 == dropdownOptionSize) {
+				testStepPassed("User can select either A or D.");
 
-		}
-		if (index - 1 == dropdownOptionSize) {
-			testStepPassed("User can select either A or D.");
-
-		} else {
-			testStepFailed("User can select More than A or D.");
-		}
+			} else {
+				testStepFailed("User can select More than A or D.");
+			}
 		}catch (Exception e) {
 			testStepFailed(fieldLabel +"  field is not available in the tab. "+e.getMessage());
-
+		}finally {
+			testStepInfo("[Start]: "+getMethodName());
 		}
 	}
 
 	public void clickonDeletePopupButtoninApprovalGroup(String popupText, String value) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText
 				+ "')]/parent::div//following-sibling::div/button[normalize-space()='" + value + "']";
 
@@ -5017,12 +5267,14 @@ try {
 			testStepFailed("Record has not yet been deleted");
 
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void clickOnApprovalGroupExistingRow(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
 		String desiredCell = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_Approvalgroup, tableHeader, headerName);
 			WebElement table = findWebElement(table_Approvalgroup);
@@ -5054,12 +5306,15 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyDataIsAlreadyExist(String headerName, String expectedResult, String id, String button,
-			String popupText, String popupButton) {
+										 String popupText, String popupButton) {
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String table = "Table#xpath=//div[@id='" + id + "']";
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
@@ -5074,7 +5329,9 @@ try {
 							.getText();
 					if (actualResult.contains(expectedResult)) {
 						clickOnExistingRow(headerName, expectedResult, id);
+						waitForLoadingSpinner();
 						clickOnConfigurationButton(button, id);
+						waitForLoadingSpinner();
 						clickonDeletePopupButton(popupText, popupButton);
 						testStepPassed("" + actualResult
 								+ " is deleted in the list table. So user is allowed to add new Row ");
@@ -5088,14 +5345,18 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyCheckboxFieldValue(String id, String UniqueValueHeaderName, String UniqueLabel,
-			String headerName) {
+										 String headerName) {
 		String loginIDs = null;
 		String checkbox = null;
 		String checkBoxs = null;
+		int headingCount = 1;
+		testStepInfo("[Start]: "+getMethodName());
 		String tables = "Table#xpath=//div[@id='" + id + "']";
 		try {
 			int loginIdIndex = validateColumnIndex(id, UniqueValueHeaderName, UniqueLabel);
@@ -5103,100 +5364,122 @@ try {
 			int loginIDColumnIndex = getTableColumnIndexs(id, tables, tableHeader, UniqueValueHeaderName);
 			WebElement table = findWebElement(tables);
 			List<WebElement> tableRows = table.findElements(By.xpath(".//tr"));
-			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
+			for (WebElement tableRow : tableRows) {
+				for(int i = 0; i < 10; i++)  {
 					loginIDs = tableRow
 							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-									+ loginIdIndex + "]//td[" + loginIDColumnIndex + "]"))
+									+ (loginIdIndex + i) + "]//td[" + loginIDColumnIndex + "]"))
 							.getText();
-					if (!loginIDs.equals("") && coloumnheaderIndex <= 13) {
-						WebElement element = driver
+					if(loginIDs.contentEquals(UniqueLabel)) {
+						headingCount = headingCount + 1;
+					}
+					if(i == 9){
+						break;
+					}
+				}
+				break;
+			}
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					for(int i = 0; i < headingCount; i++) {
+						loginIDs = tableRow
 								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-										+ loginIdIndex + "]//td[" + coloumnheaderIndex + "]"));
-						((JavascriptExecutor) driver).executeScript(
-								"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-								element);
-						checkbox = "Grid containing checkbox#xpath=//tipgrid//tr[contains(@class,'dx-data-row')]["
-								+ loginIdIndex + "]//td[" + coloumnheaderIndex + "]//div[@role='checkbox']";
-						checkBoxs = findWebElement(checkbox).getAttribute("aria-checked");
-						if (checkBoxs.equals("true")) {
-							testStepPassed("" + headerName + " checkbox is Selected");
-							WebElement elementScroll = driver.findElement(
-									By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-							((JavascriptExecutor) driver).executeScript(
-									"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-									elementScroll);
-							break;
-						} else {
-							WebElement elements = driver
+										+ (loginIdIndex + i) + "]//td[" + loginIDColumnIndex + "]"))
+								.getText();
+						if (!loginIDs.equals("") && coloumnheaderIndex <= 13) {
+							WebElement element = driver
 									.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-											+ loginIdIndex + "]//td[" + coloumnheaderIndex + "]"));
+											+ (loginIdIndex + i) + "]//td[" + coloumnheaderIndex + "]"));
 							((JavascriptExecutor) driver).executeScript(
 									"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-									elements);
-							Thread.sleep(500);
-							coloumnheaderIndex = getTableColumnIndex(tables, tableHeader, headerName);
+									element);
 							checkbox = "Grid containing checkbox#xpath=//tipgrid//tr[contains(@class,'dx-data-row')]["
-									+ loginIdIndex + "]//td[" + coloumnheaderIndex + "]//div[@role='checkbox']";
+									+ (loginIdIndex + i) + "]//td[" + coloumnheaderIndex + "]//div[@role='checkbox']";
 							checkBoxs = findWebElement(checkbox).getAttribute("aria-checked");
 							if (checkBoxs.equals("true")) {
 								testStepPassed("" + headerName + " checkbox is Selected");
-								WebElement elementLogin = driver.findElement(By.xpath(
-										"//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+								WebElement elementScroll = driver.findElement(
+										By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+								((JavascriptExecutor) driver).executeScript(
+										"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+										elementScroll);
+								break;
+							} else {
+								WebElement elements = driver
+										.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+												+ (loginIdIndex + i) + "]//td[" + coloumnheaderIndex + "]"));
+								((JavascriptExecutor) driver).executeScript(
+										"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+										elements);
+								Thread.sleep(500);
+								coloumnheaderIndex = getTableColumnIndex(tables, tableHeader, headerName);
+								checkbox = "Grid containing checkbox#xpath=//tipgrid//tr[contains(@class,'dx-data-row')]["
+										+ (loginIdIndex + i) + "]//td[" + coloumnheaderIndex + "]//div[@role='checkbox']";
+								checkBoxs = findWebElement(checkbox).getAttribute("aria-checked");
+								if (checkBoxs.equals("true")) {
+									testStepPassed("" + headerName + " checkbox is Selected");
+									WebElement elementLogin = driver.findElement(By.xpath(
+											"//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+									((JavascriptExecutor) driver).executeScript(
+											"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+											elementLogin);
+									break;
+								} else {
+									if(headingCount == 1) {
+										testStepFailed("" + headerName + " checkbox is not Selected");
+										WebElement elementLogin = driver.findElement(By.xpath(
+												"//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+										((JavascriptExecutor) driver).executeScript(
+												"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+												elementLogin);
+										break;
+									}
+								}
+							}
+						} else {
+							int columnsize = coloumnheaderIndex - 1;
+							WebElement element = driver
+									.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+											+ (loginIdIndex + i) + "]//td[" + columnsize + "]"));
+							((JavascriptExecutor) driver).executeScript(
+									"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+									element);
+							Thread.sleep(500);
+							coloumnheaderIndex = getTableColumnIndex(tables, tableHeader, headerName);
+							checkbox = "Grid containing checkbox#xpath=//div[@id='" + id
+									+ "']//tr[contains(@class,'dx-data-row')][" + (loginIdIndex + i) + "]//td["
+									+ coloumnheaderIndex + "]//div[@role='checkbox']";
+							checkBoxs = findWebElement(checkbox).getAttribute("aria-checked");
+							if (checkBoxs.equals("true")) {
+								testStepPassed("" + headerName + " checkbox is Selected");
+								WebElement elementLogin = driver.findElement(
+										By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 								((JavascriptExecutor) driver).executeScript(
 										"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
 										elementLogin);
 								break;
 							} else {
-								testStepFailed("" + headerName + " checkbox is not Selected");
-								WebElement elementLogin = driver.findElement(By.xpath(
-										"//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-								((JavascriptExecutor) driver).executeScript(
-										"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-										elementLogin);
-								break;
+								if(headingCount == 1) {
+									testStepFailed("" + headerName + " checkbox is not Selected");
+									WebElement elementLogin = driver.findElement(
+											By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+									((JavascriptExecutor) driver).executeScript(
+											"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
+											elementLogin);
+									break;
+								}
 							}
-						}
-					} else {
-						int columnsize = coloumnheaderIndex - 1;
-						WebElement element = driver
-								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-										+ loginIdIndex + "]//td[" + columnsize + "]"));
-						((JavascriptExecutor) driver).executeScript(
-								"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-								element);
-						Thread.sleep(500);
-						coloumnheaderIndex = getTableColumnIndex(tables, tableHeader, headerName);
-						checkbox = "Grid containing checkbox#xpath=//div[@id='" + id
-								+ "']//tr[contains(@class,'dx-data-row')][" + loginIdIndex + "]//td["
-								+ coloumnheaderIndex + "]//div[@role='checkbox']";
-						checkBoxs = findWebElement(checkbox).getAttribute("aria-checked");
-						if (checkBoxs.equals("true")) {
-							testStepPassed("" + headerName + " checkbox is Selected");
-							WebElement elementLogin = driver.findElement(
-									By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-							((JavascriptExecutor) driver).executeScript(
-									"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-									elementLogin);
-							break;
-						} else {
-							testStepFailed("" + headerName + " checkbox is not Selected");
-							WebElement elementLogin = driver.findElement(
-									By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
-							((JavascriptExecutor) driver).executeScript(
-									"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
-									elementLogin);
-							break;
-						}
+						}						
 					}
-
+					break;
 				}
-
 			} else {
 				testStepFailed("No data present in the column");
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -5246,23 +5529,41 @@ try {
 		}
 
 	}
-	
+
 	/***
 	 * Verify if the desired tab is present or not under module dropdown.
-	 * 
+	 *
 	 * @param tabName (The tab which is targeted to verify under module dropdown.)
 	 */
 	public void verifySideTabNotPresent(String tabName) {
-		try {			
+		try {
 			expandModuleTab();
 			String lnk_sideTab = "Side tab#xpath=//span[text()='" + tabName + "']";
 			if (!isElementPresent(lnk_sideTab)) {
 				testStepPassed("The " + tabName + " is not present");
 			} else {
 				testStepFailed("The " + tabName + " is present");
-				
 			}
-		
+		}
+		catch(Exception e) {
+			testStepFailed("Tab is not found properly. " +e.getMessage());
+		}
+	}
+
+	/***
+	 * Verify if the desired tab is present or not under module dropdown.
+	 *
+	 * @param tabName (The tab which is targeted to verify under module dropdown.)
+	 */
+	public void verifySideTabPresent(String tabName) {
+		try {
+			expandModuleTab();
+			String lnk_sideTab = "Side tab#xpath=//span[text()='" + tabName + "']";
+			if (isElementPresent(lnk_sideTab)) {
+				testStepPassed("The " + tabName + " is present");
+			} else {
+				testStepFailed("The " + tabName + " is not present");
+			}
 		}
 		catch(Exception e) {
 			testStepFailed("Tab is not found properly. " +e.getMessage());
@@ -5393,33 +5694,37 @@ try {
 				+ fieldValue + "')]";
 		String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
 		String configButton = " Configuration button#xpath=//attachmentbar[@settings='vm.exportLicenseFormViewAttachSettings']//button[@id='attachment-management']";
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickOn(configButton);
 			waitTime(3);
 			clickOn(radioButton);
 			clickOn(okButton);
 			String currentDirectory = System.getProperty("user.dir");
-			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload2.exe" + " "
-					+ currentDirectory + "\\ToUpload\\Automation Test.txt");
+			String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\Automation_Test.txt"};
+			Process p = Runtime.getRuntime().exec(inputArguments);
 			p.waitFor();
 			// clickOn(yesButton);
 		} catch (Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void verifyRevisionNo(String headerName, String titleName, String id, String okButton, String OkButtonId,
-			String AuditTrailButton, String exportLicense) {
+								 String AuditTrailButton, String exportLicense) {
 		String actualResult = null;
 		String buttonXpath = "" + titleName + " Button#xpath=//div[@id='" + id + "']//button[@title='" + titleName
 				+ "']";
 		String btn_audit="Audit Trail Button#xpath=//button[text()='"+AuditTrailButton+"']";
 		int revisionNo = 0;
 		int revisionNoModify = 0;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickOn(btn_audit);
+			waitForLoadingSpinner();
 
 			int coloumnheaderIndex = getTableColumnIndex(table_Audit, tableHeader, headerName);
 
@@ -5468,6 +5773,8 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public void clickOnButtonL(String buttonName) {
@@ -5616,7 +5923,7 @@ try {
 					+ " Button#xpath=//div[@id='print-view-container']//button[normalize-space()='" + fieldLabel + "']";
 			moveToElement(buttonXpath);
 			moveToElement(buttonXpath);
-			clickOn(buttonXpath);
+			clickElement(buttonXpath, "present", false, true, 0);
 			testStepPassed("moved to " + fieldLabel + " ");
 
 		} catch (Exception e) {
@@ -5696,6 +6003,7 @@ try {
 	}
 
 	public void clickOnExistingBusinessUnitRow(String headerName, String businessUnit, String fieldLabel, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		String ColumnField = null;
 		String actualResult = null;
 		int index = 1;
@@ -5712,8 +6020,8 @@ try {
 							.getText();
 					if (actualResult.equals(businessUnit)) {
 						waitTime(2);
-						clickOn(ColumnField);
-						clickOn(Buttonxpath);
+						clickOnElement(ColumnField, "present", false, true);
+						clickOnElement(Buttonxpath, "present", false, true);
 						break;
 					} else {
 						index++;
@@ -5727,7 +6035,7 @@ try {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public int retrieveColumnPositionInFindLoginIDTable(String columnName) {
@@ -5789,7 +6097,7 @@ try {
 				}
 			}
 		} catch (Exception e) {
-			
+
 			e.printStackTrace();
 		}
 		return rowValue;
@@ -5858,39 +6166,67 @@ try {
 	}
 	public void enterDatainElipseForm(String multipleLoginId) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String[] loginID = multipleLoginId.split(",");
 			int size = loginID.length;
 			String checkall = "Select All #xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']";
-			String textbox = "input box#xpath=(//div[@class='dx-popup-content']//input[@type='text'])[2]";
+			String textbox1 = "input box#xpath=(//div[@class='dx-popup-content']//input[@type='text'])[2]";
+			String textbox2 = "input box#xpath=//div[@class='dx-popup-content']//input[@type='text']";
 			String checkorUncheckStatus = "Check Box Value Uncheck #xpath=//div[contains(@class,'dx-list-select-all-checkbox')]/input";
 			String checkstatus;
-			String buttonOk = "Ok Button #xpath=(//div[contains(@class,'dx-popup-normal')]//div[@dx-button='options']//span[normalize-space()='OK'])[2]";
+			String buttonOk1 = "Ok Button #xpath=(//div[contains(@class,'dx-popup-normal')]//div[@dx-button='options']//span[normalize-space()='OK'])[2]";
+			String buttonOk2 = "Ok Button #xpath=//div[contains(@class,'dx-popup-normal')]//div[@dx-button='options']//span[normalize-space()='OK']";
 //			if(StringUtils.isBlank(findWebElement(checkorUncheckStatus).getAttribute("value"))) {
 //				 checkstatus= "";
 //			}
 //			else {
 			checkstatus = findWebElement(checkorUncheckStatus).getAttribute("value");
 //			}
-
+			waitForLoadingSpinner();
 			if (checkstatus.equals("") || checkstatus.equals("false")) {
-				waitTime(2);
 				Actions actions = new Actions(driver);
-				WebElement elementLocator = driver.findElement(By.xpath("(//div[@class='dx-list-select-all']/div[@role='checkbox'])[2]"));
-				actions.doubleClick(elementLocator).perform();
+				String elementLocator1 = "#xpath=(//div[@class='dx-list-select-all']/div[@role='checkbox'])[2]";
+				String elementLocator2 = "#xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']";
+				waitTime(2);
+				if(isElementPresent(elementLocator1))
+				{
+					actions.doubleClick(findWebElement(elementLocator1)).perform();
+				}
+				else if(isElementPresent(elementLocator2)) {
+					actions.doubleClick(findWebElement(elementLocator2)).perform();
+				}
+				
 				/*
 				 * clickOn(checkall); clickOn(checkall);
 				 */
 			} else {
 				clickOn(checkall);
+				waitForLoadingSpinner();
 			}
 			for (String cells : loginID) {
-				multicheckinFilter(cells, textbox, checkall, size);
+				waitForLoadingSpinner();
+				if(isElementPresent(textbox1))
+				{
+					multicheckinFilter(cells, textbox1, checkall, size);
+				}
+				else if(isElementPresent(textbox2)) {
+					multicheckinFilter(cells, textbox2, checkall, size);
+				}				
 			}
 			waitTime(2);
-			clickOn(buttonOk);
+			if(isElementPresent(buttonOk1))
+			{
+				clickOn(buttonOk1);
+			}
+			else if(isElementPresent(buttonOk2)) {
+				clickOn(buttonOk2);
+			}
+			waitForLoadingSpinner();
 
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -5931,8 +6267,8 @@ try {
 			testStepFailed(e.getMessage());
 		}
 	}*/
-	
-	
+
+
 	public void enterDatainElipseFormV1(String multipleLoginId) {
 		try {
 			String[] loginID = multipleLoginId.split(",");
@@ -5972,17 +6308,15 @@ try {
 	}
 
 	public void multicheckinFilter(String loginID, String textbox, String checkall, int size) {
-		String uncheckedAllCheckBox = "Unchecked Check Box #xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']/input[@value='false']/..";
-		String uncheckedAllCheckBoxValuenull = "checked Check Box #xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']/input[@value='']/..";
-		String filterSearchlist = "Search List #xpath=//div[@class='dx-item-content dx-list-item-content']";
 		boolean filterStatus = false;
-		String checkthecheckBox = "CheckBox to be Check #xpath=(//div[@class='dx-item-content dx-list-item-content' and normalize-space()='"
-				+ loginID + "']/preceding::div[@class='dx-list-select-checkbox dx-checkbox dx-widget']/../../div[@class='dx-item-content dx-list-item-content'])[2]";
+		String checkthecheckBox1 = "CheckBox to be Check #xpath=(//div[@class='dx-item-content dx-list-item-content' and normalize-space()='"+ loginID + "']/preceding::div[@class='dx-list-select-checkbox dx-checkbox dx-widget']/../../div[@class='dx-item-content dx-list-item-content'])[2]";
+		String checkthecheckBox2 = "CheckBox to be Check #xpath=//div[@class='dx-item-content dx-list-item-content' and normalize-space()='"+ loginID + "']/preceding::div[@class='dx-list-select-checkbox dx-checkbox dx-widget']/../../div[@class='dx-item-content dx-list-item-content']";
 		try {
-			
+
 			waitTime(2);
 			typeIn(textbox, loginID);
-			
+			waitForLoadingSpinner();
+
 			List<WebElement> filterelements = driver
 					.findElements(By.xpath("//div[@class='dx-item-content dx-list-item-content']"));
 
@@ -5997,10 +6331,24 @@ try {
 				if (filterStatus == true) {
 					waitTime(2);
 					Actions actions = new Actions(driver);
-					WebElement elementLocator = driver.findElement(By.xpath("(//div[@class='dx-list-select-all']/div[@role='checkbox'])[2]"));
-					actions.doubleClick(elementLocator).perform();
-					clickOn(checkthecheckBox);
-					waitTime(2);
+					String elementLocator1 = "#xpath=(//div[@class='dx-list-select-all']/div[@role='checkbox'])[2]";
+					String elementLocator2 = "#xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']";
+					if(isElementPresent(elementLocator1))
+					{
+						actions.doubleClick(findWebElement(elementLocator1)).perform();
+					}
+					else if(isElementPresent(elementLocator2)) {
+						actions.doubleClick(findWebElement(elementLocator2)).perform();
+					}					
+					waitForLoadingSpinner();
+					if(isElementPresent(checkthecheckBox1))
+					{
+						clickOn(checkthecheckBox1);
+					}
+					else if(isElementPresent(checkthecheckBox2)) {
+						clickOn(checkthecheckBox2);
+					}
+					waitForLoadingSpinner();
 				} else {
 					testStepFailed("Failed to Check the " + textbox + " Check Box");
 				}
@@ -6013,7 +6361,7 @@ try {
 		}
 
 	}
-	
+
 	public void multicheckinFilterV1(String loginID, String textbox, String checkall, int size) {
 		String uncheckedAllCheckBox = "Unchecked Check Box #xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']/input[@value='false']/..";
 		String uncheckedAllCheckBoxValuenull = "checked Check Box #xpath=//div[@class='dx-list-select-all']/div[@role='checkbox']/input[@value='']/..";
@@ -6022,10 +6370,10 @@ try {
 		String checkthecheckBox = "CheckBox to be Check #xpath=(//div[@class='dx-item-content dx-list-item-content' and normalize-space()='"
 				+ loginID + "']/preceding::div[@class='dx-list-select-checkbox dx-checkbox dx-widget']/../../div[@class='dx-item-content dx-list-item-content'])[1]";
 		try {
-			
+
 			waitTime(2);
 			typeIn(textbox, loginID);
-			
+
 			List<WebElement> filterelements = driver
 					.findElements(By.xpath("//div[@class='dx-item-content dx-list-item-content']"));
 
@@ -6305,7 +6653,7 @@ try {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
+
 	public void verifyDivCheckboxisActiveTitle(String fieldName) {
 		waitTime(3);
 		//String checkBox = "Checkbox#xpath=//label[normalize-space()='"+fieldName+"']/../div/following::div[contains(@ng-model,'active')]//span[@class='dx-checkbox-icon']";
@@ -6314,32 +6662,32 @@ try {
 		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 		try {
 
-		if (activeCheckbox.equalsIgnoreCase("true")) {
-			testStepPassed(fieldName + "checkbox is been defaultly Checked");
-		} else {
+			if (activeCheckbox.equalsIgnoreCase("true")) {
+				testStepPassed(fieldName + "checkbox is been defaultly Checked");
+			} else {
+				testStepFailed(fieldName + "checkbox is not been defaultly Checked");
+			}
+
+		}
+		catch(Exception e) {
 			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
 		}
 
 	}
-		catch(Exception e) {
-			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
-		}
-	
-	}	
-	
-	
+
+
 	public void clickOnDivCheckboxTitle(String fieldName) {
 		try {
-		String checkBox="checkbox #xpath=//label[normalize-space()='"+fieldName+"']/../div/following::div[contains(@ng-model,'active')]";		
-		clickOn(checkBox);
-		testStepPassed("The "+fieldName+"  is checked");
+			String checkBox="checkbox #xpath=//label[normalize-space()='"+fieldName+"']/../div/following::div[contains(@ng-model,'active')]";
+			clickOn(checkBox);
+			testStepPassed("The "+fieldName+"  is checked");
 		}
 		catch(Exception e) {
 			testStepFailed("The "+ fieldName+" is not checked");
 		}
 	}
-	
-	
+
+
 	public void verifyDivCheckboxisFalseTitle(String fieldName) {
 		waitTime(3);
 		//String checkBox = "Checkbox#xpath=//label[normalize-space()='"+fieldName+"']/../div/following::div[contains(@ng-model,'active')]//span[@class='dx-checkbox-icon']";
@@ -6348,45 +6696,45 @@ try {
 		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 		try {
 
-		if (activeCheckbox.equalsIgnoreCase("false")) {
-			testStepPassed(fieldName + "checkbox is been defaultly Checked");
-		} else {
+			if (activeCheckbox.equalsIgnoreCase("false")) {
+				testStepPassed(fieldName + "checkbox is been defaultly Checked");
+			} else {
+				testStepFailed(fieldName + "checkbox is not been defaultly Checked");
+			}
+
+		}
+		catch(Exception e) {
 			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
 		}
 
 	}
-		catch(Exception e) {
-			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
-		}
-	
-	}	
-	
-	
+
+
 	public void clickTitleok(String fieldLabel) {
 		try {
 
-	   String buttonXpath = "" + fieldLabel + " Button#xpath=//div[@id='reporting']//button[normalize-space()='"+fieldLabel+"']";
-	    moveToElement(buttonXpath);	
-	    moveToElement(buttonXpath);	
-	    clickOn(buttonXpath);
-        testStepPassed("moved to  "+fieldLabel+" ");
-     
-		}		
+			String buttonXpath = "" + fieldLabel + " Button#xpath=//div[@id='reporting']//button[normalize-space()='"+fieldLabel+"']";
+			moveToElement(buttonXpath);
+			moveToElement(buttonXpath);
+			clickElement(buttonXpath, "present", false, true, 0);
+			testStepPassed("moved to  "+fieldLabel+" ");
+
+		}
 		catch (Exception e) {
 			testStepFailed("Not moved to ok ");
-		e.printStackTrace();
+			e.printStackTrace();
 		}
-		}
-	
-	
-	
+	}
+
+
+
 	public void clickOnButtonTitle(String buttonName) {
 		try {
 			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space()='"+buttonName+"']";
 			if (isElementDisplayed(buttonXpath)) {
 				moveToElement(buttonXpath);
-				clickOn(buttonXpath);
-			//	clickOnSpecialElement(buttonXpath);
+				clickElement(buttonXpath, "present", false, true, 0);
+				//	clickOnSpecialElement(buttonXpath);
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
 			}
@@ -6395,21 +6743,21 @@ try {
 		}
 
 	}
-	
-	
+
+
 	public void validateInputFieldTitle(String fieldName, String fieldValue) {
 		try {
-		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']//following-sibling::input";
-	    typeIn(inputField, fieldValue);
+			String inputField = "Input field#xpath=//label[text()='" + fieldName + "']//following-sibling::input";
+			typeIn(inputField, fieldValue);
 
 
-		testStepPassed(fieldName + " correctly contains: " + fieldName + "");
-	} 
-	catch (Exception e) {
-		testStepFailed(fieldName + " incorrectly contains: " + fieldName + "");
+			testStepPassed(fieldName + " correctly contains: " + fieldName + "");
+		}
+		catch (Exception e) {
+			testStepFailed(fieldName + " incorrectly contains: " + fieldName + "");
+		}
 	}
-	}
-	
+
 	public void verifyDivCheckboxisTrue(String fieldName) {
 		waitTime(3);
 		//String checkBox = "Checkbox#xpath=//label[normalize-space()='"+fieldName+"']/../div/following::div[contains(@ng-model,'active')]//span[@class='dx-checkbox-icon']";
@@ -6418,24 +6766,24 @@ try {
 		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 		try {
 
-		if (activeCheckbox.equalsIgnoreCase("true")) {
-			testStepPassed(fieldName + "checkbox is been defaultly Checked");
-		} else {
-			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
-		}
+			if (activeCheckbox.equalsIgnoreCase("true")) {
+				testStepPassed(fieldName + "checkbox is been defaultly Checked");
+			} else {
+				testStepFailed(fieldName + "checkbox is not been defaultly Checked");
+			}
 
-	}
+		}
 		catch(Exception e) {
 			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
 		}
-		
-		
-		
-	
-	}	
-	
+
+
+
+
+	}
+
 	public void verifyCheckboxHeaderLabelIE(String fieldLabel) {
-		
+
 		try {
 
 			String fieldNames = "Field labels#xpath=//label[text()='" + fieldLabel + "']";
@@ -6474,7 +6822,7 @@ try {
 
 	}
 
-		
+
 	public void queryButton(String button1) {
 		try {
 
@@ -6489,28 +6837,28 @@ try {
 
 	public void actionButtons(String actions1) {
 		try {
-			
+
 			String actions ="selecting the required actions #xpath=//div[@id='navBar']//button[@title='"+actions1+"']/i";
 			clickOn(actions);
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
+
 	public void creationPartNumber(String id) {
 		try {
-			
+
 			String button="selecting the appropriate button #xpath=//input[@id='"+id+"']";
 			clickOn(button);
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
+
 	public void typeInFunction(String value, String id) {
 		try {
-			
+
 			String button="selecting the appropriate button #xpath=//input[@id='"+id+"']";
 			typeIn(button, value);
 		} catch (Exception e) {
@@ -6518,8 +6866,9 @@ try {
 		}
 	}
 	public void deleteExistingGridRowFromCountryCodeTab(String headerName, String id, String deleteFieldName, String popup,
-			String popupButton) {
+														String popupButton) {
 		List<String> countryCodeList = new ArrayList<String>();
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String tableID = "Grid Table#xpath=//div[@id='" + id + "']";
 			WebElement table = findWebElement(tableID);
@@ -6545,10 +6894,13 @@ try {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public void insertOrDeleteButton(String action) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String addDeleteButton = "Add/Minus Button#xpath=//span[@class='glyphicon glyphicon-"+action+"']";
 			waitTime(5);
 			clickOn(addDeleteButton);
@@ -6557,6 +6909,8 @@ try {
 		{
 			testStepFailed("Delete operation failed");
 			System.out.println(e);
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public void verifyPopUpWindow(String popupHeaderName) {
@@ -6577,6 +6931,7 @@ try {
 	public void clickOnExistingGridColumns(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
 		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		String table = "Table#xpath=//div[@id='"+id+"']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
@@ -6608,14 +6963,16 @@ try {
 		catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 	public void verifyExportLicenseGridContainingDatas(String headerName, String formHeaderName, String expectedResult,
-			String gridId, String formId) {
+													   String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickonGridButton("pageContent", "Insert Multiple");
 			enterQueryDetailsfindForm(headerName, expectedResult);
@@ -6657,21 +7014,23 @@ try {
 			} else {
 				testStepFailed(headerName + " can't contain the user declare  " + formHeaderName + "  that are " + gridActualResult + "");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
 		finally {
-			clickOnExistingGridColumns("Login ID", expectedResult, "loginIdExportRelListGridContainer");
+			clickOnExistingGridColumns("Login Id", expectedResult, "loginIdExportRelListGridContainer");
 			clickOnConfigurationButton("Delete", "print-view-container");
 			clickonPopupButton("Do you want to Delete the Record?", "Yes");
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 	}
 	public void verifyLoginIdRelationGridDataWithExportLicensePage(String loginId, String revision,
-			String expectedResult, String gridId, String id) {
+																   String expectedResult, String gridId, String id) {
 		String gridActualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 
 			int gridColoumnheaderIndex = getTableColumnIndex(table_Exportgrid, tableHeader, revision);
@@ -6692,51 +7051,50 @@ try {
 
 			clickOnTab("Export License");
 			clickOnButton("Audit Trail");
-			
-				String fieldLabel = driver
-						.findElement(By.xpath(
-								"//div[@id='reporting']//label[text()='" + revision + "']/..//input[@type='text']"))
-						.getAttribute("value");
 
-				if (gridActualResult.contains(fieldLabel)) {
-					
-						testStepPassed("" + fieldLabel + " displayed in Export License page is same as in the Login Id Relation page");
-				} else {
-					testStepFailed("" + fieldLabel + " displayed in Export License page is not same as in the Login Id Relation page");
-				}	
-				clickOnpopupOkButton("Ok","auditTrailExportLicense");
-				
-				clickOnTab("Login ID Relation");
-						} catch (Exception e) {
+			String fieldLabel = driver
+					.findElement(By.xpath(
+							"//div[@id='reporting']//label[text()='" + revision + "']/..//input[@type='text']"))
+					.getAttribute("value");
+
+			if (gridActualResult.contains(fieldLabel)) {
+
+				testStepPassed("" + fieldLabel + " displayed in Export License page is same as in the Login Id Relation page");
+			} else {
+				testStepFailed("" + fieldLabel + " displayed in Export License page is not same as in the Login Id Relation page");
+			}
+			clickOnpopupOkButton("Ok","auditTrailExportLicense");
+
+			clickOnTab("Login ID Relation");
+		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 	public void verifyPopUp(String popupButtons, String data)
 	{
-	String popupButton = "Popup Ok button#xpath=//div[@id='loginIdRelWarningYesNoMess']//button[@title='Yes']";
+		String popupButton = "Popup Ok button#xpath=//div[@id='loginIdRelWarningYesNoMess']//button[@title='Yes']";
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
-			
 			clickOn(popupButton);
-				
 			testStepPassed("Popup displayed when user deletes the row ");
-			
-				
-			} 
-		
+		}
 		catch(Exception e)
 		{
 			testStepFailed("Failed to display the delete pop up");
 			System.out.println(e);
-
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public void verifyDataAddedInGrid(String headerName, String expectedResult, String id) {
 		String actualResult = null;
 		int index = 1;
 		String table = "Table#xpath=//div[@id='"+id+"']";
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
 			List<WebElement> tableRows = getTableRows(table, tableRow);
@@ -6764,211 +7122,216 @@ try {
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
-	
 
-public String createDisposition() {
-	String getText = null;
-	try {
-		String button = "New button#xpath=//button[@title='New']";
-		String saveButton = "New button#xpath=//button[@title='Save']";
-		String dispositionCode="Disposition Code Field#xpath=//label[text()='Disposition Code']/parent::div//input";
-		String description = "Description Field#xpath=//label[text()='Description']/parent::div//input";
-		clickOn(button);
-		typeIn(dispositionCode, "FRE");
-		typeIn(description,"Automation");
-		clickonDropdownOption("MRP Disposition Code", "A");
-		clickOn(saveButton);
-		getText = getText(dispositionCode);
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	return getText;
 
-}
-
-public String verifyInactiveDispositionCode(String headerName) {
-	String getText = null;
-	try {
-		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("Disposition Code");
-		String button = "New button#xpath=//button[@title='Delete']";
-		String activeChkBox = "Active Checkbox#xpath=//label[text()=' Active']//parent::div//div[@role='checkbox']";
-		WebElement chkBox = findWebElement(activeChkBox);
-		
-		
-		if (isElementPresent(activeChkBox) && chkBox.getAttribute("aria-checked").contains("true")) {
-			clickOn(activeChkBox);
-			
-		} else {
-			testStepPassed("Checkbox is already unselected");
-		}
-		
-		clickOnButtonTitle("Ok");
-		int coloumnheaderIndex = getTableColumnIndex("#xpath=//div[@id='gridListContainer']", tableHeader, headerName);
-		String data = "Data verify#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')]//td["+coloumnheaderIndex+"]";
-		if (isElementPresent(tableRow)) {
-			
-			 getText = getText(data);
-			
-		} else {
-			
-			clickOnTab("Query");
-			clickOn(activeChkBox);
-			clickOnButton("Ok");	
-			getText = createDisposition();
-			clickOnTab("List");
-			clickOnExistingColumn("print-view-container", "Disposition Code", getText);
+	public String createDisposition() {
+		String getText = null;
+		try {
+			String button = "New button#xpath=//button[@title='New']";
+			String saveButton = "New button#xpath=//button[@title='Save']";
+			String dispositionCode="Disposition Code Field#xpath=//label[text()='Disposition Code']/parent::div//input";
+			String description = "Description Field#xpath=//label[text()='Description']/parent::div//input";
 			clickOn(button);
-			
-			
+			typeIn(dispositionCode, "FRE");
+			typeIn(description,"Automation");
+			clickonDropdownOption("MRP Disposition Code", "A");
+			clickOn(saveButton);
+			getText = getText(dispositionCode);
 
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-		
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	return getText;
-
-}
-
-public void verifyFindFormDataNotPresent1(String fieldValues) {
-	try {
-
-	
-	String rowValue = "Row Value#xpath=//div[@id='dispositionCodeQuery']//tr[contains(@class,'dx-data-row')]//td[contains(text(),'"+fieldValues+"')]";
-	if (!isElementPresent(rowValue)) {
-
-		testStepPassed("As expected, the table does not contain the data.");
-	} else {
-		testStepFailed("Data is displayed in the list table, so it can be shown inactive login id.");
-
-	}
-	}catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-
-
-
-}
-
-public void verifyImageUploaded() {
-	try {
-	String xpath = "Image uploaded verification#xpath=//label[text()='Image File Name']/following-sibling::span";
-	if (isElementPresent(xpath)) {
-		testStepPassed("Image is inserted successfully");
-		
-	} else {
-		testStepFailed("Image is not inserted successfully");
+		return getText;
 
 	}
 
-	
-	}catch (Exception e) {
-		testStepFailed(e.getMessage());
-}
-}
+	public String verifyInactiveDispositionCode(String headerName) {
+		String getText = null;
+		try {
+			clickOnSideTab("Nonconformance");
+			clickOnAccessControlTab("Disposition Code");
+			String button = "New button#xpath=//button[@title='Delete']";
+			String activeChkBox = "Active Checkbox#xpath=//label[text()=' Active']//parent::div//div[@role='checkbox']";
+			WebElement chkBox = findWebElement(activeChkBox);
 
-public void verifyNavigationPanel() {
-	try {
-	String xpath = "Image uploaded verification#xpath=//label[text()='Image File Name']/following-sibling::span";
-	if (isElementPresent(xpath)) {
-		testStepPassed("Standard windows naviation panel allows the user to navigate to a directory");
-		
-	} else {
-		testStepFailed("Standard windows naviation panel  does not allow the user to navigate to a directory");
 
-	}
+			if (isElementPresent(activeChkBox) && chkBox.getAttribute("aria-checked").contains("true")) {
+				clickOn(activeChkBox);
 
-	
-	}catch (Exception e) {
-		testStepFailed(e.getMessage());
-}
-}
+			} else {
+				testStepPassed("Checkbox is already unselected");
+			}
 
-public void uploadimageI1(String imageButton, String imageName) {
-	String uploadImageButton = "Upload image button#xpath=//button[text()='" + imageButton + "']";
+			clickOnButtonTitle("Ok");
+			int coloumnheaderIndex = getTableColumnIndex("#xpath=//div[@id='gridListContainer']", tableHeader, headerName);
+			String data = "Data verify#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')]//td["+coloumnheaderIndex+"]";
+			if (isElementPresent(tableRow)) {
 
-	try {
-		clickOn(uploadImageButton);
+				getText = getText(data);
 
-		String currentDirectory = System.getProperty("user.dir");
-		Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\"+imageName+"");
-		p.waitFor();
-	} catch (Exception e) {
-		e.printStackTrace();
-	}
+			} else {
 
-}
+				clickOnTab("Query");
+				clickOn(activeChkBox);
+				clickOnButton("Ok");
+				getText = createDisposition();
+				clickOnTab("List");
+				clickOnExistingColumn("print-view-container", "Disposition Code", getText);
+				clickOn(button);
 
-public void clickOnCheckboxToDisplayImage() {
-	try {
-		String xpath = "Verify Image Checkbox#xpath=//label[text()='Image File Name']/parent::div//span[contains(text(),'Include Image on Reports that have graphic capability')]/input";
-		if (isCheckBoxSelected(xpath)) {
-			testStepInfo("Checkbox is already selected");
-			clickOn(xpath);
-			testStepInfo("Checkbox is unselected");
-			clickOn(xpath);
-			testStepInfo("Checkbox is selected for displaying image");
-			
-		} else {
-			
-			testStepInfo("Checkbox is unselected");
-			clickOn(xpath);
-			
 
+
+			}
+
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-		
-	}
-}
-
-public String getTextImageName() {
-	String getText = null;
-	try {
-	String xpath = "Image uploaded gettext#xpath=//label[text()='Image File Name']/following-sibling::span";
-	if (isElementPresent(xpath)) {
-		getText = getText(xpath);
-		
-	} else {
-		testStepFailed("Text is not present");
+		return getText;
 
 	}
-	
-	
-	
-	}catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	return getText;
-}
 
-public void verifyOverwriteImage(String imageName1, String imageName2) {
-	try {
-		if (!imageName1.contains(imageName2)) {
-			testStepPassed("New image is overwrited with the old image");
-			
-		} else {
-			testStepFailed("Overwritting image is not performed");
+	public void verifyFindFormDataNotPresent1(String fieldValues) {
+		try {
 
+
+			String rowValue = "Row Value#xpath=//div[@id='dispositionCodeQuery']//tr[contains(@class,'dx-data-row')]//td[contains(text(),'"+fieldValues+"')]";
+			if (!isElementPresent(rowValue)) {
+
+				testStepPassed("As expected, the table does not contain the data.");
+			} else {
+				testStepFailed("Data is displayed in the list table, so it can be shown inactive login id.");
+
+			}
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-		
-		
-		
-	} catch (Exception e) {
-		e.getMessage();
+
+
+
 	}
-}
-	public void verifyExportLicenseGridContainingCountryCode(String headerName, String formHeaderName, String expectedResult,
-			String gridId, String formId) {
-		String gridActualResult = null;
-		String formActualResult = null;
+
+	public void verifyImageUploaded() {
+		try {
+			String xpath = "Image uploaded verification#xpath=//label[text()='Image File Name']/following-sibling::span";
+			if (isElementPresent(xpath)) {
+				testStepPassed("Image is inserted successfully");
+
+			} else {
+				testStepFailed("Image is not inserted successfully");
+
+			}
+
+
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+	public void verifyNavigationPanel() {
+		try {
+			String xpath = "Image uploaded verification#xpath=//label[text()='Image File Name']/following-sibling::span";
+			if (isElementPresent(xpath)) {
+				testStepPassed("Standard windows naviation panel allows the user to navigate to a directory");
+
+			} else {
+				testStepFailed("Standard windows naviation panel  does not allow the user to navigate to a directory");
+
+			}
+
+
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+	public void uploadimageI1(String imageButton, String imageName) {
+		String uploadImageButton = "Upload image button#xpath=//button[text()='" + imageButton + "']";
 
 		try {
+			clickOn(uploadImageButton);
+
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\"+imageName+"");
+			p.waitFor();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	public void clickOnCheckboxToDisplayImage() {
+		try {
+			String xpath = "Verify Image Checkbox#xpath=//label[text()='Image File Name']/parent::div//span[contains(text(),'Include Image on Reports that have graphic capability')]/input";
+			if (isCheckBoxSelected(xpath)) {
+				testStepInfo("Checkbox is already selected");
+				clickOn(xpath);
+				testStepInfo("Checkbox is unselected");
+				clickOn(xpath);
+				testStepInfo("Checkbox is selected for displaying image");
+
+			} else {
+
+				testStepInfo("Checkbox is unselected");
+				clickOn(xpath);
+
+
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+
+		}
+	}
+
+	public String getTextImageName() {
+		String getText = null;
+		try {
+			String xpath = "Image uploaded gettext#xpath=//label[text()='Image File Name']/following-sibling::span";
+			if (isElementPresent(xpath)) {
+				getText = getText(xpath);
+
+			} else {
+				testStepFailed("Text is not present");
+
+			}
+
+
+
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		return getText;
+	}
+
+	public void verifyOverwriteImage(String imageName1, String imageName2) {
+		try {
+			if (!imageName1.contains(imageName2)) {
+				testStepPassed("New image is overwrited with the old image");
+
+			} else {
+				testStepFailed("Overwritting image is not performed");
+
+			}
+
+
+
+		} catch (Exception e) {
+			e.getMessage();
+		}
+	}
+	public void verifyExportLicenseGridContainingCountryCode(String headerName, String formHeaderName, String expectedResult,
+															 String gridId, String formId) {
+		String gridActualResult = null;
+		String formActualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
+
+		try {
+			clickOnExistingGridColumns("Country Code", expectedResult, "countryCodeExportRelListGridContainer");
+			deleteExistingGridRowFromCountryCodeTab("Country Code", "countryCodeExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
 			clickonGridButton("pageContent", "Insert Multiple");
 			waitTime(2);
 			clickOnButton("Clear");
@@ -7019,13 +7382,15 @@ public void verifyOverwriteImage(String imageName1, String imageName2) {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public void verifyExportLicenseGridContainingCountryName(String headerName, String formHeaderName, String expectedResult,
-			String gridId, String formId) {
+															 String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			clickonGridButton("pageContent", "Insert Multiple");
 			waitTime(2);
@@ -7078,13 +7443,15 @@ public void verifyOverwriteImage(String imageName1, String imageName2) {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
-	public void verifyCountryCodeRelationDataWithExportLicensePage(String countryCode, String revision, String expectedResult, String gridId, String id) 
+	public void verifyCountryCodeRelationDataWithExportLicensePage(String countryCode, String revision, String expectedResult, String gridId, String id)
 	{
 		String btn_audit="Audit Trail Button#xpath=//button[text()='Audit Trail']";
 		String gridActualResult = null;
-		String formActualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int gridColoumnheaderIndex = getTableColumnIndex(table_CountryCodegrid, tableHeader, revision);
 			int gridRowIndex = getExportTableRowValues(expectedResult, gridId);
@@ -7103,27 +7470,47 @@ public void verifyOverwriteImage(String imageName1, String imageName2) {
 			}
 
 			clickOnTab("Export License");
-			
+
 			clickOn(btn_audit);
 			waitTime(2);
-			
-				String fieldLabel = driver
-						.findElement(By.xpath(
-								"//div[@id='reporting']//label[text()='" + revision + "']/..//input[@type='text']"))
-						.getAttribute("value");
 
-				if (gridActualResult.contains(fieldLabel)) {
-					
-						testStepPassed("" + fieldLabel + " displayed in Export License page is same as in the Login Id Relation page");
+			String fieldLabel = driver
+					.findElement(By.xpath(
+							"//div[@id='reporting']//label[text()='" + revision + "']/..//input[@type='text']"))
+					.getAttribute("value");
+			if(revision.contains("Date")) {
+				String[] dateParts = fieldLabel.split("/");
+				String year = dateParts[2];
+				String day = dateParts[1];
+				String month = dateParts[0];
+				if(day.startsWith("0"))
+					day = day.replace("0", "");
+				if(month.startsWith("0"))
+					month = month.replace("0", "");
+				String date = month + "/" + day + "/" + year;
+				if (gridActualResult.contains(date)) {
+
+					testStepPassed("" + fieldLabel + " displayed in Export License page is same as in the Login Id Relation page");
 				} else {
 					testStepFailed("" + fieldLabel + " displayed in Export License page is not same as in the Login Id Relation page");
-				}	
-				clickOnpopupOkButton("Ok","auditTrailExportLicense");
-				
-				clickOnTab("Country Code Relation");
-						} catch (Exception e) {
+				}
+			}
+			else {
+				if (gridActualResult.contains(fieldLabel)) {
+					testStepPassed("" + fieldLabel + " displayed in Export License page is same as in the Login Id Relation page");
+					} 
+				else {
+						testStepFailed("" + fieldLabel + " displayed in Export License page is not same as in the Login Id Relation page");
+					}
+				}
+			clickOnpopupOkButton("Ok","auditTrailExportLicense");
+
+			clickOnTab("Country Code Relation");
+		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -7131,43 +7518,42 @@ public void verifyOverwriteImage(String imageName1, String imageName2) {
 		try {
 			String okbutton = "" + fieldName + " button#xpath=//div[@id='" + containerID + "']//div[contains(text(),'"
 					+ fieldName + "')]";
-		clickOn(okbutton);
+			clickOn(okbutton);
 		} catch (Exception e) {
-				testStepFailed("Click On Ok Button For FindProject");
+			testStepFailed("Click On Ok Button For FindProject");
 		}
 
 	}
 	public void verifyPopUpInCountryCode(String popupButtons, String data)
 	{
-	String popupButton = "Popup Ok button#xpath=//div[@id='countryCodeRelWarningYesNoMess']//button[@title='Yes']";
+		String popupButton = "Popup Ok button#xpath=//div[@id='countryCodeRelWarningYesNoMess']//button[@title='Yes']";
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
 			if(isElementPresent(popupButton))
 			{
-			clickOn(popupButton);
-			
-				
-			testStepPassed("Popup displayed when user deletes the row ");
-			
-				
-			} 
-		else
-		{
-			testStepPassed("Popup  not displayed when user deletes the row ");
-			
+				clickOn(popupButton);
+				testStepPassed("Popup displayed when user deletes the row ");
+			}
+			else
+			{
+				testStepPassed("Popup  not displayed when user deletes the row ");
+
+			}
 		}
-	}
 		catch(Exception e)
 		{
 			testStepFailed("Failed to display the delete pop up");
 			System.out.println(e);
 
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	public int verifyRevisionNoInCountryCodeTab(String headerName, String expectedResult, String gridId) {
 
 		String gridActualResult = null;
 		int revisionNo = 0;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			int gridColoumnheaderIndex = getTableColumnIndex(table_CountryCodegrid, tableHeader, headerName);
 			int gridRowIndex = getExportTableRowValues(expectedResult, gridId);
@@ -7189,971 +7575,1015 @@ public void verifyOverwriteImage(String imageName1, String imageName2) {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 		return revisionNo;
 	}
-	
-public void inputField(String fieldName, String content) {
-		
+
+	public void inputField(String fieldName, String content) {
+
 		try {
-			
+
 			String inputfield="Typing the values in the input field #xpath=//label[text()='" + fieldName + "']/parent::div/following-sibling::div/input";
 			typeIn(inputfield, content);
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
-public void validateErrorMessage() {
-	try {
-		
-		String errormessage="Checking whether the error message is displayed #xpath=//div[@id='pageContent']//div[@id='pwChangeFailed']//div[normalize-space()='Failed to change Password. Password constraints not satisfied']";
-		
-		if (isElementPresent(errormessage)) {
-			
-			testStepPassed("Error message is displayed");
-			
-		} else {
 
-			testStepFailed("Error message is not displayed");
-		}
-	
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
+	public void validateErrorMessage() {
+		try {
 
-public void button() {
-	
-	try {
-		
-		String button ="Clicking on button #xpath=//div[@id='pageContent']//div[@id='pwChangeFailed']//button[@title='Ok']";
-		clickOn(button);
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
+			String errormessage="Checking whether the error message is displayed #xpath=//div[@id='pageContent']//div[@id='pwChangeFailed']//div[normalize-space()='Failed to change Password. Password constraints not satisfied']";
 
-public void submitButton(String action) {
-	try {
-		
-		String submitbutton="selecting submit button #xpath=//div[@id='modifyPassword']//button[@title='"+action+"']";
-		clickOn(submitbutton);
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
-public void clickOnAuditButton(String AuditTrailButton) 
-{
-try {
-	
-	String btn_audit="Audit Trail Button#xpath=//button[text()='"+AuditTrailButton+"']";
-	clickOn(btn_audit);
-	
-} catch (Exception e) {
-	
-	testStepFailed("failed to click the Audit Trail button"+e.getMessage());
-}
-}
+			if (isElementPresent(errormessage)) {
 
-public void verifyGridContainingNewCheckboxDefaultValue(String headerName, String value) {
-	String actualResult = null;
-	try {
-		int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
-		List<WebElement> tableRows = getTableRows(table_List, tableRow);
-		int rowsize = tableRows.size();
-		if (!tableRows.isEmpty()) {
-			actualResult = "CheckBox Value#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')]["+rowsize+"]//td["
-					+ coloumnheaderIndex + "]//div[@aria-checked='" + value + "']";
-			if (isElementPresent(actualResult)) {
-				testStepPassed(headerName + " checkbox is defaulting to false");
+				testStepPassed("Error message is displayed");
+
 			} else {
-				testStepFailed(headerName + " checkbox is not defaulting to false");
+
+				testStepFailed("Error message is not displayed");
 			}
 
-		} else {
-			testStepFailed("No row is be present in grid containing table");
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
 	}
 
-}
+	public void button() {
 
-public void validateInputFieldDisplayedI2(String fieldName) {
-	
-	try {
-		
-		String inputField = "Input field #xpath=//label[normalize-space()='" + fieldName + "']";
+		try {
 
-		if (isElementPresent(inputField)) {
-			testStepPassed(fieldName + " is displayed.");
-		} else {
-			testStepFailed(fieldName + " is not displayed.");
+			String button ="Clicking on button #xpath=//div[@id='pageContent']//div[@id='pwChangeFailed']//button[@title='Ok']";
+			clickOn(button);
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
 	}
 
+	public void submitButton(String action) {
+		try {
 
-}
+			String submitbutton="selecting submit button #xpath=//div[@id='modifyPassword']//button[@title='"+action+"']";
+			clickOn(submitbutton);
 
-public void verifyFailedLoginCountisZero(String fieldValue) {
-	try {
-		String inputBox = "" + fieldValue + " input box #xpath=//label[text()='" + fieldValue
-				+ "']/parent::div/following-sibling::div//input[@type = 'number']";
-		String inputvalue = findWebElement(inputBox).getAttribute("value");
-		int failureCount = Integer.parseInt(inputvalue);
-		if (isElementDisplayed(inputBox) && failureCount == 0) {
-			testStepPassed("Number of failed login count is:" + failureCount + ".");
-		} else {
-			testStepFailed(
-					"Number of failed login count is not: 0");
-
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
 	}
-}
+	public void clickOnAuditButton(String AuditTrailButton)
+	{
+		try {
+			testStepInfo("[Start]: "+getMethodName());
+			String btn_audit="Audit Trail Button#xpath=//button[text()='"+AuditTrailButton+"']";
+			clickOn(btn_audit);
+			waitForLoadingSpinner();
 
-public void enterDatainPasswordChangeInputBox(String fieldName, String inputValues) {
-	try {
-		String fieldLabel = fieldName+" Text Box#xpath=(//div[@id='forcePassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
-		//explicitWait(fieldLabel);
-		if(isElementPresent(fieldLabel)) {
-			typeIn(fieldLabel, inputValues);
+		} catch (Exception e) {
+
+			testStepFailed("failed to click the Audit Trail button"+e.getMessage());
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-		
-		else {
-			testStepFailed("No any "+fieldName+" field is present");
-		}
-	} catch (Exception e) {
-		e.printStackTrace();
 	}
-}
 
-public String clickOnApprovalGroupFindFormRow(String headerName, String desiredCell, String popupTableHeaderName) {
-	String desiredColumn = null;
-	String actualResult = null;
-	
-	try {
-		String tableID = PopupTableIDGetter(popupTableHeaderName);
-		int coloumnheaderIndex = getTableColumnIndex(table_FindFormApprovalGroup, tableHeader, headerName);
-		List<WebElement> tableRows = getTableRows(table_FindFormApprovalGroup, tableRow);
-		if (!tableRows.isEmpty()) {
-			int rowSize = getTableRowIndexs(tableID, tableHeader, headerName, desiredCell);
-			for (WebElement tableRow : tableRows) {
-				desiredColumn = "Desired Column#xpath=//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]//*[contains(text(),'" + desiredCell + "')]";
-				actualResult = tableRow
-						.findElement(By.xpath("//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]["
-								+ rowSize + "]//td[" + coloumnheaderIndex + "]"))
-						.getText();
-				if (actualResult.contains(desiredCell)) {
+	public void verifyGridContainingNewCheckboxDefaultValue(String headerName, String value) {
+		String actualResult = null;
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			int coloumnheaderIndex = getTableColumnIndex(table_List, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows(table_List, tableRow);
+			int rowsize = tableRows.size();
+			if (!tableRows.isEmpty()) {
+				actualResult = "CheckBox Value#xpath=//div[@id='gridListContainer']//tr[contains(@class,'dx-data-row')]["+rowsize+"]//td["
+						+ coloumnheaderIndex + "]//div[@aria-checked='" + value + "']";
+				if (isElementPresent(actualResult)) {
+					testStepPassed(headerName + " checkbox is defaulting to false");
+				} else {
+					testStepFailed(headerName + " checkbox is not defaulting to false");
+				}
+
+			} else {
+				testStepFailed("No row is be present in grid containing table");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+
+	}
+
+	public void validateInputFieldDisplayedI2(String fieldName) {
+
+		try {
+
+			String inputField = "Input field #xpath=//label[normalize-space()='" + fieldName + "']";
+
+			if (isElementPresent(inputField)) {
+				testStepPassed(fieldName + " is displayed.");
+			} else {
+				testStepFailed(fieldName + " is not displayed.");
+			}
+
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+
+
+	}
+
+	public void verifyFailedLoginCountisZero(String fieldValue) {
+		try {
+			String inputBox = "" + fieldValue + " input box #xpath=//label[text()='" + fieldValue
+					+ "']/parent::div/following-sibling::div//input[@type = 'number']";
+			String inputvalue = findWebElement(inputBox).getAttribute("value");
+			int failureCount = Integer.parseInt(inputvalue);
+			if (isElementDisplayed(inputBox) && failureCount == 0) {
+				testStepPassed("Number of failed login count is:" + failureCount + ".");
+			} else {
+				testStepFailed(
+						"Number of failed login count is not: 0");
+
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+	public void enterDatainPasswordChangeInputBox(String fieldName, String inputValues) {
+		try {
+			String fieldLabel = fieldName+" Text Box#xpath=(//div[@id='forcePassword']//label[text()='"+fieldName+"']/../following-sibling::div/input)[1]";
+			//explicitWait(fieldLabel);
+			if(isElementPresent(fieldLabel)) {
+				typeIn(fieldLabel, inputValues);
+			}
+
+			else {
+				testStepFailed("No any "+fieldName+" field is present");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public String clickOnApprovalGroupFindFormRow(String headerName, String desiredCell, String popupTableHeaderName) {
+        testStepInfo("[Start]: "+getMethodName());
+		String desiredColumn = null;
+		String actualResult = null;
+
+		try {
+			String tableID = PopupTableIDGetter(popupTableHeaderName);
+			int coloumnheaderIndex = getTableColumnIndex(table_FindFormApprovalGroup, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows(table_FindFormApprovalGroup, tableRow);
+			if (!tableRows.isEmpty()) {
+				int rowSize = getTableRowIndexs(tableID, tableHeader, headerName, desiredCell);
+				for (WebElement tableRow : tableRows) {
+					desiredColumn = "Desired Column#xpath=//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]//*[contains(text(),'" + desiredCell + "')]";
+					actualResult = tableRow
+							.findElement(By.xpath("//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]["
+									+ rowSize + "]//td[" + coloumnheaderIndex + "]"))
+							.getText();
+					if (actualResult.contains(desiredCell)) {
 					/*WebElement cell = findWebElement(desiredColumn);
 					cell.click();*/
-					clickOnSpecialElement(desiredColumn);
-					
-					testStepPassed("" + desiredCell + " clicked");
+						clickOnSpecialElement(desiredColumn);
 
-					break;
-				} else {
-					testStepFailed("The desired cell is not be present");
+						testStepPassed("" + desiredCell + " clicked");
+
+						break;
+					} else {
+						testStepFailed("The desired cell is not be present");
+					}
 				}
+			} else {
+				testStepFailed("No row is be present in grid containing table");
 			}
-		} else {
-			testStepFailed("No row is be present in grid containing table");
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
 		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
-	}
-return actualResult;
-}
-
-public void validateInputFieldvalue(String fieldName) {
-
-	String inputField = "Input field#xpath=(//label[text()='"+fieldName+"']/parent::div/following-sibling::div/input)[1]";
-	try {
-		String inputFields = findWebElement(inputField).getAttribute("value");
-		int inputFieldValue = Integer.parseInt(inputFields);
-		moveToElement(inputField);
-		if (inputFieldValue == 0) {
-			testStepPassed(fieldName + " input field value is "+inputFieldValue);
-		} else {
-			testStepFailed(fieldName + " input field value is not "+inputFieldValue);
-		}
-	} catch (Exception e) {
-		testStepFailed(fieldName + "input field is Present.");
-
+        testStepInfo("[End]: "+getMethodName());
+		return actualResult;
 	}
 
-}
+	public void validateInputFieldvalue(String fieldName) {
+
+		String inputField = "Input field#xpath=(//label[text()='"+fieldName+"']/parent::div/following-sibling::div/input)[1]";
+		try {
+			String inputFields = findWebElement(inputField).getAttribute("value");
+			int inputFieldValue = Integer.parseInt(inputFields);
+			moveToElement(inputField);
+			if (inputFieldValue == 0) {
+				testStepPassed(fieldName + " input field value is "+inputFieldValue);
+			} else {
+				testStepFailed(fieldName + " input field value is not "+inputFieldValue);
+			}
+		} catch (Exception e) {
+			testStepFailed(fieldName + "input field is Present.");
+
+		}
+
+	}
 
 
-public void verifySecurityGroupApprovalGroupData(String headerName, String expectedResult) {
-	boolean flag = false;
-	String actualResult = null;
-	try {
-		int coloumnheaderIndex = getTableColumnIndex(securityGrouptable, tableHeader, headerName);
-		int coloumnDataIndex = getTableRowIndex(expectedResult);
-		List<WebElement> tableRows = getTableRows(securityGrouptable, tableHeader);
-		if (!tableRows.isEmpty()) {
-			for (WebElement tableRow : tableRows) {
-				actualResult = tableRow.findElement(
-						By.xpath("//div[@id='tab_secGrpToApproval']//div[@class='dx-scrollable-wrapper']//tr["
-								+ coloumnDataIndex + "]//td[" + coloumnheaderIndex + "]"))
-						.getText();
-				if (actualResult.equals(expectedResult)) {
-					testStepPassed("" + headerName + " : " + expectedResult
-							+ " is displayed in the list table. so the record is inserted in grid format ");
-					flag = true;
-					break;
+	public void verifySecurityGroupApprovalGroupData(String headerName, String expectedResult) {
+		boolean flag = false;
+		String actualResult = null;
+		try {
+			int coloumnheaderIndex = getTableColumnIndex(securityGrouptable, tableHeader, headerName);
+			int coloumnDataIndex = getTableRowIndex(expectedResult);
+			List<WebElement> tableRows = getTableRows(securityGrouptable, tableHeader);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(
+							By.xpath("//div[@id='tab_secGrpToApproval']//div[@class='dx-scrollable-wrapper']//tr["
+									+ coloumnDataIndex + "]//td[" + coloumnheaderIndex + "]"))
+							.getText();
+					if (actualResult.equals(expectedResult)) {
+						testStepPassed("" + headerName + " : " + expectedResult
+								+ " is displayed in the list table. so the record is inserted in grid format ");
+						flag = true;
+						break;
+					}
 				}
+			} else {
+				testStepFailed("No data present in the column");
 			}
-		} else {
-			testStepFailed("No data present in the column");
-		}
-		if (!flag) {
-			testStepFailed("" + headerName + " : " + expectedResult
-					+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
+			if (!flag) {
+				testStepFailed("" + headerName + " : " + expectedResult
+						+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
 		}
 
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
 	}
 
-}
+	public void verifyPopupMessage( String popupMessages) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
+			if(isElementPresent(popupMessage)) {
+				testStepPassed(popupMessages+" popup Message is displayed.");
+			}
+			else {
+				testStepFailed(popupMessages+" popup Message is not displayed.");
+			}
 
-public void verifyPopupMessage( String popupMessages) {
-	try {
-		String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
-		if(isElementPresent(popupMessage)) {
-			testStepPassed(popupMessages+" popup Message is displayed.");
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-		else {
-			testStepFailed(popupMessages+" popup Message is not displayed.");
-		}
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
+		testStepInfo("[End]: "+getMethodName());
 	}
-}
 
-public void verifycountryCodeCheckboxStatusisFalse(String fieldName) {
-	String checkbox = null;
-	try {
-		String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
-		 checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
-		 waitTime(2);
-		 if (checkbox.equals("false")) {
-			testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
-		} else {
-			testStepFailed(fieldName + " checkbox status was expected to be false but is not.");
-		}
-	} catch (Exception e) {
-		testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
-	}
-}
-
-public void verifycountryCodeCheckboxStatusisTrue(String fieldName) {
-	String checkbox = null;
-	try {
-		String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
-		 checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
-		if (checkbox.equals("true")) {
-			testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
-		} else {
+	public void verifycountryCodeCheckboxStatusisFalse(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
+		String checkbox = null;
+		try {
+			String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
+			checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
+			waitTime(2);
+			if (checkbox.equals("false")) {
+				testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
+			} else {
+				testStepFailed(fieldName + " checkbox status was expected to be false but is not.");
+			}
+		} catch (Exception e) {
 			testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
 		}
-	} catch (Exception e) {
-		testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+		testStepInfo("[End]: "+getMethodName());
 	}
-}
 
-public void deleteExistingRow(String headerName, String expectedResult, String id, String pageID) {
-	boolean flag = false;
-	String actualResult = null;
-	String desiredCell = null;
-	List<WebElement> tableRows;
-	try {
-		String tablexpath = "table path#xpath=//div[@id='" + id + "']";
-		explicitWait(tablexpath);
-		int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
-		WebElement table = findWebElement(tablexpath);
-		tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
-		if (!tableRows.isEmpty()) {
-			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-			for (WebElement tableRow : tableRows) {
-				actualResult = tableRow
-						.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-								+ rowindex + "]/td[" + coloumnheaderIndex + "]"))
-						.getText();
-				if (actualResult.contains(expectedResult)) {
-					desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-							+ rowindex + "]/td[2]";
-					clickOn(desiredCell);
-					waitTime(2);
-					clickOnConfigurationButton("Delete", pageID);
-					verifyPopupMessage( "Delete Record?");
-					clickonDeletePopupButton("Delete Record?", "Yes");
-					testStepPassed("" + actualResult+ " is delete from existing column ");
-					flag = true;
-					break;
+	public void verifycountryCodeCheckboxStatusisTrue(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
+		String checkbox = null;
+		try {
+			String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
+			checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
+			if (checkbox.equals("true")) {
+				testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
+			} else {
+				testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+			}
+		} catch (Exception e) {
+			testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	public void deleteExistingRow(String headerName, String expectedResult, String id, String pageID) {
+		testStepInfo("[Start]: "+getMethodName());
+		boolean flag = false;
+		String actualResult = null;
+		String desiredCell = null;
+		List<WebElement> tableRows;
+		try {
+			String tablexpath = "table path#xpath=//div[@id='" + id + "']";
+			explicitWait(tablexpath);
+			int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
+			WebElement table = findWebElement(tablexpath);
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			if (!tableRows.isEmpty()) {
+				int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow
+							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+									+ rowindex + "]/td[" + coloumnheaderIndex + "]"))
+							.getText();
+					if (actualResult.contains(expectedResult)) {
+						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+								+ rowindex + "]/td[2]";
+						clickOn(desiredCell);
+						waitTime(2);
+						clickOnConfigurationButton("Delete", pageID);
+						verifyPopupMessage( "Delete Record?");
+						clickonDeletePopupButton("Delete Record?", "Yes");
+						testStepPassed("" + actualResult+ " is delete from existing column ");
+						flag = true;
+						break;
+					}
+				}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+			if (!flag) {
+				testStepFailed("Unable to delete  " + headerName + " : " + expectedResult
+						+ " because it is not displayed in the table.");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	public List<String> getTableColumnData(String headerName) {
+		List<String> countryCodeList = new ArrayList<String>();
+		List<WebElement> tableRows = null;
+		String tableID = null;
+		try {
+			tableID = tableIDGetter();
+			String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
+			WebElement table = findWebElement(tableGrid);
+			int columnIndex = getTableColumnIndexs(tableID, tableGrid, tableHeader, headerName);
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+			if (!tableRows.isEmpty()) {
+				System.out.println(tableRows.size());
+				for (int index=1; index<=tableRows.size();index++) {
+					String tablerow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+columnIndex+"]";
+					String CountryCodeRowText = findWebElement(tablerow).getText();
+					countryCodeList.add(CountryCodeRowText);
+					moveToElement(tablerow);
+					tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
 				}
 			}
-		} else {
-			testStepFailed("No data present in the column");
-		}
-		if (!flag) {
-			testStepFailed("Unable to delete  " + headerName + " : " + expectedResult
-					+ " because it is not displayed in the table.");
-		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
-	}
-}
-
-public List<String> getTableColumnData(String headerName) {
-	List<String> countryCodeList = new ArrayList<String>();
-	List<WebElement> tableRows = null;
-	String tableID = null;
-	try {
-		 tableID = tableIDGetter();
-		String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
-		WebElement table = findWebElement(tableGrid);
-		int columnIndex = getTableColumnIndexs(tableID, tableGrid, tableHeader, headerName);
-		tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
-
-		if (!tableRows.isEmpty()) {
-			System.out.println(tableRows.size());
-			for (int index=1; index<=tableRows.size();index++) {
-				String tablerow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+columnIndex+"]";
-				String CountryCodeRowText = findWebElement(tablerow).getText();
-				countryCodeList.add(CountryCodeRowText);
-				moveToElement(tablerow);
-				tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
-
+			else {
+				testStepFailed("No row is Present in Grid");
 			}
 		}
-		else {
-			testStepFailed("No row is Present in Grid");
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
+		finally {
+			String firstRow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')][1]//td[1]";
+			scrolltoGivenData(firstRow);
+		}
+		return countryCodeList;
 	}
-			catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	finally {
-		String firstRow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')][1]//td[1]";
-		scrolltoGivenData(firstRow);
-	}
-	return countryCodeList;
-}
 
-public void sameDataCanVisibleinAllBusinessUnit(String headerName, List<String> expectedResult,String businessUnit) {
-	boolean flag = false;
-	String actualResult = null;
-	String tableId = tableIDGetter();
-	int index = 1;
-	String table = "Table#xpath=//div[@id='" + tableId + "']";
-	try {
-		int coloumnheaderIndex = getTableColumnIndexs(tableId, table, tableHeader, headerName);
-		List<WebElement> tableRows = getTableRows(table, tableRow);
-		if (!tableRows.isEmpty()) {
-			for (WebElement tableRow : tableRows) {
-				String GridRowData =  expectedResult.get(index-1);
-				actualResult = tableRow.findElement(By.xpath("//div[@id='" + tableId + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]")).getText();
-				if (actualResult.equals(GridRowData)) {
-					flag = true;
+	public void sameDataCanVisibleinAllBusinessUnit(String headerName, List<String> expectedResult,String businessUnit) {
+		testStepInfo("[Start]: "+getMethodName());
+		boolean flag = false;
+		String actualResult = null;
+		String tableId = tableIDGetter();
+		int index = 1;
+		String table = "Table#xpath=//div[@id='" + tableId + "']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(tableId, table, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					String GridRowData =  expectedResult.get(index-1);
+					actualResult = tableRow.findElement(By.xpath("//div[@id='" + tableId + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]")).getText();
+					if (actualResult.equals(GridRowData)) {
+						flag = true;
+					}
+					else {
+						flag = false;
+						break;
+					}
 				}
-				else {
-					flag = false;
-					break;
-				}
+			} else {
+				testStepFailed("No data present in the column");
 			}
-		} else {
-			testStepFailed("No data present in the column");
-		}
-		if (flag) {
-			testStepPassed(" Application shall allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
+			if (flag) {
+				testStepPassed(" Application shall allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
 
-		}
-		else{
-			testStepFailed(" Application shall not allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
-		}
+			}
+			else{
+				testStepFailed(" Application shall not allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
+			}
 
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
-}
-
-public void clickOnExistingChildBusinessUnitRow(String id, String fieldLabel) {
-	String Buttonxpath = "Grid button#xpath=//button[@id='" + id + "']//div[contains(text(),'" + fieldLabel + "')]";
-	String tableRows = "Grid Row#xpath=//tr[@style='display: table-row;']//div[contains(@class,'dx-datagrid-rowsview')]//tbody/tr[1]";
-	try {
-		if (isElementDisplayed(tableRows)) {
+	public void clickOnExistingChildBusinessUnitRow(String id, String fieldLabel) {
+		testStepInfo("[Start]: "+getMethodName());
+		String Buttonxpath = "Grid button#xpath=//button[@id='" + id + "']//div[contains(text(),'" + fieldLabel + "')]";
+		String tableRows = "Grid Row#xpath=//tr[@style='display: table-row;']//div[contains(@class,'dx-datagrid-rowsview')]//tbody/tr[1]";
+		try {
+			if (isElementDisplayed(tableRows)) {
 				clickOnSpecialElement(tableRows);
 				moveToElement(Buttonxpath);
 				clickOn(Buttonxpath);
-		} 
-		else {
-			testStepFailed("No row is be present in grid containing table");
+			}
+			else {
+				testStepFailed("No row is be present in grid containing table");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
 		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
+		testStepInfo("[End]: "+getMethodName());
 	}
 
-}
-
-public void verifyCountryCodeisSameinListAndCountryCode(String headerName,String countryCode) {
-	String gridValue = null;
-	String inputBoxValue = null;
-	String inputbox = "Input box#xpath=//label[text()='"+headerName+"']/following-sibling::input";
-	try {
-		String tableID = tableIDGetter();
-		String table = "Table#xpath=//div[@id='"+tableID+"']";
-		int columnIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
-		List<WebElement> tableRows = getTableRows(table, tableRow);
-		if(!tableRows.isEmpty()) {
-			gridValue = driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-selection')]/td["+columnIndex+"]")).getText().trim();
-			
-		}else {
-			testStepFailed("Grid row is empty");
-		}
-		
-		clickOnTab(headerName);
-				
-		if(isElementDisplayed(inputbox))
-		{
-			inputBoxValue = driver.findElement(By.xpath("//label[text()='"+headerName+"']/following-sibling::input")).getAttribute("value");
-		}
-		else {
-			testStepFailed(headerName+" input box is not displayed");
-		}
-		if(gridValue.equals(inputBoxValue)) {
-			testStepPassed(inputBoxValue+" is same as in Grid and "+headerName+" input box");
-		}
-		else {
-			testStepFailed(inputBoxValue+" is not same as in Grid and "+headerName+" input box");
-
-		}
-		
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	
-}
-public void createNewCountryCode(String newCountryName) {
-	try {
-		
-		String newCountryCode = "I"+new Random().nextInt(99);
-		enterDatainInputBox("Country Code", newCountryCode);
-		enterDatainInputBox("Country Name", newCountryName);
-		clickOnConfigurationButton("Save", "pageContent");
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
-
-
-public void verifyDataisAlreadyCreated(String tabName,String activePopupText,String inactivePopupText, String value,String expectedResult) {
-
-	try {
-		String activePopup = "" + value + " button#xpath=//div[contains(text(),'" + activePopupText + "')]/..//button[@title='"+ value + "']";
-		String inactivePopup = value+" button#xpath=//div[contains(text(),'" + inactivePopupText + "')]/..//button[@title='"+ value + "']";
-		
-		if(isElementPresent(inactivePopup)){
-			clickOnSpecialElement(inactivePopup);
-			clickOnConfigurationButton("Cancel", "pageContent");
-			clickOnTab("Query");
-			enterDatainInputBox(tabName, "");
-			clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
-			clickOnButton("Ok");
-			waitTime(2);
+	public void verifyCountryCodeisSameinListAndCountryCode(String headerName,String countryCode) {
+		testStepInfo("[Start]: "+getMethodName());
+		String gridValue = null;
+		String inputBoxValue = null;
+		String inputbox = "Input box#xpath=//label[text()='"+headerName+"']/following-sibling::input";
+		try {
 			String tableID = tableIDGetter();
-			clickOnExistingRow(tabName, expectedResult, tableID);
-			clickOnButton("Reactivate");
-			clickOnTab("Query");
-			clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
-			testStepPassed("Already "+tabName+" Data is created.");
+			String table = "Table#xpath=//div[@id='"+tableID+"']";
+			int columnIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if(!tableRows.isEmpty()) {
+				gridValue = driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-selection')]/td["+columnIndex+"]")).getText().trim();
 
+			}else {
+				testStepFailed("Grid row is empty");
+			}
+
+			clickOnTab(headerName);
+
+			if(isElementDisplayed(inputbox))
+			{
+				inputBoxValue = driver.findElement(By.xpath("//label[text()='"+headerName+"']/following-sibling::input")).getAttribute("value");
+			}
+			else {
+				testStepFailed(headerName+" input box is not displayed");
+			}
+			if(gridValue.equals(inputBoxValue)) {
+				testStepPassed(inputBoxValue+" is same as in Grid and "+headerName+" input box");
+			}
+			else {
+				testStepFailed(inputBoxValue+" is not same as in Grid and "+headerName+" input box");
+
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+	public void createNewCountryCode(String newCountryName) {
+		try {
+
+			String newCountryCode = "I"+new Random().nextInt(99);
+			enterDatainInputBox("Country Code", newCountryCode);
+			enterDatainInputBox("Country Name", newCountryName);
+			clickOnConfigurationButton("Save", "pageContent");
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+
+
+	public void verifyDataisAlreadyCreated(String tabName,String activePopupText,String inactivePopupText, String value,String expectedResult) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String activePopup = "" + value + " button#xpath=//div[contains(text(),'" + activePopupText + "')]/..//button[@title='"+ value + "'] | //div[contains(text(),'" + activePopupText + "')]/..//button[text()='"+ value + "']";
+			String inactivePopup = value+" button#xpath=//div[contains(text(),'" + inactivePopupText + "')]/..//button[@title='"+ value + "'] | //div[contains(text(),'" + inactivePopupText + "')]/..//button[text()='"+ value + "']";
+
+			if(isElementPresent(inactivePopup)){
+				clickOnSpecialElement(inactivePopup);
+				clickOnConfigurationButton("Cancel", "pageContent");
+				clickOnTab("Query");
+				enterDatainInputBox(tabName, expectedResult);
+				clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
+				clickOnButton("Ok");
+				waitTime(2);
+				String tableID = tableIDGetter();
+				clickOnExistingRow(tabName, expectedResult, tableID);
+				clickOnButton("Reactivate");
+				clickOnTab("Query");
+				clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
+				testStepPassed("Already "+tabName+" Data is created.");
+
+			}
 			else if (isElementPresent(activePopup)) {
 				clickOnSpecialElement(activePopup);
-				clickOnConfigurationButton("Cancel", "pageContent");
 				testStepPassed("Already "+tabName+" Data is created.");
 			}
 			else  {
 				testStepPassed(""+tabName+" Data is created");
 			}
-	} catch (Exception e) {
-		testStepFailed("Pop up with desired text and button could not be found.");
-	}
-}
-
-public void verifyGroupHeaderValue(String fieldName) {
-	try {
-		String headerField = fieldName+" #xpath=//label[text()='"+fieldName+"']";
-		String fieldValue = findWebElement(headerField).getText().trim();
-
-		if (fieldValue.equals(fieldName)) {
-			moveToElement(headerField);
-			testStepPassed(fieldValue + " is displayed.");
-		} else {
-			testStepFailed(fieldValue + " is not displayed.");
+		} catch (Exception e) {
+			testStepFailed("Pop up with desired text and button could not be found.");
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
-	catch (Exception e) {
-		testStepFailed(fieldName + " is not Present.");
+	public void verifyGroupHeaderValue(String fieldName) {
+		try {
+			String headerField = fieldName+" #xpath=//label[text()='"+fieldName+"']";
+			String fieldValue = findWebElement(headerField).getText().trim();
 
-	}
-
-}
-
-public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxName) {
-	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxName + " checkbox is Checked");
-		} else {
-			testStepFailed(checkboxName + " checkbox is not Checked");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-
-}
-
-public void VerifyACRecordLockCheckboxstatusisFalse(String checkboxName) {
-	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("false")) {
-			testStepPassed(checkboxName + " checkbox is unchecked");
-		} else {
-			testStepFailed(checkboxName + " checkbox is not unchecked");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-
-}
-
-public void VerifyACRecordLockCheckboxstatusisMixed(String checkboxName) {
-	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("mixed")) {
-			testStepPassed(checkboxName + " checkbox is Mixed State");
-		} else {
-			testStepFailed(checkboxName + " checkbox is not Mixed State");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-
-}
-
-public String getACRecordLockCheckboxstatus(String checkboxName) {
-	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
-	String checkboxStatus = null;
-	try {
-		explicitWait(checkbox);
-		checkboxStatus = findWebElement(checkbox).getAttribute("aria-checked");
-		if(checkboxStatus.equals("true")) {
-			testStepInfo(checkboxName+" checkbox is checked");
-
-		}else if(checkboxStatus.equals("false")){
-			testStepInfo(checkboxName+" checkbox is unchecked");
-			
-		}
-		else {
-			testStepFailed(checkboxName+" is not present");
-		}
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-	return checkboxStatus;
-}
-
-
-public void enterDatainNumberInputBox(String fieldName, String inputValues) {
-	try {
-		
-		String fieldLabel = "Text Box#xpath=//label[text()='" + fieldName
-				+ "']/../input[@type='number']";
-		moveToElement(fieldLabel);
-		typeIn(fieldLabel, inputValues);
-	} catch (Exception e) {
-		e.printStackTrace();
-	}
-}
-
-public void clickACRecordLockMixedCheckbox(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("mixed")) {
-			clickOnSpecialElement(checkbox);
-		} else {
-			testStepPassed(checkboxValue + " checkbox is already checked");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
-	}
-
-}
-
-public void checkedACRecordLockCheckbox(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("false")) {
-			clickOnSpecialElement(checkbox);
-		} else {
-			testStepPassed(checkboxValue + " checkbox is already checked");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
-	}
-
-}
-
-public void unCheckedACRecordLockCheckbox(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
-	try {
-		explicitWait(checkbox);
-		String check = findWebElement(checkbox).getAttribute("aria-checked");
-		if (check.equalsIgnoreCase("true")) {
-			clickOnSpecialElement(checkbox);
-		} else {
-			testStepPassed(checkboxValue + " checkbox is already unchecked");
-		}
-
-	} catch (Exception e) {
-		testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
-	}
-
-}
-
-public String ClickOnFirstRow() {
-	String tableID = tableIDGetter();
-	String table = "Table#xpath=//div[@id='"+tableID+"']";
-	String columnValue = null;
-	List < WebElement > tableRows = null;
-	try {
-		tableRows = getTableRows(table,tableRow);
-		if (!tableRows.isEmpty()) {
-			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
-			columnValue = findWebElement(firstRow).getAttribute("innerHTML");
-			clickOnSpecialElement(firstRow);
+			if (fieldValue.equals(fieldName)) {
+				moveToElement(headerField);
+				testStepPassed(fieldValue + " is displayed.");
+			} else {
+				testStepFailed(fieldValue + " is not displayed.");
 			}
-		else {
-			testStepFailed("No row is Present in grid");
-		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-	}
-	return columnValue;
-}
 
-public void doubleClickOnFirstRow() {
-	String tableID = tableIDGetter();
-	String table = "Table#xpath=//div[@id='"+tableID+"']";
-	List < WebElement > tableRows = null;
-	try {
-		tableRows = getTableRows(table,tableRow);
-		if (!tableRows.isEmpty()) {
-			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
-			clickOnSpecialElement(firstRow);
-			waitTime(2);
-			Actions action = new Actions(driver);
-			action.moveToElement(driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]"))).doubleClick().perform();
-			
 		}
-		else {
-			testStepFailed("No row is Present in grid");
-		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-	}
-}
 
-public List<String>getTableRowData() {
-	List<String> tableColumnList = new ArrayList<String>();
-	List<WebElement> tableColumns = null;
-	try {
+		catch (Exception e) {
+			testStepFailed(fieldName + " is not Present.");
+
+		}
+
+	}
+
+	public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxName) {
+		String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("true")) {
+				testStepPassed(checkboxName + " checkbox is Checked");
+			} else {
+				testStepFailed(checkboxName + " checkbox is not Checked");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+
+	}
+
+	public void VerifyACRecordLockCheckboxstatusisFalse(String checkboxName) {
+		String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("false")) {
+				testStepPassed(checkboxName + " checkbox is unchecked");
+			} else {
+				testStepFailed(checkboxName + " checkbox is not unchecked");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+
+	}
+
+	public void VerifyACRecordLockCheckboxstatusisMixed(String checkboxName) {
+		String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("mixed")) {
+				testStepPassed(checkboxName + " checkbox is Mixed State");
+			} else {
+				testStepFailed(checkboxName + " checkbox is not Mixed State");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+
+	}
+
+	public String getACRecordLockCheckboxstatus(String checkboxName) {
+		String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
+		String checkboxStatus = null;
+		try {
+			explicitWait(checkbox);
+			checkboxStatus = findWebElement(checkbox).getAttribute("aria-checked");
+			if(checkboxStatus.equals("true")) {
+				testStepInfo(checkboxName+" checkbox is checked");
+
+			}else if(checkboxStatus.equals("false")){
+				testStepInfo(checkboxName+" checkbox is unchecked");
+
+			}
+			else {
+				testStepFailed(checkboxName+" is not present");
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		return checkboxStatus;
+	}
+
+
+	public void enterDatainNumberInputBox(String fieldName, String inputValues) {
+		try {
+
+			String fieldLabel = "Text Box#xpath=//label[text()='" + fieldName
+					+ "']/../input[@type='number']";
+			moveToElement(fieldLabel);
+			typeIn(fieldLabel, inputValues);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public void clickACRecordLockMixedCheckbox(String checkboxValue) {
+		String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("mixed")) {
+				clickOnSpecialElement(checkbox);
+			} else {
+				testStepPassed(checkboxValue + " checkbox is already checked");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
+		}
+
+	}
+
+	public void checkedACRecordLockCheckbox(String checkboxValue) {
+		String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("false")) {
+				clickOnSpecialElement(checkbox);
+			} else {
+				testStepPassed(checkboxValue + " checkbox is already checked");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
+		}
+
+	}
+
+	public void unCheckedACRecordLockCheckbox(String checkboxValue) {
+		String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			explicitWait(checkbox);
+			String check = findWebElement(checkbox).getAttribute("aria-checked");
+			if (check.equalsIgnoreCase("true")) {
+				clickOnSpecialElement(checkbox);
+			} else {
+				testStepPassed(checkboxValue + " checkbox is already unchecked");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(checkboxValue+" checkbox is not present "+e.getMessage());
+		}
+
+	}
+
+	public String ClickOnFirstRow() {
 		String tableID = tableIDGetter();
-		String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
-		String selectedRow = "table row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-selection')]";
-		String selectedRowIndexValue = findWebElement(selectedRow).getAttribute("aria-rowindex");
-		int Rowvalue = Integer.parseInt(selectedRowIndexValue);
-		WebElement table = findWebElement(tableGrid);
-		tableColumns = table.findElements(By.xpath(".//tr[contains(@class,'dx-header-row')]/td"));
-		if (!tableColumns.isEmpty()) {
-			System.out.println(tableColumns.size());
-			for (int index=1; index<=tableColumns.size();index++) {
-				String tableColumn = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')]["+Rowvalue+"]//td["+index+"]";
-				String tableColumnText = findWebElement(tableColumn).getText().trim();
+		String table = "Table#xpath=//div[@id='"+tableID+"']";
+		String columnValue = null;
+		List < WebElement > tableRows = null;
+		try {
+			tableRows = getTableRows(table,tableRow);
+			if (!tableRows.isEmpty()) {
+				String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+				columnValue = findWebElement(firstRow).getAttribute("innerHTML");
+				clickOnSpecialElement(firstRow);
+			}
+			else {
+				testStepFailed("No row is Present in grid");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		}
+		return columnValue;
+	}
+
+	public void doubleClickOnFirstRow() {
+		String tableID = tableIDGetter();
+		String table = "Table#xpath=//div[@id='"+tableID+"']";
+		List < WebElement > tableRows = null;
+		try {
+			tableRows = getTableRows(table,tableRow);
+			if (!tableRows.isEmpty()) {
+				String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+				clickOnSpecialElement(firstRow);
+				waitTime(2);
+				Actions action = new Actions(driver);
+				action.moveToElement(driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]"))).doubleClick().perform();
+
+			}
+			else {
+				testStepFailed("No row is Present in grid");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		}
+	}
+
+	public List<String>getTableRowData() {
+		List<String> tableColumnList = new ArrayList<String>();
+		List<WebElement> tableColumns = null;
+		try {
+			String tableID = tableIDGetter();
+			String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
+			String selectedRow = "table row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-selection')]";
+			String selectedRowIndexValue = findWebElement(selectedRow).getAttribute("aria-rowindex");
+			int Rowvalue = Integer.parseInt(selectedRowIndexValue);
+			WebElement table = findWebElement(tableGrid);
+			tableColumns = table.findElements(By.xpath(".//tr[contains(@class,'dx-header-row')]/td"));
+			if (!tableColumns.isEmpty()) {
+				System.out.println(tableColumns.size());
+				for (int index=1; index<=tableColumns.size();index++) {
+					String tableColumn = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')]["+Rowvalue+"]//td["+index+"]";
+					String tableColumnText = findWebElement(tableColumn).getText().trim();
 					moveToElement(tableColumn);
 					tableColumnList.add(tableColumnText);
 					tableColumns = table.findElements(By.xpath(".//tr[contains(@class,'dx-header-row')]/td"));
+				}
+			}
+			else {
+				testStepFailed("No row is Present in Grid");
 			}
 		}
-		else {
-			testStepFailed("No row is Present in Grid");
+		catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		return tableColumnList;
+	}
+
+	public void verifyListTabDataisSameasInRecordLock(List<String> recordLockData,String inputboxFieldNames) {
+		try {
+			for(String inputField : inputboxFieldNames.split(",")) {
+				String inputBox = "#xpath=//label[text()='"+inputField+"']/following-sibling::input";
+				String inputFieldValue = findWebElement(inputBox).getAttribute("value");
+				if(recordLockData.contains(inputFieldValue)) {
+					testStepPassed(inputFieldValue+" is displayed in "+inputField+". It is same as in both list and record lock tab");
+				}
+				else {
+					testStepFailed(inputFieldValue+" is not displayed in "+inputField+". "+inputFieldValue+" is not be same that we expected");
+
+				}
+			}
+		}catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
 	}
-			catch (Exception e) {
-		testStepFailed(e.getMessage());
+
+	public void verifyNavigationbuttonShallAllowtoChangeRecord(String inputField, String NavigationButton) {
+		try {
+			String inputBox = "#xpath=//label[text()='"+inputField+"']/following-sibling::input";
+			String inputFieldValue1 = findWebElement(inputBox).getAttribute("value");
+			waitTime(2);
+			clickOnConfigurationButton(NavigationButton, "pageContent");
+			String inputFieldValue2 = findWebElement(inputBox).getAttribute("value");
+			if(!inputFieldValue1.equals(inputFieldValue2)) {
+				testStepPassed("Navigation Button can allow user to change data");
+			}else {
+				testStepFailed("Navigation Button can't allow user to change data");
+			}
+
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
 	}
-	return tableColumnList;
-}
 
-public void verifyListTabDataisSameasInRecordLock(List<String> recordLockData,String inputboxFieldNames) {
-	try {
-		for(String inputField : inputboxFieldNames.split(",")) {
-		String inputBox = "#xpath=//label[text()='"+inputField+"']/following-sibling::input";
-		String inputFieldValue = findWebElement(inputBox).getAttribute("value");
-		if(recordLockData.contains(inputFieldValue)) {
-		testStepPassed(inputFieldValue+" is displayed in "+inputField+". It is same as in both list and record lock tab");
+	public void verifyRecordIsNotDeleted(String expectedResult, List<String> gridListData) {
+		try {
+
+			if(gridListData.contains(expectedResult)) {
+				testStepPassed(expectedResult+" is present in grid.So while clicking No button it cancel the deletion");
+			}
+			else {
+				testStepFailed(expectedResult+" is not present in grid.Instead of clicking No button it was not cancel the deletion");
+
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
 		}
-		else {
-			testStepFailed(inputFieldValue+" is not displayed in "+inputField+". "+inputFieldValue+" is not be same that we expected");
-	
-		}
-		}
-	}catch (Exception e) {
-		testStepFailed(e.getMessage());
 	}
-}
 
-public void verifyNavigationbuttonShallAllowtoChangeRecord(String inputField, String NavigationButton) {
-	try {
-		String inputBox = "#xpath=//label[text()='"+inputField+"']/following-sibling::input";
-		String inputFieldValue1 = findWebElement(inputBox).getAttribute("value");
-		waitTime(2);
-		clickOnConfigurationButton(NavigationButton, "pageContent");
-		String inputFieldValue2 = findWebElement(inputBox).getAttribute("value");
-		if(!inputFieldValue1.equals(inputFieldValue2)) {
-			testStepPassed("Navigation Button can allow user to change data");	
-		}else {
-			testStepFailed("Navigation Button can't allow user to change data");	
-		}
-
-		
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
-
-public void verifyRecordIsNotDeleted(String expectedResult, List<String> gridListData) {
-	try {
-		
-		if(gridListData.contains(expectedResult)) {
-			testStepPassed(expectedResult+" is present in grid.So while clicking No button it cancel the deletion");
-		}
-		else {
-			testStepFailed(expectedResult+" is not present in grid.Instead of clicking No button it was not cancel the deletion");
+	public boolean verifyRecordLockTableINotsEmpty() {
+		String tableID = tableIDGetter();
+		String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
+		boolean flag = false;
+		try {
+			WebElement table = findWebElement(tableXpath);
+			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			if (!tableRows.isEmpty()) {
+				testStepPassed("As expected, the table is not empty.");
+				flag = true;
+			} else {
+				flag = false;
+				testStepInfo("Table is empty");
+			}
+		} catch (Exception e) {
+			testStepFailed("Table is Not Present "+e.getMessage());
 
 		}
-		
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
+		return flag;
 	}
-}
 
-public boolean verifyRecordLockTableINotsEmpty() {
-	String tableID = tableIDGetter();
-	String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
-	boolean flag = false; 
-	try {
-		WebElement table = findWebElement(tableXpath);
-		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
-		if (!tableRows.isEmpty()) {
-			testStepPassed("As expected, the table is not empty.");
-			flag = true;
-		} else {
-			flag = false;
-			testStepInfo("Table is empty");
-		}	
-	} catch (Exception e) {
-		testStepFailed("Table is Not Present "+e.getMessage());
-
-	}
-	return flag;
-}
-
-public void verifyDataContainsinLockStatusIsTrue() {
-	try {
-		boolean lockStatusChecked = false;
-		boolean lockStatusUnchecked = false;
-		checkedACRecordLockCheckbox("Lock Status");
-		VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-		clickOnButton("Ok");
-		lockStatusChecked =   verifyRecordLockTableINotsEmpty();
-		
-		if(lockStatusChecked) {
-			testStepPassed("Record Lock list table containing data.");
-		}else {
-			clickOnTab("Query");
-			unCheckedACRecordLockCheckbox("Lock Status");
-			VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+	public void verifyDataContainsinLockStatusIsTrue() {
+		try {
+			boolean lockStatusChecked = false;
+			boolean lockStatusUnchecked = false;
+			checkedACRecordLockCheckbox("Lock Status");
+			VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
 			clickOnButton("Ok");
-			lockStatusUnchecked =   verifyRecordLockTableINotsEmpty();
-		
-		}
-		
-		if(lockStatusUnchecked) {
-			List<String> allSequenceNumber = getTableColumnData("Sequence Number");
-			for(int index = 1;index<=allSequenceNumber.size();index++) {
+			lockStatusChecked =   verifyRecordLockTableINotsEmpty();
+
+			if(lockStatusChecked) {
+				testStepPassed("Record Lock list table containing data.");
+			}else {
 				clickOnTab("Query");
 				unCheckedACRecordLockCheckbox("Lock Status");
 				VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
 				clickOnButton("Ok");
-				ClickOnFirstRow();
-				clickOnTab("Record Lock");
-				checkedACRecordLockCheckbox("Lock Status");
-				VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-				checkedACRecordLockCheckbox("Locked For Offline");
-				VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
-				clickOnConfigurationButton("Save", "pageContent");
+				lockStatusUnchecked =   verifyRecordLockTableINotsEmpty();
+
 			}
-			
-		}
-		else if(!lockStatusChecked && !lockStatusUnchecked) {
-			testStepFailed("No data is Present in Record Lock");
-		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
-	}
-	finally {
-		clickOnTab("Query");
-		checkedACRecordLockCheckbox("Lock Status");
-		VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-		clickOnButton("Ok");
-	}
-}
-public void verifyGridContainsSameBeforeClickingUnlockAll(int rowSize,String headerName) {
-	try {
-		
-		List<String> afterClickingUnlockAllButton = getTableColumnData(headerName);
-		int finalRowSize  = afterClickingUnlockAllButton.size();
-		if(rowSize == finalRowSize) {
-			testStepPassed("None of the data is deleted from grid");
-		}
-		else {
-			testStepFailed("Data has been deleted from the grid.");
-		}
-	} catch (Exception e) {
-		testStepFailed(e.getMessage());
-	}
-}
 
-public void deleteExistingRowFromGrid(String headerName,String gridID, String deleteFieldName, String popup,String popupButton) {
-	List<String> gridRow = new ArrayList<String>();
-	String tableId = tableIDGetter();
-	try {
-		String tableID = "Grid Table#xpath=//div[@id='" + tableId + "']";
-		WebElement table = findWebElement(tableID);
-		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			if(lockStatusUnchecked) {
+				List<String> allSequenceNumber = getTableColumnData("Sequence Number");
+				for(int index = 1;index<=allSequenceNumber.size();index++) {
+					clickOnTab("Query");
+					unCheckedACRecordLockCheckbox("Lock Status");
+					VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+					clickOnButton("Ok");
+					ClickOnFirstRow();
+					clickOnTab("Record Lock");
+					checkedACRecordLockCheckbox("Lock Status");
+					VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+					checkedACRecordLockCheckbox("Locked For Offline");
+					VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
+					clickOnConfigurationButton("Save", "pageContent");
+				}
 
-		if (!tableRows.isEmpty()) {
-			System.out.println(tableRows.size());
-			for (int index =1;index<=tableRows.size();index++) {
-				String row = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
-				String uniqueText = findWebElement(row).getText().trim();
-				gridRow.add(uniqueText);
-				scrolltoGivenData(row);
-				//tableRows = table.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
 			}
-			String firstrow = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')][1]/td[1]";
-			scrolltoGivenData(firstrow);
-			
-			for (String countryCode :gridRow) {
-				table.findElement(By.xpath("//tr//td[contains(text(),'" + countryCode + "')]")).click();
-				clickOnConfigurationButton(deleteFieldName, gridID);
-				clickonPopupButton(popup, popupButton);
+			else if(!lockStatusChecked && !lockStatusUnchecked) {
+				testStepFailed("No data is Present in Record Lock");
 			}
-		} else {
-			testStepPassed("No any table row is have in grid");
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
 		}
-
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
+		finally {
+			clickOnTab("Query");
+			checkedACRecordLockCheckbox("Lock Status");
+			VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+			clickOnButton("Ok");
+		}
 	}
-}
+	public void verifyGridContainsSameBeforeClickingUnlockAll(int rowSize,String headerName) {
+		try {
 
-public String ClickOnFindFormFirstRow(String headerName) {
-	String tableID = formTableIDGetter(headerName);
-	String table = "Table#xpath=//div[@id='"+tableID+"']";
-	String columnValue = null;
-	List < WebElement > tableRows = null;
-	try {
-		tableRows = getTableRows(table,tableRow);
-		if (!tableRows.isEmpty()) {
-			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
-			columnValue = findWebElement(firstRow).getAttribute("innerHTML");
-			clickOnSpecialElement(firstRow);
+			List<String> afterClickingUnlockAllButton = getTableColumnData(headerName);
+			int finalRowSize  = afterClickingUnlockAllButton.size();
+			if(rowSize == finalRowSize) {
+				testStepPassed("None of the data is deleted from grid");
 			}
-		else {
-			testStepFailed("No row is Present in grid");
+			else {
+				testStepFailed("Data has been deleted from the grid.");
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 	}
-	return columnValue;
-}
 
+	public void deleteExistingRowFromGrid(String headerName,String gridID, String deleteFieldName, String popup,String popupButton) {
+		List<String> gridRow = new ArrayList<String>();
+		String tableId = tableIDGetter();
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String tableID = "Grid Table#xpath=//div[@id='" + tableId + "']";
+			WebElement table = findWebElement(tableID);
+			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 
-public void clickonMenuItemAccessDropdownOption2(String headerName,String itemType, String dropdownValue) {
-	String actualResult = null;
-	try {
-		List<WebElement> tableRows = getTableRows(menuItemAccesstable_List, tableRow);
-		if (!tableRows.isEmpty() && !(itemType=="Main Menu")) {
-			actualResult = "Dropdown Value#xpah=//div[@role='option']//div[text()='" + dropdownValue + "']";
-			waitTime(1);
-			if (isElementDisplayed(actualResult)) {
-				clickOn(actualResult);
-				testStepPassed(dropdownValue + " dropdown option is clicked");
+			if (!tableRows.isEmpty()) {
+				System.out.println(tableRows.size());
+				for (int index =1;index<=tableRows.size();index++) {
+					String row = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
+					String uniqueText = findWebElement(row).getText().trim();
+					gridRow.add(uniqueText);
+					scrolltoGivenData(row);
+					//tableRows = table.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+				}
+				String firstrow = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+				scrolltoGivenData(firstrow);
+
+				for (String countryCode :gridRow) {
+					table.findElement(By.xpath("//tr//td[contains(text(),'" + countryCode + "')]")).click();
+					clickOnConfigurationButton(deleteFieldName, gridID);
+					clickonPopupButton(popup, popupButton);
+				}
 			} else {
-				testStepFailed("The field is already contains some data");
+				testStepPassed("No any table row is have in grid");
 			}
-		} else {
-			testStepFailed("Row is not present in grid containing table");
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
 	}
 
-}
+	public String ClickOnFindFormFirstRow(String headerName) {
+		String tableID = formTableIDGetter(headerName);
+		String table = "Table#xpath=//div[@id='"+tableID+"']";
+		String columnValue = null;
+		List < WebElement > tableRows = null;
+		try {
+			tableRows = getTableRows(table,tableRow);
+			if (!tableRows.isEmpty()) {
+				String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+				columnValue = findWebElement(firstRow).getAttribute("innerHTML");
+				clickOnSpecialElement(firstRow);
+			}
+			else {
+				testStepFailed("No row is Present in grid");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		}
+		return columnValue;
+	}
 
 
+	public void clickonMenuItemAccessDropdownOption2(String headerName,String itemType, String dropdownValue) {
+		String actualResult = null;
+		try {
+			List<WebElement> tableRows = getTableRows(menuItemAccesstable_List, tableRow);
+			if (!tableRows.isEmpty() && !(itemType=="Main Menu")) {
+				actualResult = "Dropdown Value#xpah=//div[@role='option']//div[text()='" + dropdownValue + "']";
+				waitTime(1);
+				if (isElementDisplayed(actualResult)) {
+					clickOn(actualResult);
+					testStepPassed(dropdownValue + " dropdown option is clicked");
+				} else {
+					testStepFailed("The field is already contains some data");
+				}
+			} else {
+				testStepFailed("Row is not present in grid containing table");
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+
+	/***
+	 * Select Menu Item Process Acess Type
+	 * @param columnName column name
+	 * @param processName process name
+	 * @param itemType item tpye
+	 * @param accessTypeValue access type
+	 */
+	public void selectMenuItemProcessAccessType(String columnName, String processName, String itemType, String accessTypeValue){
+		testStepInfo("[Start]: "+getMethodName());
+		clickonMenuItemAccessDropdownIcon(columnName, processName, "tab_identification", itemType);
+		try {
+			String accessTypeColumnLocator = "Access Type column#xpath=//div[@id='menuItemAccessListGridContainer']//div[text()='Access Type']";
+			String dropdownValueLocator = "Dropdown value locator#xpath=//div[@class='dx-popup-content']//div[text()='"+accessTypeValue+"']";
+			clickOnElement(dropdownValueLocator,"present",false,false);
+			clickOnElement(accessTypeColumnLocator,"present",false,false);
+			scrollUpMenuItemAccess();
+			testStepPassed(processName+" "+columnName+" value is set to "+accessTypeValue);
+		} catch (Exception e) {
+			testStepFailed("Failed to set "+processName+" "+columnName+" value to "+accessTypeValue);
+			e.printStackTrace();
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
 }

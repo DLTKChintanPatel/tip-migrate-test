@@ -6,13 +6,13 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC_019_01_CountryCode extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
+	Nonconformance nonConformance;
 
 	public TC_019_01_CountryCode(BaseClass obj) 
 	{
@@ -20,12 +20,13 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		this.obj=obj;
 	}
 
-
 	public void countryCode_General()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		nonConformance = new Nonconformance(obj);
+
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginID");
 		String countryCode = retrieve("CountryCode");
@@ -36,6 +37,9 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		String countryCodeGridId = "countryCodeGridContainer";
 		String countryCodePageID = "pageContent";
 		String countryCode1 = retrieve("CountryCode1");
+		String[] securityGroups;
+		String[] options = {"N", "E", "V"};
+		String verificationTabName = "Country Code";
 		
 		//WR-IV-AC/NC-0007.01
 		testStepInfo("WR-IV-AC/NC-0007.01");
@@ -58,7 +62,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0009.02
 		testStepInfo("WR-IV-AC/NC-0009.02");
 		clickOnConfigurationButton("New", "pageContent");
-		String newCountryCodes = "I"+new Random().nextInt(99);
+		String newCountryCodes = "E"+new Random().nextInt(99);
 		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		administration.enterDatainInputBox("Country Name", countryName);
 		clickOnConfigurationButton("Save", "pageContent");
@@ -69,7 +73,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0009.04
 		testStepInfo("WR-IV-AC/NC-0009.04");
 		administration.clickOnTabs("Query"); 
-		administration.enterDatainInputBox("Country Code", "");
+		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		clickOnButton("Ok");
 		accessControl.verifyRecordIsInserted("Country Code", newCountryCodes);
 
@@ -86,7 +90,8 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 
 		//WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03
 		testStepInfo("WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03");
-		administration.clickOnTabs("Query"); 
+		administration.clickOnTabs("Query");
+		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
 		administration.deleteExistingRow("Country Code", newCountryCodes, countryCodeGridId, countryCodePageID);
@@ -254,7 +259,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnTabs("Country Code");
 		administration.enterDatainInputBox("Country Name", "Mexico");
 		clickOnConfigurationButton("Save", "pageContent");
-		administration.validateInputFieldContains("Revised By", loginId);
+		administration.validateInputFieldContains("Revised By", getConfigProperty("UserName"));
 		administration.verifyDateLastLoggedIn("Date Revised");
 
 		//WR-IV-AC/NC-0010.06 
@@ -267,7 +272,6 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
 		//WR-IV-AC/NC-0010.10
 		testStepInfo("WR-IV-AC/NC-0010.10");
-		waitTime(2);
 		administration.enterDatainInputBox("Country Name", countryName);
 		administration.clickOnTabs("List");
 		administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
@@ -304,63 +308,52 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.verifyTableIsEmpty(countryCodeGridId);
 
-		//WR-IV-AC/NC-0007.03
-		testStepInfo("WR-IV-AC/NC-0007.03");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayNotPresent("Country Code");
 
-		//WR-IV-AC/NC-0007.05
-		testStepInfo("WR-IV-AC/NC-0007.05");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Country Code");
-		clickOnAccessControlTab("Country Code");
-		accessControl.verifyButtonisDisabled("New","pageContent");
 
-		//WR-IV-AC/NC-0007.04
-		testStepInfo("WR-IV-AC/NC-0007.04");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent("Country Code");
-		clickOnTab("Country Code");
-		administration.verifyButtonIsEnabled("pageContent", "New");
+		clickOnAccessControlTab("Login Id");
+		nonConformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
+		nonConformance.clickOnAccessControlButton("Ok","reporting");
+		clickOnTab("Security Group List");
+		securityGroups = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
+
+		for(String option : options) {
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			selectDropDownValue("Module", "AC", false, true);
+			for (String securityGroup : securityGroups) {
+				filterGridColumn("Security Group", securityGroup);
+				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+				clickOnTab("Menu Item Access");
+				administration.selectMenuItemProcessAccessType("Access Type", verificationTabName,"Form",option);
+				clickOnAccessControlButton("Save", "tab_identification");
+				clickOnTab("Security Group List");
+			}
+			reLogin();
+			if(option.equals("N")) {
+				//WR-IV-AC/NC-0007.03
+				testStepInfo("WR-IV-AC/NC-0007.03");
+				clickOnSideTab("Access Control");
+				administration.verifyACTabMayNotPresent(verificationTabName);
+				clickOnAccessControlTab("Menu Item Access");
+			}
+			else if(option.equals("V")){
+				//WR-IV-AC/NC-0007.05
+				testStepInfo("WR-IV-AC/NC-0007.05");
+				clickOnSideTab("Access Control");
+				administration.verifyACTabMayPresent(verificationTabName);
+				clickOnAccessControlTab(verificationTabName);
+				accessControl.verifyButtonisDisabled("New","pageContent");
+			}
+			else if(option.equals("E")){
+				//WR-IV-AC/NC-0007.04
+				testStepInfo("WR-IV-AC/NC-0007.04");
+				clickOnSideTab("Access Control");
+				administration.verifyTabMayPresent(verificationTabName);
+				clickOnTab(verificationTabName);
+				administration.verifyButtonIsEnabled("pageContent", "New");
+			}
+		}
 
 		//WR-IV-AC/NC-0008.10
 		testStepInfo("WR-IV-AC/NC-0008.10");
@@ -383,36 +376,23 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement
 		//WR-IV-AC/NC-0010.07 - Out of Scope: Invalid requirement
 
-		if(accessControl.testFailure || administration.testFailure) {
+
+		/* Revert back Access Control settings*/
+		reLogin();
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		selectDropDownValue("Module", "AC", false, true);
+		for (String securityGroup : securityGroups) {
+			filterGridColumn("Security Group", securityGroup);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", verificationTabName,"Form","E");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnTab("Security Group List");
+		}
+
+		if(accessControl.testFailure || administration.testFailure || nonConformance.testFailure) {
 			this.testFailure = true;
 		}
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

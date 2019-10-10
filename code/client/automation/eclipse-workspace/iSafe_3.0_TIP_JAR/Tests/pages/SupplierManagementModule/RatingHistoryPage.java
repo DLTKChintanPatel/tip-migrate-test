@@ -27,6 +27,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 	
 	public void clickFirstDataInGridTable()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(click_SelectedGridCell)) {
 				clickOn(click_SelectedGridCell);
@@ -39,10 +40,13 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			// TODO: handle exception
 			e.printStackTrace();
 			testStepFailed("Data in grid fail to display Rating History page of Supplier Master");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public int retrieveColumnPositionInRatingHistory(String columnName) {
+		testStepInfo("[Start]: "+getMethodName());
 		int columnIndex=0;
 		int iterColumnName=0;
 		try {
@@ -68,8 +72,10 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			// TODO: handle exception
 			testStepFailed("\""+columnName+"\" failed to display in Rating History page");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+			return columnIndex;
 		}
-		return columnIndex;
 	}
 	
 	public String retrieveValueInRatingTable(String columnName,int columnIndex) {
@@ -94,6 +100,7 @@ public class RatingHistoryPage extends ApplicationKeywords{
 	
 	
 	public String[] retrieveGroupOfValuesInRatingHistory(String columnName,int columnIndex, int numberOfData) {
+		testStepInfo("[Start]: "+getMethodName());
 		String[] specificColumnValues = new String[numberOfData];
 		int gridIteration=0;
 		try {
@@ -122,13 +129,16 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			testStepFailed("Value for \""+columnName+"\" with column index: \""+columnIndex+"\" row index: \""+(gridIteration+1)+"\" is not exist");
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+			return specificColumnValues;
 		}
-		return specificColumnValues;
 	}
 	
 	
 	public void verifyProcessMonthlyResultPage()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(verify_ProcessPage)) {
 				testStepPassed("\"Process Monthly Result\" displayed in Rating History page");
@@ -141,11 +151,14 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			testStepFailed("\"Process Monthly Result\" fail to display in Rating History page");
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void retrieveCheckedInProcessType()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(retrieve_checkedProcessValue)) {
 				testStepPassed("Checked Process type :"+getAttributeValue(retrieve_checkedProcessValue, "innerHTML")+" in Process Monthly Results page");
@@ -157,11 +170,14 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		catch(Exception e) {
 			testStepFailed("No Process type choosed in Process Monthly Results page");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void retrieveMonthInProcessMonthly()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(retrieve_MonthValue)) {
 				testStepPassed("Month field value : "+getAttributeValue(retrieve_MonthValue, "value")+" in Process Monthly Results page");
@@ -173,11 +189,14 @@ public class RatingHistoryPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			testStepFailed("Month field is empty in Process Monthly Results page");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void retrieveYearInProcessMonthly()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(retrieve_YearValue)) {
 				testStepPassed("Year field value : "+getAttributeValue(retrieve_YearValue, "value")+" in Process Monthly Results page");
@@ -190,11 +209,14 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			testStepFailed("Year field is empty in Process Monthly Results page");
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void retrieveFromDateInProcessMonthly()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(retrieve_FromDate)) {
 				testStepPassed("From Date field value : "+getAttributeValue(retrieve_FromDate, "value")+" in Process Monthly Results page");
@@ -207,11 +229,14 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			testStepFailed("From Date field is empty in Process Monthly Results page");
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void retrieveToDateInProcessMonthly()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(retrieve_ToDate)) {
 				testStepPassed("To Date field value : "+getAttributeValue(retrieve_ToDate, "value")+" in Process Monthly Results page");
@@ -224,6 +249,8 @@ public class RatingHistoryPage extends ApplicationKeywords{
 			// TODO: handle exception
 			testStepFailed("To Date field is empty in Process Monthly Results page");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	

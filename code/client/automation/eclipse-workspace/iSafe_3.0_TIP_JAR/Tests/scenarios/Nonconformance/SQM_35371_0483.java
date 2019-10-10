@@ -39,7 +39,8 @@ public class SQM_35371_0483 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("NC");
 		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");
@@ -54,7 +55,7 @@ public class SQM_35371_0483 extends ApplicationKeywords {
 		waitLoadingSpinExist();
 		clickOnTab("Approvals");
 		//nonconformance.clickOnNCApprovalsExistingRow(headerName,expectedResult,id);
-		nonconformance.isButtonDisabled(btn_MarkNotApplicable);
+		nonconformance.isButtonDisabled("Mark Not Applicable");
 		
 		
 		if(accessControl.testFailure||nonconformance.testFailure) {

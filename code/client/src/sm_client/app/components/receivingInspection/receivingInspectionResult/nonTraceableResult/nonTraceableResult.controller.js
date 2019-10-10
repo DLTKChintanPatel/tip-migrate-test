@@ -1,4 +1,4 @@
-// LINT_TAG A3CEFF9C006DE1FC2690462971CA6B6F5635906CFB4AAABE6C8FA93E742DFA93
+// LINT_TAG 6888E747BD40F5AD6DA4AEA06840E1894E74B562231F8A41CC6741CE4558DD90
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -658,8 +658,8 @@ class NonTraceableResultController extends RIResultController {
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        angular.element('#warningMess').modal('show');
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {
                         return true;

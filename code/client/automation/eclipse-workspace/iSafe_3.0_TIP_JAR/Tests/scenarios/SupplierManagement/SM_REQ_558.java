@@ -7,15 +7,14 @@ import org.openqa.selenium.WebElement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_558 extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	SupplierMaster supplierMaster;
+	QueryPage queryPage;
 
 	public SM_REQ_558(BaseClass obj) 
 	{
@@ -23,24 +22,21 @@ public class SM_REQ_558 extends ApplicationKeywords{
 		this.obj=obj;
 	}
 	
-
-
 	public void sM_REQ_558() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster =  new SupplierMaster(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		//String expected = retrieve("Expected");
+		queryPage = new QueryPage(obj);
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
+		waitForLoadingSpinner();
 		clickOnButton("Find");
-		waitTime(5);
-		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", "Norris Precision Manufacturing", "smListGridContainer");
+		queryPage.clickFirstDataInGridTable();
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		WebElement scrollBar = driver
 				.findElement(By.xpath("//a[@title='Rating History']"));
@@ -49,45 +45,8 @@ public class SM_REQ_558 extends ApplicationKeywords{
 		clickOnTab("Status Update");
 		supplierMaster.tableListCheckStatusUpdate();
 		
-		
-		
-		
 		if(accessControl.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	}
+}

@@ -4,7 +4,6 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.SurveyResultsPage;
 
@@ -12,7 +11,6 @@ public class SM_REQ_500 extends ApplicationKeywords{
 	
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	QueryPage queryPage;
 	SurveyResultsPage surveyPage;
@@ -31,25 +29,20 @@ public class SM_REQ_500 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		surveyPage= new SurveyResultsPage(obj);
 		
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		
 		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnModalTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
 		
 		queryPage.clickOnDropdownBox("-3");
 		queryPage.selectDropdownValueinSuppilerManagement("-3","SR Category");
-		waitLoadingSpinExist();
 		queryPage.clickOnDropdownBox("-2");
 		queryPage.selectDropdownValueinSuppilerManagement("-2","Contained in List");
-		queryPage.selectDescriptionDropDownForSRCategory("MACHINE SHOPS");
+		queryPage.selectDescriptionDropDownForSRCategory("DEFAULT");
 		
 		clickOnButton("Find");
-		waitLoadingSpinExist();
 		clickOnTab("Survey Results");
 		navigatedTabCheck("Survey Results");
 		
@@ -60,7 +53,7 @@ public class SM_REQ_500 extends ApplicationKeywords{
 		surveyPage.validateFieldLabelsName("Date Follow Up Due");
 		surveyPage.validateFieldLabelsName("% of Max Weighted Score");
 		surveyPage.validateFieldLabelsName("Date Follow Up Completed");
-		surveyPage.validateFieldLabelsName("% of Quality Passed");
+		surveyPage.validateFieldLabelsName("% Quantity Passed");
 		surveyPage.validateFieldLabelsName("Survey Required");
 		surveyPage.validateFieldLabelsName("Survey Approval Class");
 		surveyPage.validateFieldLabelsName("Certified Supplier");
@@ -70,36 +63,6 @@ public class SM_REQ_500 extends ApplicationKeywords{
 		if(accessControl.testFailure || queryPage.testFailure || surveyPage.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 	
 }
