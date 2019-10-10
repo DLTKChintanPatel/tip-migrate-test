@@ -1,4 +1,4 @@
-// LINT_TAG 2108092CB5EDA99DCD648DDC4C87589A3E8D687C88E2DAB4C5A7EC8EC15B10B
+// LINT_TAG 9765ACFA9089E0597C631A29D78E86BFE657D7FB4D47262A2176B40380CE463D
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -58,7 +58,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     loadMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.traceableBOMLowerRelGridData.slice(),
+            "store":    this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
             "paginate": false
         });
     }
