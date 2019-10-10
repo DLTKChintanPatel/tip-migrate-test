@@ -1,4 +1,4 @@
-// LINT_TAG A71F89D876EFA86F133C291A19EC35D221B02ED6FB6A864EDC61D8845929BE3
+// LINT_TAG BE92AB7181265AEF77B511338D9CAC1D7B0BFEE1390A390BE23114E7C837319D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7704,8 +7704,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
                     result.snTransactMaterialList.forEach(element => {
                         element.isLotTransaction = false;
-                        element.project = this.domain.selectedWorkOrderData.project;
-                        element.task = this.domain.selectedWorkOrderData.task;
+                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
+                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
@@ -7713,8 +7713,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
                     result.lotTransactMaterialList.forEach(element => {
                         element.isLotTransaction = true;
-                        element.project = this.domain.selectedWorkOrderData.project;
-                        element.task = this.domain.selectedWorkOrderData.task;
+                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
+                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
