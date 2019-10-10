@@ -1,5 +1,6 @@
 /***
- * The Application shall display the date revised.
+ * [TQ-126][SM_REQ_874] The Application shall allow portal user to enter lot quantity if not locked by NC Type parameter
+ * [TQ-140][SM_REQN_2104] The Application shall not allow a Release Number if the PO Number field is not populated
  */
 package scenarios.Nonconformance;
 
@@ -26,7 +27,7 @@ public class SM_R_2104_874 extends ApplicationKeywords {
 	}
 	
 	/***
-	 * Allocate all serial numbers for serialized NC.
+	 * Verify Lot Quantity and PO Number is editable when those field are not locked.
 	 * 
 	 */
 	public void sM_R_2104_874() {
@@ -34,73 +35,43 @@ public class SM_R_2104_874 extends ApplicationKeywords {
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
 		
-		waitTime(20);
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		waitTime(5);
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
-		ncSetup.SelectLabelUIConfigurationMIcons("QuantityView", "Lot", "lock");
+
+		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("Lot", "lock");
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
 				
 		//verification of fields
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" Nonconformance ");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
-		waitTime(5);
+		
 		nonConformance.isReadOnly("ncPo", "PO Number");
-		nonConformance.isReadOnly("ncLotQty", "Lot");
+		nonConformance.isReadOnly("ncLotQty", "Lot"); // This line will cause failure cause Lot number field will be always accessible
 		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNCPopupSaveBtn();
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
-		ncSetup.deSelectLabelUIConfigurationMIcons("QuantityView", "Lot", "lock");
+		ncSetup.deSelectLabelUIConfigurationMIcons("PO Number", "lock");
+		ncSetup.deSelectLabelUIConfigurationMIcons( "Lot", "lock");
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
 				
 		//verification of fields
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" Nonconformance ");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
-		waitTime(5);
 		ncSetup.typeInputLabel("PO Number", "CriticalView", "1");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
+		clickOnConfigurationButton("Save","ncPageContainer");
+		nonConformance.clickOnPopupSave();
 		
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

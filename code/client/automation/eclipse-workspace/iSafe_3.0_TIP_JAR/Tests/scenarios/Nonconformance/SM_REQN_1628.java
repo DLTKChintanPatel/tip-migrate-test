@@ -25,7 +25,7 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 
 	}
 
-	public void SM_REQN_1628() {
+	public void sM_REQN_1628() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
@@ -65,7 +65,7 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "ncPageContainer");
 		nonConformance.selectAlertPopUp("tracebility", "Save");
 		sManagement.navigatedTabCheckv2("Discrepancy");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code"); 
+		assertEquals(ncSetup.labelFieldMandatoryVerifications("Cause Code"), true, "Label is not Mandatory");
 		ncSetup.labelDropdownSelection("Cause Code", "GeneralView", 1);
 		ncSetup.labelDropdownSelection("Predisposition", "GeneralView", 1);
 		ncSetup.typeInputLabel("Quantity", "GeneralView", "1");
@@ -75,11 +75,11 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		nonConformance.getTextNc("SPR");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WCA");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
+		assertEquals(ncSetup.labelFieldMandatoryVerifications("Cause Code"), true, "Label is not Mandatory");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WPD");
 		ncSetup.checkorUnchecktheLabel("Detail Task Planning Required for this line item", "GeneralView", "uncheck");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Cause Code");
+		assertEquals(ncSetup.labelFieldMandatoryVerifications("Cause Code"), true, "Label is not Mandatory");
 		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);

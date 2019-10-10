@@ -1,18 +1,14 @@
 package scenarios.CodeMaintenance.ExportLicense;
 
-import java.util.List;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC011_04_PartNumber_Relation(BaseClass obj) {
@@ -24,9 +20,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		String exportLicense = retrieve("ExportLicense");
+
 		String upperPartNumberHeaderName = retrieve("UpperPartNumberHeaderName");
 		String lowerPartNumberHeaderName = retrieve("LowerPartNumberHeaderName");
 		String partDescription = retrieve("Description");
@@ -37,23 +31,16 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		String upperPartNumberRelationGridId = "pnExportRelListGridContainer";
 		String lowerPartNumberRelationGridId = "lowerPnExportRelListGridContainer";
 		String tabPanel = "tab_identification";
-		String findPartNumberGridId = "partNumberListGridContainer";
-		/*clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");*/
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Export License");
-		//administration.enterDatainInputBox("Export License", exportLicense, "reporting");
 		clickOnButton("Ok");
 		administration.ClickOnFirstRow();
-		//administration.doubleClickOnElement("Export License", exportLicense);
 		clickOnTab("Part Number Relation");
 
 		// WR-V-35484-0430.01
 		testStepInfo("WR-V-35484-0430.01");
 		administration.verifyTabMayPresent("Part Number Relation");
-		//accessControl.deleteExistingGridRowInPartNumberRelation("Upper Part Number", "Do you want to Delete the Record?", "Yes");
 		// WR-V-35484-0430.02
 		testStepInfo("WR-V-35484-0430.02");
 		administration.verifyGridMayPresent(upperPartNumberRelationGridId);
@@ -97,12 +84,16 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		testStepInfo("WR-V-35484-0430.24 & WR-V-35484-0430.25");
 		clickOnConfigurationButton("New", "elPn");
 		clickOnButton("Query");
-		String upperPartNumber = accessControl.clickOnFindFormFirstRow("Find Part Number");
+//		String upperPartNumber = accessControl.clickOnFindFormFirstRow("Find Part Number");
 		//administration.clickOnExistingRow("Part Number", "TESTING18", "partNumberListGridContainer");
 		clickOnConfigurationButton("Ok","partNumberQuery");
 		accessControl.verifyTheEditPartNumberRelation("Save");
 		accessControl.verifyTheEditPartNumberRelation("Cancel");
 		clickOnConfigurationButton("Save", "pageContent");
+		
+		clickOnGridRow("elPn", "", true);
+		clickOnConfigurationButton("Delete","elPn");
+		administration.clickonDeletePopupButton("Do you want to Delete the Record","Yes");
 
 
 		/*	// WR-V-35484-0430.10
@@ -110,13 +101,6 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		administration.verifyTableContains("Business Unit", mbu, findPartNumberGridId);
 		administration.verifyTableContains("Business Unit", cbu, findPartNumberGridId);
 		 */
-
-
-
-
-
-
-
 		// TODO: WR-V-35484-0430.15 - Note: Clicking the + button does not open a find
 		// form like the requirement mentions. On Hold for now.
 		// TODO: WR-V-35484-0430.16
@@ -154,7 +138,6 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		clickOnTab("Part Number Relation");
 		accessControl.actionButtons("Save");
 
-
 		//WR-V-35484-0430.13
 		testStepInfo("WR-V-35484-0430.13");
 		clickOnSideTab("Access Control");
@@ -190,44 +173,8 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.actionButtons("Save");
 		 */		
 
-
-
-
-
-
 		if (accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

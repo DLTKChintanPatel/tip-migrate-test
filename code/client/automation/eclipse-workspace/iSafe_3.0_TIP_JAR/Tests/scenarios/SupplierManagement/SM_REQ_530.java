@@ -4,17 +4,17 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.Administration;
+import pages.SupplierManagementModule.PartCertificationPage;
 import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_530 extends ApplicationKeywords {
 
 	BaseClass obj;
-	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
 	Administration administration;
+	PartCertificationPage partCertificationPage;
 	
 	public SM_REQ_530(BaseClass obj) {
 		super(obj);
@@ -27,46 +27,31 @@ public class SM_REQ_530 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		administration = new Administration(obj);
+		partCertificationPage = new PartCertificationPage(obj);
 
-
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		String leftMenu = retrieve("leftMenu");
-		String fieldLoginId = retrieve("fieldLoginId");
-	    String button = retrieve("button");	
-	    String leftMenu1 = retrieve("leftMenu1");
-	    String subMenu = retrieve("subMenu");
-	    String find = retrieve("find");
-	    String tabName = retrieve("tabname");
-	    String newButton = retrieve("newButton");
-	    String query =retrieve("query");
 	    String tableHeader = retrieve("tableHeader");
 	    String findForm = retrieve("findForm");
-	    String host = retrieve("host");
-	    String drpValue = retrieve("drpValue");
 	    String gridId = retrieve("Grid Id");
 	    String remove = retrieve("remove");
 	  
-	    
-	    
-		clickOnSideTab(leftMenu);
-		clickOnAccessControlTab(fieldLoginId);	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton(button);
-		clickOnSideTab(leftMenu1);
-		clickOnAccessControlTab(subMenu);	
-		clickOnButton(find);
-		clickOnTab(tabName);
-		supplierMaster.insertOrDeleteButton(newButton);
-		clickOnButton(query);
+	    clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
+		clickOnButton("Ok");
+		clickOnSideTab("Supplier Management");
+		clickOnAccessControlTab("Supplier Master");
+		clickOnButton("Find");
+		waitForLoadingSpinner();
+		
+		clickOnGridRow("smListGridContainer", "4");
+		clickOnTab("Part Certification");
+		partCertificationPage.clickAdditionButtonAboveGrid();
+		clickOnConfigurationButton("Query", "findPartQuery");
 		String txt_Value = supplierMaster.getValueFromQueryList();
 		clickOnFindFormQuery();
 		accessControl.enterQueryDetailsofProjectAccess(tableHeader, txt_Value);
-		clickOnButton(query);
-		accessControl.selectProjectClickOK(findForm,button,txt_Value);
-		supplierMaster.clickOnDropdownBox(host);
-		supplierMaster.selectDropdownValueinSuppilerManagement(host,drpValue);
-		waitTime(5);
+		clickOnConfigurationButton("Query", "findPartQuery");
+		accessControl.selectProjectClickOK(findForm, "Ok",txt_Value);
 		clickOnFindFormOK();
 		
 		supplierMaster.verifyNewPartNumberInserted(tableHeader, txt_Value, gridId);
@@ -74,77 +59,8 @@ public class SM_REQ_530 extends ApplicationKeywords {
 		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, txt_Value, gridId);
 		supplierMaster.insertOrDeleteButton(remove);
 		
-		
-
-	
-	
-	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
-		this.testFailure = true;
+		if (administration.testFailure || accessControl.testFailure || supplierMaster.testFailure || partCertificationPage.testFailure) {
+			this.testFailure = true;
+		}
 	}
-
 }
-
-public void login() {
-	try {
-		login_logout = new Login_Logout(obj);
-		login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-	} catch (Exception e) {
-		testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-		e.printStackTrace();
-	}
-
-}
-
-public void logout() {
-	try {
-		login_logout = new Login_Logout(obj);
-		login_logout.logout();
-	} catch (Exception e) {
-		testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-		e.printStackTrace();
-	}
-
-}
-
-}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	

@@ -33,58 +33,24 @@ public class SM_REQN_1584 extends ApplicationKeywords{
 		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnButton("Find");
 		clickOnTab("General");
 		supplierManagement.navigatedTabCheck("General");  
-        gt.labelsCheck("SR Category;");
+        gt.labelsCheck("SR Category");
         gt.verifyDropdownValueisVisible("srCategory");
         gt.clickOnDropdownBox("srCategory");
-        gt.selectDropdownValueinSuppilerManagement("srCategory", "HISTORY TABLE");
+//        gt.selectDropdownValueinSuppilerManagement("srCategory", "HISTORY TABLE");
+		selectDropDownValue("SR Category",null,true);
 
-
-		if (accessControl.testFailure || supplierManagement.testFailure || gt.testFailure) {
+		if (obj.testFailure || supplierManagement.testFailure || gt.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-
 }

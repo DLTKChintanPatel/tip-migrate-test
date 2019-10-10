@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.AccessControl_BusinessUnit;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.SurveyResultsPage;
 
@@ -18,6 +19,7 @@ public class SM_REQN_1541 extends ApplicationKeywords{
 	QueryPage queryPage;
 	SurveyResultsPage surveyPage;
 	AccessControl_BusinessUnit businessUnit;
+	Nonconformance nonconformance;
 	
 	public SM_REQN_1541(BaseClass obj) {
 		// TODO Auto-generated constructor stub
@@ -33,14 +35,15 @@ public class SM_REQN_1541 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		surveyPage= new SurveyResultsPage(obj);
 		businessUnit = new AccessControl_BusinessUnit(obj);
-		
+		nonconformance = new Nonconformance(obj);
+
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
-		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnModalTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnModalTab("Business Unit");
 		businessUnit.selectNavigationTab("Integration");
@@ -48,52 +51,23 @@ public class SM_REQN_1541 extends ApplicationKeywords{
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");
 		
-		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
+//		queryPage.clickOnDropdownBox("-3");
+//		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
+//		waitLoadingSpinExist();
+//		queryPage.clickOnDropdownBox("-2");
+//		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnButton("Find");
+		nonconformance.clickOnGridFirstRow("smListGridContainer");
 		queryPage.verifyValuesInTableExist();
 		
 		queryPage.clickGlyphiconToOpenSiteNavigationTool();
 		queryPage.validateSiteNavigationRefresh(5);
 		
 		
-		if(accessControl.testFailure || queryPage.testFailure || businessUnit.testFailure) {
+		if(queryPage.testFailure || businessUnit.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

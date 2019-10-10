@@ -34,10 +34,10 @@ public class TC008_05_CH extends ApplicationKeywords{
 		String id = retrieve("id");
 		String action = retrieve("action");
 		String action1= retrieve("action1");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, logInId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails(loginIdFieldName, logInId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 
@@ -103,7 +103,7 @@ public class TC008_05_CH extends ApplicationKeywords{
 
 		//WR-V-35484-0014.16
 		testStepInfo("WR-V-35484-0014.16");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Complaint Handling Setup","Allow Selection of Cc... Email Login ID When Reassigning a Document");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Complaint Handling Setup","Allow Selection of CC... Email Login ID When Reassigning a Document");
 
 		//WR-V-35484-0014.17
 		testStepInfo("WR-V-35484-0014.17");
@@ -149,62 +149,25 @@ public class TC008_05_CH extends ApplicationKeywords{
 
 
 		//WR-V-35484-0014.26
-		testStepInfo("WR-V-35484-0014.26");
-		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
-		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
+//		testStepInfo("WR-V-35484-0014.26");
+//		clickOnButton("Module Setup");
+//		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
+//		clickOnButton("Module Setup");
+//		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
+//
+//
+//
+//
+//		//WR-V-35484-0014.27
+//		testStepInfo("WR-V-35484-0014.27");
+//		clickOnButton("Module Setup");
+//		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1, id);
+//		clickOnButton("Module Setup");
+//		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
 
 
-
-
-		//WR-V-35484-0014.27
-		testStepInfo("WR-V-35484-0014.27");
-		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1, id);
-		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
-
-
-		if(accessControl.testFailure) {
+		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-
-
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

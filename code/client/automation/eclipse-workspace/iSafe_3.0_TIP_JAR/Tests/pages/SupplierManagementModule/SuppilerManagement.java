@@ -15,7 +15,7 @@ public class SuppilerManagement extends ApplicationKeywords {
 
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
-	public static final String  Addbutton="Add button in commodity status#xpath=//span[@class='glyphicon glyphicon-plus']";
+	public static final String  Addbutton="Add button in commodity status#xpath=//div[contains(@id,'ParentId')]//span[@class='glyphicon glyphicon-plus']";
 	public static final String commoditytable="Id of the commodity table #xpath=//div[@id='SMListParentId']";
 	public static final String countrows="Getting the count of rows #xpath=//div[@id='SMListParentId']//tr[contains(@class,'dx-data-row')]";
 	public static final String savebutton="Saving the added commodity #xpath=//*[@name='button' and text()='Save']";

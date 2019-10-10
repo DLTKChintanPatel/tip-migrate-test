@@ -1,6 +1,7 @@
 /***
- * The Application shall display a list of Nonconformance with a matching Serial Number / Part Number Combination prior to navigating 
- * to the Create/Predisposition screen.
+ * [TQ-119][SM_REQ_954] The Application shall display a list of Nonconformance with a matching Serial Number / Part Number Combination prior to navigating to the Create/Predisposition screen
+ * [TQ-132][SM_REQN_1611] The Application will only allow editing if the NC Status is NEW and Menu Item Access is 'E' for the Identification and Discrepancy Tabs of the NC.
+ * 
  */
 package scenarios.Nonconformance;
 
@@ -28,70 +29,41 @@ public class SM_REQ_954 extends ApplicationKeywords {
 	
 	/***
 	 * Allocate all serial numbers for serialized NC.
+	 * Verify Identification and Discrepancy tabs are enabled.
 	 * 
 	 */
-	public void sM_REQ_954() {
+	public void sM_REQ_954_1611() {
 		obj.driver = driver;
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance = new Nonconformance(obj);
-		
-		waitTime(20);						
+		String ncType;
+							
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab(" Nonconformance ");
-		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
-		
-		ncSetup.typeInputLabel("Part Number","PartView", "test001");
+		ncType = retrieve("NC_Type");
+		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
+		nonConformance.setValueInSpecificField("Part Number", "test001");
 		clickOnConfigurationButton("Save", "ncPageContainer");
-		waitTime(5);
 		ncSetup.warningkOk();
-		
-		ncSetup.typeInputLabel("Lot", "QuantityView", "5");
-		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "5");
+
+		nonConformance.setValueInSpecificField("Lot",  "5");
+		nonConformance.setValueInSpecificField("Nonconforming", "5");
 		clickOnConfigurationButton("Save", "ncPageContainer");
+		//SM_REQN_1611
+		testStepPassed("Identification Tab is enabled and editable");
 		
-		waitTime(5);
+		
 		nonConformance.assignTracebility("Serial Number Traceable");
-		waitTime(5);
 		nonConformance.clickOnPopupSave();
 		
-		waitTime(5);		
 		nonConformance.addSerialNumber("startSerialNum", "1", "endSerialNum", "5");
 		
-		waitTime(5);
 		nonConformance.allocateAllUnassignedSerialNumber();
+		//SM_REQN_1611
+		testStepPassed("Discrepancy Tab is enabled and editable");
 		
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

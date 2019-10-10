@@ -3,88 +3,46 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
-//import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_560 extends ApplicationKeywords {
 
-
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Setup setup;
-//	SupplierMaster supplierMaster;
 	SupplierManagement SupplierManagement;
 
 
 	public SM_REQ_560(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
-
 	}
-
 
 	public void sM_REQ_560() 
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
-//		supplierMaster =new SupplierMaster(obj);
 		SupplierManagement = new SupplierManagement(obj);
 
-
-
-		String username = getConfigProperty("UserName"); 
-		String password = getConfigProperty("Password");
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-//		String dropdown1WireFrame = retrieve("dropdown1WireFrame");
-//		String dropdown2WireFrame = retrieve("dropdown2WireFrame");
-		//String suppilerName = retrieve("SuppilerName");
-
-
-		login(username,password);
-		
-		clickOnSideTab("Access Control");
-		
-		clickOnAccessControlTab("LogIn Id");
-		
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		
+		clickOnSideTab("Access Control");		
+		clickOnAccessControlTab("Login Id");		
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		
 		clickOnSideTab("Supplier Management");
-		
-		waitTime(2);
-		
-		clickOnAccessControlTab("Supplier Master");
-		
-		waitLoadingSpinExist();
-		
-//		waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 50);
-		
-		//waitTime(20);
-		
+		clickOnAccessControlTab("Supplier Master");		
+		waitForLoadingSpinner();	
+		clickOnButton("Find");
 		verifytheSpecifiedTabisAvailable("Status Update");
-		
-		waitLoadingSpinExist();
-		
-		SupplierManagement.supplierManagementPageNavigation("right");
-		
-		navigatetoSpecificTabinSupplyManagement("Status Update");
-		
-		verifytheSpecifiedTabisSelectedandinActiveState("Status Update");
-		
-		SupplierManagement.clickAddStatusFormButton();
-		
-		SupplierManagement.clickOnDropdownBoxinGrid(2);
-		
+		SupplierManagement.supplierManagementPageNavigation("right");		
+		navigatetoSpecificTabinSupplyManagement("Status Update");		
+		verifytheSpecifiedTabisSelectedandinActiveState("Status Update");		
+		SupplierManagement.clickAddStatusFormButton();		
+		SupplierManagement.clickOnDropdownBoxinGrid(2);		
 		SupplierManagement.verifySupplierStatusDropdownValuesarelistedByDefault();
-		
-		logout();
-		
+				
 		if ( accessControl.testFailure || SupplierManagement.testFailure ) {
 			this.testFailure = true;
 		}

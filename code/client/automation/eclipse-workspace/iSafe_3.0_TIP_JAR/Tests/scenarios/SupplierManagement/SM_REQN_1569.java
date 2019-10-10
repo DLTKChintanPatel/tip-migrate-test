@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1569 extends ApplicationKeywords {
 
@@ -13,14 +14,11 @@ public class SM_REQN_1569 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	SupplierManagement supplierManagement;
 
-
-
 	public SM_REQN_1569(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 
 	}
-
 
 	public void sM_REQN_1569() {
 		obj.driver = driver;
@@ -31,76 +29,38 @@ public class SM_REQN_1569 extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
+//		waitTime(2);
 		clickOnButton("Find");
+		clickOnButton("Find");
+		filterGridColumn("Supplier", SupplierMaster.supplier);
+		clickOnGridRow("smListGridContainer", "1");
 		/*waitLoadingSpinExist();*/
-		waitTime(20);
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		//supplierManagement.deleteDetailsinGrid();
-		supplierManagement.insertOrDeleteButton("plus");
-		selectpartPopUpValue("Query");
-
-		supplierManagement.multiselectPartyStatus(3);
+		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
+		clickOnButton("Query");
+		clickOnGridRow("partNumberListGridContainer","2");
 		accessControl.clickOnOkButtonForFindProject("findPartNumberQueryResult", "Ok");
-		supplierManagement.multiselectPartyStatus();
-		supplierManagement.selectbytext("Mass Update");
-		supplierManagement.massupdateDropDown();
-		supplierManagement.statusconfirmation("Ok");
-		supplierManagement.headerValueChecksPartStatusSection("Supplier Status","Test");
-		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		supplierManagement.headerValueChecksdrpValueChanged("Supplier Status", "MBUTESTPART", "APPROVED");
+//		supplierManagement.multiselectPartyStatus();
+//		supplierManagement.selectbytext("Mass Update");
+//		supplierManagement.massupdateDropDown();
+//		supplierManagement.statusconfirmation("Ok");
+//		supplierManagement.headerValueChecksPartStatusSection("Supplier Status","UNAPPROVED");
+//		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+//		supplierManagement.headerValueChecksdrpValueChanged("Supplier Status", "MBUTESTPART", "APPROVED");
+		selectDropdownValueIntoGridColumnFirstRow("smPartStatusGridContainer","Supplier Status","APPROVED");
+		assertEquals(getGridColumnValue("smPartStatusGridContainer","Supplier Status"),"APPROVED","Column value should be APPROVED");
+        clickOnConfigurationButton("Cancel", "pageContent");
 
-
-
-
-
-
-
-
-
-
-
-		if (accessControl.testFailure ||obj.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

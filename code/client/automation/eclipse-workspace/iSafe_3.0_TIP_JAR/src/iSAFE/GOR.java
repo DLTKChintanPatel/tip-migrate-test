@@ -16,12 +16,12 @@ public class GOR
 	public static final String img_DisplaylistView = "Displayed list view icon#xpath=//img[contains(@description,'List Display')]";
 	public static final String img_DisplayThumbnailView = "Displayed list view icon#xpath=//img[contains(@description,'Thumbnail Display')]";
 	public static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td";
-	public static final String loadingSpin="//div[text()='Loading...']";
+	public static final String loadingSpin="Loading spinner locator#xpath=//div[text()='Loading...']";
 	public static final String saveButton = "Save#xpath=//div[@class='div-display-inline']/button[text()='Save']";
 	public static final String txt_username = "This is the username for LoginPage#id=loginid";
 	public static final String txt_password = "This is the password for LoginPage#id=pwd";
 	public static final String btn_login = "This is the login button for sign page#id=login";
-
+	public static final String side_menu_bar_locator = "Side menu bar locator#xpath=//ul[@id='sideBarMenu']/descendant::span[text()='Master Data']";
 	public static final String login_logo="This is the home Page#xpath=//img[@alt='logo']";
 	
 

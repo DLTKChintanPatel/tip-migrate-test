@@ -4,13 +4,11 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC009_12_DM_Type_RelationTab(BaseClass obj) 
@@ -24,32 +22,21 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 	public void dmTypeRelationTab()
 	{
 		obj.driver = driver;
-
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
-		String securityGroup = retrieve("SecurityGroup");
-		String securityGroupDescription = retrieve("Description");
 		String dmType = retrieve("DM_Type");
 		String dmType2 = retrieve("DM_Type2");
 		String dmDescription = retrieve("DM_Description");
 		String inactiveDMType = retrieve("InactiveDMType");
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Security Group");
 		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
-/*		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.enterDatainInputBox("Description",securityGroupDescription);*/
-		
-		clickOnButton("Ok");
-		waitTime(2);
+		clickOnGridRow(accessControl.divIDacSecurityGroupGridContainer, "", true);
 		clickOnTab("DM Type Relation");
 
-		//To delete all existing Rows	
+		//To delete all existing Rows
 		//administration.deleteExistingGridRow("Login ID","tab_secGrpToDmType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-200.01
@@ -84,7 +71,9 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("DM Type");
 		administration.clickonDropdownOption("DM Type", dmType);
 		clickOnConfigurationButton("Save","tab_secGrpToDmType");
-		verifyRecordIsInserted("DM Type", dmType, "tab_secGrpToDmType");
+		//verifyRecordIsInserted("DM Type", dmType, "tab_secGrpToDmType");
+		clickOnTab("DM Type Relation", false);
+		assertEquals(dmType, getGridColumnValue("gridListContainer", "DM Type"),"'"+dmType+"' is not selected in the grid");
 
 		//WR-V-35484-200.12
 		testStepInfo("WR-V-35484-200.12");
@@ -128,17 +117,17 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-200.18");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To View");
 		//clickOnConfigurationButton("Cancel","tab_secGrpToDmType");
-		
+
 		//WR-V-35484-200.23
 		testStepInfo("WR-V-35484-200.23");
-		administration.clickOnExistingColumn("gridListContainer","DM Type",dmType);
+		clickOnGridRow("gridListContainer", dmType, false);
 		administration.clickonDropdownIcon("DM Type");
 		administration.clickonDropdownOption("DM Type", dmType2);
 		clickOnConfigurationButton("Save","tab_secGrpToDmType");
 
 		//WR-V-35484-200.19
 		testStepInfo("WR-V-35484-200.19");
-		administration.clickOnExistingColumn("gridListContainer","DM Type",dmType2);
+		clickOnGridRow("gridListContainer", "", true);
 		clickOnConfigurationButton("Delete","tab_secGrpToDmType");
 		administration.clickonDeletePopupButton("Delete Record?","Yes");
 
@@ -153,17 +142,17 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		administration.SecurityGroupdropdownvalueAbbrevation("D = Deny Access to These Document Types","tab_secGrpToDmType");
 
 		//WR-V-35484-200.22
-		//In this requirement the option will be change on UI. 
+		//In this requirement the option will be change on UI.
 		//But according to functional the value will not selected.
-		//For your reference Inspect the element and change the value and check the "selected" attribute will not change. 
+		//For your reference Inspect the element and change the value and check the "selected" attribute will not change.
 		///It can change once we can make  select -> Save -> then swap the tabs then only the changes takes place.
 		//Please make as check it.
 		testStepInfo("WR-V-35484-200.22");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-		administration.selectTypeAccessDropdownValue("A");
-		administration.validateDropdownDefaultValue("A");
-		administration.selectTypeAccessDropdownValue("D");
-		administration.validateDropdownDefaultValue("D");
+		selectDropDownValue("Type Access", "A", false);
+		assertEquals(getSelectedTextFromDropDown("Type Access"), "A","Type Access value is not selected as 'A'");
+		selectDropDownValue("Type Access", "D", false);
+		assertEquals(getSelectedTextFromDropDown("Type Access"), "D","Type Access value is not selected as 'D'");
 
 		//WR-V-35484-200.24
 		testStepInfo("WR-V-35484-200.24");
@@ -173,43 +162,8 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		administration.validateDropdownOptionNotPresent("DM Type", inactiveDMType);
 		clickOnConfigurationButton("Cancel","tab_secGrpToDmType");
 
-
-
-
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

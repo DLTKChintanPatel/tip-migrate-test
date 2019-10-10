@@ -1,30 +1,28 @@
 package scenarios.MasterData.Warehouse;
 
-import java.util.Random;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.MasterData;
+import pages.ReceivingInspectionModule.ReceivingInspection;
 import pages.Setup;
 
 public class TC014_01_QueryTab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	MasterData masterData;
 	Setup setup;
+	ReceivingInspection receivingInspection;
+
 	public TC014_01_QueryTab(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
-
 
 	public void queryTab()
 	{
@@ -34,6 +32,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration = new Administration(obj);
 		masterData = new MasterData(obj);
 		setup = new Setup(obj);
+        receivingInspection = new ReceivingInspection(obj);
 
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
@@ -48,6 +47,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		String massUpdate = "Mass Update Button#xpath=//button[normalize-space(text())='Mass Update']";
 		/*	String partNumber2 = retrieve("PartNumber2");*/
 		String partNumberGridId = "wareHousePartNumberRelationGridContainer";
+        int iteration = 1;
 
 
 		/*//WR-35484-MK0020.01 //Comment : In application In Menu Item Access No ant warehouse is present on 6/6/2019
@@ -112,9 +112,9 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration.verifyACTabMayPresent("Location Code");
 		clickOnAccessControlTab("Location Code");
 		administration.enterDatainInputBox("Location Code", locationCode);
-		masterData.clickOnButton("Ok");
-		boolean verifyLocationCodeisEmpty = masterData.veriftTableisNotEmpty("Location Code", locationCode);
-		masterData.createNewLocationCode(verifyLocationCodeisEmpty,"Location Code", locationCode,"Description",description);
+		clickOnConfigurationButton("Ok","print-view-container");
+		boolean verifyLocationCodeisEmpty = verifyGridIsEmpty("gridListContainer");
+		masterData.createNewLocationCode(verifyLocationCodeisEmpty,"Location Code", locationCode,"Description", description);
 		clickOnConfigurationButton("Save", "pageContent");
 
 
@@ -154,50 +154,59 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//WR-35484-MK0020.39
 		testStepInfo("WR-35484-MK0020.39");
 		administration.verifycheckboxStateasFalse("Automatically complete all receivers associated with this warehouse");
+        clickOnConfigurationButton("Cancel", "pageContent");
 		//administration.verifyDivCheckboxState("Automatically Complete all Receivers associated with this Warehouse", "false");
 
 		//WR-35484-MK0020.42
 		testStepInfo("WR-35484-MK0020.42");
-		String newWarehouse = "WAR_"+new Random().nextInt(9999);
-		administration.enterDatainInputBox("Warehouse", newWarehouse);
-		administration.enterDatainInputBox("Country", country);
-		clickOnConfigurationButton("Save", "pageContent");
-		administration.verifyDataisAlreadyCreated("Warehouse","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newWarehouse);
-		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Query");
+        setValueInSpecificField("print-view-container", "Warehouse", warehouse, false);
+        clickOnConfigurationButton("Ok","print-view-container");
+        if(verifyGridIsEmpty("masterDataWarehouseListGridData")) {
+            clickOnTab("Query");
+            setValueInSpecificField("print-view-container", "Warehouse", warehouse, false);
+            receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", false);
+            clickOnConfigurationButton("Ok","print-view-container");
+            if(verifyGridIsEmpty("masterDataWarehouseListGridData")){
+                iteration = 2;
+            }else{
+                administration.clickOnButtonTitle("Reactivate");
+            }
+        }
+        for(int i=1; i<=iteration; i++) {
+            clickOnConfigurationButton("New", "pageContent");
+            administration.enterDatainInputBox("Warehouse", warehouse);
+            administration.enterDatainInputBox("Country", country);
+            clickOnConfigurationButton("Save", "pageContent");
+        }
+		administration.verifyDataisAlreadyCreated("Warehouse","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok", warehouse);
+		clickOnConfigurationButton("Cancel", "pageContent");
 
 		//WR-35484-MK0020.05
 		testStepInfo("WR-35484-MK0020.05");
 		administration.clickOnTabs("Query"); 
-		administration.enterDatainInputBox("Warehouse", "");
+		administration.enterDatainInputBox("Warehouse", warehouse);
+		receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", true);
 		masterData.clickOnButton("Ok");
-		administration.clickOnExistingRow("Warehouse", newWarehouse, "masterDataWarehouseListGridData");
 		clickOnConfigurationButton("Delete", "pageContent");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-
 
 		//WR-35484-MK0020.09
 		testStepInfo("WR-35484-MK0020.09");
 		administration.clickOnTabs("Query"); 
-		administration.enterDatainInputBox("Warehouse", newWarehouse);
-		masterData.clickOnActiveCheckboxtoMakeInactive("Active");
+		administration.enterDatainInputBox("Warehouse", warehouse);
+        receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", false);
 		administration.verifycheckboxStateasFalse("Active");
 		masterData.clickOnButton("Ok");
-		administration.verifyTableContains("Warehouse",newWarehouse,"masterDataWarehouseListGridData");
-		//	masterData.verifyWarehouseQueryResults("sert",inactiveWarehouse);
-
-
 
 		//WR-35484-MK0020.06
 		testStepInfo("WR-35484-MK0020.06");
-		administration.clickOnExistingRow("Warehouse", newWarehouse, "masterDataWarehouseListGridData");
-		clickOnButton("Reactivate"); //TODO: Not sure what the name of this button actually is; don't see it on this screen!
-		//Go back to query tab and reset check box to active for future test steps:
+		clickOnButton("Reactivate");
 		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox("Warehouse", newWarehouse);
-		masterData.clickOnInActiveCheckboxtoMakeActive("Active");
+		administration.enterDatainInputBox("Warehouse", warehouse);
+		receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", true);
 		administration.verifycheckboxStateasTrue("Active");
 		masterData.clickOnButton("Ok");
-		administration.verifyTableContains("Warehouse", newWarehouse, "masterDataWarehouseListGridData");
 
 		//WR-35484-MK0020.10
 		//testStepInfo("WR-35484-MK0020.10");
@@ -228,15 +237,12 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		masterData.verifyWarehouseListColumnHeader("Reject/RTV Reason Code");
 		masterData.verifyWarehouseListColumnHeader("DIT Reason Code");
 
-
-
 		//WR-35484-MK0020.41
 		testStepInfo("WR-35484-MK0020.41");
 
-		administration.clickOnExistingRow("Warehouse", newWarehouse, "masterDataWarehouseListGridData");
+		administration.clickOnExistingRow("Warehouse", warehouse, "masterDataWarehouseListGridData");
 		clickOnConfigurationButton("Delete", "pageContent");
 		masterData.clickonPopupButton("Delete Record?", "No");
-
 
 		//WR-35484-MK0020.32
 		testStepInfo("WR-35484-MK0020.32");
@@ -266,16 +272,16 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration.validateInputFieldContains("Accept Location Code", locationCode);
 
 		//WR-35484-MK0020.37
-		testStepInfo("WR-35484-MK0020.37");
-		scrollToTop();
-		masterData.clickOnWarehouseElipseIcon("Default location code");
-		administration.verifyFindFormPresent("locationQuery");
-		clickOnConfigurationButton("Query", "locationQuery");
-		administration.verifyFindFormData("locationQuery", "Location Code", locationCode);
-		administration.clickOnExistingRow("Location Code", locationCode, "findLocationQueryResult");
-		clickOnConfigurationButton("Ok", "findLocationQueryResult");
-		administration.validateInputFieldContains("Default location code", locationCode);
-
+        //TODO: These requirements should be tested in a master BU and NOT a child BU
+//		testStepInfo("WR-35484-MK0020.37");
+//		scrollToTop();
+//		masterData.clickOnWarehouseElipseIcon("Default location code");
+//		administration.verifyFindFormPresent("locationQuery");
+//		clickOnConfigurationButton("Query", "locationQuery");
+//		administration.verifyFindFormData("locationQuery", "Location Code", locationCode);
+//		administration.clickOnExistingRow("Location Code", locationCode, "findLocationQueryResult");
+//		clickOnConfigurationButton("Ok", "findLocationQueryResult");
+//		administration.validateInputFieldContains("Default location code", locationCode);
 
 		//WR-35484-MK0020.12
 		//TODO: These requirements should be tested in a master BU and NOT a child BU
@@ -364,9 +370,6 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		clickOnAccessControlTab("Warehouse");
 		masterData.verifyCheckboxDefaultingtoFalse("Include Child BU");
 
-
-
-
 		//TODO: WR-35484-MK0020.21 - Blocked: Need to know how to add a part number relation to a warehouse; couldn't find it in legacy app
 		testStepInfo("WR-35484-MK0020.21");
 		selectFromSettingsDropDown("Change Business Unit");
@@ -413,11 +416,8 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration.clickOnpopupOkButton("Ok", "partNumberRelationMassUpdateModal");
 		administration.verifyCheckboxFieldValue("wareHousePartNumberRelationGridContainer","Part Number", partNumber1, "Trace By Heat Code");
 
-
 		//TODO: WR-35484-MK0020.22 - Blocked: Need to know how to add a part number relation to a warehouse; couldn't find it in legacy app
 		//TODO: WR-35484-MK0020.23 - Blocked: Need to know how to add a part number relation to a warehouse; couldn't find it in legacy app
-
-
 
 		//WR-35484-MK0020.15 - Out of Scope: References interfaces, which are OOS
 	//WR-35484-MK0020.26 - Out of Scope per developer comments
@@ -430,42 +430,8 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//TODO: WR-35484-MK0020.35 - Blocked: Required screen/field does not exist in web; possibly OOS?
 		//WR-35484-MK0020.40 - Out of Scope: This requirement is for printing reports which is not ready yet.
 		 */
-		if(accessControl.testFailure || administration.testFailure || setup.testFailure || masterData.testFailure) {
+		if(accessControl.testFailure || administration.testFailure || setup.testFailure || masterData.testFailure || receivingInspection.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }
