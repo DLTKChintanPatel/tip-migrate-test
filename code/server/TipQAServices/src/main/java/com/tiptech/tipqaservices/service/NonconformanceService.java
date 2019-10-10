@@ -5483,7 +5483,7 @@ public class NonconformanceService {
             ncRecord.setRevision(ncRecord.getRevision() + 1);
             ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().add(qtyToAdd));
             ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().subtract(qtyToDeduct));
-            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().add(qtyToAdd));
+            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp() != null ? ncRecord.getNcQtyInsp().add(qtyToAdd) : qtyToAdd);
             ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().subtract(qtyToDeduct));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().add(qtyToAdd));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().subtract(qtyToDeduct));

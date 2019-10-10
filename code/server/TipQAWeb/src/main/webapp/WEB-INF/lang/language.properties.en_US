@@ -1296,7 +1296,7 @@ PERSONNEL_MASTER_AND_CLASS_SCHEDULING_VIEW_EDIT_ALLOWANCES=Personnel Master and 
 REASON_CODE=Reason Code
 COUNTRY_NAME=Country Name
 EDITING_OF_SKILL_LEVEL_CONTROLLED_TASKS__SKILL_LEVEL_IS=Editing of Skill Level Controlled Tasks - Skill Level is\:
-SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL=Show all Serialized SN Tes / Inspection failures as Exceptions in Device Approval
+SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL=Show all Serialized SN Test / Inspection failures as Exceptions in Device Approval
 THE_TARGET_RELATION_DOES_NOT_EXIST=The target relation does not exist
 DUPLICATE_LINKED_DOCUMENT_EXISTS=Duplicate Associated Document exists
 REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS=Require Entering Serial Numbers When Recording Measurements on Serialized Inspections
@@ -9283,7 +9283,14 @@ ACTIVATE_SUPPLIER_MANAGEMENT_WARNING=You have selected to Activate Supplier Mana
 OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU = An Operation Code with Operation Method set to Normal Manufacturing must have a Operation Type Manufacturing SelectedADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?
 SUPERVISOR_INFORMATION = SUPERVISOR INFORMATION
 NEXT_ESCALATION_DATE = Next Escalation Date
+EXTENDED_BY = Extended By
+NEXT_ESC_DATE = Next Escalation Date
 LAST_ESCALATION_LOGIN_ID = Last Escalation Login ID
+LAST_ESC_LOGINID = Last Escalation Login ID
 IS_DISPOSITION_TASK_INSTRUCTION_TEXT_REVISED = Is Disposition Task Instruction Text Revised?
+IS_TASK_PLAN_TEXT_REVISED = Is Disposition Task Instructions Text Revised?
 IS_RESULT_TEXT_REVISED = Is Result Text Revised?
 RI_MOD_LINK_CAN_NOT_BE_COMPLETED=The Mod Linked Receiving Inspection cannot be completed from this Nonconformance. Please complete the Inspection using the RI Inspection Process.
+PREVENT_PRIOR_TASK_EDIT_SEQ = Prevent Task Editing if Prior Tasks are incomplete at NC Status
+
+CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED=CA generated from an SPC session where one or more "Control" Rules were violated

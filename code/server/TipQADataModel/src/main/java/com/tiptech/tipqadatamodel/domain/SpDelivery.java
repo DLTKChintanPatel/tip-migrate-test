@@ -1,4 +1,4 @@
-// LINT_TAG 46C176E19973B9A763E6AD181C5909A92BDE1AEB52AEE4D15872ED8C160EF7CD
+// LINT_TAG DFD6B3FED242E6B9F43C4BE2A026D044572EC3AB2A88F4C19BB41964E82F4556
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,10 @@ public class SpDelivery implements Cloneable {
 
     public void calculateOnTime() {
         this.resultOnTime = SpDelivery.calculateOnTime(this.qtyTotal, this.qtyEarly, this.qtyLate);
+    }
+
+    public void calculateOnTime(BigDecimal qtyOrdered) {
+        this.resultOnTime = SpDelivery.calculateOnTime(qtyOrdered, this.qtyEarly, this.qtyLate);
     }
 
     public SpDelivery clone() throws CloneNotSupportedException {
