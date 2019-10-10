@@ -1,4 +1,4 @@
-// LINT_TAG AB88C0CA9875895C6F33B5540554F09F76FDA70AA3CE0F0D081FC13CBB3F7BCE
+// LINT_TAG 6D8EBCBA689E01C254D1E153243E89C4DD8D52C70508569A490A11AEC856B4C2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -165,6 +165,7 @@ import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
@@ -367,6 +368,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -625,11 +629,15 @@ public class CorrectiveActionService extends BaseDAO {
         if (!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        
+        //Project access
+        String cond = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-
+        
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecords = new ArrayList<>();
 

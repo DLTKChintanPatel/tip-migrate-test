@@ -1,4 +1,4 @@
-// LINT_TAG 936650B5F38800EF0AE2F2E01B0D17AE801903130FA9CE8D158FC308C487FE91
+// LINT_TAG 5D83A0E5A37E45A4923F13DB6719E0D18CBF289241AF4284471D4C504316B367
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -284,6 +285,9 @@ public class GageAndToolService {
     
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
 //    @Autowired
 //    private GtLocationDAO gtLocationDAO;
@@ -767,6 +771,11 @@ public class GageAndToolService {
             }
             if("E".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
+                
+                //Project access
+                String cond = projectAccess.createProjectSQL("GT_TOOL_USE.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+                qOpt.getCriteria().add(cond);
+                
                 List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString());
                 interim.addAll(tlist);
             }
