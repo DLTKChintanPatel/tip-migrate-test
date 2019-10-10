@@ -9294,3 +9294,4 @@ RI_MOD_LINK_CAN_NOT_BE_COMPLETED=The Mod Linked Receiving Inspection cannot be c
 PREVENT_PRIOR_TASK_EDIT_SEQ = Prevent Task Editing if Prior Tasks are incomplete at NC Status
 
 CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED=CA generated from an SPC session where one or more "Control" Rules were violated
+OP_CODE_NOT_ADDED_TO_ROUTING = One or more Operation Codes (DATA) for this Plan have not been added to the Routing. The Plan cannot be moved to an Approval Status of 'WAITING'.
