@@ -1,4 +1,4 @@
-// LINT_TAG 794843F0F11856FA3E5FE7D9A88DA5EDF440ECB7049532BEC23E7411160797D9
+// LINT_TAG BE42B22A1BFB89C32319156651778631170E22E611A10487E5C1B02C8B0157C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1812,5 +1812,16 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return specificInstructions;
+    }
+    
+    public List<SnSpecInstructionsExt> getSpecificInstructionExtByPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria( SnSpecInstructionsExt.class );
+        cr.add( Restrictions.eq( "planRevision", planRevision ) );
+        cr.add( Restrictions.eq( "planNumber", planNumber) );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        List<SnSpecInstructionsExt> response = cr.list();
+        return response;
     }
 }
