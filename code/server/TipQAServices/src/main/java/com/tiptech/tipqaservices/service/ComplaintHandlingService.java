@@ -3567,10 +3567,13 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(chTypeCaTypeRel.getBusinessUnit());
 
         if(caTypeDAO.getCaType(businessUnitList, chTypeCaTypeRel.getCaType()) != null) {
-        chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
-        complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
-        ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
-                chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+            chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
+            complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
+            ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
+                    chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+            CaType caType = caTypeDAO.getCaType(businessUnitList, updatedChTypeCaTypeRel.getCaType());
+            ChTypeCaTypeDTO resp = new ChTypeCaTypeDTO(updatedChTypeCaTypeRel, caType.getTypeDesc());
+            response.setChTypeCaTypeRelWithDesc(resp);
             response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);    
         } else {
             response.setMessage("PLEASE_ENTER_A_VALID_CA_TYPE_BEFORE_CONTINUING");

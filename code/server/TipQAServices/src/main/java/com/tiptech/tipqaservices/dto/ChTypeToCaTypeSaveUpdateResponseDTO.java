@@ -3,9 +3,11 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
 
 public class ChTypeToCaTypeSaveUpdateResponseDTO extends BaseDTO {
     private ChTypeCaTypeRel chTypeCaTypeRel;
+    private ChTypeCaTypeDTO chTypeCaTypeRelWithDesc;
 
     public ChTypeCaTypeRel getChTypeCaTypeRel() {
         return chTypeCaTypeRel;
@@ -14,4 +16,14 @@ public class ChTypeToCaTypeSaveUpdateResponseDTO extends BaseDTO {
     public void setChTypeCaTypeRel(ChTypeCaTypeRel chTypeCaTypeRel) {
         this.chTypeCaTypeRel = chTypeCaTypeRel;
     }
+
+    public ChTypeCaTypeDTO getChTypeCaTypeRelWithDesc() {
+        return chTypeCaTypeRelWithDesc;
+    }
+
+    public void setChTypeCaTypeRelWithDesc(ChTypeCaTypeDTO chTypeCaTypeRelWithDesc) {
+        this.chTypeCaTypeRelWithDesc = chTypeCaTypeRelWithDesc;
+    }
+    
+    
 }
