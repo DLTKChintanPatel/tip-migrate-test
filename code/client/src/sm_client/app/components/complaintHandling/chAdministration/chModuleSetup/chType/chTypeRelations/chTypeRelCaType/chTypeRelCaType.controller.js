@@ -219,7 +219,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
                         if (index != -1) {
-                            this.selectedRelation = data.chTypeCaTypeRel;
+                            this.selectedRelation = data.chTypeCaTypeRelWithDesc;
                             this.gridData[index] = this.selectedRelation;
                         }
                         this.isCreatingNewRelation = false;
