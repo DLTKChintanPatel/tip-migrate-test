@@ -1,4 +1,4 @@
-// LINT_TAG A7BAD374547FB887F6B8F8BB4007D787883FF19CFC07D92A81F768A8F2B956EC
+// LINT_TAG 10ED04B6FB7A4B559CA8714632683940EDC0E1B9B7F4C22065404B0474E15AEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,6 @@ import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -166,7 +165,7 @@ public class CorrectiveActionController {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
-
+    
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody

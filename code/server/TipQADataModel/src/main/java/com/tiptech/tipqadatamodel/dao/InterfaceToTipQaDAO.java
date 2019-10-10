@@ -1,4 +1,4 @@
-// LINT_TAG 92E8B31B195F9810374DC503289BEC5F65EE6000FC681B5C87003534B97F86D6
+// LINT_TAG D034AC0E08EF36775BBA86EC2810D876B5E931A25E2B37163346F18DB7A1EF28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1883,6 +1883,7 @@ public class InterfaceToTipQaDAO {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         } finally {
@@ -2476,8 +2477,9 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch(Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
+                    "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }
