@@ -2826,13 +2826,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.suppliermaster",
                                         "accessType": this.userData.menuAccessMap.SRfrmSupplier3 ? this.userData.menuAccessMap.SRfrmSupplier3.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible":  this.userCanViewPage('SRfrmSrSupplierRecovery3'),
                                         "name":       lang.SM_SUPPLIER_RECOVERY,
                                         "url":        "app.suppliermanagement.supplierrecovery",
                                         "parentName": "app.suppliermanagement.supplierrecovery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ? this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType : "N"
-                                    },
+                                    },*/
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
