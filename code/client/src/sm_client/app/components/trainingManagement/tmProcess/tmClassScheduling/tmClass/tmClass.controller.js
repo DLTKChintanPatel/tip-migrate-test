@@ -1,4 +1,4 @@
-// LINT_TAG C37104AF595AD1CDFC51A6C735D3FAC3238CD7916918D81C9D64F176195D7082
+// LINT_TAG DBB7E7141DB3B9C2975437FFBE594B9AE099F153EE87153E1F95889EA0BF6D7D
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -42,10 +42,7 @@ class TmClassController extends TmClassSchedulingController {
             self.loadAttachmentsAndMemoText();
         } );
         $scope.$on( 'SAVE_DATA', async function ( ) {
-            self.useTemplate = true;
-            if (await self.validCourseId()) {
-                await self.askToUseTemplate(self);
-            }
+            self.saveData(self.record);
         } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
@@ -224,9 +221,9 @@ class TmClassController extends TmClassSchedulingController {
     openLoginIdForm(contact) {
         this.findFormLoaded.tiploginidfindform = true;
         this.timeout(() => {
-        this.contactLoginFind = contact;
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this);
+            this.contactLoginFind = contact;
+            angular.element("#loginIdQuery").modal("show");
+            openLoginIdFindForm(this);
         }, 0);
     }
 
@@ -242,6 +239,14 @@ class TmClassController extends TmClassSchedulingController {
             if (this.contactLoginFind == "alternate") {
                 this.record.alternateLocationContact = selectedRow[0].loginId;
             }
+        }
+    }
+
+    async onCourseIdChange() {
+        self = this;
+        self.useTemplate = true;
+        if (await self.validCourseId()) {
+            await self.askToUseTemplate(self);
         }
     }
 
@@ -276,8 +281,8 @@ class TmClassController extends TmClassSchedulingController {
     openSkillLevelFindFormModal() {
         this.findFormLoaded.tipskilllevelfindform = true;
         this.timeout(() => {
-        angular.element("#skillLevelQuery").modal("show");
-        openSkillLevelFindForm(this, "TM", false);
+            angular.element("#skillLevelQuery").modal("show");
+            openSkillLevelFindForm(this, "TM", false);
         }, 0);
     }
 
@@ -291,8 +296,8 @@ class TmClassController extends TmClassSchedulingController {
     openCourseTemplateFindFormModal() {
         this.findFormLoaded.tipcoursetemplatefindform = true;
         this.timeout(() => {
-        angular.element("#courseTemplateQuery").modal("show");
-        openCourseTemplateFindForm(this, false);
+            angular.element("#courseTemplateQuery").modal("show");
+            openCourseTemplateFindForm(this, false);
         }, 0);
     }
 
@@ -300,6 +305,7 @@ class TmClassController extends TmClassSchedulingController {
         if (selectedRow) {
             this.record.courseId = selectedRow.courseId;
             this.valChanged();
+            this.onCourseIdChange();
         }
     }
 
@@ -379,15 +385,11 @@ class TmClassController extends TmClassSchedulingController {
                             self.record.isClassPurposeRevised = 'T';
                         }
                     }
-                    self.saveData(self.record);
                 } else if (res == self.enums.MESSAGE_DIALOG_BOX.NO) {
                     self.record.courseId = self.courseTemplateData.courseId;
                     self.record.trainingClassDesc = self.domain.currentSelectedRecord.trainingClassDesc;
-                    self.saveData(self.record);
                 }
             });
-        } else {
-            self.saveData(self.record);
         }
     }
 
@@ -433,8 +435,8 @@ class TmClassController extends TmClassSchedulingController {
     openPersonnelIdFindFormModal() {
         this.findFormLoaded.tippersonnelidfindform = true;
         this.timeout(() => {
-        angular.element("#personnelIdQuery").modal("show");
-        openPersonnelIdFindForm(this, false);
+            angular.element("#personnelIdQuery").modal("show");
+            openPersonnelIdFindForm(this, false);
         }, 0);
     }
 

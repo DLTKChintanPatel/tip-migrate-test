@@ -1,4 +1,4 @@
-// LINT_TAG 8079D55DE7CA575EDB09CC2C439D23D57BB8EE14FE18BBDB389B868F3B67C040
+// LINT_TAG 1BE31029C10E7AE861DF4F171011A54E73407569EFA46A7B59993335D3783017
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -482,9 +482,17 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
         gridConfig.onRowUpdating = (e) => {
             if (e.newData.taskCode && e.oldData.taskCode !== e.newData.taskCode) {
+                $log.info('onRowUpdating : TaskCode Updated ', e);
                 e.newData.taskCode = e.newData.taskCode.toUpperCase();
+                //self.loadTaskCodeDetails(e.newData);
             }
         };
+
+        /*gridConfig.onRowUpdated = (e) => {
+            if (e.newData.taskCode && e.oldData.taskCode !== e.newData.taskCode) {
+                self.loadTaskCodeDetails(e.newData);
+            }
+        };*/
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -494,6 +502,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
                     self.taskCodeDataEdited = true;
+                    self.loadTaskCodeDetails(e.row.data);
                 };
             }
             if (e.dataField == "taskSequence") {
@@ -505,6 +514,38 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         return gridConfig;
+    }
+
+    loadTaskCodeDetails(newRow) {
+        let params = {
+            "taskCode":     newRow.taskCode,
+            "businessUnit": this.userData.businessUnit,
+        };
+        let datagrid = getGridInstance(this.gridListContainer);
+        var index = datagrid.indexOf(newRow);
+        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
+        this.oldRecord = this.LocationGridkey;
+        this.dataService.findTaskCodeList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                if (data.data.taskCodeList && data.data.taskCodeList.length == 1) {
+                    let taskCodeRowData = data.data.taskCodeList[0];
+                    this.LocationGridkey.taskDesc = taskCodeRowData.taskDesc;
+                    this.LocationGridkey.taskSequence = 1;
+                    this.LocationGridkey.skillLevel = taskCodeRowData.skillLevel;
+                    this.LocationGridkey.preventPriorTaskEditSeq = taskCodeRowData.preventPriorTaskEditSeq;
+                    this.LocationGridkey.taskPlanType = taskCodeRowData.taskPlanType;
+                    this.LocationGridkey.whoModified = taskCodeRowData.whoModified;
+                    this.LocationGridkey.dateModified = this.getCurrentDate();
+                    this.LocationGridkey.businessUnit = taskCodeRowData.businessUnit;
+                    this.taskCodeDataEdited = true;
+                    this.templateNameNewRecord = true;
+                }
+            }
+        });
     }
 
     //Find Form Start

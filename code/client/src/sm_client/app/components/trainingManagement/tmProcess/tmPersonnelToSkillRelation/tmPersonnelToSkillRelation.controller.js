@@ -1,4 +1,4 @@
-// LINT_TAG C64F86BDED53E2E818D5C7DF1BB419E29F89B2BCF0B8B4FD813762275FC1BA7B
+// LINT_TAG AE7E1D5698394CD71BBE8194CFB73421295DA933C8112D2950C407185B6EA3AF
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -74,7 +74,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.scope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     // Navigation

@@ -1,4 +1,4 @@
-// LINT_TAG C4E6F1505CB4A253650856404B25E1DCB28482B601F54DD812B5E87CFBD6BB25
+// LINT_TAG 4E4B7DD2CAB454FE7D86CD378A7045DA98561E30584CADE03D42C6C06375CD76
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -261,8 +261,8 @@ class SpcPastResultsController extends ComponentController {
                     "indexDate":    caRecord.caExtension ? caRecord.caExtension : this.dateToFrmtDate(caRecord.caDateCreat),
                     "offset":       caType.defaultContainDays
                 };
-                return this.caDiscrepancyService.getNextDateInRange(params).then(data => {
-                    return data.nextDateInRange ? this.frmtDateToDate(data.nextDateInRange) : null;
+                return this.dataService.getNextDateInRange(params).then(data => {
+                    return data.data.nextDateInRange ? this.frmtDateToDate(data.data.nextDateInRange) : null;
                 });
             } else {
                 return Promise.resolve(new Date());

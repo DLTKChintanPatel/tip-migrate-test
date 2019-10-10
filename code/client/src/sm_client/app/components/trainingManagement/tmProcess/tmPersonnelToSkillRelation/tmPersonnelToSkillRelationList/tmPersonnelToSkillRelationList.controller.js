@@ -1,4 +1,4 @@
-// LINT_TAG 198495B932102121487FE1E84069CB9252032E47CC48A277603D69117C4F4270
+// LINT_TAG F7CFBBD4CAAFBFED82DA6756A05F126A22EF7A10492635984C52B44F9AF7FAC1
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -90,7 +90,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+            this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
         }
     }
 
@@ -128,13 +128,13 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
             if ( this.domain.tmPersonnelToSkillRelGridData && this.domain.tmPersonnelToSkillRelGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.tmPersonnelToSkillRelationListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
+                self.filter = dataGrid.getCombinedFilter();
+                $log.info( 'filter', self.filter );
+                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                // e.component.pageIndex(0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                self.mapSource.filter( self.filter ? self.filter : null );
+                self.mapSource.sort( self.sortOptions ? self.sortOptions : null );
                 self.domain.setCurrentGridResults( self.mapSource.store()._array );
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -148,14 +148,14 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                 }
 
                 let self_ = this;
-                if ( filter || sortOptions ) {
+                if ( self.filter || self.sortOptions ) {
                     self_.mapSource.load()
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
+                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {                                
+                                self_.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentTmPersonalToSkillRelationRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
                                 self_.domain.createNewDisable = true;
                             // } else {
@@ -173,6 +173,29 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                 if ( self.repaintGrid ) { // grid isn't always loading showing all data
                     self.repaintGrid = false;
                     dataGrid.repaint();
+                }
+            } else if (self.domain.tmPersonnelToSkillRelGridData && self.domain.tmPersonnelToSkillRelGridData.length > 0) {
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    self.mapSource.filter(self.filter  ? self.filter  : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    let self_ = this;
+                    if (newFilter || newSortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
+                                    self_.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+                                    self_.domain.selectedListRow = self_.domain.currentGridResults[0];
+                                }
+                                self_.changeSelectedRow();
+                            });
+                    }
                 }
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
