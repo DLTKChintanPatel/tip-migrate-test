@@ -9297,3 +9297,4 @@ CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED=C
 OP_CODE_NOT_ADDED_TO_ROUTING = One or more Operation Codes (DATA) for this Plan have not been added to the Routing. The Plan cannot be moved to an Approval Status of 'WAITING'.
 USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to NCR Relation for Approving This Project
 NCAPPR = Approvals
+THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE = The Supplier Number is not valid. Do you wish to continue?
