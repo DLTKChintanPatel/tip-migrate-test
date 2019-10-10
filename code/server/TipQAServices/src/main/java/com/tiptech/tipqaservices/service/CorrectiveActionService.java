@@ -1,4 +1,4 @@
-// LINT_TAG 6ED4DAD3F0D55F1343D4364EFB7FFE8E419AC0B2C5D2A3EFC2EB2BBC2B2AC9A1
+// LINT_TAG AB88C0CA9875895C6F33B5540554F09F76FDA70AA3CE0F0D081FC13CBB3F7BCE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1211,6 +1211,7 @@ public class CorrectiveActionService extends BaseDAO {
                                         }
                                     }
                                     linkedDocument.setCasn(caRecord.getCasn());
+                                    linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
                                     correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
                                     caLinkedDocList.add(linkedDocument);
                                 }
