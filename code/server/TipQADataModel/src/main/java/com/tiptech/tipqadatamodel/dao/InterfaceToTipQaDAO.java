@@ -1,4 +1,4 @@
-// LINT_TAG 2DD5664129366F41A03670D1428F87D4E936F9ABEBDF5E248A6FFE5101B48000
+// LINT_TAG 632E6EBBB7C087D223DE362C31A14700DB3171CDA31AFAC813BF004E2397D87C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2979,7 +2979,7 @@ public class InterfaceToTipQaDAO {
                     validStatus.setDateRevised(dateUtils.getCurrentDBDate());
                     validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     validStatus.setInterfaceType(agentInfo.getInterfaceType());
-
+                    validStatus.setStatusDesc(stgAslStatus.getStatusDescription());
                     try {
                         stgAslDAO.saveOrUpdateAslObjects(validStatus);
                         stgAslStatus.setrStatus("C");
