@@ -1,4 +1,4 @@
-// LINT_TAG 3A225CFEFD524D889511644B31CB16B1844A776CD47E6D1C93A35DFE304D6E8F
+// LINT_TAG 855701AC1C6160CBB69D4DBBB8F073A5E9E182A95D1CBC16044316A77F8F9D60
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -40,8 +40,13 @@ class dmTypeListController extends dmTypeController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.dmTypeListGridData = data.dmTypeList;
-                        this.domain.dmTypeListGridData = data.dmTypeList;
+                        if (data.dmTypeList.length > 0) {
+                            this.dmTypeListGridData = data.dmTypeList;
+                            this.domain.dmTypeListGridData = data.dmTypeList;
+                        } else {
+                            this.dmTypeListGridData = [];
+                            this.domain.dmTypeListGridData = [];
+                        }
                         this.domain.firstLoad = true;
                     }
                 } );
