@@ -1,4 +1,4 @@
-// LINT_TAG 90FF5CBD95923052221F6E03900D85BCF83FE370FBDAF1D8348E04E81265281F
+// LINT_TAG 936650B5F38800EF0AE2F2E01B0D17AE801903130FA9CE8D158FC308C487FE91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
@@ -187,6 +189,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.sql.SQLException;
+import static java.time.ZonedDateTime.now;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -200,6 +203,7 @@ import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
+import static org.apache.commons.collections4.IterableUtils.first;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
@@ -310,6 +314,9 @@ public class GageAndToolService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -3027,7 +3034,17 @@ public class GageAndToolService {
         }
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
-            copyProperties( updateCalRecord, response );
+        
+        for(gtToolCriteriaSaveDTO crit : toolCriteria){
+            if (!isNull(crit) && crit.isHasBeenOverridden()) {
+                long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
+                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getDBCurrentDate(), gtMaster.getBusinessUnit());
+                gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
+                break;
+            }
+        }
+
+        copyProperties( updateCalRecord, response );
         } else {
             response.setMessage("No Edit flag set");
         }
