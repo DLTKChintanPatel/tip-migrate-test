@@ -4,6 +4,7 @@ import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmSetupEscalationController extends TmSetupController {
     constructor(tmSetupEscalationService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
@@ -17,6 +18,7 @@ class TmSetupEscalationController extends TmSetupController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
+        this.findFormLoaded = {};
 
         let self = this;
 
@@ -38,6 +40,21 @@ class TmSetupEscalationController extends TmSetupController {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
             } );
+        }
+    }
+
+    openPersonnelIdFindFormModal() {
+        this.findFormLoaded.tippersonnelidfindform = true;
+        setTimeout(() => {
+            angular.element("#personnelIdQuery").modal("show");
+            openPersonnelIdFindForm(this, false);
+        }, 0);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.domain.currentSelectedRecord.trainingCoordinatorId = selectedRow.personnelId;
+            this.dataChanged();
         }
     }
 
