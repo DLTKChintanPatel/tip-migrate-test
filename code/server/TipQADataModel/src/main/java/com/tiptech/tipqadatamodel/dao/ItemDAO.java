@@ -1,4 +1,4 @@
-// LINT_TAG 98AE03F92759470D6EBF4B50DE19721AC181126B4201A52B83BB686DC9681AC9
+// LINT_TAG 7B232DC2EBCFB22828B83A5E2AE19B6ACED231A316723A1D0D9C4856D8890710
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3225,7 +3225,7 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnBomLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llUlsn", ulsn));
-        cr.add(Restrictions.eq("ulRev",  rev.stripTrailingZeros())); 
+        cr.add(Restrictions.eq("ulRev",  rev)); //TODO Why and Why not: rev.stripTrailingZeroes()
         List<SnBomLower> lower = cr.list();
         return lower;
     }
