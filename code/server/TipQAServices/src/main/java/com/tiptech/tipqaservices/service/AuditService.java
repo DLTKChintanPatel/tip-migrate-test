@@ -1,4 +1,4 @@
-// LINT_TAG 1CB54AD1E4F26BA327D5483F961A86134038350076C659182CBE58D68878C17E
+// LINT_TAG 482E0034E1402C7A71DD96F1FC92774ECFB11053D4B29F30A26BF152D354A021
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,6 +165,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
@@ -344,6 +345,9 @@ public class AuditService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -697,6 +701,10 @@ public class AuditService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        
+        //Project access
+        String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
         
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus());
         List<AuditListResultDTO> resultList = new ArrayList<>();
