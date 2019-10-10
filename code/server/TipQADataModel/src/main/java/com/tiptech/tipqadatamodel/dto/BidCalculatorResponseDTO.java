@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.BidCalculatorRating;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -14,9 +15,18 @@ public class BidCalculatorResponseDTO extends BaseDTO {
     private String supplierId;
     private String supplierName;
     private List<BidCalculatorRating> siteRating;
+    private List<GVendorSites> siteList;
     private String ratingType;
     private BigDecimal certCreditAmount;
     private Long certCreditPercent;
+
+    public List<GVendorSites> getSiteList() {
+        return siteList;
+    }
+
+    public void setSiteList(List<GVendorSites> siteList) {
+        this.siteList = siteList;
+    }
 
     public String getSupplierId() {
         return supplierId;
