@@ -1,4 +1,4 @@
-// LINT_TAG 30473F19AAF0660C71764D9B0A91EA5782013B85496DED45D63803F203A3A3CE
+// LINT_TAG EAB611728105531FBB4AD19EBB8D60BE98B273191880174D1563EED5CC1E3121
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -66,6 +66,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.scope.$on('GET_MANUFACTURING_PLAN_AUDITS', (event, arg) => {
             self.openAuditTrailModal();
         });
+
+        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
     }
 
     loadSummeryChanges() {
@@ -471,7 +473,6 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
-                    this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
                     angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
                 }
                 let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
