@@ -1,4 +1,4 @@
-// LINT_TAG E6B44F9983181E00A603C9F34153D4F26AFE7EF68D047DD27FF7723F4002E0D8
+// LINT_TAG DF89E4A8C92A2D424490D259DFA768B63BBC1C82C5F1D0A79B53592AF935A9BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
+import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -87,6 +88,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -200,6 +202,8 @@ import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
@@ -340,6 +344,9 @@ public class NonconformanceService {
     private ReceivingDAO receivingDAO;
     
     @Autowired
+    private RiFirstArticleDAO riFirstArticleDAO;
+    
+    @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
@@ -404,6 +411,9 @@ public class NonconformanceService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3601,7 +3611,10 @@ public class NonconformanceService {
                 if(("IP").equals(nonconformRes.getModLinkFrom())){
                     String canCompleteIP = doIpModLinkClose(nonconformRes);
                     response.setMessage(canCompleteIP);
-            }
+                } else if(("RI").equals(nonconformRes.getModLinkFrom())) {
+                    String canCompleteRI = doRiModLinkClose(nonconformRes);
+                    response.setMessage(canCompleteRI);
+                }
             }
             
             if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus)) {
@@ -5470,7 +5483,7 @@ public class NonconformanceService {
             ncRecord.setRevision(ncRecord.getRevision() + 1);
             ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().add(qtyToAdd));
             ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().subtract(qtyToDeduct));
-            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().add(qtyToAdd));
+            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp() != null ? ncRecord.getNcQtyInsp().add(qtyToAdd) : qtyToAdd);
             ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().subtract(qtyToDeduct));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().add(qtyToAdd));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().subtract(qtyToDeduct));
@@ -5866,6 +5879,43 @@ public class NonconformanceService {
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest);
         if(!isNullorEmpty(inspectionResponse.getMessage())){
             response = "IP_MOD_LINK_CAN_NOT_BE_COMPLETED";
+        }
+        return response;
+    }
+    
+    private String doRiModLinkClose(Nonconform nonconformRec) throws Exception {
+        
+        String response = new String();
+        RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
+        RiFirstArticle faInsp = riFirstArticleDAO.getRiFirstArticle(nonconformRec.getModLinkSn(), nonconformRec.getBusinessUnit());
+        if(riRecord != null) {
+            BigDecimal ncrQty = riRecord.getQtyMrb();
+            if(ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0) {
+                BigDecimal qtyAcc = riRecord.getQtyAccepted();
+                if(qtyAcc != null) {
+                    ncrQty = BigDecimal.ZERO;
+                    qtyAcc = qtyAcc.add(ncrQty);
+                    riRecord.setQtyMrb(ncrQty);
+                    riRecord.setQtyAccepted(qtyAcc);
+                }
+            }
+        }
+        RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
+        riRequest.setRisn(nonconformRec.getModLinkSn());
+        riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
+        riRequest.setCompleteInspection(true);
+        riRequest.setRiRecord(riRecord);
+        riRequest.setRiFirstArticle(faInsp);
+        riRequest.setUserAcceptedWarnings(new ArrayList<>());
+        RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
+        try {
+            saveRiResult = receivingInspectionService.saveRiResult(riRequest);
+        } catch (Throwable ex) {
+            java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
+            throw new Exception(ex);
+        }
+        if(!isNullorEmpty(saveRiResult.getMessage())){
+            response = "RI_MOD_LINK_CAN_NOT_BE_COMPLETED";
         }
         return response;
     }

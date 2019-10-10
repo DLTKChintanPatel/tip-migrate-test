@@ -1,4 +1,4 @@
-// LINT_TAG 2DD5664129366F41A03670D1428F87D4E936F9ABEBDF5E248A6FFE5101B48000
+// LINT_TAG 42E54013ECE24D3F93098BBC9EE3D495310209936618E766EF64E65300071CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1504,6 +1504,10 @@ public class InterfaceToTipQaDAO {
                     applyOverwriteSettings(logId, agentInfo, stgRepairOrder, repairOrder, newRecord,
                             new HashMap<>(), getNullPropertyNames(stgRepairOrder));
 
+                    repairOrder.setQtyReceived(stgRepairOrder.getQuantityRcvd());
+                    repairOrder.setQtyInWip(stgRepairOrder.getQuantityInWip());
+                    repairOrder.setQtyShipped(stgRepairOrder.getQuantityShipped());
+
                     Boolean saveResult = false;
                     try {
                         saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
@@ -2979,7 +2983,7 @@ public class InterfaceToTipQaDAO {
                     validStatus.setDateRevised(dateUtils.getCurrentDBDate());
                     validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     validStatus.setInterfaceType(agentInfo.getInterfaceType());
-
+                    validStatus.setStatusDesc(stgAslStatus.getStatusDescription());
                     try {
                         stgAslDAO.saveOrUpdateAslObjects(validStatus);
                         stgAslStatus.setrStatus("C");

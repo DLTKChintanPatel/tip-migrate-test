@@ -1,4 +1,4 @@
-// LINT_TAG B31A4310C4E9F6D6A0EBC4BA154DCDF23EE98471AA53EA15F54EC0876E1D596
+// LINT_TAG AF4D1B82C3D70238632C6D783699B928A2D026898218EB55774AFEF864617BC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -911,7 +912,12 @@ public class ShopFloorService {
                 }
             }
         }
-        
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanNumber())) {
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
+            instructions = instructions.stream()                
+                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
+                .collect(Collectors.toList());
+        }
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
         
         for (SnSpecInstructions temp : instructions) {
@@ -2224,6 +2230,9 @@ public class ShopFloorService {
                 snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
                 snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
                 snTransCurrRecord.setDateCodeQuantity(1L);
+                snTransCurrRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+                snTransCurrRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
+                snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
@@ -2460,6 +2469,7 @@ public class ShopFloorService {
     private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
+        specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );

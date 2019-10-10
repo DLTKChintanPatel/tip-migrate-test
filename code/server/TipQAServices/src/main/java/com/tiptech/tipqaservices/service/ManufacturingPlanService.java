@@ -1,4 +1,4 @@
-// LINT_TAG 3F3D88CEF13EACF3D5D3C6216716941D4164D60025D0807875569007CDA58F6B
+// LINT_TAG BC5A353BD6E131A3AEB10BAD09C59DD0E38505195C9F25FAB13DBFF5677EF347
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1748,12 +1748,41 @@ public class ManufacturingPlanService {
         return response;
     }
     
+    public Boolean operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList) {
+        List<GOperation> gOperationList = operationDAO.getOperationListByPlanNumber(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
+        List<GRouteOperationSteps> gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
+                routeCode.getRouteCode(),
+                routeCode.getRouteRev(),
+                routeCode.getRoutingSequenceId(),
+                businessUnitList,
+                routeCode.getRouteNumber());
+        for (GOperation opCode : gOperationList) {
+            Boolean flag = false;
+            for (GRouteOperationSteps routeStep : gRouteOpSteps) {
+                if (opCode.getOperationCode().equals(routeStep.getOperationCode())
+                        && opCode.getBusinessUnit().equals(routeStep.getBusinessUnit())) {
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
     public UpdateReadyForApprovalStatusResponseDTO updateReadyForApprovalStatusForPlanHeader(UpdateReadyForApprovalStatusRequestDTO request) {
         UpdateReadyForApprovalStatusResponseDTO response = new UpdateReadyForApprovalStatusResponseDTO();
         String revision = null;
         GPlanAppr gPlanAppr = new GPlanAppr();
         GPlanAppr responsePlanAppr = new GPlanAppr();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if (!this.operationCodesAreInRoutingOperationStepRelation(request, businessUnitList)) {
+            response.setMessage("OP_CODE_NOT_ADDED_TO_ROUTING");
+            return response;
+        }
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();

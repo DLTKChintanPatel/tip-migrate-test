@@ -1,4 +1,4 @@
-// LINT_TAG DF1E1DBA1A69C9D63DC50142A58DDA49134E97861A7C71ED829534186C4DED46
+// LINT_TAG E539526FC02C827EA8E8952610F8AE97B42323A54153AB7BBB61E7C4C3E5BA1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,6 +77,10 @@ public class SpPoRate {
     
     public BigDecimal calculate(BigDecimal qtyOnTime, BigDecimal qtyOrdered) {
         return this.result = SpPoRate.calculateResult(qtyOnTime, qtyOrdered);
+    }
+
+    public BigDecimal calculate(BigDecimal qtyEarly, BigDecimal qtyLate, BigDecimal qtyOrdered) {
+        return this.result = SpPoRate.calculateResult(qtyEarly.add(qtyLate), qtyOrdered);
     }
 
 }

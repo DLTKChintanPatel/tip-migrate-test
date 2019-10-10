@@ -1,4 +1,4 @@
-// LINT_TAG F84618107B4CAA36A9DC1728E1614760BD21111F5748CCE67945EAD777238AC9
+// LINT_TAG 4D0BAC98287B5E790AC77E19A9B129987A71DF1D212904E71207180ECDD1D0DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -186,9 +186,10 @@ public class SupplierPODelivery {
         BigDecimal result = BigDecimal.ZERO;
         try {
             if (!isNull(qtyOrdered)) {
-                result = qtyOrdered;
-                if (!isNull(qtyReceived)) {
-                    result = result.subtract(qtyReceived);
+                if (isNull(qtyReceived)) {
+                  result = qtyOrdered;
+                } else if (qtyOrdered.compareTo(qtyReceived) >= 0) {
+                    result = qtyOrdered.subtract(qtyReceived);
                 }
             }    
         }

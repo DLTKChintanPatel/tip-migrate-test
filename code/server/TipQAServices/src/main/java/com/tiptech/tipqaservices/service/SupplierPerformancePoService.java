@@ -1,4 +1,4 @@
-// LINT_TAG B003559B5976F4A0FB02AD2FDDD44B415B09624462F1D15AA4743FFF857C264F
+// LINT_TAG 7D8CF1EF9892FBBC4ED5756A481DB56C250F9174479ED742138947A5EFACF8C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,7 +175,8 @@ public class SupplierPerformancePoService {
 
         deliveryPieces.calculateEarly();
         deliveryPieces.calculateLate();
-        deliveryPieces.calculateOnTime();
+        deliveryPieces.calculateOnTime(summary.qtyOrderedSum);
+        //deliveryPieces.calculateOnTime();
 
         deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
         deliveryPieces.calculateOutstanding();
@@ -183,7 +184,8 @@ public class SupplierPerformancePoService {
 
 
         if (poDeliveries.size() > 0) {
-            poDeliveryRating.calculate(deliveryPieces.getQtyTotal(), deliveryPieces.getQtyOrdered());
+            poDeliveryRating.calculate(deliveryPieces.getQtyEarly(), deliveryPieces.getQtyLate(), deliveryPieces.getQtyOrdered());
+            //poDeliveryRating.calculate(deliveryPieces.getQtyTotal(), deliveryPieces.getQtyOrdered());
 
             //poDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryPieces.getQtyOrdered());
 
@@ -260,10 +262,16 @@ public class SupplierPerformancePoService {
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.setQtyEarly(poMap.getValue().stream().map(SupplierPORecord::getQtyEarly)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
+
+            delivery.calculateOutstanding();
+
             delivery.setQtyLate(poMap.getValue().stream().map(SupplierPORecord::getQtyLate)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
 
-            delivery.calculateOutstanding();
+            if ((delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) && (delivery.getQtyLate().compareTo(BigDecimal.ZERO) <= 0)) {
+                delivery.setQtyLate(delivery.getQtyOutstanding());
+            }
+            
             delivery.calculatePartialCredit();
 
             poDeliveries.add(delivery);
