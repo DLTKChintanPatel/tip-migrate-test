@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC001_07_LoginIdList extends ApplicationKeywords{
 
@@ -12,6 +13,7 @@ public class TC001_07_LoginIdList extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
+	Nonconformance nonConformance;
 
 	public TC001_07_LoginIdList(BaseClass obj) 
 	{
@@ -25,155 +27,92 @@ public class TC001_07_LoginIdList extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
+		nonConformance = new Nonconformance(obj);
+		String[] securityGroups;
+		String[] options = {"N", "E", "V"};
+		String tabName = "Logins";
 
-		//WR-V-35484-0001.21
-		testStepInfo("WR-V-35484-0001.21");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayNotPresent("Login ID");
-		
-		//WR-V-35484-0001.03
-		testStepInfo("WR-V-35484-0001.03");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		accessControl.verifyTabPresent("Logins");
-		clickOnTab("Logins");
-		accessControl.verifyButtonisDisabled("New", "pageContent");
+		clickOnAccessControlTab("Login Id");
+		nonConformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
+		nonConformance.clickOnAccessControlButton("Ok","reporting");
+		clickOnTab("Security Group List");
+		securityGroups = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
 
-		//WR-V-35484-0001.15
-		testStepInfo("WR-V-35484-0001.15");
+		for(String option : options) {
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			selectDropDownValue("Module", "AC", false, true);
+			for (String securityGroup : securityGroups) {
+				filterGridColumn("Security Group", securityGroup);
+				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+				clickOnTab("Menu Item Access");
+				administration.selectMenuItemProcessAccessType("Access Type", "Login ID Form View","Tabsheet",option);
+				clickOnAccessControlButton("Save", "tab_identification");
+				if(option.equals("E")){
+					clickOnButton("Module Setup");
+					clickOnRadioButton("Limit to \"User Control\" Group Box Only");
+					nonConformance.clickOnAccessControlButton("Ok","accessControlModule");
+				}
+				clickOnTab("Security Group List");
+			}
+			reLogin();
+
+			if(option.equals("N")) {
+				/* Start: WR-V-35484-0001.21 */
+				clickOnSideTab("Access Control");
+                administration.verifyACTabMayNotPresent("Login Id");
+				clickOnAccessControlTab("Menu Item Access");
+				/* End: WR-V-35484-0001.21 */
+			}
+			else if(option.equals("V")) {
+				/* Start: WR-V-35484-0001.03 */
+				clickOnSideTab("Access Control");
+				clickOnAccessControlTab("Login Id");
+				accessControl.verifyTabPresent(tabName);
+				clickOnTab(tabName);
+				accessControl.verifyButtonisDisabled("New", "pageContent");
+				/* End: WR-V-35484-0001.03 */
+			}
+			else if(option.equals("E")) {
+				/* Start: WR-V-35484-0001.09 */
+				clickOnSideTab("Access Control");
+				clickOnAccessControlTab("Login ID");
+				accessControl.verifyTabPresent(tabName);
+				clickOnTab(tabName);
+				accessControl.verifyButtonisDisabled("New", "pageContent");
+				/* Start: WR-V-35484-0001.09 */
+			}
+		}
+
+		/* Revert back Access Control settings*/
+		reLogin();
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnButton("Module Setup");
-		clickOnRadioButton("Limit to \"User Control\" Group Box Only");
-		accessControl.clickOnButtonAccessControl("Ok");
-		clickOnTab("Menu Item Access");
-		waitTime(2);
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		selectDropDownValue("Module", "AC", false, true);
+		for (String securityGroup : securityGroups) {
+			filterGridColumn("Security Group", securityGroup);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", "Login ID Form View","Tabsheet","E");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnButton("Module Setup");
+			clickOnRadioButton("Full Access");
+			nonConformance.clickOnAccessControlButton("Ok","accessControlModule");
+			clickOnTab("Security Group List");
+		}
+
+		/* Start: WR-V-35484-0001.15 */
+		reLogin();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Login ID");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		administration.verifyTabMayPresent("Logins");
-		clickOnTab("Logins");
+		clickOnAccessControlTab("Login Id");
+		accessControl.verifyTabPresent(tabName);
+		clickOnTab(tabName);
 		administration.verifyButtonIsEnabled("pageContent", "New");
-		
-		
-		//WR-V-35484-0001.09
-		testStepInfo("WR-V-35484-0001.09");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Tabsheet");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnButton("Module Setup");
-		clickOnRadioButton("Full Access");
-		accessControl.clickOnButtonAccessControl("Ok");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Login ID");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		administration.verifyTabMayPresent("Logins");
-		clickOnTab("Logins");
-		administration.verifyButtonIsEnabled("pageContent", "New");
-		
-		testStepInfo("to stablize the application");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		accessControl.SelectValueFromDropdownMenuItemAccess("E");
-		clickOnButton("Default All");
-		waitTime(2);
-		clickOnAccessControlButton("Save","tab_identification");
-		
-		if(accessControl.testFailure || administration.testFailure) {
+		/* End: WR-V-35484-0001.15 */
+
+		if(obj.testFailure || accessControl.testFailure || administration.testFailure || nonConformance.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

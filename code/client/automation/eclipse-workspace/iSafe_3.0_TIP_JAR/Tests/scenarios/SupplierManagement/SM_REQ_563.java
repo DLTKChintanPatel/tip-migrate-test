@@ -3,20 +3,17 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
-import pages.Setup;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_563 extends ApplicationKeywords {
 
-
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
-	Setup setup;
 	SupplierManagement SupplierManagement;
-
+	Nonconformance nonconformance;
+	SupplierMaster supplierMaster;
 
 	public SM_REQ_563(BaseClass obj) {
 		super(obj);
@@ -24,68 +21,38 @@ public class SM_REQ_563 extends ApplicationKeywords {
 
 	}
 
-
 	public void sM_REQ_563() 
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj); 
 		SupplierManagement = new SupplierManagement(obj);
-
-
+		nonconformance = new Nonconformance(obj);
+		supplierMaster = new SupplierMaster(obj);
 
 		String username = getConfigProperty("UserName"); 
 		String password = getConfigProperty("Password");
-		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
-		String dropdown1WireFrame = retrieve("dropdown1WireFrame");
-		String dropdown2WireFrame = retrieve("dropdown2WireFrame");
-		//String suppilerName = retrieve("SuppilerName");
-
 
 		login(username,password);
-		
 		clickOnSideTab("Access Control");
-		
 		clickOnAccessControlTab("LogIn Id");
-		
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		
+		accessControl.enterQueryDetails("LogIn Id", loginId);
 		clickOnButton("Ok");
-		
 		clickOnSideTab("Supplier Management");
-		
 		clickOnAccessControlTab("Supplier Master");
-		
-		//waitForElementFast2("(//div[contains(@id,'queryFind')]//div[contains(@*,'QBdropdown')]//select)[1]", 50);
-		
-		waitTime(5);
-		
+		nonconformance.selectQueryConditionOption("Equals");
+		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
+		clickOnButton("Find");
 		verifytheSpecifiedTabisAvailable("Status Update");
-		
 		SupplierManagement.supplierManagementPageNavigation("right");
-		
 		navigatetoSpecificTabinSupplyManagement("Status Update");
-		
 		verifytheSpecifiedTabisSelectedandinActiveState("Status Update");
-		
-		SupplierManagement.clickAddStatusFormButton();
-		
-		SupplierManagement.clickOnDropdownBoxinGrid(2);
-		
-		SupplierManagement.selectDropdownValueinGrid("Approved");
-		
 		SupplierManagement.verifyMRPStatusandMRPDescriptionisinDisableStatus();
-		
 		SupplierManagement.verifyMRPStatusandMRPDescriptionValueisAutoFilled();
-		
 		SupplierManagement.verifyReasonStatusChangedTextboxisDisplayed();
-								
-		logout();
-		
-		if (accessControl.testFailure || SupplierManagement.testFailure) {
+
+		if (accessControl.testFailure || SupplierManagement.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-		
 	}	
 }

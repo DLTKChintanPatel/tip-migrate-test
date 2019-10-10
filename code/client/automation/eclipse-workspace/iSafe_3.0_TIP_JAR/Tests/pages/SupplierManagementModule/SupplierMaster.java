@@ -5,6 +5,7 @@ import java.util.Random;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
@@ -22,11 +23,12 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String btn_button="Add Button#xpath=//div/button/span[@class='glyphicon glyphicon-plus']";
 	private static final String weight_field="code Field#xpath=//table/tbody/tr/td[@title='Rank']//following::tr[2]/td[3]";
 	private static final String btn_MassUpdate = "Mass Update#xpath=//div[text()='Mass Update']";
+	private static final String checkAllRow = "All check#xpath=//div[@id='smPartCertificationGridContainer']/div/div[5]/div/table/tbody/tr[1]/td[1]/div/div";	
 	private static final String chkBox_MultipleSelection = "Multiple Selection#xpath=//label[normalize-space()='Multiple Selection']/input[@id='multipleSelection']";
 	private static final String drpdown_certified ="Ceritified#xpath=//select[@id='routeCode']";
 	private static final String popUp_MassUpdate = "PopUp Mass Update#xpath=//div[@id='massUpdate']//div[@class='modal-content']";
 	private static final String txtbox_certRevCode ="Cert Rev Code#xpath=//input[@class='input-sm ng-pristine ng-valid ng-empty ng-touched']";
-	private static final String chkbox_clearExistingCert = "Clear Existing Cert#xpath=//label[text()='Clear Existing Cert Rev Code']/../following-sibling::div/input[@class='input-sm ng-pristine ng-valid ng-empty ng-touched']";
+	private static final String chkbox_clearExistingCert = "Clear Existing Cert#xpath=//label[text()='Clear Existing Cert Rev Code']/../..//input[@type='checkbox']";
 	private static final String commentsBox = "Comments Box#xpath=//label[text()='Comments']/following-sibling::textarea";
 	private static final String NULL = null;
 	private static final String textFieldXpath1 = "Text field Xpath #xpath=//div[@id='queryBuilder']//div[@style='text-align:left;display:inline-block']//input[@type='text']";
@@ -37,6 +39,14 @@ public class SupplierMaster extends ApplicationKeywords {
 	private static final String Alertmsg="Warning pop up while adding duplicate record#xpath=//div[@class='modal in' and @id='warningMess']//div[@class='modal-body ng-binding']";
 	private static final String Ok="Ok button in pop up#xpath=//div[@class='modal in' and @id='warningMess']//div[text()='Ok']";
 	private static final String saveicon="save icon_footer position#xpath=//div[@id='SMQAParentId']//button[text()='Save']";
+	public static final String siteCode="999";
+	public static String supplier;
+	public static String divIDpartListGridContainer = "partListGridContainer";
+	public static String divIDsmPartCertificationGridContainer = "smPartCertificationGridContainer";
+	public static String divIDsmListGridContainer = "smListGridContainer";
+	public static String divIDsmPartStatusGridContainer = "smPartStatusGridContainer";
+	public static String divIDpartNumberListGridContainer = "partNumberListGridContainer";
+
 	
 	public SupplierMaster(BaseClass obj) {
 		super(obj);
@@ -59,7 +69,16 @@ public class SupplierMaster extends ApplicationKeywords {
 	}
 
 	public void checkboxClearExisting() {
-		clickOn(chkbox_clearExistingCert);
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			clickOnElement(chkbox_clearExistingCert, false, true);
+			testStepPassed("Successfully clicked on the 'Clear Existing Cert Rev Code'");
+		}catch (Exception e){
+			e.printStackTrace();
+			testStepFailed("Failed to click on the 'Clear Existing Cert Rev Code'");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 
 	public void VerifyClearCertRevCode(String partNumber) {
@@ -110,20 +129,25 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 	}
 
-	public void enterFieldsForMassUpdatePopup(String certified,String certRevCode,String okButton) {	
+	public void enterFieldsForMassUpdatePopup(String certified,String certRevCode,String okButton) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			isElementPresent(popUp_MassUpdate);
 			selectFromDropdown(drpdown_certified, certified);
-			typeIn(txtbox_certRevCode, certRevCode);
-			clickOn(chkbox_clearExistingCert);
-			clickOnButton(okButton);	
-
+			setValueInToElement(txtbox_certRevCode, certRevCode, false);
+			clickOnElement(chkbox_clearExistingCert, false, true);
+			clickOnButton(okButton);
+			testStepPassed("Successfully set value into mass update fields");
 		} catch (Exception e) {
 			e.printStackTrace();
-		}			
+			testStepFailed("Failed set value into mass update fields");
+		} finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 
 	public void verifyMultipleCertifiedColumnCheckbox() {
+		testStepInfo("[Start]: "+getMethodName());
 		List<WebElement> certified = driver.findElements(By.xpath("//td[not(contains(@class,'disabled'))]/following-sibling::td/..//div[contains(@role,'checkbox') and @aria-checked='true']"));
 		int count =certified.size();
 		if (count>2) {
@@ -131,16 +155,21 @@ public class SupplierMaster extends ApplicationKeywords {
 		} else {
 			testStepFailed("Multiple Ceritified Checkbox is not Checked");
 		}
-
+		testStepInfo("[End]: "+getMethodName());		
 	}
 
 	public void clickOnDropdownBox(String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String dropdownXpath = "Dropdown Box#xpath=//select[@id='"+id+"']";
-			clickOn(dropdownXpath);
+			clickOnElement(dropdownXpath, false, true);
+			testStepPassed("Successfully clicked on the dropdownbox");
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepPassed("Failed to click on the dropdownbox");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -148,7 +177,7 @@ public class SupplierMaster extends ApplicationKeywords {
 
 
 	public void verifyCertifiedColumnCheckbox(String partValue, String boxValue) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String btn_chkBox = "CheckBox #xpath=//td[not(contains(@class,'disabled'))]/following-sibling::td[text()='"+partValue+"']/..//div[contains(@role,'checkbox') and @aria-checked='"+boxValue+"']";
 			if(isElementPresent(btn_chkBox)) {
@@ -158,30 +187,30 @@ public class SupplierMaster extends ApplicationKeywords {
 			}
 		}catch(Exception e) {
 			writeToLogFile("INFO", "Exception :"+e);
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
 	public void singleClickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		String ColumnField = null;
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='"+id+"']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+			waitForLoadingSpinner();
 			int rowindex = getTableRowIndexs(id, tableHeader, headerName,expectedResult);
+			waitForLoadingSpinner();
 			List<WebElement> tableRows = getTableRows(table, tableRow);
+			waitForLoadingSpinner();
 			if(!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
 					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
 					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
 					if(!actualResult.equals("")) 		 {
 						clickOn(ColumnField);
-						/*	clickOn(ColumnField);
-							Actions action = new Actions(driver);
-							 WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
-							 action.doubleClick(ele).build().perform();
-							 action.doubleClick(ele).build().perform();
-							 action.doubleClick(ele).build().perform();*/
 						break;
 					}
 					else
@@ -200,16 +229,21 @@ public class SupplierMaster extends ApplicationKeywords {
 		catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 
-	public void modifyCertRevCode(String partNumber , String certRevCode,String saveButton) {
+	public void modifyCertRevCode(String certRevCode, String id) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String textbox = "#xpath=//td[text()='"+partNumber+"']/..//div/../following-sibling::td[@class='dx-focused']";
+			String table = "Table#xpath=//div[@id='"+id+"']";
+			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, "Cert Rev Code");
+			String textbox = "#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td["+coloumnheaderIndex+"]";
 			clearEditBox(textbox);
-			typeIn(textbox, certRevCode);
-			clickOnButton(saveButton);
+			typeIn(textbox+"//input", certRevCode);
+			findWebElement(textbox + "//input").sendKeys(Keys.RETURN);
 			String value = getText(textbox);
 			if (certRevCode.equals(value)) {
 				testStepPassed("Cert Rev Code is Changed");
@@ -218,12 +252,14 @@ public class SupplierMaster extends ApplicationKeywords {
 			}
 		}catch(Exception e) {
 			writeToLogFile("INFO", "Exception :"+e);
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 
 	public void verifyNewPartNumberInserted(String headerName, String expectedResult, String id) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		String table = "Table#xpath=//div[@id='"+id+"']";
 		try {
@@ -261,6 +297,8 @@ public class SupplierMaster extends ApplicationKeywords {
 		catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -269,76 +307,144 @@ public class SupplierMaster extends ApplicationKeywords {
 
 		try {
 			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
-			clickOn(dropdownXpath);
+			clickOnElement(dropdownXpath, false, true);
+			testStepPassed("Successfully clicked on the '"+fieldName+"' dropdown value");
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepPassed("Failed to clicked on the '"+fieldName+"' dropdown value");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+
 		}
 
 	}
 
 	public String getValueFromQueryList() {
 		String txt_value=null;
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			waitTime(20);
 			String txt_firstRow = "First Value#xpath=//div[@id='partListGridContainer']//tr[contains(@class,'dx-data-row')][1]/td[2]";
-			txt_value = getText(txt_firstRow);
-
+			txt_value = waitAndGetElementByPresence(txt_firstRow, 0).getText();
+			testStepPassed("Successfully retrieved value '"+txt_value+"' from Part Certification grid");
 		}catch(Exception e)	{
 			writeToLogFile("INFO", "Exception :"+e);
+			testStepFailed("Failed to retrieve value from Part Certification");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+			return txt_value;
 		}
-		return txt_value;
 	}
 
-	public  void selectMultipleSelectionCheckbox() {	
+	public  void selectMultipleSelectionCheckbox() {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			clickOn(chkBox_MultipleSelection);			
+			clickOnElement(chkBox_MultipleSelection, false, true);
+			testStepPassed("Successfully clicked on the multi-select checkbox");
 		}catch(Exception e) {
 			writeToLogFile("INFO", "Exception :"+e);
+			testStepFailed("Failed to click on the multi-select checkbox");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
-	public void verifySelectAllColumnIsAdded() {			
-		String column ="#xpath=//td[@class='dx-command-select dx-cell-focus-disabled dx-editor-cell dx-editor-inline-block']";
-		if (isElementPresent(column)) {
-			testStepPassed("Multiple Selection Column is Displayed in Table");
-		} else {
-			testStepFailed("Multiple Selection Column is not Displayed in Table");
-		}
+	public void verifySelectAllColumnIsAdded() {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String column ="#xpath=//td[@class='dx-command-select dx-cell-focus-disabled dx-editor-cell dx-editor-inline-block']";
+			if (isElementPresent(column)) {
+				testStepPassed("Multiple Selection Column is Displayed in Table");
+				}
+			else {
+				testStepFailed("Multiple Selection Column is not Displayed in Table");
+				}
+		}catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}	
 	}
 
 	public void selectMultipleCheckBox() {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			List<WebElement> element = driver.findElements(By.xpath("//div[contains(@role,'checkbox') and @aria-checked='true']/ancestor::tr//td[contains(@class,'focus-disabled')]//div[@aria-checked='false']"));
+			@SuppressWarnings("unused")
+			List<WebElement> element = driver.findElements(By.xpath("//div[contains(@role,'checkbox') and @aria-checked='true']/ancestor::tr//td[contains(@class,'focus-disabled')]//div[@aria-checked='false'] | //div[contains(@role,'checkbox') and @aria-checked='true']/ancestor::tr//div[@aria-checked='false']"));
 		}catch(Exception e) {
 			writeToLogFile("INFO", "Exception :"+e);
-		}
+			testStepPassed("Failed to selected multiple checkbox");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}	
 	}
 
 	public void insertOrDeleteButton(String action) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String btn_deleteYes = "Delete Yes#xpath=//span[text()='Yes']";
+			String btn_deleteYes = "Delete Yes#xpath=//span[text()='Yes'] | //div[contains(text(),'Delete Record')]/..//button[@title='Yes']";
 			String addDeleteButton = "Add Button#xpath=//span[@class='glyphicon glyphicon-"+action+"']";
-			clickOn(addDeleteButton);
+			clickOnElement(addDeleteButton, false, true);
 			if(action.equalsIgnoreCase("minus")) {
-				clickOn(btn_deleteYes);
+				clickOnElement(btn_deleteYes, false, true);
 			}else {
 				writeToLogFile("INFO", "Inserted Row");
 			}
+			testStepPassed("Successfully clicked on the insert Or Delete Button");
 		}
 		catch (Exception e) {
 			e.printStackTrace();
-		}		
+			testStepPassed("Failed to click on the insert Or Delete Button");
+		}	finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
+	public void insertOrDeleteButton(String action, String divID) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String btn_deleteYes = "Delete Yes#xpath=//button[@ng-if='vm.showYes']/div[text()='Yes']";
+			String addDeleteButton = "Add/Minus Button#xpath=//div[@id='"+divID+"']//span[@class='glyphicon glyphicon-"+action+"']";
+
+			clickOnElement(addDeleteButton, false, true);
+			if(action.equalsIgnoreCase("minus")) {
+				clickOnElement(btn_deleteYes, false, true);
+			}else {
+				writeToLogFile("INFO", "Inserted Row");
+			}
+			testStepPassed("Successfully clicked on the insert Or Delete Button");
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+			testStepPassed("Failed to click on the insert Or Delete Button");
+		}	finally {
+			testStepInfo("[End]: "+getMethodName());
+		}	
 	}
 
 	public void selectMassUpdate() {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
+			clickOn(checkAllRow);
 			clickOn(btn_MassUpdate);				
 		} catch (Exception e) {
 			e.printStackTrace();
-		}	
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 
 	}
+	public void selectCertifiedDrpDown() {
+		testStepInfo("[Start]: "+getMethodName());
+		try {	
+			selectDropDownValue("Certified", "T", true, true);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}		
+	}
+
 	public void selectCertifiedDrpDown(String certified) {
 
 		selectFromDropdown(drpdown_certified, certified);
@@ -557,12 +663,16 @@ public class SupplierMaster extends ApplicationKeywords {
 	}
 
 	public void enterTextData(String modelName, String inputData) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String fieldXpath = "TextBox#xpath=//input[@ng-model='"+modelName+"']";
-			typeIn(fieldXpath, inputData);
+			setValueInToElement(fieldXpath, inputData, false);
+			testStepPassed("Successfully set value '"+modelName+"' in query inputbox");
 		} catch (Exception e) {
 			testStepFailed("Entering data in TextBox failed.ERROR :" + e.getMessage());
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -746,13 +856,13 @@ public class SupplierMaster extends ApplicationKeywords {
 			List<WebElement> tableRows = getTableRows(table, tableRow);
 			if(!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
-					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]";
-					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]")).getText();
+					ColumnField = " Column#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+(rowindex-1)+"]//td["+coloumnheaderIndex+"]";
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+(rowindex-1)+"]//td["+coloumnheaderIndex+"]")).getText();
 					if(!actualResult.equals("")) 		 {
 						clickOn(ColumnField);
 						clickOn(ColumnField);
 						Actions action = new Actions(driver);
-						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
+						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+(rowindex-1)+"]//td["+coloumnheaderIndex+"]"));
 						action.doubleClick(ele).build().perform();
 						break;
 					}
@@ -1080,7 +1190,7 @@ public class SupplierMaster extends ApplicationKeywords {
 
 	public void verifyAddButtonisNotDisplayed(String className)
 	{
-		String tab = ""+className+"#xpath=//span[@class='"+ className +"']";
+		String tab = ""+className+"#xpath=//div[@class='white-bk']//span[@class='"+ className +"']";
 		try
 		{
 			if(!isElementPresent(tab))
@@ -1256,12 +1366,12 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 	}
 
-	public void tableListCheck(String xpath) {
+	public void tableListCheck() {
 
 		try {
 
 			List<WebElement> element = driver
-					.findElements(By.xpath(xpath));
+					.findElements(By.xpath("//div[@id='SMRatingHistoryParentId']//tr[contains(@class,'dx-data-row')]"));
 
 			if (element.size() > 0) {
 				testStepPassed("Table contains value");
@@ -1322,7 +1432,7 @@ public class SupplierMaster extends ApplicationKeywords {
 	public void tableListCheckStatusUpdate() {
 
 		try {
-
+			testStepInfo("[Start]: "+getMethodName());
 			List<WebElement> element = driver.findElements(
 					By.xpath("//div[@id='SMListParentId']//tr[contains(@class,'dx-row dx-data-row dx-column-lines')]"));
 
@@ -1338,6 +1448,8 @@ public class SupplierMaster extends ApplicationKeywords {
 		} catch (Exception e) {
 
 			testStepFailed("Table is not found");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -1427,24 +1539,24 @@ public class SupplierMaster extends ApplicationKeywords {
 	}
 
 	public void verifyGridContainingData(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-
 			if (isElementPresent(gridRow)) {
 				testStepPassed("Internal User is allow to query recored by using "+fieldName+"");
 
 			} else {
 				testStepFailed("Internal User is not allow to query recored by using "+fieldName+"");
-
-
-
 			}
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void enterDatainInputBox(String id, String inputData) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String textbox = "Textbox#xpath=//div[@id='"+id+"']//input[@type='text']";
 			typeIn(textbox, inputData);
@@ -1452,10 +1564,13 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void verifyDropdownValueisVisible(String className) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 
 			String dropdown = "Dropdown#xpath=//div[@class='"+className+"']/select/option";
@@ -1471,6 +1586,8 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -1495,6 +1612,7 @@ public class SupplierMaster extends ApplicationKeywords {
 	}
 
 	public void verifyCommentsTextbox(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		clickOnTab(tabName);
 
 		try {
@@ -1506,10 +1624,13 @@ public class SupplierMaster extends ApplicationKeywords {
 
 		}catch(Exception e){
 			testStepFailed("Comment Box verification failed");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void selectDescriptionDropDown(String optionDescriptionValue, String className) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']/select")) {
 				Select labeldropdown=new Select(driver.findElement(By.xpath("//div[@class='"+className+"']/select")));
@@ -1522,6 +1643,8 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -1577,12 +1700,17 @@ public class SupplierMaster extends ApplicationKeywords {
 	}
 
 	public void clickOnCommodityDropdownBoxIcon(String className ) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])[2]";
-			clickOn(dropdownXpath);
+			String dropdownXpath = "Dropdown Box#xpath=//div[@class='dx-datagrid-content']//div[@class='"+className+"']";
+			clickOnElement(dropdownXpath, false, true);
+			testStepPassed("Successfully clicked on the commodity code dropdown");
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepPassed("Failed to click on the commodity code dropdown");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -1600,16 +1728,19 @@ public class SupplierMaster extends ApplicationKeywords {
 
 
 	public void clickOnCommodityDropdownBox(String num ) {
+		testStepInfo("[Start]: "+getMethodName());
 		String className="dx-item-content dx-list-item-content";
-
 		try {
 			String dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])["+num+"]";
-			clickOn(dropdownXpath);
+			clickOnElement(dropdownXpath, true,true);
+			testStepPassed("Successfully selected value from commodity code dropdown");
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+			testStepFailed("Failed to select value from commodity code dropdown");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-
 	}
 
 	public void verifyDupCommodityCode(String className) {
@@ -1749,9 +1880,9 @@ public class SupplierMaster extends ApplicationKeywords {
 	public void getAutoCommodityDescription(String str, String aria_colindex, String columnIndex) {
 		String text=NULL;
 		try {
-			if(isElementPresent("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]"))
+			if(isElementPresent("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])["+columnIndex+"]"))
 			{
-				text = getText("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])[columnIndex]");
+				text = getText("Dropdown #xpath=(//td[@aria-colindex='"+aria_colindex+"'])["+columnIndex+"]");
 				testStepPassed("Commodity Description for Commodity code "+str+"  "+text+" description is automatically loaded");
 			}
 			else 
@@ -1983,6 +2114,7 @@ public class SupplierMaster extends ApplicationKeywords {
 
 	public void verifyDropdownValuesV2(String optionDescriptionValue, String optionFieldValue, String className)
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent("Dropdown#xpath=//div[@class='"+className+"']//select"))
 			{
@@ -1998,6 +2130,8 @@ public class SupplierMaster extends ApplicationKeywords {
 			}
 		}catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
@@ -2026,7 +2160,7 @@ public class SupplierMaster extends ApplicationKeywords {
 					testStepFailed("The field is editable");
 
 			} else {
-				testStepFailed("Table does'nt contains any data");
+				testStepInfo("Table does'nt contains any data");
 			}
 		}
 
@@ -2138,6 +2272,32 @@ public class SupplierMaster extends ApplicationKeywords {
 		}
 
 
+	}
+
+	/***
+	 * select deselect host organization
+	 * @param itemNumber
+	 * @param itemtext
+	 */
+	public void selectItemFromCommodityDropdownBox(String itemNumber, String itemtext) {
+		testStepInfo("[Start]: "+getMethodName());
+		String className="dx-item-content dx-list-item-content";
+		try {
+			String dropdownXpath ;
+			if (itemtext == ""){
+				dropdownXpath = "Dropdown Box#xpath=(//div[@class='"+className+"'])["+itemNumber+"]";
+			}else{
+				dropdownXpath = "Dropdown Box#xpath=//div[@class='"+className+"' and normalize-space(text())='" + itemtext + "']";
+			}
+			clickOnElement(dropdownXpath, true,true);
+			testStepPassed("Successfully selected value from commodity code dropdown");
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to select value from commodity code dropdown");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
 	}
 }
 

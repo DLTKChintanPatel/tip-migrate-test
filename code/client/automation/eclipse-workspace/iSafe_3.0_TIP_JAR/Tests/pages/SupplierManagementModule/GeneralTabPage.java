@@ -27,25 +27,33 @@ public class GeneralTabPage extends ApplicationKeywords {
 	}
 
 	public void uploadAttachment(String option, String fieldValue, String warningPopup, String fileName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
 		String okButton = "" + fieldValue + " button#xpath=//div[@class='btn-group dropdown open']//fieldset//button[contains(text(),'" + fieldValue + "')]";
 		String yesButton = "" + warningPopup + " button#xpath=//button[contains(text(),'" + warningPopup + "')]";
 		String configButton = " Configuration button#xpath=//div[contains(@class,'btn-group dropdown')]/button[@id='attachment-management' and @title='Maintain Attachments']";
 
 		try {
-		clickOn(configButton);
-		clickOn(radioButton);
-			clickOn(okButton);
-			String currentDirectory = System.getProperty("user.dir");
-			String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\"+fileName};
-			Process p = Runtime.getRuntime().exec(inputArguments);
-	    	p.waitFor();
-			//clickOn(yesButton);
-		} catch (Exception e) {
-			e.printStackTrace();
+			if (waitForElementToBeVisible(configButton, 60)){
+				clickOnElement(configButton, false, false);
+				clickOnElement(radioButton, false, false);
+				clickOnElement(okButton, false, false);
+				String currentDirectory = System.getProperty("user.dir");
+				String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\"+fileName};
+				Process p = Runtime.getRuntime().exec(inputArguments);
+				p.waitFor();
+				testStepPassed("Successfully set the attcehment");
+				}else{
+					testStepFailed("Expected attcehment button is missing");
+					}
+			} catch (Exception e) {
+				e.printStackTrace();
+				testStepFailed("Unable to set attachement");
+				}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+			}
 		}
-
-	}
 
 	public void deleteAttachedFile(String option, String fieldValue) {
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
@@ -53,11 +61,10 @@ public class GeneralTabPage extends ApplicationKeywords {
 		String configButton = " Configuration button#xpath=//div[@class='btn-group dropdown']/button[@id='attachment-management' and @title='Maintain Attachments']";
 		String okButtonConfirm="Confirm Ok Button #xpath=//table/following-sibling::span/button[contains(text(),'Ok')]";
 		try {
-			clickOn(configButton);
-			clickOn(radioButton);
-			clickOn(okButton);
-			waitTime(1);
-			clickOn(okButtonConfirm);
+			clickOnElement(configButton, true, true);
+			clickOnElement(radioButton, true, true);
+			clickOnElement(okButton, true, true);
+			clickOnElement(okButtonConfirm, true, true);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

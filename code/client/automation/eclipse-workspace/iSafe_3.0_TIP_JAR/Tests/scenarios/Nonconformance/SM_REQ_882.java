@@ -4,6 +4,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class SM_REQ_882 extends ApplicationKeywords {
@@ -12,6 +13,7 @@ public class SM_REQ_882 extends ApplicationKeywords {
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Nonconformance nonconformance;
+	NC_Type_Setup ncSetup;
 
 	public SM_REQ_882(BaseClass obj) {
 		super(obj);
@@ -23,6 +25,7 @@ public class SM_REQ_882 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
+		ncSetup = new NC_Type_Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		
 		String table= retrieve("table");//PartView
@@ -42,8 +45,8 @@ public class SM_REQ_882 extends ApplicationKeywords {
 		clickOnAccessControlTab("NC Type Setup");
 		nonconformance.clickOnNonConformanceExistingRow(NC_Type, fieldvalue, id);		
 		clickOnTab("UI Configuration");
-		nonconformance.deSelectLabelUIConfigurationMIcons(table, labelName, iconName);
-		nonconformance.clickOnSpecialButton("Save");
+		ncSetup.deSelectLabelUIConfigurationMIcons(labelName, iconName);
+		clickOnConfigurationButton("Save","pageContent");
 		logout();
 		login(username,password);
 		waitTime(5);
@@ -60,7 +63,7 @@ public class SM_REQ_882 extends ApplicationKeywords {
 		nonconformance.promptDrawingNumberNc();
 		
 		
-		if (obj.testFailure ||accessControl.testFailure || nonconformance.testFailure) {
+		if (obj.testFailure ||accessControl.testFailure || nonconformance.testFailure || ncSetup.testFailure) {
 			this.testFailure = true;
 		}
 

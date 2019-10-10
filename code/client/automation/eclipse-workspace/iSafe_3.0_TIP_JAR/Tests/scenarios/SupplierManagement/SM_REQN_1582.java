@@ -4,6 +4,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.GeneralTabPage;
@@ -33,54 +34,24 @@ public class SM_REQN_1582 extends ApplicationKeywords{
 		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnButton("Find");
 		clickOnTab("General");
 		supplierManagement.navigatedTabCheck("General");  
 		gt.labelsCheck("Supplier Type;");
 		gt.verifyDropdownValueisVisible("supplierType");
 		gt.clickOnDropdownBox("supplierType");
-		gt.selectDropdownValueinSuppilerManagement("supplierType", "TYPE2");
+//		gt.selectDropdownValueinSuppilerManagement("supplierType", "TYPE2");
+		selectDropDownValue("Supplier Type",null,true);
 
-
-		if (accessControl.testFailure || supplierManagement.testFailure || gt.testFailure) {
+		if (obj.testFailure || supplierManagement.testFailure || gt.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

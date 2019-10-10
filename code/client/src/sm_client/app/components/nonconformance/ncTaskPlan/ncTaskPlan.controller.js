@@ -47,7 +47,7 @@ class NcTaskPlanController extends NonconformanceController {
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "taskPlanText",
-            "ngChangeEvent": "updateTaskPlanText"
+            "ngChangeEvent": this.updateTaskPlanText
         };
 
         this.resultElement = {
@@ -55,7 +55,7 @@ class NcTaskPlanController extends NonconformanceController {
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "resultsText",
-            "ngChangeEvent": "updateResultText"
+            "ngChangeEvent": this.updateResultText
         };
 
         $scope.$on( 'tip:logout', () => {
@@ -883,21 +883,27 @@ class NcTaskPlanController extends NonconformanceController {
         } );
     }
 
-    updateTaskPlanText () {
+    updateTaskPlanText (scope) {
+        if (!scope) {
+            scope = this;
+        }
         $log.info( 'updateTaskPlanText ' );
-        let row = this.getSelectedRow();
+        let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = angular.copy(this.taskPlanText);
+            row.taskPlanText = angular.copy(scope.taskPlanText);
         }
     }
 
-    updateResultText () {
+    updateResultText (scope) {
+        if (!scope) {
+            scope = this;
+        }
         $log.info( 'updateResultText ' );
-        let row = this.getSelectedRow();
+        let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isResultTextRevised = 'T';
-            row.resultsText = angular.copy(this.resultsText);
+            row.resultsText = angular.copy(scope.resultsText);
         }
     }
 
@@ -1388,6 +1394,78 @@ class NcTaskPlanController extends NonconformanceController {
         }
 
         return isDisabled;
+    }
+
+    getEditorConfigForTaskPlan() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTaskPlanText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableTextArea(true)';
+        editorConfig.bindingOptions = {
+            "value":    'vm.taskPlanText',
+            "readOnly": 'vm.disableTextArea(true)',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResultText() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateResultText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableTextArea(false)';
+        editorConfig.bindingOptions = {
+            "value":    'vm.resultsText',
+            "readOnly": 'vm.disableTextArea(false)',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForTaskCodeSelect() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncTaskCodeText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForTemplateSelect() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncTaskTemplateCodeText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
