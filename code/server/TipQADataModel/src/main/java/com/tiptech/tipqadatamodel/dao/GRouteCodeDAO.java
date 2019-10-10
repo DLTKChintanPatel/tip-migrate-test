@@ -1,4 +1,4 @@
-// LINT_TAG F11A6AAA91315EDE938D2B5550098A222AE2A52444F108598BB87F9720BC35B4
+// LINT_TAG 55798B8116F1C9F6D6AE81E98F88D229008D5238F5040169B11BBFA108AF44F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -817,6 +817,53 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         }
         return queryList(SnSpecInstructions.class, conditions);
+    }
+    
+    public List<SnSpecInstructions> getSnSpecInstForOperationAndPlan(String operationCode, String partNumber, String partRevision, long planNumber, long planRevision, List<String> businessUnitList) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT SPEC_A.* FROM SN_SPEC_INSTRUCTIONS SPEC_A");
+        sb.append("     LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SPEC_EXT");
+        sb.append("     ON SPEC_A.SPEC_INST_SN = SPEC_EXT.SPEC_INST_SN");
+        sb.append("     AND SPEC_A.BUSINESS_UNIT = SPEC_EXT.BUSINESS_UNIT");
+        sb.append("     AND SPEC_A.SPEC_INST_REV = SPEC_EXT.SPEC_INST_REV");
+        sb.append("     INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) SPEC_INST_REV");
+        sb.append("     FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) SPEC_B");
+        sb.append("     ON SPEC_A.SPEC_INST_SN = SPEC_B.SPEC_INST_SN");
+        sb.append("     AND SPEC_A.SPEC_INST_REV = SPEC_B.SPEC_INST_REV");
+        sb.append("     AND SPEC_A.BUSINESS_UNIT = SPEC_B.BUSINESS_UNIT");
+        sb.append("     WHERE SPEC_A.OPERATION_CODE = :operationCode");
+        sb.append("     AND SPEC_A.WORK_ORDER = 'N/A'");
+        sb.append("     AND SPEC_A.R_STATUS = 'A'");
+        
+        if(StringHelper.isNullorEmpty(partNumber)) {
+            sb.append("     AND SPEC_A.PART_NUMBER = 'N/A'");
+        } else {
+            sb.append("     AND SPEC_A.PART_NUMBER = :partNumber");
+        }
+        if(StringHelper.isNullorEmpty(partRevision)) {
+            sb.append("     AND SPEC_A.PART_REVISION = 'N/A'");
+        } else {
+            sb.append("     AND SPEC_A.PART_REVISION = :partRevision");
+        }
+        
+        sb.append("     AND SPEC_EXT.PLAN_NUMBER = :planNumber");
+        sb.append("     AND SPEC_EXT.PLAN_REVISION = :planRevision");
+        sb.append("     AND SPEC_A.BUSINESS_UNIT IN (:businessUnitList)");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString(), SnSpecInstructions.class);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        if(!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(!StringHelper.isNullorEmpty(partRevision)) {
+            query.setParameter("partRevision", partRevision);
+        }
+        
+        return query.list();
     }
     
     public SnSpecInstructions getSnSpecInstructionBySnAndRev(Session session, Long specInstSn, Long specInstRev, List<String> businessUnitList) {

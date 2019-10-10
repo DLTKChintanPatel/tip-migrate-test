@@ -1,4 +1,4 @@
-// LINT_TAG 42E54013ECE24D3F93098BBC9EE3D495310209936618E766EF64E65300071CD
+// LINT_TAG 92E8B31B195F9810374DC503289BEC5F65EE6000FC681B5C87003534B97F86D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1432,13 +1432,14 @@ public class InterfaceToTipQaDAO {
                         projectTask.setHostOrganization(stgProject.getHostOrganization());
                         projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         projectTask.setDateModified(dateUtils.getDateTime());
-                        projectTask.setProjectId(stgProject.getProjectId());
+                        projectTask.setProjectId(stgProject.getHostProjectId());
                         String[] ignoreProperties = getNullPropertyNames(stgProject) ;
                         String[] ignorePropertiesCopy = new String[ignoreProperties.length+1];
                         for(int i = 0; i <ignoreProperties.length ;i++) {
                             ignorePropertiesCopy [i] = ignoreProperties[i];
                         }
                         ignorePropertiesCopy[ignoreProperties.length] = "rStatus";
+                        ignorePropertiesCopy[ignoreProperties.length] = "projectId";
                         copyProperties(stgProject, projectTask, ignorePropertiesCopy);
 
                         Boolean saveResult = false;
