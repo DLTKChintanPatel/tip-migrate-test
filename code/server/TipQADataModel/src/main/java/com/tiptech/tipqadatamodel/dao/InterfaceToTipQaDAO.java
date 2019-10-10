@@ -1883,6 +1883,7 @@ public class InterfaceToTipQaDAO {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         } finally {
@@ -2476,8 +2477,9 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch(Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
+                    "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }
