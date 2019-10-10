@@ -1,4 +1,4 @@
-// LINT_TAG FCCA4FC2DD6227A355F2846873C307D386A18F94A53AD3ED34B9049322CF6573
+// LINT_TAG 727F974D3256DD253C3503734351D9FA256AFA68956C64FB15E5E5C82AAE2023
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -312,18 +312,18 @@ class RIResultController extends ReceivingInspectionController {
                         // TODO:
                         this.openFaiCompletion();
                     } else {
-            if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
-                        this.submitSpcData().then(() => {
-                            this.isInspectionComplete = true;
-                            this.saveRiResult();
-                        }).catch((err) => {
-                            let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        });
+                        if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                            this.submitSpcData().then(() => {
+                                this.isInspectionComplete = true;
+                                this.saveRiResult();
+                            }).catch((err) => {
+                                let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            });
+                        }
                     }
                 }
             }
-        }
         });
     }
 
@@ -468,12 +468,12 @@ class RIResultController extends ReceivingInspectionController {
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
             };
             this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
-                let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
-                operationCode = operationCode ? operationCode : 'N/A';
+                // let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
+                // operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
                     "spcSession": {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
-                        "operationCode": operationCode,
+                        "operationCode": "FROM RI",
                         "partNumber":    this.domain.riIdentRec.riRecord.partNumber,
                         "partRevision":  this.domain.riIdentRec.riRecord.partRevision,
                         "machine":       'FROMRI',
