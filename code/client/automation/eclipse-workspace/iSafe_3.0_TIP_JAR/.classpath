@@ -40,6 +40,8 @@
 	<classpathentry kind="lib" path="ext/com.fasterxml.jackson.databind.jar"/>
 	<classpathentry kind="lib" path="ext/com.fasterxml.jackson.core.jar"/>
 	<classpathentry kind="lib" path="ext/jackson-annotations-2.1.2.jar"/>
+	<classpathentry kind="lib" path="ext/proxy-2.4.2-SNAPSHOT.jar"/>
+    <classpathentry kind="lib" path="ext/zap-api-2.4-v6.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
