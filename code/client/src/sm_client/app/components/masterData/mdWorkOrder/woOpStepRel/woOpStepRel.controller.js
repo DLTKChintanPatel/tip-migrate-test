@@ -600,7 +600,7 @@ class WOOpStepRelController extends MasterDataController {
             "businessUnit": this.userData.businessUnit,
         };
 
-        return dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
