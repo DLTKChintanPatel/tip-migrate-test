@@ -1,4 +1,4 @@
-// LINT_TAG 2BC3AEEAACBCB9A40C3883DE713983051BA75AC8CCA3E14DF132A97583CC8D7D
+// LINT_TAG AF4D1B82C3D70238632C6D783699B928A2D026898218EB55774AFEF864617BC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -911,7 +912,12 @@ public class ShopFloorService {
                 }
             }
         }
-        
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanNumber())) {
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
+            instructions = instructions.stream()                
+                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
+                .collect(Collectors.toList());
+        }
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
         
         for (SnSpecInstructions temp : instructions) {

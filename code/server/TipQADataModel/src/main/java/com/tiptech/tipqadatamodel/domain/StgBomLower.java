@@ -1,4 +1,4 @@
-// LINT_TAG E32C38FD3FF39E13D85799E5510F33453AAA167CFD9E5580B4FDAF35E45E776B
+// LINT_TAG 518ADE9E617B8EC25C953D56072468333C42A89CE0469B466E555FB783D3338E
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -44,6 +44,15 @@ public class StgBomLower extends StgBase {
     private String ecpNumber;
     private Long llCustMtsn;
     private long attachmentGrp;
+    private Long stepOrder;
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
 
     public long getBomLowerId() {
         return bomLowerId;

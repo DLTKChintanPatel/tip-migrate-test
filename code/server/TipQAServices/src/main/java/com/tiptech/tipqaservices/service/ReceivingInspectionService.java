@@ -1,4 +1,4 @@
-// LINT_TAG 7D39CF540B248C3AF40851C0B577407EEAE48638414FFC5B8D9FFBC6C5E80359
+// LINT_TAG 9637EFDC10CEB68D146A41271849EE4E26228850CC43B1DAD095D0E4203C71EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -56,6 +58,8 @@ import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -133,6 +137,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -238,6 +243,7 @@ import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import java.sql.Clob;
@@ -402,7 +408,13 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GCauseCodesDAO gCauseCodesDAO;
-
+    
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+    
+    @Autowired
+    private GVendorSubtiersDAO gVendorSubtiersDAO;
+    
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -6091,4 +6103,21 @@ public class ReceivingInspectionService {
         response.setInventoryList(result);
         return response;
     }
+    
+    public BaseDTO SaveRiSubtierSuppliers(SaveRiSubtierSuppliersRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        List<SubtierSupplierAddDTO> subtierSupplierAddDTOs = request.getSubtierSupplierList();
+        for(SubtierSupplierAddDTO record : subtierSupplierAddDTOs){
+            GVendor gVendor = gVendorDAO.getGVendor( record.getSupplierNumber(), record.getBusinessUnit() );
+            GVendorSites gVendorSites = gVendorSitesDAO.getVendorDetails(record.getBusinessUnit(), record.getSiteCode(), record.getSupplierNumber());
+            if(!isNull(gVendor) && !isNull(gVendorSites)){
+                GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor.getGVendorPk(), gVendorSites.getGVendorSitesPk());
+                if(isNull(gVendorSubtiers)){
+                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk());
+                }
+            }
+        }
+        return response;
+    }
+        
 }

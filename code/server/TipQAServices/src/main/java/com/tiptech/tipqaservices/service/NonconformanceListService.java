@@ -1,4 +1,4 @@
-// LINT_TAG 4CCAE11F579A97BAA37787BA6871CCC57E27EE78EF820A182033E02565EF1B7
+// LINT_TAG 98614ABDF342E6E78FF0BFEFF0E6A8F731F18AE48EB05705994332260FDDF763
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
@@ -65,6 +66,9 @@ public class NonconformanceListService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         if(isNull(request)){
@@ -902,6 +906,10 @@ public class NonconformanceListService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        
+        //Project Access
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
 
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
         List<NcSQMListDTO> ncRecords = new ArrayList<>();

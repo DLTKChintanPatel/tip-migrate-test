@@ -1,4 +1,4 @@
-// LINT_TAG 794843F0F11856FA3E5FE7D9A88DA5EDF440ECB7049532BEC23E7411160797D9
+// LINT_TAG 8D283F71E25A4C4F54B6C4DD4276ABE896927DC8DC807F53469F862449E8D0D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1714,11 +1714,27 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
         
         if (requestObject.getProjectId() != null) {
-            cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+            if (requestObject.getPlanningGroup() != null) {
+                cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+            } 
+            else {
+                cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("projectId", requestObject.getProjectId()))
+                    .add(Restrictions.isNull("projectId"))
+                );
+            }
         }
 
         if (requestObject.getTaskId() != null) {
-            cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+            if (requestObject.getPlanningGroup() != null) {
+                cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+            }
+            else {
+               cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("taskId", requestObject.getTaskId()))
+                    .add(Restrictions.isNull("taskId")) 
+               );
+            }
         }
         if (requestObject.getWarehouse() != null) {
             cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
@@ -1812,5 +1828,16 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return specificInstructions;
+    }
+    
+    public List<SnSpecInstructionsExt> getSpecificInstructionExtByPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria( SnSpecInstructionsExt.class );
+        cr.add( Restrictions.eq( "planRevision", planRevision ) );
+        cr.add( Restrictions.eq( "planNumber", planNumber) );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        List<SnSpecInstructionsExt> response = cr.list();
+        return response;
     }
 }

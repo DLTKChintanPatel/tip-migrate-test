@@ -1,4 +1,4 @@
-// LINT_TAG 2DD5664129366F41A03670D1428F87D4E936F9ABEBDF5E248A6FFE5101B48000
+// LINT_TAG 92E8B31B195F9810374DC503289BEC5F65EE6000FC681B5C87003534B97F86D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1432,13 +1432,14 @@ public class InterfaceToTipQaDAO {
                         projectTask.setHostOrganization(stgProject.getHostOrganization());
                         projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         projectTask.setDateModified(dateUtils.getDateTime());
-                        projectTask.setProjectId(stgProject.getProjectId());
+                        projectTask.setProjectId(stgProject.getHostProjectId());
                         String[] ignoreProperties = getNullPropertyNames(stgProject) ;
                         String[] ignorePropertiesCopy = new String[ignoreProperties.length+1];
                         for(int i = 0; i <ignoreProperties.length ;i++) {
                             ignorePropertiesCopy [i] = ignoreProperties[i];
                         }
                         ignorePropertiesCopy[ignoreProperties.length] = "rStatus";
+                        ignorePropertiesCopy[ignoreProperties.length] = "projectId";
                         copyProperties(stgProject, projectTask, ignorePropertiesCopy);
 
                         Boolean saveResult = false;
@@ -1503,6 +1504,10 @@ public class InterfaceToTipQaDAO {
                     repairOrder.setDateModified(dateUtils.getDateTime());
                     applyOverwriteSettings(logId, agentInfo, stgRepairOrder, repairOrder, newRecord,
                             new HashMap<>(), getNullPropertyNames(stgRepairOrder));
+
+                    repairOrder.setQtyReceived(stgRepairOrder.getQuantityRcvd());
+                    repairOrder.setQtyInWip(stgRepairOrder.getQuantityInWip());
+                    repairOrder.setQtyShipped(stgRepairOrder.getQuantityShipped());
 
                     Boolean saveResult = false;
                     try {
@@ -1878,6 +1883,7 @@ public class InterfaceToTipQaDAO {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         } finally {
@@ -2471,8 +2477,9 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch(Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
+                    "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }
@@ -2979,7 +2986,7 @@ public class InterfaceToTipQaDAO {
                     validStatus.setDateRevised(dateUtils.getCurrentDBDate());
                     validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     validStatus.setInterfaceType(agentInfo.getInterfaceType());
-
+                    validStatus.setStatusDesc(stgAslStatus.getStatusDescription());
                     try {
                         stgAslDAO.saveOrUpdateAslObjects(validStatus);
                         stgAslStatus.setrStatus("C");
