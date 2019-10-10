@@ -1,4 +1,4 @@
-// LINT_TAG 5A21F34148BCEC58295245E084A83DD6CF9E985E53A3DCDBFD54BD69031C3648
+// LINT_TAG ADC3EACB404348FDD8584C43D3AFA85E0A611D6D8EAD531B4479443B33C492A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -296,6 +296,12 @@ public class StgBomDAO {
         stgBomLower.setTraceByShelfLife("F");
         stgBomLower.setTraceByUid("F");
         stgBomLower.setTraceByWorkOrder("F");
+        
+        if(queryResult[10]!= null){
+            Long value = ((BigDecimal)queryResult[10]).longValue();
+            value = value == 1? 10:value;
+            stgBomLower.setStepOrder(value);
+        }
 
 
         if (llComments != null) {
@@ -352,7 +358,12 @@ public class StgBomDAO {
         stgBomLower.setTraceByUid("F");
         stgBomLower.setTraceByWorkOrder("F");
 
-
+        if(queryResult[17]!= null){
+            Long value = ((BigDecimal)queryResult[10]).longValue();
+            value = value == 1? 10:value;
+            stgBomLower.setStepOrder(value);
+        }
+        
         if (llComments != null) {
             ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
