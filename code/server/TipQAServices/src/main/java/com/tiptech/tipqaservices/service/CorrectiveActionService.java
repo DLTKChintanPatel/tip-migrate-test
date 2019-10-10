@@ -1219,6 +1219,7 @@ public class CorrectiveActionService extends BaseDAO {
                                         }
                                     }
                                     linkedDocument.setCasn(caRecord.getCasn());
+                                    linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
                                     correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
                                     caLinkedDocList.add(linkedDocument);
                                 }

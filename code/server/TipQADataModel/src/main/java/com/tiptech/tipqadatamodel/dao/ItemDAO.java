@@ -3293,7 +3293,7 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulPartRev", ulPartRev));
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("bomConfigId", bomConfigId));
-        cr.add(Restrictions.eq("RStatus", 'A'));
+        cr.add(Restrictions.eq("RStatus", "A"));
 
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
 
