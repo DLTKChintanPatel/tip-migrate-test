@@ -940,6 +940,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
                 } else {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+                    if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
+                        this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
+                    }
                 }
 
                 // if (validate == "O") {
