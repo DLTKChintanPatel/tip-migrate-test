@@ -9297,3 +9297,7 @@ OP_CODE_NOT_ADDED_TO_ROUTING = One or more Operation Codes (DATA) for this Plan 
 USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to NCR Relation for Approving This Project
 NCAPPR = Approvals
 THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE = The Supplier Number is not valid. Do you wish to continue?
+USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to NCR Relation for Approving This Project
+DUPLICATE_FRACAS_IDENTIFIER = Duplicate Fracas Identifier
+ENTER_FRACAS_IDENTIFIER = Please enter a valid Fracas Identifier
+USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR or Plan Relation For Approving This Program

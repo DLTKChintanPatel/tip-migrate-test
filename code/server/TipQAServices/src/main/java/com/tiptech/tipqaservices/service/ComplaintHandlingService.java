@@ -1,4 +1,4 @@
-// LINT_TAG 43FBD33F61F46413F661EE1EB227EDC475E8B05FDB09411BAD943D501F602539
+// LINT_TAG 6A91F9CDFBC1FFDD549B474F64C4B101A21B41E9A3FB81E738736D8DF0629CC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3567,10 +3567,13 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(chTypeCaTypeRel.getBusinessUnit());
 
         if(caTypeDAO.getCaType(businessUnitList, chTypeCaTypeRel.getCaType()) != null) {
-        chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
-        complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
-        ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
-                chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+            chTypeCaTypeRel.setBusinessUnit(request.getBusinessUnit());
+            complaintHandlingDAO.saveUpdateChTypeToCaType(chTypeCaTypeRel);
+            ChTypeCaTypeRel updatedChTypeCaTypeRel = complaintHandlingDAO.getChTypeCaTypeRel(
+                    chTypeCaTypeRel.getChType(), chTypeCaTypeRel.getCaType(), request.getBusinessUnit());
+            CaType caType = caTypeDAO.getCaType(businessUnitList, updatedChTypeCaTypeRel.getCaType());
+            ChTypeCaTypeDTO resp = new ChTypeCaTypeDTO(updatedChTypeCaTypeRel, caType.getTypeDesc());
+            response.setChTypeCaTypeRelWithDesc(resp);
             response.setChTypeCaTypeRel(updatedChTypeCaTypeRel);    
         } else {
             response.setMessage("PLEASE_ENTER_A_VALID_CA_TYPE_BEFORE_CONTINUING");

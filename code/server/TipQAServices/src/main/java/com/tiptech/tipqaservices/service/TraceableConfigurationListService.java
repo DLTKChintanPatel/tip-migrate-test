@@ -1,4 +1,4 @@
-// LINT_TAG CE6F125B2AD4BCC02D9200B0387E5E0E3E93A259568FFF8629A5E73078513E39
+// LINT_TAG 393EF656ED3AE21EC31F5D2928BF468E359D7AB77755F5C44A1944E5DE7CE41A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
@@ -2024,34 +2025,38 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public TcBOMResponseDTO getTraceableBOM(TcBOMRequestDTO req) {
+    public TcBOMResponseDTO getTraceableBOM(TcBOMRequestDTO req) throws Exception {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        SnBomUpper upper = itemDAO.getBomUpper(req.getUlsn(), req.getRev(), req.getBusinessUnit());
-        if(upper != null){
-            GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
-            upper.setPartDesc(upperItem.getPartDesc());
-            upper.setExternallyManaged(upperItem.getExternallyManaged());
-            upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
-            response.setUpperLevel(upper);
-            List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), req.getBusinessUnit());
-            for(SnBomLower temp : lower) {
-                GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
-                if(item != null) {
-                    temp.setPartDesc(item.getPartDesc());
-                    temp.setExternallyManaged(item.getExternallyManaged());
-                    temp.setPartCriticalityCode(item.getPartCriticalityCode());
+        try {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            SnBomUpper upper = itemDAO.getBomUpper(req);
+            if (upper != null) {
+                GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
+                upper.setPartDesc(upperItem.getPartDesc());
+                upper.setExternallyManaged(upperItem.getExternallyManaged());
+                upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+                response.setUpperLevel(upper);
+                List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), req.getBusinessUnit());
+                for (SnBomLower temp : lower) {
+                    GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
+                    if (item != null) {
+                        temp.setPartDesc(item.getPartDesc());
+                        temp.setExternallyManaged(item.getExternallyManaged());
+                        temp.setPartCriticalityCode(item.getPartCriticalityCode());
+                    }
+
+                    if (temp.getSnBomLowerExt() != null) {
+                        String[] excludedProperties = {"snBomLowerPk"};
+                        PropertyHelper.copyProperties(temp.getSnBomLowerExt(), temp, excludedProperties);
+                    } else {
+                        temp.setTraceByInventoryItemNumber("F");
+                    }
+
+                    response.addLowerLevels(temp);
                 }
-                
-                if(temp.getSnBomLowerExt() != null) {
-                    String[] excludedProperties =  {"snBomLowerPk"};
-                    PropertyHelper.copyProperties(temp.getSnBomLowerExt(), temp, excludedProperties);
-                } else {
-                    temp.setTraceByInventoryItemNumber("F");
-                }
-                
-                response.addLowerLevels(temp);
             }
+        } catch (org.hibernate.NonUniqueResultException ohn) {
+            response.setMessage(PropertyUtil.getString("SN_UPPER_BOM_EXISTS"));
         }
         return response;
     }
@@ -2078,7 +2083,7 @@ public class TraceableConfigurationListService {
                     return response;
                 }
 
-                TcBOMRequestDTO currentBomReq = new TcBOMRequestDTO();
+                TcBOMRequestDTO currentBomReq = buildTcBOMRequestDTO(req.getUpper());
                 currentBomReq.setUlsn(req.getCopyUlsn());
                 currentBomReq.setBusinessUnit(req.getBusinessUnit());
                 TcBOMResponseDTO currentBom = getTraceableBOM(currentBomReq);
@@ -2126,7 +2131,7 @@ public class TraceableConfigurationListService {
             }
 
             if(isNullorEmpty(response.getMessage())) {
-                TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                TcBOMRequestDTO getRequest = buildTcBOMRequestDTO(req.getUpper());
                 getRequest.setBusinessUnit(userInfo.getBusinessUnit());
                 response = getTraceableBOM(getRequest);
             }
@@ -2149,9 +2154,13 @@ public class TraceableConfigurationListService {
             SnBomUpper bomUpperLevel = req.getUpper();
             List<SnBomLower> bomLowerList = req.getLowerList();
             updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
+            TcBOMRequestDTO upperOldBomReqCheckDTO = buildTcBOMRequestDTO(bomUpperLevel);
+            upperOldBomReqCheckDTO.setBusinessUnit(req.getBusinessUnit());
             //get old record to turn inactive
-            SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, req.getBusinessUnit());
-            upperOld.setRStatus("I");
+            SnBomUpper upperOld = itemDAO.getBomUpper(upperOldBomReqCheckDTO);
+            if (upperOld != null) {
+                upperOld.setRStatus("I");
+            }
             if(req.isUlMemoTextEdited()) {
                 bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
             }
@@ -2168,12 +2177,18 @@ public class TraceableConfigurationListService {
             }
 
             if(isNullorEmpty(response.getMessage())) {
-                TcBOMRequestDTO getRequest = new TcBOMRequestDTO(req.getUpper().getUlsn());
+                TcBOMRequestDTO getRequest = buildTcBOMRequestDTO(req.getUpper());
                 getRequest.setBusinessUnit(userInfo.getBusinessUnit());
                 response = getTraceableBOM(getRequest);
             }
         }
         return response;
+    }
+    
+    private TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
+        TcBOMRequestDTO tcBOMRequestDTO =  new TcBOMRequestDTO();
+        BeanUtils.copyProperties(tcBOMRequestDTO, snBomUpper);
+        return tcBOMRequestDTO;
     }
 
     public boolean checkTcItemConfigurationRequired(TcBOMUpdateRequestDTO req, TcBOMResponseDTO response, List<String> buList) {
