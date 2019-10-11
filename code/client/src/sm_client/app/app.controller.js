@@ -1,4 +1,4 @@
-// LINT_TAG E29F42AFBC51DC435CD8E3EC00AAE84634B295D899905859A45499F30399BA53
+// LINT_TAG 2B1F37608C81D030FA86DA45A8DB581C7CA998A91B471E40EBBA80EFB11E37CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4189,8 +4189,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFracasIdentifier953'),
                                         "name":       lang.FRACAS_IDENTIFIER,
-                                        "url":        "app.fracas.fracaslist",
-                                        "parentName": "app.fracas",
+                                        "url":        "app.codemaintenance.fracas.fracasquery",
+                                        "parentName": "app.codemaintenance.fracas",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
                                     {
