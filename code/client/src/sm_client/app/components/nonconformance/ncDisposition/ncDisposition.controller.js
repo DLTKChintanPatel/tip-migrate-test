@@ -1,4 +1,4 @@
-// LINT_TAG 6CC6B5A0C2EF22BDCF80F2AC8891E1C73710CA25DABEFD64EA1B7F3B2679208D
+// LINT_TAG 23D52727711B904FE8438A70B1AE96D5E77CBE907363080378580F1D64BEF73B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1108,7 +1108,7 @@ class ncDispositionController extends NonconformanceController {
     process () {
         if (!this.useDispositionManager) {
             this.processClick = true;
-            this.validateNclinesData().then(result => {
+            this.validateNclinesData(true).then(result => {
                 this.saveData().then(() => {
                     if (this.validateQty()) {
                         this.processToNextNcStatus();
@@ -1141,11 +1141,19 @@ class ncDispositionController extends NonconformanceController {
 
         angular.element( '#warningMessYesNoNcDisp' ).modal( 'hide' );
         this.focusId = '';
-
-        if (this.validateNclinesRequired()) {
-            this.saveData().catch(() => {
+        let onProcess = this.onProcess;
+        this.validateNclinesDataWithoutMemos(onProcess).then( () => {
+            this.saveData().then( () => {
+                //Process => Do not forget to process when there are M validations
+                if (onProcess) {
+                    if (this.validateQty()) {
+                        this.processToNextNcStatus();
+                    }
+                }
+            } ).catch(() => {
             });
-        }
+        }, () => {
+        } );
     }
 
     clickWarningNo () {
@@ -1208,14 +1216,14 @@ class ncDispositionController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesData () {
+    validateNclinesData (onProcess) {
         // $log.info("validateNclinesData");
         let deferred = this.$q.defer();
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
         let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclinesD);
         Promise.all( [ promise1, promise2 ] ).then(() => {
-            this.validateNclinesRequired(0, deferred);
+            this.validateNclinesRequired(0, deferred, onProcess);
         }, () => {
             deferred.reject("nclines not valid");
         });
@@ -1223,7 +1231,18 @@ class ncDispositionController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesRequired (index, deferred) {
+    validateNclinesDataWithoutMemos (onProcess) {
+        let deferred = this.$q.defer();
+        this.origIdx = this.scope.currentNumber;
+        setTimeout( () => {
+            this.validateNclinesRequired( 0, deferred, onProcess );
+        }, () => {
+            deferred.reject( "nclines not valid" );
+        }, 1 );
+        return deferred.promise;
+    }
+
+    validateNclinesRequired (index, deferred, onProcess) {
         if (index < this.ncData.nclinesD.length) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine(index);
@@ -1276,11 +1295,12 @@ class ncDispositionController extends NonconformanceController {
                     deferred.reject('nclines not valid');
                     return;
                 } else if (this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty(this.ncLineItem.ncInvestigation)) {
-                    if (!this.userClickedOkayForNcInvestWarning.includes(i)) {
+                    if (!this.userClickedOkayForNcInvestWarning.includes(index)) {
                         this.lookUpUIElementById.ncInvestigation.drawRedBorder = true;
-                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
-                        this.currentLineIndex = i;
+                        this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.letterAndLine;
+                        this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
+                        this.onProcess = onProcess;
                         angular.element('#warningMessYesNoNcDisp').modal('show');
                         this.checkModifyNclineD();
                         this.checkViewUpdate();
@@ -1319,7 +1339,7 @@ class ncDispositionController extends NonconformanceController {
                 deferred.reject('nclines not valid');
                 return;
             } else {
-                this.validateNclinesRequired(index + 1, deferred);
+                this.validateNclinesRequired(index + 1, deferred, onProcess);
             }
         } else {
             this.scope.currentNumber = this.origIdx;
