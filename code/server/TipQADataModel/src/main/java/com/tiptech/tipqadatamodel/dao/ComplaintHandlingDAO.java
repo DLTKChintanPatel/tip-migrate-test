@@ -1,4 +1,4 @@
-// LINT_TAG 2C876073CA616FDCB71479EC7D4ED845F2FB55F77BED7956423F534538258DC3
+// LINT_TAG BAE0FF88C2F2D9C4E259927998A1BFF4820C3FBCD6701250D9DE34F08156F447
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1107,7 +1107,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("ID1.LASTNAME ASSIGN_LAST, \n");                             // 70
         sql.append("ID2.FIRSTNAME AUTHOR_FIRST, \n");
         sql.append("ID2.LASTNAME AUTHOR_LAST, \n");
-        sql.append("CH_PRODUCT.PART_NUMBER ");
+        sql.append("CH_PRODUCT.PART_NUMBER, \n");
+        sql.append("IM.PROPRIETARY, \n");
+        sql.append("IM.COUNTRY_CODE ");
 
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -1122,6 +1124,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("LEFT JOIN AC_IDS ID1 ON ID1.LOGINID = CH_IDENTIFICATION.CH_WHO_RESP \n");
         sql.append("LEFT JOIN AC_IDS ID2 on ID2.LOGINID = CH_IDENTIFICATION.CH_AUTHOR \n");
         sql.append("LEFT JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER IM ON CH_PRODUCT.PART_NUMBER = IM.PART_NUMBER AND IM.BUSINESS_UNIT IN ( :buList ) \n");
 
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1308,6 +1311,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setAuthorName(StringHelper.getConcatenatedString(slist, " "));
             idx++;
             dto.setPartNumber((String)item[idx]);
+            idx++;
+            dto.setProprietary((String)item[idx]);
+            idx++;
+            dto.setCountryCode((String)item[idx]);
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
