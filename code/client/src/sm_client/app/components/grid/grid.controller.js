@@ -1,4 +1,4 @@
-// LINT_TAG 40FF1D2AD37F463D5FAE249107AC53C507A08CFB16728ED4A7D9F7E942DE95EE
+// LINT_TAG FB573D90EE14FE37D21D0F98DD57F5E35909464A0FAAAE5A9B2069AAC7C87F03
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -517,6 +517,17 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
     // }).dxPopup("instance");
 
     var toolbar = [
+        {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.CLEAR_FILTERS,
+                "icon":    "clearformat",
+                "onClick": function ( e ) {
+                    dataGrid.clearFilter();
+                }
+            }
+        },
         {
             "location": "after",
             "widget":   "dxSelectBox",
