@@ -1,4 +1,4 @@
-// LINT_TAG 6888E747BD40F5AD6DA4AEA06840E1894E74B562231F8A41CC6741CE4558DD90
+// LINT_TAG 20C8010731255C7448FF849B327E7D78AD5104D44F5D12450D2A86835ED2D542
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -587,7 +587,10 @@ class NonTraceableResultController extends RIResultController {
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            openRiAuditTrailModal(params);
+            this.findFormLoaded.riaudittrailmodal = true;
+            this.timeout(() => {
+                openRiAuditTrailModal(params);
+            }, 0);
         }
     }
 
@@ -630,7 +633,10 @@ class NonTraceableResultController extends RIResultController {
                                     }
                                 }
                             }
-                            openRIAssociatedSubTierSuppliersListingModal();
+                            this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
+                            this.timeout(() => {
+                                openRIAssociatedSubTierSuppliersListingModal();
+                            }, 0);
                         });
                 }
             });
