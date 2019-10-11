@@ -130,7 +130,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" 
                         ng-model="vm.domain.currentSelectedRecord.workOrder"
-                        ng-disabled="!vm.domain.newRecord"
+                        ng-disabled="!vm.domain.newRecord || !vm.domain.currentSelectedRecord.ulPartNumber"
                      name="none" autocomplete="off">
                     <span ng-click="vm.domain.newRecord && vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 66px)" class="form-control-feedback"
                         ng-disabled="!vm.domain.newRecord"
