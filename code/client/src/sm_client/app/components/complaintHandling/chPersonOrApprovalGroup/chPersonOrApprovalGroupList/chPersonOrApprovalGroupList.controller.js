@@ -17,6 +17,8 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         this.userData = this.dataService.getUser().getUserData();
         this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
         this.vari = this.dataService.returnLanguage();
+        this.chPersonOrApprovalGroupGridContainer = "chPersonOrApprovalGroupGridContainer";
+        this.chPersonOrApprovalGroupListGenericName = "chPersonOrApprovalGroupListGenericName";
         this.loadData();
 
         this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
@@ -44,6 +46,10 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         } else {
             this.chPersonOrApprovalGroupGridData = [];
         }
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.chPersonOrApprovalGroupGridData.slice(),
+            "paginate": false
+        });
         this.chPersonOrApprovalGroupListGridConfig = this.listGetGridConfig(this);
     }
 

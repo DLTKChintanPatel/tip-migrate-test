@@ -50,7 +50,7 @@ class IntervalTypeController extends CodeMaintenanceController {
     saveData(record) {
         let params = {
             "isNew":                    this.domain.newRecord,
-            "businessUnit":             this.userData.businessUnit,
+            "businessUnit":             record.businessUnit,
             "intervalType":             record.intervalType,
             "intervalDesc":             record.intervalDesc,
             "status":                   "A",
@@ -65,19 +65,20 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push(params);
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].intervalDesc   = data.intervalDesc;
-                    }
+                    this.domain.currentSelectedRecord = {};
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
                     this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.businessUnit = record.businessUnit;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-
                     this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? "T" : "F";
                     this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? "T" : "F";
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push(this.domain.currentSelectedRecord);
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex]   = this.domain.currentSelectedRecord;
+                    }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }

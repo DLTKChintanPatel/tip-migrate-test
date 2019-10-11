@@ -1,4 +1,4 @@
-// LINT_TAG F5430A269CCFF9F960101A757D2CBAED97DFA3FEB8036786FD516AF9138CE141
+// LINT_TAG BC755964F395A2FCA44FCBBA7F7B63736325858413A3BBDE96FE75FEABCB4F58
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -109,9 +109,16 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.paging = {
             "enabled": false
         };
-        gridConfig.scrolling = {
+        gridConfig.grouping = {
+            "autoExpandAll": true,
+            "expandMode":    "rowClick"
+        },
+        gridConfig.groupPanel = {
+            "visible": true
+        },
+        /*gridConfig.scrolling = {
             "mode": "infinite"
-        };
+        };*/
         gridConfig.selection = { "mode": 'multiple' },
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -121,9 +128,9 @@ class ItemMasterListController extends ItemMasterController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        
+
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode ='virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -215,9 +222,11 @@ class ItemMasterListController extends ItemMasterController {
     loadClickedRowData(e, isNavigate) {
         this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
         this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
-        this.changeSelectedRow();
-        if (isNavigate) {
-            this.navigateToDetailPage();
+        if (this.itemmasterdomain.selectedListRow) {
+            this.changeSelectedRow();
+            if (isNavigate) {
+                this.navigateToDetailPage();
+            }
         }
     }
 

@@ -1,10 +1,8 @@
-// LINT_TAG 3C7AF9C65DECD4C732D1FD99F5162F4ACC7B2B5E5D96C12C26EBDAFA5FC3C72D
+// LINT_TAG 6070712EE963A8B52009717D87FCA3F5EBCAFD121113955F4B54A050DE7EC38
 
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 // import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 // import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
@@ -66,12 +64,12 @@ class ItemMasterController extends ComponentController {
         this.domain.headerData.partNumber = data ? data.partNumber : "";
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
-        if (data.manufacturingPlanRequired) {
+        if (data && data.manufacturingPlanRequired) {
             this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
             this.domain.headerData.manufacturingPlanRequired = 'no';
-            this.domain.headerData.planningApprovalType = data.planningApprovalType;
+            this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
     }
 

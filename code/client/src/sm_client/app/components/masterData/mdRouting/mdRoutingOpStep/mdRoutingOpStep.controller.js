@@ -423,6 +423,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
                             e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
                             e.row.data.reworkStep = self.operationCodes[i].reworkStep;
+                            e.row.data.operationDesc = self.operationCodes[i].operationDesc;
                             // e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
                             // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
@@ -765,6 +766,13 @@ class mdRoutingOpStepController extends mdRoutingController {
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             this.gridKey.operationCode = rows[0].operationCode;
             this.gridKey.launchExternalType = rows[0].launchExternalType;
+            this.gridKey.reworkStep = rows[0].reworkStep;
+            this.gridKey.opControlInspection = rows[0].opControlInspection;
+            this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
+            this.gridKey.opControlOsp = rows[0].opControlOsp;
+            this.gridKey.opcodeRevision = rows[0].opcodeRevision;
+            this.gridKey.operationDesc = rows[0].operationDesc;
+            this.gridKey.businessUnit = rows[0].businessUnit;
             this.opRecordedEdited = true;
         }
     }
