@@ -1,4 +1,4 @@
-// LINT_TAG F390CF4D998BE70FC473123D0CAD13478EEB153847E5E67E2EE92DD86160C258
+// LINT_TAG 86722E4B88A60675CBE3632CB44EA121A1401A4101DAEBF7E675A3A9758E1DBE
 'use strict';
 import $log from 'hlog';
 
@@ -15,18 +15,18 @@ class ProgramCodeDomain {
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +38,7 @@ class ProgramCodeDomain {
 
     dumpToLog () {
         $log.info( 'ProgramCodeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new ProgramCodeDomain();

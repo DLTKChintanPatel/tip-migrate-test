@@ -38,7 +38,7 @@
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()"
                             ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()"
-                            ng-hide="vm.ncRecord.ncStatus == 'NEW' || vm.ncLineItem.detailTaskPlanReq == 'F'"
+                            ng-hide="vm.ncRecord.ncStatus == 'NEW' || vm.ncLineItem.detailTaskPlanReq == 'F' || (vm.ncRecord.ncStatus == 'WPD' && vm.ncType.activateDis == 'T') || (vm.ncRecord.ncStatus == 'SPR' && vm.ncType.activateDis == 'T')"
                             ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openPopup75()"
                             ng-hide="vm.ncType.typePrePopup != 75"
@@ -119,6 +119,7 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">

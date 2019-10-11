@@ -1,4 +1,4 @@
-// LINT_TAG 727F974D3256DD253C3503734351D9FA256AFA68956C64FB15E5E5C82AAE2023
+// LINT_TAG 15FA1898EE096C4CC63D8F85A0BB071A635ABD3E2706CEEF39B7CB5DC0057E11
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,7 @@ class RIResultController extends ReceivingInspectionController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.isInspectionComplete = true;
+        this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
@@ -235,7 +236,10 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     drilldownInspectedBy() {
-        this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.tipmemotextfindform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     // Fai Completion
@@ -792,7 +796,10 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     openRiNcHistoryModal() {
-        openRiNcHistoryModal();
+        this.findFormLoaded.rinchistorymodal = true;
+        this.timeout(() => {
+            openRiNcHistoryModal();
+        }, 0);
     }
 
     showWarningMessages(message) {
@@ -921,7 +928,10 @@ class RIResultController extends ReceivingInspectionController {
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        openStandaloneSpcPastResultsDetails(params);
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+        this.timeout(() => {
+            openStandaloneSpcPastResultsDetails(params);
+        }, 0);
     }
 
     allowGenerateNc() {
@@ -1289,7 +1299,10 @@ class RIResultController extends ReceivingInspectionController {
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
-        openLinkedNcCreationPrompt(this, params);
+        this.findFormLoaded.tiplinkednccreationprompt = true;
+        this.timeout(() => {
+            openLinkedNcCreationPrompt(this, params);
+        }, 0);
     }
 
     isSerialControlled(mrbSerials) {
@@ -1338,8 +1351,11 @@ class RIResultController extends ReceivingInspectionController {
 
     // Standard Remarks
     openStandardRemarks() {
-        angular.element('#memoTextQuery').modal('show');
-        openMemoTextFindForm(this, "appliesToRiResult");
+        this.findFormLoaded.tipmemotextfindform = true;
+        this.timeout(() => {
+            angular.element('#memoTextQuery').modal('show');
+            openMemoTextFindForm(this, "appliesToRiResult");
+        }, 0);
     }
 
     memoTextFindFormGridClickOK(data, attachmentGrp) {

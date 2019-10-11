@@ -430,11 +430,11 @@
 </div>
 
 <!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipcommoncriteriafindform"></tipcommoncriteriafindform>
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
+<tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipassetnumberfindform"></tipassetnumberfindform>
 
 <!-- Custom Modal -->
 <div class="modal fade" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

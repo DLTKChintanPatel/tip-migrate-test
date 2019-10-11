@@ -1,4 +1,4 @@
-// LINT_TAG 16C18AF6B0FA36905AE2AB4CE29DD649E34AC1F97914ED59E330563E1C728A1C
+// LINT_TAG D08F03C0AEBD3E0ADAD7386628F805E8C1BD01267891A642B29D300BBF4F6438
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -53,7 +53,9 @@ class OperationCodeDefectController extends OperationCodeController {
     openDefectFindForm () {
         $log.info( 'OPEN_DEFECT_POPUP' );
         angular.element( '#defectCodeQuery' ).modal( 'show' );
-        openDefectCodeFindForm( this, 'SN' );
+        let findFormParams = {};
+        findFormParams.moduleType = "SN";
+        openDefectCodeFindForm( this, findFormParams );
     }
     clickDelete () {
         $log.info( "clickDelete" );

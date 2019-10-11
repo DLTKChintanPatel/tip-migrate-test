@@ -1,4 +1,4 @@
-// LINT_TAG E29F42AFBC51DC435CD8E3EC00AAE84634B295D899905859A45499F30399BA53
+// LINT_TAG A1DA439CC8E3EA76808AA415B984C24BB031073959A26B25CB6177547A28FA84
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4189,8 +4189,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFracasIdentifier953'),
                                         "name":       lang.FRACAS_IDENTIFIER,
-                                        "url":        "app.fracas.fracaslist",
-                                        "parentName": "app.fracas",
+                                        "url":        "app.codemaintenance.fracas.fracasquery",
+                                        "parentName": "app.codemaintenance.fracas",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
                                     {
@@ -4263,27 +4263,28 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.programcode",
                                         "accessType": this.userData.menuAccessMap.MDfrmProgram953 ? this.userData.menuAccessMap.MDfrmProgram953.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmProject953'),
-                                        "name":       lang.PROJECT,
-                                        "url":        "app.codemaintenance.project.projectquery",
-                                        "parentName": "app.codemaintenance.project",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmRepairOrders953'),
-                                        "name":       lang.REPAIR_ORDER,
-                                        "url":        "app.codemaintenance.repairorder.repairorderquery",
-                                        "parentName": "app.codemaintenance.repairorder",
-                                        "accessType": this.userData.menuAccessMap.MDfrmRepairOrders953 ? this.userData.menuAccessMap.MDfrmRepairOrders953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
-                                        "name":       lang.STANDARD_TEXT,
-                                        "url":        "app.codemaintenance.standardtext.standardtextquery",
-                                        "parentName": "app.codemaintenance.standardtext",
-                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
-                                    },
+                                    // three following menu items are also in masterData
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmProject953'),
+                                    //     "name":       lang.PROJECT,
+                                    //     "url":        "app.codemaintenance.project.projectquery",
+                                    //     "parentName": "app.codemaintenance.project",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmRepairOrders953'),
+                                    //     "name":       lang.REPAIR_ORDER,
+                                    //     "url":        "app.codemaintenance.repairorder.repairorderquery",
+                                    //     "parentName": "app.codemaintenance.repairorder",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmRepairOrders953 ? this.userData.menuAccessMap.MDfrmRepairOrders953.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
+                                    //     "name":       lang.STANDARD_TEXT,
+                                    //     "url":        "app.codemaintenance.standardtext.standardtextquery",
+                                    //     "parentName": "app.codemaintenance.standardtext",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
+                                    // },
                                     {
                                         "name":       lang.WAREHOUSE,
                                         "url":        "app.codemaintenance.warehouse.warehousequery",

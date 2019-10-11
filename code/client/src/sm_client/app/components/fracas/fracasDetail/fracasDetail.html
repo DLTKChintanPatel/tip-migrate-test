@@ -6,7 +6,7 @@
             </div>
             <div class="col-md-8 col-sm-6">
                 <input type='text' class="form-control" ng-model="vm.domain.selectedRow.fracasIdentifier"
-                    readonly name="none" autocomplete="off"></input>
+                   ng-disabled="vm.domain.viewOnly || vm.domain.selectedRow.rStatus == 'I' || (vm.domain.selectedRow.fracasIdentifier != null && !vm.domain.recordEdited) " name="none" autocomplete="off"></input>
             </div>
         </div>
         <div class="row">
