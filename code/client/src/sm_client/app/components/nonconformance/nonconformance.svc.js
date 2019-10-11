@@ -1,4 +1,4 @@
-// LINT_TAG D3DD408F91BAE7110F4A586212A078AEF471B8138BDDFF8F0D046758F3B30DB9
+// LINT_TAG CD90C4BC1249ED1C05103EC727320D5A5BCCDFCEA600EB5137CB59AAE0CCFAD7
 'use strict';
 
 class NonconformanceService {
@@ -81,76 +81,76 @@ class NonconformanceService {
                 "caption":   lang.SUBSCRIPTION_IDENTIFIER
             },
             {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME,
+                "alignment":    'center',
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang.LAST_NAME,
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'deptNum',
-                "caption":   lang.DEPARTMENT_NUMBER,
+                "alignment":    'center',
+                "dataField":    'deptNum',
+                "caption":      lang.DEPARTMENT_NUMBER,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'deptName',
-                "caption":   lang.DEPARTMENT_NAME,
+                "alignment":    'center',
+                "dataField":    'deptName',
+                "caption":      lang.DEPARTMENT_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'phone',
-                "caption":   lang.PHONE,
+                "alignment":    'center',
+                "dataField":    'phone',
+                "caption":      lang.PHONE,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'phoneExtension',
-                "caption":   lang.PHONE_EXTENSION,
+                "alignment":    'center',
+                "dataField":    'phoneExtension',
+                "caption":      lang.PHONE_EXTENSION,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'email',
-                "caption":   lang.EMAIL,
+                "alignment":    'center',
+                "dataField":    'email',
+                "caption":      lang.EMAIL,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'personnelTitle',
-                "caption":   lang.TITLE_OCCUPATION,
+                "alignment":    'center',
+                "dataField":    'personnelTitle',
+                "caption":      lang.TITLE_OCCUPATION,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType" : 'date',
-                "caption":   lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":  'readonly',
+                "alignment":     'center',
+                "dataField":     'dateModified',
+                "dataType":      'date',
+                "caption":       lang.DATE_REVISED,
+                "allowEditing":  false,
+                "cssClass":      'readonly',
                 "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             }
         ];
         return columns;

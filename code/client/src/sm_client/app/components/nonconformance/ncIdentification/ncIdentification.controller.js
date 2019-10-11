@@ -4053,6 +4053,7 @@ class NcIdentificationController extends NonconformanceController {
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
