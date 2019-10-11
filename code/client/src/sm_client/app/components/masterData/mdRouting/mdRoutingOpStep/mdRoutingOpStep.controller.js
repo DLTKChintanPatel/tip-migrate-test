@@ -30,6 +30,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
             this.opStepListGridData = this.domain.routingData.operationSteps;
+            this.fillOpCodeDesc();
         }
         this.domain.applyOrCancelShow = false;
 
@@ -50,6 +51,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
             self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -278,6 +280,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         }
                         this.domain.applyOrCancelShow = false;
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.fillOpCodeDesc();
                         this.openMassUpdate();
                     }
                 });
@@ -573,6 +576,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 } else {
                     this.operationCodes = data.data.operationList;
                     this.gridListConfig = this.getListGridConfigs();
+                    this.fillOpCodeDesc();
                 }
             });
     }
@@ -600,9 +604,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationDesc',
-                "caption":   lang.DESCRIPTION,
+                "alignment":    'center',
+                "dataField":    'operationDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
@@ -774,6 +779,20 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
             this.opRecordedEdited = true;
+        }
+    }
+
+    fillOpCodeDesc() {
+        if (this.opStepListGridData) {
+            for (let i = 0; i < this.opStepListGridData.length ; i++) {
+                innerLoop:
+                for (let j = 0; j < this.operationCodes.length ; j++) {
+                    if (this.opStepListGridData[i].operationCode == this.operationCodes[j].operationCode) {
+                        this.opStepListGridData[i].operationDesc = this.operationCodes[j].operationDesc;
+                        break innerLoop;
+                    }
+                }
+            }
         }
     }
 }
