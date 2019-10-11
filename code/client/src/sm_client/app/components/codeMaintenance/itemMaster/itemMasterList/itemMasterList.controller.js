@@ -1,4 +1,4 @@
-// LINT_TAG C19EA00D59231E43AF522370BC3F92D4097EC56EF821F81A543CDACFBDD8D7EC
+// LINT_TAG BC755964F395A2FCA44FCBBA7F7B63736325858413A3BBDE96FE75FEABCB4F58
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -222,9 +222,11 @@ class ItemMasterListController extends ItemMasterController {
     loadClickedRowData(e, isNavigate) {
         this.itemmasterdomain.currentItemMasterRecordIndex = this.itemmasterdomain.currentGridResults.indexOf( e.data );
         this.itemmasterdomain.selectedListRow = this.itemmasterdomain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex];
-        this.changeSelectedRow();
-        if (isNavigate) {
-            this.navigateToDetailPage();
+        if (this.itemmasterdomain.selectedListRow) {
+            this.changeSelectedRow();
+            if (isNavigate) {
+                this.navigateToDetailPage();
+            }
         }
     }
 
