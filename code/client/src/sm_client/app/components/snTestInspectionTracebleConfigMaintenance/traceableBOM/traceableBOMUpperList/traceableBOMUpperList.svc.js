@@ -68,7 +68,27 @@ class TraceableBOMUpperListService {
                 "alignment": 'center',
                 "dataField": 'partPlanner',
                 "caption":   lang.PART_PLANNER
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'externallyManaged',
+                "caption":   lang.EXTERNALLY_MANAGED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
+            },
         ];
         return columns;
     }
