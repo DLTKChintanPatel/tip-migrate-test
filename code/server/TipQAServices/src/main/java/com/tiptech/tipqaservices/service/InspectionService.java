@@ -1572,6 +1572,10 @@ public class InspectionService {
         if ( inputInspectionCriteriaDTO.getPreloadQtyType() != null ) {
             switch ( inputInspectionCriteriaDTO.getPreloadQtyType() ) {
                 case "1":
+                    // 37411 : setting serial num if only one
+                    if(serialsList != null && serialsList.size() == 1){
+                        serialnum = serialsList.get(0);
+                    }
                     ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
                     critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
                     addNewIpNumCustomDataCalc(dto, ipNumResult);
