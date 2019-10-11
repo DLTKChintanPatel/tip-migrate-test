@@ -1,11 +1,11 @@
-// LINT_TAG BA2BB24A70591A275BDAE07FEB47D66DF2542F89729141B0E863D3B1735FB254
+// LINT_TAG A9A62C79991393777C5EF6AC31794E44C5EF9CD8CC9147162CE0B67C657EA985
 'use strict';
 import $log from 'hlog';
-import ProgramCodeController from '../programCode.controller'
+import ProgramCodeController from '../programCode.controller';
 
 class ProgramCodeQueryController extends ProgramCodeController {
     constructor(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
-        super(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope)
+        super(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,35 +13,34 @@ class ProgramCodeQueryController extends ProgramCodeController {
         this.programCodeQueryService = programCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.programCodeService = programcodeservice;
-        this.domain = programcodedomain;     
+        this.domain = programcodedomain;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            programCode: this.domain.queryData.programCode,
-            programDesc: this.domain.queryData.programDesc,
-            appliesToFracas: this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
-            useAutogenTraceInRi: this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
-            useProgramMrbAppr: this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "programCode":         this.domain.queryData.programCode,
+            "programDesc":         this.domain.queryData.programDesc,
+            "appliesToFracas":     this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
+            "useAutogenTraceInRi": this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
+            "useProgramMrbAppr":   this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
+            "rStatus":             this.domain.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit
         };
         this.dataService.getProgramCodeList( params )
             .then( data => {
                 $log.info( 'getProgramCodeList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.programCodes;
@@ -51,7 +50,6 @@ class ProgramCodeQueryController extends ProgramCodeController {
                 }
             } );
     }
-  
 }
 
 export default ProgramCodeQueryController;

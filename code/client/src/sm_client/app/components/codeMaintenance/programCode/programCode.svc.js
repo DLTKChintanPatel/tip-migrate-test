@@ -1,11 +1,11 @@
-// LINT_TAG 4210A5199DC91275884846099B0C2D54C0E7C7A88508E1879E4BE05C73224984
+// LINT_TAG 84811A5BD6B4872DD94A99618200D393BDE411B63709175D8B64B51CE8B26359
 'use strict';
 
 class ProgramCodeService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
-    
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ProgramCodeService( dataService );
