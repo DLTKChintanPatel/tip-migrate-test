@@ -1,4 +1,4 @@
-// LINT_TAG 2990796D505AB19B6B2CF112D429978D8A3ED4D46E66C2E7A34A9143548CA86
+// LINT_TAG E9CFE815669728F5C9EB8F098B5669DC3F82B6C01D8AA244A8E6631E144C95B8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,8 @@ public class GSerialAssign  extends DomainBase {
      protected String fromHost;
      protected String hostMrpType;
      protected String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date hostLastImportDate;
      
      //Non Db Fields
