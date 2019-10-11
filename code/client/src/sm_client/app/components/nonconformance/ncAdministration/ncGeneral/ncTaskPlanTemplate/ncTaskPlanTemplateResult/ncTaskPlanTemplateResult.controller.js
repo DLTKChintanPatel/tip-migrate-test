@@ -1,4 +1,4 @@
-// LINT_TAG 1BE31029C10E7AE861DF4F171011A54E73407569EFA46A7B59993335D3783017
+// LINT_TAG 3C11F80C5203532F5244156C01C2DFA848E7676EF6982279477926E837DE9EE
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -177,6 +177,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.disabledUpperDataField = true;
                     this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
+                    this.domain.addNewTemplate = false;
                     let found = false;
                     for (let i = 0; i < this.domain.templateNameList.length; i++) {
                         let row = this.domain.templateNameList[i];
@@ -331,6 +332,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     dataGrid.selectRows(this.selectedTaskCode, false);
                 }
                 this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
+                this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -665,6 +667,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.multiSelectTaskCodeFindForm = false;
                 }
                 this.templateTaskCodeGridData = result.data.taskPlanTemplateNameData;
+                this.domain.taskPlanTemplateNameData = result.data.taskPlanTemplateNameData;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
