@@ -1265,6 +1265,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     // this.saveData();
                     if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     } else {
                         // this.updateMemosTextForLetter();
                     }

@@ -1,3 +1,4 @@
+// LINT_TAG 1A9DF68D7E12010C06ED3BF562F830CED3863060934E9697A9E1EF7EDCAF9975
 'use strict';
 import $log from 'hlog';
 
@@ -14,18 +15,18 @@ class BinLocationDomain {
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -37,7 +38,7 @@ class BinLocationDomain {
 
     dumpToLog () {
         $log.info( 'binLocationDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new BinLocationDomain();
