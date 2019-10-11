@@ -1,4 +1,4 @@
-// LINT_TAG 88B47117EA74412F33CF5DDF26D492060FCAAA9C2F3EA8BE5DE6FCFE520B5CE0
+// LINT_TAG 1507419505BD4F4720F5C2A50E6F0167E93F376ED9FFC76F3C4C41FC3926B652
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,15 +25,15 @@ let programCode = angular.module('programcode', [
 
         $stateProvider
             .state('app.codemaintenance.programcode', {
-                abstract: false,
-                url: '/programcode',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/programcode',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<programcode></programcode>'
+                "template": '<programcode></programcode>'
             });
     })
-.directive('programcode', programCodeComponent)
-.factory('programcodedomain', programCodeDomain.factory)
-.factory('programcodeservice', programCodeService.factory)
+    .directive('programcode', programCodeComponent)
+    .factory('programcodedomain', programCodeDomain.factory)
+    .factory('programcodeservice', programCodeService.factory);
 export default programCode;

@@ -1,13 +1,13 @@
-// LINT_TAG B4C8EECAF779E557FDF031C47F90AEB0BF568E15B848D3FB006C281CCFEC1CAC
+// LINT_TAG 341941FF32C59D7A7F0D96187CB269D144F5200669A5FD0D4DC6C87B4A8EE46F
 'use strict';
 import $log from 'hlog';
-import ProgramCodeController from '../programCode.controller'
+import ProgramCodeController from '../programCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ProgramCodeListController extends ProgramCodeController {
     constructor(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
-        super(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope)
+        super(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class ProgramCodeListController extends ProgramCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class ProgramCodeListController extends ProgramCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class ProgramCodeListController extends ProgramCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class ProgramCodeListController extends ProgramCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,54 +80,53 @@ class ProgramCodeListController extends ProgramCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'programCode',
-               caption: lang.PROGRAM_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'programDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true)? true: false;
+            {
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToFracas',
+                "caption":            lang.APPLIES_TO_FRACAS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'useAutogenTraceInRi',
-                caption: lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.useAutogenTraceInRi == 'T' || data.useAutogenTraceInRi == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'useAutogenTraceInRi',
+                "caption":            lang.AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useAutogenTraceInRi == 'T' || data.useAutogenTraceInRi == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'useProgramMrbAppr',
-                caption: lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'useProgramMrbAppr',
+                "caption":            lang.USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default ProgramCodeListController;

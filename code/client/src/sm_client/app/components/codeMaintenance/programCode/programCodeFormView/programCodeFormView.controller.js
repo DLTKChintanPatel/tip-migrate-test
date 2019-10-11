@@ -1,10 +1,10 @@
-// LINT_TAG 49E490F1EED1B7C7FF4794EBE3CCE11C4B1569255760CAABFF17902457D757CD
+// LINT_TAG B78FF52BCF8BE37F16BB30CA5C58AD37BDD2CF093F23DFFEE2395E7344E2D9BE
 'use strict';
-import ProgramCodeController from '../programCode.controller'
+import ProgramCodeController from '../programCode.controller';
 
 class ProgramCodeFormViewController extends ProgramCodeController {
     constructor(programCodeFormViewService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
-        super(programCodeFormViewService, dataService, $state, programcodedomain, $stateParams, $q, $scope)
+        super(programCodeFormViewService, dataService, $state, programcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,17 +15,17 @@ class ProgramCodeFormViewController extends ProgramCodeController {
         this.domain = programcodedomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToFracas: "F",
-                useAutogenTraceInRi: "F",
-                useProgramMrbAppr: "F",
-            }
+                "businessUnit":        this.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+            };
         }
 
         let self = this;
@@ -34,10 +34,10 @@ class ProgramCodeFormViewController extends ProgramCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.programCode && self.record.programCode != ""){
+            if (self.record.programCode && self.record.programCode != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_PROGRAM_CODE);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_PROGRAM_CODE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -47,26 +47,26 @@ class ProgramCodeFormViewController extends ProgramCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToFracas: "F",
-                useAutogenTraceInRi: "F",
-                useProgramMrbAppr: "F",
-            }
+                "businessUnit":        self.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default ProgramCodeFormViewController;
