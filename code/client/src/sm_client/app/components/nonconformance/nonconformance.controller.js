@@ -1,4 +1,4 @@
-// LINT_TAG D9CCE565C645AAFB792D6467125D30047DD85CCECE91A01D5F7953957F3F1399
+// LINT_TAG 73A2A3B147CE9D4EDC717E5A1B35F9C3D0D62B0C4CDB56138C36238BF93E4268
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2096,6 +2096,7 @@ class NonconformanceController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
+                    e.editorElement.addClass( "uppercase" );
                 }
             }
         };
