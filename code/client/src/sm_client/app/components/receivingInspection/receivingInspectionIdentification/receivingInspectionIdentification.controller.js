@@ -1,4 +1,4 @@
-// LINT_TAG 276D462AB3C738A87E0CBC1C0062EAF79C592EA2753773BD8B150429330B762
+// LINT_TAG 41E17B20F067F29AB300FD38515016E67161F18A3833A21631DB502DD07A6E56
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -51,6 +51,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.isFromRiUIConfig = false;
+        this.findFormLoaded = {};
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -1635,7 +1636,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // find form section
 
     openPartCriticalityFindForm() {
-        openPartCriticalityFindForm(this);
+        this.findFormLoaded.tippartcriticalityfindform = true;
+        this.timeout(() => {
+            openPartCriticalityFindForm(this);
+        }, 0);
     }
 
     partCriticalityFindFormGridClickOK(rowData) {
@@ -1645,8 +1649,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.tipprojectfindform = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
     projectFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
@@ -1655,8 +1662,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
     contractFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
@@ -1665,7 +1675,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openFactoryFindForm() {
-        openFactoryFindForm(this);
+        this.findFormLoaded.tipfactoryfindform = true;
+        this.timeout(() => {
+            openFactoryFindForm(this);
+        }, 0);
     }
     factoryFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
@@ -1674,8 +1687,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openProgramFindForm() {
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this);
+        this.findFormLoaded.tipprogramfindform = true;
+        this.timeout(() => {
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this);
+        }, 0);
     }
     programFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.programCode = rowData[0].programCode;
@@ -1683,8 +1699,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openWarehouseFindForm() {
-        angular.element('#warehouseQuery').modal('show');
-        openWarehouseFindForm(this);
+        this.findFormLoaded.tipwarehousefindform = true;
+        this.timeout(() => {
+            angular.element('#warehouseQuery').modal('show');
+            openWarehouseFindForm(this);
+        }, 0);
     }
     warehouseFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.warehouse = rowData.warehouse;
@@ -1693,8 +1712,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this);
+        this.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this);
+        }, 0);
     }
     locationFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.location = rowData[0].locateCode;
@@ -1749,15 +1771,21 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "businessUnit":    this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "drilldownType":   type
             };
-            showInfoDrilldown(this, caption, params);
+            this.findFormLoaded.tipinfodrilldownform = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
         }
     }
 
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        openRISerialNumberModal();
-        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+        this.findFormLoaded.riserialnumbermodal = true;
+        this.timeout(() => {
+            openRISerialNumberModal();
+            this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+        }, 0);
     }
 
     updateSerialList(data) {
@@ -1788,7 +1816,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        this.findFormLoaded.ritraceabilitymodal = true;
+        this.timeout(() => {
+            openRITraceabilityModal();
+        }, 0);
     }
 
     updateTransactList(data) {
@@ -1853,7 +1884,10 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            openRiAuditTrailModal(params);
+            this.findFormLoaded.riaudittrailmodal = true;
+            this.timeout(() => {
+                openRiAuditTrailModal(params);
+            }, 0);
         }
     }
 }
