@@ -1,4 +1,4 @@
-// LINT_TAG 1D4210FA6D93456F2C9D655BF92A97FC82CEEB9169547C242138FAAA04414B78
+// LINT_TAG 7DEB97312608041B923D4EF35EC197849AD7B2D0D0FD612AB2D9357C563F86F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2870,5 +2870,16 @@ public class ReceivingDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    @Transactional
+    public RiSubTierAssociation getRiSubTierAssociationRecord(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", riRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subTierSupplierName", subTierSupplierName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subTierSupplierNumber", subTierSupplierNumber));
+        RiSubTierAssociation response = querySingle(RiSubTierAssociation.class, conditions);
+        return response;
     }
 }

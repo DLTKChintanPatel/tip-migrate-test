@@ -1,4 +1,4 @@
-// LINT_TAG 22BE2927E02C01CF9820F19E1C37197419E43845E6B397256DC5F2101FAB541A
+// LINT_TAG 9DEDCB115C4747E990F9958B3AE793B3226BAF076A566E708384A3475D733413
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -2241,6 +2242,16 @@ public class SupplierMasterService {
          long start = System.currentTimeMillis();
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(reportList, response, "Supplier_Master_Report.pdf");
+        }
+        return response;
+    }
+   
+   public GVendorResponseDTO getGVendorRecord ( GVendorRequestDTO req ) {
+        GVendorResponseDTO response = new GVendorResponseDTO();
+        if ( req.getVnumber() != null && req.getBusinessUnit() != null ) {
+            GVendor gVendor = null;
+            gVendor = gVendorDAO.getGVendorRecord( req.getVnumber(), req.getBusinessUnit() );
+            response.setGvendor(gVendor);
         }
         return response;
     }

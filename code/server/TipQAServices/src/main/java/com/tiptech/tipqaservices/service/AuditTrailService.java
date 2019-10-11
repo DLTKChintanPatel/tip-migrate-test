@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -112,6 +113,7 @@ public class AuditTrailService {
         ncHistTables.put(NcTaskPlanHist.class, "ncsn");
         addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "DISPOSITION_TASK_INSTRUCTIONS", "taskPlanMtsn", "attachGrpTaskPlan");
         addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "RESULTS", "resultMtsn", "attachGrpResult");
+        ncHistTables.put(NcAppr.class, "ncsn");
         ncHistTables.put(NclineClsHist.class, "ncsn");
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
         ncHistTables.put(NcHoldRelHist.class, "ncsn");

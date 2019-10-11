@@ -1,4 +1,4 @@
-// LINT_TAG 49DEC9E7DE565162D24EA151259017E294F7B603C80C6255CC3A2850ECA24393
+// LINT_TAG 341D5BEDA33A7BA12DF2D4AF3AAB551281BFF3746E2D66746C5B7EC19A553ADF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -309,18 +310,17 @@ public class TCMInventoryMasterService {
                 inventory.setCommentMtsn(memosDAO.updateMemo(session, "TCM", req.getCommentText(), req.getBusinessUnit(), inventory.getCommentMtsn()));
             }
             
-            if ( inventory.getShelfLifeExpirationDate() == null ) {
+            TipUtils.dateEqual(now, now);
+            Long days = partObj.getShelfLife();
+            if ((days != null && days > 0) || (req.isIsNew() && reqInventory.getShelfLifeExpirationDate() == null)) {
+                int idays = (days == null) ? 0 : days.intValue();
                 Calendar cal = Calendar.getInstance();
                 if ( inventory.getManufactureDate() != null ) {
                     cal.setTime(inventory.getManufactureDate());
-//                inventory.setReceiverDisposition(addedInventory.getReceiverDisposition());
                 } else {
                     cal.setTime(inventory.getDateOfInventory());
                 }
-                Long days = partObj.getShelfLife();
-                if (days != null) {
-                    cal.add(Calendar.DAY_OF_YEAR, days.intValue());
-                }
+                cal.add(Calendar.DAY_OF_YEAR, idays);
                 inventory.setShelfLifeExpirationDate(cal.getTime());
             }
             
