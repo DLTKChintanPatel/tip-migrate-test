@@ -1101,7 +1101,6 @@ SHOW_DELIVERY_WINDOW=Delivery Window
 CUSTOMER_SITE_PHONE_TYPE=Customer Site Phone Type
 REFERENCE_DOCUMENT=Reference Document
 MULTIPLE_CURE=Multiple Cure
-NC_INVEST_NOT_ENTERED=An Investigation has not been entered. Do you wish to continue?
 FIND_TASK_PLAN_TEMPLATE=Find Task Plan Template
 PRIORITY_RECEIVER=R - Receiver
 EXCLUDE_PROCESSING_DATES=Exclude Processing Dates
@@ -3541,7 +3540,6 @@ SUBSTITUTE_VALUE_FOR_SPECIFIC_INSTRUCTION_PART_REVISION_WHEN_PART_REVISION_IS_NO
 NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST=No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh
 SKIP_COUNTRY_OF_MELT_FIELD=Skip Country of Melt Field
 IP_TI_EMAIL_RECIPIENT=IP - T/I Email Recipient
-NC_DESC_NOT_ENTERED=A Nonconformance Description has not been entered. Do you wish to continue?
 QTY=Qty
 SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL=Sampling Will Evaluate NC With a Status >\=
 QUANTITY_CANCELED=Quantity Canceled
@@ -9292,9 +9290,14 @@ IS_TASK_PLAN_TEXT_REVISED = Is Disposition Task Instructions Text Revised?
 IS_RESULT_TEXT_REVISED = Is Result Text Revised?
 RI_MOD_LINK_CAN_NOT_BE_COMPLETED=The Mod Linked Receiving Inspection cannot be completed from this Nonconformance. Please complete the Inspection using the RI Inspection Process.
 PREVENT_PRIOR_TASK_EDIT_SEQ = Prevent Task Editing if Prior Tasks are incomplete at NC Status
-
+NC_INVEST_NOT_ENTERED=An Investigation has not been entered for line
+NC_DESC_NOT_ENTERED=A Nonconformance Description has not been entered for line
 CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED=CA generated from an SPC session where one or more "Control" Rules were violated
 OP_CODE_NOT_ADDED_TO_ROUTING = One or more Operation Codes (DATA) for this Plan have not been added to the Routing. The Plan cannot be moved to an Approval Status of 'WAITING'.
 USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to NCR Relation for Approving This Project
 NCAPPR = Approvals
 THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE = The Supplier Number is not valid. Do you wish to continue?
+USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to NCR Relation for Approving This Project
+DUPLICATE_FRACAS_IDENTIFIER = Duplicate Fracas Identifier
+ENTER_FRACAS_IDENTIFIER = Please enter a valid Fracas Identifier
+USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR or Plan Relation For Approving This Program

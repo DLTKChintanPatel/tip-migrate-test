@@ -1,4 +1,4 @@
-// LINT_TAG 562E959359A1849CA5673B4E648CEB2D43E81088EEB14548A4780D8264187448
+// LINT_TAG 7B232DC2EBCFB22828B83A5E2AE19B6ACED231A316723A1D0D9C4856D8890710
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -3178,12 +3179,53 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
+    public SnBomUpper getBomUpper(TcBOMRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
+        
+        if(request.getRev() != null){
+           cr.add(Restrictions.eq("ulRev",  request.getRev())); 
+        } 
+        
+        if(request.getBomConfigId() != null){
+           cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId())); 
+        }
+        
+        if(request.getBomRevision()!= null){
+           cr.add(Restrictions.eq("bomRevision",  request.getBomRevision())); 
+        } 
+        
+        if(request.getUlPartNumber()!= null){
+           cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber())); 
+        }
+        
+        if(request.getUlPartRev()!= null){
+           cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev())); 
+        } 
+        
+        if(request.getWorkOrder()!= null){
+           cr.add(Restrictions.eq("workOrder",  request.getWorkOrder())); 
+        }
+         
+        if(request.getrStatus() == null){
+            cr.add(Restrictions.eq("RStatus", "A")); 
+        } else {
+            cr.add(Restrictions.eq("RStatus", request.getrStatus())); 
+        }
+        
+        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        return upper;
+    }
+    
+    @Transactional
     public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llUlsn", ulsn));
-        cr.add(Restrictions.eq("ulRev",  rev.stripTrailingZeros())); 
+        cr.add(Restrictions.eq("ulRev",  rev)); //TODO Why and Why not: rev.stripTrailingZeroes()
         List<SnBomLower> lower = cr.list();
         return lower;
     }

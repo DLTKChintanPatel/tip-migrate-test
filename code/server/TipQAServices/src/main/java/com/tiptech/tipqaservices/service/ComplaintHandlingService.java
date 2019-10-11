@@ -1,4 +1,4 @@
-// LINT_TAG 43FBD33F61F46413F661EE1EB227EDC475E8B05FDB09411BAD943D501F602539
+// LINT_TAG 6369A156C0D8F5A613E55F641EF8621DAF1F4CF1B1FB8680E8EDBF5D7E5FD444
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,6 +92,7 @@ import com.tiptech.tipqadatamodel.dto.ChTypeToProductSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
@@ -239,7 +240,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 
 
 @Service(value = "ComplaintHnadlingService")
@@ -2105,18 +2105,18 @@ public class ComplaintHandlingService {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, chTypesToView, qOptions);        
-        List<ChListDTO> chRecords = new ArrayList<>();
-
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, chTypesToView, qOptions);
+        
+        List<ExportItemDTO<ChListDTO>> expitems = new ArrayList<>();
+        
         //Filtering with export license
         logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
-        for(ChListDTO chRecord : tempChRecords){
-            if(StringUtils.isEmpty(chRecord.getPartNumber())){
-                chRecords.add(chRecord);
-            } else if(!exportLicenseSvc.exportRestricted(chRecord.getPartNumber(), "", Boolean.TRUE)){
-                chRecords.add(chRecord);
-            }
+        
+        for (ChListDTO chRecord : tempChRecords) {
+            expitems.add(new ExportItemDTO<>(chRecord.getPartNumber(), chRecord.getProprietary(), chRecord.getCountryCode(), chRecord));
         }
+        
+        List<ChListDTO> chRecords = exportLicenseSvc.filterExportUnrestricted(expitems);
        
         logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
         

@@ -1,4 +1,4 @@
-// LINT_TAG 85B848D4FB4545502D3E2842671F0282F6CB8826BA30FA6DEB5626C64743BC1F
+// LINT_TAG 763EA4BB826747416B0EB97A945EB63EB85E0602305CE34CF6FFB0F2BA48528D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,6 +256,7 @@ public class SupplierMasterDAO {
         sql.append("Left JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
+        sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
         
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
@@ -268,10 +269,10 @@ public class SupplierMasterDAO {
         sql.append("AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         
         if (qOptions.getCriteria() != null) {
-        for ( String crit : qOptions.getCriteria() ) {
-            sql.append(crit);
-            sql.append("\n");
-        }
+            for ( String crit : qOptions.getCriteria() ) {
+                sql.append(crit);
+                sql.append("\n");
+            }
         }
 
         sql.append("ORDER BY G_VENDOR.V_NUMBER \n");
@@ -292,16 +293,16 @@ public class SupplierMasterDAO {
         query.setParameterList("buList", buList);
         
         if(qOptions.getLists() != null && !qOptions.getLists().isEmpty()) {
-        Map<String, List> vars = qOptions.getLists();
-        for ( String key : vars.keySet() ) {
-            query.setParameterList(key, vars.get(key));
-        }
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
         }
         if(qOptions.getDates() != null && !qOptions.getDates().isEmpty()) {
-        Map<String, Date> dates = qOptions.getDates();
-        for ( String key : dates.keySet() ) {
-            query.setParameter(key, dates.get(key));
-        }
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
+            }
         }
         
         List<Object[]> queryResponse = query.list();
