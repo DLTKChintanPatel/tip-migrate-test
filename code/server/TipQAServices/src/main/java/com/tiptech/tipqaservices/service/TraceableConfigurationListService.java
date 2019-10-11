@@ -2154,8 +2154,10 @@ public class TraceableConfigurationListService {
             SnBomUpper bomUpperLevel = req.getUpper();
             List<SnBomLower> bomLowerList = req.getLowerList();
             updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
+            TcBOMRequestDTO upperOldBomReqCheckDTO = buildTcBOMRequestDTO(bomUpperLevel);
+            upperOldBomReqCheckDTO.setBusinessUnit(req.getBusinessUnit());
             //get old record to turn inactive
-            SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, req.getBusinessUnit());
+            SnBomUpper upperOld = itemDAO.getBomUpper(upperOldBomReqCheckDTO);
             upperOld.setRStatus("I");
             if(req.isUlMemoTextEdited()) {
                 bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
