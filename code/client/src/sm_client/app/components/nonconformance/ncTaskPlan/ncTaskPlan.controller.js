@@ -1315,6 +1315,8 @@ class NcTaskPlanController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     this.saveTaskPlans( true, false, true, true );

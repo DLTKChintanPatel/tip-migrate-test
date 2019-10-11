@@ -1,4 +1,4 @@
-// LINT_TAG 8B23EBE44C8AB6B9D9DA670C07D27FC9B975278A24AF91C84CDFFA6D6A15F1BB
+// LINT_TAG D6936AAC4D0BCE4E366600D9AEF78F45BBE480320D07F85C6AC9355FAF4E88BA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1096,7 +1096,7 @@ class ncDiscrepancyController extends NonconformanceController {
     process () {
         this.processClick = true;
         // this.saveCustomElementsData(this.ncLineItem.ncLetter);
-        this.validateNclinesData().then( () => {
+        this.validateNclinesData(true).then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
                     this.processToNextNcStatus();
@@ -1119,8 +1119,16 @@ class ncDiscrepancyController extends NonconformanceController {
 
         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'hide' );
         this.focusId = '';
-        this.validateNclinesDataWithoutMemos().then( () => {
+        let onProcess = this.onProcess;
+        this.validateNclinesDataWithoutMemos(onProcess).then( () => {
             this.saveData().then( () => {
+                //Process => Do not forget to process when there are M validations
+                if (onProcess) {
+                    this.validateQty().then( () => {
+                        this.processToNextNcStatus();
+                    }, () => {
+                    } );
+                }
             } ).catch(() => {
             });
         }, () => {
@@ -1204,7 +1212,7 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesData () {
+    validateNclinesData (onProcess) {
         // $log.info("validateNclinesData");
         let deferred = this.$q.defer();
         // this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
@@ -1212,7 +1220,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let promise1 = this.preloadAllMemos();
         let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
         Promise.all( [ promise1, promise2 ] ).then( () => {
-            this.validateNclinesRequired( 0, deferred );
+            this.validateNclinesRequired( 0, deferred, onProcess );
         }, () => {
             deferred.reject( "nclines not valid" );
         } );
@@ -1220,12 +1228,12 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesDataWithoutMemos () {
+    validateNclinesDataWithoutMemos (onProcess) {
         let deferred = this.$q.defer();
         // this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
         this.origIdx = this.scope.currentNumber;
         setTimeout( () => {
-            this.validateNclinesRequired( 0, deferred );
+            this.validateNclinesRequired( 0, deferred, onProcess );
         }, () => {
             deferred.reject( "nclines not valid" );
         }, 1 );
@@ -1233,7 +1241,7 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesRequired ( index, deferred ) {
+    validateNclinesRequired ( index, deferred, onProcess ) {
         let self = this;
         this.validData = true;
         this.focusId = "";
@@ -1307,6 +1315,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
+                    this.onProcess = onProcess;
                     angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
                     this.checkModifyNcline();
                     this.checkViewUpdate();
@@ -1325,6 +1334,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
+                        this.onProcess = onProcess;
                         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
                         this.checkModifyNcline();
                         this.checkViewUpdate();
@@ -1383,11 +1393,11 @@ class ncDiscrepancyController extends NonconformanceController {
                         deferred.reject( "nclines validation failed" );
                         return;
                     } else {
-                        this.validateNclinesRequired( index + 1, deferred );
+                        this.validateNclinesRequired( index + 1, deferred, onProcess );
                     }
                 } );
             } else {
-                this.validateNclinesRequired( index + 1, deferred );
+                this.validateNclinesRequired( index + 1, deferred, onProcess );
             }
         } else {
             // let previousLetter = angular.copy(this.ncLineItem.ncLetter);
@@ -3094,6 +3104,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     // this.saveData();
                     if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     } else {
                         // this.updateMemosTextForLetter();
                     }

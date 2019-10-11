@@ -1,4 +1,4 @@
-// LINT_TAG 9765ACFA9089E0597C631A29D78E86BFE657D7FB4D47262A2176B40380CE463D
+// LINT_TAG 5E089323AF104861ABF377907B40FD7DE6AD9B07ECEAF5B5CAA9CC4004ED1002
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -121,7 +121,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMLowerRelGridContainer);
 
-            if (this.domain.traceableBOMLowerRelGridData.length > 0) {
+            if (this.domain.traceableBOMLowerRelGridData && this.domain.traceableBOMLowerRelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -320,25 +320,27 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     newRecord() {
-        const newRecord = {
-            "snBomLowerPk":               0,
-            "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
-            "llPartNumber":               '',
-            "llOrder":                    1,
-            "llQuantity":                 1,
-            "llComponentReleaseDate":     null,
-            "llComponentRelease":         'T',
-            "llComponentLnNumber":        0,
-            "businessUnit":               this.userData.businessUnit,
-            "traceByInventoryItemNumber": 'F'
-        };
-        this.domain.traceableBOMLowerRelGridData.push(newRecord);
-        this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
-        this.domain.currentSelectedLowerRecord = newRecord;
-        this.domain.lowerRelDataEdited = true;
-        this.saveDeleteEnabled = false;
-        this.loadMapSource();
-        this.changeSelectedRow();
+        if (this.domain && this.domain.traceableBOMLowerRelGridData) {
+            const newRecord = {
+                "snBomLowerPk":               0,
+                "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
+                "llPartNumber":               '',
+                "llOrder":                    1,
+                "llQuantity":                 1,
+                "llComponentReleaseDate":     null,
+                "llComponentRelease":         'T',
+                "llComponentLnNumber":        0,
+                "businessUnit":               this.userData.businessUnit,
+                "traceByInventoryItemNumber": 'F'
+            };
+            this.domain.traceableBOMLowerRelGridData.push(newRecord);
+            this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
+            this.domain.currentSelectedLowerRecord = newRecord;
+            this.domain.lowerRelDataEdited = true;
+            this.saveDeleteEnabled = false;
+            this.loadMapSource();
+            this.changeSelectedRow();
+        }
     }
 
     deleteRecord() {
