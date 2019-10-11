@@ -2158,7 +2158,9 @@ public class TraceableConfigurationListService {
             upperOldBomReqCheckDTO.setBusinessUnit(req.getBusinessUnit());
             //get old record to turn inactive
             SnBomUpper upperOld = itemDAO.getBomUpper(upperOldBomReqCheckDTO);
-            upperOld.setRStatus("I");
+            if (upperOld != null) {
+                upperOld.setRStatus("I");
+            }
             if(req.isUlMemoTextEdited()) {
                 bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));
             }
