@@ -1,4 +1,4 @@
-// LINT_TAG 8CE3CE5F2A20C81B10BD3500E4C8B7752D38822A454D1F3F5F09BF7F9D3B82F6
+// LINT_TAG 8B23EBE44C8AB6B9D9DA670C07D27FC9B975278A24AF91C84CDFFA6D6A15F1BB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -940,6 +940,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
                 } else {
                     this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+                    if (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD')) {
+                        this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
+                    }
                 }
 
                 // if (validate == "O") {
