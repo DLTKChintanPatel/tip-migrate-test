@@ -1,4 +1,4 @@
-// LINT_TAG D71062718C9C91F3E9984E7C6397D6929AF3899CBCBEED1E5D18F2F98C1625C9
+// LINT_TAG DFAB159E4CEDB43DB3C6EF1BA9BCBEF55BC988E97F9C205C06B5FCD149C039A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -304,8 +304,10 @@ class SerialNumAssignmentsController extends ComponentController {
             angular.element("#serialNumAssignmentsParentWarningModal").modal("show");
             return;
         }
+        let gSerialAssignRecCopy = angular.copy(this.domain.selectedListRow);
+        gSerialAssignRecCopy.opdatetime = this.domain.selectedListRow.opdatetime ? this.dateToFrmtDate(this.domain.selectedListRow.opdatetime) : null;
         let params = {
-            "gSerialAssignRec": this.domain.selectedListRow,
+            "gSerialAssignRec": gSerialAssignRecCopy,
             "newPn":            this.newPn,
             "newSn":            this.newSn,
             "newWo":            this.newWo,
