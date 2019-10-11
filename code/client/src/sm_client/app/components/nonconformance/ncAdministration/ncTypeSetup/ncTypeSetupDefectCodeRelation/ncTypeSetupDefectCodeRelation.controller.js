@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
-    constructor(ncTypeSetupDefectCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
+    constructor(ncTypeSetupDefectCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile) {
         super('ncTypeSetupDefectCodeRelation', dataService, nctypesetupdomain, ncTypeSetupDefectCodeRelationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -54,12 +54,10 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             self.isGridDataModified = false;
             self.loadGridData();
         } );
-        
-
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -70,39 +68,38 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         }, 300 );
         if ( this.vari ) {
             this.ncTypeDefectCodeRelationListGridConfig = this.defectCodeToNcTypeGetGridConfig( this );
-        } 
-    }
-
-    manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isNcTypeModuleViewOnly()){
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getNcTypeToDefectCodeTypeListData(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
-            let params ={
-                typeCode:       this.domain.ncType.typeCode,
-                businessUnit:   this.domain.ncType.businessUnit
-            }
+    manageScreenAccess() {
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.isNcTypeModuleViewOnly()) {
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        }
+    }
+
+    getNcTypeToDefectCodeTypeListData() {
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
+            let params = {
+                "typeCode":     this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
             this.ncTypeSetupDefectCodeRelationService.getNcTypeToDefectCodeList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#defectWarningMess").modal("show");
-                }
-                else{
+                } else {
                     this.ncTypeDefectCodeRelationList = data.ncTypeToDefectCodeList ? data.ncTypeToDefectCodeList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.ncTypeDefectCodeRelationList);
                 }
-            })
+            });
         }
     }
 
-    defectCodeToNcTypeGetGridConfig(self){
+    defectCodeToNcTypeGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getDefectCodeToNcTypeListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -122,7 +119,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -130,7 +127,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.ncTypeDefectCodeRelationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -151,11 +148,11 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.domain.defectCodeList
+                                "store": self.domain.defectCodeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'defectCode',
+                        "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode'
                     };
                 }
@@ -164,11 +161,11 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'defectCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "defectCode");
-                }
+            if ( e.dataField == 'defectCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 3;
+                self.columnValueChanged(e, "defectCode");
+            }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -194,18 +191,15 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.ncTypeDefectCodeRelationList.indexOf(data);
-
-                }
-                else{
-                    self.selectedRelationIndex = self.ncTypeDefectCodeRelationList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.ncTypeDefectCodeRelationList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -221,9 +215,9 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.ncTypeDefectCodeRelationListGridContainer, self.ncTypeDefectCodeRelationListGenericName );
@@ -235,48 +229,48 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         return gridConfig;
     }
 
-    getDefectCodeToNcTypeListColumn(lang){
+    getDefectCodeToNcTypeListColumn(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'defectCode',
+                "alignment":      'center',
+                "dataField":      'defectCode',
                 "allowEditing": true,
-                caption: lang.DEFECT_CODE,
+                "caption":        lang.DEFECT_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
+                "alignment":      'center',
+                "dataField":      'description',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":        lang.DESCRIPTION,
+                "cssClass":       'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
+                "alignment":      'center',
+                "dataField":      'origBusinessUnit',
                 "allowEditing": false,
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly',
+                "caption":        lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":       'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":      'center',
+                "dataField":      'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
-                cssClass: 'readonly',
+                "caption":        lang.WHO_MODIFIED,
+                "cssClass":       'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":      'center',
+                "dataField":      'dateModified',
                 "allowEditing": false,
-                dataType: "date",
-                caption: lang.DATE_MODIFIED,
-                cssClass: 'readonly',
+                "dataType":       "date",
+                "caption":        lang.DATE_MODIFIED,
+                "cssClass":       'readonly',
             }
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -292,48 +286,45 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.ncTypeDefectCodeRelationList = angular.copy(this.orignalGridData);
         getGridInstance(this.ncTypeDefectCodeRelationListGridContainer).refresh();
         this.isGridDataModified = false;
     }
 
-    addRow(){
-        let row ={            
-            "ncTypeCcCdRelPk":          0,
-            "ncType":                   this.domain.ncType.typeCode,
-            "defectCode":                "",
-            "origBusinessUnit":         "",
-            "businessUnit":             this.domain.ncType.businessUnit,
-            "isNew":                    "T",
-            "isEdited":                 "F",
-            "isDelete":                 "F"
-        }
+    addRow() {
+        let row = {
+            "ncTypeCcCdRelPk":  0,
+            "ncType":           this.domain.ncType.typeCode,
+            "defectCode":       "",
+            "origBusinessUnit": "",
+            "businessUnit":     this.domain.ncType.businessUnit,
+            "isNew":            "T",
+            "isEdited":         "F",
+            "isDelete":         "F"
+        };
         this.ncTypeDefectCodeRelationList.push(row);
         this.selectedRelationIndex = this.ncTypeDefectCodeRelationList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.ncTypeDefectCodeRelationListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
-
     }
-
-
 
     saveData (ncTypeDefectCodeRelationList) {
         let error = false;
-        for(let i = 0;i<ncTypeDefectCodeRelationList.length;i++){
-            if(!this.ncTypeDefectCodeRelationList[i].defectCode){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE
+        for (let i = 0;i < ncTypeDefectCodeRelationList.length;i++) {
+            if (!this.ncTypeDefectCodeRelationList[i].defectCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE;
                 angular.element( "#defectWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<ncTypeDefectCodeRelationList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && ncTypeDefectCodeRelationList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].defectCode == ncTypeDefectCodeRelationList[i].defectCode){
+        if (!error) {
+            for (let i = 0;i < ncTypeDefectCodeRelationList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && ncTypeDefectCodeRelationList[i].isEdited == "T" && !error;j++) {
+                    if ( this.orignalGridData[j].defectCode == ncTypeDefectCodeRelationList[i].defectCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST;
                         angular.element( "#defectWarningMess" ).modal( "show" );
                         error = true;
@@ -342,10 +333,10 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                 }
             }
         }
-        if(!error){
+        if (!error) {
             let params = {
-                ncTypeToDefectCodeRelationList: ncTypeDefectCodeRelationList,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToDefectCodeRelationList": ncTypeDefectCodeRelationList,
+                "businessUnit":                   this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupDefectCodeRelationService.createUpdateDeleteNcTypeToDefectCodeList( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -354,8 +345,7 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST;
                     } else if ( data.message == "INVALID_DEFECT_CODE" ) {
                         this.warningMessage = this.vari[0].INVALID_DEFECT_CODE;
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element( "#defectWarningMess" ).modal( "show" );
@@ -388,8 +378,8 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
             row.isDelete = "T";
             ncTypeToDefectCodeArray.push(row);
             let params = {
-                ncTypeToDefectCodeRelationList: ncTypeToDefectCodeArray,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToDefectCodeRelationList": ncTypeToDefectCodeArray,
+                "businessUnit":                   this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupDefectCodeRelationService.createUpdateDeleteNcTypeToDefectCodeList( params ).then( data =>{
                 if ( data.message ) {
@@ -408,49 +398,50 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    openMultiSelectDefectCodeFindForm(){
+    openMultiSelectDefectCodeFindForm() {
         angular.element("#defectCodeFindForm").modal("show");
-        openDefectCodeFindForm(this, "NC", true);
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
+        openDefectCodeFindForm(this, findFormParams, true);
     }
 
-    defectCodeFindFormGridClickOK(selectedRowData){
-        if(selectedRowData && selectedRowData.length > 0){
-            for(let i = 0;i<selectedRowData.length;i++){
-                let row ={            
-                    "ncTypDefCdRelPk":          0,
-                    "ncType":                   this.domain.ncType.typeCode,
-                    "defectCode":                selectedRowData[i].defectCode,
-                    "origBusinessUnit":         selectedRowData[i].businessUnit,
-                    "businessUnit":             this.domain.ncType.businessUnit,
-                    "isNew":                    "T",
-                    "isEdited":                 "F",
-                    "isDelete":                 "F"
-                }
+    defectCodeFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData && selectedRowData.length > 0) {
+            for (let i = 0;i < selectedRowData.length;i++) {
+                let row = {
+                    "ncTypDefCdRelPk":  0,
+                    "ncType":           this.domain.ncType.typeCode,
+                    "defectCode":       selectedRowData[i].defectCode,
+                    "origBusinessUnit": selectedRowData[i].businessUnit,
+                    "businessUnit":     this.domain.ncType.businessUnit,
+                    "isNew":            "T",
+                    "isEdited":         "F",
+                    "isDelete":         "F"
+                };
                 this.ncTypeDefectCodeRelationList.push(row);
             }
             this.selectedRelationIndex = this.ncTypeDefectCodeRelationList.length - 1;
             this.newRecIndex = this.selectedRelationIndex;
             let dataGrid = getGridInstance(this.ncTypeDefectCodeRelationListGridContainer);
             dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-            this.dataChangedInGrid()
+            this.dataChangedInGrid();
             this.saveData(this.ncTypeDefectCodeRelationList);
         }
     }
 
-    getDefectCodeList(){
-        if(this.domain.defectCodeList && this.domain.defectCodeList.length == 0){
-            let params ={
-                defectCode: "",
-                defLongDesc: "",
-                appliesToNc: 'T',
-                businessUnit: this.userData.businessUnit,
-            }
+    getDefectCodeList() {
+        if (this.domain.defectCodeList && this.domain.defectCodeList.length == 0) {
+            let params = {
+                "defectCode":   "",
+                "defLongDesc":  "",
+                "appliesToNc":  'T',
+                "businessUnit": this.userData.businessUnit,
+            };
             this.dataService.getDefectCodesList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#defectWarningMess').modal('show');
-                }
-                else{
+                } else {
                     this.domain.defectCodeList = data.data.gDefectCodes ? data.data.gDefectCodes : [];
                 }
             });
@@ -483,7 +474,6 @@ class ncTypeSetupDefectCodeRelationController extends ncTypeSetupController {
         }
         return doLogout;
     }
-
 }
 
 export default ncTypeSetupDefectCodeRelationController;
