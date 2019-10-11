@@ -1,4 +1,4 @@
-// LINT_TAG F5430A269CCFF9F960101A757D2CBAED97DFA3FEB8036786FD516AF9138CE141
+// LINT_TAG C19EA00D59231E43AF522370BC3F92D4097EC56EF821F81A543CDACFBDD8D7EC
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -109,9 +109,16 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.paging = {
             "enabled": false
         };
-        gridConfig.scrolling = {
+        gridConfig.grouping = {
+            "autoExpandAll": true,
+            "expandMode":    "rowClick"
+        },
+        gridConfig.groupPanel = {
+            "visible": true
+        },
+        /*gridConfig.scrolling = {
             "mode": "infinite"
-        };
+        };*/
         gridConfig.selection = { "mode": 'multiple' },
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -121,9 +128,9 @@ class ItemMasterListController extends ItemMasterController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        
+
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode ='virtual';
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
