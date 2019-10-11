@@ -1,4 +1,4 @@
-// LINT_TAG A4CD8F00361F91D77CBDDFEAA2DD49A13BEC88AD1369C2AF2B1A3BA7BAD92301
+// LINT_TAG B8B7460432A4358355D23BBBD5E5139790E79D58CC84AC00BAFC7E01EA2B1781
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -164,7 +164,8 @@ class NcTaskPlanController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridColumns( this.vari[0], self);
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode":          'cell',
+            "allowUpdating": self.gridCanEdit,
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -172,9 +173,9 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowAdding':   false,
+            "dataSource":          'vm.results',
+            //'editing.allowUpdating': 'vm.gridCanEdit',
+            'editing.allowAdding': false,
         };
         // if(this.caPwadmin.allowTaskPlanSequence === "T"){
         //     gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
@@ -347,7 +348,7 @@ class NcTaskPlanController extends NonconformanceController {
             // if(this.selectedRowIndex !== currentRow){
             // gridSelectRows(this.ncTaskPlanGridContainer, e.key, false);
             // }
-            e.cancel = true;
+            //e.cancel = true;
             let editAccess = true;
             let clickedRow = e.data;
             let hasSkillz = clickedRow && !clickedRow.skillLevel;
@@ -1314,6 +1315,8 @@ class NcTaskPlanController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     this.saveTaskPlans( true, false, true, true );
