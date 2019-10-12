@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class GtCommCritRequestDTO extends BaseRequestDTO{
     
-    private long critSn;
+     private long critSn;
      private String critCode;
      private long critRev;
      private String critDesc;
@@ -64,6 +64,7 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private String isInstTextRevised;
      private String useHist;
      private List<GtCritRequiredTools> requiredToolsList;
+     private Long minimumDecimalPrecision;
 
     public List<GtCritRequiredTools> getRequiredToolsList() {
         return requiredToolsList;
@@ -439,6 +440,14 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
 
     public void setIsInstTextRevised(String isInstTextRevised) {
         this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
 }
