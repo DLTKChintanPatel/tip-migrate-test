@@ -463,13 +463,13 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.allowAttributeSpecs = "F";
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.critRecord.measurementReq = "F";
             // this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
             this.toleranceControlDisable = false;
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
             this.critRecord.measurementReq = "T";
             this.critRecord.allowAttributeSpecs = "F";
@@ -486,7 +486,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         if (this.critRecord.measurementReq == "T") {
             this.minimumDecimalDisable = false;
             this.toleranceControlDisable = false;
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.fieldSet = false;
             this.mesureMentClicks = false;
             if (!this.dataLoading) {
@@ -498,7 +498,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.mesureMentClicks = false;
             this.minimumDecimalDisable = false;
             this.toleranceControlDisable = true;
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.fieldSet = false;
             if (!this.dataLoading) {
                 this.critRecord.minimumDecimalPrecision = null;
