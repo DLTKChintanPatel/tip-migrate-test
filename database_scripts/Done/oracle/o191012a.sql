@@ -27,7 +27,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'DROP INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE';
+	  'DROP INDEX G_ROUTE_CODE001';
 	  
 	  Execute Immediate
 	  'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION)';
