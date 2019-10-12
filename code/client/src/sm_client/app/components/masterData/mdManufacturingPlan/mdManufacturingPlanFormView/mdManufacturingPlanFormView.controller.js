@@ -1,4 +1,4 @@
-// LINT_TAG EAB611728105531FBB4AD19EBB8D60BE98B273191880174D1563EED5CC1E3121
+// LINT_TAG 59874EDCEE4E7F342A3FF3461D7896D057A735B8D351104A4BC9A2ECE41819BA
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -25,6 +25,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+        this.$timeout = $timeout;
 
         let self = this;
 
@@ -473,11 +474,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
-                    angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
+                    let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
+                    dataGrid.repaint();
+                    
+                    this.$timeout(() => {
+                        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
+                        angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
+                    }, 100);
                 }
-                let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
-                dataGrid.refresh();
-                dataGrid.repaint();
             });
     }
 
