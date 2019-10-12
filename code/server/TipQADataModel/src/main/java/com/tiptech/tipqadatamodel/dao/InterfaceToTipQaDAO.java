@@ -1,4 +1,4 @@
-// LINT_TAG EB10D4770DBD7A403E7AE19CF8BDE613C601BD4A0D4C5B564D66066362CA3DF8
+// LINT_TAG 7FCD640A604803528ECBD15B52D03ADF1B95F81C40BE829CD836D29362CF387B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4334,11 +4334,19 @@ public class InterfaceToTipQaDAO {
 
                 Boolean saveResult = true;
                 String errorMessage = null;
+                Session session = sessionFactory.openSession();
+                Transaction tx = session.beginTransaction();
                 try {
                     riTransactDAO.saveRiTransact(riTransact);
+                    tx.commit();
                 } catch ( Exception e) {
+                    if(tx != null) {
+                        tx.rollback();
+                    }
                     saveResult = false;
                     errorMessage = e.getMessage();
+                } finally {
+                    session.close();
                 }
                 if("E".equals(stgSerialNum.getrStatus())) {
                     saveResult = false;
