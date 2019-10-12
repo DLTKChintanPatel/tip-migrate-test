@@ -88,13 +88,13 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-6  has-feedback">
-                <label>{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+            <div class="col-sm-6  has-feedback"> 
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id="planApprovalType" ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" type="text" class="form-control input" list="approvalTypeList" ng-model="vm.domain.planningApprovalType" />
-                    <datalist id="approvalTypeList">
-                        <option ng-repeat="approvaltype in vm.planApprovalTypes" value="{{approvaltype}}"></option>
-                    </datalist>
+                    <label >{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                    <span>
+                        <select ng-model="vm.domain.planningApprovalType"  ng-disabled="vm.domain.workInstructions.header.approvalStatus != 'NEW'" class="form-control input" id="approvalTypeList" ng-options="approvalType for approvalType in vm.planApprovalTypes">
+                        </select>
+                    </span>
                 </div>
             </div>
         </div>

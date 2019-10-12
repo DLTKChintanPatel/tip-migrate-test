@@ -1,4 +1,4 @@
-// LINT_TAG BE92AB7181265AEF77B511338D9CAC1D7B0BFEE1390A390BE23114E7C837319D
+// LINT_TAG C1A371A8703EDC3862FADC2C68A3BA4D6C94AA212275FB35883D1C1DCC5F91C9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7856,7 +7856,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":               this.domain.currentLowerRecord.stepOrder,
+            "stepOrder":               this.currentLowerRecord.stepOrder,
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,

@@ -1,4 +1,4 @@
-// LINT_TAG 530268704F7718F48827561215DBCC25E3F2B1BCE46E6F4326019DD6359C9041
+// LINT_TAG 8B00C64A808BCBA4C78115727039F5707C72BE18754D075C8F45B631EA74404
 'use strict';
 import $log from 'hlog';
 
@@ -370,16 +370,19 @@ class chListService {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
+                "dataType":  'string',
                 "caption":   lang.CH_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
+                "dataType":  'string',
                 "caption":   lang.CH_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeSrClass',
+                "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
