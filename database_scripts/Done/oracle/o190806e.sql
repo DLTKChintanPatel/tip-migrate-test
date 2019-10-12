@@ -9,23 +9,53 @@
  New Fields: 
 */
 
-drop table MATERIAL_EXPIR_SUP_OVERRIDE;
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190806e';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'drop table MATERIAL_EXPIR_SUP_OVERRIDE';
+	  
+	  Execute Immediate 
+	  'create table MATERIAL_EXPIR_SUP_OVERRIDE (
+	    MATERIAL_EXPIR_SUP_OVERRIDE_PK number(10,0) not null,
+	    MOD_LINK_FROM varchar2(20 char) not null,
+	    MOD_LINK_PK number(10, 0) not null,
+	    MOD_LINK_REV number(10, 0),
+	    OVERRIDE_MTSN number(10, 0) not null,
+	    OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
+	    WHO_APPROVED varchar2(8 char) not null,
+	    DATE_APPROVED date not null,
+	    BUSINESS_UNIT varchar2(3 char) not null,
+	    OVERRIDDEN_FOR varchar2(8 char)
+	  )'; 
 
-create table MATERIAL_EXPIR_SUP_OVERRIDE (
-  MATERIAL_EXPIR_SUP_OVERRIDE_PK number(10,0) not null,
-  MOD_LINK_FROM varchar2(20 char) not null,
-  MOD_LINK_PK number(10, 0) not null,
-  MOD_LINK_REV number(10, 0),
-  OVERRIDE_MTSN number(10, 0) not null,
-  OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
-  WHO_APPROVED varchar2(8 char) not null,
-  DATE_APPROVED date not null,
-  BUSINESS_UNIT varchar2(3 char) not null,
-  OVERRIDDEN_FOR varchar2(8 char)
-);
-
-Alter Table MATERIAL_EXPIR_SUP_OVERRIDE Add Constraint MATERIAL_EXPIR_SUP_OVERRIDE_PK Primary Key (MATERIAL_EXPIR_SUP_OVERRIDE_PK);
-
-CREATE SEQUENCE MATERIAL_EXPR_SUP_OVERRIDE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20;
-
-Insert Into SQL_UPDATE values ('o190806e', '7.10.10', SYSDATE, SYSDATE);
+	  Execute Immediate
+	  'Alter Table MATERIAL_EXPIR_SUP_OVERRIDE Add Constraint MATERIAL_EXPIR_SUP_OVERRIDE_PK Primary Key (MATERIAL_EXPIR_SUP_OVERRIDE_PK)';
+	  
+	  Execute Immediate
+	  'CREATE SEQUENCE MATERIAL_EXPR_SUP_OVERRIDE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

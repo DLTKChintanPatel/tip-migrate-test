@@ -9,6 +9,33 @@
  New Fields: Make the following fields Nullable
 */
 
-ALTER TABLE G_PROJECT_TASK MODIFY TASK_NAME varchar2(60 char) NULL;
-
-Insert Into SQL_UPDATE values ('o190725a', '7.10.10', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190725a';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'ALTER TABLE G_PROJECT_TASK MODIFY TASK_NAME varchar2(60 char) NULL';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

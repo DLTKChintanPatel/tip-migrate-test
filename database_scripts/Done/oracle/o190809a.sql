@@ -9,7 +9,33 @@
  New Fields: 
 */
 
-CREATE OR REPLACE TRIGGER AM_RESULT_TRG BEFORE INSERT ON AM_RESULT FOR EACH ROW WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK < 1)) BEGIN :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; END;
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190809a';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'CREATE OR REPLACE TRIGGER AM_RESULT_TRG BEFORE INSERT ON AM_RESULT FOR EACH ROW WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK < 1)) BEGIN :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; END;';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
 /
-
-Insert Into SQL_UPDATE values ('o190809a', '7.10.10', SYSDATE, SYSDATE);

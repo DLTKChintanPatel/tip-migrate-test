@@ -9,5 +9,37 @@
  New Fields: ALTERNATE
 */
 
-alter table G_MANUFACTURING_PLAN add ALTERNATE varchar2(10 char);
-alter table G_MANUFACTURING_PLAN_AUDIT add ALTERNATE varchar2(10 char);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190516a';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'alter table G_MANUFACTURING_PLAN add ALTERNATE varchar2(10 char)';
+	  
+	  Execute Immediate
+	  'alter table G_MANUFACTURING_PLAN_AUDIT add ALTERNATE varchar2(10 char)';
+	  
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

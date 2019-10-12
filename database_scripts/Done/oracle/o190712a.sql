@@ -10,13 +10,45 @@
 
 */
 
-alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID number(10,0);
-update INT_SN_TRANS_TMP set SN_TRANS_TMP_ID = rownum;
-alter table INT_SN_TRANS_TMP add constraint INT_SN_TRANS_TMP_PK Primary Key(SN_TRANS_TMP_ID);
-
-CREATE SEQUENCE INT_SN_TRANS_TMP_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20;
-
-CREATE OR REPLACE TRIGGER INT_SN_TRANS_TMP_TRG BEFORE INSERT ON INT_SN_TRANS_TMP FOR EACH ROW WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID = 0)) BEGIN :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; END;
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190712a';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID number(10,0)';
+	  
+	  Execute Immediate
+	  'update INT_SN_TRANS_TMP set SN_TRANS_TMP_ID = rownum';
+	  
+	  Execute Immediate
+	  'alter table INT_SN_TRANS_TMP add constraint INT_SN_TRANS_TMP_PK Primary Key(SN_TRANS_TMP_ID)';
+	  
+	  Execute Immediate
+	  'CREATE SEQUENCE INT_SN_TRANS_TMP_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
+	  
+	  Execute Immediate
+	  'CREATE OR REPLACE TRIGGER INT_SN_TRANS_TMP_TRG BEFORE INSERT ON INT_SN_TRANS_TMP FOR EACH ROW WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID = 0)) BEGIN :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; END;';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
 /
-
-Insert Into SQL_UPDATE values ('o190712a', '7.10.10', SYSDATE, SYSDATE);
