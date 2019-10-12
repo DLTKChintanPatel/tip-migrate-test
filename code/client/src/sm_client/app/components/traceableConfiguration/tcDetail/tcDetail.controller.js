@@ -1,4 +1,4 @@
-// LINT_TAG 341FB22259D809188756F5DEDA15BA7300B431B4ABAFE6764E56C80A45663121
+// LINT_TAG 5203D1B5FB38F73B17805F1869AACB07C7DCED2B1477A7DB1574B85D4F1A7A60
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -26,6 +26,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.isTcDetailFromChange = false;
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
+        this.lowerLevelPartNumberEditingStart = false;
+        this.originalCurrentLowerRecord = {};
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
         this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
@@ -1770,7 +1772,7 @@ class TcDetailController extends TraceableConfigurationController {
     hasEditData () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
-            return dataGrid.hasEditData();
+            return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true);
         } else {
             return false;
         }
@@ -1780,6 +1782,15 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid.hasEditData()) {
             dataGrid.cancelEditData();
+        }
+        if (this.lowerLevelPartNumberEditingStart == true) {
+            this.lowerLevelPartNumberEditingStart = false;
+            this.currentLowerRecord = this.originalCurrentLowerRecord;
+            let index = dataGrid.getSelectedRowKeys()[0];
+            if (index != -1) {
+                this.tcLowerLevelList[index] = this.currentLowerRecord;
+            }
+            this.originalCurrentLowerRecord = {};
         }
     }
 
@@ -2324,6 +2335,9 @@ class TcDetailController extends TraceableConfigurationController {
             if (this.validateStepOrderSub()) {
                 this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
                 this.lowerEditingStart = false;
+                this.lowerLevelPartNumberEditingStart = false;
+                this.haveChangesBeenMade = true;
+                this.originalCurrentLowerRecord = {};
             }
         });
     }
@@ -2506,6 +2520,9 @@ class TcDetailController extends TraceableConfigurationController {
     partNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0]) {
             if (this.llPartNumberFindFormOpened) {
+                if (this.lowerLevelPartNumberEditingStart === false) {
+                    this.originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
+                }
                 this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
                 this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
                 this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
@@ -2520,6 +2537,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.currentLowerRecord.traceByInventoryItemNumber = selectedRows[0].traceByInventoryItemNumber;
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
+                this.lowerLevelPartNumberEditingStart = true;
             } else {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 if (this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
