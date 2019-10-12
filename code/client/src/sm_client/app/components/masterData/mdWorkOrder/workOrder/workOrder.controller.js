@@ -611,6 +611,19 @@ class WorkOrderController extends MasterDataController {
                 }
             });
     }
+
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(selectedRows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
+            this.workOrderData.workSupervisor = selectedRows[0].loginId;
+            this.dataChanged();
+        }
+    }
 }
 
 export default WorkOrderController;
