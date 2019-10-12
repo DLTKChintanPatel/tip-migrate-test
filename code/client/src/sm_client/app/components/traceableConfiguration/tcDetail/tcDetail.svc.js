@@ -1,4 +1,4 @@
-// LINT_TAG 16672A809ABDA51FD2F6D58B9D10BCF894401D1E1E1FC28031744FF626B809DF
+// LINT_TAG 7252EE8F8B626FA1C839BA9387F1CAA4C3E94E526D0C62DFD9E493C22D87BE36
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2032,7 +2032,9 @@ class tcDetailService {
             ( e.newData.supplier || e.newData.supplier === "" && e.oldData.supplier !== "" ) ||
             ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
             ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
-            ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ) {
+            ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ||
+            ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration == null && e.oldData.shelfLifeExpiration != null ) ||
+            ( e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration == null && e.oldData.shelfLifeWipExpiration != null ) ) {
             // ||
             // (e.oldData.softwareRequired == "T" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "")))) {
             if ( e.newData.llSerialNumber === undefined ) {
