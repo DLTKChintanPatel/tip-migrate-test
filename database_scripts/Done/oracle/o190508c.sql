@@ -9,9 +9,37 @@
  New Fields: INVENTORY_ITEM_NUMBER
 */
 
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190508c';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'create table RI_TRANSACT_EXT (
+		RI_TRANSACT_PK number(10,0) not null,
+		INVENTORY_ITEM_NUMBER varchar2(100 char),
+		BUSINESS_UNIT varchar2(3 char) not null
+	  )'; 
 
-create table RI_TRANSACT_EXT (
-    RI_TRANSACT_PK number(10,0) not null,
-    INVENTORY_ITEM_NUMBER varchar2(100 char),
-    BUSINESS_UNIT varchar2(3 char) not null
-);
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

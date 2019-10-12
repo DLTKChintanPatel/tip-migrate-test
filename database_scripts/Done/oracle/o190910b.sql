@@ -9,6 +9,33 @@
  New Fields: 
 */
 
-UPDATE AC_MENU SET MENU_ITEM_DESC = 'TCM_PARAMETERS' WHERE MENU_ID = '1011';
-
-Insert Into SQL_UPDATE values ('o190910b', '7.10.11', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190910b';
+  res := update_begin_step(filename, '7.10.11');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'UPDATE AC_MENU SET MENU_ITEM_DESC = ''TCM_PARAMETERS'' WHERE MENU_ID = ''1011''';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

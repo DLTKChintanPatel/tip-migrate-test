@@ -1,4 +1,4 @@
-// LINT_TAG D034AC0E08EF36775BBA86EC2810D876B5E931A25E2B37163346F18DB7A1EF28
+// LINT_TAG 7FCD640A604803528ECBD15B52D03ADF1B95F81C40BE829CD836D29362CF387B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -669,7 +669,8 @@ public class InterfaceToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             for (StgBomUpper stgBomUpper : stgBomUppers) {
 
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Bom record: " + stgBomUpper.getUlPartNumber()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
                 String errorMessage = null;
 
                 SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
@@ -686,7 +687,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         try {
@@ -783,7 +784,7 @@ public class InterfaceToTipQaDAO {
 
                             if (itemMasterForBom == null) {
                                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
-                                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                                 stgBomlower.setrStatus("E");
                                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
 
@@ -918,7 +919,7 @@ public class InterfaceToTipQaDAO {
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             for (StgBomUpper stgBomUpper : stgBomUppers) {
 
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Bom record: " + stgBomUpper.getUlPartNumber()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
                 String errorMessage = null;
 
                 SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
@@ -935,7 +936,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         try {
@@ -1010,7 +1011,7 @@ public class InterfaceToTipQaDAO {
 
                             if (itemMasterForBom == null) {
                                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
-                                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                                 stgBomlower.setrStatus("E");
                                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
 
@@ -2967,7 +2968,8 @@ public class InterfaceToTipQaDAO {
           //  Session session = sessionFactory.getCurrentSession();
 
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record: " + stgAslStatus.getSupplierStatus()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ASL Status record: " +
+                        stgAslStatus.getSupplierStatus(), logs);
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
                 Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
                 if ("A".equals(validStatus.getRStatus())) {
@@ -3736,7 +3738,7 @@ public class InterfaceToTipQaDAO {
         List<StgLocationCodes> stgLocationCodes = stgLocationCodesDAO.getLocationCodes(businessUnit);
         for (StgLocationCodes stgLocationCode : stgLocationCodes) {
             String errorMessage = null;
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Location record: " + stgLocationCode.getLocationCode()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Location record: " + stgLocationCode.getLocationCode(), logs);
             List<String> businsessUnits = new ArrayList<>();
             businsessUnits.add(businessUnit);
             GLocationCodes gLocationCodes = gLocationCodeDAO.getLocationCode(stgLocationCode.getLocationCode(), businsessUnits);
@@ -4332,11 +4334,19 @@ public class InterfaceToTipQaDAO {
 
                 Boolean saveResult = true;
                 String errorMessage = null;
+                Session session = sessionFactory.openSession();
+                Transaction tx = session.beginTransaction();
                 try {
                     riTransactDAO.saveRiTransact(riTransact);
+                    tx.commit();
                 } catch ( Exception e) {
+                    if(tx != null) {
+                        tx.rollback();
+                    }
                     saveResult = false;
                     errorMessage = e.getMessage();
+                } finally {
+                    session.close();
                 }
                 if("E".equals(stgSerialNum.getrStatus())) {
                     saveResult = false;

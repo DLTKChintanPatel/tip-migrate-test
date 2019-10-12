@@ -1,4 +1,4 @@
-// LINT_TAG 5B6B6A550CB9BB216E0FAC4EE83307292E2B2E14543BBFE9BB0B261265BF7643
+// LINT_TAG 949097456718981E056E38DB5DFAFC89D8D2F742E0D2E2620F08AB146D2D6A4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1133,7 +1133,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n ");
         sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n ");
         sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n ");
-        sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE \n");
+        sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE, \n ");
+        sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1544,6 +1545,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPlanApprovalStatus((String)element[59]);
             record.setPartCriticalityCode((String) element[60]);
             record.setPlanningApprovalType((String) element[61]);
+            record.setWOPlanningApprovalType((String) element[62]);
             response.add(record);
 
         }

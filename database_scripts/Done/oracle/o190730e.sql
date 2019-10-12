@@ -9,20 +9,49 @@
  New Fields: 
 */
 
-CREATE TABLE G_LOGGED_IN_USERS (
-  G_LOGGED_IN_USERS_PK number(10,0)  NOT NULL,
-  LOGINID varchar2(8 char) NOT NULL,
-  BUSINESS_UNIT varchar2(3 char) NOT NULL,
-  MACHINE varchar2(50),
-  CONNECT_TIME date,
-  LAST_ACTIVE date
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190730e';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'CREATE TABLE G_LOGGED_IN_USERS (
+	    G_LOGGED_IN_USERS_PK number(10,0)  NOT NULL,
+	    LOGINID varchar2(8 char) NOT NULL,
+	    BUSINESS_UNIT varchar2(3 char) NOT NULL,
+	    MACHINE varchar2(50),
+	    CONNECT_TIME date,
+	    LAST_ACTIVE date
+	  )'; 
 
-ALTER TABLE G_LOGGED_IN_USERS ADD CONSTRAINT G_LOGGED_IN_USERS_PK PRIMARY KEY (G_LOGGED_IN_USERS_PK);
+	  Execute Immediate
+	  'ALTER TABLE G_LOGGED_IN_USERS ADD CONSTRAINT G_LOGGED_IN_USERS_PK PRIMARY KEY (G_LOGGED_IN_USERS_PK)';
+	  
+	  Execute Immediate 
+	  'CREATE SEQUENCE G_LOGGED_IN_USERS_SEQ START WITH 1 INCREMENT BY 1'; 
 
-CREATE SEQUENCE G_LOGGED_IN_USERS_SEQ START WITH 1 INCREMENT BY 1;
-
-CREATE OR REPLACE TRIGGER G_LOGGED_IN_USERS_SEQ_TR BEFORE INSERT ON G_LOGGED_IN_USERS FOR EACH ROW WHEN ((NEW.G_LOGGED_IN_USERS_PK IS NULL) OR (NEW.G_LOGGED_IN_USERS_PK = 0)) BEGIN :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL; END;
+	  Execute Immediate
+	  'CREATE OR REPLACE TRIGGER G_LOGGED_IN_USERS_SEQ_TR BEFORE INSERT ON G_LOGGED_IN_USERS FOR EACH ROW WHEN ((NEW.G_LOGGED_IN_USERS_PK IS NULL) OR (NEW.G_LOGGED_IN_USERS_PK = 0)) BEGIN :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL; END;';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
 /
-
-Insert Into SQL_UPDATE values ('o190730e', '7.10.10', SYSDATE, SYSDATE);
