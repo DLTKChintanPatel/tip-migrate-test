@@ -1,4 +1,4 @@
-// LINT_TAG F67EE208CA8128079E107FC3AEA1A13EA8A62EC77AA450B80CA439DDF6DF0A9B
+// LINT_TAG 246F076E1FC6FD2DD2B8D25BC2AB2CB5C50338854CEC8AFC8F5C8479574FE0BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2487,8 +2487,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long insertIntoWipMoveTransInterface(Session sessionOra, GHostTrans record,
-                                                   long logId, List<AgentLogDTO> logs) throws Exception {
+    public Long insertIntoWipMoveTransInterface(
+            Session sessionOra, GHostTrans record,long logId, 
+            List<AgentLogDTO> logs, boolean isLastOperation) throws Exception {
         Long response = null;
         Transaction tx = null;
         try {
@@ -2517,7 +2518,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, record.getDateCompleted(), true);
             addSqlValue(sql, transQty, true);
             addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
-            sql.append(" 1, ");
+            
+            if(isLastOperation){
+                sql.append(" 2, ");
+            }
+            else{
+                sql.append(" 1, ");
+            }
+            
             addSqlValue(sql, record.getStepOrder(), true);
             sql.append(" 1 ");
             sql.append(" ) ");
@@ -2546,8 +2554,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
             List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
+            int i =0;
+            int size = gHostTrans.size();
+            
             for (GHostTrans record: gHostTrans) {
-                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs);
+                i++;
+                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs, i==size);
 
                 record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
