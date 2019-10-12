@@ -55,7 +55,7 @@ public class GtCommCrit  extends DomainBase {
      private String allowAttributeSpecs;
      private String appliesToPmUses;
      private String appliesToPmIntervals;
-     private String minimumDecimalPrecision;
+     private Long minimumDecimalPrecision;
 
      public long getGtCommCritPk() {
         return this.gtCommCritPk;
@@ -359,13 +359,14 @@ public class GtCommCrit  extends DomainBase {
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
 
-    public String getMinimumDecimalPrecision() {
+    public Long getMinimumDecimalPrecision() {
         return minimumDecimalPrecision;
     }
 
-    public void setMinimumDecimalPrecision(String minimumDecimalPrecision) {
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
+
     
     
 }
