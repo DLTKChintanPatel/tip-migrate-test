@@ -1,4 +1,4 @@
-// LINT_TAG EDD469737AC1CA0033A028C432E4CC2B41C46F86B1FCE3E2088608F5E8F18452
+// LINT_TAG A65EB5860E7519ED2851C4FE901227BF9E634B709A00E399816A8E6A4C43760E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -497,6 +497,22 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GSerialAssignRecordsForWosResponse();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/checkForPrintableWorkOrderTravelerReports", method = RequestMethod.PUT)
+    public ReportResponseDTO checkForPrintableWOTravelerReports(@RequestBody WorkOrderQueryRequestDTO request) {
+        ReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = workOrderService.checkForPrintableTravellerReports(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ReportResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
