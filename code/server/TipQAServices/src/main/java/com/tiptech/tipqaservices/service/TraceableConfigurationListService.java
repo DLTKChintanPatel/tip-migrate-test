@@ -1,4 +1,4 @@
-// LINT_TAG 393EF656ED3AE21EC31F5D2928BF468E359D7AB77755F5C44A1944E5DE7CE41A
+// LINT_TAG 8EB31CB238303173675B1C225B6D144C70B014539130DD47FECFEFC9F9473E13
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3232,7 +3232,12 @@ public class TraceableConfigurationListService {
 //                    FileUtils.cleanDirectory(file);
 //                    FileUtils.forceDelete(file);
 //                }
-                FileUtils.forceMkdir(file);
+                file.mkdirs();
+                file.setReadable(true, false);
+                file.setExecutable(true, false);
+                file.setWritable(true, false);
+                //FileUtils.forceMkdir(file);
+                
             }
             if(folderStructureCreated) {
                 logger.info("Folder Structure created");
