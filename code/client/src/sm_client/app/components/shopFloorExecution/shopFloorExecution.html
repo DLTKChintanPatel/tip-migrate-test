@@ -487,7 +487,7 @@
                 </ul>
                 <div id="recordTraceability" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
-                        <div class="col-xs-8 col-sm-8 col-md-8">
+                        <div class="col-xs-8 col-sm-8 col-md-6">
                             <div class="col-xs-4 col-sm-4 col-md-4">
                                 <label>{{vm.vari[0].OPEN_QUANTITY_ONLY}}</label>
                                 <label class="switch">
@@ -506,7 +506,7 @@
                                 <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.showTcmItemsOnly" ng-click="vm.openTransactMaterialModal()">{{vm.vari[0].TRANSACT_MATERIAL}}</button>
                             </div>
                         </div>
-                        <div class="col-xs-4 col-sm-4 col-md-4">
+                        <div class="col-xs-4 col-sm-4 col-md-6">
                             <div class="pull-right" style='display:inline-block; margin-left:10px'>
                                 <!--<button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
                                 <button class="btn btn-default" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button> -->
@@ -515,8 +515,10 @@
                                     <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.showCurrentOperationSelected" />
                                     <span class="slider round"></span>
                                 </label>
-                                <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.disableRecordTraceabilityApply()">{{vm.vari[0].CANCEL}}</button>
+                                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.disableRecordTraceabilityApply()">{{vm.vari[0].APPLY}}</button>
+                                <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveRecordTraceabilityGridChanges()" ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelRecordTraceability()" ng-disabled="vm.domain.sfeViewOnly || !vm.traceabilityEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                             </div>
                         </div>
                     </div>

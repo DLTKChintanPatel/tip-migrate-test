@@ -1,4 +1,4 @@
-// LINT_TAG 4740B546A51FA7D0A1E48AD57EA98648DE84ED717D6B04E2BC7FB2A12F8590F8
+// LINT_TAG 7635EA2587CE941B35E642148109911151CC80E43B56D7A3D5D9E704E2456113
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -104,18 +104,18 @@ class workOrderTravellerController extends ComponentController {
 
     async validateData() {
         if (this.record.serialNmber && !this.record.workOrder) {
-            this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED; 
+            this.warningMessage = this.vari[0].ENTER_WORK_ORDER_IF_SERIAL_NUMBER_IS_POPULATED;
             angular.element('#warningMessWoTraveller').modal('show');
             return false;
         }
         let params = this.prepParamsForReport();
         params.ignoreWildCard = true;
-        let data = await this.dataService.getWOQueryResult( params );
-        if ( data ) {
-            $log.info( "getWOQueryResult: ", data );
-            if ( data.data.workOrderQueryResult.length == 0 ) {
-                this.warningMessage = this.vari[0].TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA;
-                angular.element( '#warningMessWoTraveller' ).modal( 'show' );
+        let reportCheckResult =  await this.dataService.checkForPrintableWOTravelerReports( params );
+        if (reportCheckResult) {
+            $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            if (reportCheckResult.data.message) {
+                this.warningMessage = this.vari[0][reportCheckResult.data.message] || reportCheckResult.data.message;
+                angular.element('#warningMessWoTraveller').modal('show');
                 return false;
             } else {
                 return true;

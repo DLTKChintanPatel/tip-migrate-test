@@ -1,4 +1,4 @@
-// LINT_TAG 298DA647A73D27913413DD99EE7F7174B8D99859339F5D6F8BD7937EB140A6F1
+// LINT_TAG C2D6695D74695E55F239791091477429E147F5D4458FA50FCE3297287C87DB7A
 'use strict';
 import $log from 'hlog';
 
@@ -29,7 +29,7 @@ class NodeViewController {
                 state.go('app.nonconformance.ncidentification', params);
             }
             if (parentScope) {
-                parentScope.setSelectedChartNodePartNumber(this.outerText.split("\n")[0].slice(5));
+                parentScope.setCurrentSelectedFromChartView(this.outerText.split("\n")[0].slice(5));
             }
         });
     }
