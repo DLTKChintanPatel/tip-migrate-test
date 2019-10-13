@@ -1,4 +1,4 @@
-// LINT_TAG 7DEB97312608041B923D4EF35EC197849AD7B2D0D0FD612AB2D9357C563F86F9
+// LINT_TAG 2F3928BF66277A71B4C46A90C0D498A79B102568AD5B62C242D173AD81AAFE33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1383,13 +1383,29 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
+        //37429/37789 - Find out if query criterias has RECEIVER number
+        boolean hasReceiver = false;
         for(String crit : qOptions.getCriteria()) {
-//            if(crit.contains("G_VENDOR_SUBTIERS.V_NAME") 
-//                    || crit.contains("G_VENDOR_SUBTIERS.V_NUMBER")) {
-//                crit = crit.replace("G_VENDOR_SUBTIERS", "G_VENDOR");
-//            }
-            sql.append(crit);
-            sql.append("\n");
+            if(crit.contains("RI_RECORD.RECEIVER_NUM =")) {
+                sql.append("AND \n");  
+                hasReceiver = true;
+                break;
+            }
+        }
+        
+        for(String crit : qOptions.getCriteria()) {
+            if(hasReceiver) {
+                //37429/37789 - If querying by receiver number then ignore all other criteria except Project Control criteria
+                if(crit.contains("RI_RECORD.RECEIVER_NUM =") || crit.contains("RI_RECORD.WDS_PROJECT IN") ) {
+                    crit = crit.replace("AND RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    crit = crit.replace("OR RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    sql.append(crit);
+                    sql.append("\n"); 
+                }
+            } else {
+                sql.append(crit);
+                sql.append("\n");          
+            }
         }
 
         logger.debug("queryRiList: " + sql.toString());
