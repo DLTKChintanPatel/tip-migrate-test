@@ -1,4 +1,4 @@
-// LINT_TAG C1A371A8703EDC3862FADC2C68A3BA4D6C94AA212275FB35883D1C1DCC5F91C9
+// LINT_TAG D80E0C33A747F6FD6A4261CF7A817268A139C586B3F7D703CB72AAC8617492EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4609,6 +4609,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     cancelRecordTraceability() {
         this.traceabilityEdited = false;
+        this.recordTraceabilityIsApplyClicked = false;
         this.getTcLowerLevelListForMassDataEntry();
     }
 
@@ -5709,7 +5710,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
-            "mode":          'row',
+            "mode":          'cell',
             'allowUpdating': 'vm.gridcanedit'
         };
         gridConfig.height = 440;
@@ -5876,10 +5877,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges() {
-        this.skipDupRowValidation = true;
-        this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
         this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
             if (result) {
+                this.recordTraceabilityIsApplyClicked = false;
                 if (!this.massDataEntry) {
                     $log.info("clickApplyChanges");
                     this.tcOldLowerLevelList = this.tcLowerLevelList.slice(0);
@@ -7880,6 +7880,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
             this.traceabilityEdited = true;
+            this.skipDupRowValidation = true;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.clickApplyChanges();
             this.createTransactOutBoundRecord();
         } else {
@@ -7899,6 +7901,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
             this.traceabilityEdited = true;
+            this.skipDupRowValidation = true;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.clickApplyChanges();
             this.updateTransaction();
             this.createTransactOutBoundRecord();
@@ -8039,6 +8043,20 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         });
+    }
+
+    saveRecordTraceabilityGridChanges() {
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
+            this.recordTraceabilityIsApplyClicked = true;
+            this.skipDupRowValidation = true;
+            this.traceabilityEdited = false;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+        });
+    }
+
+    disableRecordTraceabilityApply() {
+        return this.domain.sfeViewOnly
+        || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true);
     }
 }
 
