@@ -1,4 +1,4 @@
-// LINT_TAG 2BBDAE7EBFAD07FA559CCFB7B8DEB913EF35B249389E257BCBE75ED6B7B3C2DF
+// LINT_TAG 91FF6F214437F0FE2C5AA1E16E34812A5ADAE8690876D8DDE357701541875BFD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8272,6 +8272,10 @@ class DataService {
 
     saveRiSubtierSuppliers(params) {
         return this.doPut("ri/saveRiSubtierSuppliers", params);
+    }
+
+    checkForPrintableWOTravelerReports(params) {
+        return this.doPut("checkForPrintableWorkOrderTravelerReports", params);
     }
 
     static factory($q, $http, restService) {
