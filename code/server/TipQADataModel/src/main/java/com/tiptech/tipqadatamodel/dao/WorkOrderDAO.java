@@ -1,4 +1,4 @@
-// LINT_TAG 949097456718981E056E38DB5DFAFC89D8D2F742E0D2E2620F08AB146D2D6A4
+// LINT_TAG A326492CF56B4F21718A7483E3C8D9C0E12AFF314CFD010E7BCDFC06309DAE14
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -182,8 +184,10 @@ public class WorkOrderDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.saveOrUpdate(gWorkOrders);
+            session.save(gWorkOrdersAudit);
             tx.commit();
             session.close();
 
