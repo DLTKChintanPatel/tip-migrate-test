@@ -1,4 +1,4 @@
-// LINT_TAG BE607F350A2FEEA765C958E277C1CF765733DF77B62FDB1EA525ECED6E60CB50
+// LINT_TAG A7E4DA6052191A4B3718F79405535184033434B7540F8A6EE54D0AE94E6A55A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -434,7 +434,7 @@ public class InterfaceDAO {
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
         } else if ( mrpType == null){
-            sql.append("select V.*, P.MRP_VERSION");
+            sql.append("select DISTINCT V.*, P.MRP_VERSION");
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
             sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
