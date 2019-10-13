@@ -1,4 +1,4 @@
-// LINT_TAG 9B177CDB0238079CD89AD785D63C95D2592239DA00161C469C2FDE6E0C507CC6
+// LINT_TAG 8DCF72BB02B0B43057EEB7C715BED541E90AD04431ECF0D2AF54080141532ADF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -362,18 +362,22 @@ class GaApprovalsController extends ComponentController {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
                             this.validationFinish = true;
+                            this.markApprovalAs(status);
                         } else {
+                            this.nextStatus = status;
                             let message = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
                                         angular.element("#changeApprovalModel").modal('show');
-                                        this.validationFinish = true;
                                         this.checkLoginId = true;
                                     }
                                 });
                         }
+                    } else {
+                        this.validationFinish = true;
+                        this.markApprovalAs(status);
                     }
                 });
             return;
@@ -449,17 +453,20 @@ class GaApprovalsController extends ComponentController {
                 .then(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
-                            // valid
+                            this.changeAppr();
                         } else {
                             let message = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
+                                        this.checkLoginId = true;
                                         angular.element("#changeApprovalModel").modal('show');
                                     }
                                 });
                         }
+                    } else {
+                        this.changeAppr();
                     }
                 });
         } else {
@@ -478,7 +485,8 @@ class GaApprovalsController extends ComponentController {
                         this.showWarningMessage(data.message);
                         this.apprModelClear();
                     } else {
-                        if ( data.isValid == true ) {
+                        if (data.isValid == true) {
+                            this.validationFinish = true;
                             this.markApprovalAs(this.nextStatus);
                             this.apprModelClear();
                         } else {
