@@ -3368,7 +3368,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N")) {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4126,7 +4126,11 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPo = selectedRow[0].poNumber;
         this.ncRecord.ncLn = selectedRow[0].poLine;
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
+        this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.ncRecord.ncSupplier = selectedRow[0].supplier;
         this.dataModified();
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
+
     }
 
     openCustomerFindForm() {
