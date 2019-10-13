@@ -1,4 +1,4 @@
-// LINT_TAG 1C1D823CE81E6503B06F1EA280D31C095372C10959C08CA7B30335856E3D6293
+// LINT_TAG 834E922202083F68D2408A0C6C4C6873E6F80C46D2CCE0209E54624E39BD1084
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -720,6 +720,10 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         workOrder.setRStatus("I");
+        if(workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(0L);
+        }
+        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
@@ -769,6 +773,10 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         workOrder.setAttachmentGrp(req.getAttachmentGrp());
+        if(workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(0L);
+        }
+        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrderDAO.saveGWorkOrders(workOrder);
         long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
         workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());

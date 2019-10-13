@@ -1,4 +1,4 @@
-// LINT_TAG 7FCD640A604803528ECBD15B52D03ADF1B95F81C40BE829CD836D29362CF387B
+// LINT_TAG 1C578EB030C33793FDA245549C8B164E7D5B6FE27A27A6BF34DB5184F4F567DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1729,6 +1729,10 @@ public class InterfaceToTipQaDAO {
                     }
 
                     try {
+                        if(workOrder.getRouteRev() == null) {
+                            workOrder.setRouteRev(0L);
+                        }
+                        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
                         ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
@@ -1799,6 +1803,10 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
 
                         try {
+                            if(gWorkOrder.getRouteRev() == null) {
+                                gWorkOrder.setRouteRev(0L);
+                            }
+                            gWorkOrder.setRouteRev(gWorkOrder.getRouteRev() + 1);
                             workOrderDAO.saveGWorkOrders(gWorkOrder);
                             saveResult = true;
                         } catch (Exception e) {
