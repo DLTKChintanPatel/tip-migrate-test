@@ -1,4 +1,4 @@
-// LINT_TAG A326492CF56B4F21718A7483E3C8D9C0E12AFF314CFD010E7BCDFC06309DAE14
+// LINT_TAG 81FCBACE9F037096310C26D74E0068CEB36DE3D7B08734A6C80F6450FC08D2F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2235,10 +2235,17 @@ public class WorkOrderDAO extends BaseDAO {
         //query.setParameter("businessUnit", req.getBusinessUnit());
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
+        if(queryResponseList == null || queryResponseList.isEmpty()) {
+            return null;
+        }
         WorkOrderApprovalValidationResponseDTO response = new WorkOrderApprovalValidationResponseDTO();
         response.setProject((String) queryResponseList.get(0)[0]);
         response.setUseProjMrbAppr((String) queryResponseList.get(0)[1]);
-        response.setBuNumSigChar( ((BigDecimal) queryResponseList.get(0)[2]).longValue());
+        if(queryResponseList.get(0)[2] == null) {
+            response.setBuNumSigChar(null);
+        } else {
+            response.setBuNumSigChar( ((BigDecimal) queryResponseList.get(0)[2]).longValue());
+        }
         response.setActivateAcControlByProjNum((String) queryResponseList.get(0)[3]);
         
         return response;

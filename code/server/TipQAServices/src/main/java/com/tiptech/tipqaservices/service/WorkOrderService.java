@@ -1,4 +1,4 @@
-// LINT_TAG 8FB547EF1DF5CD46252EED88F119D2D0B685CDFFD5E2DA27CF586B0819641E4B
+// LINT_TAG 1C1D823CE81E6503B06F1EA280D31C095372C10959C08CA7B30335856E3D6293
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1169,6 +1169,15 @@ public class WorkOrderService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         response = workOrderDAO.getWorkOrderApprovalValidation(request.getProject(), businessUnitList);
+        if(response == null) {
+            // since default value for Use Project to NCR Relation for Approving this Project is false
+            // if no project found then ignoring project validation, otherwise it was giving exception
+            // TODO: Need clarification
+            response = new WorkOrderApprovalValidationResponseDTO();
+            response.setMessage("NO_VALIDATION_REQUIRED");
+            return response;
+        }
+        
         response.setMessage(null); // default message
         
         if ( !isNull(request.getLoginId()) ) {
