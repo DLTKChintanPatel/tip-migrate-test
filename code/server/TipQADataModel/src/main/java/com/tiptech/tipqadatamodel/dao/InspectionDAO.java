@@ -1,4 +1,4 @@
-// LINT_TAG 5DFF9F8E103FB7B4590AC9614E6D731C46A2F047E99EFE382828A5DAC1842103
+// LINT_TAG 196A51EF6343865CE4F91C598B321669D6F6904BBE7EDDFC492848EFAF96FEE6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2833,7 +2833,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
         sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
-        
+         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append(" \n");
@@ -2842,9 +2842,29 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "WHERE IP_RECORD.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
         
+        //38313 - Find out if query criterias has IPSN number
+        boolean hasIpsn = false;
         for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
+            if(crit.contains("IP_RECORD.IPSN =")) {
+                sql.append("AND \n");  
+                hasIpsn = true;
+                break;
+            }
+        }
+        
+        for(String crit : qOptions.getCriteria()) {
+            if(hasIpsn) {
+                //38313 - If querying by IPSN then ignore all other criteria except Project Control criteria
+                if(crit.contains("IP_RECORD.IPSN =") || crit.contains("IP_RECORD.PROJECT IN") ) {
+                    crit = crit.replace("AND IP_RECORD.IPSN =", "IP_RECORD.IPSN =");
+                    crit = crit.replace("OR IP_RECORD.IPSN =", "IP_RECORD.IPSN =");
+                    sql.append(crit);
+                    sql.append("\n"); 
+                }
+            } else {
+                sql.append(crit);
+                sql.append("\n");    
+            }
         }
 
         logger.debug("queryIpList: " + sql.toString());
