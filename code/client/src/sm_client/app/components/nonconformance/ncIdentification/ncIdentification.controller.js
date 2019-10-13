@@ -2077,6 +2077,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.warehouse = woData.warehouse;
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.ncPnCost = woData.partStdCost;
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
@@ -4101,6 +4102,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
+        this.ncRecord.ncPnCost = rec.partStdCost;
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
