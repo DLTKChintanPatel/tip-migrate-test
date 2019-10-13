@@ -1,4 +1,4 @@
-// LINT_TAG BBC76DDA80B62B4E6080581E757E49B8F141C492CA32B5B04F5B1F86DB54C71F
+// LINT_TAG 8EA3B4A794F5D391ADB9B29456A9B57F5503B870462BFEE08D6CB1C77452B7B0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -209,10 +209,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     printTraceableConfigReport() {
-        let self = this;
-        if (this.showChartView == 'false') {
-            this.traceableconfigurationdomain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === self.traceableconfigurationdomain.selectedChartNodePartNumber);
+        if (this.disablePrintButton()) {
+            return;
         }
+        let self = this;
         let params = {
             "traceableIndenturedTreeView": this.tcIndenturedGridList,
             "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
@@ -252,11 +252,14 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     disablePrintButton() {
-        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow) && this.isNullOrEmpty(this.traceableconfigurationdomain.selectedChartNodePartNumber);
+        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
     }
 
-    setSelectedChartNodePartNumber(partNumber) {
-        this.traceableconfigurationdomain.selectedChartNodePartNumber = partNumber;
+    setCurrentSelectedFromChartView(partNumber) {
+        this.traceableconfigurationdomain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === partNumber);
+        if (this.traceableconfigurationdomain.manageIndenturedSelectedRow) {
+            this.traceableIndenturedListsData(e.selectedRowsData[0]);
+        }
     }
 }
 
