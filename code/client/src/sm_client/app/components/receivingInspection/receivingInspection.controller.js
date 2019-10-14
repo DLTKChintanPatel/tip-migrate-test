@@ -1,4 +1,4 @@
-// LINT_TAG F00F08380FF316B5426CF6AA9464C0AA024A0C11229B018E05A517DA651A4472
+// LINT_TAG F14734692D161E9CA2ECA073BC855881BEA0C7F902F3F4DD77B45C6FBD9294BE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -563,7 +563,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
@@ -588,7 +588,7 @@ class ReceivingInspectionController extends ComponentController {
     // Transaction Validation part
 
     handleTransactListValidation(message, serialOnly) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let errors;
             let isJson = true;
             let self = this;
@@ -655,7 +655,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     showNextTransactionWarningMessage(serialOnly) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.domain.savedDataConfirmMsgs.length) {
                 let key = this.domain.savedDataConfirmMsgs[0][0];
                 let ekey = this.domain.savedDataConfirmMsgs[0][1];
@@ -670,6 +670,7 @@ class ReceivingInspectionController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.domain.savedDataConfirmMsgs.slice(0, 1);
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });
