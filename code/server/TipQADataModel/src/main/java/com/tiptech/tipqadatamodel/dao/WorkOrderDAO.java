@@ -1,4 +1,4 @@
-// LINT_TAG 81FCBACE9F037096310C26D74E0068CEB36DE3D7B08734A6C80F6450FC08D2F2
+// LINT_TAG A979185E36155E996215058EC856FFDDD222D39FF609FE2DFB58D135866855AD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2258,12 +2258,12 @@ public class WorkOrderDAO extends BaseDAO {
         }else{
             sb.append("SELECT  TOP(1000) ");
         }
-        sb.append("G_PROJECT_ID_REL.PROJECT, \n ");
-        sb.append("G_PROJECT_ID_REL.LOGINID \n ");
-        sb.append("FROM G_PROJECT_ID_REL \n");
-        sb.append("WHERE G_PROJECT_ID_REL.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
-        sb.append("      AND G_PROJECT_ID_REL.PROJECT = :project \n");
-        sb.append("      AND G_PROJECT_ID_REL.LOGINID = :loginId \n");
+        sb.append("GD_PROJECT_TO_LOGIN.PROJECT, \n ");
+        sb.append("GD_PROJECT_TO_LOGIN.LOGINID \n ");
+        sb.append("FROM GD_PROJECT_TO_LOGIN \n");
+        sb.append("WHERE GD_PROJECT_TO_LOGIN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND GD_PROJECT_TO_LOGIN.PROJECT = :project \n");
+        sb.append("      AND GD_PROJECT_TO_LOGIN.LOGINID = :loginId \n");
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
