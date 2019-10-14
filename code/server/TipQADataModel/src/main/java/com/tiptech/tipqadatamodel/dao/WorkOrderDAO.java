@@ -1,4 +1,4 @@
-// LINT_TAG A44BA345877271A8899162D9C871868DE09AA02A66E70F3631AB672D9B51F9CC
+// LINT_TAG 25096F1D509B9EDDC25D448937387461898CAD99375984CD09D1C7C71FCDACB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -185,8 +185,8 @@ public class WorkOrderDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
-            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.saveOrUpdate(gWorkOrders);
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.save(gWorkOrdersAudit);
             tx.commit();
             session.close();

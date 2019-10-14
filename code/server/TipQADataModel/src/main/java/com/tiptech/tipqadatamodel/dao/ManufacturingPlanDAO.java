@@ -1,4 +1,4 @@
-// LINT_TAG 73D2F72ADAC4A51207B85103B7D56FE77C492831256692516E85BA15B690D2EA
+// LINT_TAG A3824B1CD7FF7E52DD4100127DB2970BA03E18610274C36FEC5F3971A0C53146
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -832,7 +832,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
+            PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
@@ -900,8 +903,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setRouteRev(routeRev + 1);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
-            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.saveOrUpdate(gWorkOrders);
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.save(gWorkOrdersAudit);
             response = querySingle(session, GWorkOrders.class, conditions);
 
