@@ -1,3 +1,4 @@
+// LINT_TAG F4E87994BA267CB46F483B225040B89F0C1542117BF93F317F82232816A57421
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,15 +158,17 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements C
 
     @Override
     public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getSupplier() == null) {
-            String message = "Supplier Monthly Result request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
-                    + ":\nSupplier : " + getSupplier();
-            throw new IllegalArgumentException(message);
-        }
-        result = true;
+        return true;
+        
+//        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+//        if (this.getBusinessUnit() == null || this.getSupplier() == null) {
+//            String message = "Supplier Monthly Result request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+//                    + ":\nSupplier : " + getSupplier();
+//            throw new IllegalArgumentException(message);
+//        }
+//        result = true;
 
-        return result;
+//        return result;
     }
 
 }
