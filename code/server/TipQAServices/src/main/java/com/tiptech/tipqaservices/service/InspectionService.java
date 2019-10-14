@@ -1572,6 +1572,10 @@ public class InspectionService {
         if ( inputInspectionCriteriaDTO.getPreloadQtyType() != null ) {
             switch ( inputInspectionCriteriaDTO.getPreloadQtyType() ) {
                 case "1":
+                    // 37411 : setting serial num if only one
+                    if(serialsList != null && serialsList.size() == 1){
+                        serialnum = serialsList.get(0);
+                    }
                     ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
                     critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
                     addNewIpNumCustomDataCalc(dto, ipNumResult);
@@ -4457,7 +4461,7 @@ public class InspectionService {
     }
     
     private long saveMemoText(String htmlStringMemo, String businessUnit, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlStringMemo; //htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
         long tempMtsn;
 
         if (instMtsn == null) {

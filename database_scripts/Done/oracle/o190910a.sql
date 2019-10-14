@@ -9,7 +9,36 @@
  New Fields: PLAN_NUMBER, PLAN_REVISION	
 */
 
-ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER NUMBER(10,0);
-ALTER TABLE G_OPERATION_HIST ADD PLAN_REVISION NUMBER(10,0);
-
-Insert Into SQL_UPDATE values ('o190910a', '7.10.11', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190910a';
+  res := update_begin_step(filename, '7.10.11');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER NUMBER(10,0)';
+	  
+	  Execute Immediate
+	  'ALTER TABLE G_OPERATION_HIST ADD PLAN_REVISION NUMBER(10,0)';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

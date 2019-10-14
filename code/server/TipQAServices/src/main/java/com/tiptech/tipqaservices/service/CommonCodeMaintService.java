@@ -1627,9 +1627,9 @@ public class CommonCodeMaintService {
             }
         } else {
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() + 1);
-            }
+//            if(request.isIsNew()) {
+//                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() );
+//            }
             response.setDepartmentRecord(departmentRecord);
         }
         return response;
