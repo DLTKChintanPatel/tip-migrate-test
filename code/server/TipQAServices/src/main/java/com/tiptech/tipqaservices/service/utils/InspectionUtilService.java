@@ -1,4 +1,4 @@
-// LINT_TAG 24DB2BD7FBF73BFD3E78CDFCC11F8E8B72373C05927B9E2B6599A6E298B7CD50
+// LINT_TAG BDBB6915C1CE6FEFA5C3A3154FDDCBCC561DEAC7790BF9EB059DD21E9C57719A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,10 @@ public class InspectionUtilService {
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
+                    if(gWorkOrders.getRouteRev() == null) {
+                        gWorkOrders.setRouteRev(0L);
+                    }
+                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
@@ -177,6 +181,10 @@ public class InspectionUtilService {
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
+                    if(gWorkOrders.getRouteRev() == null) {
+                        gWorkOrders.setRouteRev(0L);
+                    }
+                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);

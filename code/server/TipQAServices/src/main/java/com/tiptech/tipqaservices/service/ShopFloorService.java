@@ -1,4 +1,4 @@
-// LINT_TAG AF4D1B82C3D70238632C6D783699B928A2D026898218EB55774AFEF864617BC6
+// LINT_TAG 122BE8ABFEF51734EB3D76D79791F9122516E3B254840FD43154DD8011CC3A80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -834,6 +834,10 @@ public class ShopFloorService {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
             if(workOrder != null && !isNull(workOrder.getPlanNumber())) {
                 workOrder.setPlanApprovalStatus("NEW");
+                if(workOrder.getRouteRev() == null) {
+                    workOrder.setRouteRev(0L);
+                }
+                workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
             }
