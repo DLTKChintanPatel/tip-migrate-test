@@ -1,4 +1,4 @@
-// LINT_TAG 870F6D37036ED70F85B4B1F53CD0080B58EEE629724CB77A3A84F1535CC3A492
+// LINT_TAG EB59932B387B372756D50B2B2F19F2A696F7B92A430CC7D684324CA734EBEC68
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -62,7 +62,8 @@ class scheduleController extends configurationInterface {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDay = '';
+                this.ScheduleDate =  Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';
