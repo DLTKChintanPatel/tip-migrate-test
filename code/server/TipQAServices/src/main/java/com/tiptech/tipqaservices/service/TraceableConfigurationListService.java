@@ -1,4 +1,4 @@
-// LINT_TAG 8EB31CB238303173675B1C225B6D144C70B014539130DD47FECFEFC9F9473E13
+// LINT_TAG 1BD05683461F6FEC1AD114D7CE665A29D23F9AB3DBDBB0C9F57CA63C69806228
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -152,6 +152,8 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -3168,11 +3170,16 @@ public class TraceableConfigurationListService {
     
     public ReportResponseDTO traceableConfigurationPrintFunction(TraceableConfigurationReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "tracebleConfigReports";
         String topLevelFolderName = request.getUpperLevelRecord().getUlPartNumber() != null ? request.getUpperLevelRecord().getUlPartNumber() : ""
                 +"_"
                 +request.getUpperLevelRecord().getUlSerialNumber() != null ? request.getUpperLevelRecord().getUlSerialNumber() : ""
                 +"_"
                 +request.getUpperLevelRecord().getUlLotCode() != null ? request.getUpperLevelRecord().getUlLotCode() : "";
+        String strDate = getCurrentLocalDateTimeStamp();
+        String topLevelTempFolderPath = compiledReportFilePath + File.separator + topLevelFolderName + "_" + strDate;
+        String topLevelFolderPath = topLevelTempFolderPath + File.separator + topLevelFolderName;
         String lowerLevelFileName = request.getSelectedIndenturedRecord().getLlPartNumber() != null ? request.getSelectedIndenturedRecord().getLlPartNumber() : ""
                     +"_"
                     +request.getSelectedIndenturedRecord().getLlSerialNumber() != null ? request.getSelectedIndenturedRecord().getLlSerialNumber() : ""
@@ -3197,7 +3204,12 @@ public class TraceableConfigurationListService {
             currentParentId = currentSerial.getParentId();
             acceptedParentIds.add(currentParentId);
         }
-        finalFolderPath = topLevelFolderName + File.separator + finalFolderPath;
+        if (!isNullorEmpty(finalFolderPath)) {
+            finalFolderPath = topLevelFolderPath + File.separator + finalFolderPath;
+        }
+        else {
+            finalFolderPath = topLevelFolderPath;
+        }
         List<File> directoriesToBeCreated = new ArrayList();
         directoriesToBeCreated.add(new File(finalFolderPath));
         List<TraceableIndenturedTreeView> printableList = new ArrayList();
@@ -3206,57 +3218,41 @@ public class TraceableConfigurationListService {
             if (findLevelForLowerRecord(record, treeList) < selectedIndentureLevel) {
                 printableList.add(record);
                 if (record.getParentId() != 0) {
-                    directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, treeList, false)));
+                    directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderPath, record, treeList, false)));
                 }
             }
         }
-//        List<TraceableIndenturedTreeView> printableList = treeList
-//                .stream()
-//                .filter(record -> acceptedParentIds.contains(record.getParentId()))
-//                .collect(Collectors.toList());
-//        printableList.add(request.getSelectedIndenturedRecord());
-//        for(TraceableIndenturedTreeView record : printableList) {
-//            if(!directPath.contains(record.getKeyId())) {
-//                directoriesToBeCreated.add(new File(getPathNameForSpecificSerial(topLevelFolderName, record, printableList)));
-//            }
-//        }
         try {
-            File topLevelFolder = new File(topLevelFolderName);
-            if (topLevelFolder.exists()) {
-                FileUtils.cleanDirectory(topLevelFolder);
-                FileUtils.forceDelete(topLevelFolder);
-            }
             boolean folderStructureCreated = true;
             for(File file : directoriesToBeCreated) {
-//                if (file.exists()) {
-//                    FileUtils.cleanDirectory(file);
-//                    FileUtils.forceDelete(file);
-//                }
-                file.mkdirs();
-                file.setReadable(true, false);
-                file.setExecutable(true, false);
-                file.setWritable(true, false);
-                //FileUtils.forceMkdir(file);
-                
+                //Files.createDirectory(file.toPath());
+                if (!file.mkdirs()){
+                    folderStructureCreated = false;
+                }
             }
             if(folderStructureCreated) {
                 logger.info("Folder Structure created");
                 ReportResponseDTO pdfReport = generateTraceableConfigurationReport(topLevelFolderName, request, printableList);
                 ReportResponseDTO csvReport = traceableConfigurationCsvGenerate(request, printableList);
-                OutputStream pdfOutStream = new FileOutputStream(topLevelFolderName + File.separator + pdfReport.getFilename());
-                pdfOutStream.write(pdfReport.getAttachment());
-                pdfOutStream.close();
-                OutputStream csvOutStream = new FileOutputStream(topLevelFolderName + File.separator + csvReport.getFilename());
-                csvOutStream.write(csvReport.getAttachment());
-                csvOutStream.close();
+                writePdf(topLevelFolderPath + File.separator + pdfReport.getFilename(), pdfReport.getAttachment());
+                writeCsv(topLevelFolderPath + File.separator + csvReport.getFilename(), csvReport.getAttachment());
                 populateSubFoldersWithReport(printableList, directoriesToBeCreated, request);
-                File topLevelDir = new File(topLevelFolderName);
-                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelFolderName+".zip"));
-                convertToZipIncludingSubFolders(topLevelDir, configZip);
-                File zipFile = new File(topLevelFolderName+".zip");
+                File topLevelDir = new File(topLevelTempFolderPath);
+                ZipOutputStream configZip = new ZipOutputStream(new FileOutputStream(topLevelTempFolderPath+".zip"));
+                convertToZipIncludingSubFolders(topLevelDir, configZip, topLevelTempFolderPath);
+                configZip.close();
+                File zipFile = new File(topLevelTempFolderPath+".zip");
                 byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
                 response.setAttachment(zipByteArr);
                 response.setFilename(topLevelFolderName+".zip");
+                if (topLevelDir.exists()) {
+                    FileUtils.forceDelete(topLevelDir);
+                    System.out.println("Traceable reports folder structure deleted.");
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                    System.out.println("Traceable reports zip file deleted.");
+                }
             }
         } catch (Exception e) {
             throw e;
@@ -3311,20 +3307,20 @@ public class TraceableConfigurationListService {
                         + currentSerial.getLotCode() != null ? currentSerial.getLotCode() : "";
     }
     
-    public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut) throws FileNotFoundException, IOException {
+    public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
-            zipOut.putNextEntry(new ZipEntry(topLevelDir.getName()+"/"));
+            zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath, "")+"/"));
             return;
         }
         byte[] fileBuff = new byte[1024]; //Need to be dynamic
         for(int i=0; i<filesInTopFolder.length; i++) {
             if(filesInTopFolder[i].isDirectory()) {
-                convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut);
+                convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);
                 continue;
             }
             FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
-            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath()));
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath().replace(topLevelTempFolderPath, "")));
             int currentFileLen = fileInputStream.read(fileBuff);
             while(currentFileLen > 0) {
                 zipOut.write(fileBuff, 0, currentFileLen);
@@ -3350,10 +3346,7 @@ public class TraceableConfigurationListService {
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
                         String filePath = file.getAbsolutePath()+ File.separator + nc.getNcPn() + "_" + nc.getNcnumber() + ".pdf";
-                        OutputStream pdfOutStream = new FileOutputStream(filePath);
-                        pdfOutStream.write(response.getAttachment());
-                        pdfOutStream.close();
-//                        moveFile(response.getFilename(), filePath);
+                        writePdf(filePath, response.getAttachment());
                     }
                 }
                 if(request.isGenerateRI()) {
@@ -3366,10 +3359,7 @@ public class TraceableConfigurationListService {
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
                         String filePath = file.getAbsolutePath()+ File.separator + ri.getPartNumber() + "_" + ri.getReceiverNum()+ ".pdf";
-                        OutputStream pdfOutStream = new FileOutputStream(filePath);
-                        pdfOutStream.write(response.getAttachment());
-                        pdfOutStream.close();
-                        //moveFile(response.getFilename(), filePath);
+                        writePdf(filePath, response.getAttachment());
                     }
                 }
                 if(request.isGenerateIP()) {
@@ -3379,19 +3369,26 @@ public class TraceableConfigurationListService {
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
                         String filePath = file.getAbsolutePath()+ File.separator + printableItem.getLlPartNumber() + "_" + ipsn + ".pdf";
-                        OutputStream pdfOutStream = new FileOutputStream(filePath);
-                        pdfOutStream.write(response.getAttachment());
-                        pdfOutStream.close();
-                        //moveFile(response.getFilename(), filePath);
+                        writePdf(filePath, response.getAttachment());
                     }
                 }
             }
         }
     }
     
-//    private void moveFile(String fromFilePath, String toFilePath) throws IOException {
-//        Path fromPath = Paths.get(fromFilePath);
-//        Path toPath = Paths.get(toFilePath);
-//        Files.move(fromPath, toPath, StandardCopyOption.REPLACE_EXISTING);
-//    }
+    private void writePdf(String filePath, byte[] pdfData) throws FileNotFoundException, IOException {
+        OutputStream pdfOutStream = new FileOutputStream(filePath);
+        pdfOutStream.write(pdfData);
+        pdfOutStream.close();
+    }
+    
+    private String getCurrentLocalDateTimeStamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+    
+    private void writeCsv(String filePath, byte[] csvData) throws FileNotFoundException, IOException {
+        OutputStream pdfOutStream = new FileOutputStream(filePath);
+        pdfOutStream.write(csvData);
+        pdfOutStream.close();
+    }
 }
