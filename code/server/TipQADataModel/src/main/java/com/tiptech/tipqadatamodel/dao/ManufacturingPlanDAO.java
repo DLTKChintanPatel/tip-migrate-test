@@ -1,4 +1,4 @@
-// LINT_TAG 9905BC21FB5AE107698FE22D411CB5F1C3D9B98BB557426E740931832F250ABE
+// LINT_TAG 73D2F72ADAC4A51207B85103B7D56FE77C492831256692516E85BA15B690D2EA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -898,7 +899,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
             session.saveOrUpdate(gWorkOrders);
+            session.save(gWorkOrdersAudit);
             response = querySingle(session, GWorkOrders.class, conditions);
 
         } catch (Exception e) {

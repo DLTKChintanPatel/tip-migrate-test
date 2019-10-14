@@ -1,4 +1,4 @@
-// LINT_TAG A979185E36155E996215058EC856FFDDD222D39FF609FE2DFB58D135866855AD
+// LINT_TAG A44BA345877271A8899162D9C871868DE09AA02A66E70F3631AB672D9B51F9CC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -998,7 +998,14 @@ public class WorkOrderDAO extends BaseDAO {
                 + " WHERE     (WORK_ORDER = :workOrder )\n"
                 + "       AND (ROUTE_REV = :routeRev)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit )\n"
-                + "       AND (R_STATUS = 'A')";
+                + "       AND (R_STATUS = 'A');\n"
+                + "INSERT INTO G_WORK_ORDERS_AUDIT"
+                + " SELECT * FROM G_WORK_ORDERS"
+                + " WHERE WORK_ORDER = :workOrder"
+                + " AND BUSINESS_UNIT = :businessUnit"
+                + " AND R_STATUS = 'A'"
+                + " AND ROUTE_REV = :newRouteRev";
+
 
         boolean success = false;
         long newRouteRev = routeRev + 1;
