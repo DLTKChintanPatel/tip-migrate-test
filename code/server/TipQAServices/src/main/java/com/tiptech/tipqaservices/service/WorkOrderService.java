@@ -1,4 +1,4 @@
-// LINT_TAG 345865F2CE801CE0EC21A1CC489740E648477B94E6AFDA59090977538633E980
+// LINT_TAG 5762561420EEDBCD71561586B407D006B4A896D8C7B57DFCDC4469ED92DD6B54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -720,6 +720,10 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         workOrder.setRStatus("I");
+        if(workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(0L);
+        }
+        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
@@ -769,6 +773,10 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         workOrder.setAttachmentGrp(req.getAttachmentGrp());
+        if(workOrder.getRouteRev() == null) {
+            workOrder.setRouteRev(0L);
+        }
+        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
         workOrderDAO.saveGWorkOrders(workOrder);
         long workOrderMtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn());
         workOrderDAO.updateWorkOrderMtsn(req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit());
@@ -1167,6 +1175,14 @@ public class WorkOrderService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         response = workOrderDAO.getWorkOrderApprovalValidation(request.getProject(), businessUnitList);
+        if(response == null) {
+            // if no project found then ignoring project validation, otherwise it was giving exception
+            // Verified by JMW: TQ-1102
+            response = new WorkOrderApprovalValidationResponseDTO();
+            response.setMessage("NO_VALIDATION_REQUIRED");
+            return response;
+        }
+        
         response.setMessage(null); // default message
         
         if ( !isNull(request.getLoginId()) ) {

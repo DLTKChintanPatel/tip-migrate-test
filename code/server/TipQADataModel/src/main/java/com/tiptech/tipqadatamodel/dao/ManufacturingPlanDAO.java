@@ -1,4 +1,4 @@
-// LINT_TAG 9905BC21FB5AE107698FE22D411CB5F1C3D9B98BB557426E740931832F250ABE
+// LINT_TAG A3824B1CD7FF7E52DD4100127DB2970BA03E18610274C36FEC5F3971A0C53146
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -831,7 +832,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
+            PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
@@ -898,7 +902,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.saveOrUpdate(gWorkOrders);
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             response = querySingle(session, GWorkOrders.class, conditions);
 
         } catch (Exception e) {

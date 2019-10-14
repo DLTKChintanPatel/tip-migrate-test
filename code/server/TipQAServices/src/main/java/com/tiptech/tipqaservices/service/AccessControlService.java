@@ -1094,35 +1094,35 @@ public class AccessControlService {
         }
     }
 
-//    public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
-//        MotdQueryResponseDTO response = new MotdQueryResponseDTO();
-//        String businessUnit = userInfo.getBusinessUnit();
-//        response.setMotdList(accessControlDAO.getMotdQueryResult(
-//                businessUnit,
-//                request.getMotdTitle(),
-//                request.getExpireDateFrom(),
-//                request.getExpireDateTo(),
-//                request.getReadEveryLogin(),
-//                request.getAppliesToAc(),
-//                request.getAppliesToCa(),
-//                request.getAppliesToGt(),
-//                request.getAppliesToIp(),
-//                request.getAppliesToNc(),
-//                request.getAppliesToRi(),
-//                request.getAppliesToSn(),
-//                request.getAppliesToSpc(),
-//                request.getAppliesToSr(),
-//                request.getAppliesToAm(),
-//                request.getAppliesToCh(),
-//                request.getAppliesToTm(),
-//                request.getAppliesToDm(),
-//                request.getAppliesToDmv(),
-//                request.getAppliesToSpr(),
-//                request.getAppliesToSfe(),
-//                request.getDmvUnrestricted()
-//                ));
-//        return response;
-//    }
+    public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = new MotdQueryResponseDTO();
+        String businessUnit = userInfo.getBusinessUnit();
+        response.setMotdList(accessControlDAO.getMotdQueryResult(
+                businessUnit,
+                request.getMotdTitle(),
+                request.getExpireDateFrom(),
+                request.getExpireDateTo(),
+                request.getReadEveryLogin(),
+                request.getAppliesToAc(),
+                request.getAppliesToCa(),
+                request.getAppliesToGt(),
+                request.getAppliesToIp(),
+                request.getAppliesToNc(),
+                request.getAppliesToRi(),
+                request.getAppliesToSn(),
+                request.getAppliesToSpc(),
+                request.getAppliesToSr(),
+                request.getAppliesToAm(),
+                request.getAppliesToCh(),
+                request.getAppliesToTm(),
+                request.getAppliesToDm(),
+                request.getAppliesToDmv(),
+                request.getAppliesToSpr(),
+                request.getAppliesToSfe(),
+                request.getDmvUnrestricted()
+                ));
+        return response;
+    }
     
     public SaveMotdDTO saveOrUpdateMotd(SaveMotdDTO request, Boolean isDelete) throws SQLException {
         SaveMotdDTO response = new SaveMotdDTO();

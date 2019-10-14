@@ -1,4 +1,4 @@
-// LINT_TAG D5235B106A57A4AA36AA8BDA7CB2C6B6604EB3F871CCC351334949525B1296AD
+// LINT_TAG 94B4FB53A4F73C269FA4EDDB522813DEFBABA16B843FC4F0ECB17D7ED65FE3F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3062,7 +3062,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostQualityClause = query.list();
                     for (Object[] queryResult : hostQualityClause) {
-                        try {
+                        
                         StgClauseCode stgClauseCode = new StgClauseCode();
                         stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -3085,9 +3085,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                    } catch (Exception e) {
-                        response = false;
-                    }
+                    
                 }
                 }finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -3140,7 +3138,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> poLines = query.list();
                     for (Object[] queryResult : poLines) {
-                        try {
+                        
                         String poNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Line Item record: " + poNumber, logs);
@@ -3265,9 +3263,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        } catch (Exception e) {
-                            response = false ;
-                        }
+                        
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -3353,7 +3349,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostQualityClause = query.list();
 
                     for (Object[] queryResults : hostQualityClause) {
-                        try {
+                        
                         String clauseCode = queryResults[10] == null ? null : queryResults[10].toString();
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
@@ -3399,10 +3395,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        } catch( Exception e) {
-                            response = false;
-                            
-                        }
+                        
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -4143,7 +4136,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         else{
                             StringBuilder customerSql = new StringBuilder(1024);
                             customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
-                            customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
+                            customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_RI_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
                             customerSql.append("from TIPQA_RI_PROJECT_V  tpv where TRANSACTION_ID = :hostOrderNumber");
                             SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
                             customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
@@ -4154,7 +4147,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 BigDecimal projectCount = (BigDecimal)  result[3];
                                 BigDecimal taskId = (BigDecimal) result[2];
                                 BigDecimal projectId = (BigDecimal) result[0];
-                                if(projectCount.intValue() > 0) {
+                                if(projectCount.intValue() > 1) {
                                     wdsProject = "MULTIPLE";
                                 } 
                                 else {
@@ -4166,11 +4159,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         continue;
                                     }
                                     StringBuilder projectSQL =  new StringBuilder(1024);
-                                    projectSQL.append("select PROJECT as project from TIPQA_CONTRACT_V ");
+                                    projectSQL.append("select PROJECT from TIPQA_CONTRACT_V ");
                                     projectSQL.append("where PROJECT_ID = :projId and ORG_ID in :orgIds ");
                                     if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
-                                        projectSQL.append("and TASK_ID = :taskId");
+                                        projectSQL.append(" and TASK_ID = :taskId ");
                                     }
+                                    projectSQL.append(" ORDER BY PROJECT DESC");
 
                                     SQLQuery projectQuery = session.createSQLQuery(projectSQL.toString());
                                     projectQuery.setParameterList("orgIds", orgIds);
@@ -4178,7 +4172,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
                                         projectQuery.setParameter("taskId", taskId);
                                     }
-                                    wdsProject = (String) projectQuery.uniqueResult();
+                                    List<String> projectResult = projectQuery.list();
+                                    if(projectResult != null && !projectResult.isEmpty()) {
+                                        wdsProject = projectResult.get(0);
+                                    }
                                 }
                             }
                         }
@@ -4229,9 +4226,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         currentDate = hostRecordDate;
                     }
                     if("RECEIVE".equals(transactionType)) {
-                        processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryORA, agentOptions, logId, isSalesOrder);
+                        processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryORA, agentOptions, logId, isSalesOrder, logs);
                         if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
-                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId);
+                            processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId, logs);
                         }
                     }
                     if(hostRecordDate.after(currentDate)) {
@@ -4249,7 +4246,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void processSubAgentSerialNum(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
-                                          OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder) throws Exception {
+                                          OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder, List<AgentLogDTO> logs) throws Exception {
         String viewName = null;
         if(isSalesOrder) {
             viewName = "TIPQA_INTERNAL_RCVR_TRANSACT_V";
@@ -4257,9 +4254,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_RECEIVER_TRANSACT_V";
         }
         String mainViewName = viewName;
-        List<AgentLogDTO> logs = new ArrayList<>();
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number");
-
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number", logs);
         Session session = sessionFactoryORA.openSession();
         List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
         if(orgIds.isEmpty()){
@@ -4270,8 +4265,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
             if (!mainViewPresent) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                   "SerialNum Subagent Error: " + mainViewName + " not found");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                   "SerialNum Subagent Error: " + mainViewName + " not found", logs);
                 return;
             }
             StringBuilder sql = new StringBuilder(1024);
@@ -4360,18 +4355,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             session.close();
             throw  e;
         }finally {
-            agentLog.pushAgentLog(logs, true);
             session.close();
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number");
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number", logs);
         return;
     }
 
     private void processSubAgentPoDistribution(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
-                                                long logId) throws Exception {
-
-        List<AgentLogDTO> logs = new ArrayList<>();
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution");
+                                                long logId,  List<AgentLogDTO> logs) throws Exception {
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
         Session session = sessionFactoryORA.openSession();
         String mainViewName = "TIPQA_PO_DISTRIBUTIONS_V";
         String mainViewName2 = "TIPQA_RECEIVER_V";
@@ -4387,14 +4379,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
             if (!mainViewPresent) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                   "PoDistribution Subagent Error: " + mainViewName + " not found");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                   "PoDistribution Subagent Error: " + mainViewName + " not found", logs);
                 return;
             }
             mainViewPresent = isViewPresent(sessionFactoryORA,mainViewName2,agentInfo);
             if (!mainViewPresent) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                   "PoDistribution Subagent Error: " + mainViewName2 + " not found");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                   "PoDistribution Subagent Error: " + mainViewName2 + " not found", logs);
                 return;
             }
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -4431,9 +4423,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         finally {
             session.close();
-            agentLog.pushAgentLog(logs, true);
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution");
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution", logs);
     }
 
     public Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {

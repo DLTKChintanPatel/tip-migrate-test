@@ -1,4 +1,4 @@
-// LINT_TAG 7FCD640A604803528ECBD15B52D03ADF1B95F81C40BE829CD836D29362CF387B
+// LINT_TAG 5A484E2A4C3E00369048B19B45D9B7C3354446B91164575406CEB97E9DE37C27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1729,6 +1729,10 @@ public class InterfaceToTipQaDAO {
                     }
 
                     try {
+                        if(workOrder.getRouteRev() == null) {
+                            workOrder.setRouteRev(0L);
+                        }
+                        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
                         ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
@@ -1799,6 +1803,10 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
 
                         try {
+                            if(gWorkOrder.getRouteRev() == null) {
+                                gWorkOrder.setRouteRev(0L);
+                            }
+                            gWorkOrder.setRouteRev(gWorkOrder.getRouteRev() + 1);
                             workOrderDAO.saveGWorkOrders(gWorkOrder);
                             saveResult = true;
                         } catch (Exception e) {
@@ -3986,7 +3994,6 @@ public class InterfaceToTipQaDAO {
             newRecord = true;
         }
         if("A".equals(riRecord.getRStatus())) {
-            String errorMessage = null;
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(businessUnit);
@@ -4031,7 +4038,7 @@ public class InterfaceToTipQaDAO {
                 riRecord.setIsLotControlled("F");
                 riRecord.setIsSerialized("F");
                 riRecord.setUsedIn1916Samp("F");
-
+                riRecord.setWdsProject(stgReceiver.getProject());
             } else {
                 BigDecimal lotQty = riRecord.getLotQty();
                 if(isCombined && !Objects.isNull(lotQty)) {
@@ -4139,16 +4146,13 @@ public class InterfaceToTipQaDAO {
 
             applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
                     new HashMap<>(), null);
-
-            Boolean saveResult = true;
-
             Session session = sessionFactory.openSession();
             try {
                 receivingDAO.saveRiRecord(session, riRecord);
             } catch (Exception e){
-                saveResult = false;
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
+                throw e;
             } finally {
                 session.close();
             }
@@ -4189,9 +4193,6 @@ public class InterfaceToTipQaDAO {
             srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
             srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
 
-            stgReceiver.setrStatus(saveResult ? "C" : "E");
-            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
-            stgReceiverDAO.saveReceiver(stgReceiver, false,logId,agentInfo, logs);
             response = true;
         }
         return response;

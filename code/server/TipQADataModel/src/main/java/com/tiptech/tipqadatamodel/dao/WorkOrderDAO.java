@@ -1,4 +1,4 @@
-// LINT_TAG 949097456718981E056E38DB5DFAFC89D8D2F742E0D2E2620F08AB146D2D6A4
+// LINT_TAG 25096F1D509B9EDDC25D448937387461898CAD99375984CD09D1C7C71FCDACB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -182,8 +184,10 @@ public class WorkOrderDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.saveOrUpdate(gWorkOrders);
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             tx.commit();
             session.close();
 
@@ -994,7 +998,14 @@ public class WorkOrderDAO extends BaseDAO {
                 + " WHERE     (WORK_ORDER = :workOrder )\n"
                 + "       AND (ROUTE_REV = :routeRev)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit )\n"
-                + "       AND (R_STATUS = 'A')";
+                + "       AND (R_STATUS = 'A');\n"
+                + "INSERT INTO G_WORK_ORDERS_AUDIT"
+                + " SELECT * FROM G_WORK_ORDERS"
+                + " WHERE WORK_ORDER = :workOrder"
+                + " AND BUSINESS_UNIT = :businessUnit"
+                + " AND R_STATUS = 'A'"
+                + " AND ROUTE_REV = :newRouteRev";
+
 
         boolean success = false;
         long newRouteRev = routeRev + 1;
@@ -2235,10 +2246,17 @@ public class WorkOrderDAO extends BaseDAO {
         //query.setParameter("businessUnit", req.getBusinessUnit());
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
+        if(queryResponseList == null || queryResponseList.isEmpty()) {
+            return null;
+        }
         WorkOrderApprovalValidationResponseDTO response = new WorkOrderApprovalValidationResponseDTO();
         response.setProject((String) queryResponseList.get(0)[0]);
         response.setUseProjMrbAppr((String) queryResponseList.get(0)[1]);
-        response.setBuNumSigChar( ((BigDecimal) queryResponseList.get(0)[2]).longValue());
+        if(queryResponseList.get(0)[2] == null) {
+            response.setBuNumSigChar(null);
+        } else {
+            response.setBuNumSigChar( ((BigDecimal) queryResponseList.get(0)[2]).longValue());
+        }
         response.setActivateAcControlByProjNum((String) queryResponseList.get(0)[3]);
         
         return response;
@@ -2251,12 +2269,12 @@ public class WorkOrderDAO extends BaseDAO {
         }else{
             sb.append("SELECT  TOP(1000) ");
         }
-        sb.append("G_PROJECT_ID_REL.PROJECT, \n ");
-        sb.append("G_PROJECT_ID_REL.LOGINID \n ");
-        sb.append("FROM G_PROJECT_ID_REL \n");
-        sb.append("WHERE G_PROJECT_ID_REL.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
-        sb.append("      AND G_PROJECT_ID_REL.PROJECT = :project \n");
-        sb.append("      AND G_PROJECT_ID_REL.LOGINID = :loginId \n");
+        sb.append("GD_PROJECT_TO_LOGIN.PROJECT, \n ");
+        sb.append("GD_PROJECT_TO_LOGIN.LOGINID \n ");
+        sb.append("FROM GD_PROJECT_TO_LOGIN \n");
+        sb.append("WHERE GD_PROJECT_TO_LOGIN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND GD_PROJECT_TO_LOGIN.PROJECT = :project \n");
+        sb.append("      AND GD_PROJECT_TO_LOGIN.LOGINID = :loginId \n");
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
