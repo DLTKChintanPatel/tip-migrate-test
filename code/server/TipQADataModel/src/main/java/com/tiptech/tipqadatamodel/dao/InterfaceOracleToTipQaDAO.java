@@ -1,4 +1,4 @@
-// LINT_TAG 667538E487DC4DC349DB32ABD331C3C8DA391C3435575576A0871C5ED101458E
+// LINT_TAG C42837196A548ADEC35A493668D98853DDCD052A21759F0111F6EEEDFD00F8CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4154,7 +4154,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 BigDecimal projectCount = (BigDecimal)  result[3];
                                 BigDecimal taskId = (BigDecimal) result[2];
                                 BigDecimal projectId = (BigDecimal) result[0];
-                                if(projectCount.intValue() > 0) {
+                                if(projectCount.intValue() > 1) {
                                     wdsProject = "MULTIPLE";
                                 } 
                                 else {
