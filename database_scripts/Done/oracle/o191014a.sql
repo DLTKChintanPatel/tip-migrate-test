@@ -27,8 +27,11 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'DROP SEQUENCE MATERIAL_EXPR_SUP_OVERRIDE_SEQ';	  
+	  'DROP SEQUENCE MATERIAL_EXPR_SUP_OVERRIDE_SEQ';	
 	  
+	  Execute Immediate
+	  'CREATE SEQUENCE MAT_EXPIRE_SUP_OVERRIDE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';	
+
 	  Execute Immediate
 	  'CREATE OR REPLACE TRIGGER MAT_EXPR_SUP_OVERRIDE_TR
 		BEFORE INSERT ON MATERIAL_EXPIR_SUP_OVERRIDE
