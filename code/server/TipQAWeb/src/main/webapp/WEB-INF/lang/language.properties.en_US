@@ -9301,3 +9301,4 @@ USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use project to 
 DUPLICATE_FRACAS_IDENTIFIER = Duplicate Fracas Identifier
 ENTER_FRACAS_IDENTIFIER = Please enter a valid Fracas Identifier
 USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR or Plan Relation For Approving This Program
+UNABLE_TO_SAVE_PRIOR_TO_INITIATION = Unable to save prior to Initiation
