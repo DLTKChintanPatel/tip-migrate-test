@@ -1,4 +1,4 @@
-// LINT_TAG 8EA3B4A794F5D391ADB9B29456A9B57F5503B870462BFEE08D6CB1C77452B7B0
+// LINT_TAG E30603773750F94F26FE33250084A4B9131699FA5DD2A4E990776E8A2A81A9FD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -258,7 +258,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     setCurrentSelectedFromChartView(partNumber) {
         this.traceableconfigurationdomain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === partNumber);
         if (this.traceableconfigurationdomain.manageIndenturedSelectedRow) {
-            this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            this.traceableIndenturedListsData(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         }
     }
 }
