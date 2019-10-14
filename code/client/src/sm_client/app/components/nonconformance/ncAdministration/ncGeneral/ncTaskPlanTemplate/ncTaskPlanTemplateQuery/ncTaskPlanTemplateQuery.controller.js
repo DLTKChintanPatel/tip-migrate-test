@@ -1,4 +1,4 @@
-// LINT_TAG 6F9DADC59167535665CA24BBE423FA1AE9507D135EADE148FDAC415B2DC1FA86
+// LINT_TAG DCE0B6A268F893DE410535CB17D7CCD5BC63589F62D2E0FE0702FD295FE8647A
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -39,18 +39,17 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
         this.domain.lastQueried.templateName = this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "";
         this.domain.lastQueried.templateDesc = this.queryData.templateDesc ? this.queryData.templateDesc : "";
         let params = {
-            businessUnit: this.userData.businessUnit,
-            templateName: this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
-            templateDesc: this.queryData.templateDesc ? this.queryData.templateDesc : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "templateName": this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
+            "templateDesc": this.queryData.templateDesc ? this.queryData.templateDesc : "",
+        };
         this.dataService.getTemplateNameList(params)
             .then(data => {
                 $log.info('TemplateNameList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTemplateNameWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.templateNameList = data.data.templateNameList;
                     this.domain.selectedTemplateName = null;
                     this.navigateToListTab();
@@ -58,11 +57,11 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.nctaskplantemplate.nctaskplantemplatelist'); 
+    navigateToListTab() {
+        this.$state.go('app.nctaskplantemplate.nctaskplantemplatelist');
     }
 
-    clearTemplateName(){
+    clearTemplateName() {
         this.queryData = [];
     }
 
@@ -81,7 +80,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "ncTaskPlanTemplateUppPk": this.domain.selectedTemplateName.ncTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {

@@ -1,4 +1,4 @@
-// LINT_TAG 169EDCF241BFDC199EA8A8FC10910ED8E7080D04B64FD61ADE836EFEA6973243
+// LINT_TAG EB59932B387B372756D50B2B2F19F2A696F7B92A430CC7D684324CA734EBEC68
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,10 +19,12 @@ class scheduleController extends configurationInterface {
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
         this.queryData = {};
+        this.agentServer = '';
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
+            this.agentServer = this.queryData.agentServer;
             // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
@@ -36,6 +38,7 @@ class scheduleController extends configurationInterface {
             this.queryData = data;
         });
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
+            this.queryData.agentServer = angular.copy(this.agentServer);
             this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
             this.setScheduleTime();
         });
@@ -59,7 +62,8 @@ class scheduleController extends configurationInterface {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDay = '';
+                this.ScheduleDate =  Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';

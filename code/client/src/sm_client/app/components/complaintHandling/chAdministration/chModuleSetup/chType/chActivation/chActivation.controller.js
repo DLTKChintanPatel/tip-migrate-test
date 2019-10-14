@@ -13,6 +13,7 @@ class ChActivationController extends ChTypeController {
         this.$state = $state;
         this.chActivationService = chActivationService;
         this.parentScope = $scope.$parent.$parent;
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
     }
 
@@ -27,6 +28,21 @@ class ChActivationController extends ChTypeController {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
             this.dataModified();
+        }
+    }
+
+    validateLoginId(field) {
+        if (this.domain.currentSelectedRecord[field]) {
+            let params = {
+                "loginId": this.domain.currentSelectedRecord[field],
+            };
+            this.dataService.validateAssignToData(params, true).then(result => {
+                if (result.data.message) {
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord[field] = angular.copy(this.domain.currentSelectedRecordOriginalData[field]);
+                }
+            });
         }
     }
 
