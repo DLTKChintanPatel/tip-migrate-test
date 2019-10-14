@@ -1,4 +1,4 @@
-// LINT_TAG F992D74FAE4F1D4C26394B0F9056F5E08BEBD76EA9B09745B8E15AE337B72ED9
+// LINT_TAG A7988EE7267C41A6B1D0D515D9DA3FFDE1C8E3A9CF6145F4B446605F416FDFD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2521,12 +2521,12 @@ public class AuditDAO extends BaseDAO{
             temp.setPfCode((String)item[15]);
             temp.setPfCodeStatus((String)item[16]);
             temp.setrStatus((String)item[17]);
-            temp.setTotalPosWeighted(((Number) item[18]).longValue());
-            temp.setTotalWeighted(((Number) item[19]).longValue());
+            temp.setTotalPosWeighted(item[18] != null ? ((Number) item[18]).longValue() : 0L);
+            temp.setTotalWeighted(item[19] != null ? ((Number) item[19]).longValue() : 0L);
             temp.setPcntMaxWeighted((BigDecimal) item[20]);
-            temp.setCritCodeOrder(((Number) item[21]).longValue());
-            temp.setCritSn(((Number) item[22]).longValue());
-            temp.setCritGroupOrder(((Number) item[23]).longValue());  
+            temp.setCritCodeOrder(item[21] != null ? ((Number) item[21]).longValue() : 0L);
+            temp.setCritSn(item[22] != null ? ((Number) item[22]).longValue() : 0L);
+            temp.setCritGroupOrder(item[23] != null ? ((Number) item[23]).longValue() : 0L);  
             temp.setCaNumber((String)item[24]);
             response.add(temp);
         }
@@ -2800,10 +2800,10 @@ public class AuditDAO extends BaseDAO{
         }
         
         if(req.getToDate() != null){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE < :dateTo \n");
+            sql.append(" and AM_RECORD.DATE_COMPLETED < :dateTo \n");
         }
         if(req.getFromDate() != null){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
+            sql.append(" and AM_RECORD.DATE_COMPLETED > :dateFrom \n");
         }
         
         return sql.toString();
