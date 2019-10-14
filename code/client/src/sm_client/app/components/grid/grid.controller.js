@@ -1,4 +1,4 @@
-// LINT_TAG FB573D90EE14FE37D21D0F98DD57F5E35909464A0FAAAE5A9B2069AAC7C87F03
+// LINT_TAG 15C6055510991532234E1B3CAA0F1F9F699ADACEF183BBBC787A5A128178321D
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -421,6 +421,12 @@ class GridController {
                             .option( "useNative", true );
                     } );
                 }
+            }
+        } );
+        DevExpress.ui.dxDateBox.defaultOptions( {
+            "options": {
+                "useMaskBehavior": true,
+                "showClearButton": true,
             }
         } );
         // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {

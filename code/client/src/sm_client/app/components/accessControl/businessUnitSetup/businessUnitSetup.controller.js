@@ -160,8 +160,12 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     deleteRecord() {
+        let buObjReq = angular.copy(this.domain.currentBuRecord);
+        if (buObjReq.reportHeaderImage) {
+            delete buObjReq.reportHeaderImage;
+        }
         let params = {
-            "businessUnitObj": this.domain.currentBuRecord,
+            "businessUnitObj": buObjReq,
             "isCreating":      false,
             "isUpdating":      false,
             "isDeleting":      true
@@ -170,7 +174,14 @@ class BusinessUnitSetupController extends ComponentController {
             if (data.data.message) {
                 this.this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.businessUnitList = [];
+                // this.domain.businessUnitList = [];
+                this.domain.businessUnitList.splice(this.domain.currentRecordIndex, 1);
+                if (this.domain.businessUnitList && this.domain.businessUnitList.length > 0) {
+                    this.domain.currentBuRecord = this.domain.businessUnitList[0];
+                    this.domain.currentRecordIndex = 0;
+                } else {
+                    this.domain.currentBuRecord = {};
+                }
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }
         });

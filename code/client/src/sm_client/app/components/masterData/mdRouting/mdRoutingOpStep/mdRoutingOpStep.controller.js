@@ -1,4 +1,4 @@
-// LINT_TAG 7FE4B6AA527E0604EA0F47AE4290F49EC527DA2B24CFF4001B485754C23C35C5
+// LINT_TAG CD09E294F905DE62E33E9EF43859A22C7B2CF3083EEF6A39752A6581A258CB08
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -88,36 +88,37 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     addStepRelation() {
-        var self = this;
-        //this.domain.recordEdited = true;
-        this.opRecordedEdited = true;
-        this.opNewRecord = true;
-        //gridAddRow(this.gridListContainer);
-        let params = {
-            "stepOrderSub":           1,
-            "routeNumber":            self.domain.routingData.routeCode.routeNumber,
-            "altOperation":           "N",
-            "launchExternalType":     "N",
-            "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
-            "opControlInspection":    'F',
-            "opControlManufacturing": 'F',
-            "opControlOsp":           'F',
-            "fromHost":               'F',
-            "reworkStep":             'F',
-            "operationCode":          "",
-            "planNumber":             0,
-            "planRevision":           0,
-
-        };
-        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
-        if (this.selectedStepIndex > this.opStepListGridData.length) {
-            this.selectedStepIndex = this.opStepListGridData.length;
+        if (this.saveStepRelation()) {
+            var self = this;
+            //this.domain.recordEdited = true;
+            this.opRecordedEdited = true;
+            this.opNewRecord = true;
+            //gridAddRow(this.gridListContainer);
+            let params = {
+                "stepOrderSub":           1,
+                "routeNumber":            self.domain.routingData.routeCode.routeNumber,
+                "altOperation":           "N",
+                "launchExternalType":     "N",
+                "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
+                "opControlInspection":    'F',
+                "opControlManufacturing": 'F',
+                "opControlOsp":           'F',
+                "fromHost":               'F',
+                "reworkStep":             'F',
+                "operationCode":          "",
+                "planNumber":             0,
+                "planRevision":           0
+            };
+            this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+            if (this.selectedStepIndex > this.opStepListGridData.length) {
+                this.selectedStepIndex = this.opStepListGridData.length;
+            }
+            this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+            this.selectedStep = params;
+            this.newRec = this.selectedStepIndex;
+            let dataGrid = getGridInstance( this.gridListContainer );
+            dataGrid.selectRowsByIndexes( this.selectedStepIndex );
         }
-        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
-        this.selectedStep = params;
-        this.newRec = this.selectedStepIndex;
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRowsByIndexes( this.selectedStepIndex );
     }
 
     RowValidation(data) {
@@ -165,12 +166,15 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     saveStepRelation() {
+        let success = false;
         if (this.RowValidation(this.selectedStep) == true) {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
             this.domain.applyOrCancelShow = true;
+            success = true;
         }
+        return success;
     }
 
     rowCancelChanges() {
