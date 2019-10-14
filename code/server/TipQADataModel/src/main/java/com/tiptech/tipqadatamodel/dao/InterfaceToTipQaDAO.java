@@ -1,4 +1,4 @@
-// LINT_TAG 1C578EB030C33793FDA245549C8B164E7D5B6FE27A27A6BF34DB5184F4F567DF
+// LINT_TAG 85CE9088B35C8DBB0A4257D399212930834AF54699D16B6DF150F8BB337DB193
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3994,7 +3994,6 @@ public class InterfaceToTipQaDAO {
             newRecord = true;
         }
         if("A".equals(riRecord.getRStatus())) {
-            String errorMessage = null;
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> businessUnits = new ArrayList<>();
             businessUnits.add(businessUnit);
@@ -4147,16 +4146,13 @@ public class InterfaceToTipQaDAO {
 
             applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
                     new HashMap<>(), null);
-
-            Boolean saveResult = true;
-
             Session session = sessionFactory.openSession();
             try {
                 receivingDAO.saveRiRecord(session, riRecord);
             } catch (Exception e){
-                saveResult = false;
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
+                throw e;
             } finally {
                 session.close();
             }
@@ -4197,9 +4193,6 @@ public class InterfaceToTipQaDAO {
             srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
             srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
 
-            stgReceiver.setrStatus(saveResult ? "C" : "E");
-            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
-            stgReceiverDAO.saveReceiver(stgReceiver, false,logId,agentInfo, logs);
             response = true;
         }
         return response;
