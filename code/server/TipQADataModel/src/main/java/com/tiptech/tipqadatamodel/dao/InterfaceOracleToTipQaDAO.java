@@ -1,4 +1,4 @@
-// LINT_TAG D5235B106A57A4AA36AA8BDA7CB2C6B6604EB3F871CCC351334949525B1296AD
+// LINT_TAG 667538E487DC4DC349DB32ABD331C3C8DA391C3435575576A0871C5ED101458E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4143,7 +4143,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         else{
                             StringBuilder customerSql = new StringBuilder(1024);
                             customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
-                            customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
+                            customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_RI_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
                             customerSql.append("from TIPQA_RI_PROJECT_V  tpv where TRANSACTION_ID = :hostOrderNumber");
                             SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
                             customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
@@ -4166,11 +4166,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         continue;
                                     }
                                     StringBuilder projectSQL =  new StringBuilder(1024);
-                                    projectSQL.append("select PROJECT as project from TIPQA_CONTRACT_V ");
+                                    projectSQL.append("select PROJECT from TIPQA_CONTRACT_V ");
                                     projectSQL.append("where PROJECT_ID = :projId and ORG_ID in :orgIds ");
                                     if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
-                                        projectSQL.append("and TASK_ID = :taskId");
+                                        projectSQL.append(" and TASK_ID = :taskId ");
                                     }
+                                    projectSQL.append(" ORDER BY PROJECT DESC");
 
                                     SQLQuery projectQuery = session.createSQLQuery(projectSQL.toString());
                                     projectQuery.setParameterList("orgIds", orgIds);
@@ -4178,7 +4179,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
                                         projectQuery.setParameter("taskId", taskId);
                                     }
-                                    wdsProject = (String) projectQuery.uniqueResult();
+                                    List<String> projectResult = projectQuery.list();
+                                    if(projectResult != null && !projectResult.isEmpty()) {
+                                        wdsProject = projectResult.get(0);
+                                    }
                                 }
                             }
                         }
