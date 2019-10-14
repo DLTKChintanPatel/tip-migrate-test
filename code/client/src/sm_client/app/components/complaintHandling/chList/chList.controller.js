@@ -1,4 +1,4 @@
-// LINT_TAG 53D4643A28E95B15D9644A35026E7D8F70AAD4A4E8EB8AB92BA55183FE7F560A
+// LINT_TAG 98CF97933C1F1C961F683B7BFAC7C31CB1AAD55C0AC804EA2BC31AA79A0E0070
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -396,11 +396,11 @@ class ChListController extends ComplaintHandlingController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.key, true);
+                self.listGridSelect(e.data, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.key, false);
+                    self.listGridSelect(e.data, false);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
