@@ -1327,10 +1327,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND G_WORK_ORDERS.WO_PRIORITY = :woPriority ");
         }
         if (req.getSchCompleteDateFrom()!= null) {
-            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE >= :dateModifiedFrom \n");
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE >= :schCompleteDateFrom \n");
         }
         if (req.getSchCompleteDateTo()!= null) {
-            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE <= :dateModifiedTo \n");
+            sb.append(" AND G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schCompleteDateTo \n");
         }
         if (req.getAdddateFrom()!= null) {
             sb.append(" AND G_WORK_ORDERS.ADDDATE >= :adddateFrom \n");
@@ -1389,6 +1389,10 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if (!isNull(req.getSchCompleteDateFrom())) {
             query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
+        }
+        
+        if (!isNull(req.getSchCompleteDateTo())) {
+            query.setParameter("schCompleteDateTo", req.getSchCompleteDateTo());
         }
 
         if (0L != req.getPlanNumber()) {
