@@ -1,4 +1,4 @@
-// LINT_TAG BAA2E72745C71618E008DD335A3B0694DED94B9C6E163CBCB34BBB6FDCB9AD02
+// LINT_TAG 7420AF25A7ED53995C57097E96F77747A3284EFF15480FF99F6CCA9A2D672163
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -209,7 +209,8 @@ class OperationCodeListController extends OperationCodeController {
             if (self.mdManufacturingPlanDomain.currentSelectedRecord) {
                 let currentOp = self.mdManufacturingPlanDomain.currentSelectedRecord;
                 opFilter = [
-                    [ "planNumber", "=", currentOp.planNumber ]
+                    [ "planNumber", "=", currentOp.planNumber ],
+                    [ "planRevision", "=", currentOp.planRevision ]
                 ];
                 comboFilter.push(opFilter);
             }

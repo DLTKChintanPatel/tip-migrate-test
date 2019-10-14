@@ -1,4 +1,4 @@
-// LINT_TAG C2D6695D74695E55F239791091477429E147F5D4458FA50FCE3297287C87DB7A
+// LINT_TAG E78929AF1357E3DF6687C1488BB66DCF90FAAD731D43C438B2B4022D976A5E94
 'use strict';
 import $log from 'hlog';
 
@@ -29,7 +29,14 @@ class NodeViewController {
                 state.go('app.nonconformance.ncidentification', params);
             }
             if (parentScope) {
-                parentScope.setCurrentSelectedFromChartView(this.outerText.split("\n")[0].slice(5));
+                let partNumber = null;
+                let texts = this.outerText.split("\n");
+                texts.forEach(text => {
+                    if (text.startsWith('P/N')) {
+                        partNumber = text.slice(5);
+                    }
+                });
+                parentScope.setCurrentSelectedFromChartView(partNumber);
             }
         });
     }
