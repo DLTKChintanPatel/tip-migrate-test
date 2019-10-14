@@ -1,4 +1,4 @@
-// LINT_TAG 15FA1898EE096C4CC63D8F85A0BB071A635ABD3E2706CEEF39B7CB5DC0057E11
+// LINT_TAG DFB24FF956A8F7181C762BBFECBB566B3181A34E7B88E10326EB35F28CE8021E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1060,7 +1060,7 @@ class RIResultController extends ReceivingInspectionController {
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.instMtsn).then(data => {
-                        criterion.instructionsMemoText = data;
+                        criterion.instructionText = data;
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1069,7 +1069,7 @@ class RIResultController extends ReceivingInspectionController {
                 }));
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.resultMtsn).then(data => {
-                        criterion.resultsMemoText = data;
+                        criterion.resultText = data;
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1211,9 +1211,9 @@ class RIResultController extends ReceivingInspectionController {
     getInstructionsText(criterion) {
         if (this.domain.riSetup.critInstToNc == 'T') {
             if (this.domain.riSetup.critInstHeaderToNc == 'T') {
-                return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionsMemoText;
+                return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionText;
             } else {
-                return criterion.instructionsMemoText;
+                return criterion.instructionText;
             }
         } else {
             return '';
@@ -1229,7 +1229,7 @@ class RIResultController extends ReceivingInspectionController {
             if (this.domain.riSetup.critRmrkHeaderToNc == 'T') {
                 header = header + "==== " + this.vari[0].CRIT_RMRK_HEADER_TO_NC + " ====\n";
             }
-            return header + criterion.resultsMemoText;
+            return header + criterion.resultText;
         } else {
             return '';
         }
@@ -1339,8 +1339,8 @@ class RIResultController extends ReceivingInspectionController {
         }
         for (let criterion of this.selectedFailedCriteria) {
             criterion.childNcsn = ncRecord.ncsn;
+            this.saveMultiRow([ criterion ]);
         }
-        this.saveMultiRow(this.selectedFailedCriteria);
         this.isInspectionComplete = false;
         this.saveRiResult();
         this.loadData();
