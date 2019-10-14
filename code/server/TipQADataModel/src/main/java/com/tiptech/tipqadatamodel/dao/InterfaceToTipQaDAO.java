@@ -1,4 +1,4 @@
-// LINT_TAG 85CE9088B35C8DBB0A4257D399212930834AF54699D16B6DF150F8BB337DB193
+// LINT_TAG 5A484E2A4C3E00369048B19B45D9B7C3354446B91164575406CEB97E9DE37C27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4038,7 +4038,7 @@ public class InterfaceToTipQaDAO {
                 riRecord.setIsLotControlled("F");
                 riRecord.setIsSerialized("F");
                 riRecord.setUsedIn1916Samp("F");
-
+                riRecord.setWdsProject(stgReceiver.getProject());
             } else {
                 BigDecimal lotQty = riRecord.getLotQty();
                 if(isCombined && !Objects.isNull(lotQty)) {
