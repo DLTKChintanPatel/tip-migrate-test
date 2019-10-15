@@ -1,3 +1,4 @@
+// LINT_TAG B739DB2863B24556397A22B582A44A3FD2A30FE7A1A092F2804C3801C7E12331
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfePriority;
