@@ -9304,5 +9304,10 @@ USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to 
 COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria Relation
 UNABLE_TO_SAVE_PRIOR_TO_INITIATION = Unable to save prior to Initiation
 FIND_CONTRACT_CODE = Find Contract Code
-FIND_FRACAS_IDENTIFIER = Find Fracas Identifier 
+FIND_FRACAS_IDENTIFIER = Find Fracas Identifier
 NEXT_RUN_TIME_CALCULATION_FAILED = Next run time calculation failed
+PRIORITY = Priority
+ENTER_PRIORITY = Please enter a valid Priority before continuing
+ENTER_PRIORITY_SEQ = Please enter a Non-Zero Priority Sequence
+DUPLICATE_WORK_ORDER_PRIORITY = A duplicate Work Order Priority already exists.
+
