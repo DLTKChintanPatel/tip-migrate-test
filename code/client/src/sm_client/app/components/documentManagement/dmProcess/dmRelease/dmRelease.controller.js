@@ -25,8 +25,8 @@ class dmReleaseController extends dmProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmReleaseGridData = [];
         this.location = $location;
-        this.taskPlanEnable = true;
-        this.taskPlanHide = false;
+        // this.taskPlanEnable = true;
+        // this.taskPlanHide = false;
         this.processClick = false;
         this.messageDialogBoxService = messageDialogBoxService;
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -153,37 +153,6 @@ class dmReleaseController extends dmProcessController {
         } else {
             this.doFocus();
         }
-    }
-
-    dataModified() {
-        if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
-        }
-    }
-
-    drilldownRevisedBy() {
-        this.domain.findFormLoaded.tipinfodrilldownform = true;
-        this.timeout(() => {
-            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
-    }
-
-    enableDisableTaskPlanButton() {
-        this.taskPlanEnable = true;
-        // if ( this.ncType.activateDis == 'F' ) {
-        if ((this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F')) {
-            this.taskPlanEnable = false;
-        } else if (this.ncLineItem.detailTaskPlanReq == 'T') {
-            this.taskPlanEnable = true;
-        }
-        // }
-    }
-
-    isNullOrEmpty(field) {
-        if (field == '' || field == null || field == 0) {
-            return true;
-        }
-        return false;
     }
 
     openTaskPlanning() {
@@ -649,6 +618,10 @@ class dmReleaseController extends dmProcessController {
             let dataGrid = getGridInstance(this.dmReleaseGridContainer);
             dataGrid.selectRows(this.notificationSelectedData, false);
         }
+    }
+
+    allowTaskPlanning() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
     }
 }
 

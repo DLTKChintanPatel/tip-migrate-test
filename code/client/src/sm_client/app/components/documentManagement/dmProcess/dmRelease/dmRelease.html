@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
-                <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
+                <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.allowTaskPlanning() || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
         <!-- <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
