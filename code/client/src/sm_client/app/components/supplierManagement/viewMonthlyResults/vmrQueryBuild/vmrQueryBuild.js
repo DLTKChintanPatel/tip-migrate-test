@@ -12,10 +12,13 @@ import QueryBuildService from './vmrQueryBuild.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
+import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm.controller';
+import surveyApprovalFindForm from '../../../common/surveyApprovalFindForm/surveyApprovalFindForm';
 
 let vmrQueryBuild = angular.module('vmrquerybuild', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
+    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', 'supplierfindform', 
+    surveyApprovalFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -26,6 +29,6 @@ let vmrQueryBuild = angular.module('vmrquerybuild', [
                 template: '<vmrquerybuild></vmrquerybuild>'
             });
     })
-.directive('vmrquerybuild', vmrQueryBuildComponent)
-.factory('vmrQueryBuildService', QueryBuildService.factory);
+    .directive('vmrquerybuild', vmrQueryBuildComponent)
+    .factory('vmrQueryBuildService', QueryBuildService.factory);
 export default vmrQueryBuild;
