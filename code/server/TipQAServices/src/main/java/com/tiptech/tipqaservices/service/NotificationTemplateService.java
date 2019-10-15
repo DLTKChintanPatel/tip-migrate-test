@@ -1,5 +1,5 @@
 
-// LINT_TAG 228E19ECD6D696B84BF35D773D9F4625455C0F55FA85EF32C2401051898EAF19
+// LINT_TAG E22229D52F8F76A090B26B0B193D56DADE834E6E1C213F98A9C4564E2B3B1BB0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -964,7 +964,7 @@ public class NotificationTemplateService {
         return response;
     }
     
-    public void sendEmailNotificationForTransactedComponent(GItemMaster itemMaster, String templateDescription, AcIds buyer,
+    public void sendEmailNotificationForTransactedComponent(GItemMaster itemMaster, String templateDescription, AcIds planner,
             UpdateLotTransactionRecordRequestDTO lotTransactionDetails, UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(userInfo.getBusinessUnit());
@@ -974,11 +974,11 @@ public class NotificationTemplateService {
             }
             notificationTemplate = notificationTemplate != null ? populateTemplateFieldsForTcmNotification(notificationTemplate, lotTransactionDetails, snTransactionDetails) : null;
             List<String> toEmails = new ArrayList();
-            toEmails.add(buyer.getEmail());
+            toEmails.add(planner.getEmail());
             GEmailMsgWeb emailMsg = new GEmailMsgWeb();
             if(notificationTemplate == null) {
                 //Forming email log message
-                emailMsg.setRecipientCode(buyer.getLoginid());
+                emailMsg.setRecipientCode(planner.getLoginid());
                 emailMsg.setRecipientType("U");
                 emailMsg.setRecipntEmailAddr(String.join(";", toEmails));
                 String messageType = "";
@@ -992,7 +992,7 @@ public class NotificationTemplateService {
                 emailMsg.setBusinessUnit(userInfo.getBusinessUnit());
                 emailMsg.setMessageText2(null);
                 emailMsg.setReportType(null);
-                emailMsg.setPrimaryLogins(buyer.getLoginid());
+                emailMsg.setPrimaryLogins(planner.getLoginid());
                 emailMsg.setCcLogins(null);
                 emailMsg.setCcEmailAddr(null);
                 emailMsg.setMessageMtsn(0);
@@ -1006,12 +1006,12 @@ public class NotificationTemplateService {
                 emailMsg.setBothMessageText(errorMessage);  
                 
             } else  {
-                emailMsg = createEmailMsgWeb(notificationTemplate, buyer, toEmails, dateUtils.getCurrentDBDate(), false);
+                emailMsg = createEmailMsgWeb(notificationTemplate, planner, toEmails, dateUtils.getCurrentDBDate(), false);
                 try {
-                    sendEmailNotificationUsingTemplate(notificationTemplate, buyer);
+                    sendEmailNotificationUsingTemplate(notificationTemplate, planner);
                     //Forming success message
                     EmailNotificationSuccessOrErrorMessageDTO successMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
-                    successMsgDTO.setSuccessMsg("Successfully Sent TCM Material Over Consumption Notification for Work Order: <WO>, Component: <CMP>, Buyer: Buyer <LOGIN>");
+                    successMsgDTO.setSuccessMsg("Successfully Sent TCM Material Over Consumption Notification for Work Order: <WO>, Component: <CMP>, Planner: Planner <LOGIN>");
                     successMsgDTO.setWorkOrder(lotTransactionDetails != null ?
                             lotTransactionDetails.getWorkOrder() : 
                             (snTransactionDetails != null ? 
@@ -1023,7 +1023,7 @@ public class NotificationTemplateService {
                                     (snTransactionDetails.getTransactionRecord() != null ?
                                     snTransactionDetails.getTransactionRecord().getPartNumber() : null)
                                     : null));
-                    successMsgDTO.setLoginId(buyer.getLoginid());
+                    successMsgDTO.setLoginId(planner.getLoginid());
                     String successMessage = formEmailNotificationSuccessOrErrorMsg(successMsgDTO, true);
                     emailMsg.setrStatus("D");
                     emailMsg.setSentDate(dateUtils.getCurrentDBDate());
@@ -1031,8 +1031,8 @@ public class NotificationTemplateService {
                 } catch (Exception e) {
                     if(e.getMessage().equals("HAS_NO_EMAIL_ADDRESS")) {
                         EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
-                        errorMsgDTO.setErrorMsg("Buyer <LOGIN> does not have an associated Email Address");
-                        errorMsgDTO.setLoginId(buyer.getLoginid());
+                        errorMsgDTO.setErrorMsg("Planner <LOGIN> does not have an associated Email Address");
+                        errorMsgDTO.setLoginId(planner.getLoginid());
                         String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                         emailMsg.setrStatus("E");
                         emailMsg.setSentDate(dateUtils.getCurrentDBDate());
