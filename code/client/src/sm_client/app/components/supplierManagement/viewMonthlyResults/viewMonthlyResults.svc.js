@@ -2,9 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 
-
 class ViewMonthlyResultsService {
-
     constructor(dataService) {
         this.dataService = dataService;
         this.viewMonthlyResults = {};
@@ -15,6 +13,10 @@ class ViewMonthlyResultsService {
         this.monthlyResultByPart = [];
         this.monthlyResultByCommodity = [];
         this.listLoaded = false;
+        this.supplierType = "";
+        this.supplierCategory = "";
+        this.parentSupplierId = "";
+        this.surveyApprovalClass = "";
 
         this.multipleSuppliers = false;
         this.sortedFilteredSupplierList = [];
@@ -22,7 +24,7 @@ class ViewMonthlyResultsService {
 
         this.multipleSelection = false;
 
-        this.currentlySelectedSupplierRow = {}
+        this.currentlySelectedSupplierRow = {};
         this.resetMonthlyResultsDataFilters();
 
         this.vari = this.dataService.returnLanguage();
@@ -30,7 +32,7 @@ class ViewMonthlyResultsService {
 
     getSelectedSupplierMonthlyResults(supplierId) {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
-        params.supplier = [supplierId];
+        params.supplier = [ supplierId ];
 
         this.dataService.getMonthlyResultsByCalcTypeLists(params).then(data => {
             let message = data.data.message;
@@ -42,7 +44,7 @@ class ViewMonthlyResultsService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                //$log.info('data.data', data.data); 
+                //$log.info('data.data', data.data);
 
                 this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
                 this.monthlyResultByPart = data.data.monthlyResultByPart;
@@ -66,8 +68,25 @@ class ViewMonthlyResultsService {
     getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
         if (this.supplier.length > 0) {
-            params.supplier = [this.supplier];
+            params.supplier = [ this.supplier ];
         }
+        
+        if (this.supplierType && this.supplierType.vendorType.length > 0) {
+            params.supplierType = this.supplierType.vendorType;
+        }
+
+        if (this.srCategory && this.srCategory.srCategory.length > 0) {
+            params.supplierCategory = this.srCategory.srCategory;
+        }
+
+        if (this.parentSupplierId.length > 0) {
+            params.parentSupplierId = this.parentSupplierId;
+        }
+
+        if (this.surveyApprovalClass.length > 0) {
+            params.surveyApprovalClass = this.surveyApprovalClass;
+        }
+
         this.getResultsData(params);
     }
 
@@ -76,35 +95,28 @@ class ViewMonthlyResultsService {
             this.dataService.getMonthlyResultsLists(params).then(data => {
                 let message = data.data.message;
                 if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     // angular.element('#tabSupplierGridView').trigger('click');
                     angular.element('#warningMess').modal('show');
-
                 } else {
                     this.monthlyResultList = data.data.monthlyResultList;
                     this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
                     this.monthlyResultByPart = data.data.monthlyResultByPart;
                     this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
-                    this.sortedFilteredSupplierList = data.data.monthlyResultList
-                    if(this.monthlyResultList && this.monthlyResultList.length > 0){
-                        this.supplierIndex = 0
-                        this.multipleSuppliers = true
-                    }
-                    else{
-                        this.currentlySelectedSupplierRow = {}
+                    this.sortedFilteredSupplierList = data.data.monthlyResultList;
+                    if (this.monthlyResultList && this.monthlyResultList.length > 0) {
+                        this.supplierIndex = 0;
+                        this.multipleSuppliers = true;
+                    } else {
+                        this.currentlySelectedSupplierRow = {};
                         this.resultsFilters.supplierHeader = "";
                         this.resultsFilters.supplierNameHeader = "";
                         this.resultsFilters.businessUnitHeader = "";
-                        this.multipleSuppliers = false
+                        this.multipleSuppliers = false;
                     }
                     this.listLoaded = true;
                     angular.element('#tabSupplierGridView').trigger('click');
                 }
-
             });
         }
     }
@@ -117,6 +129,9 @@ class ViewMonthlyResultsService {
 
         // Search Parameters
         this.supplier = "";
+        this.supplierType = "";
+        this.parentSupplierId = "";
+        this.surveyApprovalClass = "";
         this.resultsFilters.supplierName = "";
         this.resultsFilters.supplierType = "";
         this.resultsFilters.supplierCategory = "";
@@ -126,19 +141,19 @@ class ViewMonthlyResultsService {
         this.resultsFilters.ratingMonth = "";
         this.resultsFilters.ratingYear = "";
         this.resultsFilters.riActivity = "";
-        this.resultsFilters.partentSupplierid = "";
+        this.resultsFilters.partentSupplierId = "";
         this.resultsFilters.surveyApprovalClass = "";
         this.resultsFilters.orderBy = "S";
     }
 
     getCommodityNumberGridColumns(lang) {
         let columns = this.getSupplierAndCommodityGridColumns(lang);
-        return columns
+        return columns;
     }
 
     getPartNumberGridColumns(lang) {
         let columns = this.getSupplierAndPartGridColumns(lang);
-        return columns
+        return columns;
     }
 
     getSupplierGridColumns(lang) {
@@ -146,27 +161,27 @@ class ViewMonthlyResultsService {
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption: lang.SUPPLIER,
+                caption:   lang.SUPPLIER,
             },
             {
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption: lang.SITE_CODE,
+                caption:   lang.SITE_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'ratingYear',
-                caption: lang.RATE_YEAR,
+                caption:   lang.RATE_YEAR,
             },
             {
                 alignment: 'center',
                 dataField: 'ratingMonth',
-                caption: lang.RATE_MONTH
+                caption:   lang.RATE_MONTH
             },
             {
                 alignment: 'center',
                 dataField: 'riActivity',
-                caption: lang.RI_ACTIVITY,
+                caption:   lang.RI_ACTIVITY,
             },
             {
                 alignment: 'center',
@@ -1147,14 +1162,13 @@ class ViewMonthlyResultsService {
             "loginId": userData.loginId,
             "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
-        }
+        };
     }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ViewMonthlyResultsService(dataService);
     }
-
 }
-ViewMonthlyResultsService.factory.$inject = ['dataService'];
+ViewMonthlyResultsService.factory.$inject = [ 'dataService' ];
 export default ViewMonthlyResultsService;

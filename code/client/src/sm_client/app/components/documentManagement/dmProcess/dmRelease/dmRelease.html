@@ -1,24 +1,13 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-4">
-                <div class="pull-left">
-                    <button class="btn btn-default" ng-disabled="vm.saveDataDisable" ng-click="vm.clickFirst()">
-                        <span class="glyphicon glyphicon-ok noMargin"></span>
-                    </button>
-                    <button class="btn btn-default" ng-disabled="!vm.saveDataDisable" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                        ng-click="vm.clickDelete()">
-                        <span class="glyphicon glyphicon-minus"></span>
-                    </button>
-                </div>
-            </div>
             <div class="col-sm-5">
                 <label>{{ vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled=""  name="docRev" autocomplete="off"/>
+                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"/>
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
-                <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
+                <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
         <!-- <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
@@ -30,7 +19,7 @@
                         <label for="programCode">{{vm.vari[0].REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.revision">
+                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision">
                             </div>
                             <div class="col-md-6">
                                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
@@ -127,37 +116,35 @@
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
                 <div class="row">
                     <div class="col-md-4">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                            ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].AUDIT_TRIAL}}</button>
+                        <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
+                            ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].AUDIT_TRIAL}}</button> -->
                     </div>
                     <div class="col-sm-8">
                         <div class="pull-right">
                             <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                                 <div class="col-sm-12">
-                                    <button class="btn btn-default" ng-click="vm.clickFirst()">
+                                    <!-- <button class="btn btn-default" ng-disabled="vm.notificationPrev()" ng-click="vm.clickFirst()">
                                         <span class="glyphicon glyphicon-step-backward "></span>
                                     </button>
-                                    <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                                    <button class="btn btn-default" ng-disabled="vm.notificationPrev()" ng-click="vm.clickPrevious()">
                                         <span class="glyphicon glyphicon-backward "></span>
                                     </button>
-                                    <button class="btn btn-default" ng-click="vm.clickNext()">
+                                    <button class="btn btn-default" ng-disabled="vm.notificationNext()" ng-click="vm.clickNext()">
                                         <span class="glyphicon glyphicon-forward "></span>
                                     </button>
-                                    <button class="btn btn-default" ng-click="vm.clickLast()">
+                                    <button class="btn btn-default" ng-disabled="vm.notificationNext()" ng-click="vm.clickLast()">
                                         <span class="glyphicon glyphicon-step-forward "></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickAdd()">
+                                    </button> -->
+                                    <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.notificationEdited" ng-click="vm.addNotification()">
                                         <span class="glyphicon glyphicon-plus"></span>
                                     </button>
-                                    <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter()" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                                        ng-click="vm.clickDelete()">
+                                    <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.notificationEdited" ng-click="vm.deleteNotification()">
                                         <span class="glyphicon glyphicon-minus"></span>
                                     </button>
-                                    <button class="btn ng-scope" title="Save" ng-disabled="!vm.saveOrCancelData()"
-                                        ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-
-                                    <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency"
-                                        ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickCancel()">
+                                    <button class="btn btn-default" title="Save" ng-disabled="!vm.notificationEdited" ng-click="vm.saveDmNotifications()">
+                                        <span class="glyphicon glyphicon-ok noMargin"></span>
+                                    </button>
+                                    <button class="btn btn-default" ng-disabled="!vm.notificationEdited" ng-click="vm.cancelNotification()">
                                         <span class="glyphicon glyphicon-remove"></span>
                                     </button>
                                 </div>
