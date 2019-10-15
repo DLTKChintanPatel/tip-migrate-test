@@ -514,7 +514,7 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of viewResult method, of class SupplierPerformanceController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testViewResult_EmptyRequest() {
         try {
@@ -562,7 +562,7 @@ public class SupplierPerformanceControllerTest {
      * Test of viewResultByCalcType method, of class
      * SupplierPerformanceController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testViewResultByCalcType_EmptyRequest() {
         try {
