@@ -1,4 +1,4 @@
-// LINT_TAG 7D67A56CD67602570683B0976B9A52B900BED88D9155857A7D880890B0300BFD
+// LINT_TAG 37D280DCED07BF083997CAE7C4EC591D819C60D16711058267B53EEB4F412034
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -22,6 +22,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.$compile = $compile;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
+        this.gaListConfigGenericName = 'mfgPlanApprovalsGridContainerName';
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
         this.isAllNotPlanItemSelected = false;
@@ -172,6 +173,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari, this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
+        let self = this;
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -225,6 +227,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             }
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gaApprovalsGridContainer, self.gaListConfigGenericName);
         return gridConfig;
     }
 
