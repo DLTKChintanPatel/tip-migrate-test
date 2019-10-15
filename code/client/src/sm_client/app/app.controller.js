@@ -1,4 +1,4 @@
-// LINT_TAG A1DA439CC8E3EA76808AA415B984C24BB031073959A26B25CB6177547A28FA84
+// LINT_TAG 7B1B0C83CC49B8F09F507F36F19ED4B2628026F91BB0C4DD19D2DF761FF87FF6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4694,7 +4694,7 @@ class AppController extends ComponentController {
         //get Message of the day total list
         let modList = [];
         if (this.userData == undefined) {
-            if (this.dataService.getUser().getUserData()) {
+            if (this.dataService && this.dataService.getUser() && this.dataService.getUser().getUserData()) {
                 modList = this.dataService.getUser().getUserData().motdList;
                 //this.submitLANG();
                 //this.vari = this.dataService.returnLanguage();
