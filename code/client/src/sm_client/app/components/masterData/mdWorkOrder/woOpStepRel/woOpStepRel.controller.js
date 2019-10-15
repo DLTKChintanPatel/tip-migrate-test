@@ -1,4 +1,4 @@
-// LINT_TAG 1729E266C053897CB974E2EABDAFC95D9B02C0026C989E5DF355C06B62143076
+// LINT_TAG 7D8046D1DCC66DCD648D3580CA3646C378D9DD6C0C67CE39A800E41B700CC908
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -316,7 +316,16 @@ class WOOpStepRelController extends MasterDataController {
                         } else {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
                         }
-                        this.domain.selectedListRow = data.data.workOrder;
+                        if (this.domain.selectedListRow == null) {
+                            this.domain.selectedListRow = {};
+                        }
+                        if (data.data.workOrder == null) {
+                            data.data.workOrder = {};
+                        }
+                        this.domain.selectedListRow = {
+                            ...this.domain.selectedListRow,
+                            ...data.data.workOrder
+                        };
                         this.convertDates(this.domain.selectedListRow);
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
