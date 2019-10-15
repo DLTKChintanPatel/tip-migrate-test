@@ -9304,3 +9304,4 @@ USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to 
 COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria Relation
 UNABLE_TO_SAVE_PRIOR_TO_INITIATION = Unable to save prior to Initiation
 FIND_CONTRACT_CODE = Find Contract Code
+FIND_FRACAS_IDENTIFIER = Find Fracas Identifier 
