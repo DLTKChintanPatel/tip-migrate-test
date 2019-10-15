@@ -1,4 +1,4 @@
-// LINT_TAG D80E0C33A747F6FD6A4261CF7A817268A139C586B3F7D703CB72AAC8617492EB
+// LINT_TAG 5713B7444BEA6E5C52411491E197F41E53C66EE81E00A9A89DDECA2AB062545F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -85,6 +85,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
         this.canCreateConfig = true;
+        this.printOneReportForEachSerial = false;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -6193,40 +6194,14 @@ class ShopFloorExecutionController extends ComponentController {
                 "caption":   this.vari[0].OPERATION_METHOD
             }
         ];
-        travelerReportGridConfig['columnAutoWidth'] = true;
-        travelerReportGridConfig['wordWrapEnabled'] = true;
-        travelerReportGridConfig['export'] = {
-            "enabled": true
-        };
-        travelerReportGridConfig['paging'] = {
-            "pageSize": 10
-        };
         travelerReportGridConfig['height'] = 400;
         travelerReportGridConfig['width'] = 600;
         travelerReportGridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
-        travelerReportGridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            var i;
-            var indices = [];
-            for (i = 0; i < this.domain.originalOperationGridData.length; i++) {
-                indices.push(i);
-            }
-            e.component.selectRowsByIndexes(indices);
-        };
         travelerReportGridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.travelerReportSelectedSteps = e.selectedRowsData;
-        };
-        travelerReportGridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        };
-        travelerReportGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        };
-        travelerReportGridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
         };
         travelerReportGridConfig.selection = {
             "mode": 'multiple'
@@ -6237,13 +6212,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     processTravelerReport() {
-        if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
-            let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
-            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                angular.element('#travelerReportModal').modal('hide');
-            });
-            return;
-        }
+        // if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
+        //     let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
+        //     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        //         angular.element('#travelerReportModal').modal('hide');
+        //     });
+        //     return;
+        // }
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild( form );
@@ -6294,6 +6269,7 @@ class ShopFloorExecutionController extends ComponentController {
         params.jobdate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : "";
         params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
+        params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         return params;
