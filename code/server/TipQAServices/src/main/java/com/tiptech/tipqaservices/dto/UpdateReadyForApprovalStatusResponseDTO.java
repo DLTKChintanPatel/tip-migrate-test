@@ -1,4 +1,4 @@
-// LINT_TAG BDB359F864F620FDB1726C4D333CF8FE21A9E23FAE5378CC1789495285F05E6F
+// LINT_TAG CA9F1B2DDA8E87242DE4376C9D45D699797A66B12B7C2DECAD590F4467E122CC
 
 package com.tiptech.tipqaservices.dto;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
 
@@ -21,6 +22,7 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
     private SnSpecInstructions snSpecInstructionsResponse;
     private GPlanAppr gPlanApprResponse;
     private GWorkOrders gWorkOrderResponse;
+    private List<String> opCodesNotInRouting;
 
     public GManufacturingPlan getgManufacturingPlanResponse() {
         return gManufacturingPlanResponse;
@@ -68,6 +70,14 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
 
     public void setgWorkOrderResponse(GWorkOrders gWorkOrderResponse) {
         this.gWorkOrderResponse = gWorkOrderResponse;
+    }
+
+    public List<String> getOpCodesNotInRouting() {
+        return opCodesNotInRouting;
+    }
+
+    public void setOpCodesNotInRouting(List<String> opCodesNotInRouting) {
+        this.opCodesNotInRouting = opCodesNotInRouting;
     }
 }
 
