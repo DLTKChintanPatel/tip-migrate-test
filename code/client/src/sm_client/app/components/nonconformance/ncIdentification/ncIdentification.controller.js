@@ -4095,7 +4095,13 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncBuyer = rec.partBuyer;
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
-        this.ncRecord.ncPnRev = rec.partRevision;
+
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum  && !this.ncRecord.ncPo) {
+            this.ncRecord.ncPnRev = rec.partRevision;
+        }
         this.ncRecord.ncCommodity = rec.commRefNum;
         this.ncRecord.ncModelNumber = rec.modelNumber;
         this.ncRecord.ncPartCriticality = rec.partCriticalityCode;

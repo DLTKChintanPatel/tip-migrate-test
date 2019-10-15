@@ -32,7 +32,7 @@ class dmApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'string',
+                "dataType":  'datetime',
                 "caption":   lang.TRANSACTION_COMPLETED
             },
             {

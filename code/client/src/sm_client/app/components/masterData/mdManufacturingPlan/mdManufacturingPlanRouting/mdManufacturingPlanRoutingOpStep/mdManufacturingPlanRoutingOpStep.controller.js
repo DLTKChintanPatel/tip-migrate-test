@@ -1,4 +1,4 @@
-// LINT_TAG C8E3BF59CDABF3D0E8D8DDE538C187C9652A90837B9C7F472312E02B198FE15C
+// LINT_TAG 67029FF6F778465DE3328C90ADAC6A1B5E9B7F9CA17842FAD0605FF30FC191FE
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -133,6 +133,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "routeNumber":            self.domain.routingData.gRouteCode.routeNumber,
             "altOperation":           "N",
             "launchExternalType":     "N",
+            "operationCode":          '',
             "routingSequenceId":      self.domain.routingData.gRouteCode.routingSequenceId,
             "opControlInspection":    'F',
             "opControlManufacturing": 'F',
@@ -693,6 +694,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
                 let params = {
+                    "planNumber": this.domain.currentSelectedRecord.planNumber
                     // nullPlanNumber: true
                 };
                 openOperationFindForm(this, params, false);

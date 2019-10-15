@@ -2399,7 +2399,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "elementType":             "number",
                 "displayLabelID":          "RELEASE_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "domain.dmData.dmRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "releaseNum",
