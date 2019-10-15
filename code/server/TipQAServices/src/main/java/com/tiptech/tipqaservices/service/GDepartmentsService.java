@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -30,6 +31,7 @@ import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -63,6 +65,9 @@ public class GDepartmentsService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private NonconformanceService ncService;
     
     public ResultDTO updateGDepartments(GDepartmentsRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
@@ -240,7 +245,7 @@ public class GDepartmentsService {
         return response;
     }
     
-    public GetDerpartmentToApprovalRelationResponseDTO updateGDepartmentToApprovalList(UpdateDerpartmentToApprovalRelationRequestDTO req) throws SQLException{
+    public GetDerpartmentToApprovalRelationResponseDTO updateGDepartmentToApprovalList(UpdateDerpartmentToApprovalRelationRequestDTO req) throws SQLException, Exception{
         GetDerpartmentToApprovalRelationResponseDTO response = new GetDerpartmentToApprovalRelationResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GDepartmentToAprovalRelationsDetailsDTO> result = new ArrayList<>();
@@ -251,8 +256,8 @@ public class GDepartmentsService {
                 response.setInvalidRecord(true);
                 continue;
             } else {
-                apprGroup = userDAO.getLoginIdDetails(relation.getApprovalGroup(), buList);
-                if(apprGroup == null) {
+                 validationAssignToDataResponseDTO validResp = ncService.validateAssignToData(relation.getApprovalGroup());
+                if(!isNullorEmpty(validResp.getMessage())) {
                     response.setInvalidRecord(true);
                     continue;
                 }
