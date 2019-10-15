@@ -1,4 +1,4 @@
-// LINT_TAG 94B4FB53A4F73C269FA4EDDB522813DEFBABA16B843FC4F0ECB17D7ED65FE3F2
+// LINT_TAG 44A6C88FFD9560B278FD03411AA34A6BE4CAD7F1D0E837BD20749166169D8E7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3242,10 +3242,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty( isNull(shiptmentQty) ? null : shiptmentQty.longValue());
-                        stgPoLineItem.setScheduleDate((Date) queryResult[8]);
+                        stgPoLineItem.setScheduleDate(stgPoLineItem.getValidDate((Date)queryResult[8]));
 
-                        stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
-                        stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
+                        stgPoLineItem.setDateMrpNeeded(stgPoLineItem.getValidDate((Date)queryResult[9]));
+                        stgPoLineItem.setDateOrgPromised(stgPoLineItem.getValidDate((Date)queryResult[10]));
                         stgPoLineItem.setPartNumber((String) queryResult[11]);
                         stgPoLineItem.setPartRevision((String) queryResult[12]);
                         stgPoLineItem.setSupplier((String) queryResult[14]);

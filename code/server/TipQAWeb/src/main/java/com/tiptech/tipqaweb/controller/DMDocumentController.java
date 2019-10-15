@@ -82,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -644,15 +645,15 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmNotifications", method = RequestMethod.PUT)
-    public ResultDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
+    public DmNotificationsResponseDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
+        DmNotificationsResponseDTO response = new DmNotificationsResponseDTO();
         try {
              if (request != null) {
             response = dmDocumentService.saveOrUpdateDmNotifications(request);
              }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
+            response = new DmNotificationsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

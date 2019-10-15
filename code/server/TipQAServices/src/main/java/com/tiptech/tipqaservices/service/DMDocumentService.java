@@ -120,6 +120,7 @@ import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
@@ -1146,22 +1147,23 @@ public class DMDocumentService {
         return validMessage;
     }
 	
-	 public ResultDTO saveOrUpdateDmNotifications(DmNotificationsRequestDTO req) throws Exception, Throwable {
-        ResultDTO response = new ResultDTO();
+    public DmNotificationsResponseDTO saveOrUpdateDmNotifications(DmNotificationsRequestDTO req) throws Exception, Throwable {
+        DmNotificationsResponseDTO response = new DmNotificationsResponseDTO();
         String success = "";
         DmNotifications dmNotifications =null;
        
         for(DmNotifications dmNotification:req.getDmNotificationsList()){
-             dmNotifications = dmNotificationsDAO.getDmNotifications(req.getDmsn(),dmNotification.getApprovalGroup());
+            dmNotifications = dmNotificationsDAO.getDmNotifications(req.getDmsn(),dmNotification.getApprovalGroup());
             if (dmNotifications != null && dmNotification.getDmNotificationsPk() == 0) {
-            response.setMessage("DUPLICATE_APPROVAL_GROUP");
-            return response;
-        } else {
-            dmNotification.setDmsn(req.getDmsn());
-            dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
-            response.setMessage(success);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
+                response.setMessage("DUPLICATE_APPROVAL_GROUP");
+                return response;
+            } else {
+                dmNotification.setDmsn(req.getDmsn());
+                dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
+                response.setDmNotifications(dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup()));
+                response.setMessage(success);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
         return response;
     }
