@@ -76,7 +76,7 @@ class MotdDetailController extends MotdController {
             "motd": {
                 ...this.record,
                 "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
-                "expireDate":      this.record.expireDateValue,
+                "expireDate":      this.record.expireDate,
                 "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
                 "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
                 "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',

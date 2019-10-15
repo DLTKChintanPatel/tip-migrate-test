@@ -1,4 +1,4 @@
-// LINT_TAG 5AADFDE04A7DC1AF82E4FE30C10F09F8448341564209622656677989CCEDB764
+// LINT_TAG DAB704658D30017D9584848039746464950EC217E35C6B3CFF77AC756B884941
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -445,7 +445,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     // on selection Changed
     reqSerialMeasurement() {
         var canContinue = true;
-        if (this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
+        if (this.inspectionData.riRecord.isLotControlled != 'T' && this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
             if (this.domain.currentSelectedRICriteria.serialNum === 'undefined' || this.domain.currentSelectedRICriteria.serialNum == null) {
                 if (this.domain.currentSelectedRICriteria.measure) {
                     canContinue = false;

@@ -229,25 +229,25 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                 let targetRowKey = $(event.target).data("keyValue");
                 let draggingIndex = null;
                 let targetIndex = null;
-                draggingIndex = self.amCommonCritListGridData.indexOf(draggingRowKey);
-                targetIndex = self.amCommonCritListGridData.indexOf(targetRowKey);
+                draggingIndex = self.amProcessToCommonCritListGridData.indexOf(draggingRowKey);
+                targetIndex = self.amProcessToCommonCritListGridData.indexOf(targetRowKey);
                 let draggingSequence = null;
                 let targetSequence = null;
                 draggingSequence = draggingRowKey.critCodeOrder;
                 targetSequence = targetRowKey.critCodeOrder;
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-                var moveTo = angular.copy(self.amCommonCritListGridData[targetIndex]);
+                var moveTo = angular.copy(self.amProcessToCommonCritListGridData[targetIndex]);
                 const changedCriterias = [];
-                for (var dataIndex = 0; dataIndex < self.amCommonCritListGridData.length; dataIndex++) {
-                    if ((self.amCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
-                        self.amCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
-                        changedCriterias.push(self.amCommonCritListGridData[dataIndex]);
+                for (var dataIndex = 0; dataIndex < self.amProcessToCommonCritListGridData.length; dataIndex++) {
+                    if ((self.amProcessToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.amProcessToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
+                        self.amProcessToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
+                        changedCriterias.push(self.amProcessToCommonCritListGridData[dataIndex]);
                     }
                 }
-                self.amCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
-                self.amCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
-                changedCriterias.push(self.amCommonCritListGridData[targetIndex]);
-                changedCriterias.push(self.amCommonCritListGridData[draggingIndex]);
+                self.amProcessToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
+                self.amProcessToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                changedCriterias.push(self.amProcessToCommonCritListGridData[targetIndex]);
+                changedCriterias.push(self.amProcessToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
                 self.saveProcessToCommonCritList(changedCriterias)

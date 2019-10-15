@@ -27,7 +27,7 @@ class AmCommodityToCommonCritService
                 caption: lang.DISPLAY_ORDER,
                 sortOrder: 'asc',
                 visible: false,
-                allowEditing: false
+                allowEditing: true
             }, 
             {
                 alignment: 'center',
