@@ -63,6 +63,8 @@ class MdWorkOrderDomain {
         this.alreadyCreated = false;
         this.memoMap = new Map();
         this.mdSetup = {};
+        this.sfeWorkOrderPriorityList = [];
+        this.loadPriorityList = true;
     }
 
     dumpToLog () {

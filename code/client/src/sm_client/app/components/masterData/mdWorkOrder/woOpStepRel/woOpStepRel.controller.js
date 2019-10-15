@@ -316,7 +316,16 @@ class WOOpStepRelController extends MasterDataController {
                         } else {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
                         }
-                        this.domain.selectedListRow = data.data.workOrder;
+                        if (this.domain.selectedListRow == null) {
+                            this.domain.selectedListRow = {};
+                        }
+                        if (data.data.workOrder == null) {
+                            data.data.workOrder = {};
+                        }
+                        this.domain.selectedListRow = {
+                            ...this.domain.selectedListRow,
+                            ...data.data.workOrder
+                        };
                         this.convertDates(this.domain.selectedListRow);
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;

@@ -36,8 +36,13 @@ class woListService {
             },
             {
                 alignment: 'center',
-                dataField: 'woPriority',
+                dataField: 'priority',
                 caption: lang.PRIORITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'woPriority',
+                caption: lang.WORK_ORDER_PRIORITY
             },
             {
                 alignment: 'center',

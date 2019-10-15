@@ -303,12 +303,12 @@ class WOQueryController extends MasterDataController {
             "routeType":               this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
             'planNumber':              this.dataObject.planNumber,
             'planRevision':            this.dataObject.planRevision,
-            'alternate':               this.dataObject.alternate
+            'alternate':               this.dataObject.alternate,
+            'priority':                this.dataObject.priority,
         };
     }
 
     clearAllFields() {
-        this.domain.clear();
         this.dataObject.mdWorkOrder = "";
         this.dataObject.mdWOStatus = [];
         this.dataObject.mdWOType = "";

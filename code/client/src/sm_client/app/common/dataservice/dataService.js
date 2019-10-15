@@ -8274,6 +8274,10 @@ class DataService {
         return this.doPut("ri/saveRiSubtierSuppliers", params);
     }
 
+    getSfeWorkOrderPriorityList(params) {
+        return this.doPut("getSfeWorkOrderPriorityList", params);
+    }
+
     checkForPrintableWOTravelerReports(params) {
         return this.doPut("checkForPrintableWorkOrderTravelerReports", params);
     }

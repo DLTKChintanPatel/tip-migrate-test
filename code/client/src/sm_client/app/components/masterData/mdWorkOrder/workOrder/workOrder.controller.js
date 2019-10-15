@@ -193,7 +193,8 @@ class WorkOrderController extends MasterDataController {
                 "specificRoutingInit":  this.specificRoutingInit,
                 "skipSpecificRouting":  this.skipSpecificRouting,
                 "workOrderRecord":      this.convertDatesForServer(this.workOrderData),
-                "woOperationStepsList": this.opStepListGridDataS
+                "woOperationStepsList": this.opStepListGridDataS,
+                "priority":             this.workOrderData.priority
             };
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -230,14 +231,26 @@ class WorkOrderController extends MasterDataController {
                             angular.element('#warningMessWorkOrder').modal('show');
                         } else {
                             this.isDataLoading = true;
+                            if (self.domain.selectedListRow == null) {
+                                self.domain.selectedListRow = {};
+                            }
+                            if (data1.workOrder == null) {
+                                data1.workOrder = {};
+                            }
                             if (self.domain.newRecord == true) {
                                 self.domain.currentGridResults.push(data1.workOrder);
                                 self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
-                                self.domain.selectedListRow = data1.workOrder;
+                                self.domain.selectedListRow = {
+                                    ...self.domain.selectedListRow,
+                                    ...data1.workOrder };
                             } else {
                                 self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data1.workOrder;
-                                self.domain.selectedListRow = data1.workOrder;
+                                self.domain.selectedListRow = {
+                                    ...self.domain.selectedListRow,
+                                    ...data1.workOrder
+                                };
                             }
+                            self.domain.selectedListRow.priority = params.priority;
                             this.workOrderData = angular.copy(this.domain.selectedListRow);
                             this.convertDates(this.workOrderData);
                             this.opStepListGridData = data.data.woOperationStepsList;
