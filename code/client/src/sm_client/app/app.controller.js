@@ -1,4 +1,4 @@
-// LINT_TAG A1DA439CC8E3EA76808AA415B984C24BB031073959A26B25CB6177547A28FA84
+// LINT_TAG 13AEBEFEB045E16A10C57B2325DBE33EC487D749DCE22DC00A4A97B6BE933908
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2964,6 +2964,13 @@ class AppController extends ComponentController {
                                         "url":        "app.ncreports.ncreportspareto",
                                         "parentName": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcParetoRpt119 ? this.userData.menuAccessMap.NCfrmNcParetoRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToCaRpt119'),
+                                        "name":       lang.NC_TO_CA_RELATION,
+                                        "url":        "app.ncreports.ncnctocarelation",
+                                        "parentName": "app.ncreports.ncnctocarelation",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119.accessType : "N"
                                     },
                                 ]
                             }
