@@ -1,0 +1,37 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: mwi
+       date: 09/12/2019
+    versions: WEB
+      issue: 
+       desc: Do additional cleanup on AC_MENU_WEB table
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190913a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.05';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1056, 'AC', 68, 326, 'F', 'frmCloneData', 'CLONE_DATA'); 
+
+    -- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------	
+	execute update_end_step @p_update_filename = @filename;	
+	
+end
+go
+
+
