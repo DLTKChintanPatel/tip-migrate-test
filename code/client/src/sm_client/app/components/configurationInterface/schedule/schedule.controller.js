@@ -1,4 +1,4 @@
-// LINT_TAG EB59932B387B372756D50B2B2F19F2A696F7B92A430CC7D684324CA734EBEC68
+// LINT_TAG 7E4CAE953FF0D8708091231A0B6ED6B2F9FA4C89EA91A2701AC16C05AC7FD06A
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -21,13 +21,17 @@ class scheduleController extends configurationInterface {
         this.queryData = {};
         this.agentServer = '';
         this.interfaceAgentOptionsData = {};
+        this.clonedInterfaceAgentOptionsData = {};
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
-            this.agentServer = this.queryData.agentServer;
+            if (this.queryData != null) {
+                this.agentServer = this.queryData.agentServer;
+            }
             // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                this.clonedInterfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                 if (this.interfaceAgentOptionsData && !this.interfaceAgentOptionsData.NoOfDaysToPurgeLog) {
                     this.interfaceAgentOptionsData.NoOfDaysToPurgeLog = 90;
                 }
@@ -50,30 +54,140 @@ class scheduleController extends configurationInterface {
         });
     }
 
+    scheduleTypeChange() {
+        if (this.interfaceAgentOptionsData.ScheduleType) {
+            if ( this.interfaceAgentOptionsData.ScheduleType == this.clonedInterfaceAgentOptionsData.ScheduleType ) {
+                this.setScheduleTime();
+            } else {
+                if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+                    this.ScheduleDay = '';
+                    this.ScheduleTime = null;
+                    this.ScheduleDate = 1;
+                    this.ScheduleIntervalNumber = 60;
+                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+                    this.ScheduleDay = '';
+                    this.ScheduleTime = null;
+                    this.ScheduleDate = 1;
+                    this.ScheduleIntervalNumber = 1;
+                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+                    this.ScheduleDay = this.daysList[1];
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+                    this.ScheduleDate = this.monthList[0];
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
+            }
+        }
+
+        this.valueChanged();
+    }
+
     setScheduleTime() {
-        if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
+        if (this.interfaceAgentOptionsData.ScheduleInterval != '' && this.interfaceAgentOptionsData.ScheduleInterval != "undefined") {
             let timeList = this.interfaceAgentOptionsData.ScheduleInterval.split(':');
             if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
-                this.convertStringToTime(timeList.slice(0));
+                if (timeList.length > 1) {
+                    this.convertStringToTime(timeList.slice(0));
+                } else {
+                    timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
                 let i = 0;
-                this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 0];
+                this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 1];
                 i++;
-                this.convertStringToTime(timeList.slice(1));
+                if (timeList.length >= 3) {
+                    this.convertStringToTime(timeList.slice(1));
+                } else {
+                    timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
                 this.ScheduleDay = '';
-                this.ScheduleDate =  Number.parseInt(timeList[i++]);
-                this.convertStringToTime(timeList.slice(1));
-            } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
+                this.ScheduleDate = Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 1;
+                i++;
+                if (timeList.length >= 3) {
+                    this.convertStringToTime(timeList.slice(1));
+                } else {
+                    timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes' || this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
                 this.ScheduleDay = '';
                 this.ScheduleTime = null;
                 this.ScheduleDate = 1;
-                this.ScheduleIntervalNumber = this.interfaceAgentOptionsData.ScheduleInterval ? Number.parseInt(this.interfaceAgentOptionsData.ScheduleInterval) : null;
+                this.ScheduleIntervalNumber = Number.parseInt(this.interfaceAgentOptionsData.ScheduleInterval);
             } else {
                 this.ScheduleDay = '';
                 this.ScheduleTime = null;
                 this.ScheduleDate = 1;
+            }
+        } else if (this.interfaceAgentOptionsData.ScheduleType) {
+            if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                let timeList = [ "01", "00", "00AM" ];
+                this.convertStringToTime(timeList.slice(0));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = 60;
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+                this.ScheduleDay = this.daysList[1];
+                let timeList = [ "01", "00", "00AM" ];
+                this.convertStringToTime(timeList.slice(0));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+                this.ScheduleDate = this.monthList[0];
+                let timeList = [ "01", "00", "00AM" ];
+                this.convertStringToTime(timeList.slice(0));
+            }
+        }
+    }
+
+    validateScheduleTime() {
+        if (this.interfaceAgentOptionsData.ScheduleType) {
+            if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                if (!this.ScheduleTime) {
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+                if (!this.ScheduleDay) {
+                    this.ScheduleDay = this.daysList[1];
+                }
+                if (!this.ScheduleTime) {
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+                this.ScheduleDay = '';
+                if (!this.ScheduleDate) {
+                    this.ScheduleDay = 1;
+                }
+                if (!this.ScheduleTime) {
+                    let timeList = [ "01", "00", "00AM" ];
+                    this.convertStringToTime(timeList.slice(0));
+                }
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = this.ScheduleIntervalNumber ? this.ScheduleIntervalNumber : 60;
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = this.ScheduleIntervalNumber ? this.ScheduleIntervalNumber : 1;
             }
         }
     }
@@ -140,6 +254,7 @@ class scheduleController extends configurationInterface {
         let agentOptionsString = this.queryData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
+        this.validateScheduleTime();
         agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {

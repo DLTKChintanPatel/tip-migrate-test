@@ -1,4 +1,4 @@
-// LINT_TAG C8E3BF59CDABF3D0E8D8DDE538C187C9652A90837B9C7F472312E02B198FE15C
+// LINT_TAG 90D44E3DD4F9D68104F5DCAE064F13A6C13D3C8003B4C06150466CE81635880F
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -133,6 +133,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "routeNumber":            self.domain.routingData.gRouteCode.routeNumber,
             "altOperation":           "N",
             "launchExternalType":     "N",
+            "operationCode":          '',
             "routingSequenceId":      self.domain.routingData.gRouteCode.routingSequenceId,
             "opControlInspection":    'F',
             "opControlManufacturing": 'F',
