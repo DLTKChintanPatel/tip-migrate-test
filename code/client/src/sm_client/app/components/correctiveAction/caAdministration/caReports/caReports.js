@@ -1,4 +1,4 @@
-// LINT_TAG FF9A1F64F1754837D3F646C8BFA8A4EFCEBB2D6F2320373CDDF575CF67335883
+// LINT_TAG 63F4B2CC23DE7769E40B23F23CA78E85938E544B8ECACC1B35BC3C6FE4E8E5BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,15 +7,17 @@ import 'angular-sanitize';
 import caReportsComponent from './caReports.component.js';
 import caReportsDomain from './caReports.domain';
 import caReportsService from './caReports.svc';
-import caReportsPareto from './caReportsPareto/caReportsPareto'
-import caReportsLateLetter from './caReportsLateLetter/caReportsLateLetter'
+import caReportsPareto from './caReportsPareto/caReportsPareto';
+import caReportsLateLetter from './caReportsLateLetter/caReportsLateLetter';
+import caReportsToAmRelation from './caReportsToAmRelation/caReportsToAmRelation';
 import 'angular-ui-sortable';
 
 let caReports = angular.module( 'app.careports', [
     'ui.router',
-    'ui.bootstrap',  
+    'ui.bootstrap',
     caReportsPareto.name,
-    caReportsLateLetter.name
+    caReportsLateLetter.name,
+    caReportsToAmRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
