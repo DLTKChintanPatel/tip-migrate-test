@@ -1,4 +1,4 @@
-// LINT_TAG A1DA439CC8E3EA76808AA415B984C24BB031073959A26B25CB6177547A28FA84
+// LINT_TAG 5803DBD3D6BCCB3FDBC81D499659389A1EBAD3DC261875DDB2ED0462FCD37D4F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1718,6 +1718,13 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.specificinstruction.specificinstructionquery",
                                         "parentName": "app.codemaintenance.specificinstruction",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkOrderPriority828'),
+                                        "name":       lang.SFE_WORK_ORDER_PRIORITY,
+                                        "url":        "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery",
+                                        "parentName": "app.codemaintenance.sfeworkorderpriority",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828 ? this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828.accessType : "N"
                                     },
                                 ]
                             },
