@@ -1,4 +1,4 @@
-// LINT_TAG 9B8AED5FA2A4A19819F47DEB0957E57FF10BEBAB21AF11012C77F76B8B29A693
+// LINT_TAG 34C6C77138669FC64829F04E204CEF2065EFEB5019A8D9D8A0A4B2E5D1EF358E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResp
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTraceStatusInternCustSnRelHistResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectMachineFunctionResponseDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.InternalCustSerialNumRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ModifyKeyDataSnAssignmentsRequestDTO;
@@ -49,12 +50,14 @@ import com.tiptech.tipqaservices.dto.SnSpecInstructionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
+import java.util.Random;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -527,6 +530,16 @@ public class TestInspectController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/inspectionMachineFunction", method = RequestMethod.GET)
+    public InspectMachineFunctionResponseDTO inspectMachineFunction(@RequestParam String deviceId, @RequestParam String testName, @RequestParam String orderNumber,  @RequestParam String operationCode) {
+        InspectMachineFunctionResponseDTO response = new InspectMachineFunctionResponseDTO();
+        Random rand = new Random();
+        long value = rand.nextInt(50);
+        response.setValue(value);
+        response.setTestName(testName);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 25096F1D509B9EDDC25D448937387461898CAD99375984CD09D1C7C71FCDACB7
+// LINT_TAG 42ED0BFE08EAC6EA540FA56AFE6FC4EF7CD79438C3F34C2596FC943AFE3E9142
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1177,6 +1177,9 @@ public class WorkOrderDAO extends BaseDAO {
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
             sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS IN (:workOrderStatus)) \n ");
         }
+        if(!StringHelper.isNullorEmpty( req.getPriority()) ){
+            sb.append(" AND (SFE_PRIORITY.PRIORITY = :priority) \n ");
+        }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
             sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
         }
@@ -1486,6 +1489,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             query.setParameter("serialNumber", req.getSerialNmber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getPriority())) {
+            query.setParameter("priority", req.getPriority());
         }
         
         if(req.isIsFromDashboard()) {

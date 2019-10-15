@@ -1,4 +1,4 @@
-// LINT_TAG A0EAC75F1547BE2C33B6AF96D4F833439600D2628C87A866C844C3BF66E98307
+// LINT_TAG 2A601B8E8C560B8B85490F426E2694C25F6537B02832C7C547A92261EAEDF316
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1749,7 +1749,7 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public Boolean operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList) {
+    public List<String> operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList) {
         List<GOperation> gOperationList = operationDAO.getOperationListByPlanNumber(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
         List<GRouteOperationSteps> gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
@@ -1758,20 +1758,20 @@ public class ManufacturingPlanService {
                 routeCode.getRoutingSequenceId(),
                 businessUnitList,
                 routeCode.getRouteNumber());
+        List<String> opCodesNotConsumed = new ArrayList<String>();
         for (GOperation opCode : gOperationList) {
             Boolean flag = false;
             for (GRouteOperationSteps routeStep : gRouteOpSteps) {
                 if (opCode.getOperationCode().equals(routeStep.getOperationCode())
-                        && opCode.getBusinessUnit().equals(routeStep.getBusinessUnit())) {
+                        && opCode.getBusinessUnit().equals(routeStep.getBusinessUnit()) && opCode.getRStatus().equals("A")) {
                     flag = true;
-                    break;
                 }
             }
-            if (!flag) {
-                return false;
+            if (opCode.getRStatus().equals("A") && !flag) {
+                opCodesNotConsumed.add(opCode.getOperationCode());
             }
         }
-        return true;
+        return opCodesNotConsumed;
     }
     
     public UpdateReadyForApprovalStatusResponseDTO updateReadyForApprovalStatusForPlanHeader(UpdateReadyForApprovalStatusRequestDTO request) {
@@ -1780,7 +1780,9 @@ public class ManufacturingPlanService {
         GPlanAppr gPlanAppr = new GPlanAppr();
         GPlanAppr responsePlanAppr = new GPlanAppr();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        if (!this.operationCodesAreInRoutingOperationStepRelation(request, businessUnitList)) {
+        List<String> opCodesNotConsumed = this.operationCodesAreInRoutingOperationStepRelation(request, businessUnitList);
+        if (!opCodesNotConsumed.isEmpty()) {
+            response.setOpCodesNotInRouting(opCodesNotConsumed);
             response.setMessage("OP_CODE_NOT_ADDED_TO_ROUTING");
             return response;
         }
