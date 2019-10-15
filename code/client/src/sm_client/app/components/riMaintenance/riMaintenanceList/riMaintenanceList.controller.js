@@ -1,4 +1,4 @@
-// LINT_TAG F7D2A34C5D9EC0B785DD30E79E0A6A8D917E7588F2F949F736A5A1A8CF09371E
+// LINT_TAG 9D59AB2BB882D1E421063A24726985732D8BE52D6E65B8F7AEC3E71C71E33EDF
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -25,6 +25,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.riMaintenanceGridContainer = this.enums.RI_MAINTENANCE_LIST_GRID_CONTAINER;
         this.riMaintenanceGenericName = this.enums.RI_MAINTENANCE_LIST_GENERIC_NAME;
+        this.savedQuery = null;
 
         let self = this;
 
@@ -41,7 +42,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadRIListGrid,
+            "loadFunction": this.handleQuery,
             "autoLoad":     true,
             "ctx":          this
         };
@@ -52,7 +53,13 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         });
     }
 
-    loadRIListGrid(params) {
+    refreshList() {
+        if (this.savedQuery) {
+            this.loadRIListGrid(this.savedQuery);
+        }
+    }
+
+    handleQuery(params) {
         params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
         params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
         params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
@@ -64,6 +71,11 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
+        this.savedQuery = angular.copy(params);
+        this.loadRIListGrid(params);
+    }
+
+    loadRIListGrid(params) {
         let self = this;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.riMaintenanceListService.queryRIList(params).then( data => {
@@ -162,6 +174,19 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName, self.gridConfigList, self.vari[0]);
+            let mr = {
+                "location": "before",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
+                        self.refreshList();
+                    },
+                },
+                "style": "padding-bottom: 6px"
+            };
+            e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

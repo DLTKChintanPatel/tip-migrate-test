@@ -1,4 +1,4 @@
-// LINT_TAG 91FF6F214437F0FE2C5AA1E16E34812A5ADAE8690876D8DDE357701541875BFD
+// LINT_TAG 9F79B8B52AF6540DA718CF192E66569F032CA50CE86DC51C212B56DB7F7DDE3B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8272,6 +8272,10 @@ class DataService {
 
     saveRiSubtierSuppliers(params) {
         return this.doPut("ri/saveRiSubtierSuppliers", params);
+    }
+
+    getSfeWorkOrderPriorityList(params) {
+        return this.doPut("getSfeWorkOrderPriorityList", params);
     }
 
     checkForPrintableWOTravelerReports(params) {
