@@ -1,4 +1,4 @@
-// LINT_TAG 90D44E3DD4F9D68104F5DCAE064F13A6C13D3C8003B4C06150466CE81635880F
+// LINT_TAG 67029FF6F778465DE3328C90ADAC6A1B5E9B7F9CA17842FAD0605FF30FC191FE
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -694,6 +694,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
                 let params = {
+                    "planNumber": this.domain.currentSelectedRecord.planNumber
                     // nullPlanNumber: true
                 };
                 openOperationFindForm(this, params, false);
