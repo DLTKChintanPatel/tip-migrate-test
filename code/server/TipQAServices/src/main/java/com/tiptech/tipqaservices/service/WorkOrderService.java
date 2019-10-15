@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -91,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.File;
@@ -194,6 +197,9 @@ public class WorkOrderService {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private SfePriorityDAO sfePriorityDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -481,6 +487,14 @@ public class WorkOrderService {
 
         return response;
     }
+    
+    public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(BaseRequestDTO req) {
+        GetSfeWorkOrderPriorityListResponseDTO response  = new GetSfeWorkOrderPriorityListResponseDTO();
+        response.setSfeWorkOrderPriorityList(
+                sfePriorityDAO.getSfeWorkOrderPriorityList(
+                        businessUnitService.getBusinessUnitList(req.getBusinessUnit())));
+        return response;
+    }
 
     private void saveUpdateData(GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Exception {
 
@@ -572,6 +586,10 @@ public class WorkOrderService {
                 }
                 workOrderDAO.saveGWorkOrders(workOrderNew);
                 response.setWorkOrder(workOrderNew);
+                sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),
+                        request.getPriority(),
+                        userInfo.getLoginId(),
+                        workOrderNew.getBusinessUnit());
 
                 List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
                 response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
@@ -584,6 +602,10 @@ public class WorkOrderService {
             }
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
+            sfePriorityDAO.saveOrUpdateWorkOrderPriority(workOrderNew.getWorkOrder(),
+                    request.getPriority(),
+                    userInfo.getLoginId(),
+                    workOrderNew.getBusinessUnit());
 
             //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false) {

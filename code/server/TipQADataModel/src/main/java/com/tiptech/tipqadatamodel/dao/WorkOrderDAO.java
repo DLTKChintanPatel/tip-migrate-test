@@ -1177,6 +1177,9 @@ public class WorkOrderDAO extends BaseDAO {
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
             sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS IN (:workOrderStatus)) \n ");
         }
+        if(!StringHelper.isNullorEmpty( req.getPriority()) ){
+            sb.append(" AND (SFE_PRIORITY.PRIORITY = :priority) \n ");
+        }
         if(!StringHelper.isNullorEmpty(req.getRStatus())){
             sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
         }
@@ -1486,6 +1489,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             query.setParameter("serialNumber", req.getSerialNmber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getPriority())) {
+            query.setParameter("priority", req.getPriority());
         }
         
         if(req.isIsFromDashboard()) {

@@ -102,6 +102,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String dashboradSelectedBU;
     private boolean printOneReportForEachSerial;
     private boolean ignoreWildCard;
+    private String priority;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -503,4 +504,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setIgnoreWildCard(boolean ignoreWildCard) {
         this.ignoreWildCard = ignoreWildCard;
     }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+    
 }
