@@ -1,4 +1,4 @@
-// LINT_TAG 2567775ECC2E0F692652FD756C7548F98534EEEBF00FCE3AA924788B0EE87FA4
+// LINT_TAG A206B51D44B1F7B3EB55CF94277EB5C8992120CADE3973A718F213F6716DECE3
 'use strict';
 
 class MdManufacturingPlanApprovalService {
@@ -39,55 +39,42 @@ class MdManufacturingPlanApprovalService {
     }
 
     getApprovalsGridColumns(lang) {
-        let defaultColumnConfig = {
-            "allowFiltering": true,
-            "allowGrouping":  false,
-            "allowSearch":    false,
-            "allowSorting":   false
-        };
         let columns = [ {
             "alignment": 'center',
             "dataField": 'planItem',
-            "caption":   lang.PLAN_ITEM,
-            ...defaultColumnConfig
+            "caption":   lang.PLAN_ITEM
         },
         {
             "alignment": 'center',
             "dataField": 'itemValue',
-            "caption":   lang.ITEM_VALUE,
-            ...defaultColumnConfig
+            "caption":   lang.ITEM_VALUE
         },
         {
             "alignment": 'center',
             "dataField": 'revision',
-            "caption":   lang.REVISION,
-            ...defaultColumnConfig
+            "caption":   lang.REVISION
         },
         {
             "alignment": 'center',
             "dataField": 'approvedBy',
-            "caption":   lang.RESP_FOR_APPROVAL,
-            ...defaultColumnConfig
+            "caption":   lang.RESP_FOR_APPROVAL
         },
         {
             "alignment": 'center',
             "dataField": 'transactionCompleted',
             "dataType":  'date',
             "format":    'MM/dd/yyyy HH:mm',
-            "caption":   lang.TRANSACT_COMPLETE,
-            ...defaultColumnConfig
+            "caption":   lang.TRANSACT_COMPLETE
         },
         {
             "alignment": 'center',
             "dataField": 'transactedBy',
-            "caption":   lang.TRANSACTED_BY,
-            ...defaultColumnConfig
+            "caption":   lang.TRANSACTED_BY
         },
         {
             "alignment": 'center',
             "dataField": 'planApprovalStatus',
-            "caption":   lang.APPROVAL_STATUS,
-            ...defaultColumnConfig
+            "caption":   lang.APPROVAL_STATUS
         }
         ];
         return columns;
