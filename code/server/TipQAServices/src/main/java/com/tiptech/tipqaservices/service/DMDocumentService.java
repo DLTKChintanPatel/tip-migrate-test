@@ -104,6 +104,7 @@ import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -258,6 +259,9 @@ public class DMDocumentService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private NonconformanceService ncService;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -751,16 +755,23 @@ public class DMDocumentService {
         for(DmTypeToAprovals dmTypeToAproval:req.getDmTypeToAprovalsList()){
              dmTypeToAprovals = dmTypeDAO.getDmTypeToAprovals(req.getDmTypeCode(), dmTypeToAproval.getApprovalGroup());
             if (dmTypeToAprovals != null && dmTypeToAproval.getDmTypeToAprovalsPk() == 0) {
-            response.setMessage("DUPLICATE_APPROVALS_CODE");
-            return response;
-        } else {
-            dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
-            dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
-            success = dmTypeToAproval.getDmTypeToAprovalsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
-            response.setMessage(success);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-             
-        }
+                response.setMessage("DUPLICATE_APPROVALS_CODE");
+                return response;
+            } else {
+                validationAssignToDataResponseDTO validInfo = ncService.validateAssignToData( dmTypeToAproval.getApprovalGroup());
+                if(isNullorEmpty(validInfo.getMessage())){
+                    dmTypeToAproval.setDmTypeCode(req.getDmTypeCode());
+                    dmTypeDAO.saveOrUpdateDmTypeToApprovals(dmTypeToAproval);
+                    success = dmTypeToAproval.getDmTypeToAprovalsPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+                    response.setMessage(success);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+                else{
+                    response.setMessage(validInfo.getMessage());
+                    return response;
+                }
+
+            }
         }
         
         return response;

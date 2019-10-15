@@ -94,7 +94,7 @@ public class DatabaseConnection {
             }
         } else {
             String[] connectionUrl = connectionSettings.getConnectionUrl().split(":");
-            serverName = connectionUrl[0]+":"+connectionUrl[1];
+            serverName = "//" + connectionUrl[3].substring(1) + "/" + connectionUrl[5];
         }
 
         String currentDirectory = Settings.directory;
@@ -136,7 +136,7 @@ public class DatabaseConnection {
                 proc = rt.exec(sqlCommand);
                 proc.waitFor();
             } else {
-                sqlCommand = "sqlplus "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + updateSqlPrepFilePath+"\"";
+                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + updateSqlPrepFilePath+"\"";
                 proc = rt.exec(sqlCommand);
                 proc.waitFor();
             }
@@ -149,7 +149,7 @@ public class DatabaseConnection {
                         sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
                         rt = Runtime.getRuntime();
                     } else {
-                        sqlCommand = "sqlplus "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
+                        sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
 
                     }
                     proc = rt.exec(sqlCommand);

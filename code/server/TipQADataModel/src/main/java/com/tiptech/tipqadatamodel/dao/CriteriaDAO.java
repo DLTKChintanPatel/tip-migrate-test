@@ -2077,6 +2077,7 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProcessCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("appliesToAm", "T"));
         if(!isNullorEmpty(processCode)){
             cr.add(Restrictions.like("processCode", processCode));
         }
