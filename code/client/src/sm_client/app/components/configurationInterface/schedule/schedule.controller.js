@@ -1,4 +1,4 @@
-// LINT_TAG EB59932B387B372756D50B2B2F19F2A696F7B92A430CC7D684324CA734EBEC68
+// LINT_TAG 8718B6A3DA0F66CE8309393C0AE86C13FCCF2AF95718E94274FA13CBD7E56F75
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -24,7 +24,9 @@ class scheduleController extends configurationInterface {
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
-            this.agentServer = this.queryData.agentServer;
+            if (this.queryData != null) {
+                this.agentServer = this.queryData.agentServer;
+            }
             // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
