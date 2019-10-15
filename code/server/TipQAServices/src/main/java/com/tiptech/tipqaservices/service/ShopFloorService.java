@@ -1,4 +1,4 @@
-// LINT_TAG 122BE8ABFEF51734EB3D76D79791F9122516E3B254840FD43154DD8011CC3A80
+// LINT_TAG C23B1E3F3FBAD26756AAD0950A0747CD8D76852EC03D359A20512156A9293D2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3528,14 +3528,18 @@ public class ShopFloorService {
         if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
                     businessUnit);
-            if(partDetails != null && partDetails.getPartBuyer() != null) {
-                AcIds buyer = accessControlDAO.getLoginId(partDetails.getPartBuyer());
-                if(buyer != null){
+            if(partDetails != null && partDetails.getPartPlanner() != null) {
+                List<AcIds> plannerList = accessControlDAO.getAcIdsByPartPlanner(partDetails.getPartPlanner());
+                AcIds planner = null;
+                if(plannerList != null && plannerList.size() > 0){
+                    planner = plannerList.get(0);
+                }
+                if(planner != null){
                     List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);
                     if(imSetup != null && imSetup.size() > 0) {
                         String notificationTemplate = imSetup.get(0).getMatlOverConsNotifTemplate();
                         notificationTemplateService.sendEmailNotificationForTransactedComponent(partDetails, notificationTemplate,
-                                buyer, lotTransactionDetails , snTransactionDetails);
+                                planner, lotTransactionDetails , snTransactionDetails);
                     }
                 } else {
                     throw new Exception("NO_SUCH_LOGINID");
