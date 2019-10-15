@@ -277,7 +277,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.summary = {
             "groupItems": [ {
                 "column":        "orderQty",
-                "summaryType":   "count",
+                "summaryType":   "sum",
                 "displayFormat": "Number of Orders : {0}",
             }, {
                 "column":            "orderQty",

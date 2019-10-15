@@ -333,11 +333,11 @@ class NcListController extends NonconformanceController {
         gridConfig.summary = {
             "groupItems": [ {
                 "column":        "ncLotQty",
-                "summaryType":   "count",
+                "summaryType":   "sum",
                 "displayFormat": "{0} Lots",
             }, {
                 "column":        "ncQtyNc",
-                "summaryType":   "count",
+                "summaryType":   "sum",
                 "displayFormat": "{0} NC Quantity",
             }, {
                 "column":            "partExtendedCost",
