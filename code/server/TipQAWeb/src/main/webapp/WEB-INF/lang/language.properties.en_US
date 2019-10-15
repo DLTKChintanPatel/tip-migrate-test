@@ -9306,3 +9306,4 @@ UNABLE_TO_SAVE_PRIOR_TO_INITIATION = Unable to save prior to Initiation
 FIND_CONTRACT_CODE = Find Contract Code
 FIND_FRACAS_IDENTIFIER = Find Fracas Identifier 
 NEXT_RUN_TIME_CALCULATION_FAILED = Next run time calculation failed
+BEFORE_STATUS = Before Status
