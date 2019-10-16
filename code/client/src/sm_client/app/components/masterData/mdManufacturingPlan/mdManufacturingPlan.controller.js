@@ -302,6 +302,7 @@ class MdManufacturingPlanController extends masterDataController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
