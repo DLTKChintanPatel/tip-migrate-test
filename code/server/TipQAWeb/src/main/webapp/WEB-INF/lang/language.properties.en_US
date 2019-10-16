@@ -9315,3 +9315,4 @@ PART_NUMBER_NOT_FOUND_IN_WO_BOM = This Part Number is not on the Work Order Bill
 NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER = No Traceable Configuration found for this Work Order. Unable to continue.
 MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT = This Material is not allocated to Project. Unable to continue.
 TRANSACTION_QUANTITY_CONFIRMATION_MESSAGE = The Required Quantity for this item is <RQ>, and you are transacting <TQ>. Do you wish to continue?
+PLACE_PRIOR_RELEASE_ON_HOLD = Place prior released plan on hold pending approval of new revision
