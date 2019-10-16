@@ -1,4 +1,4 @@
-// LINT_TAG CB73BDC02E61F286D6DA40FBE42939A4D6D20629D5AF45B634212B299F42ADD2
+// LINT_TAG 2596D8322FAA367499A6AFCD301B45C808F263C79D504EE6998C0BEB54B5BFEF
 'use strict';
 
 class MaterialAllocationService {
@@ -120,6 +120,11 @@ class MaterialAllocationService {
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionQuantity',
+                "caption":   lang.TRANSACTION_QUANTITY
+            }
         ];
         return columns;
     }
