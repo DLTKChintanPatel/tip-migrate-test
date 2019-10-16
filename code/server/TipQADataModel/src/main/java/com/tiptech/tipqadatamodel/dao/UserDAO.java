@@ -1,4 +1,4 @@
-// LINT_TAG 2CB30369FE04C7ADAB4F2B621E74583DB60A4EE5FA31645FA6815FB99D9B116D
+// LINT_TAG EB0EC861087DDA69A23E97AC971A25212C47B22E8123010340CF91A95783B940
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -463,7 +463,8 @@ public class UserDAO extends BaseDAO {
                    " AB.BUSINESS_UNIT, "+
                    " AB.WORK_SHIFT, " +
                    " AB.PERSONNEL_TITLE, " +
-                   " DEPT.DEPT_NAME" +
+                   " DEPT.DEPT_NAME, " +
+                   " AC.RECEIVE_RI_EMAIL" +
                    " FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC ON (CC.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN G_DEPARTMENTS DEPT ON (AB.DEPT_NUM  = DEPT.DEPT_NUMBER)\n" +
@@ -584,6 +585,7 @@ public class UserDAO extends BaseDAO {
              temp.setWorkShift((String) element[11]);
              temp.setPersonnelTitle((String) element[12]);
              temp.setDepartmentName((String) element[13]);
+             temp.setReceiveRiEmail((String) element[14]);
              response.add(temp);
          }
         
