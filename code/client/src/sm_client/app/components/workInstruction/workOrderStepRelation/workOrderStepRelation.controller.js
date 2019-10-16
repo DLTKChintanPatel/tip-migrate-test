@@ -1,14 +1,14 @@
-// LINT_TAG 634F90CE5181A37489C23BEDD89410171C18594EFDBA3D83CCEE0300FEF9ABEE
+// LINT_TAG A3B5627B1AE37887595049930EA10C84E3D41AA2D2BC15A86845FCD60D48AB36
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
-import MasterDataController from '../../masterData/masterData.controller';
+import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
-class WOOpStepRelController extends MasterDataController {
-    constructor(workOrderStepRelationService, dataService, $state, workinstructiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('workOrderStepRelation', dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $location);
+class WOOpStepRelController extends WorkInstructionController {
+    constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $location, $timeout) {
+        super(  dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -385,6 +385,7 @@ class WOOpStepRelController extends MasterDataController {
                 e.component.selectRowsByIndexes(0);
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                this.getSpecificInstructionList(this.selectedStep);
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
@@ -401,6 +402,9 @@ class WOOpStepRelController extends MasterDataController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.getSpecificInstructionList(self.selectedStep, true);
+            }
         };
 
         gridConfig.onRowPrepared = (e) => {
