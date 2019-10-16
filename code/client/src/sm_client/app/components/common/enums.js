@@ -1,4 +1,4 @@
-// LINT_TAG C62C5698FF8654540716A8C1FE4D62DA0C49D3A3E18F4505AE9CBBE55D0A4203
+// LINT_TAG 12871B70B6B9CCA18464271EE458C017971903CDD34DDA5D552E3FD245017356
 'use strict';
 
 class Enums {
@@ -613,6 +613,9 @@ class Enums {
         this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
         this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
         this.TM_SCHEDULING_LIST_GENERIC_NAME = "tmSchedulingListGenericName";
+
+        this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
+        this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
