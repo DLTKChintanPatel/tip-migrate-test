@@ -80,11 +80,10 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
             return;
         }
         let params = {
-            "priority":         this.record.priority,
-            "prioritySequence": this.record.prioritySequence,
-            "businessUnit":     this.record.businessUnit,
-            "isNew":            this.domain.newRecord,
-            "RStatus":          this.domain.newRecord ? 'A' : this.record.RStatus
+            sfeWorkOrderPriority: {
+                ...this.record,
+                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+            }
         };
 
         this.sfeWorkOrderPriorityFormViewService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
@@ -95,17 +94,17 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeWorkOrderPriority) {
                 let sfeWorkOrderPriorityRecord = data.sfeWorkOrderPriority;
-                let index = self.domain.originalGridData.findIndex(item => item.priority == sfeWorkOrderPriorityRecord.priority);
 
-                if (index != -1) {
+                let index = this.domain.currentRecordIndex;
+
+                if (this.domain.newRecord == false) {
                     self.domain.originalGridData[index] = sfeWorkOrderPriorityRecord;
                 } else {
                     self.domain.originalGridData.push(sfeWorkOrderPriorityRecord);
+                    this.domain.currentRecordIndex++;
                 }
 
-                index = self.domain.currentSfeWorkOrderPriorityGridResults.findIndex(item => item.priority == sfeWorkOrderPriorityRecord.priority);
-
-                if (index != -1) {
+                if (this.domain.newRecord == false) {
                     self.domain.currentSfeWorkOrderPriorityGridResults[index] = sfeWorkOrderPriorityRecord;
                 } else {
                     self.domain.currentSfeWorkOrderPriorityGridResults.push(sfeWorkOrderPriorityRecord);
@@ -132,7 +131,7 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
+                $log.info("goingtostate=", super.getGoingToState());
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData()) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

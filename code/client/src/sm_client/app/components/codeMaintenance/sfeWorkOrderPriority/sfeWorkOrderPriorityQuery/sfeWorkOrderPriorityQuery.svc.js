@@ -7,7 +7,7 @@ class SfeWorkOrderPriorityQueryService {
     }
 
     getSfeWorkOrderPriorityList(params) {
-        return this.dataService.getSfeWorkOrderPriorityList(params).then(result => result.data);
+        return this.dataService.getSfeWorkOrderPriorityListResult(params).then(result => result.data);
     }
 
     static factory(dataService) {

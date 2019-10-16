@@ -14,10 +14,12 @@ class SfeWorkOrderPriorityDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
+        this.currentSfeWorkOrderPriorityGridResults = [];
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.saveDataDisable = true;
+        this.currentSelectedRecord = false;
         this.queryData = {
             "active": true
         };

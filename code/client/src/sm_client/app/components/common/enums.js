@@ -613,6 +613,9 @@ class Enums {
         this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
         this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
         this.TM_SCHEDULING_LIST_GENERIC_NAME = "tmSchedulingListGenericName";
+        
+        this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
+        this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";

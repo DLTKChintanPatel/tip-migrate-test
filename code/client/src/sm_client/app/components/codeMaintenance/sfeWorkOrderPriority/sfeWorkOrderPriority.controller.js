@@ -42,7 +42,6 @@ class SfeWorkOrderPriorityController extends ComponentController {
         }
 
         this.readOnly = this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828.accessType == 'E' ? false : true;
-        console.log("YOOOOO + "  + this.readOnly);
     }
 
     prevRecord() {
@@ -98,37 +97,27 @@ class SfeWorkOrderPriorityController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            "gCountryCode": {
+            sfeWorkOrderPriority: {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": 'A'
+                rstatus: 'A'
             }
         };
 
-        this.sfeWorkOrderPriorityService.deleteOrReactivateSfeWorkOrderPriorityRecord(params).then(data => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
+        this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
+            this.removeFromGrid();
         });
     }
 
     deleteSelectedRecord() {
         let params = {
-            "gCountryCode": {
+            sfeWorkOrderPriority: {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": 'I'
+                rstatus: 'I'
             }
         };
 
-        this.sfeWorkOrderPriorityService.deleteOrReactivateSfeWorkOrderPriorityRecord(params).then(data => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
+        this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
+            this.removeFromGrid();
         });
     }
 

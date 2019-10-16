@@ -5715,7 +5715,7 @@ class DataService {
         return this.doPut('cm/deleteOrReactivateClauseCode', params);
     }
 
-    getSfeWorkOrderPriorityList(params) {
+    getSfeWorkOrderPriorityListResult(params) {
         return this.doPut('cm/getSfeWorkOrderPriorityList', params);
     }
 
@@ -8282,9 +8282,9 @@ class DataService {
         return this.doPut("ri/saveRiSubtierSuppliers", params);
     }
 
-    //getSfeWorkOrderPriorityList(params) {
-    //   return this.doPut("getSfeWorkOrderPriorityList", params);
-    //}
+    getSfeWorkOrderPriorityList(params) {
+      return this.doPut("getSfeWorkOrderPriorityList", params);
+    }
 
     checkForPrintableWOTravelerReports(params) {
         return this.doPut("checkForPrintableWorkOrderTravelerReports", params);

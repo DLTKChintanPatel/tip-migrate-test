@@ -14,7 +14,7 @@ import sfeWorkOrderPriorityList from './sfeWorkOrderPriorityList/sfeWorkOrderPri
 import sfeWorkOrderPriorityFormView from './sfeWorkOrderPriorityFormView/sfeWorkOrderPriorityFormView';
 import sfeWorkOrderPriorityService from './sfeWorkOrderPriority.svc';
 import sfeWorkOrderPriorityDomain from './sfeWorkOrderPriority.domain';
-
+import messageDialogBox from '../../';
 import 'angular-ui-sortable';
 
 let sfeWorkOrderPriority = angular.module('sfeWorkOrderPriority', [
@@ -22,7 +22,8 @@ let sfeWorkOrderPriority = angular.module('sfeWorkOrderPriority', [
     'ui.bootstrap',
     sfeWorkOrderPriorityQuery.name,
     sfeWorkOrderPriorityList.name,
-    sfeWorkOrderPriorityFormView.name
+    sfeWorkOrderPriorityFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

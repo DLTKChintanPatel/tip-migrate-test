@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].PRIORITY}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.RStatus == 'I'" class="form-control" ng-model="vm.record.priority" ng-change="vm.valueChanged()" name="none" autocomplete="off"/>
+                <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control" ng-model="vm.record.priority" ng-change="vm.valueChanged()" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].PRIORITY_SEQ}}</label>
-                <input type="number" ng-disabled="vm.readOnly || vm.record.RStatus == 'I'" class="form-control" ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none" autocomplete="off"/>
+                <input type="number" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control" ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

@@ -31,7 +31,7 @@ class SfeWorkOrderPriorityQueryController extends SfeWorkOrderPriorityController
         let params = {
             "priority":     this.domain.queryData.priority,
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      this.domain.queryData.active == true ? "A" : "I"
+            "rstatus":      this.domain.queryData.active ? "A" : "I"
         };
         console.log(params);
         this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params)
