@@ -19,7 +19,7 @@
         <property name="partNumber" type="string">
             <column name="PART_NUMBER" length="50"/>
         </property>
-        <property name="orderQty" type="java.lang.Long">
+        <property name="orderQty" type="big_decimal">
             <column name="ORDER_QTY" precision="14" scale="4"/>
         </property>
         <property name="project" type="string">
