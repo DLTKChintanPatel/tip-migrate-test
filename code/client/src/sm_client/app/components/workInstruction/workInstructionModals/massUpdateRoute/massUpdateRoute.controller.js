@@ -1,4 +1,4 @@
-// LINT_TAG A6D97A32AE0DCCD239DCB405DA0438564F5232DB61C848745DF3C959E03FCF8B
+// LINT_TAG B0333FD5D01980711260A4E6F5C72E075ADBFD6110A1BAD1A1F9526C60CD8267
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -149,6 +149,8 @@ class MassUpdateRouteController {
                 "routeRev":          this.currentRouteCode.routeRev,
                 "routeNumber":       this.currentRouteCode.routeNumber,
                 "routingSequenceId": this.currentRouteCode.routingSequenceId,
+                "planNumber":        this.currentRouteCode.planNumber,
+                "planRevision":      this.currentRouteCode.planRevision,
                 "businessUnit":      this.userData.businessUnit
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)

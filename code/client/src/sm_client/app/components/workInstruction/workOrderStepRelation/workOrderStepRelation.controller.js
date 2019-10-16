@@ -1,4 +1,4 @@
-// LINT_TAG D7FABE56E6953F01ACD01F7C4EFC5AB5D0CDDDFE16F885B3B588DD473C4C5348
+// LINT_TAG 634F90CE5181A37489C23BEDD89410171C18594EFDBA3D83CCEE0300FEF9ABEE
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -334,9 +334,18 @@ class WOOpStepRelController extends MasterDataController {
                         this.newRec = this.selectedStepIndex;
                         this.updatedOpSteps = [];
 
-                        this.domain.workInstructions.header.approvalStatus = "NEW";
+                        if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
+                            this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
+                        }
                     }
                 });
+        }
+    }
+
+    setWorkOrderApprovalStatus(status) {
+        this.domain.workInstructions.header.approvalStatus = status;
+        if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus = status;
         }
     }
 
