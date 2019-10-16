@@ -103,10 +103,11 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
             angular.element( '#warningModal' ).modal( 'show' );
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
+                this.loadData();
                 if (this.isNew) {
                     this.isNew = false;
+                    this.$state.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
                 }
-                this.loadData();
                 this.setUserAccess();
             });
         }
