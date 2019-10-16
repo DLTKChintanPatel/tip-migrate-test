@@ -1,4 +1,4 @@
-// LINT_TAG 37D280DCED07BF083997CAE7C4EC591D819C60D16711058267B53EEB4F412034
+// LINT_TAG E6D04936A2D010E1C4F05422A121D9364B52C5EA17ADDD9C9247D21F3C2E8BB
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -431,7 +431,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
-        message = message.replace("%1%", this.selectedRowDataList.map(row => row.approvedBy).join(','));
+        let uniqueResult = [];
+        uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
+        message = message.replace("%1%", uniqueResult);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
