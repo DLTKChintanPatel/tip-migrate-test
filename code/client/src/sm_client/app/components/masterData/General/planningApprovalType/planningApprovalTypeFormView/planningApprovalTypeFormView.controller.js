@@ -1,4 +1,4 @@
-// LINT_TAG A1DC1FEA7DBC2707F30B481A316CD9ACC3CD34100E1F78D0128472807F382E0E
+// LINT_TAG B7B8D915000F1DDB6A088F732DD635B6AFA38CFBD99B958CC0289AAA11A8C0BB
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -538,7 +538,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
                     this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
-                    this.domain.currentSelectedRecord.dateModified = data2.approvalType.dateModified;
+                    this.domain.currentSelectedRecord.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data2.approvalType.dateModified);
                     this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
