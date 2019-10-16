@@ -67,7 +67,7 @@
         </div>
         <div class="col-md-6" style="padding-top: 20px">
             <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlanCheckbox()'}}"
-                ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
+                ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue" ng-change="vm.recordChanged()"></div>
             <label> Place prior released plan on hold pending approval of new revision </label>
         </div>
     </div>
