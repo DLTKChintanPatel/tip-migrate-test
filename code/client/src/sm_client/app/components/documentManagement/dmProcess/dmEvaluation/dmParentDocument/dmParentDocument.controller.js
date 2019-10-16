@@ -1,4 +1,4 @@
-// LINT_TAG 65A8E01255E6EFDE2CE2AEA96D1BD5385E7158E910745F727A0DD573DEDEA02A
+// LINT_TAG 2BD8E18E342B8BD2024796F321E8351044B38AFFE7C7A64670121FF393D76489
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -108,7 +108,7 @@ class DmParentDocumentController extends dmEvaluationController {
         });
 
         $scope.$on('DM_SAVE_CHANGES', () => {
-            this.saveData();
+            self.saveData();
         });
 
         $scope.$on('SAVE_CONFIGURATION', () => {
@@ -117,7 +117,7 @@ class DmParentDocumentController extends dmEvaluationController {
         });
 
         $scope.$on('DM_CANCEL_CHANGES', () => {
-            this.cancelChanges();
+            self.cancelChanges();
         });
 
         if (self.vari) {
