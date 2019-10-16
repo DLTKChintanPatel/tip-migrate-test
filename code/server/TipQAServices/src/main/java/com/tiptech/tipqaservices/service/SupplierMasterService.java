@@ -1,4 +1,4 @@
-// LINT_TAG 9DEDCB115C4747E990F9958B3AE793B3226BAF076A566E708384A3475D733413
+// LINT_TAG 9CB8A9DA008EC3B2F1DF04EAB3FB5FB9344C93D45F420001F7341A270828784F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -563,8 +563,18 @@ public class SupplierMasterService {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            //get all vendor sites
-            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(smRecord.getBusinessUnit(), smRecord.getVNumber(), "A");
+            GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
+            List<GVendorSites> siteList;
+            if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
+                GVendorSites site = new GVendorSites();
+                site.setSiteCode("N/A");
+                siteList = new ArrayList();
+                siteList.add(site);
+            } else {
+                //get all vendor sites
+                siteList = supplierMasterDAO.getSiteDetailsList(smRecord.getBusinessUnit(), smRecord.getVNumber(), "A");
+            }
+            
             for(GVendorSites site : siteList){
                 //get current list
                 List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList( originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), site.getSiteCode(), smRecord.getVNumber() );
@@ -587,7 +597,7 @@ public class SupplierMasterService {
                         tmpRank = new SrQicRanks(smRecord.getVNumber(), weights.getQicCode(), weights.getQicWeight(), 100L, weights.getBusinessUnit(), weights.getSrCategory(), site.getSiteCode(), BigDecimal.valueOf(weights.getQicWeight()));
                     }
                     //save rank
-                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank());
+                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp());
                 }
             }
             //delete old ranks
