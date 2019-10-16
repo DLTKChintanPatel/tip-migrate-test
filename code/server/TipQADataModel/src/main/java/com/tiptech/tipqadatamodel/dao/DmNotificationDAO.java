@@ -1,3 +1,4 @@
+// LINT_TAG 9C8AD67EEC1AB0A1339C33C2A3F2C638E55ECCFA9929299CA6BCBFBD9C90EEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,14 +10,13 @@ import static com.tiptech.tipqadatamodel.dao.DMDocumentDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import static org.springframework.beans.BeanUtils.copyProperties;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +43,18 @@ public class DmNotificationDAO extends BaseDAO{
        List<DmNotifications> list = cr.list();
         return list;
    }
+   
+   public List<DmNotificationsHist> getDmNotificationHistList(List<String> businessUnits, String approvalGroup, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmNotificationsHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        cr.addOrder(Order.desc("revision"));
+        List<DmNotificationsHist> list = cr.list();
+        return list;
+   }
+   
    
    public boolean saveOrUpdateDmNotifications(DmNotifications dmNotifications) throws Throwable {
         Transaction  tx = null;
@@ -72,13 +84,24 @@ public class DmNotificationDAO extends BaseDAO{
         return true;
     }
 
-    public DmNotifications getDmNotifications(long dmsn,String approvalGroup) {
+    public DmNotifications getDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmNotifications.class);
         ca.add(Restrictions.eq("dmsn", dmsn));
         if (!StringHelper.isNullorEmpty(approvalGroup)) {
             ca.add(Restrictions.eq("approvalGroup", approvalGroup));
         }
+        ca.add(Restrictions.in("businessUnit", businessUnits));
+        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
+        return dmNotifications;
+    }
+    
+    public DmNotifications getDmNotifications(String businessUnit,long dmNotificationsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmNotifications.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("dmNotificationsPk", dmNotificationsPk));
+        
         DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
         return dmNotifications;
     }

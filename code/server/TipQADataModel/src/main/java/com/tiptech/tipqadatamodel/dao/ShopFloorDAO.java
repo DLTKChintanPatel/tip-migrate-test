@@ -1,4 +1,4 @@
-// LINT_TAG 8D283F71E25A4C4F54B6C4DD4276ABE896927DC8DC807F53469F862449E8D0D2
+// LINT_TAG DEE08BB4361CDE399F884D0C34CCB4F82242F98D10BCE7F2A8A8A2098EBA9937
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1284,7 +1284,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             temp.setProject( (String) item[80] );
             temp.setTemplateRouteCodeUsed( (String) item[81] );
-            if ( item[79] != null ) {
+            if ( item[82] != null ) {
                 temp.setTemplateRouteRevUsed( ( (Number) item[82] ).longValue() );
             }
             temp.setPlanner( (String) item[83] );

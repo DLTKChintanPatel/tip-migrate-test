@@ -1,4 +1,4 @@
-// LINT_TAG 122BE8ABFEF51734EB3D76D79791F9122516E3B254840FD43154DD8011CC3A80
+// LINT_TAG 558AD8DDBFBC42943E6D0175BC0ABC432EEDEA809A595135C1996977BACCDD19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -916,7 +916,7 @@ public class ShopFloorService {
                 }
             }
         }
-        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanNumber())) {
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
             instructions = instructions.stream()                
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
@@ -2482,6 +2482,14 @@ public class ShopFloorService {
         if(instructions.isEmpty()){
             instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
         }
+        
+        
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(request.getPlanNumber()) && !Long.valueOf(0L).equals(request.getPlanRevision())) {
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(request.getPlanNumber(), request.getPlanRevision(), buList);
+            instructions = instructions.stream()                
+                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
+                .collect(Collectors.toList());
+        }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
             for(int j =0; j<transHist.size(); j++){
@@ -3528,14 +3536,18 @@ public class ShopFloorService {
         if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
                     businessUnit);
-            if(partDetails != null && partDetails.getPartBuyer() != null) {
-                AcIds buyer = accessControlDAO.getLoginId(partDetails.getPartBuyer());
-                if(buyer != null){
+            if(partDetails != null && partDetails.getPartPlanner() != null) {
+                List<AcIds> plannerList = accessControlDAO.getAcIdsByPartPlanner(partDetails.getPartPlanner());
+                AcIds planner = null;
+                if(plannerList != null && plannerList.size() > 0){
+                    planner = plannerList.get(0);
+                }
+                if(planner != null){
                     List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);
                     if(imSetup != null && imSetup.size() > 0) {
                         String notificationTemplate = imSetup.get(0).getMatlOverConsNotifTemplate();
                         notificationTemplateService.sendEmailNotificationForTransactedComponent(partDetails, notificationTemplate,
-                                buyer, lotTransactionDetails , snTransactionDetails);
+                                planner, lotTransactionDetails , snTransactionDetails);
                     }
                 } else {
                     throw new Exception("NO_SUCH_LOGINID");

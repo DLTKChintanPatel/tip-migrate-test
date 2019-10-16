@@ -1,3 +1,4 @@
+// LINT_TAG 825E817038C4989864CAD2263E947BB67E3123571EC725F07085E93885EC2D6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,8 +59,6 @@ public class SnTransactionsDTO {
      private String ncLetter;
      private Long lineQty;
      private String workCenter;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
      private String dateCode;
      private String accepted;
      private Long dateCodeQuantity;

@@ -9304,4 +9304,17 @@ UNABLE_TO_SAVE_PRIOR_TO_INITIATION = Unable to save prior to Initiation
 FIND_CONTRACT_CODE = Find Contract Code
 FIND_FRACAS_IDENTIFIER = Find Fracas Identifier 
 NEXT_RUN_TIME_CALCULATION_FAILED = Next run time calculation failed
+ALLOCATION_QUANTITY = Allocation Quantity
+TRANSACTION_QUANTITY = Transaction Quantity
+ISSUED_QUANTITY = Issued Quantity
+PLEASE_ENTER_A_TRANSACTION_QUANTITY = Please enter a Transaction Quantity
+OVER_CONSUMPTION_AUTHORIZATION_REQUIRED = Over Consumption Authorization Required
+PART_NUMBER_NOT_FOUND_IN_WO_BOM = This Part Number is not on the Work Order Bill of Materials. Unable to perform allocation.
+NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER = No Traceable Configuration found for this Work Order. Unable to continue.
+MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT = This Material is not allocated to Project. Unable to continue.
+TRANSACTION_QUANTITY_CONFIRMATION_MESSAGE = The Required Quantity for this item is <RQ>, and you are transacting <TQ>. Do you wish to continue?
+PLACE_PRIOR_RELEASE_ON_HOLD = Place prior released plan on hold pending approval of new revision
+RECORD_REVISION = Record Revision
 USE_PROJECT_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROJECT = Use Project to NCR (or) Plan Relation for Approving this project
+
+

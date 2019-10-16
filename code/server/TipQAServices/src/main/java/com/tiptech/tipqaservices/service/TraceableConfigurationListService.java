@@ -1,4 +1,4 @@
-// LINT_TAG 1BD05683461F6FEC1AD114D7CE665A29D23F9AB3DBDBB0C9F57CA63C69806228
+// LINT_TAG 597B75F248BC189CB3F192220AF4A16D75F41D745E1934B527AA25214397ECDB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3310,7 +3310,7 @@ public class TraceableConfigurationListService {
     public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
-            zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath, "")+"/"));
+            zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
             return;
         }
         byte[] fileBuff = new byte[1024]; //Need to be dynamic
@@ -3320,7 +3320,7 @@ public class TraceableConfigurationListService {
                 continue;
             }
             FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
-            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath().replace(topLevelTempFolderPath, "")));
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath().replace(topLevelTempFolderPath + File.separator, "")));
             int currentFileLen = fileInputStream.read(fileBuff);
             while(currentFileLen > 0) {
                 zipOut.write(fileBuff, 0, currentFileLen);

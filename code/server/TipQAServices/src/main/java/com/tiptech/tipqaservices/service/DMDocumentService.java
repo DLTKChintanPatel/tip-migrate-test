@@ -1,5 +1,5 @@
-// LINT_TAG 4B9F98D045FCEDF12F8ECE6332B6BD119398A48D99D87D9FE7A760E582DAFE4A
-// LINT_TAG F597F15D2B72CDEE6133B5EDBD023ACBE7CAC34D37987080D9813B880EEB9A0E
+// LINT_TAG 987EA188971AC8877EF39F611529C91124C859BB0D31BD064BFB5D39F938B696
+// LINT_TAG 69C85F02AAB7A87BE20ECD53BEC5892FD7470975580FE97E873FEAA000C101E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
@@ -38,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
@@ -48,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
@@ -268,6 +272,9 @@ public class DMDocumentService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+    
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -1149,22 +1156,67 @@ public class DMDocumentService {
 	
     public DmNotificationsResponseDTO saveOrUpdateDmNotifications(DmNotificationsRequestDTO req) throws Exception, Throwable {
         DmNotificationsResponseDTO response = new DmNotificationsResponseDTO();
-        String success = "";
+//        String success = "";
         DmNotifications dmNotifications =null;
        
         for(DmNotifications dmNotification:req.getDmNotificationsList()){
-            dmNotifications = dmNotificationsDAO.getDmNotifications(req.getDmsn(),dmNotification.getApprovalGroup());
+            dmNotifications = dmNotificationsDAO.getDmNotifications(req.getDmsn(),dmNotification.getApprovalGroup(),businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()));
             if (dmNotifications != null && dmNotification.getDmNotificationsPk() == 0) {
                 response.setMessage("DUPLICATE_APPROVAL_GROUP");
                 return response;
             } else {
-                dmNotification.setDmsn(req.getDmsn());
-                dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
-                response.setDmNotifications(dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup()));
-                response.setMessage(success);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                if(req.isIsDelete() && dmNotifications != null){
+                    dmNotificationsDAO.deleteDmNotifications(dmNotifications.getDmsn(), dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit());
+                } else 
+                    //validate approval group
+                    if(!isNull(dmNotification.getApprovalGroup())){
+                        String bu = userInfo.getBusinessUnit();
+                        if((dmNotification.getApprovalGroup().equals(dmNotification.getApprovalGroup().toLowerCase()))){
+                            AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(dmNotification.getApprovalGroup(), bu);
+                            AcIds acIds = businessUnitDAO.getAcIds(dmNotification.getApprovalGroup());
+                            if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
+                                response.setMessage("INVALID_LOGINID");
+                                return response;
+                            }
+                        } else if((dmNotification.getApprovalGroup().equals(dmNotification.getApprovalGroup().toUpperCase()))) {
+                            List<String> buList = businessUnitService.getBusinessUnitList(bu);
+                            GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, dmNotification.getApprovalGroup());
+                            if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){
+                                response.setMessage("INVALID_APPR_GROUP");
+                                return response;
+                            }
+                        } else {
+                            response.setMessage("INVALID_MIXED");
+                            return response;
+                        }
+                    }
+                
+                    // check matching pk to element 
+                    if(dmNotification.getDmNotificationsPk() != 0) {
+                        DmNotifications dmNotificationVal = dmNotificationsDAO.getDmNotifications(dmNotification.getBusinessUnit(), dmNotification.getDmNotificationsPk());
+                        if(!dmNotificationVal.getApprovalGroup().equals(dmNotification.getApprovalGroup()) && dmNotifications == null){
+                            // remove old approval from hist and set pk back to 0
+                            dmNotificationsDAO.deleteDmNotifications(req.getDmsn(), dmNotificationVal.getApprovalGroup(), dmNotificationVal.getApprovalGroup());
+                            dmNotification.setDmNotificationsPk(0L);
+                        } else {
+                            response.setMessage("DUPLICATE_APPROVAL_GROUP");
+                            return response;
+                        }
+                    } 
+                
+                    //check if history 
+                    List<DmNotificationsHist> histList = dmNotificationsDAO.getDmNotificationHistList(businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getApprovalGroup(), req.getDmsn());             
+                    if(histList.size() > 0){
+                        dmNotification.setRevision(histList.get(0).getRevision() + 1);
+                    }
+                    
+                    dmNotification.setDmsn(req.getDmsn());
+                    dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
+                    response.setDmNotifications(dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(), businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
             }
-        }
+        
         return response;
     }
          
