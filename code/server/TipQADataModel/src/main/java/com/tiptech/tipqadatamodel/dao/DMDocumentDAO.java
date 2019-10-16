@@ -1,4 +1,4 @@
-// LINT_TAG 415F3330BC0BEB4640F6E25E5A3F7169A74FB2192687E2D0F2219B18C6850241
+// LINT_TAG 6DDC216FC808BB3711D3D339C981362F75DD1D9C966B82A77F485016CEC8EC80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -2012,6 +2013,19 @@ public class DMDocumentDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
         return dmDocument;
+    }
+    
+    public List<DmDocumentHist> getDmDocumentHistList ( String businessUnit, long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria( DmDocumentHist.class );
+        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        ca.add( Restrictions.eq( "dmsn", dmsn ) );
+        ca.addOrder(Order.asc("revision"));
+        List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
+        if ( resList == null ) {
+            resList = new ArrayList<>();
+        }
+        return resList;
     }
     
     public List<DmDocumentToKeyword> getDmDocumentToKeywordList ( String businessUnit, long dmsn) {
