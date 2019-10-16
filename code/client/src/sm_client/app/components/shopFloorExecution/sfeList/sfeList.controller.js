@@ -1,4 +1,4 @@
-// LINT_TAG C113834EB298C674ACAA03EF6741C4B4D89C818DB277B8A5D67BC776243A6B1F
+// LINT_TAG BD15EB1E8DB4770E95E0AA34C9432F8E41F646DFE68B0E0F35C0BBE4DBCD82E4
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -383,7 +383,7 @@ class SfeListController extends ShopFloorExecutionController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 console.log('double');
-                if (e.key && e.rowType != 'group') {
+                if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                     let rowData = e.key;
                     let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
                     promise1.then(result => {
@@ -396,7 +396,7 @@ class SfeListController extends ShopFloorExecutionController {
             } else {
                 this.clickTimer = setTimeout(function () {
                     console.log('single');
-                    if (e.key && e.rowType != 'group') {
+                    if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         let rowData = e.key;
                         // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
                         self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
