@@ -1,4 +1,4 @@
-// LINT_TAG 8CB3D17977A96A258F7B2333A59CF2647581490A2CA771428C2FB3DEBBFCE404
+// LINT_TAG DB6FA0F4CA5255E1CBD8A05C3797F51698D1FF52ACAAEB3159190B55A97A2A77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal caLatePoints;
     private BigDecimal caLateFlwPnts;   //late action point
     private String includeLateTasks;
+     private String caStatusRate;
 
     //Receiving
     private String winOrScaleDel;
@@ -339,6 +340,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setIncludeLateTasks(String includeLateTasks) {
         this.includeLateTasks = includeLateTasks;
+    }
+
+    public String getCaStatusRate() {
+        return caStatusRate;
+    }
+
+    public void setCaStatusRate(String caStatusRate) {
+        this.caStatusRate = caStatusRate;
     }
 
     public String getWinOrScaleDel() {
