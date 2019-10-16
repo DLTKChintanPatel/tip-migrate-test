@@ -184,6 +184,8 @@ class CaLoginIdRelationController extends ApprovalGroupController {
                 for (let i = 0; i < data.length; i++) {
                     let params = this.initDefaultRow();
                     params.loginid = data[i].loginId;
+                    params.firstName = data[i].firstName;
+                    params.lastName = data[i].lastName;
                     newRows.push(params);
                 }
                 this.relationNewRecord = true;
@@ -193,6 +195,8 @@ class CaLoginIdRelationController extends ApprovalGroupController {
             //For Single
             if ( data && data[0] ) {
                 this.gridKey.loginid = data[0].loginId;
+                this.gridKey.firstName = data[0].firstName;
+                this.gridKey.lastName = data[0].lastName;
                 this.gridKey.businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;

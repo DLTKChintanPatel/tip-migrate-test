@@ -1,4 +1,4 @@
-// LINT_TAG CEA1043F9CDA149D482C6F856615BF5930D36956F3422E2C3F57408961EEC389
+// LINT_TAG 119D1365320F178E6969286B9762D1E9F6BC584D35271F5198347AC742683A57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -264,6 +264,14 @@ class SupplierCategoryController extends ComponentController {
             "D03": this.vari[0].DELIVERY_3_MONTH,
             "D06": this.vari[0].DELIVERY_6_MONTH,
             "D12": this.vari[0].DELIVERY_12_MONTH
+        };
+
+        this.caStatusRates = {
+            "WCA": this.vari[0].WCA,
+            "WA":  this.vari[0].WA,
+            "WFL": this.vari[0].WFL,
+            "WCL": this.vari[0].WCL,
+            "CLS": this.vari[0].CLS
         };
     }
 
@@ -824,10 +832,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
             this.isQicWeightsUpdating = true;
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -836,10 +844,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -863,10 +871,10 @@ class SupplierCategoryController extends ComponentController {
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -1175,7 +1183,7 @@ class SupplierCategoryController extends ComponentController {
         $('#generalSrCategory').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
+                //e.preventDefault();
                 let params = {
                     "loginId":          this.userData.loginId,
                     "businessUnit":     this.userData.businessUnit,
@@ -1187,9 +1195,11 @@ class SupplierCategoryController extends ComponentController {
                     this.dupplicateCategoryResponse = data;
                     if (this.dupplicateCategoryResponse.isActiveCategoryExist) {
                         this.warningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#warningMess').modal('show');
                     } else if (this.dupplicateCategoryResponse.isInActiveCategoryExist) {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#dupplicateCategotyModal').modal('show');
                     }
                     // else{
@@ -1250,6 +1260,7 @@ class SupplierCategoryController extends ComponentController {
         this.poLateShipDays = 3;
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
+        this.caStatusRate = "CLS";
         //this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
@@ -1270,6 +1281,20 @@ class SupplierCategoryController extends ComponentController {
 
     onDefaultContact2Blur() {
         this.validateInternalContact("defaultInternalContact2");
+    }
+
+    onCarryOverPrevMonthNoActivity() {
+        if ((this.carryoverForNoActiv == "T") && (this.valueForNoActiv != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoActiv = "";
+            this.isSrCategroyUpdated = true;
+        }
+    }
+
+    onCarryOverPrevMonthNoReceipt() {
+        if ((this.carryoverForNoRecpt == "T") && (this.valueForNoRecpt != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoRecpt = "";
+            this.isSrCategroyUpdated = true;
+        }
     }
 
     isSingleCase(value) {
