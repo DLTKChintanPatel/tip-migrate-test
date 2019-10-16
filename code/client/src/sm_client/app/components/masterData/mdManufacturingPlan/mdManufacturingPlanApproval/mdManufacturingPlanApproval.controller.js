@@ -1,4 +1,4 @@
-// LINT_TAG E6D04936A2D010E1C4F05422A121D9364B52C5EA17ADDD9C9247D21F3C2E8BB
+// LINT_TAG EF39021D0EF9FD77B370C5A3608FE97127099C137023B6A50A21F727F38C00D4
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -157,6 +157,17 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         } else {
                             this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         }
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
+                            if (a.planRevision == b.planRevision) {
+                                if (a.planItem == b.planItem) {
+                                    return a.asmntOrder < b.asmntOrder;
+                                } else {
+                                    return a.planItem < b.planItem;
+                                }
+                            } else {
+                                return a.planRevision > b.planRevision;
+                            }
+                        });
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
                         let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
                         if (dataGrid.getCombinedFilter()) {
@@ -265,7 +276,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.message === "OP_CODE_NOT_ADDED_TO_ROUTING") {
                                 this.generateOpCodeNotInRoutingMessage(data.message, data.opCodesNotInRouting);
                             } else {
-                            this.showWarningMessage(data.message);
+                                this.showWarningMessage(data.message);
                             }
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
