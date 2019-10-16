@@ -211,6 +211,8 @@ class AuditListController extends AuditProcessController {
 
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+            self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+            this.setHeaderInfo(e.data, this.parentScope);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
             }
@@ -264,7 +266,7 @@ class AuditListController extends AuditProcessController {
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
                         self_.domain.setCurrentGridResults(items);
-                        if (!self_.firstLoad) {
+                        if (!self_.firstLoad && self_.domain.currentAuditRecordIndex > -1) {
                             self_.domain.currentAuditRecordIndex = 0;
                             self_.setRecord((self_.domain.getCurrentGridResults()[self_.domain.currentAuditRecordIndex]), self_.parentScope);
                             self.changeSelectedRow();
