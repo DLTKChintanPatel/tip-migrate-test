@@ -1,4 +1,4 @@
-// LINT_TAG DD16DFDE7A1307EA42A04BAE2235D4F357428A69FC9EF45045AE8414F89684B5
+// LINT_TAG 9B41CA2C2B0EE360FA2CFFE80BC1AD0EE36BFEF0C0D5EB740AA4F7251DE2E734
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -9,6 +9,25 @@ public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDT
     private Long routeRev;
     private Long routeNumber;
     private Long routingSequenceId;
+    private long planNumber;
+    private long planRevision;
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
+    
 
     public GetRouteOperationStepsForMassUpdateRequestDTO() {
     }

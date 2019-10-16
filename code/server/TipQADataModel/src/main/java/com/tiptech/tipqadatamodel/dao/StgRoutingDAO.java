@@ -1,4 +1,4 @@
-// LINT_TAG DB723EB1355BD1E7A9DED3A0F77627CED65F7CEEA46C85AB53AEE917C58059B0
+// LINT_TAG 577C893713252E0D105ED88A3DCE5AD246906524B915E087B4D2CAC9ACF490B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,8 @@ public class StgRoutingDAO {
 //        cr.add(Property.forName("routeRev").eq(maxRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.addOrder(Order.desc("routeRev"));
         cr.setMaxResults(1);
         GRouteCode routing = (GRouteCode) cr.uniqueResult();
@@ -80,6 +82,8 @@ public class StgRoutingDAO {
             routing.setRouteRev(1);  // new route
             routing.setBusinessUnit(businessUnit);
             routing.setRStatus("A");
+            routing.setPlanNumber(0L);
+            routing.setPlanRevision(0L);
         }
         return routing;
     }
@@ -133,6 +137,8 @@ public class StgRoutingDAO {
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("hostItemid", hostItemId));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Restrictions.eq("routeRev", routeRev));
         List<GRouteOperationSteps> RouteStepList = cr.list();
 
@@ -145,6 +151,8 @@ public class StgRoutingDAO {
             routeOperationSteps.setStepOrderSub(stepOrderSub);
             routeOperationSteps.setHostItemid(hostItemId);
             routeOperationSteps.setRoutingSequenceId(routingSequenceId);
+            routeOperationSteps.setPlanNumber(0L);
+            routeOperationSteps.setPlanRevision(0L);
             RouteStepList.add(routeOperationSteps);
 
         }

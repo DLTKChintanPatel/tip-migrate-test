@@ -1,4 +1,4 @@
-// LINT_TAG 844E3623DDD2E87E8BAE55CB9A7CE45098A17A3EC4C7CF8A2D96100B6B823E35
+// LINT_TAG 3B28967C0696C351C4B0CC5DB89C765B615F16278978CC02B99DD6533FE177BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ public class FindFormLoginIdDTO {
     private String workShift;
     private String personnelTitle;
     private String departmentName;
+    private String receiveRiEmail;
 
     public String getLoginId() {
         return loginId;
@@ -136,6 +137,14 @@ public class FindFormLoginIdDTO {
 
     public void setDepartmentName(String departmentName) {
         this.departmentName = departmentName;
+    }
+
+    public String getReceiveRiEmail() {
+        return receiveRiEmail;
+    }
+
+    public void setReceiveRiEmail(String receiveRiEmail) {
+        this.receiveRiEmail = receiveRiEmail;
     }
 
     @Override

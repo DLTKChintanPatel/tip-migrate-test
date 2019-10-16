@@ -1,3 +1,4 @@
+// LINT_TAG 3D98BF12B4A207AF0337DA7067B44B6E2A507C2B371FE6EE31F6D13D96D3D402
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +31,8 @@ public class RouteCodeTemplateResponseDTO {
     private String businessUnit;
     private long opcodeRevision;
     private String hostOrganization;
+    private long planNumber;
+    private long planRevision;
 
     public RouteCodeTemplateResponseDTO() {
     }
@@ -53,6 +56,8 @@ public class RouteCodeTemplateResponseDTO {
         this.businessUnit = (String)element[15];
         this.opcodeRevision = (element[16] != null)?((BigDecimal)element[16]).longValueExact() : 0;
         this.hostOrganization = (String)element[17];
+        this.planNumber = (element[17] != null)?((BigDecimal)element[17]).longValueExact() : 0;
+        this.planRevision = (element[18] != null)?((BigDecimal)element[18]).longValueExact() : 0;
     }
     
     
@@ -201,5 +206,20 @@ public class RouteCodeTemplateResponseDTO {
         this.hostOrganization = hostOrganization;
     }
     
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
     
 }

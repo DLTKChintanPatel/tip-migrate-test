@@ -1,0 +1,14 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('G_CLASS_CODE');
+end;
+/
+ALTER TABLE G_CLASS_CODE DISABLE ALL TRIGGERS;
+
+Insert into G_CLASS_CODE (CLASSIFICATION,DESCRIPTION,BUSINESS_UNIT,R_STATUS,G_CLASS_CODE_PK,CLASS_CRITICALITY_CODE) values ('MAJOR','Major Characteristic','PRD','A',1,null);
+Insert into G_CLASS_CODE (CLASSIFICATION,DESCRIPTION,BUSINESS_UNIT,R_STATUS,G_CLASS_CODE_PK,CLASS_CRITICALITY_CODE) values ('MINOR','Minor Characteristic','PRD','A',2,null);
+ALTER TABLE G_CLASS_CODE ENABLE ALL TRIGGERS;
+Commit;
+Exit;

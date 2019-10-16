@@ -1,0 +1,13 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('GT_COMM_CODE');
+end;
+/
+ALTER TABLE GT_COMM_CODE DISABLE ALL TRIGGERS;
+Insert into GT_COMM_CODE (COMM_REF_NUM,COMM_DESC,BUSINESS_UNIT,APPLIES_TO_CALIBRATION,APPLIES_TO_PM,R_STATUS,GT_COMM_CODE_PK) values ('DEMO-PROCEDURE1','Demonstration Procedure - PM','PRD','F','T','A',1);
+Insert into GT_COMM_CODE (COMM_REF_NUM,COMM_DESC,BUSINESS_UNIT,APPLIES_TO_CALIBRATION,APPLIES_TO_PM,R_STATUS,GT_COMM_CODE_PK) values ('DEMO-PROCEDURE2','Demonstration Procedure- Calibration','PRD','T','F','A',2);
+ALTER TABLE GT_COMM_CODE ENABLE ALL TRIGGERS;
+Commit;
+Exit;

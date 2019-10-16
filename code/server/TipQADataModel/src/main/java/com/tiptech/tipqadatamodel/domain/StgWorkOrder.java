@@ -1,6 +1,7 @@
-// LINT_TAG 9FC94594A9755CF935D5F587F42E34766B4E90A91CCEFE1E33EDD0897DA6856D
+// LINT_TAG CC047377AC915B11D1693E735F45E8D046EAECA1EFC44B24C1EC3A15FFF6EFB2
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +17,7 @@ public class StgWorkOrder extends StgMasterBase {
     private long workOrderId;
     private String workOrder;
     private String partNumber;
-    private Long orderQty;
+    private BigDecimal orderQty;
     private String project;
     private String planner;
     private String partRevision;

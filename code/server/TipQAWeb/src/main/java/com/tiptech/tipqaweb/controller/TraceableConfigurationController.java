@@ -1,4 +1,4 @@
-// LINT_TAG EBBE306965C2F3B3B0ED25B17C8E832E3C7CB0E7389C1BF2742A15F740C07E9D
+// LINT_TAG 8B0F28AC5A3526222BFFBDD5C567E9C490ECCBEF22FB4A33CFBA2D59123564DA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -884,7 +884,7 @@ public class TraceableConfigurationController {
         return response;
     }
     
-    @RequestMapping(value = "tc/traceableConfigurationPrintFunction", method = RequestMethod.PUT)
+    @RequestMapping(value = "tc/traceableConfigurationPrintFunction", method = RequestMethod.PUT, produces="application/zip")
     public ResponseEntity<byte[]> traceableCofigurationPrintFunction (@RequestBody TraceableConfigurationReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {
@@ -893,7 +893,7 @@ public class TraceableConfigurationController {
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 ContentDisposition contentDisposition = ContentDisposition.builder("inline")
                 .filename(filename)

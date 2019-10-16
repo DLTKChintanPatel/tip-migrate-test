@@ -1,0 +1,13 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('NC_TYPE_RPT_TYPE_REL');
+end;
+/
+ALTER TABLE NC_TYPE_RPT_TYPE_REL DISABLE ALL TRIGGERS;
+
+Insert into NC_TYPE_RPT_TYPE_REL (NC_TYPE,NC_RPT_TYPE,BUSINESS_UNIT,NC_TYPE_RPT_TYPE_REL_PK,WHO_MODIFIED,DATE_MODIFIED) values ('RI','SUPPLIER','PRD',1,null,null);
+ALTER TABLE NC_TYPE_RPT_TYPE_REL ENABLE ALL TRIGGERS;
+Commit;
+Exit;

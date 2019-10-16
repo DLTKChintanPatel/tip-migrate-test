@@ -1,0 +1,13 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('CH_TYPE_RPT_TYPE_REL');
+end;
+/
+ALTER TABLE CH_TYPE_RPT_TYPE_REL DISABLE ALL TRIGGERS;
+
+Insert into CH_TYPE_RPT_TYPE_REL (CH_TYPE,CH_RPT_TYPE,BUSINESS_UNIT,CH_TYPE_RPT_TYPE_REL_PK) values ('CC','DEFAULT','PRD',1);
+ALTER TABLE CH_TYPE_RPT_TYPE_REL ENABLE ALL TRIGGERS;
+Commit;
+Exit;

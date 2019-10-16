@@ -1,4 +1,4 @@
-// LINT_TAG 44A6C88FFD9560B278FD03411AA34A6BE4CAD7F1D0E837BD20749166169D8E7E
+// LINT_TAG 71F1EAA27595C2C9A145BF85EAE696A274C15AF8DD146C8AA995EB71B8585B24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -848,7 +848,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setTransType("A");
                         
                         stgWorkOrder.setWorkOrder((String) queryResult[3]);
-                        stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
+                        stgWorkOrder.setOrderQty((BigDecimal)queryResult[5]);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
                         stgWorkOrder.setProjectId((queryResult[9] != null)? ((BigDecimal)queryResult[9]).longValue(): null);
@@ -1213,7 +1213,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             workOrderType = typeList.get(0);
             if ("T".equals(workOrderType.getAutoAssignSerialNumbers())
                     && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty() > 0
+                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                     && !StringHelper.isNullorEmpty(workOrder.getPartNumber())) {
                 autoAssignActivate = true;
             }
@@ -1376,12 +1376,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     workOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
                 } else {
                     workOrder.setWorkOrder(gWorkOrder.getWorkOrder());
-                    workOrder.setOrderQty(gWorkOrder.getOrderQty() == null ? 0L : gWorkOrder.getOrderQty().longValue());
+                    workOrder.setOrderQty(gWorkOrder.getOrderQty());
                 }
                 if (workOrder == null) {
                     workOrder = new StgWorkOrder();
                     workOrder.setWorkOrder(gWorkOrder.getWorkOrder());
-                    workOrder.setOrderQty(0L);
+                    workOrder.setOrderQty(BigDecimal.ZERO);
                 }
 
                 List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(workOrder.getWorkOrderType(), buList);
@@ -1406,7 +1406,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if ("T".equals(buObject.getAutoCreateConfiguration())
                         && "T".equals(itemMaster.getConfigurationRequired())
                         && workOrder.getOrderQty() != null
-                        && workOrder.getOrderQty() > 0
+                        && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                         && workOrderType != null
                         && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
                     autoCreateConfig = "T";
@@ -1473,7 +1473,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
                     && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty() > 0
+                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                     && workOrderType != null
                     && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
                 autoCreateConfig = "T";
@@ -1585,7 +1585,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
                     && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty() > 0
+                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                     && workOrderType != null
                     && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
                 autoCreateConfig = "T";
@@ -1659,7 +1659,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
                     && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty() > 0
+                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                     && workOrderType != null
                     && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
                 autoCreateConfig = "T";
