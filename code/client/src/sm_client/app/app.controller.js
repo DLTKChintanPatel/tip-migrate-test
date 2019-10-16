@@ -1,4 +1,4 @@
-// LINT_TAG AF3F4FFE372EBBE4DCF007263B7B391F4A695C9F608DC585119063270CDE365E
+// LINT_TAG 27FE0CA4246FB1DCB0B119BEC428776A2F53953CFACD08383FD8499193FE7715
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1718,6 +1718,13 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.specificinstruction.specificinstructionquery",
                                         "parentName": "app.codemaintenance.specificinstruction",
                                         "accessType": this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmSfeWorkOrderPriority828'),
+                                        "name":       lang.SFE_WORK_ORDER_PRIORITY,
+                                        "url":        "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery",
+                                        "parentName": "app.codemaintenance.sfeworkorderpriority",
+                                        "accessType": this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828 ? this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828.accessType : "N"
                                     },
                                 ]
                             },
@@ -4433,6 +4440,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
+                                        "name":       lang.MANUFACTURING_PLAN,
+                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
+                                        "parentName": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmOperation953'),
                                         "name":       lang.OPERATION_CODE,
                                         "url":        "app.operationcode.operationcodequery",
@@ -4487,13 +4501,6 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
                                         "parentName": "app.codemaintenance.workcenter",
                                         "accessType": this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
-                                        "name":       lang.MANUFACTURING_PLAN,
-                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),

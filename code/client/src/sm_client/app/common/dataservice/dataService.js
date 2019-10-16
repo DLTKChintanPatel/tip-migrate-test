@@ -1,4 +1,4 @@
-// LINT_TAG 236CAD2B5F0225EFD05084A7EDBAB18D534A3B885DD0BB7ABCB74D0868F89510
+// LINT_TAG AC45EE36528DC88463A51DC5633F296F90E7F29F3612272233787EDED2594BDA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -598,7 +598,7 @@ class DataService {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
 
-    queryIPInspectList( params ) {
+    queryIPInspectList(params) {
         return this.doPut('ip/queryIPInspectList', params);
     }
 
@@ -2752,8 +2752,8 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
-    holdOrRelNc ( params ) {
-        return this.doPut( 'nc/holdOrRelease', params );
+    holdOrRelNc(params) {
+        return this.doPut('nc/holdOrRelease', params);
     }
 
     reverseNc(params) {
@@ -5707,6 +5707,14 @@ class DataService {
         return this.doPut('cm/deleteOrReactivateClauseCode', params);
     }
 
+    getSfeWorkOrderPriorityListResult(params) {
+        return this.doPut('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    saveOrUpdateSfeWorkOrderPriority(params) {
+        return this.doPut('cm/saveOrUpdateSfeWorkOrderPriority', params);
+    }
+
     listActionCodes(params) {
         return this.doPut('cm/listActionCodes', params);
     }
@@ -5834,19 +5842,19 @@ class DataService {
         return this.doPut('dm/updateDMCategory', params);
     }
 
-    saveUpdateDMTaskCode( params ) {
-        return this.doPut( 'cm/updateDMTaskCode', params );
+    saveUpdateDMTaskCode(params) {
+        return this.doPut('cm/updateDMTaskCode', params);
     }
 
-    getDmCategoryList( params ) {
+    getDmCategoryList(params) {
         return this.doPut('dm/getDMCategoryList', params);
     }
 
     deleteOrReactivateDmCategory(params) {
-        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
+        return this.doPut('dm/deleteOrReactivateDmCategory', params);
     }
 
-    getKeywordList( params ) {
+    getKeywordList(params) {
         return this.doPut('dm/getGKeyword', params);
     }
 
@@ -8003,7 +8011,7 @@ class DataService {
     }
 
     detectNewUserLogin() {
-        let firstLoginUser =  window.localStorage.getItem('loginId');
+        let firstLoginUser = window.localStorage.getItem('loginId');
 
         if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
             $('#newuserDetectMessage').modal('show');
