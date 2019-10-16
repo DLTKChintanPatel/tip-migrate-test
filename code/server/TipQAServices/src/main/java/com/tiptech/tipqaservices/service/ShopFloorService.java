@@ -1,4 +1,4 @@
-// LINT_TAG 558AD8DDBFBC42943E6D0175BC0ABC432EEDEA809A595135C1996977BACCDD19
+// LINT_TAG 100F2E440F62EEFAA2A46564CFB74BE30A1C2992AB1B55392CB1C64B1F2F6149
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2633,7 +2633,9 @@ public class ShopFloorService {
                     record.getRouteNumber(), 
                     record.getRouteRev(),
                     record.getBusinessUnit(),
-                    record.getHostOrganization());
+                    record.getHostOrganization(),
+                    record.getPlanNumber(),
+                    record.getPlanRevision()); 
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
@@ -3021,7 +3023,7 @@ public class ShopFloorService {
         GetRouteOperationStepsForMassUpdateResponseDTO response = new GetRouteOperationStepsForMassUpdateResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setRouteOperationStepList(routeCodeDAO.getRouteOperationStepList(req.getRouteCode(),
-                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList));
+                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList, req.getPlanNumber(), req.getPlanRevision()));
         return response;
     }
 
