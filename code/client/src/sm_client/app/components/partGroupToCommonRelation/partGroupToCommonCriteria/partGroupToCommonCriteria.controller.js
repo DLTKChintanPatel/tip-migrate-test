@@ -250,7 +250,9 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     "criteriaCode": row.criteriaCode.toUpperCase(),
                     "businessUnit": this.userData.businessUnit
                 };
-                defer.resolve();
+                if (defer) {
+                    defer.resolve();
+                }
                 this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
                     $log.info( 'getting full row data:', data2 );
                     let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
