@@ -1,4 +1,4 @@
-// LINT_TAG C23B1E3F3FBAD26756AAD0950A0747CD8D76852EC03D359A20512156A9293D2C
+// LINT_TAG 558AD8DDBFBC42943E6D0175BC0ABC432EEDEA809A595135C1996977BACCDD19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -916,7 +916,7 @@ public class ShopFloorService {
                 }
             }
         }
-        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanNumber())) {
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), buList);
             instructions = instructions.stream()                
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
@@ -2481,6 +2481,14 @@ public class ShopFloorService {
         instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
         if(instructions.isEmpty()){
             instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+        }
+        
+        
+        if (!instructions.isEmpty() && !Long.valueOf(0L).equals(request.getPlanNumber()) && !Long.valueOf(0L).equals(request.getPlanRevision())) {
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(request.getPlanNumber(), request.getPlanRevision(), buList);
+            instructions = instructions.stream()                
+                .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
+                .collect(Collectors.toList());
         }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
