@@ -1,4 +1,4 @@
-// LINT_TAG 5242816987E2A72CBD34D46AC55A3C6C5ACB0499EC7867959DD5F56F19C41EF5
+// LINT_TAG 9391A087A34B64FC6F2E1BCC4F9EF573E6A39E41867E728EC22EFBF8678157A7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -358,13 +358,13 @@ class NcApprovalsController extends NonconformanceController {
                         this.ncApprovalsService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = data.message;
+                                    this.warningMessage = this.vari[0][result.message];
                                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
                                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        self.doProcessToNextStatus = true;
+                                        this.doProcessToNextStatus = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
