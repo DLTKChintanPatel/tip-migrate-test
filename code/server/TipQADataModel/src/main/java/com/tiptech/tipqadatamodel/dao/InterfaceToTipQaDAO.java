@@ -1,4 +1,4 @@
-// LINT_TAG 5A484E2A4C3E00369048B19B45D9B7C3354446B91164575406CEB97E9DE37C27
+// LINT_TAG FA90B2D3D17D47B2BC30E62D175021717732F3CA012D74831D0EDFA6227AEAD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -108,12 +109,18 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -125,7 +132,6 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.io.IOException;
 
@@ -1682,18 +1688,13 @@ public class InterfaceToTipQaDAO {
                         workOrder.setRStatus("I");  //Inactivate the Work Order in main table
                     }
 
-
-                    if (!routingExists && stgWorkOrder.getPartNumber() != null) {
-                        // process routing
-                        GItemMaster routingInfo = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
-                        if (routingInfo != null) {
-                            // get route rev;
+                    GItemMaster routingInfo = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
+                    if (!routingExists && stgWorkOrder.getPartNumber() != null  && routingInfo != null) {
                             Long routeRev = stgWorkOrderDAO.getTemplateRouteRev(routingInfo.getRouteCodeSn(), businessUnit);
 
                             workOrder.setTemplateRouteCodeUsed(routingInfo.getRouteCodeSn());
                             workOrder.setSnPattern(routingInfo.getPatternNumber());
                             workOrder.setTemplateRouteRevUsed(routeRev);
-                        }
                     }
                     if (newRecord) {
                         workOrder.setRoutingFromHost("F");
@@ -1726,6 +1727,10 @@ public class InterfaceToTipQaDAO {
                         warehouse.setCostpointLeftpadRisn("F");
 
                         warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
+                    }
+
+                    if(newRecord) {
+                        evaluateManufacture(workOrder, routingInfo);
                     }
 
                     try {
@@ -1995,6 +2000,114 @@ public class InterfaceToTipQaDAO {
                     "InterfaceToTipQaDAO.processAgentPicList Exception: " + e.getMessage(), logs);
         }
         return response;
+    }
+
+
+    private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster) throws SQLException {
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(gWorkOrders.getBusinessUnit());
+        businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
+
+        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
+        if (gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
+            if (!woManufacturingList.isEmpty()) {
+                WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
+                if ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus())) {
+                    gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
+                    gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
+                    gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
+
+                    integrateRoutingWithWo(gWorkOrders, planWithMaxRevision.getPlanNumber(), businessUnitList);
+                } else {
+                    if (planWithMaxRevision.getPlanRevision() != 1 && !"T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
+                        for (WorkOrderManufacturingDTO record : woManufacturingList) {
+                            if (record.getPlanRevision() > 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
+                                integrateRoutingWithWo(gWorkOrders, record.getPlanNumber(), businessUnitList);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void integrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, List<String> businessUnitList) throws SQLException {
+        RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
+        routeListDTO.setPlanNumber(planNumber);
+        routeListDTO.setBusinessUnit(workOrderNew.getBusinessUnit());
+        routeListDTO.setrStatus("A");
+        List<RoutingListDTO> routeListResponse = gRouteCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
+        if(!routeListResponse.isEmpty()) {
+            workOrderNew.setTemplateRouteCodeUsed(routeListResponse.get(0).getRouteCode());
+            workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.get(0).getRoutingSequenceId());
+            workOrderNew.setTemplateRouteRevUsed(routeListResponse.get(0).getRouteRev());
+            workOrderNew.setTemplateRouteNumberUsed(routeListResponse.get(0).getRouteNumber());
+            addWoOpStepRelation(workOrderNew, businessUnitList);
+        }
+    }
+
+    private void addWoOpStepRelation(GWorkOrders workOrder, List<String> businessUnits) throws SQLException {
+        workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
+        Date now = dateUtils.getCurrentDBDate();
+        if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
+            GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits, workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed());
+            List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
+            if(routeCode != null) {
+                gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber()));
+            }
+            for(GRouteOperationSteps opSp : gOperationSteps) {
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                copyProperties(workOrder, gWorkOrderOperationSteps);
+                copyProperties(opSp, gWorkOrderOperationSteps);
+                if(opSp.getAltOperation().equals("N")) {
+                    gWorkOrderOperationSteps.setOperationStatus("W");
+                } else {
+                    gWorkOrderOperationSteps.setOperationStatus("A");
+                }
+                if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
+                    gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyScrap() == null) {
+                    gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyNcr() == null) {
+                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyMfg() == null) {
+                    gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setDateModifiedStep(now);
+                gWorkOrderOperationSteps.setWhoModifiedStep( EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+            }
+        } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWoOpStepRel(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            for(WoOpStepResultDTO opSp : woOpStepRelList) {
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                copyProperties(opSp, gWorkOrderOperationSteps);
+                copyProperties(workOrder, gWorkOrderOperationSteps);
+                gWorkOrderOperationSteps.setOperationStatus("W");
+                if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
+                    gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyScrap() == null) {
+                    gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyNcr() == null) {
+                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                }
+                if(gWorkOrderOperationSteps.getQtyMfg() == null) {
+                    gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+                }
+                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setDateModifiedStep(now);
+                gWorkOrderOperationSteps.setWhoModifiedStep( EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+            }
+        }
     }
 
     private void updateLowerRevisions(List<Object[]> upperConfigs, List<Object[]>lowerConfigs,String workOrder, String busninessUnit, Long logId, List<AgentLogDTO> logs  )  throws  Exception{
