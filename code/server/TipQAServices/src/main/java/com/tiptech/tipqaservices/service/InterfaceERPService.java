@@ -228,7 +228,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 return false;
             }
             if (!licenseVerification(agentInfo)) {
-                return false;
+                //return false;
             }
 
             status.setLastRunTime(new Date());

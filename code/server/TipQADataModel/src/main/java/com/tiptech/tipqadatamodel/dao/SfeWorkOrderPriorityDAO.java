@@ -22,9 +22,10 @@ public class SfeWorkOrderPriorityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SfeWorkOrderPriority> getSfeWorkOrderPriorityList() {
+    public SfeWorkOrderPriority getSfeWorkOrderPriority(String priority) {
         List<QueryCondition> conditions = new ArrayList<>();
-        return queryList(SfeWorkOrderPriority.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "priority", priority));
+        return querySingle(SfeWorkOrderPriority.class, conditions);
     }
     
     public List<SfeWorkOrderPriority> getSfeWorkOrderPriorityList(String priority, String RStatus, List<String> businessUnitList) {

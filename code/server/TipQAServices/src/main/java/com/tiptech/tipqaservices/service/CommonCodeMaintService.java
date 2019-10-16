@@ -5678,33 +5678,23 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public boolean checkIfPriorityExists(String priority) {
-        List<SfeWorkOrderPriority> sfeWorkOrderPriorityList = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriorityList();
-        for (SfeWorkOrderPriority record : sfeWorkOrderPriorityList) {
-            if (record.getPriority().equals(priority)) {
-                return true;
+    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws SQLException {
+        SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
+        SfeWorkOrderPriority record = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(request.getSfeWorkOrderPriority().getPriority());
+        if (record != null && request.getSfeWorkOrderPriority().getSfeWorkOrderPriorityPk() == 0) {
+            if (record.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_WORK_ORDER_PRIORITY");
+            } else {
+                response.setMessage("DUPLICATE_WORK_ORDER_PRIORITY");
+            }
+        } else {
+            SfeWorkOrderPriority recordToSave = request.getSfeWorkOrderPriority();
+            if (recordToSave != null) {
+                if (sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
+                    response.setSfeWorkOrderPriority(recordToSave);
+                }
             }
         }
-        return false;
-    }
-    
-    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) {
-        SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
-        
-        SfeWorkOrderPriority record = new SfeWorkOrderPriority();
-        record.setPriority(request.getPriority());
-        record.setPrioritySequence(request.getPrioritySequence());
-        record.setRStatus(request.getRStatus());
-        record.setBusinessUnit(request.getBusinessUnit());
-        
-        if ( request.getIsNew() && this.checkIfPriorityExists(request.getPriority())) {
-            response.setMessage("DUPLICATE_WORK_ORDER_PRIORITY");
-            return response;
-        } 
-        
-        sfeWorkOrderPriorityDAO.saveOrUpdate(record);
-        response.setRecord(record);
-            
         return response;
     }
 }

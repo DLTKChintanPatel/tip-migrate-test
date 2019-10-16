@@ -4,15 +4,13 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 
 public class SfeWorkOrderPriorityUpdateResponseDTO extends BaseDTO {
-    
-    private SfeWorkOrderPriority record;
+    private SfeWorkOrderPriority sfeWorkOrderPriority;
 
-    public SfeWorkOrderPriority getRecord() {
-        return record;
+    public SfeWorkOrderPriority getSfeWorkOrderPriority() {
+        return sfeWorkOrderPriority;
     }
 
-    public void setRecord(SfeWorkOrderPriority record) {
-        this.record = record;
+    public void setSfeWorkOrderPriority(SfeWorkOrderPriority sfeWorkOrderPriority) {
+        this.sfeWorkOrderPriority = sfeWorkOrderPriority;
     }
-    
 }
