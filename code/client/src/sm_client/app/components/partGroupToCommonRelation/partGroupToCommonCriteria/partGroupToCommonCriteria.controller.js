@@ -184,14 +184,18 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             }
             if (e.column.dataField === 'criteriaCode') {
                 if (!e.row.inserted) {
-                    //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                    e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
                     e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                 }
             }
             if (e.column.dataField === 'operationCode') {
-                e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${e.rowIndex})"></i>`)(self.$scope));
+                if (!e.row.inserted) {
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(false,${e.rowIndex})"></i>`)(self.$scope));
+                } else {
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(true,${e.rowIndex})"></i>`)(self.$scope));
+                }
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -427,7 +431,9 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         }
     }
 
-    openOperationFindForm (rowIndex) {
+    openOperationFindForm (isNew, rowIndex) {
+        this.isNewRow = isNew;
+        this.rowIndex = rowIndex;
         this.operationFindFormRow = getGridInstance(this.partGroupToCommonCriteriaGridContainer).getKeyByRowIndex(rowIndex);
         getGridInstance(this.partGroupToCommonCriteriaGridContainer).editRow(rowIndex);
         let findFormParams = {};
@@ -439,9 +445,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
 
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
-            this.operationFindFormRow.operationCode = rowData[0].operationCode;
-            this.gridClean = false;
+        if (this.isNewRow) { 
+            let gi = getGridInstance(this.partGroupToCommonCriteriaGridContainer);
+            gi.cellValue(this.rowIndex, 'operationCode', rowData[0].operationCode);
+        } else {
+            if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+                this.operationFindFormRow.operationCode = rowData[0].operationCode;
+                this.saveRow(this.operationFindFormRow);
+                this.gridClean = false;
+            }
         }
     }
 }

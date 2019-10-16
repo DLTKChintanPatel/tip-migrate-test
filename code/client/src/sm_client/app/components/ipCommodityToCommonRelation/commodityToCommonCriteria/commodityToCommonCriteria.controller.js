@@ -112,7 +112,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             "mode":          'row',
             "allowUpdating": this.gridCanEdit,
             "allowDeleting": this.gridCanEdit,
-            "allowAdding":   this.gridCanEdit,
+            // "allowAdding":   this.gridCanEdit,
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
@@ -221,22 +221,22 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
 
         gridConfig.customizeColumns = (columns, index) => {
             $.each(columns, function (i, col) {
-                if (col.dataField === 'critCode') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.critCode) {
-                            container.append(`${options.data.critCode} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click=" vm.openCommonCriteriaForm(true, ${options.rowIndex}, '${options.data.critCode ? options.data.critCode : ''}')"></i>`)(self.$scope));
-                    };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_CRITERIA_CODE
-                        },
-                    ];
-                }
+                // if (col.dataField === 'critCode') {
+                //     col.cellTemplate = (container, options) => {
+                //         if (options.data.critCode) {
+                //             container.append(`${options.data.critCode} `);
+                //         } else {
+                //             container.append(`${""} `);
+                //         }
+                //         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click=" vm.openCommonCriteriaForm(true, ${options.rowIndex}, '${options.data.critCode ? options.data.critCode : ''}')"></i>`)(self.$scope));
+                //     };
+                //     col.validationRules = [
+                //         {
+                //             "type":    "required",
+                //             "message": self.vari[0].ENTER_VALID_CRITERIA_CODE
+                //         },
+                //     ];
+                // }
                 if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.operationCode) {
@@ -389,7 +389,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     selectOperationFind(rowData) {
         angular.element('#OperationFind').modal('hide');
         this.gridKey.operationCode = rowData[0].operationCode;
-        this.saveRow();
+        this.saveRow(this.gridKey);
         this.gridClean = false;
     }
 
