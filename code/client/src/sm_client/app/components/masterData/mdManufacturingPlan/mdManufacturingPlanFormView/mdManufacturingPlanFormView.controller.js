@@ -298,7 +298,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     saveData(setManufacturingPlanRequired) {
-        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
+        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue === true ? 'T' : 'F';
         let params = {
             "manufacturingPlan":            this.domain.currentSelectedRecord,
             "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
@@ -332,7 +332,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else if (data.manufacturingPlan) {
-                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
+                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;
                 let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
                 if (index != -1) {
@@ -476,7 +476,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
                     let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
                     dataGrid.repaint();
-                    
+
                     this.$timeout(() => {
                         this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
                         angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");

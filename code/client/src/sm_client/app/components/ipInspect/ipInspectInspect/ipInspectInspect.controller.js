@@ -1,4 +1,4 @@
-// LINT_TAG 2568EF9D9E25DC49339B06804850FCF7243F03D8FF182EB9249C0F426B9DD06B
+// LINT_TAG 909AC9D2CDCB70A8711B3513F4524BEC40AFC3B89042A1C37C637801CBD2F3B7
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1019,6 +1019,7 @@ class IpInspectInspectController extends IpInspectController {
 
     loadInspectionData () {
         this.zoom = 1;
+        this.loadMemoTexts();
         this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
         this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.attachmentGrp;
         if ( this.selectedCriteria.attachment != null ) {
@@ -1235,6 +1236,48 @@ class IpInspectInspectController extends IpInspectController {
         critList.forEach( e => {
             e.resultAttachmentGrp = rowData.resultAttachmentGrp;
         } );
+    }
+
+    loadMemoTexts() {
+        if (!this.selectedCriteria.isTextRevised) {
+            this.getMemoText(this.selectedCriteria.resultMtsn).then(data => {
+                this.timeout(() => {
+                    this.selectedCriteria.result = data;
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
+            this.getMemoText(this.selectedCriteria.instructionsMTSN).then(data => {
+                this.timeout(() => {
+                    this.selectedCriteria.instructions = data;
+                }, 0);
+            }).catch(err => {
+                this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
+        }
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn || mtsn == 0) {
+            return this.$q((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return this.$q((res, rej) => {
+            let riMemoTextRequestDTO = {
+                "moduleType":   "IP",
+                "rStatus":      "A",
+                "mtsn":         mtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).then(data => {
+                if (data.message) {
+                    rej(this.getVariMessage(data.message));
+                } else {
+                    res(data.memoHtml);
+                }
+            });
+        });
     }
 
     changedMemotext () {
