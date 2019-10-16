@@ -1467,7 +1467,7 @@ public class DMDocumentService {
                 } else {
                     dmDocument.setWhoResp(dmDocument.getDocAuthor());
                 }
-                
+                dmDocument.setRevSupersedesPreRev(dmType.getForcePriorRevSuperseded());
                 dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
                 
                 //updates current and saves current into hist
