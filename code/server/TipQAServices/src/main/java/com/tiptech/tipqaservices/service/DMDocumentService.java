@@ -1444,7 +1444,7 @@ public class DMDocumentService {
                 dmDocument.setDmStatus("WR");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
-                
+                dmDocument.setRevSupersedesPreRev(dmType.getForcePriorRevSuperseded());
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 getNcRecordForDm(dmDocument);
@@ -1467,7 +1467,7 @@ public class DMDocumentService {
                 } else {
                     dmDocument.setWhoResp(dmDocument.getDocAuthor());
                 }
-                dmDocument.setRevSupersedesPreRev(dmType.getForcePriorRevSuperseded());
+                
                 dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
                 
                 //updates current and saves current into hist
