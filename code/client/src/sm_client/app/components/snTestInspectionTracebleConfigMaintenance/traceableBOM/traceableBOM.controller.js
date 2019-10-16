@@ -1,4 +1,4 @@
-// LINT_TAG 876A7BD16E0F819FF5994E2D38B46D0C00F31234A9656A7E635B9EA64735C286
+// LINT_TAG BE4AC9A809A489F2D63971673B90FB8F5E597E380DE3666567674DFEEC2D34DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -568,6 +568,11 @@ class TraceableBOMController extends ComponentController {
             const params = {
                 "ulsn":         this.domain.currentSelectedRecord.ulsn,
                 "rev":          this.domain.currentSelectedRecord.ulRev,
+                "bomConfigId":  this.domain.currentSelectedRecord.bomConfigId,
+                "bomRevision":  this.domain.currentSelectedRecord.bomRevision,
+                "ulPartNumber": this.domain.currentSelectedRecord.ulPartNumber,
+                "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
+                "workOrder":    this.domain.currentSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 

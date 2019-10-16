@@ -1,4 +1,4 @@
-// LINT_TAG 432E97E2AAD492E275B22EBF0EFFD4DB9FE70EE4F10757AFA57FB48F01E1D451
+// LINT_TAG 236CAD2B5F0225EFD05084A7EDBAB18D534A3B885DD0BB7ABCB74D0868F89510
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -403,29 +403,21 @@ class DataService {
     }
 
     doGetFromExternalUrl(api, queryData, hideLoadPanel) {
-        const url = api;
+        const url = api + '?' + $.param(queryData);
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
-
-        return $.ajax({
-            "type":     'GET',
-            "async":    true,
-            "url":      url,
-            "dataType": 'json',
-            "params":   queryData,
-            "headers":  {
-                'Accept':       'application/json',
-                'Content-Type': 'application/json'
-            },
-            "success": (data) => {
-                this.updateReponses(hideLoadPanel);
-                return data;
-            },
-            "error": (xhr, status, error) => {
-                $log.error('Server Request Error: ', error);
-                this.updateReponses(hideLoadPanel);
-                return error;
+        const queryJson = angular.toJson(queryData);
+        return HTTP.get(this).get(url, queryJson).then(data => {
+            this.updateReponses(hideLoadPanel);
+            return data.data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if (response.status == 401 || response.statusText == 'Unauthorized') {
+                $('#loggedoutMessage').modal('show'); //Modal will redirect user to home.html
             }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
         });
     }
 
@@ -8260,6 +8252,26 @@ class DataService {
 
     getManufacturingPlanAudits(params) {
         return this.doPut("gd/getManufacturingPlanAuditList", params);
+    }
+
+    traceableConfigurationPrintFunction(params) {
+        return this.doPut("tc/traceableConfigurationPrintFunction", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getGVendorRecord(params) {
+        return this.doPut("supplierMaster/getGVendor", params);
+    }
+
+    saveRiSubtierSuppliers(params) {
+        return this.doPut("ri/saveRiSubtierSuppliers", params);
+    }
+
+    getSfeWorkOrderPriorityList(params) {
+        return this.doPut("getSfeWorkOrderPriorityList", params);
+    }
+
+    checkForPrintableWOTravelerReports(params) {
+        return this.doPut("checkForPrintableWorkOrderTravelerReports", params);
     }
 
     static factory($q, $http, restService) {

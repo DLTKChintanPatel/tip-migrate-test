@@ -13,6 +13,7 @@ class CAHumanFactoryCategoryDomain {
         this.approvalGroupGridData = [];
         this.queryDataRow = {};
         this.saveCaCategoryDataGridData = [];
+        this.caHumanFactoryCategoryGridData = [];
     }
     
 

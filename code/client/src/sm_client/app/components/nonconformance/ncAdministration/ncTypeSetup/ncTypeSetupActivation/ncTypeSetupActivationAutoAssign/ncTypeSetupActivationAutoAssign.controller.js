@@ -175,6 +175,21 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         }
     }
 
+    validateLoginId(field) {
+        if(this.domain.ncType[field]) {
+            let params = {
+                "loginId": this.domain.ncType[field],
+            };
+            this.dataService.validateAssignToData(params, true).then(result => {
+                    if (result.data.message) {
+                        this.warningMessage = this.getVariMessage(result.data.message);
+                        angular.element('#invalidLoginIdWarningMess').modal('show');
+                        this.domain.ncType[field] = angular.copy(this.domain.originalNcType[field]);
+                    }
+            });
+        }
+    }
+
     openReassignFindForm(field) {
         this.findFormField = field;
         openPersonApprovalGroupModal(this, "NC_TYPE_FIELD", false, false);

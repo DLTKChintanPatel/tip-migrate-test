@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}">{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -337,10 +337,10 @@
     </div>
 </div>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
-<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm"></tipcoursetemplatefindform>
-<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelidfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiploginidfindform"></tiploginidfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>
+<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcoursetemplatefindform"></tipcoursetemplatefindform>
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>
 
 
 

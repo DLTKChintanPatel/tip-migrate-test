@@ -19,6 +19,7 @@ public class SM_REQ_860 extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	Nonconformance nonConformance;
+	NC_Type_Setup ncSetup;
 	
 
 
@@ -34,6 +35,7 @@ public class SM_REQ_860 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
 		nonConformance =new Nonconformance(obj);
+		ncSetup =new NC_Type_Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
@@ -67,8 +69,8 @@ public class SM_REQ_860 extends ApplicationKeywords {
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		
-		nonConformance.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number","lock");
-		nonConformance.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Line Number","lock");
+		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number","lock");
+		ncSetup.deSelectLabelUIConfigurationMIcons("PO Line Number","lock");
 		
 		
 		clickOnButton("Save Configuration");
@@ -101,7 +103,7 @@ public class SM_REQ_860 extends ApplicationKeywords {
 		nonConformance.verifyDataAddedInGrid("Supplier", expectedResult,"ncListGridContainer");*/
 
 		
-		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure ) {
+		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
 

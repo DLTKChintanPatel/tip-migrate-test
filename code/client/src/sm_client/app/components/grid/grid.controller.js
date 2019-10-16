@@ -1,4 +1,4 @@
-// LINT_TAG 40FF1D2AD37F463D5FAE249107AC53C507A08CFB16728ED4A7D9F7E942DE95EE
+// LINT_TAG 15C6055510991532234E1B3CAA0F1F9F699ADACEF183BBBC787A5A128178321D
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -423,6 +423,12 @@ class GridController {
                 }
             }
         } );
+        DevExpress.ui.dxDateBox.defaultOptions( {
+            "options": {
+                "useMaskBehavior": true,
+                "showClearButton": true,
+            }
+        } );
         // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
         //     extenders: {
         //         controllers: {
@@ -517,6 +523,17 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
     // }).dxPopup("instance");
 
     var toolbar = [
+        {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.CLEAR_FILTERS,
+                "icon":    "clearformat",
+                "onClick": function ( e ) {
+                    dataGrid.clearFilter();
+                }
+            }
+        },
         {
             "location": "after",
             "widget":   "dxSelectBox",

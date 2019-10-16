@@ -125,8 +125,9 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="ncDescriptionMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.ncDescriptionMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.ncDescription"></textarea>
+                        <!-- <textarea id="ncDescriptionMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.ncDescriptionMemoIsReadOnly"
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.ncDescription"></textarea> -->
+                        <div id="ncDescriptionMemoContainer" dx-html-editor="vm.getEditorConfigForNcDesc()"></div> 
                     </div>
                 </div>
                 <div class="row">
@@ -141,8 +142,9 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="actionNeededMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionNeededMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionNeededMemo"></textarea>
+                        <!-- <textarea id="actionNeededMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionNeededMemoIsReadOnly"
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionNeededMemo"></textarea> -->
+                        <div id="actionNeededMemoContainer" dx-html-editor="vm.getEditorConfigForActionNeededMemo()"></div> 
                     </div>
                 </div>
                 <div class="row">
@@ -157,8 +159,9 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="actionTakenMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionTakenMemoIsReadOnly"
-                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionTakenMemo"></textarea>
+                        <!-- <textarea id="actionTakenMemo" class="textarea-smaller form-control form-control-static" rows="3" ng-readonly="vm.actionTakenMemoIsReadOnly"
+                            ng-change="vm.domain.isNcUpdating = true" ng-model="vm.actionTakenMemo"></textarea> -->
+                        <div id="actionTakenMemoContainer" dx-html-editor="vm.getEditorConfigForActionTakenMemo()"></div> 
                     </div>
                 </div>
                 <div class="row">
@@ -191,6 +194,7 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
@@ -328,7 +332,7 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.ncStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardDispoModalValue"></textarea>
+                        <div id="standardDispContainer" dx-html-editor="vm.getEditorConfigForStandardDisp()"></div> 
                     </div>
                 </div>
                 </div>
@@ -386,7 +390,8 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="addLetterNcDescription" class="textarea-smaller form-control form-control-static" rows="3" ng-model="vm.addLetterNcDescription"></textarea>
+                        <!-- <textarea id="addLetterNcDescription" class="textarea-smaller form-control form-control-static" rows="3" ng-model="vm.addLetterNcDescription"></textarea> -->
+                        <div id="addLetterNcDescriptionContainer" dx-html-editor="vm.getEditorConfigForAddLetterNcDescription()"></div> 
                     </div>
                 </div>
                 <div class="row">
@@ -452,7 +457,8 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="actionNeededMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionNeededMemoTextAudit"></textarea>
+                        <!-- <textarea id="actionNeededMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionNeededMemoTextAudit"></textarea> -->
+                        <div id="actionNeededMemoAuditContainer" dx-html-editor="vm.getEditorConfigForActionNeededMemoAudit()"></div> 
                     </div>
                 </div>
                 <div class="row">
@@ -467,7 +473,8 @@
                 </div>  
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="actionTakenMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionTakenMemoTextAudit"></textarea>
+                        <!-- <textarea id="actionTakenMemoAudit" class="textarea-smaller form-control form-control-static" rows="2" ng-readonly="true" ng-model="vm.actionTakenMemoTextAudit"></textarea> -->
+                        <div id="actionTakenMemoAuditContainer" dx-html-editor="vm.getEditorConfigForActionTakenMemoAudit()"></div> 
                     </div>
                 </div>
                 <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG F384BE9E2D5C872D430842AD40BBB0047F2A1939A023B2C6F72F9A9EEBEF6219
+// LINT_TAG 3FB8CA63B6487C9CAEEE9CC3CC54D2A879C2B144B1F8D85AD85583FA712CD4B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -85,6 +85,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
         this.canCreateConfig = true;
+        this.printOneReportForEachSerial = false;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -3404,7 +3405,9 @@ class ShopFloorExecutionController extends ComponentController {
             "nextWoOperationStep":    this.getNextWoOperationRecord(),
             "serializedWorkOrder":    (serialNumberList && serialNumberList.length > 0) ? true : false,
             "serialNumbers":          serialNumberList ? serialNumberList : [],
-            "customElementsData":     this.customElementsDataFromDb
+            "customElementsData":     this.customElementsDataFromDb,
+            "planNumber":             this.domain.selectedWorkOrderData.planNumber,
+            "planRevision":           this.domain.selectedWorkOrderData.planRevision
         };
         this.dataService.updateCompletionQuantities(params).then(data => {
             if (data.data.message == "NOT_SAVED") {
@@ -4610,6 +4613,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     cancelRecordTraceability() {
         this.traceabilityEdited = false;
+        this.recordTraceabilityIsApplyClicked = false;
         this.getTcLowerLevelListForMassDataEntry();
     }
 
@@ -4826,10 +4830,16 @@ class ShopFloorExecutionController extends ComponentController {
                 element.dataSource[element.bindValue] = "";
             }
         } else if (element.elementType == 'timeLapseEvent') {
-            this.dataService.getCurrentDBTime().then(result => {
-                this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
-                this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
-            });
+            if (!this.customElementData[element.id]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
+                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[element.elementId], this.customElementData[element.id], element.dateTimeRow.completionDate);
+                });
+            } else {
+                //Un-Stamp
+                this.customElementData[element.id] = "";
+            }
         } else if ((!element.dataSource[element.bindValue2] && element.elementType == "timeControlled") || (!element.dataSource[element.bindValue] && element.elementType == "datetime")) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -5706,7 +5716,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
-            "mode":          'row',
+            "mode":          'cell',
             'allowUpdating': 'vm.gridcanedit'
         };
         gridConfig.height = 440;
@@ -5873,10 +5883,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges() {
-        this.skipDupRowValidation = true;
-        this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
         this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
             if (result) {
+                this.recordTraceabilityIsApplyClicked = false;
                 if (!this.massDataEntry) {
                     $log.info("clickApplyChanges");
                     this.tcOldLowerLevelList = this.tcLowerLevelList.slice(0);
@@ -6190,40 +6199,14 @@ class ShopFloorExecutionController extends ComponentController {
                 "caption":   this.vari[0].OPERATION_METHOD
             }
         ];
-        travelerReportGridConfig['columnAutoWidth'] = true;
-        travelerReportGridConfig['wordWrapEnabled'] = true;
-        travelerReportGridConfig['export'] = {
-            "enabled": true
-        };
-        travelerReportGridConfig['paging'] = {
-            "pageSize": 10
-        };
         travelerReportGridConfig['height'] = 400;
         travelerReportGridConfig['width'] = 600;
         travelerReportGridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
         };
-        travelerReportGridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            var i;
-            var indices = [];
-            for (i = 0; i < this.domain.originalOperationGridData.length; i++) {
-                indices.push(i);
-            }
-            e.component.selectRowsByIndexes(indices);
-        };
         travelerReportGridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.travelerReportSelectedSteps = e.selectedRowsData;
-        };
-        travelerReportGridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        };
-        travelerReportGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        };
-        travelerReportGridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
         };
         travelerReportGridConfig.selection = {
             "mode": 'multiple'
@@ -6234,13 +6217,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     processTravelerReport() {
-        if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
-            let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
-            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                angular.element('#travelerReportModal').modal('hide');
-            });
-            return;
-        }
+        // if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
+        //     let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
+        //     this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        //         angular.element('#travelerReportModal').modal('hide');
+        //     });
+        //     return;
+        // }
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild( form );
@@ -6291,6 +6274,7 @@ class ShopFloorExecutionController extends ComponentController {
         params.jobdate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : "";
         params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
+        params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         return params;
@@ -7701,8 +7685,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
                     result.snTransactMaterialList.forEach(element => {
                         element.isLotTransaction = false;
-                        element.project = this.domain.selectedWorkOrderData.project;
-                        element.task = this.domain.selectedWorkOrderData.task;
+                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
+                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
@@ -7710,8 +7694,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if (result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
                     result.lotTransactMaterialList.forEach(element => {
                         element.isLotTransaction = true;
-                        element.project = this.domain.selectedWorkOrderData.project;
-                        element.task = this.domain.selectedWorkOrderData.task;
+                        element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
+                        element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
@@ -7853,7 +7837,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrder":               this.currentLowerRecord.stepOrder,
             "transactionTypeId":       this.currentLowerLevelTransactionType.hostTransactionTypeId,
             "transactionQuantity":     this.transactMaterialModalTransactionQuantity,
             "transactionType":         this.currentLowerLevelTransactionType.transactionType,
@@ -7877,6 +7861,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
             this.traceabilityEdited = true;
+            this.skipDupRowValidation = true;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.clickApplyChanges();
             this.createTransactOutBoundRecord();
         } else {
@@ -7896,6 +7882,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
             this.traceabilityEdited = true;
+            this.skipDupRowValidation = true;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.clickApplyChanges();
             this.updateTransaction();
             this.createTransactOutBoundRecord();
@@ -8036,6 +8024,20 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         });
+    }
+
+    saveRecordTraceabilityGridChanges() {
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
+            this.recordTraceabilityIsApplyClicked = true;
+            this.skipDupRowValidation = true;
+            this.traceabilityEdited = false;
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+        });
+    }
+
+    disableRecordTraceabilityApply() {
+        return this.domain.sfeViewOnly
+        || (this.recordTraceabilityIsApplyClicked ? !this.recordTraceabilityIsApplyClicked : true);
     }
 }
 

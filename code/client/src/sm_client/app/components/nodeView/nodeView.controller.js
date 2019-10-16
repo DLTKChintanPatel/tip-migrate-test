@@ -1,38 +1,45 @@
-// LINT_TAG 114D6E38DB12F4CE3EB8E0A300452DC4B443EA2EE59266FD91974CB13CDD0875
+// LINT_TAG E78929AF1357E3DF6687C1488BB66DCF90FAAD731D43C438B2B4022D976A5E94
 'use strict';
 import $log from 'hlog';
 
-class NodeViewController{
-	constructor($stateParams, $state, $q,$scope){
-		this.name = 'nodeView';
+class NodeViewController {
+    constructor($stateParams, $state, $q, $scope) {
+        this.name = 'nodeView';
     }
 
-    nodeViewConfig(data, state, reload){ 
-        if($('#chart-container').is(':empty') || reload){
-            if(reload){
+    nodeViewConfig(data, state, reload, parentScope) {
+        if ($('#chart-container').is(':empty') || reload) {
+            if (reload) {
                 $('#chart-container').empty();
             }
-           $('#chart-container').orgchart({
-                'data' : data,
+            $('#chart-container').orgchart({
+                'data':      data,
                 'nodeTitle': 'description',
                 //'visibleLevel': 2,
-                'pan': true,
-                'zoom': true,
-                'nodeId': 'ncsn'
-              });
+                'pan':       true,
+                'zoom':      true,
+                'nodeId':    'ncsn'
+            });
         }
         $('#chart-container').find('.node').on('click', function () {
-            if(this.id){
-                    let params = {
-                        "ncsn": this.id
+            if (this.id) {
+                let params = {
+                    "ncsn": this.id
+                };
+                state.go('app.nonconformance.ncidentification', params);
+            }
+            if (parentScope) {
+                let partNumber = null;
+                let texts = this.outerText.split("\n");
+                texts.forEach(text => {
+                    if (text.startsWith('P/N')) {
+                        partNumber = text.slice(5);
                     }
-                    state.go('app.nonconformance.ncidentification', params);
-                }
-          });
-
-
+                });
+                parentScope.setCurrentSelectedFromChartView(partNumber);
+            }
+        });
     }
-
 }
 
 export default NodeViewController;

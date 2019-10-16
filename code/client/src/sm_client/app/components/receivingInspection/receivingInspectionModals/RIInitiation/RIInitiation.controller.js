@@ -1,4 +1,4 @@
-// LINT_TAG 5178612C32CB4FBA7ABB24CE0E2DAD5DB19EE0F6541A093ECB8DB9506ED10DA
+// LINT_TAG 2BBF6A59BBE6BA56C37C735B931733CF3C1E83E5C465ADE8B7761458C4C3A5E1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -52,8 +52,12 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.domain.initiationData = angular.copy(this.inspectionParams);
-        this.parentscope[this.okfunction]();
+        this.saveRiRecord().then(success => {
+            if (success) {
+                this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.parentscope[this.okfunction]();
+            }
+        });
     }
 
     clickCancel() {
@@ -392,7 +396,6 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
-            this.valueChanged();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
@@ -420,12 +423,25 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
-            this.valueChanged();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    saveRiRecord () {
+        let params = angular.copy(this.domain.modifiedRiIdentRec);
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+            if (data.message) {
+                return this.messageDialogBoxService.show(this.getVariMessage('UNABLE_TO_SAVE_PRIOR_TO_INITIATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+            } else {
+                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                return true;
             }
         });
     }
@@ -501,8 +517,8 @@ class RIInitiationController extends ReceivingInspectionController {
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        angular.element('#warningMess').modal('show');
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {
                         return true;

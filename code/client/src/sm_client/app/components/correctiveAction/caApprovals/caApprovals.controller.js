@@ -153,6 +153,9 @@ class CaApprovalsController extends CorrectiveActionController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
+        gridConfig.sorting = {
+            "mode": 'multiple'
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -886,7 +889,7 @@ class CaApprovalsController extends CorrectiveActionController {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
-                
+
             });
         };
         editorConfig.readOnly = 'true';
@@ -908,7 +911,7 @@ class CaApprovalsController extends CorrectiveActionController {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
-                
+
             });
         };
         editorConfig.readOnly = 'false';

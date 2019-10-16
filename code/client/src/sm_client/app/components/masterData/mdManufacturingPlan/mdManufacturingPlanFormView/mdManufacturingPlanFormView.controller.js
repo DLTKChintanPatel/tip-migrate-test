@@ -1,4 +1,4 @@
-// LINT_TAG 30473F19AAF0660C71764D9B0A91EA5782013B85496DED45D63803F203A3A3CE
+// LINT_TAG 59874EDCEE4E7F342A3FF3461D7896D057A735B8D351104A4BC9A2ECE41819BA
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -25,6 +25,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+        this.$timeout = $timeout;
 
         let self = this;
 
@@ -66,6 +67,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.scope.$on('GET_MANUFACTURING_PLAN_AUDITS', (event, arg) => {
             self.openAuditTrailModal();
         });
+
+        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
     }
 
     loadSummeryChanges() {
@@ -471,12 +474,14 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
-                    this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
-                    angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
+                    let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
+                    dataGrid.repaint();
+                    
+                    this.$timeout(() => {
+                        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
+                        angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
+                    }, 100);
                 }
-                let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
-                dataGrid.refresh();
-                dataGrid.repaint();
             });
     }
 

@@ -33,11 +33,9 @@
 </div>
 
 <!-- Find -->
-<tipbinlocationfindform lang='vm.vari[0]' pagescope='vm'></tipbinlocationfindform>
+<tipexpiredskillsearchform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipexpiredskillsearchform"></tipexpiredskillsearchform>
 
-<!-- Find -->
-<tipexpiredskillsearchform lang='vm.vari[0]' pagescope='vm'></tipexpiredskillsearchform>
-
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="tmClassSchedulingWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

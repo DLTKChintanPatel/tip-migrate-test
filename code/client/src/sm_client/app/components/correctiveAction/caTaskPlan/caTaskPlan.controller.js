@@ -50,7 +50,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "isReadOnly":    this.caRecord.caStatus !== 'WCA',
             "dataSource":    this,
             "bindValue":     "taskPlanText",
-            "ngChangeEvent": "updateTaskPlanText"
+            "ngChangeEvent": this.updateTaskPlanText
         };
 
         this.followElement = {
@@ -58,7 +58,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "isReadOnly":    this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments,
             "dataSource":    this,
             "bindValue":     "followupText",
-            "ngChangeEvent": "updateFollowupText"
+            "ngChangeEvent": this.updateFollowupText
         };
     }
 
@@ -494,23 +494,29 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
     }
 
-    updateTaskPlanText () {
+    updateTaskPlanText (scope) {
+        if (!scope) {
+            scope = this;
+        }
         $log.info( 'updateTaskPlanText ' );
-        let row = this.getSelectedRow();
+        let row = scope.getSelectedRow();
         if ( row != null ) {
-            this.isModified = true;
+            scope.isModified = true;
             row.isTaskPlanTextRevised = 'T';
-            row.taskPlanText = this.taskPlanText;
+            row.taskPlanText = scope.taskPlanText;
         }
     }
 
-    updateFollowupText () {
+    updateFollowupText (scope) {
+        if (!scope) {
+            scope = this;
+        }
         $log.info( 'updateFollowupText ' );
-        let row = this.getSelectedRow();
+        let row = scope.getSelectedRow();
         if ( row != null ) {
-            this.isModified = true;
+            scope.isModified = true;
             row.isFollowupTextRevised = 'T';
-            row.followupText = this.followupText;
+            row.followupText = scope.followupText;
         }
     }
 
@@ -911,6 +917,52 @@ class CaTaskPlanController extends CorrectiveActionController {
                 data.assignTo = rowData[0].loginId;
             });
         }
+    }
+
+    getEditorConfigForCaDesc() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateTaskPlanText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WCA"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.taskPlanText',
+            "readOnly": 'vm.caRecord.caStatus !== "WCA"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForFollowupComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateFollowupText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments';
+        editorConfig.bindingOptions = {
+            "value":    'vm.followupText',
+            "readOnly": 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

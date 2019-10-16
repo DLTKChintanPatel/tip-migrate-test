@@ -1,6 +1,23 @@
 <div id="print-view-container">
     <div id="" class="white-bk">
-        <div style="display: inline-block;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+        <div class = "row">
+            <div class = "col-md-3">
+                <div style="display: inline-block;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+            </div>
+            <div class = "col-md-6">
+                <!-- <div id="generateCA" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ca"></div>
+                <label>CA</label>
+                <div id="generateCH" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ch"></div>
+                <label>CH</label> -->
+                <div id="generateIP" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ip"></div>
+                <label>IP</label>
+                <div id="generateNC" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.nc"></div>
+                <label>NC</label>
+                <div id="generateRI" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ri"></div>
+                <label>RI</label>
+            </div>
+        </div>
+        <button class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
         <button class="btn btn-md btn-sm btn-default; pull-right" ui-sref="app.traceableconfiguration.tcdetail" >{{vm.vari[0].OK}}</button>
         <div class="row margin-btn-rows">
             <div class="{{vm.chartWidth}}">

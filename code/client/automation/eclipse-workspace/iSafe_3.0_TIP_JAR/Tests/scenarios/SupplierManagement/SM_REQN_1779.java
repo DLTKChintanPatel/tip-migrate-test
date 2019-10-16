@@ -4,16 +4,13 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQN_1779 extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
-	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
 
 	public SM_REQN_1779(BaseClass obj) 
@@ -26,74 +23,56 @@ public class SM_REQN_1779 extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		supplierMaster = new SupplierMaster(obj);
-		supplierManagement=new SupplierManagement(obj);
 		supplierManagement = new SupplierManagement(obj);
 		administration=new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
+
 		String loginId = retrieve("LoginId");
-		String dropdownOption=retrieve("dropdownOption");
-		String dropdownOption1=retrieve("dropdownOption1");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("LogIn Id", loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+		accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
-		//administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", dropdownOption);
-		supplierManagement.clickonAccessDropdownOption(dropdownOption);
+		supplierManagement.clickonAccessDropdownOption("N");
+		clickOnButton("Default All");
+		clickOnAccessControlButton("Save","tab_identification");
+		clickOnTab("Security Group List");
+		filterGridColumn("Security Group", "ENGINEER");
+		accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		clickOnTab("Menu Item Access");
+		supplierManagement.clickonAccessDropdownOption("N");
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		administration.verifySideTabNotPresent("Supplier Management");
+
+//		Revert back
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+		accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
-		supplierManagement.clickonAccessDropdownOption(dropdownOption1);
+		supplierManagement.clickonAccessDropdownOption("E");
+		clickOnButton("Default All");
+		clickOnAccessControlButton("Save","tab_identification");
+		clickOnTab("Security Group List");
+		filterGridColumn("Security Group", "ENGINEER");
+		accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		clickOnTab("Menu Item Access");
+		supplierManagement.clickonAccessDropdownOption("E");
 		clickOnButton("Default All");
 		clickOnAccessControlButton("Save","tab_identification");
 		
-		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		if(accessControl.testFailure || supplierManagement.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

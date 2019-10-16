@@ -13,7 +13,7 @@ class IntervalTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
-        this.currentSelectedRecord = [];
+        this.currentSelectedRecord = {};
     }
 
     createRecord(){

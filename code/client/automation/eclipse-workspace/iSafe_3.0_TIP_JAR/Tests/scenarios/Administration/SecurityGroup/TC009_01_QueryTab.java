@@ -1,9 +1,5 @@
 package scenarios.Administration.SecurityGroup;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-
 import org.apache.commons.lang.RandomStringUtils;
 
 import baseClass.BaseClass;
@@ -20,6 +16,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
+	String[] securityGroups;
 
 	public TC009_01_QueryTab(BaseClass obj) 
 	{
@@ -49,41 +46,43 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		String newSecurityUser = newSecurityGroup+"_"+generatedStringtoUpperCase ;
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails(loginIdFieldName, getConfigProperty("UserName"));
 		clickOnButton("Ok");
+		clickOnTab("Security Group List");
+		securityGroups = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
 		clickOnSideTab("Access Control");
 
 
 		//WR-V-35484-0100.01
 		testStepInfo("WR-V-35484-0100.01");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		for (String securityGroupItem : securityGroups) {
+			filterGridColumn("Security Group", securityGroupItem);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroupItem, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", "Security Group","Form","N");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnTab("Security Group List");
+		}
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Security Group");
+		clickOnAccessControlTab("Menu Item Access");
 
 
 		//WR-V-35484-0100.02
 		testStepInfo("WR-V-35484-0100.02");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		for (String securityGroupItem : securityGroups) {
+			filterGridColumn("Security Group", securityGroupItem);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroupItem, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", "Security Group","Form","V");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnTab("Security Group List");
+		}
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Security Group");
 		clickOnAccessControlTab("Security Group");
@@ -92,23 +91,37 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0100.03");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Security Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+		for (String securityGroupItem : securityGroups) {
+			filterGridColumn("Security Group", securityGroupItem);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroupItem, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", "Security Group","Form","E");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnTab("Security Group List");
+		}
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Security Group");
 		clickOnAccessControlTab("Security Group");
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
-		
+
+		/* Revert back*/
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		for (String securityGroupItem : securityGroups) {
+			filterGridColumn("Security Group", securityGroupItem);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroupItem, false);
+			clickOnTab("Menu Item Access");
+			administration.selectMenuItemProcessAccessType("Access Type", "Security Group","Form","E");
+			clickOnAccessControlButton("Save", "tab_identification");
+			clickOnTab("Security Group List");
+		}
+		reLogin();
+
 		//WR-V-35484-0100.09 & //WR-V-35484-0100.10
 		testStepInfo("WR-V-35484-0100.09 & WR-V-35484-0100.010");
 		clickOnSideTab("Access Control");
@@ -301,45 +314,9 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		administration.clickOnTabs("Activation");
 		setup.deselectCheckbox("Enable Data Archiving");
 		clickOnConfigurationButton("Save","pageContent");
-/*
-*/
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

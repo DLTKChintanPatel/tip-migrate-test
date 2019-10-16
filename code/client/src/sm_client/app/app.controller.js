@@ -1,4 +1,4 @@
-// LINT_TAG E29F42AFBC51DC435CD8E3EC00AAE84634B295D899905859A45499F30399BA53
+// LINT_TAG AF3F4FFE372EBBE4DCF007263B7B391F4A695C9F608DC585119063270CDE365E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2137,13 +2137,6 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiPgrpToCrit70 ? this.userData.menuAccessMap.RIfrmRiPgrpToCrit70.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmProjectToProgram70'),
-                                "name":       lang.PROJECT_TO_PROGRAM_RELATION,
-                                "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
-                                "parentName": "app.projecttoprogramrelation",
-                                "accessType": this.userData.menuAccessMap.RIfrmProjectToProgram70 ? this.userData.menuAccessMap.RIfrmProjectToProgram70.accessType : "N"
-                            },
-                            {
                                 "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
                                 "name":       lang.RECEIVING_INSPECTION_MAINTENANCE,
                                 "url":        "app.rimaintenance.rimaintenancelist",
@@ -2827,13 +2820,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.suppliermaster",
                                         "accessType": this.userData.menuAccessMap.SRfrmSupplier3 ? this.userData.menuAccessMap.SRfrmSupplier3.accessType : "N"
                                     },
-                                    {
+                                    /*{
                                         "isVisible":  this.userCanViewPage('SRfrmSrSupplierRecovery3'),
                                         "name":       lang.SM_SUPPLIER_RECOVERY,
                                         "url":        "app.suppliermanagement.supplierrecovery",
                                         "parentName": "app.suppliermanagement.supplierrecovery",
                                         "accessType": this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ? this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType : "N"
-                                    },
+                                    },*/
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
@@ -4190,8 +4183,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFracasIdentifier953'),
                                         "name":       lang.FRACAS_IDENTIFIER,
-                                        "url":        "app.fracas.fracaslist",
-                                        "parentName": "app.fracas",
+                                        "url":        "app.codemaintenance.fracas.fracasquery",
+                                        "parentName": "app.codemaintenance.fracas",
                                         "accessType": this.userData.menuAccessMap.MDfrmFinding953 ? this.userData.menuAccessMap.MDfrmFinding953.accessType : "N"
                                     },
                                     {
@@ -4264,27 +4257,28 @@ class AppController extends ComponentController {
                                         "parentName": "app.codemaintenance.programcode",
                                         "accessType": this.userData.menuAccessMap.MDfrmProgram953 ? this.userData.menuAccessMap.MDfrmProgram953.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmProject953'),
-                                        "name":       lang.PROJECT,
-                                        "url":        "app.codemaintenance.project.projectquery",
-                                        "parentName": "app.codemaintenance.project",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmRepairOrders953'),
-                                        "name":       lang.REPAIR_ORDER,
-                                        "url":        "app.codemaintenance.repairorder.repairorderquery",
-                                        "parentName": "app.codemaintenance.repairorder",
-                                        "accessType": this.userData.menuAccessMap.MDfrmRepairOrders953 ? this.userData.menuAccessMap.MDfrmRepairOrders953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
-                                        "name":       lang.STANDARD_TEXT,
-                                        "url":        "app.codemaintenance.standardtext.standardtextquery",
-                                        "parentName": "app.codemaintenance.standardtext",
-                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
-                                    },
+                                    // three following menu items are also in masterData
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmProject953'),
+                                    //     "name":       lang.PROJECT,
+                                    //     "url":        "app.codemaintenance.project.projectquery",
+                                    //     "parentName": "app.codemaintenance.project",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmRepairOrders953'),
+                                    //     "name":       lang.REPAIR_ORDER,
+                                    //     "url":        "app.codemaintenance.repairorder.repairorderquery",
+                                    //     "parentName": "app.codemaintenance.repairorder",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmRepairOrders953 ? this.userData.menuAccessMap.MDfrmRepairOrders953.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
+                                    //     "name":       lang.STANDARD_TEXT,
+                                    //     "url":        "app.codemaintenance.standardtext.standardtextquery",
+                                    //     "parentName": "app.codemaintenance.standardtext",
+                                    //     "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
+                                    // },
                                     {
                                         "name":       lang.WAREHOUSE,
                                         "url":        "app.codemaintenance.warehouse.warehousequery",
@@ -4390,7 +4384,10 @@ class AppController extends ComponentController {
                                         "name":       lang.PROJECT_TO_PROGRAM,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'E' ? 'E' :
+                                            (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'E' ? 'E' :
+                                                (this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'V' ? 'V' :
+                                                    (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'V' ? 'V' : 'N')))
                                     }
                                 ]
                             }
@@ -4694,7 +4691,7 @@ class AppController extends ComponentController {
         //get Message of the day total list
         let modList = [];
         if (this.userData == undefined) {
-            if (this.dataService.getUser().getUserData()) {
+            if (this.dataService && this.dataService.getUser() && this.dataService.getUser().getUserData()) {
                 modList = this.dataService.getUser().getUserData().motdList;
                 //this.submitLANG();
                 //this.vari = this.dataService.returnLanguage();

@@ -1,4 +1,4 @@
-// LINT_TAG A3CEFF9C006DE1FC2690462971CA6B6F5635906CFB4AAABE6C8FA93E742DFA93
+// LINT_TAG 20C8010731255C7448FF849B327E7D78AD5104D44F5D12450D2A86835ED2D542
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -587,7 +587,10 @@ class NonTraceableResultController extends RIResultController {
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            openRiAuditTrailModal(params);
+            this.findFormLoaded.riaudittrailmodal = true;
+            this.timeout(() => {
+                openRiAuditTrailModal(params);
+            }, 0);
         }
     }
 
@@ -630,7 +633,10 @@ class NonTraceableResultController extends RIResultController {
                                     }
                                 }
                             }
-                            openRIAssociatedSubTierSuppliersListingModal();
+                            this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
+                            this.timeout(() => {
+                                openRIAssociatedSubTierSuppliersListingModal();
+                            }, 0);
                         });
                 }
             });
@@ -658,8 +664,8 @@ class NonTraceableResultController extends RIResultController {
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
                         this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        this.warningMessage = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        angular.element('#warningMess').modal('show');
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {
                         return true;

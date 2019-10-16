@@ -1,4 +1,4 @@
-// LINT_TAG 92C8003484F7A70DC578C172A6B9A1CD097CCC6C93CEDEFAEA95F5C994C09D29
+// LINT_TAG 464C1415ECE37741B3D37430B56DA9BBFEA00F9FDBAFAAAEB5E7F97F9FAC6433
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -146,7 +146,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.poDelivery = data.spRatingResult.poDelivery;
                         this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
                         //Ontime pieces are all delivered pieces not early or late.
-                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyTotal -
+                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyOrdered -
                                         (data.spRatingResult.poDelivery.deliveryPieces.qtyEarly + data.spRatingResult.poDelivery.deliveryPieces.qtyLate);
                         this.domain.caTransactionsData = data.caTransactions;
                         this.domain.caRate = data.spRatingResult.caRate;

@@ -1,4 +1,4 @@
-// LINT_TAG D766DA6D3D116A463EB39D82DC1230B49D2123A56507B74F38C9E71FD37C1514
+// LINT_TAG FAD827C59BBF0CA764327BF6AB266B29D70FD1BF4B64B2C92A4CCD690B6629EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -84,34 +84,35 @@ class WorkOrderFindFormController extends ComponentController {
             this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
         let params = {
-            "workOrder":             this.findForm.workOrder,
-            "partNumber":            this.findForm.partNumber,
-            "serialnum":             this.findForm.serialnum,
-            "partRevision":          this.findForm.partRevision,
-            "adddate":               [ this.dateToFrmtDate( this.findForm.adddate ), this.dateToFrmtDate( this.findForm.adddate2 ) ],
-            "jobdate":               [ this.dateToFrmtDate( this.findForm.jobdate ), this.dateToFrmtDate( this.findForm.jobdate2 ) ],
-            "project":               this.findForm.project,
-            "contract":              this.findForm.contract,
-            "priority":              this.findForm.priority,
-            "schCompleteDate":       [ this.dateToFrmtDate( this.findForm.schCompleteDate ), this.dateToFrmtDate( this.findForm.schCompleteDate2 ) ],
-            "workOrderType":         this.findForm.workOrderType,
-            "acctClassCode":         this.findForm.acctClassCode,
-            "orderQty":              this.findForm.orderQty,
-            "routeReleased":         this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
-            "workOrderStatus":       this.findForm.workOrderStatus,
-            "planner":               this.findForm.planner,
-            "subjobNum":             this.findForm.subjobNum,
-            "customerId":            this.findForm.customerId,
-            "woPriority":            this.findForm.woPriority,
-            "woOffset":              this.findForm.woOffset,
-            "workSupervisor":        this.findForm.workSupervisor,
-            "templateRouteCodeUsed": this.findForm.templateRouteCodeUsed,
-            "templateRouteRevUsed":  this.findForm.templateRouteRevUsed,
-            "routeType":             this.findForm.routeType,
-            "traceMethod":           this.traceMethod,
-            "planNumber":            this.findForm.planNumber,
-            "planRevision":          this.findForm.planRevision,
-            "alternate":             this.findForm.alternate
+            "workOrder":               this.findForm.workOrder,
+            "partNumber":              this.findForm.partNumber,
+            "serialnum":               this.findForm.serialnum,
+            "partRevision":            this.findForm.partRevision,
+            "adddate":                 [ this.dateToFrmtDate( this.findForm.adddate ), this.dateToFrmtDate( this.findForm.adddate2 ) ],
+            "jobdate":                 [ this.dateToFrmtDate( this.findForm.jobdate ), this.dateToFrmtDate( this.findForm.jobdate2 ) ],
+            "project":                 this.findForm.project,
+            "contract":                this.findForm.contract,
+            "priority":                this.findForm.priority,
+            "schCompleteDate":         [ this.dateToFrmtDate( this.findForm.schCompleteDate ), this.dateToFrmtDate( this.findForm.schCompleteDate2 ) ],
+            "workOrderType":           this.findForm.workOrderType,
+            "acctClassCode":           this.findForm.acctClassCode,
+            "orderQty":                this.findForm.orderQty,
+            "routeReleased":           this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
+            "workOrderStatus":         this.findForm.workOrderStatus,
+            "planner":                 this.findForm.planner,
+            "subjobNum":               this.findForm.subjobNum,
+            "customerId":              this.findForm.customerId,
+            "woPriority":              this.findForm.woPriority,
+            "woOffset":                this.findForm.woOffset,
+            "workSupervisor":          this.findForm.workSupervisor,
+            "templateRouteCodeUsed":   this.findForm.templateRouteCodeUsed,
+            "templateRouteRevUsed":    this.findForm.templateRouteRevUsed,
+            "routeType":               this.findForm.routeType,
+            "traceMethod":             this.traceMethod,
+            "planNumber":              this.findForm.planNumber,
+            "planRevision":            this.findForm.planRevision,
+            "alternate":               this.findForm.alternate,
+            "excludeWorkOrderOpSteps": this.excludeWorkOrderOpSteps
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
@@ -391,7 +392,7 @@ class WorkOrderFindFormController extends ComponentController {
     }
 }
 
-export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpStep) {
+export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedPartNumber, multipleSelection, findFormState, excludeWorkOrderOpSteps) {
     $log.info( "openWorkOrderFindForm" );
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
@@ -401,7 +402,7 @@ export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedP
     woff.OriginalFindForm = {
         ...findFormState
     };
-    woff.excludeWorkOrderOpStep = excludeWorkOrderOpStep;
+    woff.excludeWorkOrderOpSteps = excludeWorkOrderOpSteps;
     multiSelect = multipleSelection;
     woff.setup( forcedPartNumber, traceMethod );
     woff.context = context;

@@ -1,4 +1,4 @@
-// LINT_TAG 1266D5B586377F5FE17CBDF530E77DBAA9135A2E5393FB7392710F9E7114A67B
+// LINT_TAG 44B71107ADAAC3C62169E5C99B1AE2ECD73884974D67E1BAE986C09055C4807D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -353,11 +353,13 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER
             },
             {
                 "alignment":    'center',
                 "dataField":    'supplierName',
+                "dataType":     'string',
                 "caption":      lang.SUPPLIER_NAME,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -365,6 +367,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'siteCode',
+                "dataType":     'string',
                 "caption":      lang.SITE_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -372,6 +375,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'srCategory',
+                "dataType":     'string',
                 "caption":      lang.SR_CATEGORY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -379,6 +383,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'supplierType',
+                "dataType":     'string',
                 "caption":      lang.SUPPLIER_TYPE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -397,6 +402,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

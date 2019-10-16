@@ -1,4 +1,4 @@
-// LINT_TAG CC9C72730558480991E2D70198CB4DD40E461D36E5D2B91BE79D3BFEA1390C9B
+// LINT_TAG B7B8D915000F1DDB6A088F732DD635B6AFA38CFBD99B958CC0289AAA11A8C0BB
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -254,7 +254,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
                         let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
-                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
+                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()" capitalize="true"`;
                         templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
                         templtet += `</div><div class="col-sm-2" text-center">`;
                         templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
@@ -537,6 +537,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
+                    this.domain.currentSelectedRecord.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data2.approvalType.dateModified);
                     this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }

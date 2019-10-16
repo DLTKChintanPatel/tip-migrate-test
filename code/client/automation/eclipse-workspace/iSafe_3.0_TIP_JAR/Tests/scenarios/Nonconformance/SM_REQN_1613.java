@@ -1,5 +1,5 @@
 /***
- * The Application shall display the date revised.
+ * [TQ-120][SM_REQN_1613] The Application shall display the date revised.
  */
 package scenarios.Nonconformance;
 
@@ -33,65 +33,50 @@ public class SM_REQN_1613 extends ApplicationKeywords {
 		obj.driver = driver;
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
-		
-		waitTime(20);
+		String ncType, ncNumber;
+
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
-			
-		waitTime(5);
-		nonConformance.selectQueryOption("NC Status");
-		nonConformance.selectQueryConditionOption("Contained in List");
-		nonConformance.selectQueryConditionValue("New");
+		clickOnAccessControlTab("NC Type Setup");
+		ncType = retrieve("NC_Type");
+		filterGridColumn("NC Type", ncType);
+		nonConformance.clickOnNCListGridRowItem(ncType, false);
+		clickOnTab("Activation");
+		ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
+		ncSetup.verifySelectDeselectCheckboxInNCSetup("SPR - Supervisor Review", true);
+
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab("Nonconformance");
+
+		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
+		ncSetup.typeInputLabel("Lot","QuantityView", "1");
+		clickOnConfigurationButton("Save","ncPageContainer");
+		nonConformance.clickOnPopupSave();
+		selectDropDownValue("Predisposition", "", true);
+		clickOnConfigurationButton("Save","ncPageContainer");
+		ncNumber = nonConformance.GetStatus("NC Number");
+
+		reLogin();
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab("Nonconformance");
+		nonConformance.selectQueryOption("NC Number");
+		nonConformance.selectQueryConditionOption("Equals");
+		nonConformance.insertDataInSearchField(ncNumber);
 		clickOnButton("Find");
-		waitTime(5);
+		nonConformance.verifyNcStatus("NEW");
+		
 		clickOnTab("Identification");
 		clickOnButton("Change Type");
-		waitTime(2);
+		filterGridColumn(nonConformance.divIDncTypeUpdateListGridContainer,"NC Type", "NC");
+		clickOnGridRow(nonConformance.divIDncTypeUpdateListGridContainer, "", true);
 		clickOnButton("Apply");
-		waitTime(2);
 		nonConformance.warningMessYesNoNcTypeChangeWarning();
-		ncSetup.typeInputLabel("PO Number","CriticalView", "20");
-		
+		nonConformance.setValueInSpecificField("PO Number", "20");
 		clickOnConfigurationButton("Save","ncPageContainer");
-		ncSetup.labelDropdownSelection("Predisposition","GeneralView", 2);
-		
-		clickOnConfigurationButton("Save","ncPageContainer");
-		clickOnButton("Process");
-		
+		nonConformance.ChangeStatus();
 		ncSetup.existingFieldValue("Date Revised", "GeneralView");
 		
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

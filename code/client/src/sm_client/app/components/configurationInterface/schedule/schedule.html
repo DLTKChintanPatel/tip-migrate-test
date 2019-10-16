@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-md-3">
                     <select class="form-control" ng-disabled="vm.screenIsViewOnly"
-                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.valueChanged()">
+                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.scheduleTypeChange()">
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>

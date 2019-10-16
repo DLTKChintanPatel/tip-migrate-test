@@ -3,13 +3,11 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_449 extends ApplicationKeywords {
 
 	BaseClass obj;
-	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
@@ -23,50 +21,24 @@ public class SM_REQ_449 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		supplierManagement = new SupplierManagement(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		String supplierQuery  = retrieve("SupplierQuery");
-		String dropdown1  = retrieve("Dropdown1");
-		String dropdown2  = retrieve("Dropdown2");
-		String moduleName = retrieve("ModuleName");
-		String tabName = retrieve("TabName");
+
+		String dropdown1  = retrieve("Dropdown1WireFrame");
+		String dropdown2  = retrieve("Dropdown2WireFrame");
+		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
-		clickOnSideTab(moduleName);
-		clickOnAccessControlTab(tabName);	
-		//supplierMaster.clickOnDropdownBox("-3");
+		clickOnSideTab("Supplier Management");
+		clickOnModalTab("Supplier Master");	
 		supplierManagement.selectSupplierCategory(dropdown1);
-		//supplierMaster.clickOnDropdownBox("-2");
 		supplierManagement.selectSupplierCategorySearchOptions(dropdown2);
-		supplierMaster.enterDatainInputBox("queryFind", supplierQuery);
+		supplierMaster.enterDatainInputBox("queryFind", "_");
 		clickOnButton("Find");
-		supplierMaster.verifyGridContainingData(supplierQuery);
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		waitForLoadingSpinner();
+		supplierMaster.verifyGridContainingData("_");
+		if (accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
-		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 
 	}

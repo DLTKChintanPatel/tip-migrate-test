@@ -26,7 +26,7 @@
                     </tipgrid>
                 </div>
             </div>
-            <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer ng-show="vm.domain.isFromUIConfiguration" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
@@ -127,7 +127,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-8 ">
+                                    <div class="col-sm-8 " ng-if="vm.isAuditApprReq == 'T'" >
                                         <fieldset class="scheduler-border">
                                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}">{{vm.vari[0].REVIEW_APPROVAL}}</legend>
                                             <div class="row">

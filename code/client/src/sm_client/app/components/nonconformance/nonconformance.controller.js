@@ -1,4 +1,4 @@
-// LINT_TAG D9CCE565C645AAFB792D6467125D30047DD85CCECE91A01D5F7953957F3F1399
+// LINT_TAG 73A2A3B147CE9D4EDC717E5A1B35F9C3D0D62B0C4CDB56138C36238BF93E4268
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1734,7 +1734,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || (this.domain.getNcData().ncRecord.modLinkFrom == 'RI' && this.domain.stateToReturn) || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -1747,6 +1747,7 @@ class NonconformanceController extends ComponentController {
             let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
+            this.domain.previousState = null;
         } else if (this.domain.stateToReturn) {
             let params = { "ncsn": ncRec.ncsn };
             let stateToGo = this.domain.stateToReturn;
@@ -2095,6 +2096,7 @@ class NonconformanceController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
+                    e.editorElement.addClass( "uppercase" );
                 }
             }
         };

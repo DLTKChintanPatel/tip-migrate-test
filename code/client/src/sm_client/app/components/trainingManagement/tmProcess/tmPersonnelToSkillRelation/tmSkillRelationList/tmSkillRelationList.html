@@ -143,7 +143,7 @@
                         <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off">                    
                     </div>
                     <div class="col-md-4">
-                        <select ng-model="vm.domain.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
+                        <select ng-model="vm.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -154,7 +154,7 @@
                         <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
-                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested">
+                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested" max="{{vm.currentDate}}">
                     </div>
                 </div>
             </div>
@@ -228,4 +228,4 @@
 </div>
 
 <!-- Skill Level Find Form -->
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>

@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 
@@ -12,6 +13,7 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Administration administration;
+	Nonconformance nonConformance;
 
 	public TC010_02_ApprovalGroup(BaseClass obj) 
 	{
@@ -25,14 +27,24 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		nonConformance = new Nonconformance(obj);
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
+		
+		//Setup Testing Environment Before Verification
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Approval Group");
+		clickOnTab("Query");
 		clickOnButton("Ok");
+		clickOnTab("Approval Group");
+		administration.moveToFirstApprovalGroup("Beginning");
+		nonConformance.verifySelectDeselectCheckbox("Force Login ID to be used when reassigning to this Approval Group", true, "reporting");
+		clickOnConfigurationButton("Save","pageContent");
+		administration.moveToNextApprovalGroup("Forward");
+		nonConformance.verifySelectDeselectCheckbox("Force Login ID to be used when reassigning to this Approval Group", false, "reporting");
+		nonConformance.verifySelectDeselectCheckbox("When not performing Escalations, send a reminder to the Last Action by user", false, "reporting");
+		clickOnConfigurationButton("Save","pageContent");
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
 		
@@ -45,7 +57,6 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		
 		//WR-V-35484-0310.02
 		testStepInfo("WR-V-35484-0310.02");
-		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		administration.verifyApprovalGroupHeader(approvalGroup, "col-md-4 col-sm-6");
 		//WR-V-35484-0310.03
@@ -105,47 +116,21 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		//WR-V-35484-0310.17
 		testStepInfo("WR-V-35484-0310.17");
 		administration.verifyTabMayPresent("Approval Group Relation Overview");
+		
+		//Revert
+		reLogin();
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Approval Group");
+		clickOnTab("Query");
+		clickOnButton("Ok");
+		clickOnTab("Approval Group");
+		administration.moveToFirstApprovalGroup("Beginning");
+		nonConformance.verifySelectDeselectCheckbox("Force Login ID to be used when reassigning to this Approval Group", false, "reporting");
+		clickOnConfigurationButton("Save","pageContent");
 
-			
-
-
-
-		if(accessControl.testFailure || administration.testFailure) {
+		if(accessControl.testFailure || administration.testFailure || nonConformance.testFailure) {
 			this.testFailure = true;
 		}
 
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B74DCFE9E30BF187DC248D02A6864421FC95E02CDF279857EB23D48D59904E0F
+// LINT_TAG E71F823093764B436D72CCE168EC53F1EB0DD7A9F182BB8ADBA6C597A5149306
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -615,9 +615,9 @@ class ComplaintHandlingController extends ComponentController {
         } else if ( this.checkCurrentPage('productcomplaint') ) {
             return 'NEW';
         } else if ( this.checkCurrentPage('evaluation') ) {
-            return 'WCA';
+            return 'WE';
         } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
-            return 'WD';
+            return 'WCA';
         } else if ( this.checkCurrentPage('approvals') ) {
             return 'WA';
         } else if ( this.checkCurrentPage('closure') ) {
@@ -790,7 +790,7 @@ class ComplaintHandlingController extends ComponentController {
             let chList = this.domain.getChList();
             chList.push(row);
             this.domain.setChList(chList);
-            this.domain.currentGridResults.push(row);
+            // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }
@@ -1109,7 +1109,7 @@ class ComplaintHandlingController extends ComponentController {
             }
         });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0] );
+        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0], self );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
@@ -2090,23 +2090,25 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData ( chLetter ) {
-        let dataToSave = this.createCustomElemenetDataDto();
-        if (this.chRecord.chsn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.chRecord.chsn,
-                "screenName":         this.name,
-                "chLetter":           chLetter
-            };
-            this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
+        if (chLetter) {
+            let dataToSave = this.createCustomElemenetDataDto();
+            if (this.chRecord.chsn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "chsn":               this.chRecord.chsn,
+                    "screenName":         this.name,
+                    "chLetter":           chLetter
+                };
+                this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                } );
+            }
         }
     }
 
@@ -2317,9 +2319,9 @@ class ComplaintHandlingController extends ComponentController {
             "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
         };
         this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
-        this.timeout(() => {
+        setTimeout(() => {
             openLinkedCaCreationPrompt( this, params);
-        }, 0);
+        });
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -2449,10 +2451,11 @@ class ComplaintHandlingController extends ComponentController {
                 "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
                 "isSerialized":      self.chRecord.chSerials == "T",
             };
-            this.domain.findFormLoaded.tiplinkednccreationprompt = true;
-            this.timeout(() => {
+            self.domain.findFormLoaded.tiplinkednccreationprompt = true;
+
+            setTimeout(() => {
                 openLinkedNcCreationPrompt( self, params);
-            }, 0);
+            }, 500);
         } );
     }
 

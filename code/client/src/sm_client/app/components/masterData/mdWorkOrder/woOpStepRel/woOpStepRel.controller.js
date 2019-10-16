@@ -1,4 +1,4 @@
-// LINT_TAG 125CCB39605023626A3EC1C415202473F5480A1AB80607C3FE518AFADF07412F
+// LINT_TAG 7D8046D1DCC66DCD648D3580CA3646C378D9DD6C0C67CE39A800E41B700CC908
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -80,8 +80,6 @@ class WOOpStepRelController extends MasterDataController {
 
         this.setupAttachBars(this.stepOrderAttachSettings);
 
-        this.gridListConfig = this.getListGridConfigs();
-
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
             self.removeOrAddListeners(false);
@@ -111,7 +109,9 @@ class WOOpStepRelController extends MasterDataController {
         this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.operationCodes = [];
-        this.getOperationCodes();
+        this.getOperationCodes().then(data=>{
+            this.gridListConfig = this.getListGridConfigs();
+        });
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
             this.allowEditRouteFromHost = false;
         } else {
@@ -316,7 +316,16 @@ class WOOpStepRelController extends MasterDataController {
                         } else {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
                         }
-                        this.domain.selectedListRow = data.data.workOrder;
+                        if (this.domain.selectedListRow == null) {
+                            this.domain.selectedListRow = {};
+                        }
+                        if (data.data.workOrder == null) {
+                            data.data.workOrder = {};
+                        }
+                        this.domain.selectedListRow = {
+                            ...this.domain.selectedListRow,
+                            ...data.data.workOrder
+                        };
                         this.convertDates(this.domain.selectedListRow);
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
@@ -600,7 +609,7 @@ class WOOpStepRelController extends MasterDataController {
             "businessUnit": this.userData.businessUnit,
         };
 
-        this.dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);

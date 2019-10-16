@@ -842,7 +842,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                     if ( data.gtCalCriteriahst ) {
                         this.specificCalibrationHistoryList = data.gtCalCriteriahst;
                     }
-                    getGridInstance(this.defaultCalibrationListGridContainer).refresh();
+                    setTimeout(() =>{
+                        getGridInstance(this.defaultCalibrationListGridContainer).refresh();
+                    }, 100);
                 }
             } );
         }
@@ -865,10 +867,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'dataSource': 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -888,12 +887,12 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
-        };
+        // gridConfig.stateStoring = initGridStateStoring( self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName );
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        //     //Add pivot grid button
+        //     activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+        // };
         return gridConfig;
     }
 

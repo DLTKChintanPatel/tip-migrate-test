@@ -1,15 +1,18 @@
-// LINT_TAG B3F9E9CED17EAE2AEBEE933656E6F95929D0EF305B0DA6489587241AD43625AB
+// LINT_TAG AE7E1D5698394CD71BBE8194CFB73421295DA933C8112D2950C407185B6EA3AF
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 
-
 class TmPersonnelToSkillRelationController extends ComponentController {
     constructor ( name, dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = tmpersonneltoskillrelationdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.parentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -19,7 +22,6 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -40,26 +42,23 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         });
 
         this.loadTmPwAdmin();
-
     }
 
-    loadTmPwAdmin(){
-        if(!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit){
+    loadTmPwAdmin() {
+        if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.getTmPwadmin(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#tmPersonnelToSkillRelParentWarningModal").modal("show");
+                } else {
+                    this.domain.tmPwadmin = data.data.tmPwadmin;
                 }
-                else{
-                    this.domain.tmPwadmin = data.data.tmPwadmin
-                }
-            })
+            });
         }
     }
-
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
@@ -75,7 +74,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.scope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     // Navigation
@@ -119,13 +118,13 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         }
     }
 
-    deleteWarning(){
+    deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true, false);
     }
 
@@ -137,44 +136,40 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isTmSkillRelationByPersonnelViewOnly(){
+    isTmSkillRelationByPersonnelViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;
     }
 
-    validateData(){
+    validateData() {
         let isValid = true;
         this.warningMessage = "";
-        if(!this.domain.selectedListRow.skillLevel){
+        if (!this.domain.selectedListRow.skillLevel) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_LEVEL;
-        }
-        else if(!this.domain.selectedListRow.trainingType){
+        } else if (!this.domain.selectedListRow.trainingType) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_TYPE;
-        }
-        else if(!this.domain.selectedListRow.skillClass){
+        } else if (!this.domain.selectedListRow.skillClass) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_CLASSIFICATION;
         }
 
-        if(this.warningMessage){
+        if (this.warningMessage) {
             isValid = false;
             angular.element( "#tmPersonnelToSkillRelParentWarningModal" ).modal( "show" );
         }
         return isValid;
     }
 
-    
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#tmPersonnelToSkillRelParentWarningModal" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
-
 }
 
 export default TmPersonnelToSkillRelationController;

@@ -18,7 +18,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
         this.record = {};
         let newSubscriptionIdentifierRecord = {
             businessUnit: this.userData.businessUnit,
-            tipDefault: false,
+            tipDefault_: false,
         };
 
         if (this.domain.newRecord) {
@@ -85,7 +85,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
             subscriptionIdentifierRecord: {
                 ...this.record,
                 subscriptionDesc: this.record.subscriptionDesc,
-                tipDefault: this.record.tipDefault ? 'T' : 'F',
+                tipDefault: this.record.tipDefault_ ? 'T' : 'F',
                 rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
             },
             isNew: this.domain.newRecord
@@ -106,7 +106,7 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
             } else if (data.subscriptionIdentifierRecord) {
                 if (!params.isNew) {
                     let subscriptionIdentifierRecord = angular.copy(data.subscriptionIdentifierRecord);
-                    subscriptionIdentifierRecord.tipDefault = (subscriptionIdentifierRecord.tipDefault == 'T') ? true : false;
+                    subscriptionIdentifierRecord.tipDefault_ = (subscriptionIdentifierRecord.tipDefault == 'T') ? true : false;
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
                         this.domain.originalGridData[index] = subscriptionIdentifierRecord;
@@ -115,10 +115,10 @@ class SubscriptionIdentifierFormViewController extends SubscriptionIdentifierCon
                         this.domain.currentSubscriptionIdentifierGridResults[this.domain.currentRecordIndex] = subscriptionIdentifierRecord;
                     }
                     this.domain.currentSelectedRecord = subscriptionIdentifierRecord;
-                    this.record = data.subscriptionIdentifierRecord;
+                    this.record = subscriptionIdentifierRecord;
                 } else {
                     this.record = Object.assign(data.subscriptionIdentifierRecord,
-                        {tipDefault: data.subscriptionIdentifierRecord.tipDefault == "T"});
+                        {tipDefault_: data.subscriptionIdentifierRecord.tipDefault == "T"});
                     this.domain.currentSubscriptionIdentifierGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
                     this.domain.currentSelectedRecord = angular.copy(this.record);

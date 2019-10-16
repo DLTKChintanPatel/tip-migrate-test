@@ -150,6 +150,8 @@ class NcActionHistoryController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.ncsn ) {
                     super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
                 }
                 doLogout = false;
                 break;

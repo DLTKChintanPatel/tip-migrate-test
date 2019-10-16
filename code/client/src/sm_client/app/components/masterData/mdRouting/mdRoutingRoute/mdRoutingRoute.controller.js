@@ -1,4 +1,4 @@
-// LINT_TAG 6FC9983AA248C96E0D655F304C064849BAEBCCA1CE0B4F9375AB0079449ECE67
+// LINT_TAG 54FA67EE5FF4C8D92D041E57704C58D6B987DB8C92ADA429B05598246AC2E2DC
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -16,7 +16,9 @@ class mdRoutingRouteController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
-            this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            if (this.routeCode) {
+                this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            }
         } else {
             this.routeCode = [];
         }

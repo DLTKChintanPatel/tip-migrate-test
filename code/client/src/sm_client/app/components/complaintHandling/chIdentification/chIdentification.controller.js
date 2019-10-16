@@ -1305,7 +1305,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "isSummaryElement":        true
         },
         {
             "id":                      "chAuthor",

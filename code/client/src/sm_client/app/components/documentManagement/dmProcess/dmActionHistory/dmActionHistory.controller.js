@@ -1,4 +1,4 @@
-// LINT_TAG AE62F17ADB5E7858C441E6409046B1DCC1E9EA75823B1F394386DE322FBCD198
+// LINT_TAG FDC79D028E5D986642E871D1C4C7057FE586342FA0165979AF649885C323CC70
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -40,9 +40,9 @@ class dmActionHistoryController extends dmProcessController {
                 } );
             }
             this.loadData();
-            $scope.$on( 'NC_RECORD_CHANGED', function () {
+            $scope.$on('SELECTED_ROW_CHANGED', () => {
                 self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            } );
+            });
         }
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
@@ -94,6 +94,7 @@ class dmActionHistoryController extends dmProcessController {
         gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns( this.vari[0], self, self.$scope, self.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = "300px";
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -253,7 +254,7 @@ class dmActionHistoryController extends dmProcessController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = "250px";
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {

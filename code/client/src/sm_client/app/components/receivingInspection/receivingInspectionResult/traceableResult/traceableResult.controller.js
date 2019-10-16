@@ -1,4 +1,4 @@
-// LINT_TAG 2DFEE79650AA32A8762F23C143181FF724194185319608ED96CA5BC94ED97857
+// LINT_TAG 7CBC55E6494DD18A83302E5A1E2D36B3A6519C7CD3DE7DA21D66CBE590D20D74
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -661,7 +661,10 @@ class TraceableResultController extends RIResultController {
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        this.findFormLoaded.ritraceabilitymodal = true;
+        this.timeout(() => {
+            openRITraceabilityModal();
+        }, 0);
     }
 
     updateTransactList(data) {
@@ -688,7 +691,10 @@ class TraceableResultController extends RIResultController {
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            openRiAuditTrailModal(params);
+            this.findFormLoaded.riaudittrailmodal = true;
+            this.timeout(() => {
+                openRiAuditTrailModal(params);
+            }, 0);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B692A67A55796596DE7E601DA61292D05802A82CFD10F7F3BE750E97601A1686
+// LINT_TAG 652AB492A9597890FB7F1789C8D93E2B5E560ADB2E90BF07EDDCD4D48DA34D01
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFi
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 
@@ -2077,6 +2078,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.warehouse = woData.warehouse;
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.ncPnCost = woData.partStdCost;
         this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
@@ -2288,7 +2290,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "supplierDrillDownOpen"
         },
         {
             "id":                      "siteCode",
@@ -2607,7 +2611,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "partNumberDrillDownOpen"
         },
         {
             "id":             "ncPnDesc",
@@ -3367,7 +3373,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N")) {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4053,6 +4059,7 @@ class NcIdentificationController extends NonconformanceController {
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
@@ -4088,7 +4095,13 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncBuyer = rec.partBuyer;
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
-        this.ncRecord.ncPnRev = rec.partRevision;
+
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum  && !this.ncRecord.ncPo) {
+            this.ncRecord.ncPnRev = rec.partRevision;
+        }
         this.ncRecord.ncCommodity = rec.commRefNum;
         this.ncRecord.ncModelNumber = rec.modelNumber;
         this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
@@ -4100,6 +4113,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
+        this.ncRecord.ncPnCost = rec.partStdCost;
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -4123,7 +4137,10 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPo = selectedRow[0].poNumber;
         this.ncRecord.ncLn = selectedRow[0].poLine;
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
+        this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.ncRecord.ncSupplier = selectedRow[0].supplier;
         this.dataModified();
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
 
     openCustomerFindForm() {
@@ -5838,6 +5855,29 @@ class NcIdentificationController extends NonconformanceController {
                     super.navigateToPage('ncdiscrepancy');
                 }
             });
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.ncRecord.ncSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.ncRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

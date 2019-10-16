@@ -1,16 +1,16 @@
-// LINT_TAG 44D91DE4689A8D0CC8953D68AB0E9AEB2C0404A7560647AA53A672D9F6860156
+// LINT_TAG 80EBC08CC5708605F224B7BD0575E9A8A7F120FD6F7F8984DD4A000E5EB3D14
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
-import {getGridInstance} from '../../../grid/grid.controller';
-import {openManufacturerFindForm} from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { getGridInstance } from '../../../grid/grid.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 var ritc;
 
 class RITraceabilityController extends ReceivingInspectionController {
-    constructor(RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService,$compile) {
-        super("RITraceability", RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
+    constructor(RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
+        super("RITraceability", RITraceabilityService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -41,7 +41,10 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.parentscope[this.saveevent](angular.copy(this.riTraceGridData));
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        dataGrid.saveEditData().then(() => {
+            this.parentscope[this.saveevent](angular.copy(this.riTraceGridData));
+        });
     }
 
     defaultTraceable() {
@@ -100,7 +103,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             "mode": 'cell',
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
         gridConfig.paging.enabled = false;
@@ -132,7 +135,7 @@ class RITraceabilityController extends ReceivingInspectionController {
             this.changeSelectedRow();
         };
         gridConfig.onEditingStart = (row) => {
-            this.currentSelectedTrace = row.data
+            this.currentSelectedTrace = row.data;
             this.changeSelectedRow();
             if (row.data.action && row.data.action != 'O') {
                 row.cancel = true;
@@ -149,7 +152,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         let newTrace = {
-            tempKey: this.RiTraceCount++
+            "tempKey": this.RiTraceCount++
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;
