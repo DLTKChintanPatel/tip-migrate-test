@@ -1,4 +1,4 @@
-// LINT_TAG 909AC9D2CDCB70A8711B3513F4524BEC40AFC3B89042A1C37C637801CBD2F3B7
+// LINT_TAG 45A15705FE2092763D74807BD2125FF44EBA417A0392A56850C0D43FB10A6FA7
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -36,6 +36,11 @@ class IpInspectInspectController extends IpInspectController {
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
         this.showInspectionText = true;
+        this.validationData = null;
+        this.validationMap = new Map();
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSkillLevelValueSn = null;
 
         this.domain.setFlagChange( false );
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -252,7 +257,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.canEditIP() && self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
+            "allowUpdating": this.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
         };
         gridConfig.paging = {
             "pageSize": 10
@@ -345,7 +350,7 @@ class IpInspectInspectController extends IpInspectController {
                         "valueType": "ipCriteria"
                     };
                     this.validationData = this.selectedCriteria;
-                    checkSkillValidation(this, params);
+                    self.checkSkillValidation(params);
                 }
                 this.loadInspectionData();
             }
@@ -363,24 +368,22 @@ class IpInspectInspectController extends IpInspectController {
             $log.info( 'onEditorPreparing', e );
             if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                 e.editorOptions.onFocusIn = function (e1) {
-                    if (!(e1.component.option("opened"))) {
+                    if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
                         e1.component.open();
-                        if (!self.validatedCriteria) {
-                            if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
-                                let params = {
-                                    "value":     e.row.data.critCode,
-                                    "valueSn":   e.row.data.pk,
-                                    "valueType": "ipCriteria"
-                                };
-                                this.validationData = e.row.data;
-                                checkSkillValidation(self, params);
-                            }
+                        if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
+                            let params = {
+                                "value":     e.row.data.critCode,
+                                "valueSn":   e.row.data.pk,
+                                "valueType": "ipCriteria"
+                            };
+                            this.validationData = e.row.data;
+                            self.checkSkillValidation(params);
                         }
                     }
                 };
             }
             e.editorOptions.onValueChanged = function (args) {
-                if (self.validatedCriteria) {
+                if (self.hasValidationPassed(e.row.data.critCode, e.row.data.pk)) {
                     if ( e.dataField == "serialNumber" ) {
                         $log.info( 'onValueChanged', args );
                         e.row.data.serialNumber = args.value;
@@ -469,21 +472,23 @@ class IpInspectInspectController extends IpInspectController {
                     // e.component.selectRowsByIndexes( self.selectedRowIndex );
                     self.criteriaStatusUpdate( e );
                 } else {
-                    if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                    if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                         let params = {
                             "value":     e.row.data.critCode,
                             "valueSn":   e.row.data.pk,
                             "valueType": "ipCriteria"
                         };
-                        this.validationData = e.row.data;
-                        checkSkillValidation(self, params);
+                        self.validationData = e.row.data;
+                        self.checkSkillValidation(params);
                     }
                 }
             };
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if ( e.column.dataField == "measure" ) {
+            if (this.hasValidationFailed(e.data.critCode, e.data.pk)) {
+                e.cancel = true;
+            } else if ( e.column.dataField == "measure" ) {
                 if ( e.data.measurementType === 'A' ) {
                     e.cancel = true;
                 }
@@ -520,15 +525,15 @@ class IpInspectInspectController extends IpInspectController {
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
                 }
-                if (!self.validatedCriteria) {
-                    if (self.inspectionData.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                if (!self.hasTriedValidation(e.data.critCode, e.data.pk)) {
+                    if (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
                         let params = {
                             "value":     e.data.critCode,
                             "valueSn":   e.data.pk,
                             "valueType": "ipCriteria"
                         };
                         this.validationData = e.data;
-                        checkSkillValidation(self, params);
+                        self.checkSkillValidation(params);
                     }
                 }
             }
@@ -570,14 +575,14 @@ class IpInspectInspectController extends IpInspectController {
                 if (currentRow != this.selectedRowIndex) {
                     this.validatedCriteria = false;
 
-                    if (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                    if (!this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].pk) && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                         let params = {
                             "value":     selectedRowsData[0].critCode,
                             "valueSn":   selectedRowsData[0].pk,
                             "valueType": "ipCriteria"
                         };
                         this.validationData = selectedRowsData[0];
-                        checkSkillValidation(this, params);
+                        this.checkSkillValidation(params);
                     }
                 }
                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
@@ -605,7 +610,7 @@ class IpInspectInspectController extends IpInspectController {
                             // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
                             this.loadInspectionData();
                             this.validatedCriteria = false;
-                            if (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                            if (!this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].pk) && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                                 // Begin newly added code
                                 let params = {
                                     "value":     selectedRowsData[0].critCode,
@@ -613,7 +618,7 @@ class IpInspectInspectController extends IpInspectController {
                                     "valueType": "ipCriteria"
                                 };
                                 this.validationData = selectedRowsData[0];
-                                checkSkillValidation(this, params);
+                                this.checkSkillValidation(params);
                                 // End newly added code
                             }
                         });
@@ -631,15 +636,15 @@ class IpInspectInspectController extends IpInspectController {
                         this.selectedRowIndex = currentRow;
                         // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
                         this.validatedCriteria = false;
-                        if (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
-                            let params = {
-                                "value":     selectedRowsData[0].critCode,
-                                "valueSn":   selectedRowsData[0].pk,
-                                "valueType": "ipCriteria"
-                            };
-                            this.validationData = selectedRowsData[0];
-                            checkSkillValidation(this, params);
-                        }
+                        // if (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F') {
+                        //     let params = {
+                        //         "value":     selectedRowsData[0].critCode,
+                        //         "valueSn":   selectedRowsData[0].pk,
+                        //         "valueType": "ipCriteria"
+                        //     };
+                        //     this.validationData = selectedRowsData[0];
+                        //     this.checkSkillValidation(params);
+                        // }
                         this.loadInspectionData();
                     }, reason => {
                         $log.info("validateSingleRow reason: ", reason);
@@ -670,14 +675,60 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved) {
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSKillLevelValueSn = null;
         this.validatedCriteria = validation;
+        let key = `${this.validationData.critCode}:${this.validationData.pk}`;
+        let mapEntry = {
+            "critCode":  this.validationData.critCode,
+            "pk":        this.validationData.pk,
+            "validated": this.validatedCriteria
+        };
+        this.validationMap.set(key, mapEntry);
         if (validation) {
+            getGridInstance(this.ipInspectInspectionGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;
                 this.validationData.overrideAttachmentGrp = attachmentGrp;
                 this.validationData.whoApprovedOverride =  whoApproved;
             }
+        }
+        this.attachmentBarSetup();
+    }
+
+    checkSkillValidation(params) {
+        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+            this.validatingSkillLevel = true;
+            this.validatingSkillLevelValue = params.value;
+            this.validatingSkillLevelValueSn = params.valueSn;
+            // this.findFormLoaded.tipskillvalidation = true;
+            this.timeout(() => {
+                checkSkillValidation(this, params);
+            }, 0);
+        }
+    }
+
+    hasTriedValidation (critCode, pk) {
+        return this.validationMap.has(`${critCode}:${pk}`);
+    }
+
+    hasValidationPassed (critCode, pk) {
+        let entry = this.validationMap.get(`${critCode}:${pk}`);
+        if (entry) {
+            return entry.validated;
+        } else {
+            return false;
+        }
+    }
+
+    hasValidationFailed (critCode, pk) {
+        let entry = this.validationMap.get(`${critCode}:${pk}`);
+        if (entry) {
+            return !entry.validated;
+        } else {
+            return false;
         }
     }
 
@@ -1270,7 +1321,7 @@ class IpInspectInspectController extends IpInspectController {
                 "mtsn":         mtsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).then(data => {
+            this.ipInspectService.getIpMemoText(riMemoTextRequestDTO).then(data => {
                 if (data.message) {
                     rej(this.getVariMessage(data.message));
                 } else {
