@@ -104,20 +104,20 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()" name="none" autocomplete="off">
+                                    <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.srCategoryRevisionBy, vm.vari[0].REVISION_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                 </div>
                             </div>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
@@ -176,7 +176,7 @@
                             <hr class="sqm-hr">
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].RATING_APPLIED}}</label>
@@ -190,7 +190,7 @@
                             <hr class="sqm-hr">
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].RATING_APPLIED}}</label>
@@ -292,7 +292,8 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px">{{vm.vari[0].CA_STATUS_RATE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off">
+						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <!-- <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off"> -->
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
@@ -510,10 +511,10 @@
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="number" class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
-                    <div class="equal-margin">
+                    <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:230px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="number" class="form-control custom-input-size" ng-model="vm.dpmoWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                    </div>
+                    </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
                         <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-change="vm.updateField()" ng-value="vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)">
@@ -546,10 +547,10 @@
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="number" class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
-                    <div class="equal-margin">
+                    <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="number" class="form-control custom-input-size" ng-model="vm.dpmoWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                    </div>
+                    </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
                         <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-change="vm.updateField()" ng-value="vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)">

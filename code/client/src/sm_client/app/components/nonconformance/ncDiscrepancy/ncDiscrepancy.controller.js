@@ -2838,10 +2838,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || self.ncRecord.ncQtyNc == 1)) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
+                                self.ncRecord.notUpdateViews = false;
                                 this.insertNcSerialCreate ( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
@@ -2888,7 +2889,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.message ) {
                     //blank
                 } else {
-                    this.getAllocatedBasedOnLetter( true );
+                    this.getAllocatedBasedOnLetter(  );
                     this.moveData = [];
                     if (this.autoAssignSerial) {
                         this.closeAllocateDeallocate();
