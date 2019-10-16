@@ -5197,7 +5197,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
