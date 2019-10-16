@@ -4440,6 +4440,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
+                                        "name":       lang.MANUFACTURING_PLAN,
+                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
+                                        "parentName": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmOperation953'),
                                         "name":       lang.OPERATION_CODE,
                                         "url":        "app.operationcode.operationcodequery",
@@ -4494,13 +4501,6 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.workcenter.workcenterquery",
                                         "parentName": "app.codemaintenance.workcenter",
                                         "accessType": this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
-                                        "name":       lang.MANUFACTURING_PLAN,
-                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'),

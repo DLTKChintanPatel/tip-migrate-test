@@ -97,7 +97,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let tempData = data.manufacturingPlanList.map(item => {
-                    item.priorPlanOnHoldValue = item.priorPlanOnHold == 'T' ? true : false;
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false;
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
@@ -143,7 +143,6 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.setRecord();
                     self.updateGridRow();
                 }
-                
             }
         };
 
