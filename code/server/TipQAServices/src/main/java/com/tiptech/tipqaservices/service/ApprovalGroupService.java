@@ -508,9 +508,13 @@ public class ApprovalGroupService {
             }
         }
         if(isNullorEmpty(response.getMessage())) {
-            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-            response.setRelations(result);
+//            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            ApprGroupsRequestDTO req2 = new ApprGroupsRequestDTO();
+            req2.setBusinessUnit(req.getBusinessUnit());
+            req2.setApprovalGroup(req.getApprovalGroup());
+            response.setRelations(getApprovalGroupsToLoginRelList(req2).getRelations());
+//            List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+//            response.setRelations(result);
         } else {
             response.setInvalidLoginIds(invalidLoginIds);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG DEE08BB4361CDE399F884D0C34CCB4F82242F98D10BCE7F2A8A8A2098EBA9937
+// LINT_TAG AC27E0A6B98AF2AC39F66F5E6405CE179A1F3A063F619336D795CC5D137A5A3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1839,5 +1839,36 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         List<SnSpecInstructionsExt> response = cr.list();
         return response;
+    }
+    
+    public List<SnSpecInstructions> getWorkinstructionListWithWoNA ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        List<String> partRevList = new ArrayList<>();
+            partRevList.add(!isNullorEmpty(partRevision) ? partRevision : "NULL");
+            partRevList.add("N/A");
+        List<String> woList = new ArrayList<>();
+            woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
+            woList.add("N/A");
+            
+        List<String> pnList = new ArrayList<>();
+            pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
+            pnList.add("N/A");
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        cr.add( Restrictions.in( "partNumber", pnList ) );
+        cr.add( Restrictions.in( "partRevision", partRevList ) );
+        cr.add( Restrictions.in( "workOrder", woList ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        if(!isNullorEmpty(routeCode)) {
+            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+        }
+        if(routeNumber != null) {
+            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+        }
+        List<SnSpecInstructions> RouteCodeList = cr.list();
+        return RouteCodeList;
     }
 }
