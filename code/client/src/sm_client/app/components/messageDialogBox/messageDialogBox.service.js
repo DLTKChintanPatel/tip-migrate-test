@@ -15,6 +15,9 @@ class MessageDialogBoxService {
         var deferred = this.q.defer();
 
         let message = key.trim();
+        if (!this.vari || this.vari.length <= 0) {
+            this.vari = this.dataService.returnLanguage();
+        }
         if (this.vari[0][message]) {
             message = this.vari[0][message];
         }
