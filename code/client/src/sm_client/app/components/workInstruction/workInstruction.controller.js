@@ -1,4 +1,4 @@
-// LINT_TAG 75B7D4D487162EB7FC8F723DC90FF4CA5892A7D81B32D6CE7AF3A3B0C5C6A2CE
+// LINT_TAG CF407A6AFA5736170064F4667E0469C7899DE7BB103DA3E2CB5B1706C7AB6737
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -130,7 +130,9 @@ class WorkInstructionController extends ComponentController {
             "routeCode":         req.routeCode,
             // "routeRev":             req.routeRev,
             "routeNumber":       req.routeNumber,
-            "routingSequenceId": req.routingSequenceId
+            "routingSequenceId": req.routingSequenceId,
+            "planNumber":        req.planNumber,
+            "planRevision":      req.planRevision
         };
         this.dataService.getRoutingStepRelation( params )
             .then( data => {
