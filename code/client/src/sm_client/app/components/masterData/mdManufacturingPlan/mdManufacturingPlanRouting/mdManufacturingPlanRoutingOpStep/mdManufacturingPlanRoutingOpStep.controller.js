@@ -1,4 +1,4 @@
-// LINT_TAG B28FF195A7A5C898E8307B8F7A2C9F59D14576044469738B82D52A490B21672A
+// LINT_TAG 41568A36FC2FDAEC10FD73E239C252A648CDD64C509BFFE8762097AE11713A03
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -626,6 +626,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                         if (self.selectedStepCopy.commonOperation == 'T' || self.selectedStepCopy.commonOperation === true) {
                             e.setValue(args.value);
+                            this.dataWithCommaneOperation = self.selectedStepCopy;
                             self.opRecordedEdited = true;
                         } else {
                             e.setValue(false);
