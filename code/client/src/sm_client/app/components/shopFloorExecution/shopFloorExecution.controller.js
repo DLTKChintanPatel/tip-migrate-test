@@ -1,4 +1,4 @@
-// LINT_TAG 5713B7444BEA6E5C52411491E197F41E53C66EE81E00A9A89DDECA2AB062545F
+// LINT_TAG 3FB8CA63B6487C9CAEEE9CC3CC54D2A879C2B144B1F8D85AD85583FA712CD4B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3405,7 +3405,9 @@ class ShopFloorExecutionController extends ComponentController {
             "nextWoOperationStep":    this.getNextWoOperationRecord(),
             "serializedWorkOrder":    (serialNumberList && serialNumberList.length > 0) ? true : false,
             "serialNumbers":          serialNumberList ? serialNumberList : [],
-            "customElementsData":     this.customElementsDataFromDb
+            "customElementsData":     this.customElementsDataFromDb,
+            "planNumber":             this.domain.selectedWorkOrderData.planNumber,
+            "planRevision":           this.domain.selectedWorkOrderData.planRevision
         };
         this.dataService.updateCompletionQuantities(params).then(data => {
             if (data.data.message == "NOT_SAVED") {

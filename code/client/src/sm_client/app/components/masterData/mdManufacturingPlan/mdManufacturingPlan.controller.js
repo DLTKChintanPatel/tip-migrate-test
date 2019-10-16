@@ -1,4 +1,4 @@
-// LINT_TAG BA3D4B9327FBD0762090FE5508D34CDB6EC81BBFE469D8DA20C7DFACD2CAA2BE
+// LINT_TAG E9D7A13B90900739511703853EE613652A4DDC1CA645B664A24F55817D64741F
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -267,7 +267,7 @@ class MdManufacturingPlanController extends masterDataController {
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F';
+            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F' || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -302,6 +302,7 @@ class MdManufacturingPlanController extends masterDataController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);

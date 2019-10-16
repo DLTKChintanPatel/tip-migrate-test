@@ -1,4 +1,4 @@
-// LINT_TAG F6C276410CD291CB67AB366D45B5ECF8A0C3CD331D7F5AAEDA3154ECFE8352C4
+// LINT_TAG E23697081AA6F0EA758CFCBFF1E63E78112ADA0477C9B05383B1D0F3B409206D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -25,25 +25,14 @@ class dmReleaseController extends dmProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmReleaseGridData = [];
         this.location = $location;
-        this.scope = {};
-        this.ncLineItem = {};
-        this.scope.currentNumber = -1;
-        this.scope.letterHighest = '';
-        this.taskPlanEnable = true;
-        this.taskPlanHide = false;
+        // this.taskPlanEnable = true;
+        // this.taskPlanHide = false;
         this.processClick = false;
-        // this.isProcessVisible = true;
-        this.isFromNcUIConfig = false;
-        this.userClickedOkayForNcDescWarning = [];
-        this.userClickedOkayForNcInvestWarning = [];
-        this.defaultContacts = [];
-        this.traceGridData = [];
-        this.assignGridData = [];
+        this.messageDialogBoxService = messageDialogBoxService;
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
-        this.initAttachmentBars();
 
         this.loadData(this);
         this.canEditWithoutReverse = false;
@@ -164,85 +153,6 @@ class dmReleaseController extends dmProcessController {
         } else {
             this.doFocus();
         }
-    }
-
-    initAttachmentBars() {
-        this.discrepancyAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.standardDispoAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.investigationAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.setupAttachBars(this.discrepancyAttachSettings);
-        this.setupAttachBars(this.standardDispoAttachSettings);
-        this.setupAttachBars(this.investigationAttachSettings);
-    }
-
-    assignViewDataSources(generalView, standardView, NCDrawerView) {
-        this.assignUILayoutDataSources(generalView);
-        this.assignUILayoutDataSources(standardView);
-        this.assignUILayoutDataSources(NCDrawerView);
-    }
-
-    dataModified() {
-        if (this.ncRecord.ncsn && !this.dataLoading) {
-            this.domain.isNcUpdating = true;
-        }
-    }
-
-    drilldownRevisedBy() {
-        this.domain.findFormLoaded.tipinfodrilldownform = true;
-        this.timeout(() => {
-            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-        }, 0);
-    }
-
-    enableDisableTaskPlanButton() {
-        this.taskPlanEnable = true;
-        // if ( this.ncType.activateDis == 'F' ) {
-        if ((this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F')) {
-            this.taskPlanEnable = false;
-        } else if (this.ncLineItem.detailTaskPlanReq == 'T') {
-            this.taskPlanEnable = true;
-        }
-        // }
-    }
-
-    isNullOrEmpty(field) {
-        if (field == '' || field == null || field == 0) {
-            return true;
-        }
-        return false;
     }
 
     openTaskPlanning() {
@@ -425,19 +335,21 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isStatusViewOnly,
+            "allowUpdating": !self.isStatusViewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            var dataGrid = getGridInstance( self.dmReleaseGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && !this.newRecIndex) {
-                self.selectedRelationIndex = 0;
-                e.component.selectRowsByIndexes( 0 );
-            } else {
-                e.component.selectRowsByIndexes(this.newRecIndex);
+            // var dataGrid = getGridInstance( self.dmReleaseGridContainer );
+            // var keys = dataGrid.getSelectedRowKeys();
+            if (this.dmReleaseGridData.length > 0) {
+                if (!this.notificationSelectedIndex) {
+                    self.selectedRelationIndex = 0;
+                    e.component.selectRowsByIndexes( 0 );
+                } else {
+                    e.component.selectRowsByIndexes(this.notificationSelectedIndex);
+                }
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -463,6 +375,10 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+            if (self.notificationEdited && self.notificationSelectedData.dmNotificationsPk != e.data.dmNotificationsPk) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes(self.notificationSelectedIndex);
+            }
         };
         gridConfig.onCellClick = (e) => {
             if (self.notificationEdited) {
@@ -476,7 +392,7 @@ class dmReleaseController extends dmProcessController {
             $log.info( 'onSelectionChanged', e );
             if (!self.notificationEdited) {
                 self.notificationSelectedData = e.selectedRowsData[0];
-                self.notificationSelectedIndex = thselfis.dmReleaseGridData.indexOf(self.notificationSelectedData);
+                self.notificationSelectedIndex = self.dmReleaseGridData.indexOf(self.notificationSelectedData);
             } else {
                 e.component.selectRowsByIndexes(self.notificationSelectedIndex);
             }
@@ -485,6 +401,15 @@ class dmReleaseController extends dmProcessController {
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.dataField == "approvalGroup" ) {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.approvalGroup = args.value;
+                    self.notificationEdited = true;
+                };
+            }
         };
         return gridConfig;
     }
@@ -509,7 +434,7 @@ class dmReleaseController extends dmProcessController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.notificationEdited && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -574,6 +499,7 @@ class dmReleaseController extends dmProcessController {
 
     approvalGroupClickOk(newResp) {
         if (newResp) {
+            this.notificationEdited = true;
             this.gridKey.approvalGroup = newResp;
         }
     }
@@ -615,30 +541,87 @@ class dmReleaseController extends dmProcessController {
     }
 
     saveDmNotifications() {
+        let notificationList = [];
+        notificationList.push(this.notificationSelectedData);
         let params = {
             "dmsn":                this.domain.dmData.dmRecord.dmsn,
             "businessUnit":        this.userData.businessUnit,
-            "dmNotificationsList": this.dmReleaseGridData,
+            "dmNotificationsList": notificationList,
         };
         this.dataService.saveOrUpdateDmNotifications(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message;
-                // angular.element("#warningMessNcDiscrep").modal("show");
-            } else if (data.data.success) {
+                //this.warningMessage = data.message;
+                let warningMessage = this.vari[0][data.data.message];
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.notificationSelectedData = data.data.dmNotificationst;
+                this.dmReleaseGridData[this.notificationSelectedIndex] = this.notificationSelectedData;
                 this.domain.dmData.dmNotoficationsList = this.dmReleaseGridData;
                 //create domain backup
                 this.domain.copyDmData.dmNotoficationsList = angular.copy(this.dmReleaseGridData);
                 this.notificationEdited = false;
+                let dataGrid = getGridInstance(this.dmReleaseGridContainer);
+                dataGrid.selectRows(this.notificationSelectedData, false);
             }
         });
     }
 
     deleteNotification() {
+        let notificationList = [];
+        notificationList.push(this.notificationSelectedData);
+        let params = {
+            "dmsn":                this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":        this.userData.businessUnit,
+            "dmNotificationsList": notificationList,
+            "isDelete":            true
+        };
+        this.dataService.saveOrUpdateDmNotifications(params).then(data => {
+            if (data.data.message) {
+                //this.warningMessage = data.message;
+                let warningMessage = this.vari[0][data.data.message];
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.dmReleaseGridData.splice(this.notificationSelectedIndex, 1);
+                if (this.dmReleaseGridData.length > 0) {
+                    if (this.notificationSelectedIndex == 0) {
+                        this.notificationSelectedData = this.dmReleaseGridData[this.notificationSelectedIndex];
+                    } else {
+                        this.notificationSelectedIndex--;
+                        this.notificationSelectedData = this.dmReleaseGridData[this.notificationSelectedIndex];
+                    }
+                    let dataGrid = getGridInstance(this.dmReleaseGridContainer);
+                    dataGrid.selectRows(this.notificationSelectedData, false);
+                } else {
+                    this.notificationSelectedData = null;
+                }
 
+                this.domain.dmData.dmNotoficationsList = this.dmReleaseGridData;
+                //create domain backup
+                this.domain.copyDmData.dmNotoficationsList = angular.copy(this.dmReleaseGridData);
+            }
+        });
     }
 
     cancelNotification() {
         this.notificationEdited = false;
+        if (this.notificationSelectedData.dmNotificationsPk == 0) {
+            this.dmReleaseGridData.splice(this.notificationSelectedIndex, 1);
+            if (this.dmReleaseGridData.length > 0) {
+                this.notificationSelectedIndex = this.dmReleaseGridData.length - 1;
+                this.notificationSelectedData = this.dmReleaseGridData[this.notificationSelectedIndex];
+                let dataGrid = getGridInstance(this.dmReleaseGridContainer);
+                dataGrid.selectRows(this.notificationSelectedData, false);
+            }
+        } else {
+            this.dmReleaseGridData = angular.copy(this.domain.copyDmData.dmNotoficationsList);
+            this.notificationSelectedData = this.dmReleaseGridData[this.notificationSelectedIndex];
+            let dataGrid = getGridInstance(this.dmReleaseGridContainer);
+            dataGrid.selectRows(this.notificationSelectedData, false);
+        }
+    }
+
+    allowTaskPlanning() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
     }
 }
 

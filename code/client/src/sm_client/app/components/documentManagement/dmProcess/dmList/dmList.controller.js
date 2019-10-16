@@ -238,6 +238,14 @@ class dmListController extends dmProcessController {
         return gridConfig;
     }
 
+    refreshData () {
+        if ( this.domain.lastQuery ) {
+            this.queryArg.autoLoad = false;
+            var params = this.domain.lastQuery;
+            this.loadDmListGrid( params );
+        }
+    }
+
     ourInitGridStateStoring(gridContainer, genericConfigName) {
         let config = {
             "enabled":       true,

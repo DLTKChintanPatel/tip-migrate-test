@@ -241,6 +241,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#auditIdentificationParentId .tipitem',
             "ui-floating": true,
+            "helper":      'clone',
             "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
@@ -258,6 +259,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -269,6 +271,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.sortableOptionsStandardView = {
             "connectWith": '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        (e, ui) => {
                 var logEntry = this.standardView.map(function (i) {
                     return i.id;

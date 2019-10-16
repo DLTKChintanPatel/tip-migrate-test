@@ -1,4 +1,4 @@
-// LINT_TAG E062913BE5BC2BF433C11DC4BF123725CF9FF10B482769F871B7C9223819B9C0
+// LINT_TAG EA59DAB128D9D72828450C96BA55AC46FD65BCFB91A4FC29FAC55AD3414343D0
 'use strict';
 import $log from 'hlog';
 
@@ -73,40 +73,46 @@ class dmReleaseService {
                 "allowEditing": true
             },
             {
-                "alignment": 'center',
-                "dataField": 'nextEscDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_NEXT_EXCALATION_DUE
+                "alignment":    'center',
+                "dataField":    'nextEscDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_NEXT_EXCALATION_DUE,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'lastEscLoginid',
-                "dataType":  'string',
-                "caption":   lang.LAST_EXCALATION_ID
+                "alignment":    'center',
+                "dataField":    'lastEscLoginid',
+                "dataType":     'string',
+                "caption":      lang.LAST_EXCALATION_ID,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'isVerified',
-                "dataType":  'string',
-                "caption":   lang.IS_DOCUMENT_VIEWED
+                "alignment":    'center',
+                "dataField":    'isVerified',
+                "dataType":     'string',
+                "caption":      lang.IS_DOCUMENT_VIEWED,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'docReviewDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_DOCUMENT_VIEWED
+                "alignment":    'center',
+                "dataField":    'docReviewDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_DOCUMENT_VIEWED,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'Status',
-                "dataType":  'string',
-                "caption":   lang.VIEWING_STATUS
+                "alignment":    'center',
+                "dataField":    'Status',
+                "dataType":     'string',
+                "caption":      lang.VIEWING_STATUS,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'revision',
-                "dataType":  'string',
-                "caption":   lang.DOCUMENT_REVISION
+                "alignment":    'center',
+                "dataField":    'revision',
+                "dataType":     'string',
+                "caption":      lang.DOCUMENT_REVISION,
+                "allowEditing": false
             }
         ];
         return columns;

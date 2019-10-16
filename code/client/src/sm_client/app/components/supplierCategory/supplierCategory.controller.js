@@ -1,4 +1,4 @@
-// LINT_TAG CEA1043F9CDA149D482C6F856615BF5930D36956F3422E2C3F57408961EEC389
+// LINT_TAG 5562D70F7D08FB0ADC945256860203FBE4EE52F1EEEFBBB1C717781EE32D3489
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -824,10 +824,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
             this.isQicWeightsUpdating = true;
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -836,10 +836,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -863,10 +863,10 @@ class SupplierCategoryController extends ComponentController {
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
