@@ -1,4 +1,4 @@
-// LINT_TAG 3DCE8A763B9B332D7EB8B5110C4583E5801AE5273405FE8972B208366D46325E
+// LINT_TAG 75B7D4D487162EB7FC8F723DC90FF4CA5892A7D81B32D6CE7AF3A3B0C5C6A2CE
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -27,8 +27,6 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
             this.clearSpecificInstructionDomain();
-        } else {
-            this.setHeader();
         }
 
         this.activate();
