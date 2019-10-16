@@ -31,7 +31,7 @@ class MdManufacturingPlanRoutingOpStepService {
             "alignment":          'center',
             "dataField":          'commonOperation',
             "caption":            lang.COMMON_OPERATION,
-            "allowEditing":       false,
+            "allowEditing":       true,
             "dataType":           'boolean',
             "cssClass":           'readonly',
             "calculateCellValue": function (data) {
