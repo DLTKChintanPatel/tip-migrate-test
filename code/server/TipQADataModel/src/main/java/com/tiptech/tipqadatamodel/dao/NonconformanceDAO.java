@@ -1,4 +1,4 @@
-// LINT_TAG C5F8B8E0E80ED6A9E2C117FEBC43EF6F79D0B73DB3D052F774E8911C25D11459
+// LINT_TAG AADDDDB2CE38A1C720B7CC67C00CD223632EC0B3C992A2941D7F94C948905F19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3005,14 +3005,23 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcSerialMaster> result = cr.list();
         return result;
     }
+    
+    public List<NcSerialMaster> getNcPerSerials(List<String> serialNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.in("sn", serialNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcSerialMaster> result = cr.list();
+        return result;
+    }
 
     
-    public List<Nonconform> getNonconformList(List<Long> ncsn, List<String> businessUnits) {
+    public List<Nonconform> getNonconformList(List<Long> ncsn, String businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(Nonconform.class);
         cr.add(Restrictions.in("ncsn", ncsn));
         cr.add(Restrictions.not(Restrictions.in("ncStatus", "VD")));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
         List<Nonconform> ncList = cr.list();
         return ncList;
     }

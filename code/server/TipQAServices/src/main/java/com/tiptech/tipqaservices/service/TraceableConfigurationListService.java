@@ -1,4 +1,4 @@
-// LINT_TAG 597B75F248BC189CB3F192220AF4A16D75F41D745E1934B527AA25214397ECDB
+// LINT_TAG B7B8511B34ABC6DC896471CFE8AD413386D20D59B3028983E9D254B7CF83AE78
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1534,7 +1534,7 @@ public class TraceableConfigurationListService {
                 List<Long> riList = itemDAO.getRi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit());
                 List<Long> tiList = itemDAO.getTi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit());
                 if(ncList.size() > 0) {
-                    response.setNcList(nonconformanceDAO.getNonconformList(ncList, businessUnits));
+                    response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
                 }
                 if(ipList.size() > 0) {
                     response.setIpList(inspectionDAO.getIPInspectList(businessUnits, ipList));
@@ -1553,7 +1553,7 @@ public class TraceableConfigurationListService {
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
             TraceableIndenturedListRec indentRecList = getTraceableIndenturedRec(upperLevel);
             if(indentRecList.getNcList().size() > 0) {
-                response.setNcList(nonconformanceDAO.getNonconformList(indentRecList.getNcList(), businessUnits));
+                response.setNcList(nonconformanceDAO.getNonconformList(indentRecList.getNcList(), req.getBusinessUnit()));
             }
             if(indentRecList.getIpList().size() > 0) {
                 response.setIpList(inspectionDAO.getIPInspectList(businessUnits, indentRecList.getIpList()));

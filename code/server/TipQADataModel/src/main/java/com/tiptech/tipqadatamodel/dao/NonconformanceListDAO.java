@@ -1,4 +1,4 @@
-// LINT_TAG F1A12CAA774E421AEE488B21F2BE31AD5F9A68E34A2C7B187F78E93338E2BAF4
+// LINT_TAG CAE7C8E4F287E98B159C25C4758AD9568EA92EAC4F81AFAC94958BD7CEF9D5BF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -149,7 +149,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("REWORK_STEP_ORDER, \n" );
         sql.append("REWORK_STEP_ORDER_SUB, \n" );
         sql.append("BIN_LOCATION_CODE, \n" );
-        sql.append("HOST_ORGANIZATION \n" );
+        sql.append("HOST_ORGANIZATION, \n" );
+        sql.append("SPLIT_FROM_NC \n" );
         sql.append("FROM NONCONFORM \n" );
         sql.append("WHERE WORK_ORDER = :wo \n" );
         sql.append("AND BUSINESS_UNIT = :bu \n" );
