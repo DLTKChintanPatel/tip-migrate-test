@@ -1,4 +1,4 @@
-// LINT_TAG BC7EB36A5EFAD0FCFC9BD20963D0B0D3E6E2F7719FDE8608FDDB8CA5EE823945
+// LINT_TAG C0A2326C6A3FBDB93CB61FE5EE887164FA56A375794E2199ECA5E0B37790D299
 'use strict';
 
 import $log from 'hlog';
@@ -37,7 +37,7 @@ class SfeWorkOrderPriorityListController extends SfeWorkOrderPriorityController 
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData.slice(),

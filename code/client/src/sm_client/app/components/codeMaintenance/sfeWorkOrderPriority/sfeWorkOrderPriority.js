@@ -1,4 +1,4 @@
-// LINT_TAG E26E98EED191A777E52C6394425C3FC9C99200446DB4FA426C467654D5D765D8
+// LINT_TAG CCBA40D0A58F322D8A6156F6A62B2E72C96FE2AC14FEBDF978F1E9A0CD19087D
 'use strict';
 
 import angular from 'angular';
@@ -14,7 +14,7 @@ import sfeWorkOrderPriorityList from './sfeWorkOrderPriorityList/sfeWorkOrderPri
 import sfeWorkOrderPriorityFormView from './sfeWorkOrderPriorityFormView/sfeWorkOrderPriorityFormView';
 import sfeWorkOrderPriorityService from './sfeWorkOrderPriority.svc';
 import sfeWorkOrderPriorityDomain from './sfeWorkOrderPriority.domain';
-import messageDialogBox from '../../';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 
 let sfeWorkOrderPriority = angular.module('sfeWorkOrderPriority', [

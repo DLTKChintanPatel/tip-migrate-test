@@ -1,4 +1,4 @@
-// LINT_TAG 349B7A14CB01523F26A7D1A94290F9145345D67BA3A0E4686085AB960CB24264
+// LINT_TAG D86287F1B14FC55ED127821348CEE25C9D5D0DDAFC31EB784AF8978CB5A06F5F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -88,6 +88,7 @@ import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
 import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
+
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 

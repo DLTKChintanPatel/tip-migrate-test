@@ -1,12 +1,14 @@
-// LINT_TAG 4BDC3C07410596F91DD58C89E0929BA7730EBBEBDF266EE0827E5861F4E8DFB
+// LINT_TAG 12DDDD30F551DD466B083AFDA49E6CE9FF994DD3DF7C9B1FC650B558827D753B
 'use strict';
 
 import $log from 'hlog';
 import SfeWorkOrderPriorityController from '../sfeWorkOrderPriority.controller';
 
 class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityController {
-    constructor(sfeWorkOrderPriorityFormViewService, dataService, $state, sfeWorkOrderPriorityDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("sfeWorkOrderPriorityFormView", sfeWorkOrderPriorityFormViewService, dataService, $state, sfeWorkOrderPriorityDomain, $stateParams, $q, $scope, messageDialogBoxService);
+    constructor(sfeWorkOrderPriorityFormViewService, dataService, $state, sfeWorkOrderPriorityDomain, $stateParams,
+        $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("sfeWorkOrderPriorityFormView", sfeWorkOrderPriorityFormViewService, dataService, $state,
+            sfeWorkOrderPriorityDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,25 +28,25 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
-        $scope.$on('LANGUAGE_READY', function() {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
-        $scope.$on('SFE_WORK_ORDER_PRIORITY_RECORD_CHANGED', function(event, arg) {
+        $scope.$on('SFE_WORK_ORDER_PRIORITY_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
-        $scope.$on('CANCEL_SFE_WORK_ORDER_PRIORITY_CHANGES', function() {
+        $scope.$on('CANCEL_SFE_WORK_ORDER_PRIORITY_CHANGES', function () {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
-        $scope.$on('CREATE_SFE_WORK_ORDER_PRIORITY_RECORD', function(event, arg) {
+        $scope.$on('CREATE_SFE_WORK_ORDER_PRIORITY_RECORD', function (event, arg) {
             self.changeRecordTo(self.newSfeWorkOrderPriorityRecord);
-        } );
+        });
 
-        $scope.$on('DELETE_SFE_WORK_ORDER_PRIORITY_RECORD', function(event, arg) {
+        $scope.$on('DELETE_SFE_WORK_ORDER_PRIORITY_RECORD', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
-        } );
+        });
 
         $scope.$on('SAVE_SFE_WORK_ORDER_PRIORITY_CHANGES', (event) => {
             self.saveData();
@@ -80,9 +82,9 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
             return;
         }
         let params = {
-            sfeWorkOrderPriority: {
+            "sfeWorkOrderPriority": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             }
         };
 
@@ -117,7 +119,7 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
         });
     }
 
-    checkGoingToStateToSaveModifiedData () {
+    checkGoingToStateToSaveModifiedData() {
         let goingToState = super.getGoingToState();
         if (goingToState == "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview") {
             return false;
@@ -125,10 +127,10 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
         return true;
     }
 
-    cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch ( eventType ) {
+        switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
@@ -145,7 +147,7 @@ class SfeWorkOrderPriorityFormViewController extends SfeWorkOrderPriorityControl
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }

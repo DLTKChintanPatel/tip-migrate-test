@@ -1,11 +1,12 @@
-// LINT_TAG 2C1C84405825553665EF7F5F4C514993B29625E8585EA3FA7137697C04787F68
+// LINT_TAG 8818A5FE7517A9EF812C68BC7A5C47FA82767C25F84CA9384A1ABF651B4DFF11
 'use strict';
 
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class SfeWorkOrderPriorityController extends ComponentController {
-    constructor(name, sfeWorkOrderPriorityService, dataService, $state, sfeWorkOrderPriorityDomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(name, sfeWorkOrderPriorityService, dataService, $state, sfeWorkOrderPriorityDomain,
+        $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = sfeWorkOrderPriorityDomain;
         this.Scope = $scope;
@@ -97,9 +98,9 @@ class SfeWorkOrderPriorityController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            sfeWorkOrderPriority: {
+            "sfeWorkOrderPriority": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
+                "rstatus": 'A'
             }
         };
 
@@ -110,9 +111,9 @@ class SfeWorkOrderPriorityController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            sfeWorkOrderPriority: {
+            "sfeWorkOrderPriority": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
+                "rstatus": 'I'
             }
         };
 
