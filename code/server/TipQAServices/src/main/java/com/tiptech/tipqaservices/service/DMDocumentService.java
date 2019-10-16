@@ -1,5 +1,5 @@
-// LINT_TAG 987EA188971AC8877EF39F611529C91124C859BB0D31BD064BFB5D39F938B696
-// LINT_TAG 69C85F02AAB7A87BE20ECD53BEC5892FD7470975580FE97E873FEAA000C101E
+// LINT_TAG 696BCD5C5D50B5A63B47F26EB086E5C948EC896E7CFC00354AF11B9CCEBAEE1F
+// LINT_TAG F39960925AB6612D12EEED9130EBDD436D4B21A86D9336470C4705A7E6E0A2EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1504,7 +1504,10 @@ public class DMDocumentService {
                 dmDocument.setDateModified(dateUtils.getCurrentDBDate());
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
-                dmDocument.setDocRev(incrementDocRev(dmDocument.getDocRev()));
+                List<DmDocumentHist> histList = dmDocumentDAO.getDmDocumentHistList(dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+                String orgRev = histList.size() > 0 ? histList.get(0).getDocRev() : null;
+                
+                dmDocument.setDocRev(incrementDocRevUpdate(dmDocument.getDocRev(), orgRev));
       
                 //clear notifications
                 dmDocumentDAO.clearDmNotifications(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn());
@@ -1625,7 +1628,27 @@ public class DMDocumentService {
         return response;
      }
      
-     private String incrementDocRev(String docRev){
+//     private String incrementDocRev(String docRev){
+//        String parts[] = docRev.split("");
+//        String leading = "";
+//        String trailing = "";
+//        boolean trailingTrigger = false;
+//        for(String aPart : parts){
+//            boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
+//            if(numeric && !trailingTrigger){
+//                leading = leading + aPart;
+//            } else {
+//                trailingTrigger = true;
+//                trailing = trailing + aPart;
+//            }
+//        }
+//        int lead = Integer.parseInt(leading);	
+//        lead++;
+//        String result = Integer.toString(lead) + trailing;
+//        return result;
+//     }
+     
+    private String incrementDocRevUpdate(String docRev, String orgRev){
         String parts[] = docRev.split("");
         String leading = "";
         String trailing = "";
@@ -1641,7 +1664,26 @@ public class DMDocumentService {
         }
         int lead = Integer.parseInt(leading);	
         lead++;
-        String result = Integer.toString(lead) + trailing;
+        String result = null;
+        if(isNullorEmpty(orgRev)){
+            result = Integer.toString(lead) + "A";
+        } else {
+            String partsOrig[] = orgRev.split("");
+            String leadingOrig = "";
+            String trailingOrig = "";
+            boolean trailingTriggerOrig = false;
+            for(String aPartOrig : partsOrig){
+                boolean numeric = aPartOrig.matches("-?\\d+(\\.\\d+)?");
+                if(numeric && !trailingTriggerOrig){
+                    leadingOrig = leadingOrig + aPartOrig;
+                } else {
+                    trailingTriggerOrig = true;
+                    trailingOrig = trailingOrig + aPartOrig;
+                }
+            }
+            result = Integer.toString(lead) + trailingOrig;
+        }
+        
         return result;
      }
      

@@ -28,7 +28,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
 	  'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
-		VALUES (595,''CA'',17,112,''F'',''frmCaRelaCaToAmRpt'',''CA to &AM Relation'')';
+		VALUES (595,''CA'',17,112,''F'',''frmCaRelaCaToAmRpt'',''CA to AM Relation'')';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
