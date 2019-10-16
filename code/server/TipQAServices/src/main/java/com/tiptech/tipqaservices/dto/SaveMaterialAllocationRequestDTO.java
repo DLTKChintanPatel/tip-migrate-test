@@ -1,4 +1,4 @@
-// LINT_TAG 1B0D4A7BE2EF6B81C3EE00917E86946FC4A8C12BB27B258A081A89F838EE9BBC
+// LINT_TAG C93CBAB3A2B54AADD1EA579A214AF7F7D08771B5BE72A584057CB6091724C04
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -10,6 +10,8 @@ import java.util.List;
 public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private List<ImMaterialAllocation> materialAllocationList;
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
+    private long transactionQuantity;
+    private boolean continueClicked;
 
     public void setMaterialAllocationList(List<ImMaterialAllocation> materialAllocationList) {
         this.materialAllocationList = materialAllocationList;
@@ -26,5 +28,20 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
         this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
-    
+
+    public void setTransactionQuantity(long transactionQuantity) {
+        this.transactionQuantity = transactionQuantity;
+    }
+
+    public long getTransactionQuantity() {
+        return transactionQuantity;
+    }
+
+    public void setContinueClicked(boolean continueClicked) {
+        this.continueClicked = continueClicked;
+    }
+
+    public boolean isContinueClicked() {
+        return continueClicked;
+    }
 }

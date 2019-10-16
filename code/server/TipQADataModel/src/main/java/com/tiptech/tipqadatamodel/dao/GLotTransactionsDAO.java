@@ -1,9 +1,12 @@
-// LINT_TAG AF4C7E9DFA155824AA0BDCF062FD7C1A333FD38534D37AC14C35CF3826074A1
+// LINT_TAG 27C5805771F10164A3DF4E388DAD1B8AD90E97A654CAA661610FF7A3D2956DE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -11,6 +14,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 
 @Repository(value = "GLotTransactionsDAO")
@@ -105,6 +111,63 @@ public class GLotTransactionsDAO {
             throw e;
         } finally {
             session.close();
+        }
+        return response;
+    }
+
+    public ValidateGLotTransResponseDTO validateGLotTransactions(ValidateGLotTransRequestDTO request) {
+        ValidateGLotTransResponseDTO response = new ValidateGLotTransResponseDTO();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
+            if (request.getPartNumber() == null) {
+                sql.append(" IS NULL ") ;
+            } else {
+                sql.append(" = '" + request.getPartNumber() + "' ");
+            }
+            sql.append(" AND LOT_NUMBER ");
+            if (request.getLotNumber() == null) {
+                sql.append(" IS NULL ");
+            } else {
+                sql.append(" = '" + request.getLotNumber() + "' ");
+            }
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.addEntity(GLotTransactions.class);
+            List<GLotTransactions> queryResult = sqlQuery.list();
+            if (queryResult.size() > 0) {
+                response.setgLotTransactions(queryResult.get(0));
+                response.setValid(true);
+            } else {
+                response.setValid(false);
+            }
+        } catch (Exception e) {
+            response.setValid(false);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    public Boolean decrementTransactQuantity(String lotNumber, BigDecimal transactionQuantity, String tableName) {
+        Boolean response = false;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" UPDATE ");
+            sql.append(tableName);
+            sql.append(" SET TRANSACTION_QUANTITY = (TRANSACTION_QUANTITY - ");
+            sql.append(transactionQuantity.doubleValue() + ") ");
+            sql.append(" WHERE TRANSACTION_QUANTITY IS NOT NULL AND LOT_NUMBER ");
+            if (lotNumber == null) {
+                sql.append(" IS NULL ");
+            } else {
+                sql.append(" = '" + lotNumber + "' ");
+            }
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.executeUpdate();
+            response = true;
+        } catch (Exception e) {
+            throw e;
         }
         return response;
     }
