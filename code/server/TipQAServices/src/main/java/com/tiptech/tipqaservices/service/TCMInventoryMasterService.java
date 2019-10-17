@@ -1,4 +1,4 @@
-// LINT_TAG 4FDEEC3FF211FAF6B89BC880602C1BBCDF53BE85B0C04E44FEFC7C80813F2224
+// LINT_TAG B8F5C1CB55A6331D5A59CD91E1957D3C78BE756726F301D063FF71D1343EB561
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,8 +407,9 @@ public class TCMInventoryMasterService {
                      else{
                          int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
                          if(res == 0){
-                            RiTransactExt riTransactExt = new RiTransactExt(rTrans.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTrans.getBusinessUnit());
+                            RiTransactExt riTransactExt = new RiTransactExt(rTrans.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTrans.getBusinessUnit());                            
                             riTransactDAO.saveObject(riTransactExt);
+                            riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), rTrans.getRiTransactPk());
                             this.updateTcmInventoryRecDis(tcmInventory, rTrans);
                          }
                          else if(res == 1){
@@ -423,6 +424,7 @@ public class TCMInventoryMasterService {
                             rTransNew = riTransactDAO.saveRiTransactRec(rTransNew);
                             RiTransactExt riTransactExt = new RiTransactExt(rTransNew.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTransNew.getBusinessUnit());
                             riTransactDAO.saveObject(riTransactExt);
+                            riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), rTransNew.getRiTransactPk());
                             BigDecimal newQty =  rTrans.getQtySn().subtract(BigDecimal.ONE);
                             rTrans.setQtySn(newQty);
                             riTransactDAO.saveRiTransactRec(rTrans);
@@ -452,6 +454,7 @@ public class TCMInventoryMasterService {
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
         RiTransactExt riTransactExt = new RiTransactExt(riTransact.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), riTransact.getBusinessUnit());
         riTransactDAO.saveObject(riTransactExt);
+        riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), riTransact.getRiTransactPk());
         riRecord.setIsLotSerial("T");
         riRecord.setWhoModified(userInfo.getLoginId());
         riRecord.setDateModified(dateUtils.getCurrentDBDate());

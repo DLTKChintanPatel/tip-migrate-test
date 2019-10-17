@@ -1,4 +1,4 @@
-// LINT_TAG C3731115D8784CEDAAA9AD5F73E9050C04058E4E4A78BB4BF9685D6161766B5
+// LINT_TAG 5FF5AE1B886ACD7C0795D5E8E74E49E02B720E38557143AC6DAF493276C6633F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2984,6 +2984,8 @@ public class ShopFloorService {
     
     public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req){
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
+        SFEInstructionDataRequestDTO instructionReq = new SFEInstructionDataRequestDTO();
+        BeanUtils.copyProperties(req, instructionReq);
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
        if(instructionList.isEmpty()){
@@ -2992,7 +2994,18 @@ public class ShopFloorService {
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber());
+           if(instructionList.isEmpty()) {
+               instructionList = shopFloorDAO.getSpecificInstructions( instructionReq, businessUnitList );
+           }
        }
+
+        if (!instructionList.isEmpty() && !Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecificInstructionExtByPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            instructionList = instructionList.stream()
+                    .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
+                    .collect(Collectors.toList());
+        }
+
        response.setSpecInstructionList(instructionList);
        return response;
    }

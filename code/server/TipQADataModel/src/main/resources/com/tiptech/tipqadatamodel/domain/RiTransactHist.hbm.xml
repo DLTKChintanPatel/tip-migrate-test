@@ -164,6 +164,9 @@
         <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
       </column>
     </property>
+    <property name="inventoryItemNumber" type="string">
+      <column name="INVENTORY_ITEM_NUMBER" length="60"/>
+    </property>
     <property name="riTransactPk" type="java.lang.Long">
       <column name="RI_TRANSACT_PK" precision="10" scale="0"/>
     </property>

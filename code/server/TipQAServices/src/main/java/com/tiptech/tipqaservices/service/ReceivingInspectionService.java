@@ -1,4 +1,4 @@
-// LINT_TAG 9637EFDC10CEB68D146A41271849EE4E26228850CC43B1DAD095D0E4203C71EB
+// LINT_TAG 153359C8B1F88B0E6216F9A167490230D7DE202A02918C6DADAEB4B76D2899
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5312,6 +5312,7 @@ public class ReceivingInspectionService {
 
         saveObjectList.add(inventoryToSave);
         saveObjectList.add(riTransactExt);
+        riTransactDAO.updateHistForTransactExt(inventoryToSave.getInventoryItemNumber(), savedRiTransact.getRiTransactPk());
         return saveObjectList;
     }
     
